@@ -58,6 +58,8 @@ he is. Mondai product mechanics are background for the case studies and nothing 
   deliberately empty until something is reviewed and approved. Never fill them with guesses.
 - `docs/DECISIONS.md` : durable choices and the reasoning.
 - `.claude/motion-rules.md` and `.claude/motion-patterns.md` : motion rules for live page animation and rendered clips, the scroll patterns and the principles behind them. Skill: `code-motion`. A case study's own motion plan wins where the two differ.
+- `docs/REVIEW_PREVIEW.md` : how he reviews a built page: a published preview of the real page at 390, 768 and 1440,
+  built with `scripts/review-preview/build.mjs`.
 - `NEXT.md` : the current short list of what to do next.
 - `LEDGER.md` : build state for `build/`, decisions, what is open.
 - `layout-decision-board/` : small local tool for working through layout choices.
