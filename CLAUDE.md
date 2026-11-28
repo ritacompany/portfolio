@@ -14,6 +14,9 @@ section; it is for Claude Code.
 `CS2_PROCESS.md` says something different, WORKING_LOOP wins. Do not open TRACKER.md or LEDGER.md for CS2
 work; they cover other work and cost a lot to read. The paragraph below is for everything else.
 
+**CS3 work (the design system case study):** read `reference/design-system-cs/WORKING_LOOP.md`, then the
+CS3 handoff it names, and nothing else first. Do not open TRACKER.md or LEDGER.md for CS3 work either.
+
 Any other work: before doing it, read `TRACKER.md`: the launch tracker, with every open item, decision and
 what each running session was doing. Then read `LEDGER.md`. It is the current state of the build: what is
 done, what was decided and why, what is still open. The standing rules that apply to every

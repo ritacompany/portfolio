@@ -1,6 +1,6 @@
 # How a case study gets built with Chadwick: the CS3 process
 
-A proposal, 28 Nov 2026. Nothing here is in force until he says yes. No hook, CLAUDE.md line or process file has been changed.
+Proposed 28 Nov 2026; he said yes the same day. The version in force is `reference/design-system-cs/WORKING_LOOP.md`.
 
 It is built on `RETROSPECTIVE.md` in this folder, which shows where CS2 went best: 7 to 9 Nov, when the whole case study was read in page order and every change came to him as a small proposal with its reason, and 20 Nov, when the built page was reviewed the same way. The day after the 8 Nov pass he asked for the same pass on his Haven case study. CS2 took two months to get there. This process starts CS3 there.
 
