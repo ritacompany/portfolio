@@ -24,3 +24,8 @@ Scope: answer whether a CS2 process review was ever done; since none was, a retr
 
 - [x] G5: nothing quoted from Mondai source material (transcripts of product chats, his decks, the corpus); only his words about the process; committed and pushed to claude/upbeat-albattani-gh2yyz
   EVIDENCE: quotes are his words about the work only, transcript quotes matched word for word by the blind checker (claim-check.md C6 C7 C28 C29 C30); block names are CS2 section names already public in the repo; pushed to claude/upbeat-albattani-gh2yyz
+
+- [x] G6: after his 28 Nov correction, a CS3 working loop about writing the case study exists, with roles, the order of work, the per section steps, block rules, checks, sessions, state and changing the process, and none of the design system content (agent test, colour round detail, tokens, Figma scratch pages) in its rules; copy rules hold
+  CHECK: node reports/cs2-retro/check.mjs loop
+  EXPECT: LOOP_OK
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=69122e3c824a/16 entries; EXPECT=matched; output-sha256=5a426b54ab39f7455607353eb7c7b815ea1ce8974d2d7b112a180d7c0a2dba07; output-bytes=8

@@ -33,4 +33,12 @@ if (which === 'notes') {
   const bad = rows.filter(r => /\| *(UNSUPPORTED|CONTRADICTED) *\|/i.test(r) && !/fixed/i.test(r));
   if (bad.length) fail(bad.length + ' claims unsupported and not fixed');
   console.log('CLAIMS_OK ' + rows.length);
-} else fail('usage: check.mjs notes|report|claims');
+} else if (which === 'loop') {
+  const p = ''+(process.env.LOOP||'reports/cs2-retro/CS3_WORKING_LOOP.md')+''; const t = read(p);
+  for (const h of ['## Roles', '## The order of the work', '## One section, start to finish', '## What a block needs', '## Checks before he sees anything', '## Several sessions at once', '## Keeping state', '## Changing this process']) if (!t.includes(h)) fail('loop missing ' + h);
+  const body = t.split('## The CS3 work that already exists')[0];
+  const off = body.match(/agent test|N17|scratch page|token|colour round|PR #\d+/i);
+  if (off) fail('design system detail in the rules: ' + off[0]);
+  dashCheck(p, t);
+  console.log('LOOP_OK');
+} else fail('usage: check.mjs notes|report|claims|loop');

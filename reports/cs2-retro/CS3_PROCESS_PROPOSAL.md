@@ -1,4 +1,6 @@
 # CS3 process proposal
+> Superseded for the writing process by `CS3_WORKING_LOOP.md` (28 Nov, his correction: the foundation is how the case study gets written, not the state of the design system work). Kept for the branch and hook details only.
+
 
 For the next lead session on the design system case study (CS3). This is built on `reports/CS2 process retrospective.md` and fits CS3 as `research_notes/CS2 process retrospective/cs3-state.md` found it on 28 Nov. It is a proposal: no hook, CLAUDE.md line or process file has been changed. Shorthand: HAWK is `origin/claude/busy-hawking-pf14c4`, DRAFT is `origin/claude/design-system-cs-draft`, P is `reference/design-system-cs`.
 
