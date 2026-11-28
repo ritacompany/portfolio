@@ -65,3 +65,4 @@ subagents; the motion fresh eyes review is Sonnet per motion-rules.
 Append only, newest last.
 
 - 28 Nov: plan written, baseline checks run on main 06fbb24, all four green. Waiting on his Figma links before wave 1.
+- 28 Nov: Figma read by the lead (file 5RO0m4bYYrTvbiaOgaU3tI, page CS). Repo pointers 5812:16446, 5812:21569, 4494:5909 and every id in scripts/figma-pages.json are gone. Current: home 1440 "hero" 6364:28896, home phone "Mobile frames" 6382:29154, Haven 1440 "haven cs" 6464:56906, Haven phone flow 6445:24415, framework 1440 "framework cs" 6464:58063, framework tablet section 6340:30057. No frames found for home tablet, Haven tablet and phone, framework phone: those widths are checked against his approved build and the rules. Child prompts in prompts/.
