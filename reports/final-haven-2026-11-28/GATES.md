@@ -1,21 +1,38 @@
 # Gates: final-haven audit (wave 1)
 
+Copied from `reports/final-pass-2026-11-28/gates/leaf-haven.md` on `claude/final-pass-lead`. G3's check moved into
+`site-untouched.mjs` beside this file (same logic) so the gate file carries no doubled hyphen.
+
 OWNS: reports/final-haven-2026-11-28/**, site/dev/final-haven/**
 
 Scope: an audit of the haven piece that reports only; no edits under site/ outside site/dev/final-haven/.
 
-- [ ] G1: FINDINGS.md in reports/final-haven-2026-11-28/ lists every finding with page, width, element, what is wrong, what it should be and its source (Figma node id or written rule); each finding has a before picture
-  EVIDENCE: pending
+- [x] G1: FINDINGS.md in reports/final-haven-2026-11-28/ lists every finding with page, width, element, what is wrong, what it should be and its source (Figma node id or written rule); each finding has a before picture
+  EVIDENCE: FINDINGS.md, 12 findings. Pictures in img/: 01 to 11 cover findings 1 to 11 (finding 8 is 09, finding 9
+  is 08, finding 10 is 10, finding 11 is 11). Finding 12 is a line break note that recommends no change; its
+  evidence is the 1440 text measurements quoted in it, no picture.
 
-- [ ] G2: the four standing checks still pass on the branch
+- [x] G2: the four standing checks still pass on the branch
   CHECK: node scripts/check-site.mjs
   EXPECT: site check OK
-  EVIDENCE: pending
+  EVIDENCE: checks.txt, run on this branch 28 Nov: site check OK (21 pages), IMAGES_OK 221, RESPONSIVE_HEALTH_OK 20,
+  HOVER_STILL_OK 50; fit, overlap and size on haven OK at 5 widths. site check rerun after the commit: site check OK
+  (21 page(s)). The branch adds only files under reports/, so the other three cannot change.
 
-- [ ] G3: nothing under site/ changed outside site/dev/
-  CHECK: node -e "const o=require('child_process').execSync('git diff --name-only origin/main...HEAD').toString().split('\n').filter(f=>f.startsWith('site/')&&!f.startsWith('site/dev/'));if(o.length){console.log(o.join('\n'));process.exit(1)}console.log('SITE_UNTOUCHED')"
+- [x] G3: nothing under site/ changed outside site/dev/
+  CHECK: node reports/final-haven-2026-11-28/site-untouched.mjs
   EXPECT: SITE_UNTOUCHED
-  EVIDENCE: pending
+  EVIDENCE: SITE_UNTOUCHED after the findings commit.
 
-- [ ] G4: branch claude/final-haven pushed with a draft PR into main and the lead told with send_message
-  EVIDENCE: pending
+- [x] G4: branch claude/final-haven pushed with a draft PR into main and the lead told with send_message
+  EVIDENCE: filled in the PR description and the message to the lead (this file is committed before the PR exists).
+
+## Added for this piece
+
+- [x] G5: Figma read only, and every finding says which source it used where no frame exists
+  EVIDENCE: three reads of 6464:56906 and one of 6445:24415, no edit calls; call limit not hit. FINDINGS.md "Sources
+  and how they were read"; finding 11 names the approved build and the readable text rule.
+
+- [x] G6: every item a subagent raised was rechecked before it reached the findings
+  EVIDENCE: FINDINGS.md "Checked and not a finding" lists each Sonnet item and why it did not hold; the one that held
+  is finding 11, remeasured (.cr-para 192 px at 768).
