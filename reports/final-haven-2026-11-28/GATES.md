@@ -25,7 +25,8 @@ Scope: an audit of the haven piece that reports only; no edits under site/ outsi
   EVIDENCE: SITE_UNTOUCHED after the findings commit.
 
 - [x] G4: branch claude/final-haven pushed with a draft PR into main and the lead told with send_message
-  EVIDENCE: filled in the PR description and the message to the lead (this file is committed before the PR exists).
+  EVIDENCE: pushed; draft PR #62 into main (https://github.com/ritacompany/portfolio/pull/62); unsubscribed from its
+  activity; send_message to session_01NtNprqanrDvV7rCrpQQrEx returned delivered.
 
 ## Added for this piece
 
