@@ -2,7 +2,7 @@
 
 OWNS: reports/cs3-process/**
 
-Scope: answer whether a CS2 process review was ever done, dig into how building CS2 with AI went, and propose the process CS3 is written with, checked and pushed, changing nothing else.
+Scope: answer whether a CS2 process review was ever done, dig into how building CS2 with AI went and propose the process CS3 is written with, checked and pushed, changing nothing else.
 
 - [ ] G1: the punctuation check catches planted dashes and Oxford commas and passes clean text
   CHECK: node reports/cs3-process/check.mjs control
@@ -19,7 +19,7 @@ Scope: answer whether a CS2 process review was ever done, dig into how building 
   EXPECT: ANSWER_OK
   EVIDENCE: pending
 
-- [ ] G4: the deep dig rests on his own words, each with a pointer, and covers what worked, what went wrong, why and the evidence limits
+- [ ] G4: the deep dig rests on his own words, each with a pointer. It covers what worked, what went wrong, why and the evidence limits
   CHECK: node reports/cs3-process/check.mjs his-words
   EXPECT: HIS_WORDS_OK
   EVIDENCE: pending

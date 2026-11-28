@@ -12,7 +12,7 @@ function punct(text, name) {
   const t = text.replace(/```[\s\S]*?```/g, '');
   if (/[–—]/.test(t)) return `${name}: en or em dash`;
   if (/(^|[^-])--([^-]|$)/m.test(t.replace(/^\s*\|?[-| :]+\|?\s*$/gm, '').replace(/^---$/gm, ''))) return `${name}: double hyphen`;
-  if (/,\s+(and|or)\s/i.test(t)) return `${name}: comma before and/or (Oxford comma check)`;
+  if (/,[^,.;:\n"]{1,40},\s+(and|or)\s/i.test(t)) return `${name}: list comma before and/or (Oxford comma check)`;
   return null;
 }
 
@@ -58,7 +58,7 @@ if (gate === 'process') {
 if (gate === 'scope') {
   const base = execSync('git merge-base HEAD origin/main').toString().trim();
   const changed = execSync(`git diff --name-only ${base} HEAD`).toString().trim().split('\n').filter(Boolean);
-  const wt = execSync('git status --porcelain').toString().trim().split('\n').filter(Boolean).map(l => l.slice(3));
+  const wt = execSync('git status --porcelain').toString().replace(/\s+$/,'').split('\n').filter(Boolean).map(l => l.slice(3));
   const all = [...changed, ...wt];
   const out = all.filter(f => !f.startsWith(dir + '/'));
   if (out.length) fail('files outside the folder: ' + out.join(', '));

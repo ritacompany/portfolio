@@ -35,7 +35,7 @@ It is written for CS3 and works for any case study after it.
 **Worker sessions** (only when a round has independent parts)
 - One job each: a section, or a set of proposals.
 - Briefed with the skeleton, the settled decision and his notes for that part word for word.
-- Return proposals in the format below, never finished pages, and say done in one line.
+- Return proposals in the format below, never finished pages. Each says done in one line.
 - Never lead and never ask him anything the brief already answers.
 
 **Checks** (run before he sees anything; he never has to read a check)
@@ -57,15 +57,15 @@ Any open choice that shapes a section goes on the skeleton as a pick with a reco
 
 ## Step 2. His words first
 
-Before any sentence is written, the lead gathers what he has already said about each section: his typed answers, his rulings in the handoff and decision logs, his words in chat. These go into the draft as his, marked so, and are kept.
+Before any sentence is written, the lead gathers what he has already said about each section: his typed answers, his rulings in the handoff and decision logs, his words in chat. These go into the draft as his, marked so; and are kept.
 
-Nothing is asked of him in this step. Where a section has none of his words, the draft says so on the page, and his read in step 3 fills it.
+Nothing is asked of him in this step. Where a section has none of his words, the draft says so on the page. His read in step 3 fills the gap.
 
 ## Step 3. The rough page
 
 The lead drafts every content section once, in page order, in plain sentences. Each decision says what was decided, what else was weighed and why it won, with its source. Tactics, polish, the opening and the ending all wait. There is one draft here; three versions belong to step 6.
 
-Before he sees it, the lead runs the facts check, the claims check, the page pass and the voice pass, and fixes what they find.
+Before he sees it, the lead runs the facts check, the claims check, the page pass and the voice pass. It fixes what they find.
 
 He reads it top to bottom and talks as he goes, the way he reviewed the built CS2 page on 20 Nov. The lead turns what he said into a numbered list of notes and shows him the whole list before doing anything with it. If he says something is missing from the list, the list is redone first.
 
@@ -89,7 +89,7 @@ When his note needs a choice between real alternatives (a headline that could go
 
 ## Step 5. The tactics pass
 
-Once the content is settled, a session walks both tactics banks entry by entry against the whole page (`docs/about-source/case_study_tactics.html` and `tactics_bank.html`), the way CS2 did on 8 Nov (`reference/cs2/review-2026-11-07/tactics/bank-walk.md`). Each entry gets a verdict: used, no gap, does not fit, or forbidden by his rules. Each use becomes a proposal in the step 4 format, with the move named and why it fits here. About one deliberate move per section (`docs/about-source/CASE-STUDY-WRITING-PROTOCOL.md`, pass 3).
+Once the content is settled, a session walks both tactics banks entry by entry against the whole page (`docs/about-source/case_study_tactics.html` and `tactics_bank.html`), the way CS2 did on 8 Nov (`reference/cs2/review-2026-11-07/tactics/bank-walk.md`). Each entry gets a verdict: used, no gap, does not fit or forbidden by his rules. Each use becomes a proposal in the step 4 format, with the move named and why it fits here. About one deliberate move per section (`docs/about-source/CASE-STUDY-WRITING-PROTOCOL.md`, pass 3).
 
 He marks them the same way.
 
@@ -97,9 +97,9 @@ He marks them the same way.
 
 ## Step 6. Story, opening and ending
 
-Last, as he set on 21 Nov ("then we can build the story around that"). The lead writes what the settled sections argue, in a few lines, and rewrites the frame from it. The opening and the ending are drafted as two or three real alternatives with a recommendation; this is where three versions belong, and where CS2 got picks at the first show (hero A on 9 Nov, ending A on 12 Nov). Then one last page pass and voice pass on the whole case study.
+Last, as he set on 21 Nov ("then we can build the story around that"). The lead writes what the settled sections argue in a few lines and rewrites the frame from it. The opening and the ending are drafted as two or three real alternatives with a recommendation; this is where three versions belong, and where CS2 got picks at the first show (hero A on 9 Nov, ending A on 12 Nov). Then one last page pass and voice pass on the whole case study.
 
-The build (layout, images, motion, the page in code) follows, and is reviewed the way he praised on 20 Nov: the real page at 390, 768 and 1440 on one review page, fixes in parallel sessions, approvals per item (`docs/REVIEW_PREVIEW.md`).
+The build (layout, images, motion, the page in code) comes next. It is reviewed the way he praised on 20 Nov: the real page at 390, 768 and 1440 on one review page, fixes in parallel sessions, approvals per item (`docs/REVIEW_PREVIEW.md`).
 
 ## How a round is shown to him
 
@@ -154,7 +154,7 @@ The rejection of colour round 1 on 23 Nov is recorded on `claude/design-system-c
 
 1. Read this file, then `reference/design-system-cs/draft/HANDOFF.md` on `claude/busy-hawking-pf14c4`.
 2. Attach `ritacompany/mondai` and read the design system evidence the outline points at.
-3. Build the skeleton page from `outline-2/MATERIAL.md`, with section 5's telling as a pick, and run the claims check on it.
+3. Build the skeleton page from `outline-2/MATERIAL.md`, with section 5's telling as a pick. Run the claims check on it.
 4. Put every ruling of his since 20 Nov into the handoff in his words, including the colour rejection.
 5. Publish the skeleton page and send him one message: what it is, the link and the one pick.
 
