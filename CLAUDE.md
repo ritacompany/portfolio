@@ -58,6 +58,8 @@ he is. Mondai product mechanics are background for the case studies and nothing 
   deliberately empty until something is reviewed and approved. Never fill them with guesses.
 - `docs/DECISIONS.md` : durable choices and the reasoning.
 - `.claude/motion-rules.md` and `.claude/motion-patterns.md` : motion rules for live page animation and rendered clips, the scroll patterns and the principles behind them. Skill: `code-motion`. A case study's own motion plan wins where the two differ.
+- `docs/REVIEW_PREVIEW.md` : how he reviews a built page: a published preview of the real page at 390, 768 and 1440,
+  built with `scripts/review-preview/build.mjs`.
 - `NEXT.md` : the current short list of what to do next.
 - `LEDGER.md` : build state for `build/`, decisions, what is open.
 - `layout-decision-board/` : small local tool for working through layout choices.
@@ -89,6 +91,12 @@ them to fit a draft. A hook blocks writes to both, on purpose.
 Three case studies with three separate jobs. CS1 owns the operation. CS2 owns the framework,
 meaning the Growth Journey, weekly scheduling and product AI strategy. CS3 owns the design
 system. Material belonging to another case study gets noted and left alone, never absorbed.
+
+## Finding his Figma
+
+Designs move between his two accounts, so no list of Figma locations is kept (his call, 27 Nov, closing PR #27).
+Every task names the Figma link it works from. If a session cannot open it, it says which file and frame it
+tried and asks him for the current link, and does not report Figma as blocked before trying the link it was given.
 
 ## Who approves
 
