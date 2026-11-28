@@ -20,13 +20,23 @@ are ids in `../NUMBERS.md`; decisions are rows in `../concept/DECISION-INVENTORY
   story, the opening (hero) and the ending are found and written last, around that content. The frame
   below is a working guess until then, not a brief. Decided by: Chadwick, in chat on 21 Nov.
 
+- 28 Nov 2026: CS3 takes the shape of Nayara Marques's page (https://nayaramarques.com/design-system):
+  how the system works for agents leads (the test and the checks), the craft is folded in as
+  evidence, the detailed system tour is left for later. This replaces the 21 Nov split into part
+  one (craft apart from AI) and part two (scaling with AI). Decided by: Chadwick, in chat on 28 Nov,
+  answering yes to that question.
+
 ## Order of work
 
-1. Content sections, in this order unless he picks another: colour; layout and components; proving
-   the checks; the agent test and what the system changed for agents. Each runs the framework CS loop: he names the block
-   and what it needs, three versions per round that differ in structure, his comments, revise.
-2. The story: what the finished sections argue, found from them, then the frame rewritten.
-3. The opening (hero, with the system shown whole) and the ending (still imperfect), last.
+1. The agent test after run (N17), if he agrees to its three scratch pages in the MVP Figma file.
+2. A section plan from the references: for each section, the one or two pages and the move to borrow.
+3. Content blocks, in this order: the agent test (2), proving the checks (3), the system changes with
+   colour and layout as evidence (4), the result (5). Each runs the framework CS loop: he names the
+   block and what it needs, three versions per round that differ in structure, his comments, revise.
+4. The story: what the finished sections argue, found from them, then the frame rewritten.
+5. The opening (hero, with the system shown whole) and the ending (still imperfect), last.
+
+The 21 Nov order (colour first) is superseded by the 28 Nov decision above.
 
 - 23 Nov 2026: the outline reshaped to the content research (`../research/CONTENT.md`): colour
   decisions replace a tokens section; the AI part leads with the failed checks and the agent test;
@@ -44,9 +54,15 @@ are ids in `../NUMBERS.md`; decisions are rows in `../concept/DECISION-INVENTORY
 4. **Stake.** Every screen built off the system lands as rework if the system is wrong; once agents
    build, a wrong system fails with every check green.
 
-## Part one: the system and its craft
+## Sections, in Marques's shape (28 Nov)
 
-### 1. Opening: the system itself (written last)
+How the system works for agents leads: the test, the checks, then the system decisions that let
+agents read it. The craft (colour, layout and components) is folded into section 4 as evidence, each
+decision shown with what agents got right or wrong because of it. The detailed system tour is left
+for later, outside this case study. Section 5 waits on the agent test after run; the before run
+carries section 2 on its own.
+
+### 1. Opening: the system itself and the answer (written last)
 
 - **Job.** Show the system before any story; one line on where it started (Sep 2024, a button, a
   palette, four brand images, two typefaces) and what changed in 2026.
@@ -58,7 +74,44 @@ are ids in `../NUMBERS.md`; decisions are rows in `../concept/DECISION-INVENTORY
 - **Tactic.** t06 answer first, with t17 the nut graf.
 - **Missing.** Whether Mondai frames can be shown publicly (`../GAPS.md` item 15).
 
-### 2. Colour: decided by purpose
+### 2. The agent test: what agents got wrong building from it
+
+- **Job.** The mechanism and the problem, counted: fresh agents rebuild a known screen from the
+  library alone, and the mistakes are traced to the system (names, missing states, rules that lived
+  in his head), not to the agents.
+- **Decisions.** Measure the system by its readers, not its author (N17, before: about 31 mistakes a
+  build, three runs, 22 Oct); the scorer proven on planted mistakes before its counts were used.
+- **Visual.** The settled screen beside an agent's rebuild, mistakes marked (Mondai
+  `design-system-ai/evidence/agent-test/reference-M4.1.png` and `build-run1.png`); the before table
+  by mistake type.
+- **Numbers.** N17 (before), N16 for the scorer.
+- **Tactic.** t01 the deep issue: goal, complication, question.
+
+### 3. Proving the checks: when a pass means right
+
+- **Job.** The AI part carries its weight through tests and failures, not through tooling: skills,
+  MCP and pipeline diagrams are table stakes in 2026 (19 of 21 public systems ship an agent skill;
+  research, Scaling with AI).
+- **Decisions, in rank order.** 20 Sep: checks passed screens that were wrong, and were rebuilt to
+  read the real file; checks count only after catching planted mistakes (N14, N15); the screen
+  critic calibrated on frames he had already judged (N16).
+- **Visual.** The 20 Sep screen with the wrong buttons beside the system's buttons (to capture);
+  the planted mistake catch table.
+- **Tactic.** t29 the wrong turn and the signal missed.
+
+### 4. What the system changed so agents could read it
+
+- **Job.** The craft as the cause. Each system decision is told with what it changed for agents (or
+  people) building from it, so the craft proves the argument instead of sitting beside it.
+- **Agent facing changes.** Code names 0 of 235 to 425 of 431 (N21), buttons that hugged under the
+  plugin, grid values that came from AI. The pipeline as one real diagram with its detours and the
+  overgrowth cut (N28, N29, N18), kept small.
+- **Proof.** N1 to N6 (active days), N12 and N13 (what did not move).
+- **Material.** The two evidence blocks below, kept from the 21 Nov part one, cut to the decisions
+  that have an agent or handoff consequence. Colour round 1 (`../versions/colour.md`) is source
+  material for 4a, not a section to finish on its own.
+
+#### 4a. Colour: decided by purpose (evidence block)
 
 - **Job.** His colour decisions and how he knows they held. Not an explanation of token tiers: the
   raw value to role to screen chain is one labelled visual with no paragraph of its own (research,
@@ -75,7 +128,7 @@ are ids in `../NUMBERS.md`; decisions are rows in `../concept/DECISION-INVENTORY
   Text/Display was read as a size (N17, scoped to layers the agents made).
 - **Tactic.** t24 refute the rejected option (match by value), with t11 precision with its derivation.
 
-### 3. Layout and components
+#### 4b. Layout and components (evidence block)
 
 - **Decisions, in rank order.** A component is decided by interaction, never repetition, with the
   backtrack that forced it (2 and 6 Oct); buttons fill by default at one or two columns, from 236
@@ -88,40 +141,24 @@ are ids in `../NUMBERS.md`; decisions are rows in `../concept/DECISION-INVENTORY
 - **Numbers.** N19 (no after count; do not claim a recount), N20, N22.
 - **Tactic.** t21 name what it cost.
 
-## Part two: scaling it with AI
+### 5. The result: same screen, fresh agents, after the changes
 
-### 4. Proving the checks: when a pass means right
-
-- **Job.** The AI part carries its weight through tests and failures, not through tooling: skills,
-  MCP and pipeline diagrams are table stakes in 2026 (19 of 21 public systems ship an agent skill;
-  research, Scaling with AI).
-- **Decisions, in rank order.** 20 Sep: checks passed screens that were wrong, and were rebuilt to
-  read the real file; checks count only after catching planted mistakes (N14, N15); the screen
-  critic calibrated on frames he had already judged (N16).
-- **Visual.** The 20 Sep screen with the wrong buttons beside the system's buttons (to capture);
-  the planted mistake catch table.
-- **Tactic.** t29 the wrong turn and the signal missed.
-
-### 5. The agent test and what the system changed for agents
-
-- **Decisions.** Fresh agents rebuild a known screen from the library alone (N17, before); what the
-  system changed so agents could read it, told as system decisions: code names 0 of 235 to 425 of 431
-  (N21), buttons that hugged under the plugin, grid values that came from AI. The pipeline as one
-  real diagram with its detours and the overgrowth cut (N28, N29, N18), kept small.
-- **Visual.** The settled screen beside an agent's rebuild, mistakes marked (Mondai
-  `design-system-ai/evidence/agent-test/reference-M4.1.png` and `build-run1.png`); the pipeline
-  diagram, to make.
-- **Proof.** N9 (faults handed off 596 to 0 with its method), N1 to N6 (active days), N12 and N13
-  (what did not move).
-- **Missing.** The agent test's after run: without it this part has a before and no result.
+- **Job.** The two condition table in the Marques style: the same brief and the same saved
+  reference, fresh agents that never saw the checks, before against after (`../research/examples/COMBINED.md`
+  row 4, section 5).
+- **Numbers.** N17 before and after; N9 (faults handed off 596 to 0) as the handoff side.
+- **Missing.** The after run. Its protocol is ready in Mondai (`design-system-ai/evidence/AGENT-TEST-BEFORE.md`
+  item 9, `agent-test/PROMPT.md`): it scores against the saved reference, so the deleted before pages
+  are not needed; it needs three new scratch pages in the MVP Figma file.
 - **Tactic.** t12 before and after.
 
-### 6. Ending: still imperfect (written last)
+### 6. Ending: still imperfect, dated (written last)
 
 - **Items.** Component wiring (N25), the after run, the disputed token audit if still open, the grid
   audit's 27 of 33 (N15).
 - **Visual.** None; a dated list.
 - **Tactic.** t28 the limitations paragraph.
+- **Also.** One dated update line in the Marques style; the system tour named as later work.
 
 ## Scope
 
@@ -131,6 +168,7 @@ system makes possible.
 
 ## Next
 
-1. Confirm the token audit reading (section 2 caution) against the tokens chat's record.
-2. The first content block: colour, round 1, three versions. Capture its visuals.
-3. Section 1's Figma spread waits for the opening, at the end.
+1. The agent test after run, once he agrees to the scratch pages (section 5, Missing).
+2. The section plan from the references (`../research/examples/COMBINED.md` tags each page with a section).
+3. Confirm the token audit reading against the tokens chat's record before N23 is used in 4a.
+4. Section 1's Figma spread waits for the opening, at the end.

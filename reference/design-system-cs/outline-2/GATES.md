@@ -1,11 +1,13 @@
-# Gates: outline 2 material
+# Gates: outline 2 reordered to the 28 Nov frame ruling
 
-21 Nov 2026. Few and real.
+OWNS: reference/design-system-cs/outline-2/**
 
-- [x] G1 Every section of outline 2 (six) has a decision line, a visual line and a tactic line.
-  Evidence: `check.mjs` counts six sections, each with Decisions or Job or Items, Visual and Tactic.
-- [x] G2 Every Mondai path cited exists in the Mondai repo checkout (main, 21 Nov).
-  Evidence: `check.mjs` resolves every Mondai path against `../mondai`.
-- [x] G3 No dash punctuation and no quotes of him or Mondai sources in the file.
-  Evidence: `check.mjs` dash scan; quotes checked by reading (manual).
-- [x] G4 His 21 Nov call is recorded in FRAME.md, HANDOFF.md and this folder.
+Scope: his 28 Nov yes to Marques's shape, logged in his words, and outline 2 reordered to it (agent test and checks first, craft as evidence, tour later), with the handoff updated.
+
+- [x] G1: The ruling is logged, the sections run in the new order, the old part headings are gone and the handoff no longer lists the frame as open; no dashes or Oxford comma pattern in either file (the check fails on the pre ruling versions from git)
+  CHECK: node check-outline.mjs
+  EXPECT: OUTLINE CHECK PASSED
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/outline-2; path=11ae56a5ba0d/16 entries; EXPECT=matched; output-sha256=6f3edf6747ff77d61bfdd18b415a5988f6b78ced35954f878a6fe42f9d16191a; output-bytes=21
+
+- [ ] G2: Branch pushed; no PR watch or schedule set
+  EVIDENCE: pending
