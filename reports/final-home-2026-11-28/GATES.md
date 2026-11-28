@@ -23,8 +23,8 @@ and also counts files not yet committed.
   EXPECT: SITE_UNTOUCHED
   EVIDENCE: SITE_UNTOUCHED
 
-- [ ] G4: branch claude/final-home pushed with a draft PR into main and the lead told with send_message
-  EVIDENCE: pending
+- [x] G4: branch claude/final-home pushed with a draft PR into main and the lead told with send_message
+  EVIDENCE: pushed 71ea0b7; draft PR #61 into main; not subscribed to its activity; lead messaged with send_message on 28 Nov.
 
 Added for this piece:
 
