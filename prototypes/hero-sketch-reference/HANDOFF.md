@@ -6,7 +6,7 @@
 - Plugs are on the top of the box toward the back (option B), spread out evenly.
 - The spring is narrow and hugs the cables.
 - Nothing extra gets added to the tube.
-- Current drawing: `v4-top-annotated.svg` (rendered as `v5-top-annotated.png`), built by `build.py` with STYLE "top".
+- Old drawing: `v4-top-annotated.svg` (rendered as `v5-top-annotated.png`), built by `build.py` with STYLE "top". Superseded by build_v6.py on 25 Nov; it still has the placeholder flowers.
 - Checks: `GATES.md`, run with `check_round.py` and `check_cables.py`. Cable containment must pass on every change.
 
 ## Flowers (picked 18 Nov, not yet in the drawing)
@@ -26,10 +26,21 @@
 - The pipe's parts: three open ends (both leg tops and the bottom left opening), two elbows, one tee where the crossbar meets the right leg, and the straight runs between.
 - His spring idea: a narrow cat toy coil.
 - Round 2 (planter, coral base, secondary connector), sheet https://claude.ai/artifact/FE1Y9pDxdk7MnP7DuM9jEo. Not picked. On 20 Nov he said the sheet was confusing and mixed together. Rebuild it before asking again: two separate sections (planter, then connector), each opening with a crop of the current drawing ringing where the part sits, then one big photo per option with its name and one plain sentence, the pick under the options. No kit images unless they show that exact thing, no four box grids, no prompt words on the sheet (keep those here). Options and picks stay the same. Planter: net pot, molded cup, chrome cup, drilled rubber stopper (pick, its taper is already the planter shape and its holes explain the wires). Connector: clear lever connector (pick), molded splitter boot, screw terminal block. Photos are Wikimedia Commons and Openverse; the scratchpad copies were lost, so download them again.
+- Planter, his call 24 Nov: "a little pot like thing like simple and colored." A plain smooth little pot in a color from the palette, opaque. No slots, no lab parts, nothing black. He rejected the net pot (a black thing in the middle is ugly) and couldn't picture the rubber stopper. Color comes with the palette.
+- Secondary power connector, his yes 24 Nov: a small clear lever connector, a lever for each wire, the thin wires from the pot going in and one cable out to the box. Levers take a palette color.
+- Before each next part, ask what he already pictures. He had a clear picture of the planter (simple little colored pot) and three option sheets missed it. Only build a photo sheet when he has no picture yet.
+- The hero is built from his source pieces on the parts board: Sync Next (pieces/B2C3.jpg: the frosted pipe, the coral in a cup with a yellow collar, the yellow box with sliders, glossy candy cables) and Cable flower (pieces/660C.jpg: clear tubes, thin colored wires, ribbed boots, ribbed hose, zip ties). For every remaining part, crop from these first; look elsewhere only for what they lack. He said so on 24 Nov after an outside photo hunt.
+- Cords sheet, cropped from the two sources: https://claude.ai/artifact/DhGrXEFWU4FokaiQ3wUr5L. His yes 24 Nov: glossy smooth candy cables up the right leg (Sync Next), loose thin colored wires from the pot (Cable flower), chunky collar plugs at the box (Sync Next), ribbed boots at the flower grips (kit 40).
+- Spring, his pick 24 Nov with his own photos (refs/spring-cat-toy-1.webp, refs/spring-cat-toy-2.webp): a cat toy spring. Glossy opaque colored plastic, a thick round strand, open evenly spaced coils, in one color (his photos show single color springs and multicolor ones nested together). Wound narrow around the cables in the right leg.
+- Box and side stub sheet (cropped from the sources): https://claude.ai/artifact/4fnAKC764QW9gV42edjxW9. His pick 24 Nov: the control box, kit part 22 from Cable flower. A solid panel box with small glowing windows, cables plugged into it through colored collars. The stub on its side becomes a fat colored collar joining the pipe. The clear case was the other option; dropped because its busy insides would sit right behind his name text at the bottom.
+- Wire spray, his yes 24 Nov: kit part 76. Small bursts of thin shiny chrome wire sprouting from the coral's forks, hard metal next to the soft sorrel flowers.
+- Noodle puffs, his yes 24 Nov: kit part 9. Small round puffs of tightly curled glossy strands on beaded stems.
+- Coral, his pick 24 Nov: precious coral (Corallium rubrum), the coral used in jewelry. Slim smooth arms branching like a little tree, polished and glossy, no grit. Reference: refs/coral-precious.jpg (Eric A. Lazo-Wasem, CC0, Wikimedia Commons). Its branches are slimmer than the chunky coral in the current drawing, so the detailed sketch should thin them. Color comes with the palette. Options sheet: https://claude.ai/artifact/2Pw6zqi8XMnv4fhEAFLYf2
+- Palette, his starting point 25 Nov (refs/palette-his-25nov.png): five color families, each a light and a dark shade, hexes are a guide not exact. Green #489E54 / #215129, periwinkle #9090F0 / #2D1782, pink #E58598 / red #C12F33, pale yellow #E1EC9B / olive #88982F, violet #C244F4 / #54176D. Not every color everywhere; a couple can be tiny details. His worry: the yellow could overpower. First test on the drawing: refs/palette-test-1.png (periwinkle pipe, pink coral and spring and noodle puffs, violet glowing pot, green box and cables, red connector and plugs, pale yellow flowers). Not settled.
 - Sheets that worked for him: one question per page section, a photo per option, the pick stated once.
 
 ## Next
-- Build the flowers into `build.py` in place of the placeholder circles, then run the checks.
+- The current drawing is `build_v6.py` (v6-structure.svg plus one v6-<palette>-regions.svg per palette). Every color test is drawn from it, never from build.py, and must pass `python3 check_v6.py decisions|cables|spray|spread` (GATES-v6.md) before he sees it. When a part decision changes, change build_v6.py and the decisions check together. Color versions page: https://claude.ai/artifact/4XohZF9HEE9dgRcLmJXa37 (A periwinkle glass is my pick; not picked yet).
 - Still to come after that: flower layout, color distribution and detail.
 
 ## References

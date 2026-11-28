@@ -27,7 +27,7 @@ SECS = [
 ]
 
 FIGS = {  # node: (section, file, x, y, w, h, alt)
- "5812:16512": ("5812:16501", "foundation", 160, 2213, 895.5, 377, "The five Pathways, Discovery, Cognition, Networking, Branding and Opportunity, each with Focus Areas and Action Items below it."),
+ "5812:16512": ("5812:16501", "foundation", 160, 2213, 895.5, 377, "The five Pathways, Discovery, Cognition, Branding, Networking and Opportunity, each with Focus Areas and Action Items below it."),
  "5812:16598": ("5812:16590", "growth-journey", 350, 3137, 1090, 695, "The Growth Journey page in Mondai, showing the whole route with its target, pace and progress."),
  "5812:16775": ("5812:16769", "pathway", 0, 4380, 1167, 692, "A Pathway page in Mondai, with its Focus Areas and Action Items in order."),
  "5812:16790": ("5812:16782", "action-hub", 0, 5650, 1166, 734, "The Action Hub in Mondai: the week's headline, its Action Items and the right rail."),
@@ -35,7 +35,7 @@ FIGS = {  # node: (section, file, x, y, w, h, alt)
  "5812:17089": ("5812:17084", "timeline", 158, 8797, 308, 298, "Weekly capacity and Action Items in Mondai."),
  "5812:17138": ("5812:17129", "calendar-setup", 351, 9619, 1089, 955, "Calendar setup in Mondai: preferred hours and sharpest hours."),
  "5812:17152": ("5812:17143", "schedule-view", 0, 11215, 1440, 686, "The Action Hub as a schedule, with Action Items placed between the person's own events."),
- "5812:20114": ("5812:17143", "schedule-gaps", 154, 12167, 547, 509, "Rescheduling an Action Item into open time in the week."),
+ "5812:20114": ("5812:17143", "schedule-gaps-v2", 154, 12167, 547, 509, "Rescheduling an Action Item into open time in the week."),
  "5812:20260": ("5812:20248", "right-rail", 392, 13217, 466, 428, "The Action Hub's right rail with the Pathway target, the Pathway pace and days ahead of target."),
  "5812:20316": ("5812:20248", "rollover", 350, 14174, 789, 201, "A week ending with an unfinished Action Item that rolls into the next week."),
  "5812:20346": ("5812:20248", "rollover-effect", 390, 14448, 195, 31, ""),
@@ -59,10 +59,10 @@ SEC_H = {"5812:16447": 656, "5812:17084": 1133, "5812:21559": 905}
 
 TEMPLATES = [
  ("week-clean-slate", "Template 1 of 5", "Clean slate", "This one only shows when nothing carried over. A week with an open Action Item gets Rollover instead."),
- ("week-catching-up", "Template 2 of 5", "Catching up", "Finishing every Action Item doesn’t close the gap for a user who is behind, so this screen shows how many days they made up last week and points them to finishing early until they’re back on target."),
- ("week-rollover", "Template 3 of 5", "Rollover", "When a week ends unfinished, the Rollover Action Items wait in the new week under a magenta tag. The screen shows where the pace landed and what carried over, so the plan never changes unseen."),
- ("week-recalibration", "Template 4 of 5", "Recalibration", "Rollover handles one unfinished week. When it keeps happening, the screen suggests a capacity that fits the hours the user has been giving. They can take it, set their own or skip it with a warning."),
- ("week-reset", "Template 5 of 5", "Reset", "After a long absence, the old plan is too far behind to catch up to, so the week rebuilds from today with their progress kept. It has one button, because most users would pick keep my plan just because it’s the default."),
+ ("week-catching-up", "Template 2 of 5", "Catching up", "A user who is behind sees how many days they made up last week and how finishing early closes the rest of the gap."),
+ ("week-rollover", "Template 3 of 5", "Rollover", "Unfinished Action Items wait in the new week under a magenta tag. The screen shows the new pace, so the plan never changes unseen."),
+ ("week-recalibration", "Template 4 of 5", "Recalibration", "After weeks under about half the hours they set, this screen suggests a capacity that fits. They can take it, set their own or skip it."),
+ ("week-reset", "Template 5 of 5", "Reset", "After a long absence, the week rebuilds from today and keeps their progress. It has one button, so keep my plan can’t win by default."),
 ]
 CAROUSEL_TEXT_IDS = {"5812:20702", "5812:20703", "5812:20704"}
 
