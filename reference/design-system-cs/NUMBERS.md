@@ -171,12 +171,15 @@ the waiting days, so they are not used.
 - **Mark:** CONFIRMED
 - **Section:** 5, 6
 
-### N17 Agent usability test, before: about 31 mistakes a build
+### N17 Agent usability test: about 31 mistakes a build before, 35 after (31 without two system or scorer counts)
 - **Measures:** mistakes a fresh agent makes building a known screen from the library alone (wrong token, wrong component, raw value, wrong spacing).
 - **Baseline:** this is the before record (three runs, 22 Oct).
 - **Method:** rows in the three score files: 25, 29 and 38, mean 30.7. The written record regroups rows (24, 30, 40, mean 31.3); both round to 31. The after run has not happened; the test pages were deleted on 23 Oct and the protocol plans the rerun.
 - **Source:** `design-system-ai/evidence/agent-test/score-run1.json` to `score-run3.json`; `design-system-ai/evidence/AGENT-TEST-BEFORE.md` lines 60 to 77 (method and plan), 92 to 96 (totals) and 193 (pages deleted).
-- **Mark:** CONFIRMED (before); no after
+- **After (28 Nov):** three fresh agents, same brief, same saved reference, same scorer and table rules: 36, 32 and 38, mean 35. Left in by the frozen protocol but not the agents' doing: the meta colour moved under them (the reference's #a4aea3 is now Text/Secondary; Text/Meta renders #90968e), 6, 1 and 1 texts, and an icon matching artifact, 3, 0 and 3; without them 27, 31 and 34, mean 31. Library renames (Label/ styles, Date container split) are an explicit checked list in the scorer, re-proven on planted copies; without it the runs score 46 to 50.
+- **After, by defect:** date tile right in 3 of 3 (before 0 of 3); mono label size wrong in 1 of 3 (before 3 of 3); brightest text role still missed every run (6, 6 and 9 texts; before 9, 7 and 8); status icon placed in 0 of 3; Small button in 1 of 3 (same); spacing 11, 13 and 14 (before 5, 10 and 15); both by eye surface checks failed every run (same).
+- **After source:** `design-system-ai/evidence/AGENT-TEST-AFTER.md` (table and defect table), `agent-test/score-after-run1.json` to `run3`, `agent-test/renames-2026-11-28.json`, `agent-test/check-after.mjs`; Mondai PR #466 (draft, not merged on 28 Nov).
+- **Mark:** CONFIRMED (before and after); the reading without the two counts is ESTIMATE (our call on what the agents caused)
 - **Section:** 2, 5
 
 ### N18 One agent built three screens in Figma in 9.7 minutes
@@ -312,7 +315,6 @@ named here.
 
 ## What is not measured yet, and why
 
-- **The agent test after run (N17).** It belongs to the case study evidence chat and runs on the next sprint; the before pages are gone, so the protocol's rebuild of them comes first.
 - **Agent mistakes caught by checks before he saw them, per sprint.** No record counts it. The close out ran before his review in 0 of 14 rounds (Mentor events 9, Studio 5), and hook logs only exist from 4 Nov. The next sprint gives the first per sprint figure if close out and the critic run before each round and the hook log is committed with a sprint row.
 - **Studio working hours (N6).** 8 of its 13 chats were only partly read, so the hours are floors. A full read needs many more transcript pages; worth doing once, then committing to the timing folder.
 - **A recount of the 236 buttons (N19)** and a fresh read of component wiring (N25) after the library publish.

@@ -28,7 +28,7 @@ are ids in `../NUMBERS.md`; decisions are rows in `../concept/DECISION-INVENTORY
 
 ## Order of work
 
-1. The agent test after run (N17), if he agrees to its three scratch pages in the MVP Figma file.
+1. The agent test after run (N17): done 28 Nov, mean 35 against 31 (Mondai PR #466).
 2. A section plan from the references: for each section, the one or two pages and the move to borrow.
 3. Content blocks, in this order: the agent test (2), proving the checks (3), the system changes with
    colour and layout as evidence (4), the result (5). Each runs the framework CS loop: he names the
@@ -59,8 +59,8 @@ The 21 Nov order (colour first) is superseded by the 28 Nov decision above.
 How the system works for agents leads: the test, the checks, then the system decisions that let
 agents read it. The craft (colour, layout and components) is folded into section 4 as evidence, each
 decision shown with what agents got right or wrong because of it. The detailed system tour is left
-for later, outside this case study. Section 5 waits on the agent test after run; the before run
-carries section 2 on its own.
+for later, outside this case study. The after run is in (28 Nov): no lower total, so section 5
+turns on the per defect trace.
 
 ### 1. Opening: the system itself and the answer (written last)
 
@@ -147,9 +147,10 @@ carries section 2 on its own.
   reference, fresh agents that never saw the checks, before against after (`../research/examples/COMBINED.md`
   row 4, section 5).
 - **Numbers.** N17 before and after; N9 (faults handed off 596 to 0) as the handoff side.
-- **Missing.** The after run. Its protocol is ready in Mondai (`design-system-ai/evidence/AGENT-TEST-BEFORE.md`
-  item 9, `agent-test/PROMPT.md`): it scores against the saved reference, so the deleted before pages
-  are not needed; it needs three new scratch pages in the MVP Figma file.
+- **Result (28 Nov, N17).** Not fewer mistakes: mean 35 against 31, or 31 against 31 without two
+  counts the agents did not cause. The total did not move; which mistakes agents make did (date tile 0
+  of 3 to 3 of 3, mono label sizes 3 of 3 to 1 of 3; the brightest text role still missed every run).
+  The section's claim has to be the per defect trace, not a lower total. How to tell it is his call.
 - **Tactic.** t12 before and after.
 
 ### 6. Ending: still imperfect, dated (written last)
@@ -168,7 +169,7 @@ system makes possible.
 
 ## Next
 
-1. The agent test after run, once he agrees to the scratch pages (section 5, Missing).
+1. His call on how section 5 tells an after run with no lower total.
 2. The section plan from the references (`../research/examples/COMBINED.md` tags each page with a section).
 3. Confirm the token audit reading against the tokens chat's record before N23 is used in 4a.
 4. Section 1's Figma spread waits for the opening, at the end.

@@ -35,15 +35,15 @@ this first. Nothing here quotes Mondai sources (public repo).
 
 ## Open, his call
 
-- Whether the agent test after run may add three scratch pages ("Agent test" pages) to the MVP
-  Figma file, as the before run did. The protocol is ready in Mondai and scores against the saved
-  reference, so the deleted before pages are not needed.
+- How section 5 tells the after run. It ran 28 Nov on his yes to the scratch pages: mean 35 mistakes a
+  build against 31 before, 31 against 31 without two counts the agents did not cause (N17 in
+  `../NUMBERS.md`; Mondai `design-system-ai/evidence/AGENT-TEST-AFTER.md`, draft PR #466). The total
+  did not drop; specific defects did (date tile, mono label sizes) and one held in every run (the
+  brightest text role).
 
 ## Next action
 
-1. The agent test after run (N17), once he agrees to the scratch pages: three fresh agents, the brief
-   in Mondai `design-system-ai/evidence/agent-test/PROMPT.md` word for word, scored with `compare.mjs`
-   against the saved reference (`AGENT-TEST-BEFORE.md` item 9).
+1. His ruling on section 5 (open call above).
 2. A section plan from the references, per section of the reordered outline.
 3. Content blocks in the new order: the agent test, proving the checks, the system changes with
    colour and layout as evidence, the result.
