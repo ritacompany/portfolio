@@ -197,6 +197,8 @@ says which.
 - What is wrong: text at 514.2 into the footer; his frames put it at 512.2 (home `I6364:29051;4889:13132` at 3061.7 with
   the footer top at 2549.5; Haven and framework frames the same).
 - What it should be: 2 px higher, on every page (it is the shared footer).
+- Source: frames "hero" `6364:28896`, "haven cs" `6464:56906` and "framework cs" `6464:58063`, footer bottom row texts
+  (home `I6364:29051;4889:13132`, Haven `I6464:57902;4978:14938`, framework `I6464:63214;4978:14938`).
 - Fix: in `components.css`, the space above the bottom row at desktop. Not visible by eye.
 - Picture: `img/F11-footer-bottom-row-1440-before.png`.
 
