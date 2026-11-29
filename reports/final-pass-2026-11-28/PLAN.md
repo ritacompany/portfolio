@@ -70,3 +70,4 @@ Append only, newest last.
 - 29 Nov: Haven audit returned (PR #62, 12 findings, 5 need his call). Lead reverified: four checks green, site/ untouched; pictures 01 and 11 match the text. Sent back for after mocks on the his call items and to drop the Figma edit from 8.
 - 29 Nov: motion audit returned (PR #63, 7 findings, 3 need his call, tuner site/dev/final-motion/flow-timing/ loads the shared edit panel). Lead reverified: four checks green (site 22 with the tuner), site/ untouched, motion-check log PASS; flow 150 px/s strip and cursor mock match the text. Its 390 end bar note duplicates home F05; the board merges them.
 - 29 Nov: framework F12 (phone body margin) returned, added to the board's margin item. Waiting on the motion tuner fix before publishing.
+- 29 Nov: board published (21 items, db empty and readable), tuner published from claude/final-motion 0fba746. Waiting on his answers.
