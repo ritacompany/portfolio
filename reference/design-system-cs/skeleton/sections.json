@@ -1,0 +1,318 @@
+{
+ "sections": [
+  {
+   "id": "s1",
+   "n": "1",
+   "name": "Opening: the system itself and the answer",
+   "when": "Written last, at step 6",
+   "job": "Show the system before any story, with one line on where it started (a button, a palette, four brand images and two typefaces) and what changed since.",
+   "decisions": [
+    "Shown whole first: colour roles, type, buttons and inputs, then one real product screen built from them.",
+    "One before and after pair at most here, chosen at the sentences step: N22 or N21 for a library agents can read, or N9 for faults handed off."
+   ],
+   "evidence": [
+    [
+     "N21",
+     "Variables with a code name: 0 of 235 to 425 of 431"
+    ],
+    [
+     "N22",
+     "Components with a description: 4 of 94 to 105 of 106"
+    ],
+    [
+     "N9",
+     "Known faults left in handed off screens: 596, then 97, then 0, then 0"
+    ],
+    [
+     "Start",
+     "Your answer of 21 Oct on what you were handed (ANSWERS.md item 4)"
+    ]
+   ],
+   "visual": "A spread of the library from the published Figma file beside one real product screen. Nothing in either repo shows the system whole yet, so this is captured at the build.",
+   "borrow": [
+    "Tina Singh, when improving the system mattered more than adding AI",
+    "https://www.designsystemscollective.com/when-improving-the-system-mattered-more-than-adding-ai-6c1195a59201",
+    "The system had to get better before AI added anything. That is the argument this opening states."
+   ],
+   "notes": [
+    "Corrected: the outline listed which Figma frames can be shown as missing. You answered it on 21 Oct (ANSWERS.md item 15): nothing is kept or hidden, so any frame can be shown."
+   ],
+   "pick": "yes"
+  },
+  {
+   "id": "s2",
+   "n": "2",
+   "name": "The agent test: what agents got wrong building from it",
+   "when": "First content section to draft",
+   "job": "The mechanism and the problem, counted: fresh agents rebuild a known screen from the library alone, and each mistake is traced to the system (names, missing states, rules that lived in your head), not to the agents.",
+   "decisions": [
+    "Measure the system by its readers, not its author: the before run, three builds on 22 Oct, about 31 mistakes a build.",
+    "The scorer was proven on planted mistakes before its counts were used."
+   ],
+   "evidence": [
+    [
+     "N17",
+     "Before: 24, 30 and 40 mistakes a build, mean 31, three runs on 22 Oct"
+    ],
+    [
+     "Scorer",
+     "Proven on a planted copy before its counts were used (22 Oct), proven again with the library renames on 28 Nov"
+    ],
+    [
+     "Files",
+     "Mondai design-system-ai/evidence/AGENT-TEST-BEFORE.md and agent-test/"
+    ]
+   ],
+   "visual": "The settled screen beside one agent's rebuild with the mistakes marked (Mondai agent-test/reference-M4.1.png and build-run1.png), and the before table by mistake type.",
+   "borrow": [
+    "Melina Kukkasela, four feedback loops for an AI native design system",
+    "https://www.designsystemscollective.com/four-feedback-loops-for-an-ai-native-design-system-5868751261a2",
+    "The first test is told as the thing that found faults in the system itself, which then led to fixes."
+   ],
+   "notes": [
+    "Corrected: the outline cited N16 for the scorer. N16 is the screen critic, which belongs to section 3. The scorer's proof is in the agent test record itself."
+   ],
+   "pick": "yes"
+  },
+  {
+   "id": "s3",
+   "n": "3",
+   "name": "Proving the checks: when a pass means right",
+   "when": "Second content section to draft",
+   "job": "The AI part earns its place through tests and failures rather than tooling, because skills, MCP and pipeline diagrams are table stakes now: 19 of 21 public systems ship an agent skill (the public census in the content research).",
+   "decisions": [
+    "20 Sep: checks passed screens that were wrong, so they were rebuilt to read the real file.",
+    "A check counts only after it catches planted mistakes.",
+    "The screen critic calibrated on frames you had already judged."
+   ],
+   "evidence": [
+    [
+     "N14",
+     "Checks proven on planted mistakes: 10 ledger rows to 74"
+    ],
+    [
+     "N15",
+     "Label check 5 of 6 then 6 of 6; grid audit 27 of 33"
+    ],
+    [
+     "N16",
+     "Screen critic false alarms 10 of 10 to 6 of 10; catches 10 of 10 to 8 of 10"
+    ]
+   ],
+   "visual": "The 20 Sep screen with the wrong buttons beside the system's buttons (to capture), and the planted mistake catch table.",
+   "borrow": [
+    "Tina Singh, if a machine builds your design system",
+    "https://www.designsystemscollective.com/if-a-machine-builds-your-design-system-here-is-what-quietly-breaks-0010f28d72c8",
+    "Planted mistakes decide whether a pass counts, reported with the false alarms: the same rule as your checks."
+   ],
+   "notes": [],
+   "pick": "yes"
+  },
+  {
+   "id": "s4",
+   "n": "4",
+   "name": "What the system changed so agents could read it",
+   "when": "Third content section to draft",
+   "job": "Shows the craft as the cause: each system decision is told with what it changed for the agents or people building from it, so the craft proves the argument instead of sitting beside it.",
+   "decisions": [
+    "Agent facing changes: code names on variables, buttons that hugged under the plugin, grid values that came from AI.",
+    "The pipeline as one real diagram with its detours and the overgrowth cut, kept small.",
+    "4a Colour, decided by purpose: one token per job from a usage audit of every colour; the 11 sheets ruled by purpose, never by shared value; an icon one step darker than its text; roles only in the pickers and three roles renamed for what they paint; gold is not part of the system; dark only, as a one line scope cut.",
+    "4b Layout and components: a component is decided by interaction, never repetition, with the backtrack that forced it; buttons fill by default at one or two columns, from 236 buttons in 33 widths; spacing judged on eight real screens, then roles with the ladder gaps filled; inputs on one outline ladder with no filled state; one 12 column grid as one line and one labelled screen; documentation as one number."
+   ],
+   "evidence": [
+    [
+     "N21",
+     "Variables with a code name: 0 of 235 to 425 of 431"
+    ],
+    [
+     "N28, N29, N18",
+     "Thirteen page agents at once (3 clean); the overgrowth (31 files in a day); one agent built three screens in 9.7 minutes"
+    ],
+    [
+     "N1 to N6",
+     "Active days per feature and screens per active day"
+    ],
+    [
+     "N12, N13",
+     "What did not move: your review rounds and repeated comments"
+    ],
+    [
+     "N30, N31, N32, N24",
+     "Colour: the usage audit, the 11 sheets applied, the picker, text styles bound to size"
+    ],
+    [
+     "N19, N20, N22",
+     "Buttons (no after count, so no recount is claimed), spacing links, component descriptions"
+    ],
+    [
+     "Proof line",
+     "In the agent test every colour agents placed sat on a published role, while Text/Display was read as a size (N17, scoped to layers the agents made)"
+    ]
+   ],
+   "visual": "Two or three of the 11 colour sheets with your ruling as the caption; one labelled chain from raw value to role to screen; the button audit spread beside the rule; spacing before and after previews; one input image; the grid on a real screen.",
+   "borrow": [
+    "Klai, agent ready design system",
+    "https://getklai.com/blog/agent-ready-design-system",
+    "The four levels a rule can live at (impossible, caught, generated, stated) as the shape of the section."
+   ],
+   "notes": [
+    "Colour: on 23 Nov you asked why the case study had a colour section at all. On 28 Nov you said yes to the craft folded in as evidence, so colour sits here as 4a, never as a section of its own. Mark change or cut if 4a should go.",
+    "Corrected: the rule that pressed is one step lighter than hover was undone on 28 Oct, so it is off this list.",
+    "N23, the token audit, stays out until its reading is confirmed against the tokens chat's record.",
+    "More borrowed moves: Julia Gale for 4a, the colour decision told with the generated palette she rejected (juliagale.com/baseline.html). Andriy Yurchenko for 4b, counting every button before changing anything (ayurchenko.xyz)."
+   ],
+   "pick": "yes"
+  },
+  {
+   "id": "s5",
+   "n": "5",
+   "name": "The result: same screen, fresh agents, after the changes",
+   "when": "Fourth content section to draft",
+   "job": "The two condition table in the Marques style: the same brief and the same saved reference, fresh agents that never saw the checks, before against after.",
+   "decisions": [
+    "The after run is in (28 Nov): no lower total. Mean 35 against 31, or 31 against 31 without two counts the agents did not cause.",
+    "How the section tells that is the pick below."
+   ],
+   "evidence": [
+    [
+     "N17 before",
+     "24, 30 and 40, mean 31 (22 Oct)"
+    ],
+    [
+     "N17 after",
+     "36, 32 and 38, mean 35 (28 Nov); 27, 31 and 34, mean 31, without the moved meta colour and the icon matching artifact (that reading is an estimate: our call on what the agents caused)"
+    ],
+    [
+     "N9",
+     "Known faults left in handed off screens, 596 to 0, as the handoff side"
+    ],
+    [
+     "Files",
+     "Mondai design-system-ai/evidence/AGENT-TEST-AFTER.md, draft PR 466"
+    ]
+   ],
+   "visual": "The table the pick below chooses.",
+   "borrow": [
+    "Nayara Marques, design system",
+    "https://nayaramarques.com/design-system",
+    "The two condition table and a dated update line. PJ Onori adds the after run reported beside the before for the same task."
+   ],
+   "notes": [],
+   "pick": "yes",
+   "hasPick": true
+  },
+  {
+   "id": "s6",
+   "n": "6",
+   "name": "Ending: still imperfect, dated",
+   "when": "Written last, at step 6",
+   "job": "A dated list of what is still not right, with the detailed system tour named as later work.",
+   "decisions": [
+    "Items: component wiring, what the after run did not fix, the token audit if still open, the grid audit at 27 of 33.",
+    "One dated update line in the Marques style."
+   ],
+   "evidence": [
+    [
+     "N25",
+     "Component wiring, as of 19 Oct: gaps bound 0.7% to 6.7%, paddings 0.3% to 1.9%, colour on roles 69.0%"
+    ],
+    [
+     "N17",
+     "The brightest text role missed in every run, before and after"
+    ],
+    [
+     "N15",
+     "Grid audit 27 of 33"
+    ]
+   ],
+   "visual": "None: a dated list.",
+   "borrow": [
+    "Adam Hickey, agent review",
+    "https://adamhickey.com/lab/agent-review.html",
+    "A status tag on every item (working, simulated, hypothesis, still open). Christoph Hellmuth adds stating plainly what was not measured again and why."
+   ],
+   "notes": [],
+   "pick": "yes"
+  }
+ ],
+ "pick": {
+  "id": "p5",
+  "question": "How should section 5 tell an after run whose total did not drop?",
+  "context": "The changes moved which mistakes agents make, not how many. Two defects now land right, two got worse and four held. Every option shows all of them; they differ in what leads.",
+  "options": [
+   {
+    "v": "a",
+    "label": "Lead with the defects",
+    "rec": true,
+    "what": "One table, one row per defect from the before run, before against after, worse rows kept. The total sits as the last row with the plain line that it did not move.",
+    "why": "This is what the case study argues: a change to the system changes what agents do. The date tile now lands in its right state and mono label mistakes fell from 11 texts to 4; the brightest text role and the status icon show where it did not, which feeds the ending. The total stays in view, so nothing is hidden.",
+    "risk": "It reads as a mixed result. That is the true result, and the ending picks up what did not move."
+   },
+   {
+    "v": "b",
+    "label": "Lead with the total",
+    "what": "The Marques two condition table first: 31 before, 35 after, 31 without the two counts. The defect rows follow under it.",
+    "why": "The plainest read at a glance, and the closest to the Marques page you liked.",
+    "risk": "Its first read is a test that failed, and the 31 without the two counts is our own reading, so it needs a paragraph to defend before the defects get a line."
+   },
+   {
+    "v": "c",
+    "label": "Move it to the ending",
+    "what": "Section 5 is cut. The after run becomes one dated line in the ending, as a result still to prove, and the case study closes on the checks.",
+    "why": "The shortest version, with no mixed table to explain.",
+    "risk": "Loses the only before and after on agents, which most of the references that pass carry (Marques, Kukkasela, Onori, Yurchenko)."
+   }
+  ]
+ },
+ "defects": [
+  [
+   "Date tile in its upcoming state",
+   "0 of 3 runs right",
+   "3 of 3 (its label still grey, should be green)",
+   "better"
+  ],
+  [
+   "Mono label sizes",
+   "wrong on 4, 4 and 3 texts",
+   "0, 0 and 4 (11 texts down to 4)",
+   "better"
+  ],
+  [
+   "Brightest text role",
+   "missed on 9, 7 and 8 texts",
+   "6, 6 and 9",
+   "held"
+  ],
+  [
+   "Small button for the 44 tall button",
+   "1 of 3 runs",
+   "1 of 3",
+   "held"
+  ],
+  [
+   "Status icon",
+   "placed in 2 of 3, wrong look",
+   "placed in 0 of 3",
+   "worse"
+  ],
+  [
+   "Spacing guessed",
+   "5, 10 and 15",
+   "11, 13 and 14 (2 to 4 rows a run from the new mentor sidebar)",
+   "worse"
+  ],
+  [
+   "Surfaces by eye",
+   "failed every run",
+   "failed every run",
+   "held"
+  ],
+  [
+   "Avatar photos",
+   "blank every run",
+   "blank every run",
+   "held"
+  ]
+ ]
+}

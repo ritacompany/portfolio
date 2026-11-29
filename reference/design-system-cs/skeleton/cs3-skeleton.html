@@ -1,0 +1,253 @@
+<title>CS3 skeleton</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>/* Review board: dark quiet chrome, one section at a time, list on the left that collapses and resizes. */
+:root{--bg:#0b0c0c;--panel:#141616;--panel2:#1b1e1e;--line:#2e3333;--fg:#ececea;--muted:#a3aaa7;--accent:#d7dcd9;--good:#8fc7a2;--warn:#e0b070;--bad:#e58f86;
+--sans:"Heebo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--navw:280px;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="light"]{color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:400 16px/1.55 var(--sans);margin:0}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--panel)}
+.mono{font:500 12px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+button{font:500 14px/1 var(--sans);color:var(--fg);background:var(--panel2);border:1px solid var(--line);border-radius:0;padding:10px 14px;cursor:pointer}
+button:hover{background:#262a2a}button:active{background:#303535}
+button:focus-visible,textarea:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+a{color:var(--fg);text-decoration:underline;text-underline-offset:3px}a:hover{color:var(--accent)}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:16px;align-items:center;flex-wrap:wrap;background:var(--panel);border-bottom:1px solid var(--line);padding-block:12px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.top h1{font:600 18px/1.2 var(--sans);margin:0}.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.tt{flex:1;min-width:0}.status{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+#finish{border-color:var(--accent)}#finish[data-done="1"]{background:#22302a;border-color:var(--good)}
+.shell{display:flex;min-height:calc(100vh - 70px)}
+nav{position:relative;flex:0 0 var(--navw);width:var(--navw);background:var(--panel);border-right:1px solid var(--line);padding:16px 12px}
+nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+nav li button{width:100%;text-align:left;display:flex;gap:10px;align-items:center;background:transparent;border-color:transparent;line-height:1.3;padding:10px}
+nav li button:hover{background:var(--panel2)}nav li button[aria-current="true"]{background:var(--panel2);border-color:var(--line)}
+.dot{flex:0 0 10px;height:10px;border:1px solid var(--muted)}
+.dot.yes{background:var(--good);border-color:var(--good)}.dot.change{background:var(--warn);border-color:var(--warn)}.dot.cut{background:var(--bad);border-color:var(--bad)}.dot.picked{background:var(--accent);border-color:var(--accent)}
+.navnote{color:var(--muted);font-size:13px;margin:20px 6px 0}
+.drag{position:absolute;top:0;right:-4px;width:8px;height:100%;cursor:col-resize}
+body.collapsed nav{display:none}
+main{flex:1;min-width:0;padding-block:28px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.view{max-width:1080px;margin:0 auto}
+.meta{display:flex;gap:16px;flex-wrap:wrap}.when{color:var(--fg)}
+h2{font:600 clamp(24px,3vw,32px)/1.2 var(--sans);margin:10px 0 12px;text-wrap:balance}
+h3{font:500 13px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+.job{font-size:19px;line-height:1.5;max-width:68ch;margin:0 0 24px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.cell{background:var(--panel);padding:18px;min-width:0}.cell.wide{grid-column:1/-1}.cell p{margin:0 0 8px}
+.cell ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:8px}
+.flag{background:#1a1712}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
+thead th{font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.ev th{font:500 13px/1.4 var(--mono);color:var(--fg);white-space:nowrap;width:1%}
+tr.tot td{font-weight:600;border-top:1px solid var(--muted)}
+.big td:last-child{font:600 20px/1 var(--mono)}
+.st{font:500 11px/1 var(--mono);text-transform:uppercase;letter-spacing:.05em;padding:4px 6px;border:1px solid}
+.st.better{color:var(--good)}.st.worse{color:var(--bad)}.st.held{color:var(--muted)}
+.answer{margin-top:24px;padding:18px;border:1px solid var(--line);background:var(--panel)}
+.tog{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tog button{min-width:110px;display:flex;flex-direction:column;align-items:flex-start;gap:6px}
+.tog button[aria-pressed="true"][data-v="yes"]{background:#1f2e25;border-color:var(--good)}
+.tog button[aria-pressed="true"][data-v="change"]{background:#302719;border-color:var(--warn)}
+.tog button[aria-pressed="true"][data-v="cut"]{background:#311f1d;border-color:var(--bad)}
+.mp{font:500 11px/1 var(--mono);text-transform:uppercase;color:var(--muted)}
+.lab{display:block;font:500 12px/1.3 var(--mono);text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:6px}
+textarea{width:100%;background:var(--bg);color:var(--fg);border:1px solid var(--line);border-radius:0;padding:10px;font:400 15px/1.5 var(--sans);resize:vertical}
+.saved{display:block;margin-top:6px;font:400 12px/1.3 var(--mono);color:var(--muted);min-height:1em}
+.jump{margin:20px 0 0;color:var(--muted)}.link{background:none;border:0;padding:0;text-decoration:underline;color:var(--fg)}
+.opts{display:grid;gap:16px}
+.opt{border:1px solid var(--line);background:var(--panel);padding:18px;min-width:0}
+.opt[data-on="1"]{border-color:var(--accent);background:#191c1c}
+.ohead{display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}.ohead h3{font:600 20px/1.2 var(--sans);text-transform:none;letter-spacing:0;color:var(--fg);margin:0}
+.rec{font:500 11px/1 var(--mono);text-transform:uppercase;padding:4px 6px;border:1px solid var(--accent);color:var(--accent)}
+.render{border:1px solid var(--line);background:var(--bg);padding:12px;margin:12px 0}.cap{margin:0 0 8px}
+.small{font-size:13px;color:var(--muted);margin:8px 0 0}
+.endlist ul{margin:6px 0 0;padding-left:18px}
+.choose[aria-pressed="true"]{background:#2a2f2f;border-color:var(--accent)}
+.other{margin-bottom:10px}
+.pager{max-width:1080px;margin:28px auto 0;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.keys{max-width:1080px;margin:10px auto 0;text-align:center}
+@media (max-width:820px){
+ .grid{grid-template-columns:minmax(0,1fr)}
+ .shell{display:block}
+ nav{width:auto;border-right:0;border-bottom:1px solid var(--line)}
+ nav ul{flex-direction:row;overflow-x:auto}
+ nav li button{white-space:nowrap}
+ .drag,.navnote{display:none}
+ .keys{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header class="top"><button type="button" id="side" class="iconbtn" aria-expanded="true" aria-controls="nav" title="Hide or show the section list">Sections</button>
+<div class="tt"><h1>CS3 skeleton</h1><p class="sub">Design system case study, step 1. Mark every section, then make the one pick.</p></div>
+<div class="status"><span id="count" class="mono"></span><span id="saveState" class="mono">Connecting</span><button type="button" id="finish">Send to Claude</button></div></header>
+<div class="shell"><nav id="nav" aria-label="Sections"><ul><li><button type="button" data-go="s1" id="nav-s1"><span class="dot"></span><span class="nl">1. Opening</span></button></li><li><button type="button" data-go="s2" id="nav-s2"><span class="dot"></span><span class="nl">2. The agent test</span></button></li><li><button type="button" data-go="s3" id="nav-s3"><span class="dot"></span><span class="nl">3. Proving the checks</span></button></li><li><button type="button" data-go="s4" id="nav-s4"><span class="dot"></span><span class="nl">4. What the system changed so agents could read it</span></button></li><li><button type="button" data-go="s5" id="nav-s5"><span class="dot"></span><span class="nl">5. The result</span></button></li><li><button type="button" data-go="s6" id="nav-s6"><span class="dot"></span><span class="nl">6. Ending</span></button></li><li><button type="button" data-go="p5" id="nav-p5"><span class="dot"></span><span class="nl">The pick: section 5</span></button></li></ul><div class="drag" id="drag" title="Drag to resize"></div>
+<p class="navnote">Checks run before this page: facts against the Mondai evidence and an independent claim check. What they changed is in each section's corrected box.</p></nav>
+<main id="main"><article class="view" id="s1" hidden><div class="meta"><span class="mono">Section 1 of 6</span><span class="mono when">Written last, at step 6</span></div>
+<h2>Opening: the system itself and the answer</h2>
+<p class="job">Show the system before any story, with one line on where it started (a button, a palette, four brand images and two typefaces) and what changed since.</p>
+<div class="grid">
+<section class="cell"><h3>Decisions it carries</h3><ul><li>Shown whole first: colour roles, type, buttons and inputs, then one real product screen built from them.</li><li>One before and after pair at most here, chosen at the sentences step: N22 or N21 for a library agents can read, or N9 for faults handed off.</li></ul></section>
+<section class="cell"><h3>Evidence</h3><div class="tw"><table class="ev"><tbody><tr><th>N21</th><td>Variables with a code name: 0 of 235 to 425 of 431</td></tr><tr><th>N22</th><td>Components with a description: 4 of 94 to 105 of 106</td></tr><tr><th>N9</th><td>Known faults left in handed off screens: 596, then 97, then 0, then 0</td></tr><tr><th>Start</th><td>Your answer of 21 Oct on what you were handed (ANSWERS.md item 4)</td></tr></tbody></table></div></section>
+<section class="cell"><h3>Visual it needs</h3><p>A spread of the library from the published Figma file beside one real product screen. Nothing in either repo shows the system whole yet, so this is captured at the build.</p></section>
+<section class="cell"><h3>Move to borrow</h3><p><a href="https://www.designsystemscollective.com/when-improving-the-system-mattered-more-than-adding-ai-6c1195a59201" target="_blank" rel="noopener">Tina Singh, when improving the system mattered more than adding AI</a></p><p>The system had to get better before AI added anything. That is the argument this opening states.</p></section>
+<section class="cell wide flag"><h3>Corrected or open</h3><ul><li>Corrected: the outline listed which Figma frames can be shown as missing. You answered it on 21 Oct (ANSWERS.md item 15): nothing is kept or hidden, so any frame can be shown.</li></ul></section>
+</div><div class="answer" data-item="s1"><h3>Your mark</h3><div class="tog" role="group" aria-label="Mark this section"><button type="button" data-v="yes" aria-pressed="false" class=mine>Yes<span class=mp>my pick</span></button><button type="button" data-v="change" aria-pressed="false">Change</button><button type="button" data-v="cut" aria-pressed="false">Cut</button></div><label class="lab" for="n-s1">Your note</label><textarea class="note" id="n-s1" rows="3" placeholder="Say what to change, or anything else. Saves as you type."></textarea><span class="saved" aria-live="polite"></span></div></article><article class="view" id="s2" hidden><div class="meta"><span class="mono">Section 2 of 6</span><span class="mono when">First content section to draft</span></div>
+<h2>The agent test: what agents got wrong building from it</h2>
+<p class="job">The mechanism and the problem, counted: fresh agents rebuild a known screen from the library alone, and each mistake is traced to the system (names, missing states, rules that lived in your head), not to the agents.</p>
+<div class="grid">
+<section class="cell"><h3>Decisions it carries</h3><ul><li>Measure the system by its readers, not its author: the before run, three builds on 22 Oct, about 31 mistakes a build.</li><li>The scorer was proven on planted mistakes before its counts were used.</li></ul></section>
+<section class="cell"><h3>Evidence</h3><div class="tw"><table class="ev"><tbody><tr><th>N17</th><td>Before: 24, 30 and 40 mistakes a build, mean 31, three runs on 22 Oct</td></tr><tr><th>Scorer</th><td>Proven on a planted copy before its counts were used (22 Oct), proven again with the library renames on 28 Nov</td></tr><tr><th>Files</th><td>Mondai design-system-ai/evidence/AGENT-TEST-BEFORE.md and agent-test/</td></tr></tbody></table></div></section>
+<section class="cell"><h3>Visual it needs</h3><p>The settled screen beside one agent&#x27;s rebuild with the mistakes marked (Mondai agent-test/reference-M4.1.png and build-run1.png), and the before table by mistake type.</p></section>
+<section class="cell"><h3>Move to borrow</h3><p><a href="https://www.designsystemscollective.com/four-feedback-loops-for-an-ai-native-design-system-5868751261a2" target="_blank" rel="noopener">Melina Kukkasela, four feedback loops for an AI native design system</a></p><p>The first test is told as the thing that found faults in the system itself, which then led to fixes.</p></section>
+<section class="cell wide flag"><h3>Corrected or open</h3><ul><li>Corrected: the outline cited N16 for the scorer. N16 is the screen critic, which belongs to section 3. The scorer&#x27;s proof is in the agent test record itself.</li></ul></section>
+</div><div class="answer" data-item="s2"><h3>Your mark</h3><div class="tog" role="group" aria-label="Mark this section"><button type="button" data-v="yes" aria-pressed="false" class=mine>Yes<span class=mp>my pick</span></button><button type="button" data-v="change" aria-pressed="false">Change</button><button type="button" data-v="cut" aria-pressed="false">Cut</button></div><label class="lab" for="n-s2">Your note</label><textarea class="note" id="n-s2" rows="3" placeholder="Say what to change, or anything else. Saves as you type."></textarea><span class="saved" aria-live="polite"></span></div></article><article class="view" id="s3" hidden><div class="meta"><span class="mono">Section 3 of 6</span><span class="mono when">Second content section to draft</span></div>
+<h2>Proving the checks: when a pass means right</h2>
+<p class="job">The AI part earns its place through tests and failures rather than tooling, because skills, MCP and pipeline diagrams are table stakes now: 19 of 21 public systems ship an agent skill (the public census in the content research).</p>
+<div class="grid">
+<section class="cell"><h3>Decisions it carries</h3><ul><li>20 Sep: checks passed screens that were wrong, so they were rebuilt to read the real file.</li><li>A check counts only after it catches planted mistakes.</li><li>The screen critic calibrated on frames you had already judged.</li></ul></section>
+<section class="cell"><h3>Evidence</h3><div class="tw"><table class="ev"><tbody><tr><th>N14</th><td>Checks proven on planted mistakes: 10 ledger rows to 74</td></tr><tr><th>N15</th><td>Label check 5 of 6 then 6 of 6; grid audit 27 of 33</td></tr><tr><th>N16</th><td>Screen critic false alarms 10 of 10 to 6 of 10; catches 10 of 10 to 8 of 10</td></tr></tbody></table></div></section>
+<section class="cell"><h3>Visual it needs</h3><p>The 20 Sep screen with the wrong buttons beside the system&#x27;s buttons (to capture), and the planted mistake catch table.</p></section>
+<section class="cell"><h3>Move to borrow</h3><p><a href="https://www.designsystemscollective.com/if-a-machine-builds-your-design-system-here-is-what-quietly-breaks-0010f28d72c8" target="_blank" rel="noopener">Tina Singh, if a machine builds your design system</a></p><p>Planted mistakes decide whether a pass counts, reported with the false alarms: the same rule as your checks.</p></section>
+
+</div><div class="answer" data-item="s3"><h3>Your mark</h3><div class="tog" role="group" aria-label="Mark this section"><button type="button" data-v="yes" aria-pressed="false" class=mine>Yes<span class=mp>my pick</span></button><button type="button" data-v="change" aria-pressed="false">Change</button><button type="button" data-v="cut" aria-pressed="false">Cut</button></div><label class="lab" for="n-s3">Your note</label><textarea class="note" id="n-s3" rows="3" placeholder="Say what to change, or anything else. Saves as you type."></textarea><span class="saved" aria-live="polite"></span></div></article><article class="view" id="s4" hidden><div class="meta"><span class="mono">Section 4 of 6</span><span class="mono when">Third content section to draft</span></div>
+<h2>What the system changed so agents could read it</h2>
+<p class="job">Shows the craft as the cause: each system decision is told with what it changed for the agents or people building from it, so the craft proves the argument instead of sitting beside it.</p>
+<div class="grid">
+<section class="cell"><h3>Decisions it carries</h3><ul><li>Agent facing changes: code names on variables, buttons that hugged under the plugin, grid values that came from AI.</li><li>The pipeline as one real diagram with its detours and the overgrowth cut, kept small.</li><li>4a Colour, decided by purpose: one token per job from a usage audit of every colour; the 11 sheets ruled by purpose, never by shared value; an icon one step darker than its text; roles only in the pickers and three roles renamed for what they paint; gold is not part of the system; dark only, as a one line scope cut.</li><li>4b Layout and components: a component is decided by interaction, never repetition, with the backtrack that forced it; buttons fill by default at one or two columns, from 236 buttons in 33 widths; spacing judged on eight real screens, then roles with the ladder gaps filled; inputs on one outline ladder with no filled state; one 12 column grid as one line and one labelled screen; documentation as one number.</li></ul></section>
+<section class="cell"><h3>Evidence</h3><div class="tw"><table class="ev"><tbody><tr><th>N21</th><td>Variables with a code name: 0 of 235 to 425 of 431</td></tr><tr><th>N28, N29, N18</th><td>Thirteen page agents at once (3 clean); the overgrowth (31 files in a day); one agent built three screens in 9.7 minutes</td></tr><tr><th>N1 to N6</th><td>Active days per feature and screens per active day</td></tr><tr><th>N12, N13</th><td>What did not move: your review rounds and repeated comments</td></tr><tr><th>N30, N31, N32, N24</th><td>Colour: the usage audit, the 11 sheets applied, the picker, text styles bound to size</td></tr><tr><th>N19, N20, N22</th><td>Buttons (no after count, so no recount is claimed), spacing links, component descriptions</td></tr><tr><th>Proof line</th><td>In the agent test every colour agents placed sat on a published role, while Text/Display was read as a size (N17, scoped to layers the agents made)</td></tr></tbody></table></div></section>
+<section class="cell"><h3>Visual it needs</h3><p>Two or three of the 11 colour sheets with your ruling as the caption; one labelled chain from raw value to role to screen; the button audit spread beside the rule; spacing before and after previews; one input image; the grid on a real screen.</p></section>
+<section class="cell"><h3>Move to borrow</h3><p><a href="https://getklai.com/blog/agent-ready-design-system" target="_blank" rel="noopener">Klai, agent ready design system</a></p><p>The four levels a rule can live at (impossible, caught, generated, stated) as the shape of the section.</p></section>
+<section class="cell wide flag"><h3>Corrected or open</h3><ul><li>Colour: on 23 Nov you asked why the case study had a colour section at all. On 28 Nov you said yes to the craft folded in as evidence, so colour sits here as 4a, never as a section of its own. Mark change or cut if 4a should go.</li><li>Corrected: the rule that pressed is one step lighter than hover was undone on 28 Oct, so it is off this list.</li><li>N23, the token audit, stays out until its reading is confirmed against the tokens chat&#x27;s record.</li><li>More borrowed moves: Julia Gale for 4a, the colour decision told with the generated palette she rejected (juliagale.com/baseline.html). Andriy Yurchenko for 4b, counting every button before changing anything (ayurchenko.xyz).</li></ul></section>
+</div><div class="answer" data-item="s4"><h3>Your mark</h3><div class="tog" role="group" aria-label="Mark this section"><button type="button" data-v="yes" aria-pressed="false" class=mine>Yes<span class=mp>my pick</span></button><button type="button" data-v="change" aria-pressed="false">Change</button><button type="button" data-v="cut" aria-pressed="false">Cut</button></div><label class="lab" for="n-s4">Your note</label><textarea class="note" id="n-s4" rows="3" placeholder="Say what to change, or anything else. Saves as you type."></textarea><span class="saved" aria-live="polite"></span></div></article><article class="view" id="s5" hidden><div class="meta"><span class="mono">Section 5 of 6</span><span class="mono when">Fourth content section to draft</span></div>
+<h2>The result: same screen, fresh agents, after the changes</h2>
+<p class="job">The two condition table in the Marques style: the same brief and the same saved reference, fresh agents that never saw the checks, before against after.</p>
+<div class="grid">
+<section class="cell"><h3>Decisions it carries</h3><ul><li>The after run is in (28 Nov): no lower total. Mean 35 against 31, or 31 against 31 without two counts the agents did not cause.</li><li>How the section tells that is the pick below.</li></ul></section>
+<section class="cell"><h3>Evidence</h3><div class="tw"><table class="ev"><tbody><tr><th>N17 before</th><td>24, 30 and 40, mean 31 (22 Oct)</td></tr><tr><th>N17 after</th><td>36, 32 and 38, mean 35 (28 Nov); 27, 31 and 34, mean 31, without the moved meta colour and the icon matching artifact (that reading is an estimate: our call on what the agents caused)</td></tr><tr><th>N9</th><td>Known faults left in handed off screens, 596 to 0, as the handoff side</td></tr><tr><th>Files</th><td>Mondai design-system-ai/evidence/AGENT-TEST-AFTER.md, draft PR 466</td></tr></tbody></table></div></section>
+<section class="cell"><h3>Visual it needs</h3><p>The table the pick below chooses.</p></section>
+<section class="cell"><h3>Move to borrow</h3><p><a href="https://nayaramarques.com/design-system" target="_blank" rel="noopener">Nayara Marques, design system</a></p><p>The two condition table and a dated update line. PJ Onori adds the after run reported beside the before for the same task.</p></section>
+
+</div><p class="jump">The open pick for this section is next. <button type="button" class="link" data-go="p5">Go to the pick</button></p><div class="answer" data-item="s5"><h3>Your mark</h3><div class="tog" role="group" aria-label="Mark this section"><button type="button" data-v="yes" aria-pressed="false" class=mine>Yes<span class=mp>my pick</span></button><button type="button" data-v="change" aria-pressed="false">Change</button><button type="button" data-v="cut" aria-pressed="false">Cut</button></div><label class="lab" for="n-s5">Your note</label><textarea class="note" id="n-s5" rows="3" placeholder="Say what to change, or anything else. Saves as you type."></textarea><span class="saved" aria-live="polite"></span></div></article><article class="view" id="s6" hidden><div class="meta"><span class="mono">Section 6 of 6</span><span class="mono when">Written last, at step 6</span></div>
+<h2>Ending: still imperfect, dated</h2>
+<p class="job">A dated list of what is still not right, with the detailed system tour named as later work.</p>
+<div class="grid">
+<section class="cell"><h3>Decisions it carries</h3><ul><li>Items: component wiring, what the after run did not fix, the token audit if still open, the grid audit at 27 of 33.</li><li>One dated update line in the Marques style.</li></ul></section>
+<section class="cell"><h3>Evidence</h3><div class="tw"><table class="ev"><tbody><tr><th>N25</th><td>Component wiring, as of 19 Oct: gaps bound 0.7% to 6.7%, paddings 0.3% to 1.9%, colour on roles 69.0%</td></tr><tr><th>N17</th><td>The brightest text role missed in every run, before and after</td></tr><tr><th>N15</th><td>Grid audit 27 of 33</td></tr></tbody></table></div></section>
+<section class="cell"><h3>Visual it needs</h3><p>None: a dated list.</p></section>
+<section class="cell"><h3>Move to borrow</h3><p><a href="https://adamhickey.com/lab/agent-review.html" target="_blank" rel="noopener">Adam Hickey, agent review</a></p><p>A status tag on every item (working, simulated, hypothesis, still open). Christoph Hellmuth adds stating plainly what was not measured again and why.</p></section>
+
+</div><div class="answer" data-item="s6"><h3>Your mark</h3><div class="tog" role="group" aria-label="Mark this section"><button type="button" data-v="yes" aria-pressed="false" class=mine>Yes<span class=mp>my pick</span></button><button type="button" data-v="change" aria-pressed="false">Change</button><button type="button" data-v="cut" aria-pressed="false">Cut</button></div><label class="lab" for="n-s6">Your note</label><textarea class="note" id="n-s6" rows="3" placeholder="Say what to change, or anything else. Saves as you type."></textarea><span class="saved" aria-live="polite"></span></div></article><article class="view" id="p5" hidden><div class="meta"><span class="mono">The one pick</span><span class="mono when">Shapes section 5</span></div>
+<h2>How should section 5 tell an after run whose total did not drop?</h2><p class="job">The changes moved which mistakes agents make, not how many. Two defects now land right, two got worse and four held. Every option shows all of them; they differ in what leads.</p>
+<div class="opts"><article class="opt" data-v="a">
+<div class="ohead"><span class="mono">Option A</span><h3>Lead with the defects</h3><span class="rec">My pick</span></div>
+<p>One table, one row per defect from the before run, before against after, worse rows kept. The total sits as the last row with the plain line that it did not move.</p><div class="render"><p class="mono cap">How it would look</p><div class="tw"><table><thead><tr><th>Defect from the before run</th><th>Before, 22 Oct</th><th>After, 28 Nov</th><th>Moved</th></tr></thead><tbody><tr><td>Date tile in its upcoming state</td><td>0 of 3 runs right</td><td>3 of 3 (its label still grey, should be green)</td><td><span class="st better">better</span></td></tr><tr><td>Mono label sizes</td><td>wrong on 4, 4 and 3 texts</td><td>0, 0 and 4 (11 texts down to 4)</td><td><span class="st better">better</span></td></tr><tr><td>Brightest text role</td><td>missed on 9, 7 and 8 texts</td><td>6, 6 and 9</td><td><span class="st held">held</span></td></tr><tr><td>Small button for the 44 tall button</td><td>1 of 3 runs</td><td>1 of 3</td><td><span class="st held">held</span></td></tr><tr><td>Status icon</td><td>placed in 2 of 3, wrong look</td><td>placed in 0 of 3</td><td><span class="st worse">worse</span></td></tr><tr><td>Spacing guessed</td><td>5, 10 and 15</td><td>11, 13 and 14 (2 to 4 rows a run from the new mentor sidebar)</td><td><span class="st worse">worse</span></td></tr><tr><td>Surfaces by eye</td><td>failed every run</td><td>failed every run</td><td><span class="st held">held</span></td></tr><tr><td>Avatar photos</td><td>blank every run</td><td>blank every run</td><td><span class="st held">held</span></td></tr><tr class="tot"><td>All mistakes, mean a build</td><td>31</td><td>35, or 31 without two counts the agents did not cause</td><td><span class="st held">held</span></td></tr></tbody></table></div></div>
+<p><b>Why:</b> This is what the case study argues: a change to the system changes what agents do. The date tile now lands in its right state and mono label mistakes fell from 11 texts to 4; the brightest text role and the status icon show where it did not, which feeds the ending. The total stays in view, so nothing is hidden.</p><p><b>Cost:</b> It reads as a mixed result. That is the true result, and the ending picks up what did not move.</p>
+<button type="button" class="choose" data-v="a" aria-pressed="false">Choose A</button></article><article class="opt" data-v="b">
+<div class="ohead"><span class="mono">Option B</span><h3>Lead with the total</h3></div>
+<p>The Marques two condition table first: 31 before, 35 after, 31 without the two counts. The defect rows follow under it.</p><div class="render"><p class="mono cap">How it would look</p><div class="tw"><table class="big"><thead><tr><th>Condition</th><th>Runs</th><th>Mistakes a build, mean</th></tr></thead><tbody><tr><td>Before the changes, 22 Oct</td><td>24, 30, 40</td><td>31</td></tr><tr><td>After the changes, 28 Nov</td><td>36, 32, 38</td><td>35</td></tr><tr><td>After, without the moved meta colour and the icon matching artifact</td><td>27, 31, 34</td><td>31</td></tr></tbody></table></div><p class="small">Then the same eight defect rows as option A, under it.</p></div>
+<p><b>Why:</b> The plainest read at a glance, and the closest to the Marques page you liked.</p><p><b>Cost:</b> Its first read is a test that failed, and the 31 without the two counts is our own reading, so it needs a paragraph to defend before the defects get a line.</p>
+<button type="button" class="choose" data-v="b" aria-pressed="false">Choose B</button></article><article class="opt" data-v="c">
+<div class="ohead"><span class="mono">Option C</span><h3>Move it to the ending</h3></div>
+<p>Section 5 is cut. The after run becomes one dated line in the ending, as a result still to prove, and the case study closes on the checks.</p><div class="render"><p class="mono cap">How it would look</p><div class="endlist"><p class="mono">Still imperfect, dated 28 Nov</p><ul><li>Agents rebuilt the screen after the changes: the total did not drop (35 against 31). Still to prove.</li><li>Component wiring: gaps bound 6.7%, paddings 1.9%.</li><li>Grid audit 27 of 33.</li></ul></div></div>
+<p><b>Why:</b> The shortest version, with no mixed table to explain.</p><p><b>Cost:</b> Loses the only before and after on agents, which most of the references that pass carry (Marques, Kukkasela, Onori, Yurchenko).</p>
+<button type="button" class="choose" data-v="c" aria-pressed="false">Choose C</button></article><article class="opt" data-v="other"><div class="ohead"><span class="mono">Other</span><h3>Something else</h3></div>
+<label class="lab" for="other-p5">Say how section 5 should tell it</label><textarea class="other" id="other-p5" rows="2"></textarea>
+<button type="button" class="choose" data-v="other" aria-pressed="false">Choose other</button></article></div>
+<div class="answer" data-item="p5"><label class="lab" for="n-p5">Your note</label><textarea class="note" id="n-p5" rows="3"></textarea><span class="saved" aria-live="polite"></span></div></article><div class="pager"><button type="button" id="prev">Previous</button><span id="pos" class="mono"></span><button type="button" id="next">Next</button></div><p class="keys mono">Arrow keys move between sections</p></main></div>
+<script>const IDS = ["s1", "s2", "s3", "s4", "s5", "s6", "p5"];
+const KEY = 'cs3-skeleton-1';
+const state = {}; // id -> {mark, choice, other, note}
+let db = null, cur = 0;
+const $ = s => document.querySelector(s);
+function load(){ try{ Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){} }
+function keep(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+function get(id){ return state[id] || (state[id] = {mark:'', choice:'', other:'', note:''}); }
+function show(i){
+  cur = Math.max(0, Math.min(IDS.length - 1, i));
+  IDS.forEach((id, k) => { document.getElementById(id).hidden = k !== cur; $('#nav-' + id).setAttribute('aria-current', String(k === cur)); });
+  $('#pos').textContent = (cur + 1) + ' of ' + IDS.length;
+  $('#prev').disabled = cur === 0; $('#next').disabled = cur === IDS.length - 1;
+  try{ localStorage.setItem(KEY + '-at', String(cur)); }catch(e){}
+  window.scrollTo(0, 0);
+}
+function paint(){
+  let done = 0;
+  IDS.forEach(id => {
+    const s = get(id), v = document.getElementById(id);
+    v.querySelectorAll('.tog button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === s.mark)));
+    v.querySelectorAll('.choose').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === s.choice)));
+    v.querySelectorAll('.opt').forEach(o => o.dataset.on = o.dataset.v === s.choice ? '1' : '0');
+    v.querySelectorAll('textarea.note').forEach(t => { if (document.activeElement !== t && t.value !== (s.note || '')) t.value = s.note || ''; });
+    v.querySelectorAll('textarea.other').forEach(t => { if (document.activeElement !== t && t.value !== (s.other || '')) t.value = s.other || ''; });
+    const answered = id === 'p5' ? !!s.choice : !!s.mark;
+    if (answered) done++;
+    $('#nav-' + id + ' .dot').className = 'dot ' + (id === 'p5' ? (s.choice ? 'picked' : '') : s.mark);
+  });
+  const open = IDS.length - done;
+  $('#count').textContent = open ? done + ' of ' + IDS.length + ' answered, ' + open + ' open' : 'All answered';
+}
+async function push(id){
+  const v = document.getElementById(id), st = v.querySelector('.saved');
+  if (!db){ if (st) st.textContent = 'Saved on this device only'; return; }
+  const s = get(id);
+  try{
+    await db.doc('marks/' + id).set({item:id, mark:s.mark || '', choice:s.choice || '', other:s.other || '', note:s.note || '', at:Date.now()});
+    if (st) st.textContent = 'Saved for Claude';
+  }catch(e){ if (st) st.textContent = 'Not saved for Claude, kept on this device'; }
+}
+document.addEventListener('click', e => {
+  const go = e.target.closest('[data-go]'); if (go){ show(IDS.indexOf(go.dataset.go)); return; }
+  const m = e.target.closest('.tog button');
+  if (m){ const id = m.closest('.view').id, s = get(id); s.mark = s.mark === m.dataset.v ? '' : m.dataset.v; keep(); paint(); push(id);
+    if (s.mark === 'change' || s.mark === 'cut'){ const t = m.closest('.answer').querySelector('textarea'); if (t && !t.value) t.focus(); } return; }
+  const c = e.target.closest('.choose');
+  if (c){ const s = get('p5'); s.choice = s.choice === c.dataset.v ? '' : c.dataset.v; keep(); paint(); push('p5');
+    if (s.choice === 'other'){ const t = $('#other-p5'); if (!t.value) t.focus(); } return; }
+});
+const timers = {};
+document.addEventListener('input', e => {
+  const t = e.target.closest('textarea'); if (!t) return;
+  const id = t.closest('.view').id, s = get(id);
+  if (t.classList.contains('other')) s.other = t.value; else s.note = t.value;
+  keep(); const st = document.getElementById(id).querySelector('.saved'); if (st) st.textContent = 'Typing';
+  clearTimeout(timers[id]); timers[id] = setTimeout(() => push(id), 800);
+});
+document.addEventListener('focusout', e => { const t = e.target.closest && e.target.closest('textarea'); if (!t) return; const id = t.closest('.view').id; clearTimeout(timers[id]); push(id); });
+document.addEventListener('keydown', e => {
+  if (e.target.closest('textarea,input')) return;
+  if (e.key === 'ArrowRight') show(cur + 1); if (e.key === 'ArrowLeft') show(cur - 1);
+});
+$('#prev').onclick = () => show(cur - 1); $('#next').onclick = () => show(cur + 1);
+$('#side').onclick = () => { const c = document.body.classList.toggle('collapsed'); $('#side').setAttribute('aria-expanded', String(!c)); try{ localStorage.setItem(KEY + '-nav', c ? '1' : '0'); }catch(e){} };
+(() => { const d = $('#drag'); let x0, w0; d.addEventListener('pointerdown', e => { x0 = e.clientX; w0 = $('#nav').offsetWidth; d.setPointerCapture(e.pointerId); });
+  d.addEventListener('pointermove', e => { if (x0 == null) return; const w = Math.max(200, Math.min(480, w0 + e.clientX - x0)); document.documentElement.style.setProperty('--navw', w + 'px'); });
+  d.addEventListener('pointerup', () => { x0 = null; }); })();
+$('#finish').onclick = async () => {
+  const open = IDS.filter(id => id === 'p5' ? !get(id).choice : !get(id).mark);
+  const b = $('#finish');
+  if (!db){ b.textContent = 'Not connected, kept on this device'; return; }
+  try{ await Promise.all(IDS.map(push)); await db.doc('marks/finished').set({item:'finished', open:open, at:Date.now()});
+    b.dataset.done = '1'; b.textContent = open.length ? 'Sent, ' + open.length + ' still open' : 'Sent to Claude';
+  }catch(e){ b.textContent = 'Send failed, try again'; }
+};
+load();
+try{ if (localStorage.getItem(KEY + '-nav') === '1'){ document.body.classList.add('collapsed'); $('#side').setAttribute('aria-expanded', 'false'); } }catch(e){}
+let start = 0; try{ start = Number(localStorage.getItem(KEY + '-at') || 0); }catch(e){}
+show(start); paint();
+(async () => {
+  const t = setTimeout(() => { $('#saveState').textContent = 'Saved on this device only'; }, 10000);
+  try{
+    db = window.claude ? await window.claude.use('db') : null;
+    clearTimeout(t);
+    if (!db){ $('#saveState').textContent = 'Saved on this device only'; return; }
+    const snap = await db.collection('marks').get();
+    (snap.docs || []).forEach(d => { const x = d.data(); if (x && IDS.includes(x.item)) state[x.item] = {mark:x.mark || '', choice:x.choice || '', other:x.other || '', note:x.note || ''}; });
+    keep(); paint(); $('#saveState').textContent = 'Marks save for Claude as you go';
+  }catch(e){ clearTimeout(t); $('#saveState').textContent = 'Saved on this device only'; }
+})();
+</script>
