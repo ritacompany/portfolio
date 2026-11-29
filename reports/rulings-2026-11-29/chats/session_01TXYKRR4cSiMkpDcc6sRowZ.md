@@ -20,6 +20,6 @@ Note: the Figma file he links is named "Mondai Brochure Website, Design System" 
 - 2026-09-14 02:42 UTC · images · "[img] wait. to be clear. i have edited the image here i think this is the confusio. look i have changed the color settings." · explains the mask image in Figma has colour settings he edited, which caused the confusion about which image was correct.
 
 ## Other things he said that matter
-None beyond the rows above.
+Hero check (29 Nov): this is the Mondai brochure hero, not the portfolio hero. His link is the Figma file "Mondai Brochure Website, Design System" (hero exploration page, options 1 to 4 of white 90 by 90 blocks), the same file and hero exploration page as the Mondai brochure pixel block session session_01VcKbv6hf2uMYWPMJ6sDpih.
 
 Coverage: pages read 6, events read 73, reached the start: yes
