@@ -28,7 +28,7 @@
   --flow-key: #5cc43c;
   --plate: #171717;
   --program-plate: #d2d2db;
-  --bridge: #c9c9d4;
+  --bridge: #d2d2db;
   --font: "Satoshi", "Helvetica Neue", Arial, sans-serif;
 }
 
@@ -195,8 +195,8 @@ main { --g: calc(min(100cqw, 1920px) / 1440); --m: calc(40 * var(--g)); }
 .ticker { height: 38px; overflow: hidden; display: flex; align-items: center; }
 .ticker__track { display: flex; width: max-content; }
 .ticker__set { display: flex; align-items: center; gap: 12px; padding-right: 12px; font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 400; color: var(--n200); white-space: nowrap; text-box: trim-both cap alphabetic; }
-.ticker__set i { width: 15.68px; height: 15.84px; flex: none; background: url("assets/ticker-arrow.svg") center / contain no-repeat; margin-left: 12px; }
-.ticker__set i:first-child { margin-left: 10px; }
+/* Arrows green (#71F949, his frame) and centred between the labels, 12 each side, across the loop seam too (his board note, 29 Nov). */
+.ticker__set i { width: 15.68px; height: 15.84px; flex: none; background: url("assets/ticker-arrow.svg") center / contain no-repeat; }
 .cards-testing { display: flex; gap: calc(28 * var(--g)); padding: 48px var(--m) 50px; }
 .tcard { flex: 1; display: flex; flex-direction: column; gap: 20px; }
 .tcard__label { font-size: 14px; line-height: 1.4; letter-spacing: 0.02em; font-weight: 400; color: var(--n200); }

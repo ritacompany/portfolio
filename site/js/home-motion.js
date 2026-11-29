@@ -32,14 +32,17 @@
   // 24 px apart. Once either card runs out of room, both cards drop their button under the title, left aligned,
   // so the two always match. Measured from the content's own widths, so it holds for any text length.
   const works = home.querySelector(".works__cards");
-  const phone = matchMedia("(max-width: 767.98px)");
+  // Tablet (his board answer, 29 Nov): the same rule, measured on the description line under the image.
+  const phone = matchMedia("(max-width: 1199.98px)");
+  const tablet = matchMedia("(min-width: 768px)");
   const stack = () => {
     if (!works) return;
     if (!phone.matches) { works.classList.remove("is-stacked"); return; }
     const tight = [...works.querySelectorAll(".work-card")].some((card) => {
       const head = card.querySelector(".work-card__head"), more = card.querySelector(".work-card__more");
       if (!head || !more) return false;
-      const parts = [...head.children].filter((el) => getComputedStyle(el).display !== "none");
+      const desc = card.querySelector(".work-card__desc");
+      const parts = tablet.matches && desc ? [desc] : [...head.children].filter((el) => getComputedStyle(el).display !== "none");
       const title = Math.max(0, ...parts.map((el) => el.getBoundingClientRect().width));
       return card.clientWidth - title - more.getBoundingClientRect().width <= 24;
     });
@@ -49,6 +52,7 @@
     stack();
     if ("ResizeObserver" in window) new ResizeObserver(stack).observe(works);
     phone.addEventListener("change", stack);
+    tablet.addEventListener("change", stack);
     if (document.fonts) document.fonts.ready.then(stack);
   }
 

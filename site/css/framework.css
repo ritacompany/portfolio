@@ -458,8 +458,8 @@
    (site/haven/haven.css, max-width 767px), measured with text trimmed the same way on both pages; the P list in
    reports/mobile-breakpoint/ISSUES.md. Every rule sits inside the phone query, so 768 and up are untouched. */
 @media (max-width: 767.98px) {
-  /* P1: Haven's 16 side margin, on the page and the nav. The footer keeps the site's 24, as on Haven. */
-  .framework .fw, .framework .navbar { --grid-margin: 16px; }
+  /* Side margin: his phone grid's 24 (tokens.css), as on Home and Haven (his board answer, 29 Nov). The 16 that
+     copied Haven's old margin is gone. */
 
   /* P2: the title, option A (recommended): as large as one line allows, ink on the margin as Haven's
      (pulled left 0.06 em). "Framework CS" is 5.75 em wide, so 0.172 of the content width fills it.
@@ -543,7 +543,7 @@
   .framework .navbar__logo img { content: url("../assets/ui/logo-300.svg"); }
   .framework ~ .menu {
     position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column;
-    padding: 24px 16px 40px; background: var(--neutral-1000);
+    padding: 24px var(--grid-margin) 40px; background: var(--neutral-1000);
     opacity: 0; transition: opacity 200ms var(--ease-quart-out);
   }
   .framework ~ .menu[hidden] { display: none; }
@@ -562,6 +562,7 @@
 }
 @media (max-width: 767.98px) and (prefers-reduced-motion: reduce) {
   .framework ~ .menu { transition: none; }
+}
 
 /* Headlines at three lines, 21 Nov (his ask, and his yes on the site change card). Tablet only, 768 to 1159.
    Each headline is capped at its own width from his 1440 frame, in em (frame width / 40). Tracking is in em, so at
@@ -587,4 +588,16 @@
   .framework .fw .fw-sec > .s-heading-40[data-figma-node="5812:20309"] { max-width: 17.7em; } /* 708 at 40, Falling behind */
   .framework .fw .fw-sec > .s-heading-40[data-figma-node="5812:20501"] { max-width: 19.15em; } /* 766 at 40, Start of week */
   .framework .fw .fw-sec > .fw-end__title { max-width: 13.448em; } /* 1291 at 96, the ending title */
+}
+
+/* The nav stays on screen while the page scrolls (his board answer, 29 Nov), as on Home and Haven: fixed at its own
+   top from 768 up, and on a phone the solid Neutral/1000 bar with the logo and burger, as Haven draws it. The
+   header sits outside the zoomed .fw, so fixed works at every width. */
+@media (min-width: 768px) {
+  .framework .page-header { position: fixed; top: var(--navbar-top, 19px); z-index: 30; pointer-events: none; }
+  .framework .page-header :is(a, button) { pointer-events: auto; }
+}
+@media (max-width: 767.98px) {
+  .framework .page-header { position: fixed; top: 0; z-index: 30; background: var(--neutral-1000); }
+  .framework .navbar { padding-block: 18px; }
 }
