@@ -10,11 +10,11 @@ Scope read: docs/DECISIONS.md in full; reference/haven/final-copy.md; every .md 
 ## home
 
 - 2026-11-24 | Phone Works: each card's title block and Learn more share a line, with the card set to auto | "set to auto" ("his ask: set to auto, 24 Nov") | SESSION SUMMARY | site/css/home.css:352
-- 2026-11-24 | Phone Works: once either card has 24 px or less between title and Learn more, both cards stack, button left aligned 20 under the title | "his call 24 Nov" (no quote) | SESSION SUMMARY | site/css/home.css:365; reports/home-unify-2026-11-22/GATES.md:82; site/js/home-motion.js:31; commit subjects recorded in his later chat, not here
+- 2026-11-24 | Phone Works: once either card has 24 px or less between title and Learn more, both cards stack, button left aligned 20 under the title | "his call 24 Nov" (no quote) | SESSION SUMMARY | site/css/home.css:365; reports/home-unify-2026-11-22/GATES.md:82; site/js/home-motion.js:31
 - 2026-11-24 | Phone Works follows his Works frame 6437:24298 (title Heading/40 centred, cards 40 apart, new Small button) | "his Works frame" (no quote) | SESSION SUMMARY | site/css/home.css:341-343, 348, 362, 370
 - 2026-11-23 | No mouse hover on Home cards under 1200; phone and tablet carry the Learn more link and no mouse highlight | "his call, 23 Nov: the phone and tablet layouts carry the Learn more link and no mouse highlight" | SESSION SUMMARY | site/css/home.css:122
 - 2026-11-23 | Tablet 768 to 1199 uses the phone pattern on the side by side cards (name line above image, description under image at left, Learn more at right); no tablet frame exists | "his ask, 23 Nov; no tablet frame exists" | SESSION SUMMARY | site/css/home.css:260; reports/home-tablet-learn-more-2026-11-23/GATES.md:5
-- 2026-11-23 | Learn more under the card is his Small button (Neutral/100 outline and text), not the Nav Small link | "Learn more under the phone card is his Small button (Neutral/100 outline and text), from his screenshot" | SESSION SUMMARY | reports/figma-sync-2026-11/../../scripts is not cited; see site/css/home.css:370 and the commit text echoed in the 23 Nov Home diff
+- 2026-11-23 | Learn more under the card is his Small button (2 px Neutral/200 outline and Neutral/200 text, 130 by 32, his new frame 6437:24294) | "his Small button, 23 Nov" | SESSION SUMMARY | site/css/home.css:370; site/js/home-motion.js:20
 - 2026-11-23 | Learn more link appears on phone and tablet, whatever the pointer (ask 22 Nov, corrected 23 Nov) | "his ask 22 Nov, corrected 23 Nov" | SESSION SUMMARY | site/css/home.css:249
 - 2026-11-23 | Press on the card fills Learn more while the finger is down | "his Small button, 23 Nov" | SESSION SUMMARY | site/js/home-motion.js:20
 - 2026-11-22 | Testimonials stays hidden on the home page, with its footer and phone menu links, until he says otherwise; do not raise it again | "hide ... that is a for later thing dont even worry about it for now" | HIS WORDS (quoted by DECISIONS, "Decided by Chadwick, 22 Nov") | docs/DECISIONS.md:3-7; also reports/figma-sync-2026-11-22/DIFF.md:34, reports/figma-sync-2026-11/DIFF.md:31 ("on hold at his ask")
@@ -139,7 +139,7 @@ Scope read: docs/DECISIONS.md in full; reference/haven/final-copy.md; every .md 
 - 2026-11-09 | Button states: outline fills and text turns dark (option A on site/dev/buttons); Small button fills on hover | "his pick, 9 Nov" | SESSION SUMMARY | site/css/components.css:11, 243
 - 2026-11-09 | Smooth scroll fixes 1 and 2 approved; fix 3 (Haven's feedback block 1.2 screen hold) waits on his call | "His yes covered fixes 1 and 2."; "This one is his call, because it changes the case study's pacing." | SESSION SUMMARY | docs/motion/smooth-scroll-research.md:139-141, 164, 183
 - 2026-11-10 | Home motion asked for | "his ask, 10 Nov" | SESSION SUMMARY | site/js/home-motion.js:1
-- 2026-11-24 | Site review loop: propose on the preview link, build only after his yes; the site edit hook blocks edits under site/ until he approves on a [site change] card | "his yes, 9 Nov 2026, after Phase 3 was built without him" | SESSION SUMMARY | reports/haven-mobile-2026-11-23/GATES.md:23; reports/framework-mobile-2026-11-23/GATES.md:3
+- 2026-11-09 | Site review loop: propose on the preview link, build only after his yes; the site edit hook blocks edits under site/ until he approves on a [site change] card | "his yes, 9 Nov 2026, after Phase 3 was built without him" | SESSION SUMMARY | reports/haven-mobile-2026-11-23/GATES.md:23; reports/framework-mobile-2026-11-23/GATES.md:3
 - 2026-10-28 | Contact button liquid effect stays an outline, no cyan fill | "his ask in the original session" | SESSION SUMMARY | docs/motion/contact-button/style_guide.md:31-32
 - (undated) | Falling behind labels: This week and Next week in IBM Plex Mono Bold 20 px bright green, weeks side by side, 3 items each | "(his note)" | SESSION SUMMARY | docs/motion/cs2-falling-behind-drift/style_guide.md:14-15; docs/motion/cs2-falling-behind-rebuild/style_guide.md:10
 
@@ -151,7 +151,6 @@ Scope read: docs/DECISIONS.md in full; reference/haven/final-copy.md; every .md 
 - 2026-11-21 | Rescheduling image is his current popover export (PR #29 file) under a fresh file name; Target and pace and Calendar setup images show at every width | no quote | SESSION SUMMARY | reports/fw-fixes-round2-2026-11-21/GATES.md:5, 22
 - 2026-11-20 | Black gradient behind "Select a new time" popover: his reset layer fills the container | "Chadwick reset the layer so it fills the container and hugs all four edges" | SESSION SUMMARY | reports/popover-shadow-2026-11-20/FINDINGS.md:14
 - 2026-11-18 | Home art re-baked from his 2x export; his Master dropped the veil | "his 18 Nov Master dropped the veil" | SESSION SUMMARY | site/css/home.css:93-95, 97-100
-- 2026-11-12 | Laptop photo settle (A) | see framework entry | SESSION SUMMARY | reports/media-settle/README.md:57
 
 ## process
 
@@ -159,7 +158,6 @@ Scope read: docs/DECISIONS.md in full; reference/haven/final-copy.md; every .md 
 - 2026-11-17 | He comments through Claude Code Canvas, so no separate commenting tool is needed | "Closed 17 Nov: he comments through Claude Code Canvas" | SESSION SUMMARY | reports/haven-tablet/FEEDBACK-13NOV.md:21
 - 2026-11-13 | Browser pane must stop resizing under him while he reviews; width checks run headless or in a separate tab | "It kept auto adjusting while he reviewed" | SESSION SUMMARY | reports/haven-tablet/FEEDBACK-13NOV.md:8
 - 2026-11-13 | The audit passed a page with all his tablet notes; he wants real checks | "Real checks so these do not come back" | SESSION SUMMARY | reports/haven-tablet/FEEDBACK-13NOV.md:22
-- 2026-11-23 | Every task names the Figma link it works from (his call, 27 Nov, closing PR #27: no list of Figma locations kept) | "his call, 27 Nov" | SESSION SUMMARY (in project CLAUDE.md, outside the scanned set, noted for completeness) | CLAUDE.md "Finding his Figma"
 - 2026-11-27 | Go-live build excludes branches he is working on (Mondai collection v2, page transition research, collection transition, design system case study research) | "The recent ones are his on purpose" | SESSION SUMMARY | reports/go-live-check-2026-11-27/REPORT.md:54-58
 - 2026-11-20 | Live review proposal stops for his yes before building a commenting and nudging tool | "stopped for his yes" | SESSION SUMMARY | reports/live-review/GATES.md:5, 7
 - 2026-09-07 | Stale creative handoff closed; its band, hero and About drafts must not be resumed; NEXT.md defines the priority | no quote | SESSION SUMMARY | docs/DECISIONS.md:49-52
