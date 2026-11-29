@@ -18,10 +18,10 @@ preinstalled Playwright 1.63.0, server `PORT=4403 node scripts/serve.mjs site`.
 - [x] G3: nothing under site/ changed outside site/dev/
   CHECK: node reports/final-framework-2026-11-28/scripts/site-untouched.mjs
   EXPECT: SITE_UNTOUCHED
-  EVIDENCE: SITE_UNTOUCHED on the working tree before commit; rerun on the pushed branch, see the status line at the end.
+  EVIDENCE: SITE_UNTOUCHED, run on the pushed branch against origin/main, 29 Nov.
 
 - [x] G4: branch claude/final-framework pushed with a draft PR into main and the lead told with send_message
-  EVIDENCE: see the status line at the end.
+  EVIDENCE: pushed to origin claude/final-framework; draft PR #64 into main; no PR subscription; lead told with send_message on 29 Nov.
 
 - [x] G5: the two known items each have a cause, his frame, before and after pictures and a recommendation
   EVIDENCE: F1 (cause: text ranges ignore text-box-trim; frame 6464:63177; img/test-stats-*; the check patch passes on main with RESPONSIVE_OVERLAP_OK 20 page widths and fails on a positive control that pulls the numeral 6 px into the label). F2 (cause: under 1 px renderer difference, 448.92 against 448; frame 6464:61867; img/rescheduling-1440-before-mac-sim.png reproduces his 21 Nov break, -after-mac-sim.png holds the frame's break).
