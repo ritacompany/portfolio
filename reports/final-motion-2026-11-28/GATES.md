@@ -19,8 +19,8 @@ Scope: an audit of the motion piece that reports only; no edits under site/ outs
   EXPECT: SITE_UNTOUCHED
   EVIDENCE: SITE_UNTOUCHED, run before commit with untracked files included.
 
-- [ ] G4: branch claude/final-motion pushed with a draft PR into main and the lead told with send_message
-  EVIDENCE: pending
+- [x] G4: branch claude/final-motion pushed with a draft PR into main and the lead told with send_message
+  EVIDENCE: draft PR #63 into main; lead messaged with send_message after this commit; PR activity unsubscribed.
 
 - [x] G5: the Haven phone flow measured on 390 by 844 at a steady scroll, with a proposed trigger and before and after captures
   EVIDENCE: tools/flow-timing.mjs at 150, 250, 400 and 800 px a second; finding 1 table; img/flow-phone-before-150.png, after-150, before-400, after-400.
