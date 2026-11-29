@@ -72,3 +72,4 @@ Append only, newest last.
 - 29 Nov: framework F12 (phone body margin) returned, added to the board's margin item. Waiting on the motion tuner fix before publishing.
 - 29 Nov: board published (21 items, db empty and readable), tuner published from claude/final-motion 0fba746. Waiting on his answers.
 - 29 Nov: he answered 7 of 21 and stopped ('figure out what is going on'). Branch search for his past rulings: settled items removed, board version 2 has 15 items. Fix record fixes/2026-11-29-board-asked-settled-items.md (not verified).
+- 29 Nov: rulings search (PR #65) verified on spot checks. His yes on two [site change] cards: the 8 decided items built on claude/final-settled (PR #66), checks green, preview https://claude.ai/artifact/X2EdRgTaFwwGm3K63Rgkid. Found and closed a missing bracket in framework.css that had switched off his 21 Nov tablet headline widths on main since the 27 Nov merge. Board still to be trimmed to the open items.
