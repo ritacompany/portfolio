@@ -180,12 +180,12 @@ Source: `reports/final-pass-2026-11-28/board/index.html` on `origin/claude/final
 
 ## Other files under reports/final-pass-2026-11-28/ on origin/claude/final-pass-lead
 
-- LEAD_BRIEF.md: the lead's brief for the final audit and animation pass.
-- PLAN.md: the plan for the pass.
-- board/README.md: notes on the board page.
+- LEAD_BRIEF.md: "Lead brief: final audit, review, fix and animation pass", written 28 Nov, the brief for the session that leads the pass.
+- PLAN.md: "Plan: final audit, review, fix and animation pass", scope, lead session and contract.
+- board/README.md: "Final pass review board, 29 Nov", links to the live board and the flow timing tuner, and notes on how the board was built.
 - board/index.html: the board itself (the 15 items above).
-- board/img/ (46 .webp files): before and after pictures and Figma comparisons the board items show, named by item (for example 05-ticker-arrows-before.webp, F02-framework-nav-1440-after.webp, flow-phone-before-150.webp).
-- gates/root.md: the root gates for the pass.
-- gates/leaf-home.md, gates/leaf-haven.md, gates/leaf-framework.md, gates/leaf-motion.md: one gates file per audit leaf.
+- board/img/ (49 .webp files): before and after pictures and Figma comparisons shown on the board items.
+- gates/root.md: "Gates: final pass (root)".
+- gates/leaf-home.md, gates/leaf-haven.md, gates/leaf-framework.md, gates/leaf-motion.md: one gates file per audit leaf (leaf-home is "Gates: final-home audit (wave 1)").
 - prompts/home.md, prompts/haven.md, prompts/framework.md, prompts/motion.md: the brief for each audit child session.
-- prompts/rulings.md: the brief for the rulings reader (collecting his rulings).
+- prompts/rulings.md: "Portfolio: rulings and unfinished work search", the brief for the rulings search child.
