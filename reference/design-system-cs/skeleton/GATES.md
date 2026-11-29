@@ -1,8 +1,9 @@
 # CS3 first session gates (WORKING_LOOP, the first session)
 
-- [ ] G1: The skeleton page builds from sections.json with all six sections and the pick
-  CHECK: python3 -I build.py
-  EXPECT: 7 items dashes: \[\]
+- [x] G1: The skeleton page builds from sections.json with all six sections and the pick
+  CHECK: python3 -I build.py | node -e "let s=require('fs').readFileSync(0,'utf8');console.log(/^7 items dashes: \[\]/.test(s)?'BUILD_OK':'BAD')"
+  EXPECT: BUILD_OK
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/skeleton; path=79f797818d51/16 entries; EXPECT=matched; output-sha256=f1442cb880a74e4b1de1d178c5fd94b9f63149191c757d5cd429d653fead95f7; output-bytes=9
 - [x] G2: The published page passes the CS3 canvas copy guard
   CHECK: cd ../../.. && echo '{"tool_name":"Artifact","tool_input":{"file_path":"reference/design-system-cs/skeleton/cs3-skeleton.html"}}' | node .claude/hooks/canvas-copy-guard.mjs && echo GUARD_OK
   EXPECT: GUARD_OK
