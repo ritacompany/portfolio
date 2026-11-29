@@ -15,6 +15,6 @@
   CHECK: node scripts/check.mjs site
   EXPECT: GATE_PASS site
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/rulings-2026-11-29; path=6f5af7cd464d/16 entries; EXPECT=matched; output-sha256=bf5e080cf54d5ad4482eb4fe345bfdb2f6f03ce3b0b5d5d840f95f9c08e12109; output-bytes=16
-- [ ] G5: Draft PR "Rulings and unfinished work, 29 Nov" open into main and the lead told by send_message (manual)
+- [x] G5: Draft PR "Rulings and unfinished work, 29 Nov" open into main and the lead told by send_message (manual). Evidence: PR #65 opened as draft, unsubscribed; send_message to the lead returned delivered.
 
 ABANDON: G1 Setup: tool defaults skill from past sessions (session_01NtNprrGGQZvczYNVSW4CDA) cannot be paged to its start in one run: its last hours hold hundreds of pages of parallel reader transcripts. Read from 19 Nov 03:45 back to 02:59 UTC; listed as a gap in COVERAGE.md with the cursor to continue. 95 of 96 kept sessions reached the start.
