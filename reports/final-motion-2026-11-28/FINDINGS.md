@@ -46,7 +46,10 @@ Widths 1440, 768 and 390. Audit only: nothing under `site/` changed outside `sit
   edge). After: `img/flow-phone-after-150.png`. At 400: `img/flow-phone-before-400.png`, `img/flow-phone-after-400.png`.
 - **To feel it.** `site/dev/final-motion/flow-timing/`: two phones scroll the real Haven page side by side, live
   trigger on the left, the edit panel's values on the right, with the scroll speed and phone height as controls.
-  Copy values in the panel gives the numbers to ship.
+  Copy values in the panel gives the numbers to ship. It runs a copy of the Haven page kept beside it with relative
+  paths (`tools/snapshot-haven.mjs` makes it from site/haven; run it again after any Haven change), so it works on the
+  dev server and in the review preview: `node scripts/review-preview/build.mjs dev/final-motion/flow-timing <out> "Flow timing tuner"`.
+  Proof: `img/tuner-preview-viewer-1440.png` and `img/tuner-preview-390.png`, built into a folder and served at a sub path.
 - **Recommendation.** Ship the proposal (bottom edge, 97 percent, no wait). It is a three value change in
   `site/haven/haven.js` for the phone list only.
 
@@ -155,6 +158,6 @@ Read from the code on main `06fbb24` and checked against captures. A dash means 
 
 ## Standing checks on this branch
 
-`checks.txt`: site check OK (22 pages: the tuner page is the one added), IMAGES_OK 221, RESPONSIVE_HEALTH_OK 20,
+`checks.txt`: site check OK (23 pages: the tuner and its Haven copy are the two added), IMAGES_OK 221, RESPONSIVE_HEALTH_OK 20,
 HOVER_STILL_OK 50. Fit 20 and overlap 15, all on the framework page and the same items as main (Start of week side
 cards, the "6 of 8" labels); nothing new.

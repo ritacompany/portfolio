@@ -14,7 +14,7 @@ Scope: an audit of the motion piece that reports only; no edits under site/ outs
 - [x] G2: the four standing checks still pass on the branch
   CHECK: node scripts/check-site.mjs
   EXPECT: site check OK
-  EVIDENCE: site check OK (22 pages, the tuner page added), IMAGES_OK 221, RESPONSIVE_HEALTH_OK 20, HOVER_STILL_OK 50 (checks.txt, rerun after the tuner fix). Fit 20 and overlap 15, same framework items as main.
+  EVIDENCE: site check OK (23 pages: the tuner and its Haven copy added), IMAGES_OK 221, RESPONSIVE_HEALTH_OK 20, HOVER_STILL_OK 50 (checks.txt, rerun after the tuner fix). Fit 20 and overlap 15, same framework items as main.
 
 - [x] G3: nothing under site/ changed outside site/dev/
   CHECK: node reports/final-motion-2026-11-28/tools/site-untouched.mjs

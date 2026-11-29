@@ -6,10 +6,13 @@
 <title>Haven phone flow timing</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=IBM+Plex+Sans+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="/dev/preview/edit-panel.css">
 <script src="/dev/preview/edit-panel.js" data-fluid defer></script>
 <style>
   /* Final motion pass, 28 Nov. Tuner for the Haven "Flow updates" list on a phone: when the slide starts.
-     Both phones run the real Haven page (site/haven/index.html) with the real haven.js inlined; only the
+     Both phones run the real Haven page, copied with relative paths into haven/ beside this file by
+     reports/final-motion-2026-11-28/tools/snapshot-haven.mjs (run it again after a Haven change), with its
+     haven.js inlined; only the
      trigger constants differ. Left is what is live now, right is what the panel sets. Not shipped. */
   :root { color-scheme: dark; --bg: #0b0b0b; --line: #2a2a2a; --text: #e6e6e6; --dim: #9a9a9a; }
   * { box-sizing: border-box; }
@@ -61,20 +64,26 @@
 
   // The real page and its real script, with only the trigger constants changed. The tag is built from parts
   // so the site check does not read it as a script this page loads.
+  // Where the Haven snapshot sits, read from the file list at the end of this page, so the tuner works on the dev
+  // server and in a review preview served from a folder (the build rewrites these paths and copies the files).
+  // (read once the whole page has parsed: the list sits after this script)
+  let HAVEN = "";
+  const findHaven = () => new URL("./", new URL(document.querySelector("#haven-files").content.querySelector('img[src$="/haven/page.html"]').getAttribute("src"), location.href)).href;
   const SHIPPED_TAG = new RegExp("<script " + "src=\"haven\\.js\"[^>]*><\\/script>");
   const patch = (cfg) => {
     let s = js.replace("AT = 0.8,", `AT = ${cfg.line / 100},`).replace("HOLD = 450,", `HOLD = ${cfg.hold},`);
     if (cfg.edge === "bottom") s = s.replace("r.top < h * AT && r.bottom > 0", "r.bottom < h * AT && r.bottom > 0");
     // report back to the tuner when the slide starts
     s = s.replace("timer = setTimeout(function () { played = true;", "timer = setTimeout(function () { played = true; parent.postMessage({ flowPlay: true, top: map.getBoundingClientRect().top, bottom: map.getBoundingClientRect().bottom, h: innerHeight }, '*');");
-    return html.replace("<head>", '<head><base href="/haven/">').replace(SHIPPED_TAG, () => `<script>${s.replace(/<\/script/gi, "<\\/script")}<\/script>`);
+    return html.replace("<head>", "<head><base " + "href" + "='" + HAVEN + "'>").replace(SHIPPED_TAG, () => `<script>${s.replace(/<\/script/gi, "<\\/script")}<\/script>`);
   };
   const load = (frame, cfg) => new Promise((res) => { frame.onload = () => res(); frame.srcdoc = patch(cfg); });
 
   const caption = () => { $("tuned-cap").textContent = `starts ${v.hold ? v.hold + " ms after" : "as soon as"} the list ${v.edge} passes ${v.line} percent down the screen`; };
 
   async function reload() {
-    if (!html) [html, js] = await Promise.all([fetch("/haven/").then((r) => r.text()), fetch("/haven/haven.js").then((r) => r.text())]);
+    if (!HAVEN) HAVEN = findHaven();
+    if (!html) [html, js] = await Promise.all([fetch(HAVEN + "page.html").then((r) => r.text()), fetch(HAVEN + "haven.js").then((r) => r.text())]);
     document.documentElement.style.setProperty("--ph", v.height + "px");
     stop(); caption(); $("live-state").textContent = $("tuned-state").textContent = "";
     await Promise.all([load($("live"), LIVE), load($("tuned"), v)]);
@@ -128,8 +137,80 @@
   };
   const reg = (d) => (window.EditPanel ? window.EditPanel.register(d) : (window.EditPanelQueue ||= []).push(d));
   reg(def); reg(view);
-  reload();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", reload); else reload();
 })();
 </script>
+<template id="haven-files" data-from="site/haven at 80ad196">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/_fonts/satoshi-bold.woff2">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/_fonts/satoshi-medium.woff2">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/_fonts/satoshi-regular.woff2">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/_lib/motion.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/chat-media.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/chat-screen.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/chat-still-2x.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/collage-2x.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/contact-icon.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/ending-cards.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/footer-link-arrow.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/footer-transition.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/footer-wordmark.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/haven-wordmark.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/hero-media.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/icon-flower.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/icon-lock.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/icon-magnet.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/icon-mirror.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/icon-yarn.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/logo.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/mvp-timeline.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/mvp-timeline.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/nav-logo.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/pillar.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/problem-media.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-background.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-base.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-card-2x.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-collage.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-phone-straight.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-phone.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-screen-chip.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-screen-expanded.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-screen-footer.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-screen-header.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/profile-who.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/program-texture-3x.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/quiz-phone.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/satoshi-black.woff2">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/schedule-2x.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/scheduling-media.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/security-discreet-2x.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/security-discreet.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/security-pin-2x.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/security-pin.webp">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/stats-arrow.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/stats-cross.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/stats-diagram.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/ticker-arrow.svg">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/wire-1-duration.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/wire-2-passcode.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/wire-3-quiz.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/wire-4-matches.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/assets/wire-5-profile.png">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/chat-rotate.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/current.css">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/current.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/finale.css">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/finale.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/haven.css">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/haven.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/page.html">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/phone-menu.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/pill-tips.css">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/pill-tips.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/profile-scroll.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/quiz-float.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/vendor/gsap.min.js">
+  <img alt="" src="/dev/final-motion/flow-timing/haven/vendor/lenis.min.js">
+</template>
 </body>
 </html>
