@@ -1,6 +1,6 @@
 # Artifact list, mine, read 29 Nov 2026
 
-Listing: Artifact action list, scope mine, limit 200, first page only. The page already reached artifacts updated before 1 Nov 2026 (last rows are 29 to 31 Oct and older), so paging stopped there; the next page token was not followed. The listing is ordered by last opened, so a few rows are out of date order. A further page may hold older items only (not checked).
+Listing: Artifact action list, scope mine, limit 200, first page only. The page already reached artifacts updated before 1 Nov 2026 (last rows are 29 to 31 Oct and older), so paging stopped there; the next page token was not followed. The listing is ordered by last opened, so a few rows are out of date order. The rows below stop at 29 Oct; the 93 older listed rows (28 Oct back to 27 Aug) are left out because they are all before 1 Nov and the next page was not fetched.
 
 SITE = review board, tuner, options page, preview or lab about the portfolio site or its case study pages (classified from the title and what was read; those marked (by title) were not opened). OTHER = Mondai product, decks and everything else.
 
@@ -116,4 +116,4 @@ Database column: `none` = the artifact does not declare the db capability (Artif
 | OTHER | Studio scope map | https://claude.ai/artifact/NyJUq87pyLryjqa6WF9Uf2 | 2026-10-29 |  |
 | OTHER | Studio research | https://claude.ai/artifact/Epng41c6t9jBCoGsVzV37q | 2026-10-29 |  |
 
-SITE count: 41. OTHER: 66. Total listed: 107.
+SITE count: 41. OTHER: 66. Rows written: 107.
