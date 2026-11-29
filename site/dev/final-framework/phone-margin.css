@@ -1,0 +1,5 @@
+/* Proposal F12, final framework audit 29 Nov: the phone body at the 24 px side margin home and Haven use.
+   The nav and menu are left to the home audit. */
+@media (max-width: 767.98px) {
+  .framework .fw { --grid-margin: 24px !important; }
+}

@@ -1,0 +1,4 @@
+const { chromium } = require('/home/user/portfolio/node_modules/playwright');
+(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:390,height:844}});await p.emulateMedia({reducedMotion:'reduce'});await p.goto('http://localhost:4403/dev/final-framework/fixes/',{waitUntil:'networkidle'});
+const r=await p.evaluate(()=>{const xs={};const over=[];for(const e of document.querySelectorAll('main p, main h1, main h2, main img, main dd, main li')){if(e.closest('.sow__stage'))continue;const r=e.getBoundingClientRect();if(!r.width)continue;const k=Math.round(r.left);xs[k]=(xs[k]||0)+1;if(r.right>366.5)over.push((e.className||e.tagName)+' '+Math.round(r.right))}return {xs:Object.entries(xs).sort((a,b)=>b[1]-a[1]).slice(0,5),over:over.slice(0,10),sw:document.documentElement.scrollWidth}});
+console.log(JSON.stringify(r));await b.close();})();

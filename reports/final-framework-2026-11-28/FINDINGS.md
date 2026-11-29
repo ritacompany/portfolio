@@ -29,10 +29,11 @@ the frame is not automatically right; each such finding says which way I recomme
 | F9 | Two blocks break his 21 Nov tablet rule | 768 to 1159 | P1 | no | Fix to his rule |
 | F10 | Six product screenshots differ from the pictures in his frame | 1440 (all widths use them) | P1 | yes | Re-export two (Foundation, Buffer); keep four |
 | F11 | Repo Figma pointers point at frames that no longer exist | n/a | P2 | no | Repoint, rebuild the box list |
+| F12 | Phone body sits at a 16 px side margin; home, Haven and his phone frame use 24 | 390 | P1 | yes | Yes, together with the nav fix in the home audit |
 
-Count: P0 0, P1 8, P2 3. Six need his call (F2, F3, F4, F7, F8, F10).
+Count: P0 0, P1 9, P2 3. Seven need his call (F2, F3, F4, F7, F8, F10, F12). F12 was added 29 Nov at the lead's request.
 
-Proposals to try, served from the repo: `/dev/final-framework/fixes/` (F2, F5, F6, F7, F8, F9 together) and
+Proposals to try, served from the repo: `/dev/final-framework/fixes/` (F2, F5, F6, F7, F8, F9, F12 together), `/dev/final-framework/phone-margin/` (F12 alone) and
 `/dev/final-framework/rescheduling/` (F2 alone). Both are the live page with only the listed changes.
 
 ## F1. Test result labels and their numbers (the known item)
@@ -214,6 +215,28 @@ Pictures: `img/figma-vs-page-2-1.png` (Foundation), `-10-1.png` and `-10-2.png` 
   should hold the page to the frame. Keep the `data-figma-node` ids on the page as they are: motion and checks find
   elements by them; they are names now, not links.
 - **Source:** the lead's Figma read of 28 Nov and mine. Plain fix, after his calls.
+
+## F12. Phone side margin (added 29 Nov, from the home audit's F04)
+
+- **Page, width, element:** every section's text and pictures under 768, measured at 390. The nav and menu are the
+  home audit's (PR #61, F04) and are left to it.
+- **What is wrong:** the framework page runs its phone body at a 16 px side margin (95 elements start at x 16). Haven
+  runs at 24 (59 elements at x 24), and so does home's phone frame. The rule in `site/css/framework.css` says
+  "P1: Haven's 16 side margin, on the page and the nav", from 23 Nov; Haven has moved to 24 since, so the page now
+  disagrees with the page it was copied from.
+- **Should be:** 24 under 768 (`--grid-margin: 24px` on `.framework .fw`), the same change the home audit proposes
+  for the nav, so both land together. Tried on `/dev/final-framework/phone-margin/` (F12 alone) and in
+  `/dev/final-framework/fixes/` (with F8).
+- **What it changes at 390:** the column narrows from 358 to 342, so 39 blocks rebreak and the page grows 109 px
+  (Introduction +20, Pathway +32, Action Item +54, Falling behind +32, three sections a little shorter). The title
+  scales with the column, as it is built to. Nothing runs past x 366, no sideways scroll, 768 and up untouched (every
+  block checked at 768 to 1440). On its own it leaves six blocks ending on one word; with F8 there are none.
+- **Source:** his home phone frame `6382:29154` (24 margin, per the home audit), Haven's phone page, the rule's own
+  stated intent (match Haven). No framework phone frame exists.
+- **Recommendation:** yes, shipped with the home audit's nav change and with F8. On its own the body would sit 8 px
+  inside the logo above it, which reads worse than today.
+- Pictures: `img/phone-margin-390-top-before-after-haven.png` (before, after, Haven), `img/phone-margin-390-top-<before|after>.png`,
+  `img/phone-margin-390-action-hub-<before|after>.png`, `img/phone-margin-390-the-test-<before|after>.png`.
 
 ## Checked and fine, or by design
 
