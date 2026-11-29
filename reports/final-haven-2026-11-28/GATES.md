@@ -8,8 +8,8 @@ OWNS: reports/final-haven-2026-11-28/**, site/dev/final-haven/**
 Scope: an audit of the haven piece that reports only; no edits under site/ outside site/dev/final-haven/.
 
 - [x] G1: FINDINGS.md in reports/final-haven-2026-11-28/ lists every finding with page, width, element, what is wrong, what it should be and its source (Figma node id or written rule); each finding has a before picture
-  EVIDENCE: FINDINGS.md, 12 findings. Pictures in img/: 01 to 11 cover findings 1 to 11 (finding 8 is 09, finding 9
-  is 08, finding 10 is 10, finding 11 is 11). Finding 12 is a line break note that recommends no change; its
+  EVIDENCE: FINDINGS.md, 12 findings. Pictures in img/: 01 to 11 cover findings 1 to 11 by number; findings 5, 7, 8,
+  9 and 11 (his call) also have <n>-...-before.png and <n>-...-after.png from site/dev/final-haven/shoot.mjs. Finding 12 is a line break note that recommends no change; its
   evidence is the 1440 text measurements quoted in it, no picture.
 
 - [x] G2: the four standing checks still pass on the branch

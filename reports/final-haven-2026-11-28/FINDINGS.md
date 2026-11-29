@@ -2,7 +2,9 @@
 
 Page `/haven/` on main `06fbb24`, audited at 390, 768, 1024, 1150, 1200 and 1440. Report only: nothing under `site/`
 changed. Pictures are in `img/`; each shows the live page (before) and, where a Figma frame exists, his frame (what
-it should be).
+it should be). Every finding that needs his call also has a before and after pair, `<n>-...-before.png` and
+`<n>-...-after.png`, made with `site/dev/final-haven/shoot.mjs`: the after is my pick injected into the live page in
+the browser only.
 
 ## Summary
 
@@ -86,7 +88,8 @@ it should be).
 - Why it is his call: the grey arrows are what he approved on the 27 Nov board; the green is in the newer frame.
 - My pick: green. The frame is his latest word, and it ties the strip to the page's one accent colour. Wrong if he
   meant the newer frame as a copy and not a change.
-- Source: Figma `6464:57538` vector fills. Picture: `img/05-ticker-1440.png`.
+- Source: Figma `6464:57538` vector fills. Pictures: `img/05-ticker-1440.png` (page against frame); before and after
+  `img/05-ticker-arrows-before.png`, `img/05-ticker-arrows-after.png` from `site/dev/final-haven/shoot.mjs` (mock: the change injected into the live page in the browser, no site file changed).
 
 ### 6. Task titles break onto one line; his frame breaks them onto two (P2, plain fix)
 
@@ -109,7 +112,8 @@ it should be).
 - Why it is his call: a colour he approved on the board; the difference is small.
 - My pick: use his variable's #D2D2DB. It is a token in his file, and the page should follow tokens. Wrong if the
   darker grey was picked on purpose for contrast with the nav ink over it.
-- Source: Figma `6464:57599` fill. Picture: `img/07-bridge-colour-1440.png`.
+- Source: Figma `6464:57599` fill. Pictures: `img/07-bridge-colour-1440.png` (page against frame); before and after
+  `img/07-bridge-colour-before.png`, `img/07-bridge-colour-after.png` from `site/dev/final-haven/shoot.mjs` (mock: the change injected into the live page in the browser, no site file changed).
 
 ### 8. Testing insight cards show his Figma text with two typos, and final-copy.md is out of date (P1, His call)
 
@@ -126,10 +130,13 @@ it should be).
 - What it should be: the page and the copy file agree, and the cards read without typos.
 - Why it is his call: it is his copy and his yes put the Figma text back.
 - My pick: keep his Figma wording, fix only "to meet their needs", "to have more information" and "between
-  Confidantes" on the page and in his frame, then re-pull final-copy.md from the page so its check passes again. That
-  keeps his wording and removes the only errors a reader would notice. Wrong if he wants the 9 Nov rewrites back.
-- Source: `reference/haven/final-copy.md` lines under "Usability testing"; Figma `6464:57538` (same typos in the
-  frame). Picture: `img/09-testing-copy-1440.png`.
+  Confidantes" on the page, then re-pull final-copy.md from the page so its check passes again. That keeps his
+  wording and removes the only errors a reader would notice. Wrong if he wants the 9 Nov rewrites back.
+- Note for him: the same three slips are in his frame (`6464:57538`). Figma stays read only for this pass, so that
+  correction is his to make.
+- Source: `reference/haven/final-copy.md` lines under "Usability testing"; Figma `6464:57538`. Pictures:
+  `img/08-testing-copy-1440.png`; before and after `img/08-testing-copy-before.png`, `img/08-testing-copy-after.png`
+  from `site/dev/final-haven/shoot.mjs` (mock: the change injected into the live page in the browser, no site file changed).
 
 ### 9. Security body paragraph is hidden; his new frame shows it (P1, His call)
 
@@ -144,7 +151,8 @@ it should be).
 - My pick: show it at desktop as the frame does. Every other solution section on the page has its body paragraph;
   this is the only one without, and the frame is the newer source. On tablet and phone keep it hidden until he has a
   layout for it. Wrong if the frame still carries a paragraph he already dropped.
-- Source: Figma `6464:57846`. Picture: `img/08-security-body-1440.png`.
+- Source: Figma `6464:57846`. Pictures: `img/09-security-body-1440.png` (page against frame); before and after
+  `img/09-security-body-before.png`, `img/09-security-body-after.png` from `site/dev/final-haven/shoot.mjs` (mock: the change injected into the live page in the browser, no site file changed).
 
 ### 10. Phone Flow updates list is inset 8 px from the text above it (P2, plain fix)
 
@@ -168,7 +176,9 @@ it should be).
 - Why it is his call: the tablet layout is the one he approved on the 27 Nov board.
 - My pick: at 768 stack the caption under the phone at full width, as the page already does at 390. Wrong if he
   wants the side by side kept and would rather shrink the phone further.
-- Source: approved build and the readable text rule. Picture: `img/11-chat-caption-768.png`.
+- Source: approved build and the readable text rule. Pictures: `img/11-chat-caption-768.png`; before and after
+  `img/11-chat-caption-768-before.png`, `img/11-chat-caption-768-after.png` from `site/dev/final-haven/shoot.mjs` (mock: the change injected into the live page in the browser, no site file changed). The mock moves only the
+  caption; the phone stays at its built size.
 
 ### 12. Line breaks differ from the frame in a few headlines (P2, no change recommended)
 
