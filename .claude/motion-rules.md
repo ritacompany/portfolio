@@ -3,6 +3,10 @@
 Read on demand for any animation work on any page of the portfolio, with `.claude/motion-patterns.md`.
 If a case study has a motion plan of its own, that plan wins wherever the two differ.
 
+## Video first (his rule, 27 Nov)
+- New motion goes to him as a video first. It is built on the page only after he says yes to that video.
+- Keep it simple: the smallest build that matches the video he approved. No over engineering.
+
 ## Two kinds of motion
 - **Live** runs in the visitor's browser: scroll entrances, pins, scrubs, staggers, hover, a scripted
   mockup playing on the page. This is the default for anything on a case study page.

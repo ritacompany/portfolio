@@ -11,6 +11,8 @@ WHOSE PORTFOLIO THIS IS
 
 COPY
 - Never use Oxford commas.
+- Any new or rewritten copy gets the humanizer skill's full pass, run as the skill, every time
+  (his rule, 8 Nov). It replaces no-ai-slop.
 - Sentence case in running copy, including titles.
 - Lead with the point. Explain it the way you would to a friend. Cut UX jargon.
 
