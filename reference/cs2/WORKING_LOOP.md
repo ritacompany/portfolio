@@ -68,7 +68,7 @@ before the first reply, then HANDOFF.md for where things stand.
 - For each decision the body says what was decided, what else was weighed and why that option won, from his
   record. Cutting length never cuts reasoning; shorten by plainer sentences and by moving text beside images.
 - Versions in one row are not paired with versions in the next row unless he asks.
-- Run no-ai-slop as the skill on the final text of every version. Applying it from memory is not the pass.
+- Run humanizer as the skill on the final text of every version (his rule, 6 and 8 Nov: humanizer replaces no-ai-slop, every time). Applying it from memory is not the pass.
 - Each version's label carries a Covers line naming the points it includes, so he can compare versions.
 - Keep text short and beside the image it explains; break it up rather than filling a long column.
 - Each image slot is a dashed gray frame with a note inside saying what the image is. He makes the images.
@@ -80,7 +80,7 @@ before the first reply, then HANDOFF.md for where things stand.
 
 ## Checks, in order
 
-1. Voice pass: no-ai-slop on every line before it goes on the canvas. Say it was run.
+1. Voice pass: humanizer on every line before it goes on the canvas. Say it was run.
 2. Canvas copy guard: runs on every canvas publish and refuses dashes, Oxford commas, quotes, AI
    vocabulary and colleague names (`.claude/hooks/canvas-copy-guard.mjs`). Enforced.
 3. Reader check (`reference/cs2/reader-check/README.md`): three runs, PASS needed, on every version. All
@@ -88,7 +88,7 @@ before the first reply, then HANDOFF.md for where things stand.
    Enforced (.claude/hooks/cs2-cost-guard.mjs): sub-agents must be Sonnet, and a fourth in one turn is
    refused until aggregate.py has run in that turn; then one re-check round (up to six agents) is
    allowed, and a seventh waits for him to ask for a re-run.
-Nothing goes on the canvas before all three. His rule: no-ai-slop and the reader check are not optional.
+Nothing goes on the canvas before all three. His rule: humanizer and the reader check are not optional.
 Load unlazy once per session, and again after the session compacts. Enforced: a stop hook
 (.claude/hooks/unlazy-every-turn.mjs) refuses to end a turn that used work tools when it has not been
 loaded since the session started or last compacted.
