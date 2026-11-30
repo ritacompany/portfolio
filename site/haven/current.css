@@ -313,21 +313,6 @@
   .ending .ending__bottom, .ending:has(.has-active) .ending__bottom { margin-top: 48px; }
 }
 
-/* Ending bar on a phone (his ask, 23 Nov): short names, "Mondai design system CS" and
-   "Mondai framework CS", and no Explore more case studies. The short name is a second span in the markup,
-   shown only under 768. */
-.ending-bar .eb-short { display: none; }
-@media (max-width: 767px) {
-  .ending-bar .eb-long { display: none; }
-  .ending-bar .eb-short { display: inline; }
-  /* Two lines at most at 320: the bar takes the 16 px phone margin and a 16 px gap, and each name breaks evenly. */
-  .ending-bar { grid-template-columns: 1fr 1fr; grid-template-areas: "prev next"; row-gap: 0; column-gap: 16px; padding-inline: 16px; }
-  .ending-bar .eb-short { text-wrap: balance; }
-  .ending-bar__all { display: none; }
-}
-/* Under 360 the names step to 12 px, the floor, so they stay on two lines at 320. */
-@media (max-width: 359px) { .ending-bar .eb-short { font-size: 12px; } }
-
 /* Nav on a phone (his call, 23 Nov: the phone bar is the site's mobile navigation): the bar and menu from
    his Mobile frames 6382:29154, as Home builds them in home.css. Solid Neutral/1000 bar fixed at the top with the logo and the burger; the burger opens
    the full screen menu. Haven carries its own copy for now; one shared copy in components.css is the follow up, done with Home. */
@@ -363,20 +348,12 @@
 @media (max-width: 767px) {
   main, .site-nav { --m: var(--grid-margin); }
   .ending { --edge: var(--grid-margin); }
-  /* Each name is two set lines (Mondai design / system CS, Mondai / framework CS), inside the 24 margins with at
-     least the 24 gutter between them; the links lose their 6 px side padding here so both fit at 320. */
-  .ending-bar { grid-template-columns: auto auto; justify-content: space-between; column-gap: var(--grid-gutter); padding-inline: var(--grid-margin); }
-  .ending-bar .eb-short { white-space: nowrap; }
-  .ending-bar__prev, .ending-bar__next { padding-inline: 0; }
-  .ending-bar__prev img { margin-left: -8.69px; }
   #site-menu.menu { padding-inline: var(--grid-margin); }
   /* The interview numbers had no side margin at all on a phone; they now sit inside the grid like the rest. */
   .stats { padding-inline: var(--grid-margin); }
   .stats__row, .stat-total { column-gap: var(--grid-gutter); }
   .cards-research, .security__media { gap: var(--grid-gutter); }
 }
-/* Under 390 the two names step to 12 px, the floor, so they fit side by side. */
-@media (max-width: 389px) { .ending-bar .eb-short { font-size: 12px; } }
 
 /* Quiz on a phone (his ask 24 Nov, his yes 25 Nov): no pillars. The five areas float in place above the phone,
    each icon with its label centred under it, scattered, swaying gently side to side (a slow "float": a few px of

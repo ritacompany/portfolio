@@ -275,6 +275,10 @@
   .works .work-card__media { order: 3; flex: 0 0 100%; margin-top: 15.71px; }
   .work-card__desc { order: 4; flex: none; position: static; margin: 20px 0 0; white-space: nowrap; }
   .work-card .work-card__more { order: 5; flex: none; margin: 20px 0 0 auto; }
+  /* Once either card is tight, both drop Learn more under the description, left aligned, 20 below (his 24 Nov
+     phone rule, carried to tablet on his board answer, 29 Nov; js/home-motion.js adds .is-stacked). */
+  .works__cards.is-stacked .work-card__desc { flex-basis: 100%; }
+  .works__cards.is-stacked .work-card .work-card__more { margin-left: 0; }
 }
 
 /* Phone, under 768: his Mobile frames (Portfolio Design, VC, 4929:12379, 10 Nov), drawn at 402 by 874.

@@ -467,6 +467,19 @@
 .ending-bar__all { display: none; }
 .ending-bar__next { grid-column: -2; }
 
+/* Ending bar on a phone, every page: the plain case study names (his board note, 29 Nov: "design system cs" and
+   "lgbtqia teen app cs"; Framework CS on Haven's own bar in the same style), inside the 24 margins with the 24 gutter
+   between them; a name that does not fit on one line breaks evenly onto two. The short name is a second span in the markup, shown only under 768. */
+.ending-bar .eb-short { display: none; }
+@media (max-width: 767.98px) {
+  .ending-bar .eb-long { display: none; }
+  .ending-bar .eb-short { display: inline; white-space: normal; text-wrap: balance; }
+  .ending-bar { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); grid-template-areas: "prev next"; row-gap: 0; column-gap: var(--grid-gutter); padding-inline: var(--grid-margin); }
+  .ending-bar__prev, .ending-bar__next { grid-column: auto; padding-inline: 0; }
+}
+/* Under 390 the names step to 12 px, the floor. */
+@media (max-width: 389.98px) { .ending-bar .eb-short { font-size: 12px; } }
+
 @media (max-width: 767.98px) {
   .navbar__logo { grid-column: 1; }
   .navbar__role { display: none; }
