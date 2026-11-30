@@ -1,9 +1,8 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 
-// `npm run build` copies public/ (the holding page Vercel deploys today) into dist/.
-// `npm run build:site` copies site/ (the real site) into dist/ for a local check.
-// At launch (S4) the default flips to site/; see docs/SITE_SETUP.md.
-const source = process.argv[2] === "site" ? "site/" : "public/";
+// `npm run build` (what Vercel runs) copies site/ into dist/. `node scripts/build.mjs public` builds the old
+// holding page instead, kept until the real site is live on the domain; see docs/SITE_SETUP.md.
+const source = process.argv[2] === "public" ? "public/" : "site/";
 
 const projectRoot = new URL("../", import.meta.url);
 const sourceDirectory = new URL(source, projectRoot);

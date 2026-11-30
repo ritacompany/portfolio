@@ -80,19 +80,21 @@ Copies `site/` into `dist/` to check exactly what would deploy.
 Asset rule: export from Figma with `download_assets`, save into `site/assets/img/` (or the page's own
 `assets/` folder) as WebP or JPG for photos and SVG for vectors, never link a Figma URL.
 
-## What deploys today, and what flips at launch
+## Launch
 
-Nothing about the deploy changed. `npm run build`, which Vercel runs, still copies the holding page
-in `public/` into `dist/`. `vercel.json` still sends `noindex, nofollow` on every response, and both
-`robots.txt` files disallow everything. Vercel settings were not touched.
+Branch `claude/launch-ready` holds the code side of launch (S4), ready to merge:
 
-At launch (S4), with Chadwick's domain access:
+- `npm run build`, which Vercel runs, now copies `site/` into `dist/` (still without `site/dev`,
+  `site/motion-lab` and Haven's profile study). `node scripts/build.mjs public` builds the old holding page.
+- `vercel.json` no longer sends `noindex, nofollow`; the robots meta tags are gone from the pages.
+- `site/robots.txt` allows everything and points at the new `site/sitemap.xml`.
 
-1. In `package.json`, point `build` at the site: `node scripts/build.mjs site`.
-2. In `vercel.json`, remove the `X-Robots-Tag` header.
-3. Replace `site/robots.txt` with an allow rule and a sitemap line, and drop the robots meta tag.
-4. Add chadwickfenner.com to the Vercel project and switch DNS.
-5. Delete `public/` once the real site is live.
+Merging it makes the Vercel deployment serve the real site and lets search engines in, so merge it on launch
+day. What only Chadwick can do, with his domain access:
+
+1. Add chadwickfenner.com to the Vercel project.
+2. Switch the domain's DNS from Framer to the records Vercel shows.
+3. Once the real site is live on the domain, delete `public/`.
 
 ## Reused from earlier work
 
