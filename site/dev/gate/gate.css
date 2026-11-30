@@ -1,0 +1,93 @@
+/* The password page. Self contained: before the password is in, the middleware lets through only this
+   folder, the logo and the three Satoshi files, so the site's own stylesheets are out of reach. Values
+   are copied from site/css/tokens.css (Portfolio neutrals, Xoxo/100, grid margins, ease) and the pill
+   pair copies the Button (5812:22672): two outlined pills, the second overlapping the first by 3 px. */
+
+@font-face { font-family: "Satoshi"; src: url("/assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Satoshi"; src: url("/assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --neutral-000: #ffffff;
+  --neutral-100: #e8e7ee;
+  --neutral-550: #7b7b86;
+  --neutral-590: #4b4b52;
+  --neutral-900: #040405;
+  --xoxo-100: #f47f97;
+  --font: "Satoshi", system-ui, sans-serif;
+  --grid-margin: 40px;
+  --ease-quart-out: cubic-bezier(0.25, 1, 0.5, 1);
+  --pill-h: 76px;
+  --pill-stroke: 3px;
+  --label-size: 40px;
+}
+@media (max-width: 1023px) { :root { --grid-margin: 32px; } }
+@media (max-width: 767px) { :root { --grid-margin: 24px; --pill-h: 56px; --pill-stroke: 2px; --label-size: 24px; } }
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; grid-template-rows: auto 1fr;
+  background: var(--neutral-900); color: var(--neutral-100);
+  font: 500 16px/1.4 var(--font);
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--neutral-000); color: var(--neutral-900); }
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+}
+
+.gate-header { padding: 33px var(--grid-margin) 0; }
+.gate-logo { display: block; width: 47px; height: auto; }
+
+.gate { display: grid; grid-template-columns: minmax(0, 1fr); place-items: center; padding: 0 var(--grid-margin) 12vh; }
+.gate-form { width: min(100%, 560px); }
+
+/* The pair: a label pill that takes the typing, and the round button that sends it. */
+.gate-pills { display: flex; align-items: center; }
+.gate-input {
+  flex: 1; min-width: 0; height: var(--pill-h);
+  padding: 0 calc(var(--pill-h) * 0.32);
+  border: var(--pill-stroke) solid var(--neutral-590); border-radius: 999px;
+  background: none; color: var(--neutral-100);
+  font: 700 var(--label-size)/1 var(--font); letter-spacing: -0.01em;
+  outline: none; caret-color: var(--neutral-100);
+  transition: border-color 160ms var(--ease-quart-out);
+}
+/* The placeholder sets in capitals like the Button label; what he types stays as typed. */
+.gate-input::placeholder { color: var(--neutral-550); text-transform: uppercase; opacity: 1; }
+.gate-input:hover { border-color: var(--neutral-550); }
+.gate-input:focus-visible, .gate-input:not(:placeholder-shown) { border-color: var(--neutral-100); }
+
+.gate-button {
+  flex: none; display: grid; place-items: center;
+  width: var(--pill-h); height: var(--pill-h); margin-left: -3px;
+  border: var(--pill-stroke) solid var(--neutral-590); border-radius: 999px;
+  background: none; color: var(--neutral-550); cursor: pointer;
+  transition: background-color 160ms var(--ease-quart-out), border-color 160ms var(--ease-quart-out), color 160ms var(--ease-quart-out), transform 120ms var(--ease-quart-out);
+}
+.gate-button svg { width: calc(var(--pill-h) * 0.4); height: auto; }
+/* Once there is something to send, the button wakes up with the input; hover fills it like the Small button. */
+.gate-input:not(:placeholder-shown) + .gate-button { border-color: var(--neutral-100); color: var(--neutral-100); }
+.gate-input:not(:placeholder-shown) + .gate-button:hover,
+.gate-button:focus-visible { background: var(--neutral-100); border-color: var(--neutral-100); color: var(--neutral-900); outline: none; }
+.gate-button:active { transform: scale(0.96); }
+
+.gate-error {
+  margin-top: 16px; padding-left: calc(var(--pill-h) * 0.32 + var(--pill-stroke));
+  color: var(--xoxo-100); font: 500 14px/20px var(--font); letter-spacing: 0.02em; text-transform: uppercase;
+}
+.gate-form[data-state="wrong"] .gate-input:placeholder-shown { border-color: var(--xoxo-100); }
+.gate-form[data-state="wrong"] .gate-pills { animation: gate-nope 360ms var(--ease-quart-out) 1; }
+@keyframes gate-nope {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-10px); }
+  45% { transform: translateX(8px); }
+  70% { transform: translateX(-4px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gate-form[data-state="wrong"] .gate-pills { animation: none; }
+  * { transition: none !important; }
+}

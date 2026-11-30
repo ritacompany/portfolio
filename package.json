@@ -2,7 +2,7 @@
   "name": "chadwick-portfolio",
   "private": true,
   "scripts": {
-    "build": "node scripts/build.mjs",
+    "build": "node scripts/build.mjs site",
     "build:site": "node scripts/build.mjs site",
     "dev": "node scripts/serve.mjs",
     "check": "node scripts/check-site.mjs",

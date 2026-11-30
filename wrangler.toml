@@ -1,0 +1,6 @@
+# Cloudflare Pages settings for chadwickfenner.com. Pages builds with `npm run build` (set in the
+# dashboard) and serves dist/; functions/_middleware.js is the password gate in front of every path.
+# The password is the secret GATE_PASSWORD, set in the dashboard, never here.
+name = "chadwick-portfolio"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-11-01"

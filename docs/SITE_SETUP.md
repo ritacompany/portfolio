@@ -1,5 +1,14 @@
 # Site setup (S0)
 
+## Hosting, 30 Nov: Cloudflare Pages behind a password
+
+The hosting rows below that name Vercel are out of date. The site now goes live on Cloudflare Pages:
+`npm run build` copies `site/` into `dist/`, and `functions/_middleware.js` puts every path behind one
+shared password, held only as the Pages secret `GATE_PASSWORD`. Indexing stays off (noindex header on every
+response, robots.txt disallows all) until he opens the site to the public. Why Cloudflare and not Vercel, with
+sources: `reports/go-live-2026-11-30/DECISION.md`. The steps only he can do: `reports/go-live-2026-11-30/STEPS.md`.
+`vercel.json` stays only so an old Vercel link keeps its noindex header; nothing deploys there.
+
 16 Oct 2026. Status: done, awaiting Chadwick's review. Nothing here is deployed.
 
 The real site lives in `site/`. It is plain HTML, CSS and JavaScript with no framework and no
