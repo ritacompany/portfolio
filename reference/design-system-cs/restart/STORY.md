@@ -1,8 +1,8 @@
 # CS3 story and section information (content only, no layout)
 
 1 Dec 2026, leaf L4 of the restart, written by the lead from `AUDIENCE.md`, `PROBLEMS.md` and `PROCESS.md`. This is
-the information each section carries, in page order. Layout comes after he marks this. Round 2, after the independent review and reader check of round 1 (`REVIEW-round1.json`,
-`../reader-check/restart/`). Copy lines (statement, body, headlines, eyebrows, Says) went through humanizer as the
+the information each section carries, in page order. Layout comes after he marks this. Round 5, after four rounds of independent review and reader check (`REVIEW-round1.json` to `REVIEW-round4.json`,
+`../reader-check/restart` to `restart4`). Copy lines (statement, body, headlines, eyebrows, Says) went through humanizer as the
 skill, line by line, in `HUMANIZER-LOG.md`, and no-ai-slop in detect mode, in `SLOP-LOG.md`. Marks:
 CONFIRMED, ESTIMATE, PARAPHRASE, INFERENCE. Sources are for checking and never shown inline; each section ends on one
 sources line on the page.
@@ -50,20 +50,20 @@ stays out (PROBLEMS.md, Rejected candidates).
 ## Hero
 
 Title: Design System CS
-Title, his call: keep Design System CS, or change to AI Ready Design System CS or Mondai Design System CS. Yes to the
-first matches Framework CS and Haven CS, though it is the title on the hero he called confusing on 1 Dec; yes to the
-second puts the AI point where a skimmer sees it; yes to the third names a product a cold reader cannot yet place.
-Lead's pick: Design System CS, because the statement under it now does the explaining and it matches his two shipped
-titles. Changing it only makes sense if the title itself, not the old text under it, was what made no sense.
-Role, Affiliate, Focus: Founding designer matches the shipped CS2 and Mondai pages (his own phrase elsewhere is lead
-designer, CONTEXT.md:177); Mondai; Focus from his angle, ANSWERS.md:18.
+Title, his call: keep Design System CS or change it? Yes to a change means AI Ready Design System CS, which puts the
+AI point where a skimmer sees it, or Mondai Design System CS, which names a product a cold reader cannot yet place. No
+means Design System CS, which matches Framework CS and Haven CS but is the title on the hero he called confusing on
+1 Dec. Lead's pick: no change, because the statement under it now carries the explaining; change it only if the title
+itself, not the old text under it, was what made no sense.
+Role note: Founding designer matches the shipped CS2 and Mondai pages; his own phrase elsewhere is lead designer
+(CONTEXT.md:177). Changing it means changing all three pages.
 Role: Founding designer
 Affiliate: Mondai
 Focus: Design systems and AI.
 Image: the Mondai mark, as on the CS2 hero.
 Statement: Designed so designers, developers and AI agents can all build one product from the same system.
 Body:
-Mondai is an AI guide for people finding their way into tech, built by a small team of designers and developers working alongside AI agents. When I took it on, the brand was a call to action button, a colour palette, four brand images and two typefaces. By the time agents were building screens, the system had grown into a Figma library of 94 components, and almost none of them described themselves to a stranger or an agent.
+Mondai is an AI guide for people finding their way into tech, built by a small team of designers and developers working alongside AI agents. When I took it on, the brand was a call to action button, a colour palette, four brand images and two typefaces. By the time agents were building screens, the library had 94 components and almost none described themselves to a stranger or an agent, so each new screen rested on what its builder guessed.
 I built the system out from there and wrote it down, so each colour you can pick has one job and agents read the same written rules people do. Mondai hasn't launched, so this case study shows how the team and its agents build from the system, not how users respond to the product.
 Evidence: product line from the shipped CS2 statement, site/mondai/framework/index.html (CONFIRMED, plain reworded);
 small team: three designers in the first system, SOURCES.md:38, developers present per ANSWERS.md:14 (CONFIRMED for
@@ -78,11 +78,11 @@ body 2, the CS2 pattern.
 ## Section 1
 
 Eyebrow: Why it needed a system
-Headline: Almost nothing in Mondai's system explained itself, agents drifted past the checks and one decision could not reach every screen.
+Headline: Little was written down, agents drifted off the system unseen and one decision had no way to reach every screen.
 Says:
 01. Little was written down: only 4 of 94 components said what they were for, and none of the variables had a name a developer could find in code.
 02. Agents drifted off the system: one agent built a screen with buttons the system never had, and the automated checks passed it until I rejected it by eye. A colour that was never in the system spread because each new session repeated it.
-03. Nothing was connected: the MVP's 236 buttons came in 33 different widths and spacing pointed at raw numbers, so one decision about the system could not reach every screen.
+03. Nothing was connected: the MVP's 236 buttons came in 33 different widths and spacing pointed at raw numbers, so one decision about the system had no way to reach every screen.
 04. The field was moving: in one survey, 20 of 21 public design systems already had a direct connection that AI tools could use to read them, so a system only people could read was out of step.
 Problem answered: P1, P2, P3 (all three, named once here as the setup)
 Evidence: P1 N22 4 of 94, N21 0 of 235 (CONFIRMED); P2 20 Sep buttons passing the spacing, type, colour and radius
@@ -103,8 +103,8 @@ where the market is (his 1 Dec words); numbered sub points, his own anatomy.
 Eyebrow: The system
 Headline: Each rule is written down with its reason, so the next person or agent to build a screen can follow it.
 Says:
-01. Content sits on the grid: page margins land on the edges of a 12 column grid, and a content frame's right edge lands on a column edge unless it hugs its content, because an agent places things by numbers and treats a guide as optional. The margin is 48 pixels, which keeps every column a whole number of pixels.
-02. Each colour has one job: the product is dark, and green is the one accent, the colour that draws the eye and marks an action. Magenta marks work a person did not finish this week and carries into the next, because carrying work over is not a mistake and magenta sits softer than the orange of an alert or the red of an error.
+01. Content sits on the grid: page margins land on the edges of a 12 column grid, and content that stretches to fill its space ends on a column edge too, because an agent places things by numbers and treats a guide as optional. The margin is 48 pixels, which keeps every column a whole number of pixels.
+02. Each colour has one job: a person or an agent picks a colour by what it does. The product is dark, and green is the colour that draws the eye and marks an action. Magenta marks work a person did not finish this week and carries into the next, because carrying work over is not a mistake and magenta sits softer than the orange of an alert or the red of an error.
 03. Button width follows the grid: a button outside a container is one or two grid columns wide, never sized to its label.
 04. AI written pages have their own type: some pages are written entirely by AI, so I designed the text styles and templates that writing drops into, all in sentence case.
 Problem answered: P3 (one decision per choice, set on real screens), P2 for the grid as a rule agents follow, P1 for the type
@@ -124,7 +124,7 @@ foundation names (REFERENCE-BOARD.md t36); caption an image with a rule (CleverX
 Eyebrow: How it works
 Headline: Nearly every component says what it is for, so a designer, a developer or an agent can tell which one fits the job.
 Says:
-Components with a description went from 4 of 94 to 105 of 106, and variables with a name developers use in code went from none to 425 of 431.
+Little was written down, so nearly every component now says what it is for: components with a description went from 4 of 94 to 105 of 106, and variables with a name developers use in code went from none to 425 of 431.
 Each name says what it paints or spaces and means one value, and the colour pickers show only the colours named for their job, so they offer no raw colour.
 Every text style is tied to a named size, 19 of 19, so text written by AI lands in the same sizes as text a designer sets.
 Problem answered: P1
@@ -132,16 +132,16 @@ Evidence: N22 4 of 94 to 105 of 106 (CONFIRMED); N21 0 of 235 to 425 of 431 (CON
 DECISIONS.md:272, 17 Oct (CONFIRMED); roles only in pickers DECISIONS.md:246, 22 Oct, N32 (CONFIRMED); N24 0 of 18 to
 19 of 19 (CONFIRMED); 
 Sources line on the page: Figma library read; Mondai design decision log.
-Image: one diagram of how a screen gets made: a person or an agent picks a component, reads its description, takes named colours and sizes, and the screen goes to a developer with the same names in code.
+Image: drawn new from the Says, no existing source. One diagram of how a screen gets made: a person or an agent picks a component, reads its description, takes named colours and sizes, and the screen goes to a developer with the same names in code.
 Tactic: one diagram of how a screen gets made (Marques's five step diagram, COMBINED.md), shown in the image;
 starting point printed with every number (t44), shown in Says line 1.
 ## Section 4
 
 Eyebrow: Building with AI
-Headline: I let agents build screens from the library by written rules, and a check only counts once it has caught mistakes put in on purpose.
+Headline: I let agents build screens from written rules, and I trust a check only after it has caught mistakes planted on purpose.
 Says:
-The rules agents load before they build point back to dated decisions and their reasons. Anything drawn outside Figma has to use the complete system, because I cannot judge a screen that does not look like the real product.
-The record of those tests has grown from 10 entries to 74, and a check with no passing entry is treated as untested.
+Agents drifted when a rule was only a guide, so the rules agents load before they build point back to dated decisions and their reasons. Any screen an agent draws outside Figma has to use the complete system too, because I cannot judge a screen that does not look like the real product.
+The log of those planted mistake tests has grown from 10 entries to 74, and a check with no passing entry in it is treated as untested.
 In one test build, an agent made three finished screens in Figma from the library in under ten minutes.
 I review each round of screens by eye before it ships.
 Problem answered: P2
@@ -152,23 +152,23 @@ untested", Mondai ops/check-ledger.md header (CONFIRMED); rules agents load cite
 .claude/skills/mondai-design/SKILL.md:137, :159, :186 in the Mondai repo (CONFIRMED); N18 three screens in 9.7 minutes, one build
 (CONFIRMED); his review rounds N12 (CONFIRMED).
 Sources line on the page: Mondai check ledger and build records.
-Image: a real check output and the screen it checked, the caught mistake marked and the rule it broke named in one line. Needs a real one from the Mondai repo; if none with a caught mistake exists, use the planted mistake run in ops/check-ledger.md lines 39 to 41.
+Image: a real check output and the screen it checked, the caught mistake marked and the rule it broke named in one line. Needs a real one from the Mondai repo; if none with a caught mistake exists, use the 28 Oct icon line check in the Mondai check ledger (cite the row by date, not line): a real screen with planted mistakes, 4 of 4 caught, 0 of 7 clean flagged.
 Tactic: the answer to P2 shown as how the system works, not as the day it failed (PROCESS.md, problems); one named
 move, the proof that the checks are tested, in Says line 2.
 ## Section 5
 
 Eyebrow: What changed
-Headline: Screens now reach developers with far fewer faults, and their spacing points to named values instead of raw numbers.
+Headline: Screens now reach developers with far fewer faults, and on the feature areas measured most spacing points to named values.
 Says:
 Faults the automated check finds in screens sent to developers fell from about six a screen across 99 screens to 1.3 across 72. The next two features were built under a rule that the check must come back clean, and they reached developers with none of the agents' own faults.
-About 800 spacing values on two feature areas pointed at raw numbers, by the record's own estimate. A script moved 669 of them onto named spacing, and across the main product screens it switched 3,559 spacing values to named ones.
+Spacing on two feature areas had pointed at raw numbers, about 800 values by the design team's own estimate. A script moved 669 of them onto named spacing, and across the main product screens it re-linked 3,559 spacing, radius and border settings with no change in value.
 Changes to a feature after it reached developers fell from 24 to 12, 7 and then 2, though the newer features have had less time to collect them.
 Problem answered: P2, P3
 Evidence: N9 596 on 99 screens (6.0 a screen), 97 on 72 (1.3, printed as is), then 0 of the agents' own on Mentor events and 0 on Studio
 (CONFIRMED; the later zeros are the check gate holding); N20 about 800 raw (ESTIMATE, stated as one on the page), 669 bound, 3,559 swaps on the MVP (CONFIRMED; the
 record's "0 mismatches" is left off the page because its meaning could not be checked); N8 24, 12, 7, 2 commits (ESTIMATE, windows unequal, stated in the line itself).
 Sources line on the page: Figma check records per feature; repository history (estimate).
-Image: four numbers, each with its starting point printed with it: about six faults a screen to 1.3; 669 of about 800 raw spacing values moved; 3,559 values switched; 24 changes after handoff to 2.
+Image: four numbers, each with its starting point printed with it: about six faults a screen to 1.3; 669 of about 800 raw spacing values moved; 3,559 settings re-linked; 24 changes after handoff to 2.
 Tactic: baseline, change, after (design-impact-reporting), in every Says line; the caveat in the line, not hidden.
 ## Section 6
 
@@ -176,7 +176,7 @@ Eyebrow: Still being built
 Headline: The system is not finished, and a fresh agent still makes about as many mistakes as one did before the latest round of work.
 Says:
 Three fresh agents built the same screen from the library alone after the latest round of naming and rules, and made about 35 mistakes a build against about 31 before, counting wrong colours, components and spacing.
-When last measured, the library's own components were mostly not yet wired to the system: under 7 percent of their gaps and under 2 percent of their paddings used named spacing, though about two thirds of their colour used the colours named for their job.
+When last measured, the library's own components were mostly not yet wired to the system: under 7 percent of their gaps and under 2 percent of their paddings used named spacing, though about 69 percent of their colour used the colours named for their job.
 My review rounds have not dropped either, so a first try that comes out clean is still the open problem.
 Problem answered: P1, P2 (what they still leave open)
 Evidence: N17 about 31 before and 35 after, 31 against 31 without two counts not the agents' own (CONFIRMED; that
@@ -189,7 +189,7 @@ Tactic: close with limits, not a recap (CleverX, Valerie Lin); honest imperfecti
 
 - check.mjs story: structure, problem ids carried, headline length, copy check on every copy line. STORY_OK.
 - Humanizer loaded and run on every copy line, one entry per line, HUMANIZER-LOG.md; no-ai-slop detect, SLOP-LOG.md.
-- Reader check: round 1 reader-check/restart/ FAIL (9 flags); round 2 reader-check/restart2/ FAIL (9 flags, all
-  fixed in round 3); round 3 reader-check/restart3/, result in REVIEW.json.
-- Independent review: round 1 REVIEW-round1.json FAIL (scores 3 to 8); round 2 REVIEW-round2.json FAIL (6 to 9);
-  round 3 REVIEW.json.
+- Reader check and independent review, rounds 1 to 4: all FAIL, scores rising from 3 to 8 (round 1) to 8 to 9 (round
+  4); every finding of each round fixed in the next. Round 5: reader-check/restart5/ and REVIEW-round5.json.
+- Section 1 sub point 04 (the field) is market context by design and has no answering section.
+- Hero: "rested on what its builder guessed" is INFERENCE from the drift evidence in Section 1 02.

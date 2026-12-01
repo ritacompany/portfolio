@@ -67,7 +67,7 @@ The shape: content first, whole page in order, proposals he marks, tactics appli
 |---|---|---|---|---|---|
 | 0 | Frame | Four answers (who reads and what they decide, what the case study argues in one contestable sentence, the one thing they can repeat, what was at stake) plus the intake answers from files, not asked of him | `anthropic-skills:case-study`, `design-brief` | `check.mjs audience` | script, run by the lead (a request until the hook below) |
 | 1 | Problems | `PROBLEMS.md`, three or more, each with starting numbers and how solved, each marked | `design-rationale`, `design-impact-reporting`, `design-system-adoption` | `check.mjs problems` | script |
-| 2 | Content plan | `STORY.md`: hero first, then sections in order | `content-strategy`, `anthropic-skills:case-study`, `humanizer`, `no-ai-slop` | `check.mjs story`, reader check with three added questions | script and hook proposal E8 |
+| 2 | Content plan | `STORY.md`: hero first, then sections in order | `content-strategy`, `anthropic-skills:case-study`, `humanizer`, `no-ai-slop` | `check.mjs story`, reader check (the three added questions are proposed, not yet run) | script and hook proposal E8 |
 | 3 | Tactics | One proposal per change, five parts each, one named move per section at most | `anthropic-skills:case-study`, `humanizer` | claim check, reader check | request, then his marks |
 | 4 | Images | Per section, the image it needs and what it must prove | none new | `check.mjs story` (no `Layout:` field) | script |
 | 5 | Canvas | Master holds approved sections as plain text with dashed image slots. Layout versions only for what he names | `case-study-canvas` | guard | hook |
