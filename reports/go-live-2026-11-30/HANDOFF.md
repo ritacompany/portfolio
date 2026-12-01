@@ -14,7 +14,15 @@ Updated 1 Dec 2026. Read this first for any go live work, in Claude Code or in t
   nameserver switch). Both need his steps first.
 - PR #68 (the old open launch on Vercel) is closed; do not reopen it. Indexing stays off while the site is locked.
 
-## 30 Nov: paused before the domain switch
+## 1 Dec: no password; the domain shows Coming soon
+
+His call, 1 Dec: no password on any address. chadwickfenner.com and www show site/soon/ ("Coming soon.", his spec)
+on every path; chadwick-portfolio.pages.dev serves the full site while he finishes it. `functions/_middleware.js`
+does the routing (SOON_HOSTS). The password gate, its page and its test are removed. STEPS.md 8 to 11 no longer
+apply; the GATE_PASSWORD secret in Cloudflare is unused and can be deleted. Next: STEPS.md 12 to 19, with his OK on
+the email records before Porkbun. Launch later: empty SOON_HOSTS.
+
+## 30 Nov: paused before the domain switch (superseded above)
 
 - Steps 2 to 11 are done. Project chadwick-portfolio is on Cloudflare Pages; GATE_PASSWORD is set (typed by him);
   Fail closed is on. He tested the password on pages.dev and it worked.

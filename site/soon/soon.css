@@ -1,0 +1,21 @@
+/* The holding page chadwickfenner.com shows while the site is finished on chadwick-portfolio.pages.dev.
+   His spec, 1 Dec: the site's black background, "Coming soon." in bold Satoshi at 16 px, neutral 200.
+   Colors are copied from site/css/tokens.css. */
+
+@font-face { font-family: "Satoshi"; src: url("/assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  --neutral-200: #dedee5;
+  --neutral-900: #040405;
+}
+
+* { margin: 0; box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  min-height: 100vh; min-height: 100dvh;
+  display: grid; place-items: center;
+  padding: 24px;
+  background: var(--neutral-900); color: var(--neutral-200);
+  font: 700 16px/1.4 "Satoshi", system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
