@@ -14,6 +14,17 @@ Updated 1 Dec 2026. Read this first for any go live work, in Claude Code or in t
   nameserver switch). Both need his steps first.
 - PR #68 (the old open launch on Vercel) is closed; do not reopen it. Indexing stays off while the site is locked.
 
+## 30 Nov: paused before the domain switch
+
+- Steps 2 to 11 are done. Project chadwick-portfolio is on Cloudflare Pages; GATE_PASSWORD is set (typed by him);
+  Fail closed is on. He tested the password on pages.dev and it worked.
+- His call: hold at chadwick-portfolio.pages.dev while he finishes the site, and leave that address open with no
+  password. `functions/_middleware.js` OPEN_HOSTS skips the gate for that one host only; noindex stays on.
+  chadwickfenner.com and any other host stay locked.
+- Domain switch (steps 12 to 19) not started. Porkbun, DNS and email untouched. Before step 12, ask him whether
+  the live domain keeps the password; if yes, nothing in code changes; to lock pages.dev too, empty OPEN_HOSTS.
+- Later, after go live: set up hello@chadwickfenner.com as a Google Workspace alias of chadwick@.
+
 ## Next action
 
 Chadwick does the four "do these yourself first" items at the top of `STEPS.md` (his own Cloudflare account, signed

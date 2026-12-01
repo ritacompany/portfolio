@@ -7,6 +7,10 @@
 // The form posts to /__gate; the right password sets a signed cookie for 30 days and sends the visitor
 // back to the page they asked for. The cookie is an expiry time signed with HMAC SHA-256 keyed by the
 // password, so changing the password signs everyone out.
+//
+// Preview address left open (his call, 30 Nov): requests to the project's own pages.dev address skip the
+// password while he finishes the site there. chadwickfenner.com and every other host stay locked. The
+// noindex headers still apply on pages.dev. To lock pages.dev again, empty OPEN_HOSTS.
 
 const COOKIE = "cf_gate";
 const MAX_AGE = 60 * 60 * 24 * 30;
@@ -29,6 +33,8 @@ const SITE_HEADERS = {
   "Referrer-Policy": "no-referrer",
   "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
 };
+
+const OPEN_HOSTS = new Set(["chadwick-portfolio.pages.dev"]);
 
 const encoder = new TextEncoder();
 
@@ -100,6 +106,10 @@ export async function onRequest(context) {
   const { request, env, next } = context;
   const url = new URL(request.url);
   const secret = env.GATE_PASSWORD;
+
+  if (OPEN_HOSTS.has(url.hostname)) {
+    return withHeaders(await next());
+  }
 
   if (!secret) {
     return withHeaders(new Response("This site is not set up yet.", { status: 503, headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" } }));
