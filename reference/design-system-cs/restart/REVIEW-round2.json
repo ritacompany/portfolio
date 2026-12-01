@@ -1,0 +1,169 @@
+{
+ "verdict": "FAIL",
+ "factual_errors": [
+  "Section 5 Says 2: 'On the first two features, 669 spacing values ...'. NUMBERS.md N20 (line 220): '669 bound (Cohorts 462, Peer Connect 207)'; N1 (line 38) calls Peer Connect the sprint 'before the design system rebuild took hold'. Section 5 line 1 uses 'the next two features' for Mentor events and Studio (N8/N9), so 'first two features' reads as Journey Advisement and Student Advisement. Wrong scope.",
+  "Section 2 headline: 'Every rule in the system was set on real Mondai screens'. Only the margin rule has that record (DECISIONS.md:541-543, 'approved it on 26 Sep from previews of five real screens'). Dark only (DECISIONS.md:622-626, 'It's dark only'), the green accent and the type templates have no such record. Round 1 had proposed 'Each rule below', which limits the scope; round 2 widened it back to 'Every rule in the system'.",
+  "Section 2 Says 03 and S17: 'A button is one or two grid columns wide, never sized to its label.' DECISIONS.md:529 (25 Sep): 'Outside a container a Button is 112 or 248 wide (one or two columns...)... Inside a container the container's padding is the grid', and hug stays valid for 'chips, badges, tags, Small button'. The rule is scoped to buttons outside a container, and the page states it for all buttons.",
+  "Hero body 2: 'nearly every component says when to use it'. NUMBERS.md N22 measures components that 'tell a person or agent what they are for' (105 of 106). The page uses 'what they are for' everywhere else, so the hero changes the claim.",
+  "Hero body 1 'most of what the product needed was not written anywhere a stranger or an agent could read it' and Section 1 headline 'almost none of the system's rules were written for them'. DECISIONS.md:457 (19 Aug), :479 (23 Sep) and :529 (25 Sep) hold dated written rules before the 1 Oct audit, and Section 4 itself says agents read 'each one a dated decision'. The audit counts (N21 0 of 235 variables with a code name, N22 4 of 94 components described) measure components and variables, not rules. Pages contradict each other.",
+  "Section 3 headline 'so a designer, a developer or an agent picks the same thing for the same job'. NUMBERS.md N17 (28 Nov): fresh agents still made about 31 to 35 mistakes a build (wrong token, wrong component, raw value, wrong spacing), and Section 6 of the page says so. The headline claims a result the page's own limit denies. Also 'Each part ... says what it is for' against 105 of 106 (N22: 'the one without is Context menu on Navigation'): the same 'every versus 105 of 106' fault round 1 flagged on 'Every component', now in the headline.",
+  "Section 1 market line: '20 of 21 in one survey already offered a direct connection for AI tools to read them'. research/claim-check.md:25 (C12) counts 'MCP 20' and research/CONTENT.md:220 says the census counts 'any MCP server' while a secondary summary calls first party servers rare. 'Offered' implies the system's owner ran it.",
+  "Section 2 Says 02: 'green is the only colour that draws the eye or marks an action'. realign/CONTEXT.md:42 says green is 'the one accent' used to draw attention and mark action; the next sentence on the page has magenta marking carried work and names orange and red as alert colours, so 'only' contradicts the page.",
+  "Section 2 Says 01: 'content has to sit on it'. DECISIONS.md:615-619 (2 Oct) only says a content frame's right edge lands on the nearest column edge, 'unless it hugs its content'. The page generalises it to all content.",
+  "Section 6 Says 2: 'a few percent of their gaps and paddings use named spacing, and about two thirds of their colour sits on named roles' is written in the present tense. NUMBERS.md N25: 'CONFIRMED (as of 19 Oct; not re-read 6 Nov)'. Gaps are 0.7% to 6.7% and paddings 0.3% to 1.9%, so 'a few percent' overstates paddings. The page gives no sign the figures are from a past read.",
+  "Section 6 Says 3: 'so the next work is making the rules easier for a first try to follow'. STORY.md Evidence marks it INFERENCE, but the page states it as his plan. realign/CONTEXT.md:189 only has 'we're developing and how we're developing it'.",
+  "Section 5 Says 1: 'fell from about six a screen to about one, and the next two features handed off with none of the agents' own'. NUMBERS.md N9: the first two counts were 'measured after the fact (16 Oct)' and the later two were 'built under the rule that a Figma change ends only with the check clean, so their zero is the gate holding'. The copy presents the drop as the system improving and omits the gate that explains the zeros.",
+  "Hero body 1 'a growing number of AI agents': no source cited in the Evidence block, and the humanizer log does not mark it.",
+  "HUMANIZER-LOG.md versus STORY.md, the same defect as round 1 factual error 14. The log's Draft and Final hero hold only body paragraph 1. Body paragraph 2 ('I built the system out from there ... Mondai hasn't launched ...') is in STORY.md and was never drafted, audited or finalled in the log. Section 6 lines 2 and 3 ('The components are only partly wired...', 'My review rounds have not dropped either...') are also absent from the log's Draft and Final. The Section 1 market line appears in the Final but not in the Draft. STORY.md line 5 says every copy line went through humanizer line by line.",
+  "STORY.md Reader section says 'the latest cold reader result is recorded under Checks'. The Checks section records no result and points at reader-check/restart/, the round 1 runs. The round 2 runs are untracked in reader-check/restart2/.",
+  "Section 5 Image says 'three numbers' but Says holds five or more figures. Section 6 Image says 'a short dated list' while the house rule keeps dates out of the copy. Both are small mismatches."
+ ],
+ "criteria": {
+  "A1": {
+   "score": 8,
+   "confidence": 0.8,
+   "why": "The reader and what they decide are stated once and the round 1 note about the reader label is added. The 'rules on them by eye' leave-knowing item, which round 1 asked to carry, appears only in passing ('rejected it by eye', 'I review each round'). Section 3's last line (designers work inside the library file) does not serve the hiring decision and was flagged as off point by two of three cold readers. Section 2's headline now claims more than the page can back, which a reader weighing his trustworthiness will notice.",
+   "fixes": [
+    "Section 3 Says: delete 'The designers work inside the library file itself, so the system is where the work happens.'",
+    "Section 2 headline, replace 'Every rule in the system was set on real Mondai screens and carries its reason, so the next person or agent can follow it.' with 'Each rule below is written with its reason and was set against real Mondai screens, so the next person or agent can follow it.'",
+    "Section 4 last Says line, replace 'I review each round of screens before it ships.' with 'I review each round of screens by eye before it ships.' This carries the by-eye point the AUDIENCE item 1 asks for, and it is sourced (N12, DECISIONS.md:594-596)."
+   ]
+  },
+  "A2": {
+   "score": 8,
+   "confidence": 0.8,
+   "why": "The hero statement and body now say what the product is, who builds it, the starting kit and the scope, and Section 1 follows with the three lacks before any detail. The hero never says in a sentence why a system had to be built, and its one reason ('most of what the product needed was not written anywhere a stranger or an agent could read it') overreaches the audit and contradicts Section 4's 'each one a dated decision'. 'colour role' in hero body 2 is undefined (flagged by 2 of 3 cold readers).",
+   "fixes": [
+    "Hero body 1, replace 'and most of what the product needed was not written anywhere a stranger or an agent could read it.' with 'and almost nothing in the library described itself to a stranger or an agent.'",
+    "Hero body 2, replace 'nearly every component says when to use it, every colour role has one job and agents read the same written rules people do.' with 'nearly every component says what it is for, each colour has one job and agents read the same written rules people do.'",
+    "Section 1 headline, replace 'and almost none of the system's rules were written for them.' with 'and almost nothing in the system said what it was for.'"
+   ]
+  },
+  "A3": {
+   "score": 7,
+   "confidence": 0.8,
+   "why": "Three problems are stated with counts, and the thirteen agent misreading from round 1 is gone, so none is invented. How each was solved is only implicit, spread over Sections 2 to 5, and Problem 3 (nothing connected) is answered mostly by a before count and a result number, with no line saying what was done (a rule, then a script moving the screens onto it). The market line is the odd one out: unnumbered, jumps in (3 of 3 cold readers flagged it) and has no solution. The 'so a change to the system did not reliably reach the screens' link is an inference from the ASSUMED library sync audit (SOURCES.md:113) and a count of widths, which are different things.",
+   "fixes": [
+    "Section 1, replace 'Public design systems were moving the same way, and 20 of 21 in one survey already offered a direct connection for AI tools to read them.' with '04. The field was moving. In one survey, 20 of 21 public design systems already gave AI tools a direct connection to read them, so a system only people could read was out of step.' Add to the Section 1 sources line: '(estimate; counts any such connection, not only ones the owners run)'.",
+    "Section 1 item 03, replace 'so a change to the system did not reliably reach the screens.' with 'so one decision about the system did not reach every screen.'",
+    "Section 5 Says 2, replace 'On the first two features, 669 spacing values that pointed at raw numbers now point at named spacing, and 3,559 swaps across the main product screens came through with no mismatches.' with 'A script then moved spacing on two feature areas from raw numbers onto named values, 669 of them, and across the main product screens 3,559 spacing values were switched with no mismatches.' This gives Problem 3 its how-solved and fixes the scope error."
+   ]
+  },
+  "A4": {
+   "score": 7,
+   "confidence": 0.75,
+   "why": "The arc hero, why, system, how it works, building with AI, what changed, still being built reads as one case study, and the problem framing honours both rulings. Section 2 is still four equal-weight points (Grid, Colour, Buttons, Type), and Colour and Type have no link to AI or scale, so they read as a small foundations tour, the failure the page's own spine rejects. Several sentences repeat across sections: 'agents read the same written rules' (hero, S4 headline, S26, S6), 'says what it is for' (hero, S7, S20, S21), the 33 widths twice, the planted-mistake check twice. All three cold readers flagged the 33 widths repeat and the S26 repeat.",
+   "fixes": [
+    "Section 2 Says 03, replace 'A button is one or two grid columns wide, never sized to its label. Before the rule, the product's 236 buttons came in 33 different widths.' with 'A button outside a container is one or two grid columns wide, never sized to its label, so button width stops being a choice on each screen.' The count stays in Section 1 only.",
+    "Section 4 Says 1, replace 'Agents read the same written rules a person would, each one a dated decision. Anything drawn outside Figma has to use the complete system, because I cannot judge a screen that does not look like the real product.' with 'Each rule is a dated decision with its reason, kept where agents read it before they build. Anything drawn outside Figma has to use the complete system, because I cannot judge a screen that does not look like the real product.'",
+    "Section 4 Says 2 and 3, merge into one: 'The record of those tests has grown from 10 to 74, and a check that misses the planted mistakes does not count.'",
+    "Section 6 Says 1, replace 'Fresh agents built the same screen from the library alone, before and after the latest round of naming and rules, and made about the same number of mistakes each time.' with 'Three fresh agents built the same screen from the library alone, before and after the latest round of naming and rules, and made about 31 mistakes a build before and 35 after, counting wrong colours, components and spacing.' This adds a fact instead of restating the headline."
+   ]
+  },
+  "A5": {
+   "score": 8,
+   "confidence": 0.7,
+   "why": "Each eyebrow plus sentence headline introduces its section in the register of the Haven pages, and all are 122 to 133 characters, inside the shipped range (the longest shipped headline at about 840 px is 134 characters). The render at 840 was not done, only a length comparison. Content problems remain: S2 says 'Every rule' (overclaim), S3 says 'Each part ... picks the same thing' (contradicted by Section 6), S4 uses 'planted mistakes' before it is defined, and S5 uses 'known faults' undefined (2 of 3 cold readers flagged each). Headlines use no first person, which Haven and CS2 headlines do ('so I interviewed...', 'when I designed its page').",
+   "fixes": [
+    "Section 2 headline: 'Each rule below is written with its reason and was set against real Mondai screens, so the next person or agent can follow it.' (126 characters)",
+    "Section 3 headline: 'Nearly every component says what it is for, so a designer, a developer or an agent can tell which one fits the job.' (118 characters)",
+    "Section 4 headline: 'Agents build screens from the library by written rules, and each automated check is first tested on mistakes put in on purpose.' (127 characters)",
+    "Section 5 headline: 'Screens now reach developers with far fewer faults, and their spacing points to named values instead of raw numbers.' (116 characters). Define the term in Says 1: 'Faults the automated check finds in handed off screens fell from about six a screen to about one ...'",
+    "Render the six headlines at 840 px in the real type to confirm three lines."
+   ]
+  },
+  "A6": {
+   "score": 8,
+   "confidence": 0.75,
+   "why": "The anatomy matches the shipped CS2 and Haven heroes (title, Role, Affiliate, Focus, one statement, two paragraph body, honest scope line), the statement is plain and the body opens with the product and the starting kit. The title is left to him with two alternatives, as instructed. It is not presented as a decision, though: STORY.md gives only the reason for keeping 'Design System CS' (matches the other two) and the two alternatives with a bracket each, and no pick or what yes and no mean. It points to 'the question in the chat', which cannot be checked from the file. The default is the title he said made no sense. The hero has no Image field although CS2's hero has the mark. 'strategy' in Focus has no stated source. The statement does not say 'design system', so it only reads fully with the title above it.",
+   "fixes": [
+    "Replace the Title and Why lines in STORY.md with: 'Title, your call: Design System CS, AI Ready Design System CS or Mondai Design System CS. Yes to the first matches Framework CS and Haven CS but is the title you said made no sense; yes to the second tells a stranger the point with the page covered; yes to the third names the product, which a cold reader cannot yet place. My pick: AI Ready Design System CS, because the title is the only place the AI point shows before the statement.'",
+    "Add to the hero: 'Image: the Mondai mark, as on the CS2 hero.'",
+    "Mark 'strategy' in Focus with its source (realign/CONTEXT.md, his AI strategy for the work, 28 Jul), or use 'Design systems and AI.'",
+    "Apply the hero body fixes under A2."
+   ]
+  },
+  "A7": {
+   "score": 9,
+   "confidence": 0.8,
+   "why": "Each section lists eyebrow, headline, Says, problem answered, evidence and the image it needs, there is no Layout field, and check.mjs passes (STORY_OK). Section 4's image names its fallback source, which round 1 asked for. Minor leftovers: Section 6's image note says 'a short dated list' against the no-dates rule; Section 5's image says 'three numbers' while the Says line holds more figures; the hero has no image line; 'laid over it' in Section 2's image note describes a composite that does not exist yet.",
+   "fixes": [
+    "Section 6 Image: 'None needed; a short list he can update, with no dates on the page.'",
+    "Section 5 Image: 'Four numbers, each with its starting point printed with it: about six faults a screen to about one; 24 changes to 2; 669 spacing values moved; 3,559 swaps with no mismatches.' Drop any number whose starting point cannot be shown.",
+    "Hero: add 'Image: the Mondai mark as on the CS2 hero.'"
+   ]
+  },
+  "A8": {
+   "score": 8,
+   "confidence": 0.75,
+   "why": "The statement, Section 3 and Section 4 carry the AI readable system and the spine paragraph says so. Scale rests on one build in under ten minutes, one flat agent test and handed-off fault counts. The page never says why the later zeros happened (the gate), so the AI link in Section 5 is thinner than N9 allows. Section 2's colour and button points have no AI link, so they sit beside the spine, not inside it. The word scale does not appear on the page.",
+   "fixes": [
+    "Section 5 Says 1, replace 'and the next two features handed off with none of the agents' own.' with 'and the next two features, built under a rule that the automated check must come back clean, handed off with none of the agents' own.' (N9, sourced, and it connects the figure to agents.)",
+    "Section 2 Says 02: cut the unsourced AI link from the colour point and keep the sourced reasons. Say 'Green is the one accent, the colour that draws the eye and marks an action.' (replacing 'green is the only colour that draws the eye or marks an action').",
+    "Section 4 Says 3, replace 'One agent built three finished screens in Figma from the library in under ten minutes.' with 'In one build, an agent made three finished screens in Figma from the library in under ten minutes, which shows it can work, not that it always does.' (N18's own caveat.)"
+   ]
+  },
+  "A9": {
+   "score": 6,
+   "confidence": 0.85,
+   "why": "Most round 1 errors are fixed: the 33 to two claim, the 74 proven checks, the thirteen agent drift, 'typed by hand', the unhedged N8 estimate, the mobile and tablet 'next' and the marketing site line. The marks in the Evidence blocks are careful and honest about gaps. New or surviving errors remain on the page: the 669 spacing figure attached to 'the first two features' (it is Cohorts and Peer Connect), 'Every rule ... set on real Mondai screens', the button rule stated for all buttons, 'when to use it' against 'what they are for', 'almost none of the system's rules were written' against the dated decisions the page itself cites, the S3 headline claim that agents pick the same thing, the census count of any MCP server written as 'offered', and the N25 figures given in the present tense with no hint they are from a past read.",
+   "fixes": [
+    "Section 5 Says 2: use the replacement under A3.",
+    "Section 2 Says 03: use the replacement under A4.",
+    "Section 2 Says 01, replace 'and content has to sit on it, because an agent places things by numbers and treats a guide as optional.' with 'and the right edge of a content frame lands on a column edge, because an agent places things by numbers and treats a guide as optional.'",
+    "Section 2 Says 02, replace 'The product is dark, and green is the only colour that draws the eye or marks an action.' with 'The product is dark, and green is the one accent, the colour that draws the eye and marks an action.'",
+    "Section 6 Says 2, replace 'The components are only partly wired: a few percent of their gaps and paddings use named spacing, and about two thirds of their colour sits on named roles.' with 'When last measured, the components were only partly wired: under 7 percent of their gaps and under 2 percent of their paddings used named spacing, and about two thirds of their colour used the named roles.'",
+    "Section 6 Says 3, replace 'so the next work is making the rules easier for a first try to follow.' with 'so a first try that comes out clean is still the open problem.' (or ask him to approve 'the next work' as his plan).",
+    "Section 3 Says 2, replace 'the colour pickers show only the named roles' with 'the colour pickers show only the colours named for their job'.",
+    "Section 3 Says 1, replace '425 of 431 colour and size values carry the name developers use in code' with '425 of 431 colour and size variables carry the name developers use in code'.",
+    "Add to Hero Evidence: 'a growing number of AI agents' INFERENCE from 19 and 20 Sep (thirteen at once) or delete 'a growing number of' and say 'and AI agents'.",
+    "Update the Checks section so the reader check line names the round 2 runs in reader-check/restart2/ and their result."
+   ]
+  },
+  "A10": {
+   "score": 7,
+   "confidence": 0.8,
+   "why": "My own scan of the copy found no dashes, no double hyphens, no quotation marks, no Oxford commas, no named person and no 'task', and check.mjs reports STORY_OK and the copy check passes. HUMANIZER-LOG.md has Draft, Audit and Final, plus a no-ai-slop detect log, which is more than round 1. The log still does not match STORY.md: hero body paragraph 2 and Section 6 lines 2 and 3 are missing from Draft and Final, and the Section 1 market line is not in the Draft. The Audit is bullets by section, 'lines not listed had none', not a per-line audit. I cannot verify from the files that humanizer was loaded with the Skill tool; the log only states it. The copy is dense with counts and operational words (handed off, swaps, known faults, raw numbers, planted mistakes) and has less of the plain flow of the CS2 and Haven pages, which use first person reasoning; the voice reads like a report.",
+   "fixes": [
+    "Add to HUMANIZER-LOG.md Draft, Audit and Final: hero body paragraph 2, the Section 1 market line (in the Draft), Section 6 lines 2 and 3, and every line replaced in this review.",
+    "Rewrite the audit as one entry per copy line, naming the pattern (or 'none') and the change, as the CS2 tactics log does.",
+    "Replace operational words with plain ones on first use: 'handed off' to 'sent to developers', 'swaps' to 'values switched', 'known faults' to 'faults the automated check finds'."
+   ]
+  },
+  "A11": {
+   "score": 8,
+   "confidence": 0.75,
+   "why": "Each section names its tactic and now points to where it shows (Says line or image), and the hero follows his shipped anatomy. The claim that every Says line in Section 5 carries baseline, change and after is not met for the 3,559 swaps (no starting value) and the 669 (no 'about 800' start, which is marked ESTIMATE and could be shown as such). Haven and CS2 headlines use first person reasoning; CS3's do not. The first-person decision voice appears only in Says lines.",
+   "fixes": [
+    "Section 5 Says 2, give the start: 'About 800 spacing links on two feature areas pointed at raw numbers (an estimate, no scan survives); a script moved 669 of them onto named values, and across the main product screens 3,559 spacing values were switched with no mismatches.'",
+    "In each Tactic line, name the sentence where the tactic shows (e.g. 'shown in Says 01 of Section 5') for every section, not only the sources.",
+    "Optional: one headline in first person, as CS2 does, e.g. Section 4: 'I let agents build screens from the library by written rules, and each automated check is first tested on mistakes put in on purpose.'"
+   ]
+  },
+  "A12": {
+   "score": 7,
+   "confidence": 0.8,
+   "why": "PROCESS.md remains the strongest file: it traces each complaint to a rule, gives a staged method with skills per step, and is honest that most skills were opened as files and not loaded. The round 2 commit did not touch PROCESS.md, so none of round 1's fixes to A12 were made. There is no paragraph on how CS3 would be made if it did not start from the CS2 canvas loop (ask 10: do not stay inside the current setup), since E1 to E10 are patches to the existing loop and none is applied. The three added reader questions (E7) were not run (restart2/prompt.md is Q1 to Q5 only). The loaded-skill proof for this round lives only in the log's own statement.",
+   "fixes": [
+    "Add to PROCESS.md under Changed method: 'If the canvas loop did not exist: frame the reader and argument, write the problems once, write the section information, run the cold reader check, then draw one hand made section at a time. The canvas and layout pool are tools for the last step, not the start.' Then point E1 to E10 at it.",
+    "Add a line to PROCESS.md Skills per step listing the skills actually loaded with the Skill tool in the L4 round (humanizer, no-ai-slop), as shown by the transcript, and the ones only read as files.",
+    "Run the three added reader questions (who is it for, does the opening say why this work was needed, does this section say what it introduces) on the next round and save them in reader-check/restart3/."
+   ]
+  },
+  "A13": {
+   "score": 4,
+   "confidence": 0.8,
+   "why": "Reading the copy cold, I expect several sections to fail on the sentences below. The market line jumps in after the numbered list with no link. The 33 widths are given twice. The agents-read-written-rules point is stated in the hero, the Section 4 headline and its first Says line. 'planted mistakes' is used in a headline before it is explained. 'known faults' and 'colour role' are never defined. The last Section 3 line follows from nothing before it. Section 4's first line repeats its own headline and the section ends on two abrupt single facts. The untracked round 2 runs in reader-check/restart2/ flag these same lines (S11, S18, S24, S25, S26, S28, S29, S32), so I expect at least Sections 1 to 5 to fail. I formed this view from reading the copy; the runs agree with it, and the script scores them.",
+   "fixes": [
+    "S11 market line: apply the A3 fix ('04. The field was moving. ...').",
+    "S18: apply the A4 fix for Section 2 Says 03 (drop the repeated count).",
+    "S24: delete the line.",
+    "S25 and S28: apply the A5 headline fix ('first tested on mistakes put in on purpose') and the A4 merge of Says 2 and 3.",
+    "S26: apply the A4 Section 4 Says 1 fix.",
+    "S29 and S30 and S31: merge into 'The record of those tests has grown from 10 to 74. In one build, an agent made three finished screens in Figma from the library in under ten minutes, and I review each round of screens by eye before it ships.' This gives the test count an anchor and removes the abrupt one-line facts.",
+    "S32 and S33: define 'faults' as under A5. S4: change 'colour role' to 'colour' as under A2. S37: apply the A4 Section 6 Says 1 fix.",
+    "Rerun the three Sonnet runs and require zero Q2, Q3 and Q5 yes on every section."
+   ]
+  }
+ }
+}

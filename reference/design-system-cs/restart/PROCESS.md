@@ -117,6 +117,21 @@ Only after he has marked round B and no section is open. Then the Master holds e
 
 Today (`main:.claude/hooks/case-study-canvas-guard.mjs`): a Claude Design canvas with a title naming a case study, only when the case-study-canvas skill was loaded since the session started or compacted, only the Master plus one block's A, B and C, no capital letters except numbered sub point labels, headlines of three lines or fewer at their width, and a passing copy check. A Master only publish already passes, so approved sections can sit on the canvas as text. Proposed additions are in E8. The guard cannot judge content, so the content checks are `check.mjs` and the reader check, run before the canvas is opened.
 
+### If the canvas loop did not exist
+
+Started from nothing, CS3 would run: frame the reader and the argument, write the problems once, write each section's
+information (no layout), run a cold reader check and an independent review until both pass, show him the whole page
+in order, then draw one section at a time by hand once he has marked it. The canvas and the layout pool are tools for
+that last step, not the start. The restart of 1 Dec ran exactly this order (STORY.md, three review rounds), so the
+proposed rule changes below only move the existing skill's canvas steps to after the content stage.
+
+### Skills loaded in the restart session (lead, 1 Dec)
+
+Loaded with the Skill tool by the lead: case-study-canvas, unlazy, workflow-authoring, humanizer, no-ai-slop. Loaded
+by the research leaves: about-page (L1), fix-the-process (L3). Read as files only: anthropic-skills:case-study,
+design-rationale, design-impact-reporting and the others listed above. case-study-canvas returned Unknown skill in the
+leaves because this branch predates its merge to main; the lead loaded it from main at session start.
+
 ## Skills per step
 
 Honest account first. I loaded `fix-the-process` with the Skill tool, as instructed. The others I opened as files, read in full or by headings. I did not load them with the Skill tool. A session that must load one for the harness to count it has to call it, and the table says which.

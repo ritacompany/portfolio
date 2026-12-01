@@ -1,0 +1,49 @@
+=== Whole page
+[eyebrow or sub-heading] Design System CS
+[eyebrow or sub-heading] Role: Lead designer
+[eyebrow or sub-heading] Affiliate: Mondai
+[eyebrow or sub-heading] Focus: Design systems and AI.
+[headline] Designed so designers, developers and AI agents can all build one product from the same system.
+Mondai is an AI guide for people finding their way into tech, built by a small team of designers and developers working alongside AI agents. When I took it on, the brand was a call to action button, a colour palette, four brand images and two typefaces. By the time agents were building screens, almost nothing in the library described itself to a stranger or an agent.
+I built the system out from there and wrote it down: nearly every component now says what it is for, each colour has one job and agents read the same written rules people do. Mondai hasn't launched, so this case study shows how the team and its agents build from the system, not how users respond to the product.
+[eyebrow or sub-heading] Why it needed a system
+[headline] Designers, developers and AI agents were all building Mondai's screens, and almost nothing in the system said what it was for.
+[eyebrow or sub-heading] 01. Little was written down.
+Only 4 of 94 components said what they were for, and none of the colours or sizes had a name a developer could find in code.
+[eyebrow or sub-heading] 02. Agents drifted off the system.
+One agent built a screen with buttons the system never had, and the automated checks passed it until I rejected it by eye. A colour that was never in the system spread because each new session repeated it.
+[eyebrow or sub-heading] 03. Nothing was connected.
+The product's 236 buttons came in 33 different widths and spacing pointed at raw numbers, so one decision about the system did not reach every screen.
+[eyebrow or sub-heading] 04. The field was moving.
+In one survey, 20 of 21 public design systems already had a direct connection that AI tools could use to read them, so a system only people could read was falling behind.
+[eyebrow or sub-heading] The system
+[headline] Each rule below is written down with its reason, so the next person or agent to build a screen can follow it.
+[eyebrow or sub-heading] 01. Grid.
+Page margins land on the edges of a 12 column grid, and the right edge of a content frame lands on a column edge too, because an agent places things by numbers and treats a guide as optional. A 48 pixel margin keeps every column a whole number of pixels and puts content further from the sidebar than the widest gap between areas.
+[eyebrow or sub-heading] 02. Colour.
+The product is dark, and green is the one accent, the colour that draws the eye and marks an action. Magenta marks work a person did not finish this week and carries into the next, because carrying work over is not a mistake and magenta sits softer than the orange of an alert or the red of an error.
+[eyebrow or sub-heading] 03. Buttons.
+A button outside a container is one or two grid columns wide, never sized to its label, so its width is no longer a choice made again on every screen.
+[eyebrow or sub-heading] 04. Type.
+Some pages are written entirely by AI, so I designed the text styles and templates that writing drops into, all in sentence case.
+[eyebrow or sub-heading] How it works
+[headline] Nearly every component says what it is for, so a designer, a developer or an agent can tell which one fits the job.
+105 of 106 components now say what they are for, up from 4 of 94, and 425 of 431 colour and size variables carry the name developers use in code, up from none.
+Each variable has one name, one value and one job, and the colour pickers show only the colours named for their job, so nobody picks a raw colour by accident.
+Every text style is tied to a named size, 19 of 19, so text written by AI lands in the same sizes as text a designer sets.
+[eyebrow or sub-heading] Building with AI
+[headline] Agents build screens from the library by written rules, and each automated check is first tested on mistakes put in on purpose.
+Each rule is a dated decision with its reason, kept where agents read it before they build. Anything drawn outside Figma has to use the complete system, because I cannot judge a screen that does not look like the real product.
+A check only counts once it has caught mistakes planted for it, and the record of those tests has grown from 10 to 74.
+In one test build, an agent made three finished screens in Figma from the library in under ten minutes.
+I review each round of screens by eye before it ships.
+[eyebrow or sub-heading] What changed
+[headline] Screens now reach developers with far fewer faults, and their spacing points to named values instead of raw numbers.
+Faults the automated check finds in screens sent to developers fell from about six a screen to about one. The next two features were built under a rule that the check must come back clean, and they reached developers with none of the agents' own.
+A script moved 669 spacing values on two feature areas from raw numbers onto named spacing, and across the main product screens 3,559 values were switched with no mismatches.
+Changes to a feature after it reached developers fell from 24 to 12, 7 and then 2, though the newer features have had less time to collect them.
+[eyebrow or sub-heading] Still being built
+[headline] The system is not finished, and a fresh agent still makes about as many mistakes as one did before the latest round of work.
+Three fresh agents built the same screen from the library alone after the latest round of naming and rules, and made about 35 mistakes a build against about 31 before, counting wrong colours, components and spacing.
+When last measured, the components were only partly wired: under 7 percent of their gaps and under 2 percent of their paddings used named spacing, and about two thirds of their colour used the colours named for their job.
+My review rounds have not dropped either, so a first try that comes out clean is still the open problem.
