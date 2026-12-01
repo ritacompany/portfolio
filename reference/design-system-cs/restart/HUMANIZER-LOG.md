@@ -177,3 +177,18 @@ Fabrication check: every figure traces to the NUMBERS.md ids, Mondai lines and c
 - Section 5 Says 2: the 800 is the decision log's figure; the lack it answers is named.
 - Section 6: baseline described as the first run of the same test; review rounds counted (N12); "I am working on" from his 6 Nov words.
 No AI patterns introduced: checked for -ing analysis, puffery, binary contrast and staccato in each changed line. Dash scan: none.
+
+
+## Round 7, the reframe (his notes, 1 Dec evening)
+
+Draft lines are in git history (round 6). New lines audited one by one:
+- Statement: plain is/are shape; "scale" is his own word for the point (6 Nov, 1 Dec). None found.
+- Hero body 1: one sentence of context, one of the stake; no AI vocabulary. "on a tight timeline" kept plain, no date, his own claim.
+- Hero body 2: starting kit kept from round 6; "while I make the calls" is his outline wording. None found.
+- Section 1 headline: cause and consequence in one sentence, no false range. None found.
+- 01: draft "the product kept asking for new features" gave an inanimate thing a human verb (no-ai-slop, active voice rule). Now "the product needed new features faster than ... could draw them".
+- 02: checked for puffery ("the way to scale" is a plain claim with its reason in the same line). Kept.
+- 03: "cannot ask what something is for" states the mechanism, not a kicker. Kept.
+- 04: "in days rather than weeks" names the measured unit (N1, N2). Kept.
+- Section 5 new line 1: two features compared with their counts, no "faster drawing" claim (N6). None found.
+Dash scan: none.

@@ -4,6 +4,14 @@
 
 Starting point for all three, CONFIRMED: he was handed a CTA button, a palette, four brand images and two typefaces, and added the mono face later (`reference/design-system-cs/ANSWERS.md:8`). The first system was a temporary one so three designers could stay consistent under a time crunch (`SOURCES.md:38`).
 
+## Reframe (his notes, 1 Dec evening)
+
+He rejected the three problems below as the why: "Little written down, agents drift. No, that's not why we need a
+system ... You're not talking about AI scalable stuff at all ... expedited timeline." The why is now set at Mondai's
+level in STORY.md Section 1: P1 scale (more design than a small part time team could draw, on a tight timeline, so
+agents had to do the building), P2 readable (agents build only from what is written down), P3 standard kept (fast
+without dropping his standard). The three sections below stay as evidence for P2 and P3, not as the why.
+
 ## P1 A system only its author could read
 
 Problem: By 2026 the system held his judgment and almost none of it was written where a stranger, a developer or an agent could read it. The 1 Oct 2026 library audit found 90 of 94 components with no description, 0 of 235 variables with a code name, 18 text styles bound to no size variable and 1,272 gaps and 1,315 paddings typed by hand (CONFIRMED as recorded, `SOURCES.md:51`; N21, N22, N24). Designers were not using it correctly in 2025 and he ran a workshop on components, variables and auto layout (CONFIRMED, `SOURCES.md:100-101`). The colour picker showed 81 roles beside 88 raw primitives, so primitives were 65% to 78% of what anyone saw when picking (CONFIRMED, N32).
