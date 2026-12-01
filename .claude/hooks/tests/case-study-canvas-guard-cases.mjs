@@ -27,6 +27,7 @@ function canvas(title, boards, files) {
   return dir;
 }
 function transcript(withSkill) {
+  if (withSkill === 'read') { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'csgt-')), 't.jsonl'); fs.writeFileSync(f, JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Read', input: { file_path: '/repo/.claude/skills/case-study-canvas/SKILL.md' } }] } })); return f; }
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'csgt-')), 't.jsonl');
   const rows = [{ type: 'user', message: { content: 'start the next block' } }];
   if (withSkill) rows.push({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'case-study-canvas' } }] } });
@@ -54,6 +55,7 @@ const cases = [
   ['good: master plus one block, skill loaded', run(good, 'sys-a.dc.html', true), 0],
   ['bad 1 Dec canvas', run(bad, 'grid.dc.html', true), 2],
   ['good canvas but skill not loaded', run(good, 'sys-a.dc.html', false), 2],
+  ['good canvas, skill file read instead of loaded', run(good, 'sys-a.dc.html', 'read'), 0],
   ['headline over three lines', run(long, 'sys-a.dc.html', true), 2],
   ['versions of two blocks', run(two, 'a.dc.html', true), 2],
   ['not a case study canvas', run(other, 'b.dc.html', false), 0],

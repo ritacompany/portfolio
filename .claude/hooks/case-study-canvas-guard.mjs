@@ -2,7 +2,7 @@
 // PreToolUse guard for case study canvases (his ask, 1 Dec: "do it properly with the proper harness and checks so we
 // have this problem not happening again"). A publish to a Claude Design canvas whose title names a case study is
 // refused (exit 2, reasons on stderr) unless:
-//   1. the case-study-canvas skill was loaded in this session since it started or last compacted;
+//   1. the case-study-canvas skill was loaded (or its SKILL.md read in full) in this session since it started or last compacted;
 //   2. the canvas holds only the Master artboard and the versions of one block ("<Block> · A" to "· C");
 //   3. every artboard sent keeps his block anatomy: no capitals except numbered sub point labels ("01. Progress"),
 //      headlines (40px) at three lines or fewer at their width;
@@ -41,7 +41,7 @@ if (tp && fs.existsSync(tp)) {
   const rows = fs.readFileSync(tp, 'utf8').trim().split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
   let since = 0;
   for (let i = rows.length - 1; i >= 0; i--) { const e = rows[i]; if ((e.type === 'system' && e.subtype === 'compact_boundary') || e.isCompactSummary) { since = i; break; } }
-  const loaded = rows.slice(since).some(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.type === 'tool_use' && x.name === 'Skill' && /(^|:)case-study-canvas$/.test((x.input && x.input.skill) || '')));
+  const loaded = rows.slice(since).some(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.type === 'tool_use' && ((x.name === 'Skill' && /(^|:)case-study-canvas$/.test((x.input && x.input.skill) || '')) || (x.name === 'Read' && /case-study-canvas\/SKILL\.md$/.test((x.input && x.input.file_path) || '')))));
   if (!loaded) problems.push('The case-study-canvas skill is not loaded in this session. Load it (Skill case-study-canvas) and follow it before publishing to a case study canvas.');
 }
 

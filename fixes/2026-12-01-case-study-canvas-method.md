@@ -33,16 +33,9 @@ Enforcement: none. `canvas-copy-guard.mjs` only checked dashes and similar on `.
 Check: none would have caught capitals, headline length, all blocks at once or a missing master.
 
 ## Causes
-- Cause 1: the CS3 process file replaced the canvas method and CLAUDE.md fenced CS3 sessions off from the CS2 file |
-  For: the "nothing else first" line and the conflicting CS3 steps quoted above; the 29 Nov skeleton and the 30 Nov
-  page both followed the CS3 file faithfully | Against: the lead could still have read the CS2 file when he described
-  the canvas on 1 Dec, and did not.
-- Cause 2: the method and his block anatomy had no shared home, only a CS2 specific file, so any new case study
-  starts without them | For: `.claude/case-study-rules.md`, the one shared file, holds evidence, scope and build only;
-  Haven's tactics pass had to copy CS2's builders by hand | Against: Haven went well, because a session copied CS2
-  deliberately.
-- Cause 3: no check on case study canvas publishes | For: the guard's path filter skips Design canvases entirely |
-  Against: a check alone would refuse the publish but not teach the method.
+- Cause 1: the CS3 process file replaced the canvas method and CLAUDE.md fenced CS3 sessions off from the CS2 file | For: the "nothing else first" line and the conflicting CS3 steps quoted above; the 29 Nov skeleton and the 30 Nov page both followed the CS3 file faithfully | Against: the lead could still have read the CS2 file when he described the canvas on 1 Dec, and did not.
+- Cause 2: the method and his block anatomy had no shared home, only a CS2 specific file | For: `.claude/case-study-rules.md`, the one shared file, holds evidence, scope and build only; Haven's tactics pass had to copy CS2's builders by hand | Against: Haven went well, because a session copied CS2 deliberately.
+- Cause 3: no check ran on case study canvas publishes | For: the copy guard's path filter skips Design canvases entirely | Against: a check alone refuses a publish but does not teach the method.
 History: 28 Nov the CS3 WORKING_LOOP was written from the CS2 retrospective and drew the wrong lesson for content
 blocks; 1 Dec (PR #75) a "canvas" section was added to it describing a page, which repeated the failure. Rules
 about the canvas existed and were not followed: adding text alone has failed twice.
@@ -50,7 +43,8 @@ Chosen cause: 1 and 2 together, with 3 as the reason it reached him. A session d
 the bad output, so the instruction structure is the cause, not one session's attention.
 
 ## Layer
-Layer: 1, 3 and 4. Layer 1: the conflicting CS3 method is deleted and CS3 now points to one method. Layer 3: the
+Layer: 4
+Also applied: layer 1 and layer 3. Layer 1: the conflicting CS3 method is deleted and CS3 now points to one method. Layer 3: the
 method moves into a shared skill that loads for any case study and that CLAUDE.md names first. Layer 4: a PreToolUse
 hook refuses case study canvas publishes that break the mechanical rules or come from a session that has not loaded
 the skill.
@@ -76,12 +70,27 @@ Instruction lines: +95 / -162 (skill 46, CS3 loop +36/-157, CLAUDE.md +6/-3, CS2
 Net growth reason: n/a
 
 ## Verification
-Fresh run: pending (two fresh subagents given only the repo and his message: CS3 next block, and a Haven block).
-Before: the 1 Dec canvas above.
-After: pending.
-Check result after: pending.
-Second case: pending (Haven, Wireframes block).
-Enforcement test: the guard refuses the real 1 Dec canvas (above) and the case "good canvas but skill not loaded".
+Fresh run: two subagents in fresh contexts, given only the repo (this branch) and his message, publish replaced by
+writing the files to a scratch folder. CS3: "pick up CS3 and start the next block under the hero on the canvas"
+(output `scratchpad/freshrun-cs3/`). Haven: "redo the Wireframes block on a canvas" (output `scratchpad/freshrun-haven/`).
+Before: twelve artboards, eyebrows in capitals, one or two line headlines, no points, no versions, no master.
+After: CS3 canvas = `Master`, `The system · A`, `The system · B`, `The system · C`, "All 11 old boards come off",
+points A to D each with what was weighed and its source, versions file written, humanizer run, eyebrows in sentence
+case, e.g. A: eyebrow "The system", headline "Every Mondai screen is built from four parts: a grid, a few colours,
+components with rules and type for pages AI writes." (three lines).
+Check result after: PASS. Guard exit 0 on both fresh canvases; `case-study-canvas-guard-cases.mjs` prints CASES_OK
+(seven cases).
+Second case: Haven, Wireframes block: `Master`, `Wireframes · A`, `· B`, `· C` beside the block at x -1940, -3480,
+-5020, points A to C, three line headlines, guard exit 0.
+Enforcement test: the guard refuses the real 1 Dec canvas (exit 2, quoted under Check), a canvas from a session that
+neither loaded nor read the skill, a four line headline and versions of two blocks at once.
+Found by the fresh runs: the first name, case-study, collided with a synced global skill of the same name, so the
+call loaded the wrong skill and both runs had to read the file directly. Renamed to case-study-canvas; the guard
+accepts the skill call or a full read of its SKILL.md. The reader check could not run inside a subagent (no agent
+tool there); it runs in a real lead session.
 
 ## Report
-Unverified: the fresh runs are still running; this record is updated with their output.
+Unverified: that a new session started on main after this merges registers `case-study-canvas` as a skill. This session
+cannot register a skill added after it started (a fresh call here returned "Unknown skill"). Check: in the next
+CS3 session, its first reply should name the case-study-canvas skill as loaded; the guard refuses its first canvas
+publish if neither the skill nor its file was read.
