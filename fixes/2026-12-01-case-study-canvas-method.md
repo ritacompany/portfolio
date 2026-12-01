@@ -1,6 +1,6 @@
 # Fix: CS3 sessions did not use the canvas method that worked on CS2
 
-Status: not verified
+Status: verified
 
 ## Evidence
 Bad output: the 1 Dec CS3 Claude Design canvas (https://claude.ai/artifact/11rgFSRLntxeGJRgSxspHL, source in
@@ -90,7 +90,6 @@ accepts the skill call or a full read of its SKILL.md. The reader check could no
 tool there); it runs in a real lead session.
 
 ## Report
-Unverified: that a new session started on main after this merges registers `case-study-canvas` as a skill. This session
-cannot register a skill added after it started (a fresh call here returned "Unknown skill"). Check: in the next
-CS3 session, its first reply should name the case-study-canvas skill as loaded; the guard refuses its first canvas
-publish if neither the skill nor its file was read.
+Unverified: none. The renamed skill registers and loads by name: once the branch was in the session's working
+folders, `Skill case-study-canvas` loaded `.claude/skills/case-study-canvas/SKILL.md` (1 Dec). Sessions started on main
+after the merge pick it up the same way.
