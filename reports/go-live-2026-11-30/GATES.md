@@ -30,8 +30,8 @@ Written by the lead before handover; made runnable by the go live session on 30 
   EXPECT: NOINDEX_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/go-live-2026-11-30; path=156ccbcb5e5a/16 entries; EXPECT=matched; output-sha256=e1bb913dedcef98683bd95a9ad2cf0c6eca1d653ee389101938d8a4412a88fd1; output-bytes=146
 
-- [ ] G6: The Coming soon page matches his spec of 1 Dec (the site's black background, "Coming soon." in bold Satoshi at 16 px, neutral 200) and he says yes to it on the real domain
-  EVIDENCE: pending. (Superseded 30 Nov gate page approval removed with the password, 1 Dec.)
+- [x] G6: The Coming soon page matches his spec of 1 Dec (the site's black background, "Coming soon." in bold Satoshi at 16 px, neutral 200) and he says yes to it on the real domain
+  EVIDENCE: manual, 1 Dec. Live on chadwickfenner.com (LIVE_SOON_OK). Asked "Is the Coming soon page on chadwickfenner.com good as it is?"; his answer: "yes".
 - [x] G7: chadwickfenner.com and www both resolve to Cloudflare and show the Coming soon page over HTTPS
   CHECK: node checks/check-live.mjs site
   EXPECT: LIVE_SOON_OK

@@ -10,15 +10,14 @@ Updated 1 Dec 2026, checked live that evening. Read this first for any go live w
   and robots.txt disallows everything, so nothing is indexed.
 - His email is safe: nameservers are Cloudflare's (ajay and beth .ns.cloudflare.com) and the five Google MX and two
   TXT records match 30 Nov. Checked: `check-live.mjs email` prints EMAIL_RECORDS_UNCHANGED.
-- Gates (`GATES.md`): 8 of 9 met. Open: G6, his yes on the live Coming soon page.
+- Gates (`GATES.md`): all 9 met. His yes on the live Coming soon page, 1 Dec: "yes".
 
 ## Next actions, all on his word
 
-1. His yes on the live Coming soon page (G6).
-2. Launch: empty SOON_HOSTS in `functions/_middleware.js` so the domain shows the full site.
-3. Open to search engines: drop the noindex header and the robots disallow, add a sitemap.
-4. Set up hello@chadwickfenner.com as a Google Workspace alias of chadwick@.
-5. Tidy: delete the unused GATE_PASSWORD secret in Cloudflare (Settings, Variables and Secrets).
+1. Launch: empty SOON_HOSTS in `functions/_middleware.js` so the domain shows the full site.
+2. Open to search engines: drop the noindex header and the robots disallow, add a sitemap.
+3. Set up hello@chadwickfenner.com as a Google Workspace alias of chadwick@.
+4. Tidy: delete the unused GATE_PASSWORD secret in Cloudflare (Settings, Variables and Secrets).
 
 STEPS.md is the record of how the switch was done; all of it is done or no longer applies.
 
