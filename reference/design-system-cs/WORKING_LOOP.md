@@ -101,9 +101,30 @@ Last, as he set on 21 Nov ("then we can build the story around that"). The lead 
 
 The build (layout, images, motion, the page in code) comes next. It is reviewed the way he praised on 20 Nov: the real page at 390, 768 and 1440 on one review page, fixes in parallel sessions, approvals per item (`docs/REVIEW_PREVIEW.md`).
 
-## How a round is shown to him
+## How a round is shown to him: the canvas
 
-- One published page, in his reading order, never a set of files.
+His yes, 1 Dec, to this description of how he works: the whole case study on one canvas, and beside each
+section what we are working on for it; he talks through it section by section. It is the CS2 canvas loop
+of 26 to 29 Oct (`reference/cs2/WORKING_LOOP.md`, `.cs2-canvas/`) and the whole page review of 7 to 9 and
+20 Nov, used at every step from the skeleton on.
+
+- One canvas, one link, kept for the whole case study. Each step republishes to the same link.
+- The case study runs down the canvas top to bottom in page order, one row per section, so every section is
+  seen in context. At the skeleton it is each section's name and its job in one sentence; from step 3 it is
+  the drafted section; at the build it is the real page.
+- Beside each section sits what we are working on for it: the open pick, the options, or the proposals in
+  the step 4 format. Nothing else; a section with nothing open says so.
+- He goes section by section and talks it through, typed or spoken. The lead turns what he said into a
+  numbered list and shows him the list before changing anything. The next round changes only what he
+  talked about; options he drops are cleared off the canvas.
+- His marks and picks save on the canvas (its database) as well as in chat; every round's text is saved in
+  the repo so the other account can run it.
+- Plain words on the canvas. No evidence tables, number ids or file paths in his view; they sit in the
+  repo for the checks.
+
+The rest of how a round is shown:
+
+- One published canvas, in his reading order, never a set of files.
 - Each item on it is something he can answer by looking: accept, change or reject, with a note box.
 - At the top, one line on which checks ran and what they changed. No check output for him to read.
 - At most one question outside the marks, in the box at the end of the chat message.
@@ -156,7 +177,7 @@ The rejection of colour round 1 on 23 Nov is recorded on `claude/design-system-c
 2. Attach `ritacompany/mondai` and read the design system evidence the outline points at.
 3. Build the skeleton page from `outline-2/MATERIAL.md`, with section 5's telling as a pick. Run the claims check on it.
 4. Put every ruling of his since 20 Nov into the handoff in his words, including the colour rejection.
-5. Publish the skeleton page and send him one message: what it is, the link and the one pick.
+5. Publish the skeleton on the canvas and send him one message: what it is, the link and the one pick.
 
 ## What enforces it
 
