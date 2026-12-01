@@ -24,7 +24,7 @@ The immediate design task is to inspect the Haven, Mondai and reference frames, 
 - Do not use generic dashboards, bento grids or repetitive text-and-image templates.
 - Mobile should be deliberately re-composed, not simply collapsed from desktop.
 - Building or reviewing a page in `site/`: the taste library's default yes entries apply wherever
-  Figma leaves the choice open (the library is `taste/INDEX.md` in ritacompany/design-library, read
+  Figma leaves the choice open (the library is `taste/INDEX.md` in ritacompany/swipe, read
   through the taste skill or the repo; Figma and his rulings win, and a conflict goes to him with a
   pick). Before a page is called done, run `npm run taste` with `npm run dev` going and clear or
   explain every finding. Known and left on purpose: "Design system CS" ends on one word at 390
