@@ -14,7 +14,7 @@ A. Make the Cloudflare account yourself at dash.cloudflare.com/sign-up, with you
    link in the email they send. It is your account, so Claude should not create it. This is step 1.
 B. In the Chrome window Claude will use, sign in to Cloudflare, GitHub and Porkbun. Then Claude never needs
    your logins.
-C. Pick the site password now and keep it to yourself. At step 9 you type it in, not Claude.
+C. Pick the site password. At step 9 you can type it in yourself or give it to Claude in that chat.
 D. Tell browser Claude: "Do the go live steps in reports/go-live-2026-11-30/STEPS.md on main, starting at
    step 2. Read reports/go-live-2026-11-30/HANDOFF.md first."
 
