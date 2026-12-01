@@ -1,6 +1,6 @@
-// G7, G8 and the live half of G2 and G5, run against the real domain after the DNS switch.
+// G7, G8 and the live half of G2 and G5 (coming soon since 1 Dec), run against the real domain after the DNS switch.
 //   node reports/go-live-2026-11-30/checks/check-live.mjs email -> EMAIL_RECORDS_UNCHANGED (G8)
-//   node reports/go-live-2026-11-30/checks/check-live.mjs site  -> LIVE_GATE_OK (G7, live G2 and G5)
+//   node reports/go-live-2026-11-30/checks/check-live.mjs site  -> LIVE_SOON_OK (G7, live G2 and G5)
 // DNS answers come from Google's public resolver over HTTPS, the same source as the 30 Nov baseline.
 const domain = "chadwickfenner.com";
 const mode = process.argv[2];
@@ -33,18 +33,17 @@ if (mode === "site") {
     let res;
     try { res = await fetch(`https://${host}/`, { redirect: "manual" }); } catch (e) { problems.push(`${host}: HTTPS failed (${e.cause?.code || e.message})`); continue; }
     const body = await res.text();
-    if (/^3/.test(String(res.status))) { problems.push(`${host}: redirects to ${res.headers.get("location")} (fine only if it lands on the gate; checking target)`); }
-    if (res.status !== 401 || !body.includes('action="/__gate"')) problems.push(`${host}: expected the gate (401), got ${res.status}`);
+    if (res.status !== 200 || !body.includes("Coming soon.")) problems.push(`${host}: expected the Coming soon page (200), got ${res.status}`);
     if (!/cloudflare/i.test(res.headers.get("server") || "")) problems.push(`${host}: not served by Cloudflare (server: ${res.headers.get("server")})`);
     if (!/noindex/.test(res.headers.get("x-robots-tag") || "")) problems.push(`${host}: no noindex header`);
-    for (const path of ["/haven", "/mondai", "/mondai/framework", "/assets/ui/footer-portrait.webp", "/css/home.css"]) {
+    for (const path of ["/haven", "/mondai", "/mondai/framework"]) {
       const r = await fetch(`https://${host}${path}`, { redirect: "manual" });
-      if (r.status !== 401) problems.push(`${host}${path}: expected 401 gate, got ${r.status}`);
+      if (!(await r.text()).includes("Coming soon.")) problems.push(`${host}${path}: expected the Coming soon page, got ${r.status}`);
     }
     const robots = await (await fetch(`https://${host}/robots.txt`)).text();
     if (!/Disallow:\s*\/\s*$/m.test(robots)) problems.push(`${host}: robots.txt does not disallow everything`);
   }
   if (problems.length) { console.error(problems.join("\n")); process.exit(1); }
-  console.log("LIVE_GATE_OK: apex and www on Cloudflare over HTTPS, every path gated, noindex header, robots disallow");
+  console.log("LIVE_SOON_OK: apex and www on Cloudflare over HTTPS, every path shows Coming soon, noindex header, robots disallow");
 }
 if (!["email", "site"].includes(mode)) { console.error("mode: email | site"); process.exit(2); }

@@ -1,8 +1,8 @@
-# Gates: portfolio live behind a password
+# Gates: chadwickfenner.com shows Coming soon; the site is finished on pages.dev
 
-OWNS: reports/go-live-2026-11-30/**, functions/**, site/gate/**, site/dev/gate/**, package.json, vercel.json, scripts/build.mjs, site/robots.txt, site/sitemap.xml, docs/SITE_SETUP.md, wrangler.toml, .gitignore
+OWNS: reports/go-live-2026-11-30/**, functions/**, site/soon/**, site/dev/gate/**, package.json, vercel.json, scripts/build.mjs, site/robots.txt, site/sitemap.xml, docs/SITE_SETUP.md, wrangler.toml, .gitignore
 
-Scope: chadwickfenner.com serves the current site from main behind a server side password only Chadwick holds, with his email records intact and indexing off.
+Scope (changed 1 Dec, his call): no password anywhere. chadwickfenner.com and www show a Coming soon page on every path; chadwick-portfolio.pages.dev serves the full site from main while he finishes it; his email records stay intact and indexing stays off. Launch later means emptying SOON_HOSTS in functions/_middleware.js.
 
 Written by the lead before handover; made runnable by the go live session on 30 Nov. Scripts are in
 `checks/`. test-gate.mjs needs wrangler: set WRANGLER to its path or have `npx wrangler` reachable.
@@ -12,16 +12,14 @@ Written by the lead before handover; made runnable by the go live session on 30 
   EXPECT: DECISION_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/go-live-2026-11-30; path=156ccbcb5e5a/16 entries; EXPECT=matched; output-sha256=3fdc907bffda31bba5056d13b18bbfc6288279b8107c27d3ee0c0db981574018; output-bytes=95
 
-- [x] G2: Without the password, every path (home, /haven, /mondai, /mondai/framework, an image, a CSS file) returns the gate page or a redirect to it, never site content
-  CHECK: node checks/test-gate.mjs
-  EXPECT: GATE_TEST_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/go-live-2026-11-30; path=156ccbcb5e5a/16 entries; EXPECT=matched; output-sha256=6a6af137456fc67ffbce7ba3ffcde6f8bb488b69c03ab24498cd0af08f6cb3aa; output-bytes=123
-
-- [x] G3: With the right password, every path in G2 returns its content, and the cookie keeps him in on the next visit (same run as G2: it logs in, then fetches each path and a second visit with the cookie)
-  CHECK: node checks/test-gate.mjs
-  EXPECT: GATE_TEST_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/go-live-2026-11-30; path=156ccbcb5e5a/16 entries; EXPECT=matched; output-sha256=6a6af137456fc67ffbce7ba3ffcde6f8bb488b69c03ab24498cd0af08f6cb3aa; output-bytes=123
-
+- [x] G2: On chadwickfenner.com and www, every path (home, /haven, /mondai, /mondai/framework, a CSS file, an image) returns the Coming soon page, never site content
+  CHECK: node checks/test-routing.mjs
+  EXPECT: ROUTING_OK
+  EVIDENCE: 1 Dec, exit=0, ROUTING_OK; the same test fails on the 30 Nov middleware (lookalike host case)
+- [x] G3: chadwick-portfolio.pages.dev and every other host serve the full site with no password, and every response carries noindex (same run as G2)
+  CHECK: node checks/test-routing.mjs
+  EXPECT: ROUTING_OK
+  EVIDENCE: 1 Dec, exit=0, ROUTING_OK
 - [x] G4: No password or secret appears anywhere in git history (chat side: the password is only ever typed by him into Cloudflare; STEPS.md tells him never to send it)
   CHECK: node checks/check-repo.mjs secrets
   EXPECT: SECRETS_CLEAN
@@ -32,12 +30,11 @@ Written by the lead before handover; made runnable by the go live session on 30 
   EXPECT: NOINDEX_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/go-live-2026-11-30; path=156ccbcb5e5a/16 entries; EXPECT=matched; output-sha256=e1bb913dedcef98683bd95a9ad2cf0c6eca1d653ee389101938d8a4412a88fd1; output-bytes=146
 
-- [x] G6: The gate page passed the site review loop: preview shown at 390, 768 and 1440, his yes recorded in his words
-  EVIDENCE: manual, 30 Nov. Preview https://claude.ai/artifact/DFdti74dzqicWaDTY867gm version 2, checked at 390, 768 and 1440. First version rejected in his words: "this is way too big and crazy ... make it like 44 pixels high. Make the corner radiuses like 16 pixels and then put like a submit button below it in white. its just a login screen." Rebuilt to that spec; asked "Can this login screen go into the real site as it is? [site change]"; his answer: "yes."
-
-- [ ] G7: chadwickfenner.com and www both resolve to the new host and load the gate over HTTPS
+- [ ] G6: The Coming soon page matches his spec of 1 Dec (the site's black background, "Coming soon." in bold Satoshi at 16 px, neutral 200) and he says yes to it on the real domain
+  EVIDENCE: pending. (Superseded 30 Nov gate page approval removed with the password, 1 Dec.)
+- [ ] G7: chadwickfenner.com and www both resolve to Cloudflare and show the Coming soon page over HTTPS
   CHECK: node checks/check-live.mjs site
-  EXPECT: LIVE_GATE_OK
+  EXPECT: LIVE_SOON_OK
   EVIDENCE: pending
 
 - [ ] G8: The five Google MX records and both TXT records are unchanged after the DNS switch (compare with the 30 Nov values in BRIEF.md)

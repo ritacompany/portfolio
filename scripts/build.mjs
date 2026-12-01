@@ -1,7 +1,7 @@
 import { cp, mkdir, rm } from "node:fs/promises";
 
 // `npm run build` (what Cloudflare Pages runs) copies site/ into dist/. `node scripts/build.mjs public` builds
-// the old holding page instead. functions/_middleware.js puts the whole build behind the password gate;
+// the old holding page instead. functions/_middleware.js shows site/soon/ on chadwickfenner.com and the full build elsewhere;
 // see docs/SITE_SETUP.md.
 const source = process.argv[2] === "public" ? "public/" : "site/";
 
