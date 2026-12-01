@@ -14,6 +14,15 @@ Updated 1 Dec 2026. Read this first for any go live work, in Claude Code or in t
   nameserver switch). Both need his steps first.
 - PR #68 (the old open launch on Vercel) is closed; do not reopen it. Indexing stays off while the site is locked.
 
+## 1 Dec, later: the domain is live on Cloudflare
+
+Steps 12 to 19 done with his OK on the email records first. Cloudflare copied 5 MX and 2 TXT; only the two Framer A
+records and the www Framer CNAME were deleted. DNSSEC was already off at Porkbun. Nameservers are
+ajay.ns.cloudflare.com and beth.ns.cloudflare.com (he clicked Save at Porkbun). chadwickfenner.com and www are
+custom domains on chadwick-portfolio and show Coming soon over HTTPS. G7 and G8 pass. G6 waits only for his yes on
+the live page. Open: launch (empty SOON_HOSTS) on his word; opening to search engines on his word; hello@ alias;
+the unused GATE_PASSWORD secret can be deleted.
+
 ## 1 Dec: no password; the domain shows Coming soon
 
 His call, 1 Dec: no password on any address. chadwickfenner.com and www show site/soon/ ("Coming soon.", his spec)

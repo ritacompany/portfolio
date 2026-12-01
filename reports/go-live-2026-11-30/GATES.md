@@ -32,15 +32,15 @@ Written by the lead before handover; made runnable by the go live session on 30 
 
 - [ ] G6: The Coming soon page matches his spec of 1 Dec (the site's black background, "Coming soon." in bold Satoshi at 16 px, neutral 200) and he says yes to it on the real domain
   EVIDENCE: pending. (Superseded 30 Nov gate page approval removed with the password, 1 Dec.)
-- [ ] G7: chadwickfenner.com and www both resolve to Cloudflare and show the Coming soon page over HTTPS
+- [x] G7: chadwickfenner.com and www both resolve to Cloudflare and show the Coming soon page over HTTPS
   CHECK: node checks/check-live.mjs site
   EXPECT: LIVE_SOON_OK
-  EVIDENCE: pending
+  EVIDENCE: 1 Dec, exit=0, LIVE_SOON_OK: apex and www on Cloudflare over HTTPS, every path shows Coming soon, noindex header, robots disallow
 
-- [ ] G8: The five Google MX records and both TXT records are unchanged after the DNS switch (compare with the 30 Nov values in BRIEF.md)
+- [x] G8: The five Google MX records and both TXT records are unchanged after the DNS switch (compare with the 30 Nov values in BRIEF.md)
   CHECK: node checks/check-live.mjs email
   EXPECT: EMAIL_RECORDS_UNCHANGED
-  EVIDENCE: pending (the same check passed on 30 Nov and 1 Dec before any change, as the baseline; it counts only after the switch)
+  EVIDENCE: 1 Dec, after the nameserver switch (registry and Google DNS show ajay and beth.ns.cloudflare.com), exit=0, EMAIL_RECORDS_UNCHANGED: 5 Google MX records and 2 TXT records (SPF and site verification) match 30 Nov
 
 - [x] G9: `npm run check` passes on the branch that ships, and the deployed build contains no site/dev or site/motion-lab files
   CHECK: node checks/check-repo.mjs build
