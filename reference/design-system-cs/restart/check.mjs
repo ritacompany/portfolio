@@ -42,7 +42,7 @@ if (which === 'audience') {
     copy.push(h, (s.match(/^Eyebrow: (.*)$/m) || [])[1] || '', (s.match(/^Says:([\s\S]*?)(?=^Problem answered:)/m) || [])[1] || '');
   }
   if (pids.size < 3) fail(`only ${pids.size} problems carried into sections`);
-  copy.push((hero.match(/^Statement: (.*)$/m) || [])[1] || '', (hero.match(/^Body:([\s\S]*)/m) || [])[1] || '');
+  copy.push((hero.match(/^Statement: (.*)$/m) || [])[1] || '', (hero.match(/^Body:([\s\S]*?)(?=^Evidence:)/m) || [])[1] || '');
   copyCheck(copy.join('\n'), 'story');
   const log = read('HUMANIZER-LOG.md'); if (!log) fail('no HUMANIZER-LOG.md');
   need(log, ['## Draft', '## Audit', '## Final'], 'HUMANIZER-LOG.md');
