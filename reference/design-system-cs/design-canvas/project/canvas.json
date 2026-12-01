@@ -3,7 +3,7 @@
  "attachments": {},
  "boards": {
   "Main.dc.html": {
-   "h": 7800,
+   "h": 2400,
    "title": "Master",
    "w": 1440,
    "x": 0,
@@ -27,7 +27,7 @@
    "x": 1520,
    "y": 0,
    "w": 460,
-   "text": "The restart, content only, reworked on your notes: the why now starts from Mondai's situation (a small part time team, a tight timeline, AI agents as the way to scale). Then the system, how it works, building with AI, what changed, still being built. No layouts yet; dashed boxes say what each image shows."
+   "text": "The story at idea level: one line per section saying what it is about, in page order. No details or numbers yet. Mark the ideas; the details get written to them after."
   }
  },
  "order": [
