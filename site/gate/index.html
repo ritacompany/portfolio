@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Chadwick Fenner</title>
+  <link rel="preload" href="/assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/ui/logo.svg">
+  <link rel="stylesheet" href="/gate/gate.css">
+</head>
+<body>
+  <main class="gate">
+    <form class="gate-form" method="post" action="/__gate" data-gate-form>
+      <img class="gate-logo" src="/assets/ui/logo.svg" alt="Chadwick Fenner" width="47" height="14">
+      <input type="hidden" name="next" value="/">
+      <div class="gate-field">
+        <label class="gate-label" for="gate-password">Password</label>
+        <div class="gate-input-wrap">
+          <input class="gate-input" id="gate-password" name="password" type="password" autocomplete="current-password" required autofocus aria-describedby="gate-error">
+          <button class="gate-toggle" type="button" aria-controls="gate-password" aria-pressed="false" data-gate-toggle>Show</button>
+        </div>
+        <p class="gate-error" id="gate-error" role="alert" data-gate-error hidden>Wrong password. Try again.</p>
+      </div>
+      <button class="gate-submit" type="submit">Enter</button>
+    </form>
+  </main>
+  <script>
+    const toggle = document.querySelector("[data-gate-toggle]");
+    const field = document.getElementById("gate-password");
+    toggle.addEventListener("click", () => {
+      const show = field.type === "password";
+      field.type = show ? "text" : "password";
+      toggle.textContent = show ? "Hide" : "Show";
+      toggle.setAttribute("aria-pressed", String(show));
+      field.focus();
+    });
+  </script>
+</body>
+</html>

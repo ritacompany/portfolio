@@ -31,3 +31,7 @@ output/
 # installed packages
 node_modules/
 site/motion-lab/growth-journey/*.png
+
+# Cloudflare local settings and secrets, never shared
+.dev.vars
+.wrangler/

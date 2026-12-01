@@ -464,6 +464,9 @@ found, run Artifact list and use the "Chadwick Fenner, product designer" row; do
 as another account's link.
 
 Loop log:
+- 30 Nov, the password page (site/gate/, served by functions/_middleware.js before the password is in): his first look
+  was "way too big and crazy"; rebuilt to his spec (44 px field, 16 px corners, white submit button below). His yes, 30 Nov:
+  "yes." reports/go-live-2026-11-30/.
 - 21 Nov, framework headlines at three lines from 768 to 1159: built on his Yes to the [site change] card, from site/dev/headline-lines/;
   reports/headline-lines-2026-11-21/. Waiting on him to try it.
 - 21 Nov, his four tablet frames on the framework page (Personalized timeline, Calendar setup, Falling behind,
