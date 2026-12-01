@@ -9,7 +9,7 @@ we, do not ask him anything first: read `reference/cs2/BROWSER_MODE.md` and foll
 `reference/cs2/HANDOFF.md`, and open with where CS2 stopped and the next action. Skip the rest of this
 section; it is for Claude Code.
 
-**CS2 work (the framework case study):** read `reference/cs2/HANDOFF.md`, then
+**CS2 work (the framework case study):** load the case-study-canvas skill, read `reference/cs2/HANDOFF.md`, then
 `reference/cs2/WORKING_LOOP.md`, and nothing else first. WORKING_LOOP is how CS2 is written now; where
 `CS2_PROCESS.md` says something different, WORKING_LOOP wins. Do not open TRACKER.md or LEDGER.md for CS2
 work; they cover other work and cost a lot to read. The paragraph below is for everything else.
@@ -17,8 +17,11 @@ work; they cover other work and cost a lot to read. The paragraph below is for e
 **Going live (hosting, the password page, the domain):** read `reports/go-live-2026-11-30/HANDOFF.md` and
 nothing else first. This holds in the browser too. Do not open TRACKER.md or LEDGER.md for it.
 
-**CS3 work (the design system case study):** read `reference/design-system-cs/WORKING_LOOP.md`, then the
-CS3 handoff it names, and nothing else first. Do not open TRACKER.md or LEDGER.md for CS3 work either.
+**Any case study block (CS2, CS3, Haven, the next one):** load the case-study-canvas skill first. It holds the canvas
+method and his block anatomy; a case study's own WORKING_LOOP adds only its specifics.
+
+**CS3 work (the design system case study):** load the case-study-canvas skill, then read
+`reference/design-system-cs/WORKING_LOOP.md` and the CS3 handoff it names. Do not open TRACKER.md or LEDGER.md for CS3 work either.
 
 Any other work: before doing it, read `TRACKER.md`: the launch tracker, with every open item, decision and
 what each running session was doing. Then read `LEDGER.md`. It is the current state of the build: what is
