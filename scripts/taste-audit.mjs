@@ -1,6 +1,6 @@
 // Runs the "How to check it" of six taste library entries against the shipped portfolio pages
 // (tabular-numbers, optical-centre, concentric-radius, alpha-borders, layered-shadows,
-// balanced-headlines; the entries live in ritacompany/claude-harness taste/entries/).
+// balanced-headlines; the entries live in ritacompany/design-library taste/entries/).
 // Needs the local server: npm run dev (http://127.0.0.1:4318). Writes reports/taste-audit.json
 // and prints "taste audit complete: 6 of 6 checks ran" only when every check executed on every page.
 // Usage: node scripts/taste-audit.mjs [base url] [output path]
