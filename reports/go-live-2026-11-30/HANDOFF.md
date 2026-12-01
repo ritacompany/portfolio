@@ -21,7 +21,7 @@ in to Cloudflare, GitHub and Porkbun in Chrome, picks the password). Then browse
 
 ## Rules for whoever does the clicking
 
-- Never type, read back or store the password. At step 9, stop and let him type it.
+- The password: he may type it himself or give it to you in that chat (his call, 1 Dec: "I can send my own password, I don't care"). Enter it only in the Cloudflare secret at step 9. Never write it into the repo, a file or a commit, and never repeat it back.
 - Never create an account or sign in for him. If a login screen appears, stop and ask him.
 - At step 12, before deleting anything or clicking Continue, confirm the copied records include five MX records
   (aspmx.l.google.com and alt1 to alt4 .aspmx.l.google.com) and two TXT records (one `v=spf1 include:_spf.google.com ~all`,
