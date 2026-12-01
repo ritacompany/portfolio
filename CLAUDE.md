@@ -14,6 +14,9 @@ section; it is for Claude Code.
 `CS2_PROCESS.md` says something different, WORKING_LOOP wins. Do not open TRACKER.md or LEDGER.md for CS2
 work; they cover other work and cost a lot to read. The paragraph below is for everything else.
 
+**Going live (hosting, the password page, the domain):** read `reports/go-live-2026-11-30/HANDOFF.md` and
+nothing else first. This holds in the browser too. Do not open TRACKER.md or LEDGER.md for it.
+
 **CS3 work (the design system case study):** read `reference/design-system-cs/WORKING_LOOP.md`, then the
 CS3 handoff it names, and nothing else first. Do not open TRACKER.md or LEDGER.md for CS3 work either.
 

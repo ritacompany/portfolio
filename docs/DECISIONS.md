@@ -58,6 +58,15 @@ exists to verify the GitHub and Vercel path without publishing unapproved portfo
 It is excluded from search indexing. The case-study layout rebuilds in `build/` are not part of
 the deployment output.
 
+## 2026-12-01: Hosting is Cloudflare Pages, behind a password
+
+The site goes live on Cloudflare Pages, not Vercel, behind one shared password checked on the server
+(`functions/_middleware.js`). Vercel's free plan is personal or non commercial only and its password
+protection is paid; Cloudflare's free plan allows commercial use and the gate costs nothing. The cost is
+that Cloudflare runs the domain's DNS, so his email records are copied and checked before the switch.
+Indexing stays off until he opens the site. Sources and reasoning: `reports/go-live-2026-11-30/DECISION.md`.
+This replaces the 7 Sep plan to verify a Vercel path.
+
 ## Existing design direction
 
 The portfolio should use an asymmetric, editorial and evidence-led layout grammar. Figma is the visual source of truth. The existing Haven and Mondai WIP frames are protected from direct edits unless explicitly approved.
