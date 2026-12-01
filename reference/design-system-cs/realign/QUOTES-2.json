@@ -1,0 +1,206 @@
+[
+ {
+  "quote": "Ok so that amber color isn't really part of the design system so I don't want to give it so much weight.",
+  "source": "mondaihistory/claude/conversations/2026-03-08--premium-dark-mode-saas-homepage-design-system--81cda2a5.md, message 0073"
+ },
+ {
+  "quote": "it is my secondary color following the black and green",
+  "source": "mondaihistory/claude/conversations/2026-03-08--premium-dark-mode-saas-homepage-design-system--81cda2a5.md, message 0119"
+ },
+ {
+  "quote": "Many of these sizes nd styles are not in my system.",
+  "source": "mondaihistory/claude/conversations/2026-04-05--journey-screen-design-requirements-and-component-links--55c9b4f0.md, message 0012"
+ },
+ {
+  "quote": "nor everything always has to be one hundred percent on grid that's what makes shit boxy.",
+  "source": "mondaihistory/claude/conversations/2026-04-05--journey-screen-design-requirements-and-component-links--55c9b4f0.md, message 0064"
+ },
+ {
+  "quote": "...... obviously they're based on my grid????? u think i just chose random numbers?",
+  "source": "mondaihistory/claude/conversations/2026-04-11--multi-angle-video-editing-terminology--71d88c5b.md, message 0118"
+ },
+ {
+  "quote": "when i apply the grid, those margins are where the grid hits the outer side of the column......... this isnt that complicated",
+  "source": "mondaihistory/claude/conversations/2026-04-11--multi-angle-video-editing-terminology--71d88c5b.md, message 0124"
+ },
+ {
+  "quote": "I need to establish a grid that will let me set different preset margin sizes for my design system and decide on max/mins and such.",
+  "source": "mondaihistory/claude/conversations/2026-04-20--redesigning-core-frame-grid-system--f8b090e5.md, message 0008"
+ },
+ {
+  "quote": "you wre supposed to create a column grid that worked for multiple margins.... that was the whole point -_-",
+  "source": "mondaihistory/claude/conversations/2026-04-20--redesigning-core-frame-grid-system--f8b090e5.md, message 0042"
+ },
+ {
+  "quote": "I'll add the use case so it is very clear when and how to use each.",
+  "source": "mondaihistory/claude/conversations/2026-04-25--organizing-filter-and-sort-options-for-ux--4d0dba16.md, message 0012"
+ },
+ {
+  "quote": "I think I feel a little overwelmed on the semantic token things because I could see it getting out of hand real quick lol.",
+  "source": "mondaihistory/claude/conversations/2026-04-25--organizing-filter-and-sort-options-for-ux--4d0dba16.md, message 0016"
+ },
+ {
+  "quote": "For my green which I know is odd they'll probably still pull from my primitives for success colors but then like for instance a red error semantic wouldnt pull from a primitive",
+  "source": "mondaihistory/claude/conversations/2026-04-25--organizing-filter-and-sort-options-for-ux--4d0dba16.md, message 0034"
+ },
+ {
+  "quote": "The design is very unique in the sense that we use green as our prominent color throughout the page to draw attention to, call to action, etc.",
+  "source": "mondaihistory/claude/conversations/2026-04-28--understanding-the-action-hub-page--8a6cbc5a.md, message 0076"
+ },
+ {
+  "quote": "it is not an alert color and i specifically chose is because it feels softer with the greena nd black of the interface rather tha the orange color we use for alert or red we use fro error.",
+  "source": "mondaihistory/claude/conversations/2026-05-06--simplifying-product-rollover-automation-and-user-clarity--6bea79a8.md, message 0038"
+ },
+ {
+  "quote": "pay attention to everything about my designs, my design system and implement it. STUDY my designs.",
+  "source": "mondaihistory/claude/conversations/2026-04-29--calendar-integration-flow-in-action-hub--5fd39d50.md, message 0008"
+ },
+ {
+  "quote": "I feel like you're conflating things like layout with branding/the design system  too much.",
+  "source": "mondaihistory/claude/conversations/2026-05-19--capacity-modification-placement-in-onboarding--687cd4e2.md, message 0096"
+ },
+ {
+  "quote": "this is for THE BROCHURE WEBSITE. we shouldnt be using the same detailed rules as the SAAS product -_-",
+  "source": "mondaihistory/claude/conversations/2026-05-27--i-need-you-to-find-the-best-cl--c724fb8c.md, message 0042"
+ },
+ {
+  "quote": "while there should be connection between the two systems this one is different it can be more creative than the product which needs saas product design rather than the type of designt hat occurs on a brochure website.",
+  "source": "mondaihistory/claude/conversations/2026-05-28--mondai-brochure-refinement-and-hero-section-animation-strate--2d214ed3.md, message 0022"
+ },
+ {
+  "quote": "i just know that honestly your results are still never quite branded so that is why i hesitate.",
+  "source": "mondaihistory/claude/conversations/2026-06-14--streamlining-project-skills-and-design-uploads--b8bfa15b.md, message 0006"
+ },
+ {
+  "quote": "i need to figure out a strategy to separate the concept of \"product ui, product design system, etc\" from the brochure website. understanding there is overlap in their relationship but keeping them distinct (separate document probably?).",
+  "source": "mondaihistory/claude/conversations/2026-07-26--brochure-website-strategy-and-design-system-separation--5251cc48.md, message 0000"
+ },
+ {
+  "quote": "obviously color should never be taken from those since we already have a general color palette and dont want to use the ones from the skills",
+  "source": "mondaihistory/claude/conversations/2026-07-26--brochure-website-strategy-and-design-system-separation--5251cc48.md, message 0000"
+ },
+ {
+  "quote": "technically we are using the same system as in the product. however, we may for instance use a shade of green that is in the same hue but isnt one of the hexs in the product design system.",
+  "source": "mondaihistory/claude/conversations/2026-07-26--brochure-website-strategy-and-design-system-separation--5251cc48.md, message 0004"
+ },
+ {
+  "quote": "The design file this lives in is the designs system which is now named \"Design System + Workspace\".",
+  "source": "mondaihistory/claude/conversations/2026-07-27--review-previous-chat-and-csv-file--4184a9aa.md, message 0054"
+ },
+ {
+  "quote": "hypothetically the majority of the onboarding screens can literally be thrown into claude, claude can create those designs inside figma and then the designer just has to do touch ups/proper implementation of the design system.",
+  "source": "mondaihistory/claude/conversations/2026-07-28--streamlining-team-work-tracking-system-in-notion--aeff4316.md, message 0054"
+ },
+ {
+  "quote": "of course i have edit permission... i am the lead designer and built the entire design system... that is crazy.",
+  "source": "mondaihistory/claude/conversations/2026-07-30--setting-up-local-mcp-server-for-figma--61ace9c0.md, message 0038"
+ },
+ {
+  "quote": "The grids in Figma are only used as a guide, so I often remove them and turn them off when I don't need them.",
+  "source": "mondaihistory/claude/conversations/2026-09-21--grid-information-research-task--9b2be52f.md, message 0002"
+ },
+ {
+  "quote": "So I need you to figure out how I was building this before because clearly I was following a methodology and things were aligning. I'm not going to just build without any grid in mind, right?",
+  "source": "mondaihistory/claude/conversations/2026-09-21--grid-information-research-task--9b2be52f.md, message 0004"
+ },
+ {
+  "quote": "It seems like you don't understand like simple rules, no matter how much access you have to these rules",
+  "source": "mondaihistory/claude/conversations/2026-09-24--ai-design-assistance-struggles--e8c5e398.md, message 0000"
+ },
+ {
+  "quote": "it will be even more necessary once I get the design system stuff set up.",
+  "source": "mondaihistory/claude/conversations/2026-09-24--ai-design-assistance-struggles--e8c5e398.md, message 0061"
+ },
+ {
+  "quote": "only thing that i got were the CTA button, the color palette, the 4 brand images and heebo and ibm plex sans as the fonts. but i added mono later.",
+  "source": "reference/design-system-cs/ANSWERS.md:8"
+ },
+ {
+  "quote": "a bit of both mybe but moreso setting it up so ai can use it honestly.",
+  "source": "reference/design-system-cs/ANSWERS.md:18"
+ },
+ {
+  "quote": "at this stage we should be using my complete design system ... i cant judge if the design looks right without seeing what it will ACTUALLY look like",
+  "source": "his words as recorded in the Mondai decision log, mondai/reference/DECISIONS.md:596 (2 Oct)"
+ },
+ {
+  "quote": "we already decided on the grid style and why the margins are necessary... and that its responsive inside the core frame right?",
+  "source": "his words as recorded in mondai/reference/DECISIONS.md:297 (20 Oct)"
+ },
+ {
+  "quote": "No, 850 is way too light. That's the problem.",
+  "source": "his words as recorded in mondai/reference/DECISIONS.md:242 (28 Oct)"
+ },
+ {
+  "quote": "Problem with my work right now is I don't have a lot of like, oh, something was there and I changed it. My work, like, with Monday, has always been creating new things, right?",
+  "source": "session_016VZrRCxPLnNeRr8rkYFk11, message fc75b81b-a4f4-47d6-8b5f-e9dd94d813e5 (6 Nov)"
+ },
+ {
+  "quote": "I think, you know, talking about this as an AI-scalable solution, which is a big part of what we want to talk about right with this case study.",
+  "source": "session_016VZrRCxPLnNeRr8rkYFk11, message fc75b81b-a4f4-47d6-8b5f-e9dd94d813e5 (6 Nov)"
+ },
+ {
+  "quote": "So, I don't know if it's a few sections or something where we're talking about that system we set up to. I can imagine it's creating really nice visuals to get that across as well. And I think there's value also to say, you know, it's actually imperfect still, but we're developing and how we're developing it.",
+  "source": "session_016VZrRCxPLnNeRr8rkYFk11, message fc75b81b-a4f4-47d6-8b5f-e9dd94d813e5 (6 Nov)"
+ },
+ {
+  "quote": "I think one thing I'm really struggling with here is the extent of our design system, how much of it we show versus how much we don't, and how we show the design system itself separately from like how we communicate the design system in a way that's actually like informative and like, you know, is gives our reasoning besides some of the things we did, and like, show, like, you know, how good the design system is, right? But also, you know, tell our story here and how we separate or connect those two dots.",
+  "source": "session_016VZrRCxPLnNeRr8rkYFk11, message fc75b81b-a4f4-47d6-8b5f-e9dd94d813e5 (6 Nov)"
+ },
+ {
+  "quote": "You basically just have to explain things from the perspective of someone who's a design thinker, which obviously you know I am, and you've supported that multiple times, but that is how I think and work through things.",
+  "source": "session_016VZrRCxPLnNeRr8rkYFk11, message 3bbd2107-178b-48b5-b37d-629b96529ec2 (6 Nov)"
+ },
+ {
+  "quote": "I want to show the design system stuff that's separate from AI and how that's done better right and like how that how I do with excellence like what I've done to what to do with excellence and you know then the AI scalability part so I think the direction here is way off",
+  "source": "session_01NtNprpRKZKUgrjAppnsx7u, message 19c6cdc9-cbc3-4d8a-a31c-d689fca5d152 (21 Nov)"
+ },
+ {
+  "quote": "you probably should be looking at case study tactics as well when you're thinking about this",
+  "source": "session_01NtNprpRKZKUgrjAppnsx7u, message 19c6cdc9-cbc3-4d8a-a31c-d689fca5d152 (21 Nov)"
+ },
+ {
+  "quote": "we need to be like content focused, I think, here in terms of like what we want to show, and then we can build the story around that.",
+  "source": "session_01NtNprpRKZKUgrjAppnsx7u, message 921f194e-89f3-4916-89ee-5e445b08f482 (21 Nov)"
+ },
+ {
+  "quote": "But you're just talking about semantic tokens. That's all you're saying, is talking about how they're semantic tokens. That's not a story. There's nothing unique about that. That's just basic",
+  "source": "session_01NtNprpRKZKUgrjAppnsx7u, message bc011e5b-0a67-42d8-a845-5c7173306caf (21 Nov)"
+ },
+ {
+  "quote": "idk why we have a section abotu color either this is a mess. you are not doign this anything like the past case study what is happening??",
+  "source": "session_01NtNprpYpVhhqNT72fsSVsQ, message ca9f2b7b-7b74-474b-9f55-8713e6f2bddf (23 Nov)"
+ },
+ {
+  "quote": "my inclination is that it's less of like a section, so we may have to design this per different than like we typically have been designing like I'm assuming.",
+  "source": "session_01NtNprpYpVhhqNT72fsSVsQ, message c3a8cec5-726b-400a-8058-f169bb53a5f1 (23 Nov)"
+ },
+ {
+  "quote": "One thing they don't do that well of, a couple of them do, but well of is like showing the visual side of things.",
+  "source": "session_01NtNprpPBZVwo8S3BcMnrXV, message 8f53293f-cc99-490e-b7fe-ed116baadb58 (24 Nov)"
+ },
+ {
+  "quote": "I almost wonder, too, like, like, look at your system, don't you think ours is like a little bit better? Is that horrible to say?",
+  "source": "session_01NtNprr1KUTmAsxgxHoouqp, message 39b3466f-13cb-42f7-a7e7-b0e117f01757 (24 Nov)"
+ },
+ {
+  "quote": "I'm almost thinking this should actually be more of a scalability. We can talk about things like tokens, blah blah blah, right? But we can also like always do something later on. Like, if we want to give more of a detailed look at the design system as a whole or something like that, we can. But this one just makes me wonder if, like, because it doesn't show all that stuff in detail, talk more about like how this works and stuff.",
+  "source": "session_01NtNprr1KUTmAsxgxHoouqp, message 39b3466f-13cb-42f7-a7e7-b0e117f01757 (24 Nov)"
+ },
+ {
+  "quote": "Obviously, the team size is a big different issue, but also, I like the way it visually shows some of this stuff",
+  "source": "session_01NtNprr1KUTmAsxgxHoouqp, message 39b3466f-13cb-42f7-a7e7-b0e117f01757 (24 Nov)"
+ },
+ {
+  "quote": "I'm confused. How do we end up doing this here? This is supposed to be for this case study. What is happening right now",
+  "source": "session_01NtNprr1hnn9uyeyQ3ZhmfM, message 002318e6-8192-4be0-bd4e-9c80c113190c (28 Nov)"
+ },
+ {
+  "quote": "Like, this is not what we decided. The focus is going to be on your created this thing where it's like it wasn't working, so we decided to create something so it worked. That's like a horrible, horrible, horrible case study concept",
+  "source": "session_01NtNprt9vD8gLR4ducotdLP, message 500cb30f-2060-4398-b86b-be1afce6298b (30 Nov)"
+ },
+ {
+  "quote": "Did you just like copy the skeleton from one that exists? Because I feel like this is not good.",
+  "source": "session_01NtNprt9vD8gLR4ducotdLP, message e158774f-0211-49b1-86cd-366dfae340c5 (30 Nov)"
+ }
+]
