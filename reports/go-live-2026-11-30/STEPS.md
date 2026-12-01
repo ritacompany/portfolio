@@ -1,5 +1,7 @@
 # What only Chadwick can do to put the site live
 
+**Done, 1 Dec.** The domain is live on Cloudflare and shows Coming soon; there is no password, so steps 8 to 11 no longer apply. Kept as the record of how it was done. Current state: HANDOFF.md.
+
 One action per line. Nothing here touches your email until step 13, and step 12 checks that your email
 records are copied before anything switches. If your computer is attached to a Claude session, your browser
 Claude can do the clicking.
