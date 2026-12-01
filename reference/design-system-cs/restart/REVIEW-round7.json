@@ -1,0 +1,147 @@
+{
+ "answers_his_note": {
+  "verdict": "partly",
+  "why": "The direction is now right. The hero and Section 1 open on Mondai's situation (a few part time volunteers beside a wider team, a tight timeline, more design needed than hours allow), make AI agents the way to scale, and use his own words (scale, I make the calls, 20 of 21 public systems). 'Little written down, agents drift' is no longer the headline. It falls short in five ways. (1) The why is said three times: hero sentence 3, the Section 1 headline and Says 01 all say 'more design than hours'. The round 7 reader check flagged Says 01 as repeating the headline (V1.S7, 2 of 3 runs). (2) His 'take advantage of AI's ability to interpret' has no mechanism on the page. Says 02 only says agents 'draw screens', and the strategy document going in and screens plus handoff coming out lives only in the Section 1 image. No later section shows it. (3) Says 03 puts the rejected 'little written down' point back in as a condition, with a chronology error: 4 of 94 is the 1 Oct 2026 audit, not 'when I started'. (4) The timeline claim is the least evidenced. Says 04 gives a goal of 'days rather than weeks' that is not the goal he set (a few hours, Mondai CASE-STUDY-BLUEPRINT.md:15-16). Section 5 backs the timeline with one pair, 5 days for 39 states against 4 days for 42 screens, at about the same screens per day (N6), and leaves out the 6 day Mentor events sprint (N3). (5) Sections 2 to 6 follow the why in order: 2 and 3 are 'readable', 4 is agents building, 5 is the result, 6 is the limit. But they follow it as a system tour plus honest limits, not as a scale story, because no section shows the pipeline or the volume the hero promises. The round 7 reader check also returned FAIL (S15 3 of 3, S35 3 of 3, S39 2 of 3, S7 2 of 3), and STORY.md Checks does not record it.",
+  "fixes": [
+   "Hero body 1, replace with: Mondai is an AI guide for people finding their way into tech. Its design team is about five part time volunteers beside a wider team of 25 to 30, working to a tight timeline, so even with all their hours the product needed more design than they could draw.",
+   "Hero statement, replace with: Designed so a small design team could scale its work through AI agents, all building from one system.",
+   "Hero body 2 first sentence, replace with: I started from a call to action button, a colour palette, four brand images and two typefaces, and built that into a system AI agents can read, so they do the building and checking while I make the calls. (This drops the claim that the 2024 kit was built for agents, and 'a few' becomes 'about five', since CS1 says a group of five.)",
+   "Section 1 Says 01 (stop it repeating the headline), replace with: 01. Hours were the limit: designers on the team gave anywhere from a few hours to twenty a week, and a single feature came to 39 screen states.",
+   "Section 1 Says 02, replace with: 02. AI could do the building: an agent can now read a founder's strategy document and a written system and draw checked screens in Figma from them, and in one survey 20 of 21 public design systems already had a connection AI tools use to read them, though not always one their owners run. Letting agents build while I make the calls was the way to scale.",
+   "Section 1 Says 03, replace with: 03. Only if they could read it: an agent builds from what is written down, so a rule it cannot read does not exist for it. When I began making the system readable to agents, only 4 of 94 components said what they were for and none of the 235 variables had a name a developer could find in code.",
+   "Section 1 Says 04, replace with: 04. Fast without dropping the standard: the aim was to turn a founder's strategy document into checked screens and a developer handoff in a fraction of the time, with every decision still mine.",
+   "Section 4 Says, add a new first line: A founder's strategy document goes in, agents read it with the written system, draw the screens in Figma and run the checks, and I review each round before a developer handoff comes out. (Source: Mondai .claude/skills/new-work/SKILL.md five stages; team-deck/story/OUTLINE-2.md slide 2.)",
+   "Section 5 Says 1, replace with: Before the system was rebuilt, a feature of 39 screen states took five working days from strategy to handoff. On the rebuilt library, one of 69 screens took six days and one of 42 took four. Drawing speed stayed at about 8 to 12 screens a working day, so the gain is features of this size reaching developers in days, with far fewer faults, not faster drawing. (N1, N3, N2, N6.)",
+   "Round 7 reader check fixes. Section 2 Says 01: cut 'The grid's own margin is 48 pixels, the smallest step that keeps every column a whole number of pixels.' and put it in the image caption (V1.S15, 3 of 3). Section 5 Says 3: open with 'Some spacing on two feature areas was typed as raw numbers instead of linked to a named spacing value, about 800 by the project's written decisions, so a change to the system could not reach it.' (V1.S35, 3 of 3). Section 6 Says 2: 'Most of the library's own components still used typed values for spacing: named spacing covered under 7 percent of gaps and under 2 percent of paddings, while about 69 percent of colour already used the colours named for their job.' (V1.S39). Then rerun reader-check/restart7 and add a round 7 line to STORY.md Checks.",
+   "Rename the problem ids in restart/PROBLEMS.md. Its headings still say P1 'only its author could read', P2 'agents drifted' and P3 're-decided by hand', while STORY.md now uses P1 scale, P2 readable and P3 standard kept. check.mjs passes because the ids exist, but the mapping is wrong. Also update PROCESS.md 'How the opening is set' (it still says hero paragraph 1 is the problem) and the Section 1 Tactic line (it still says open on the lack and count it)."
+  ]
+ },
+ "criteria": {
+  "A1": {
+   "score": 9,
+   "confidence": 0.75,
+   "why": "The reader is stated (hiring manager or design lead deciding whether to trust him with a system a team and agents build from), and the rewritten hero and Section 1 serve that person. The 'What they should leave knowing' list was not updated for the new why (a small team, a tight timeline, AI as the way to scale).",
+   "fixes": [
+    "AUDIENCE.md and the STORY.md Reader section, add as leave-knowing item 2: Mondai needed more design than a small part time team could draw on a tight timeline, and he made the system the thing AI agents build from so the team could scale."
+   ]
+  },
+  "A2": {
+   "score": 8,
+   "confidence": 0.75,
+   "why": "The hero now states what Mondai needed (more design than hours on a tight timeline) before any detail. It does not say why a design system in particular is the answer. That step (agents build only from what is written) sits in Section 1 Says 03, and 'tight timeline' stays unspecific because the record holds only his 1 Dec words.",
+   "fixes": [
+    "Use the Hero body 2 replacement in the verdict, which ends 'a system AI agents can read, so they do the building and checking while I make the calls'. That puts the link between the system and the need in the hero itself.",
+    "Ask him one fact the record lacks: what the timeline was (no date on the page, for example a launch months away). Add it to hero body 1 if he gives it."
+   ]
+  },
+  "A3": {
+   "score": 7,
+   "confidence": 0.75,
+   "why": "The three demands are named once in Section 1 (scale, readable, standard kept) and each is answered later. Only P2 carries a starting number (4 of 94). P1 and P3 rest on his statement and his outline, with no counted baseline. The 'how solved' for P1 is not shown anywhere before Section 5, and PROBLEMS.md still uses P1 to P3 for different content (author-only, drift, re-decided).",
+   "fixes": [
+    "Give P1 a counted baseline using Says 01 from the verdict (a few hours to twenty a week; 39 screen states in one feature).",
+    "Rename the PROBLEMS.md ids so they match STORY.md, and rewrite the PROBLEMS.md Reframe note so it points to the mapping.",
+    "State in Says 04 what the standard is that must not drop: his by-eye review and the checks (already in Section 4)."
+   ]
+  },
+  "A4": {
+   "score": 8,
+   "confidence": 0.7,
+   "why": "The line runs need, then AI, then readable, then how it works, then what changed, then what is not finished, and it avoids a problem then fix loop. Two breaks. Sections 2 and 3 are a system tour before any agent builds anything (Section 4), and the strategy document to handoff pipeline promised in Section 1 never appears as a mechanism.",
+   "fixes": [
+    "Add the Section 4 first line from the verdict.",
+    "Add one clause to each of the Section 2 and Section 3 headlines or first Says lines that ties it back to scale, for example Section 3 Says 1: '...so an agent can pick the right one without asking me.'"
+   ]
+  },
+  "A5": {
+   "score": 8,
+   "confidence": 0.7,
+   "why": "Section 1 and Section 3 headlines are plain and a stranger can follow them. Section 4 carries two claims and 'planted on purpose'. Section 5 uses 'named values' and promises 'fewer days' on thin evidence. Section 1 'draw' is used as an unexplained verb.",
+   "fixes": [
+    "Section 4 headline: I let agents build screens from written rules, and I only trust an automated check once it has caught mistakes I planted on purpose.",
+    "Section 5 headline: Features now reach developers in days, with far fewer faults and spacing that points to named values."
+   ]
+  },
+  "A6": {
+   "score": 8,
+   "confidence": 0.75,
+   "why": "The statement leads with the answer, the roles match CS2 and the title is his keep. 'Small team' beside 'a product team of about 30' reads as a contradiction. 'A few' understates five. 'About 30' rounds up the source's 25 to 30. 'I started from ... and built the system so AI agents could' implies the 2024 kit was made for agents, when the 2024 system was a temporary one for three designers (SOURCES.md:38).",
+   "fixes": [
+    "Use the three hero replacements in the verdict (statement, body 1, body 2)."
+   ]
+  },
+  "A7": {
+   "score": 9,
+   "confidence": 0.8,
+   "why": "check.mjs gives STORY_OK, there is no Layout field, and every image line describes content. The Section 1 image says 'Under it, the starting point', which is a position, not content.",
+   "fixes": [
+    "Section 1 Image, replace with: A diagram of the strategy document to developer handoff path (the founder's document goes in, agents build and check screens from the system, I make the calls, a handoff comes out), with the count 4 of 94 components described as its starting point."
+   ]
+  },
+  "A8": {
+   "score": 8,
+   "confidence": 0.75,
+   "why": "AI scale is now the stated spine in the hero, the Section 1 headline and the Section 4 and 5 ties. The proof of scale is thin. There is no pipeline mechanism, no volume claim, and the days claim is a one day gap at about the same screens per day (N6). The market point (20 of 21) is never picked up again after Section 1.",
+   "fixes": [
+    "Add the Section 4 pipeline line and the Section 5 Says 1 replacement from the verdict.",
+    "Section 6 Says 1, add a closing clause that ties back to the why: '...so the work that would scale most is a first try that comes out clean.'"
+   ]
+  },
+  "A9": {
+   "score": 6,
+   "confidence": 0.8,
+   "why": "Several claims go past the record. See factual_errors: Says 04 'goal was days rather than weeks'; Says 01 'a few hours a week'; Says 03 'When I started'; the Says 02 census claim generalised to 'most public design systems', and it dropped the 'not always one their owners run' hedge that the round 5 review required; 'about 30' for 25 to 30; Section 5's 5 to 4 days drawn from 39 states against 42 screens; hero 'more design than we had hours for' taken from a CS1 line about the time he was the only designer.",
+   "fixes": [
+    "Apply every Says replacement in the verdict.",
+    "Section 5 Evidence, add that N1 counts states and N2 counts screens, and mark the 5 versus 4 days comparison ESTIMATE."
+   ]
+  },
+  "A10": {
+   "score": 9,
+   "confidence": 0.8,
+   "why": "The dash, Oxford comma, quote, date and name scan of the hero and Section 1 copy found nothing, and 'task' does not appear in any copy line. HUMANIZER-LOG.md has a round 7 entry. Section 1 Says labels all follow the same 'Label: sentence' pattern, and three of the four first clauses are 'X could Y'.",
+   "fixes": [
+    "Vary the Says label shapes: change '03. Only if they could read it:' to '03. Agents read what is written:'."
+   ]
+  },
+  "A11": {
+   "score": 8,
+   "confidence": 0.7,
+   "why": "Each section names its tactic, but the Section 1 Tactic line still says 'open on the lack and count it (Usborne and CleverX)'. The rewritten Section 1 opens on the stake and counts the lack only once, in 03.",
+   "fixes": [
+    "Section 1 Tactic, replace with: open on the stake (more design than hours, on a tight timeline) and the field, count the lack once in 03 (REFERENCE-BOARD.md t44); numbered sub points, his own anatomy."
+   ]
+  },
+  "A12": {
+   "score": 7,
+   "confidence": 0.7,
+   "why": "PROCESS.md has the stage table and the skills each stage loads, but it still describes the opening as 'right paragraph 1 the problem' and the setup as 'problems named, each with its starting number', and carries no entry for the 1 Dec evening reframe. The PROBLEMS.md ids no longer map to STORY.md.",
+   "fixes": [
+    "Add a Changed method entry to PROCESS.md: 1 Dec evening, the why moved from missing things (little written, drift, unwired) to Mondai's context (small part time team, tight timeline, AI as the way to scale), and the opening is checked against his AI scale words before any section is written.",
+    "Rename the PROBLEMS.md ids."
+   ]
+  },
+  "A13": {
+   "score": 4,
+   "confidence": 0.9,
+   "why": "reader-check/restart7 aggregate: V1 FAIL. V1.S15 (48 pixel margin) and V1.S35 (800 raw links, no setup) flagged 3 of 3. V1.S39 and V1.S7 flagged 2 of 3. STORY.md Checks still lists round 5 as the latest and does not record round 7.",
+   "fixes": [
+    "Apply the three Section 2, 5 and 6 fixes and the Says 01 replacement in the verdict, run a fresh three run reader check on those lines, and add a round 7 line to STORY.md Checks."
+   ]
+  }
+ },
+ "factual_errors": [
+  "Section 1 Says 04 'the goal was ... in days rather than weeks': the goal he named was 'a few hours' (Mondai design-system-ai/CASE-STUDY-BLUEPRINT.md:15-16 and :273). The 5 and 4 day figures are results (NUMBERS.md N1, N2), not a goal. Peer Connect already took 5 active days (N1), so 'rather than weeks' does not describe the Peer Connect baseline either.",
+  "Section 1 Says 01 'each working a few hours a week': reference/cs1/02-EVIDENCE_1.md:12 and cs1-v5.html:102 say 'anywhere from a few hours a week to twenty'. Understated.",
+  "Hero body 1 'a few part time volunteers': reference/cs1/02-EVIDENCE_1.md:12 says about 5 to 6, and cs1-v5.html:65 says a group of five. 'Product team of about 30': 02-EVIDENCE_1.md:30 says 25 to 30 across engineering, product and strategy, and describes the whole-team meeting, not a product team.",
+  "Hero 'more design than we had hours for' and Section 1 Says 01 cite cs1-v5.html:71, where he says the product needed more design than he had hours for when he was the only designer, and that 'adding designers gave us the hours'. CS1 reports that problem as solved. CS3 treats it as still open in 2026, with no 2026 record behind it except his 1 Dec statement (INFERENCE, not CONFIRMED).",
+  "Section 1 Says 03 'When I started, only 4 of 94 components said what they were for': N22 and N21 baselines are the 1 Oct 2026 audit (NUMBERS.md:236-238), two years after the 2024 system began (SOURCES.md:38). 'When I started' also collides with the hero's 'I started from a call to action button'. 'no colour or size had a name' narrows what N21 measures, which is 0 of 235 variables with web code syntax.",
+  "Section 1 Says 03 'cannot ask what something is for' is stated as fact about agents. It is an inference, and agents can ask when a session lets them. The record supports only that the build rules are read, not asked.",
+  "Section 1 Says 02 'most public design systems already offered AI tools a way to read them': research/claim-check.md:25 (C12) is a census of 21 systems that counts any MCP server. The round 5 review (REVIEW-round5.json factual_errors) required the hedge 'though not always one their owners run', and the round 7 rewrite dropped it and widened the sample to 'most public design systems'.",
+  "Section 1 Says 02 'agents can now draw screens in Figma and check them': the source N18 is one build (3 screens in 9.7 minutes, 8 Oct), and N18 itself says 'One build shows it can work, not that it always does'. The line carries no such caveat.",
+  "Section 5 Says 1 sets 39 screens (N1, 'state frames at its Figma build', with 55 on its page by 22 Oct, and N1 says the baseline is 6 days if 21 Sep counts) against 42 screens (N2, close out audit count). The units differ, and the 5 versus 4 day gap sits inside the range N1 allows. N3 (Mentor events, 69 screens, 6 days) and N4 (10 days for 99) are left out. N6 says screens per active day stayed about 8 to 12, so 'fewer days' is mostly a smaller feature.",
+  "STORY.md Section 5 Says 2 'none of the agents' own faults': N9 records 22 faults on Mentor events, all on two screens whose hero is his own existing home screen cloned unchanged, plus 7 more on his ruling. 'None of the agents' own' holds only with that qualifier, and the page does not carry it.",
+  "restart/PROBLEMS.md headings (P1 'a system only its author could read', P2 'agents drifted', P3 're-decided by hand') contradict STORY.md's P1 scale, P2 readable and P3 standard kept. Evidence cited as 'P2 readable' in STORY.md (N21, N22) is filed under PROBLEMS.md P1.",
+  "STORY.md Checks says the latest reader check is round 5 with one flag. reader-check/restart7 (run1 to run3) returns V1 FAIL: S15 3 of 3, S35 3 of 3, S39 2 of 3, S7 2 of 3."
+ ]
+}
