@@ -1,0 +1,140 @@
+<title>CS3 canvas</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>/* Canvas: dark board, the case study down the left as black pages, the work beside each. Pans and zooms on wide screens, stacks on narrow ones. */
+:root{--board:#151616;--ui:#1f2121;--ui2:#2a2d2d;--line:#363a3a;--ink:#eeeeec;--muted:#a7aeab;--page:#000;--good:#8fc7a2;--warn:#e0b070;--bad:#e58f86;
+--sans:"Heebo",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;color-scheme:dark}
+@media (prefers-color-scheme: light){:root:not([data-theme="dark"]){color-scheme:dark}}
+:root[data-theme="light"]{color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--board);color:var(--ink);font:400 16px/1.5 var(--sans)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--ui)}
+.mono{font:500 12px/1.3 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+button{font:500 14px/1 var(--sans);color:var(--ink);background:var(--ui2);border:1px solid var(--line);border-radius:0;padding:9px 12px;cursor:pointer}
+button:hover{background:#353939}button:active{background:#404545}
+button:focus-visible,textarea:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;background:var(--ui);border-bottom:1px solid var(--line);padding-block:10px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.tt{flex:1;min-width:0}.top h1{margin:0;font:600 18px/1.2 var(--sans)}.sub{margin:2px 0 0;color:var(--muted);font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#finish{border-color:var(--ink)}#finish[data-done="1"]{border-color:var(--good)}
+.vp{position:fixed;inset:var(--toph,64px) 0 0 0;overflow:hidden;cursor:grab;touch-action:none}
+.vp.panning{cursor:grabbing}
+.board{position:absolute;left:0;top:0;transform-origin:0 0;width:1840px;display:flex;flex-direction:column;gap:80px;padding:60px}
+.row{display:grid;grid-template-columns:1080px 640px;gap:40px;align-items:start}
+.page{background:var(--page);min-height:420px;padding:72px 80px;outline:1px solid var(--line)}
+.eb{font:500 14px/1.3 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 0 28px}
+.page h2{font:400 52px/1.1 var(--sans);margin:0 0 28px;letter-spacing:-.01em}
+.job{font-size:24px;line-height:1.45;max-width:30ch;margin:0;color:#d8d8d6}
+.work{background:var(--ui);border:1px solid var(--line);padding:24px;display:flex;flex-direction:column;gap:12px}
+.work p{margin:0}
+.lbl{font:500 12px/1.3 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--muted);margin-top:6px!important}
+.q{font:600 20px/1.3 var(--sans)}.why{color:var(--muted);font-size:15px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opt{border:1px solid var(--line);padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--board)}
+.opt[data-on="1"]{border-color:var(--ink)}
+.oh{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.rec{font:500 11px/1 var(--mono);text-transform:uppercase;padding:4px 6px;border:1px solid var(--ink)}
+.choose{align-self:flex-start}.choose[aria-pressed="true"]{border-color:var(--ink);background:#3a3f3f}
+.tog{display:flex;gap:8px;flex-wrap:wrap}.tog button{min-width:96px}
+.tog button[aria-pressed="true"][data-v="yes"]{border-color:var(--good);background:#1f2e25}
+.tog button[aria-pressed="true"][data-v="change"]{border-color:var(--warn);background:#302719}
+.tog button[aria-pressed="true"][data-v="cut"]{border-color:var(--bad);background:#311f1d}
+textarea{width:100%;background:var(--board);color:var(--ink);border:1px solid var(--line);border-radius:0;padding:10px;font:400 15px/1.45 var(--sans);resize:vertical}
+.saved{font:400 12px/1.2 var(--mono);color:var(--muted);min-height:1em}
+.page,.work,.work *{user-select:text}
+@media (max-width:900px){
+ .vp{position:static;overflow:visible;cursor:auto;touch-action:auto}
+ .board{position:static;transform:none!important;width:auto;padding:24px max(16px,env(safe-area-inset-right,0px)) 48px max(16px,env(safe-area-inset-left,0px));gap:40px}
+ .row{grid-template-columns:minmax(0,1fr);gap:12px}
+ .page{min-height:0;padding:32px 24px}.page h2{font-size:32px}.job{font-size:19px}
+ #zout,#zin,#zl,#fit{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<header class="top"><div class="tt"><h1>CS3 canvas</h1><p class="sub">Step 1, the skeleton. The case study runs down the left; what we are working on sits beside each section.</p></div>
+<div class="tools"><span id="count" class="mono"></span><span id="saveState" class="mono">Connecting</span>
+<button type="button" id="zout" aria-label="Zoom out">&minus;</button><span id="zl" class="mono">100%</span><button type="button" id="zin" aria-label="Zoom in">+</button><button type="button" id="fit">Fit</button>
+<button type="button" id="finish">Send to Claude</button></div></header>
+<div class="vp" id="vp"><div class="board" id="board"><section class="row" id="s1" data-pick=""><div class="page"><p class="eb">Section 1 · Written last</p><h2>Opening</h2><p class="job">Show the system first and say what it is: the design system I made for Mondai, which designers, developers and AI agents now build the product from.</p></div><aside class="work"><p class="lbl">Working on</p><p class="why">Nothing open. Mark it.</p><p class="lbl">Your mark on this section</p><div class="tog"><button type="button" data-v="yes">Yes</button><button type="button" data-v="change">Change</button><button type="button" data-v="cut">Cut</button></div><textarea class="note" id="n-s1" rows="2" placeholder="Anything to change? Say it here or in chat." aria-label="Note on section 1"></textarea><span class="saved" aria-live="polite"></span></aside></section><section class="row" id="s2" data-pick="p2"><div class="page"><p class="eb">Section 2</p><h2>The system</h2><p class="job">Show the system itself, at its best, through a few chosen parts, each with the decision I made and why.</p></div><aside class="work"><p class="lbl">Working on</p><p class="q">What do we show from the system?</p><p class="why">We are not showing everything. This decides what kind of thing goes in, not which details.</p><div class="opts"><div class="opt" data-v="a"><div class="oh"><b>A. A few parts, each with my decision</b><span class=rec>My pick</span></div><p>Three or four parts of the system, each shown big with one line on the decision behind it. The rest waits for a later full tour.</p><p class="why">Shows judgment instead of inventory, which is what reads senior, and keeps the section short.</p><button type="button" class="choose" data-v="a">Choose A</button></div><div class="opt" data-v="b"><div class="oh"><b>B. One spread of the whole system</b></div><p>One large visual of the library as a whole, with no detail on any part.</p><p class="why">Fast to read and shows scale, but says nothing about how you think.</p><button type="button" class="choose" data-v="b">Choose B</button></div><div class="opt" data-v="c"><div class="oh"><b>C. Only what people and agents build from</b></div><p>Just the parts someone building a screen actually reaches for, shown as they are used.</p><p class="why">Ties tightly to how it works, but can blur into section 3.</p><button type="button" class="choose" data-v="c">Choose C</button></div><div class="opt" data-v="other"><div class="oh"><b>Other</b></div><textarea class="other" id="o-p2" rows="2" aria-label="Your own answer"></textarea><button type="button" class="choose" data-v="other">Choose other</button></div></div><p class="lbl">Your mark on this section</p><div class="tog"><button type="button" data-v="yes">Yes</button><button type="button" data-v="change">Change</button><button type="button" data-v="cut">Cut</button></div><textarea class="note" id="n-s2" rows="2" placeholder="Anything to change? Say it here or in chat." aria-label="Note on section 2"></textarea><span class="saved" aria-live="polite"></span></aside></section><section class="row" id="s3" data-pick=""><div class="page"><p class="eb">Section 3</p><h2>How it works</h2><p class="job">Show how a screen gets built from the system, by a person or an agent, so the reader sees why it scales.</p></div><aside class="work"><p class="lbl">Working on</p><p class="why">Nothing open. Mark it.</p><p class="lbl">Your mark on this section</p><div class="tog"><button type="button" data-v="yes">Yes</button><button type="button" data-v="change">Change</button><button type="button" data-v="cut">Cut</button></div><textarea class="note" id="n-s3" rows="2" placeholder="Anything to change? Say it here or in chat." aria-label="Note on section 3"></textarea><span class="saved" aria-live="polite"></span></aside></section><section class="row" id="s4" data-pick=""><div class="page"><p class="eb">Section 4</p><h2>What keeps work on the system</h2><p class="job">Show the checks that keep what gets built true to the system, as part of how it works.</p></div><aside class="work"><p class="lbl">Working on</p><p class="why">Nothing open. Mark it.</p><p class="lbl">Your mark on this section</p><div class="tog"><button type="button" data-v="yes">Yes</button><button type="button" data-v="change">Change</button><button type="button" data-v="cut">Cut</button></div><textarea class="note" id="n-s4" rows="2" placeholder="Anything to change? Say it here or in chat." aria-label="Note on section 4"></textarea><span class="saved" aria-live="polite"></span></aside></section><section class="row" id="s5" data-pick=""><div class="page"><p class="eb">Section 5</p><h2>What it delivers</h2><p class="job">Show what the system has made possible, in a few plain numbers.</p></div><aside class="work"><p class="lbl">Working on</p><p class="why">Nothing open. Mark it.</p><p class="lbl">Your mark on this section</p><div class="tog"><button type="button" data-v="yes">Yes</button><button type="button" data-v="change">Change</button><button type="button" data-v="cut">Cut</button></div><textarea class="note" id="n-s5" rows="2" placeholder="Anything to change? Say it here or in chat." aria-label="Note on section 5"></textarea><span class="saved" aria-live="polite"></span></aside></section><section class="row" id="s6" data-pick=""><div class="page"><p class="eb">Section 6 · Written last</p><h2>Still being built</h2><p class="job">A short dated list of what is not finished yet, which I can update as it develops.</p></div><aside class="work"><p class="lbl">Working on</p><p class="why">Nothing open. Mark it.</p><p class="lbl">Your mark on this section</p><div class="tog"><button type="button" data-v="yes">Yes</button><button type="button" data-v="change">Change</button><button type="button" data-v="cut">Cut</button></div><textarea class="note" id="n-s6" rows="2" placeholder="Anything to change? Say it here or in chat." aria-label="Note on section 6"></textarea><span class="saved" aria-live="polite"></span></aside></section></div></div>
+<script>const IDS = ["s1", "s2", "s3", "s4", "s5", "s6"], PICKS = ["s2"];
+const KEY = 'cs3-canvas-1';
+const $ = s => document.querySelector(s);
+const vp = $('#vp'), board = $('#board');
+const state = {}; let db = null;
+function get(id){ return state[id] || (state[id] = {mark:'', choice:'', other:'', note:''}); }
+function keep(){ try{ localStorage.setItem(KEY, JSON.stringify(state)); }catch(e){} }
+try{ Object.assign(state, JSON.parse(localStorage.getItem(KEY) || '{}')); }catch(e){}
+
+// Pan and zoom on wide screens
+let view = {x:0, y:0, s:1}, touched = false;
+const wide = () => innerWidth > 900;
+function apply(){ if (!wide()){ board.style.transform = ''; return; } board.style.transform = `translate(${view.x}px,${view.y}px) scale(${view.s})`; $('#zl').textContent = Math.round(view.s * 100) + '%'; }
+function setTop(){ document.documentElement.style.setProperty('--toph', $('.top').offsetHeight + 'px'); }
+function fit(){ setTop(); view.s = Math.min(1, (vp.clientWidth - 24) / 1840); view.x = Math.max(12, (vp.clientWidth - 1840 * view.s) / 2); view.y = 0; apply(); }
+function zoomAt(f, cx, cy){ const s = Math.min(1.6, Math.max(0.2, view.s * f)), k = s / view.s; view.x = cx - (cx - view.x) * k; view.y = cy - (cy - view.y) * k; view.s = s; apply(); }
+addEventListener('resize', () => { setTop(); if (!touched) fit(); else apply(); });
+let pan = null;
+vp.addEventListener('pointerdown', e => { if (!wide() || e.target.closest('button,textarea,.page,.work')) return; touched = true; pan = {x:e.clientX, y:e.clientY, vx:view.x, vy:view.y}; vp.classList.add('panning'); vp.setPointerCapture(e.pointerId); });
+vp.addEventListener('pointermove', e => { if (!pan) return; view.x = pan.vx + e.clientX - pan.x; view.y = pan.vy + e.clientY - pan.y; apply(); });
+vp.addEventListener('pointerup', () => { pan = null; vp.classList.remove('panning'); });
+vp.addEventListener('wheel', e => { if (!wide()) return; e.preventDefault(); touched = true; if (e.ctrlKey || e.metaKey) zoomAt(Math.exp(-e.deltaY * 0.01), e.clientX, e.clientY); else { view.x -= e.deltaX; view.y -= e.deltaY; apply(); } }, {passive:false});
+$('#zin').onclick = () => { touched = true; zoomAt(1.2, vp.clientWidth / 2, vp.clientHeight / 2); };
+$('#zout').onclick = () => { touched = true; zoomAt(1 / 1.2, vp.clientWidth / 2, vp.clientHeight / 2); };
+$('#fit').onclick = () => { touched = false; fit(); };
+
+// Marks and picks
+function paint(){
+  let done = 0;
+  IDS.forEach(id => {
+    const s = get(id), row = document.getElementById(id);
+    row.querySelectorAll('.tog button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === s.mark)));
+    row.querySelectorAll('.choose').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === s.choice)));
+    row.querySelectorAll('.opt').forEach(o => o.dataset.on = o.dataset.v === s.choice ? '1' : '0');
+    const n = row.querySelector('textarea.note'); if (n && document.activeElement !== n && n.value !== s.note) n.value = s.note || '';
+    const o = row.querySelector('textarea.other'); if (o && document.activeElement !== o && o.value !== s.other) o.value = s.other || '';
+    if (s.mark && (!PICKS.includes(id) || s.choice)) done++;
+  });
+  const open = IDS.length - done;
+  $('#count').textContent = open ? done + ' of ' + IDS.length + ' done, ' + open + ' open' : 'All marked';
+}
+async function push(id){
+  const st = document.getElementById(id).querySelector('.saved');
+  if (!db){ st.textContent = 'Saved on this device only'; return; }
+  const s = get(id);
+  try{ await db.doc('marks/' + id).set({item:id, mark:s.mark, choice:s.choice, other:s.other, note:s.note, at:Date.now()}); st.textContent = 'Saved for Claude'; }
+  catch(e){ st.textContent = 'Not saved for Claude, kept on this device'; }
+}
+document.addEventListener('click', e => {
+  const m = e.target.closest('.tog button');
+  if (m){ const id = m.closest('.row').id, s = get(id); s.mark = s.mark === m.dataset.v ? '' : m.dataset.v; keep(); paint(); push(id); if (s.mark === 'change' || s.mark === 'cut'){ const t = m.closest('.work').querySelector('textarea.note'); if (!t.value) t.focus(); } return; }
+  const c = e.target.closest('.choose');
+  if (c){ const id = c.closest('.row').id, s = get(id); s.choice = s.choice === c.dataset.v ? '' : c.dataset.v; keep(); paint(); push(id); if (s.choice === 'other'){ const t = c.closest('.opt').querySelector('textarea'); if (!t.value) t.focus(); } }
+});
+const timers = {};
+document.addEventListener('input', e => {
+  const t = e.target.closest('textarea'); if (!t) return;
+  const id = t.closest('.row').id, s = get(id);
+  if (t.classList.contains('other')) s.other = t.value; else s.note = t.value;
+  keep(); document.getElementById(id).querySelector('.saved').textContent = 'Typing';
+  clearTimeout(timers[id]); timers[id] = setTimeout(() => push(id), 800);
+});
+$('#finish').onclick = async () => {
+  const b = $('#finish');
+  if (!db){ b.textContent = 'Not connected, kept on this device'; return; }
+  const open = IDS.filter(id => !get(id).mark || (PICKS.includes(id) && !get(id).choice));
+  try{ await Promise.all(IDS.map(push)); await db.doc('marks/finished').set({item:'finished', open:open, at:Date.now()}); b.dataset.done = '1'; b.textContent = open.length ? 'Sent, ' + open.length + ' still open' : 'Sent to Claude'; }
+  catch(e){ b.textContent = 'Send failed, try again'; }
+};
+fit(); paint();
+(async () => {
+  const t = setTimeout(() => { $('#saveState').textContent = 'Saved on this device only'; }, 10000);
+  try{
+    db = window.claude ? await window.claude.use('db') : null; clearTimeout(t);
+    if (!db){ $('#saveState').textContent = 'Saved on this device only'; return; }
+    const snap = await db.collection('marks').get();
+    (snap.docs || []).forEach(d => { const x = d.data(); if (x && IDS.includes(x.item)) state[x.item] = {mark:x.mark || '', choice:x.choice || '', other:x.other || '', note:x.note || ''}; });
+    keep(); paint(); $('#saveState').textContent = 'Marks save for Claude as you go';
+  }catch(e){ clearTimeout(t); $('#saveState').textContent = 'Saved on this device only'; }
+})();
+</script>

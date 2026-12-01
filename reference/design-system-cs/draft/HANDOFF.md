@@ -6,23 +6,20 @@ left off then?"). CS3 is now written by `reference/design-system-cs/WORKING_LOOP
 `claude/busy-hawking-pf14c4`, draft PR #47 into `claude/design-system-cs-draft` (not merged). Read this
 first. Nothing here quotes Mondai sources.
 
-## Where it stands
+## Where it stands (1 Dec)
 
-- Step 1 of WORKING_LOOP, the skeleton, is published and waiting on his marks:
-  https://claude.ai/artifact/X2P5ierJGjUsZwvuCkhyeB (source `../skeleton/sections.json`, built by
-  `../skeleton/build.py`). Six sections from outline 2 in Marques's shape, each with its job, decisions,
-  evidence, visual and one move to borrow; he marks yes, change or cut. The one pick is how section 5
-  tells the after run (lead with the defects, my pick; lead with the total; move it to the ending).
-- Marks save to the page db, collection `marks` (one doc per item: s1 to s6 and p5; `marks/finished`
-  when he presses Send to Claude). Read them with ArtifactData list on that URL.
-- Checks run on the skeleton: an independent claim check (about 95 claims, 0 wrong, 1 unsupported fixed,
-  caveats applied: date tile label still grey, mono labels 11 texts to 4 with run 3 up by one, N25 dated
-  19 Oct), the canvas copy guard and the tool check at five widths.
-- Corrections made on the skeleton: the pressed lighter than hover rule is off section 4 (undone 28 Oct);
-  GAPS item 15 is answered (ANSWERS.md item 15, any frame can be shown); outline 2 cited N16 for the
-  agent test scorer, but N16 is the screen critic (section 3).
-- Source nit for whoever edits NUMBERS.md next: N17's Method line still says the after run has not
-  happened; its After lines are right.
+- Read `../realign/CONTEXT.md` first: the full CS3 context from his build chats (Mar to Sep, repo
+  ritacompany/mondaihistory) and both sides of every CS3 chat, 51 quotes checked. It replaces outline 2.
+  `../realign/ANALYSIS.md` is the earlier, narrower pass.
+- The concept (his words in CONTEXT.md): the design system he made for Mondai and how it works now that
+  designers, developers and AI agents build the product from it. A tour of a new thing and how well it is
+  made. Never a problem then fix story (his words, 30 Nov: "a horrible, horrible, horrible case study concept").
+- Step 1 is on the canvas: https://claude.ai/artifact/X2P5ierJGjUsZwvuCkhyeB (source `../canvas/`, rows in
+  `rows.json`). Six sections down the left, beside each what we are working on; the one pick is what we
+  show from the system in section 2 (my pick A, a few parts each with his decision). Marks save to the
+  db collection `marks`. The 29 Nov skeleton (`../skeleton/`) is superseded.
+- How rounds are shown is now the canvas, written into `WORKING_LOOP.md` (his yes, 1 Dec) in PR #75 to
+  main; the merge was refused to this session, so it waits on him.
 
 ## His rulings since 20 Nov, in his words
 
@@ -48,6 +45,11 @@ first. Nothing here quotes Mondai sources.
   WORKING_LOOP as how CS3 is written.
 - 28 Nov, on what comes next: "here's what's next, and get my thoughts so I can decide whether or not
   that's what direction I want to go next" (RETROSPECTIVE.md).
+
+- 30 Nov, on the problem then fix loop: "this is not what we decided ... That's like a horrible, horrible,
+  horrible case study concept" (session_01NtNprt9vD8gLR4ducotdLP, 500cb30f).
+- 1 Dec: "yes" to the canvas workflow as described (whole case study on one canvas, the work beside each
+  section, section by section). Design details are not for now: "we're talking about building a case study".
 
 ## Open, his call
 

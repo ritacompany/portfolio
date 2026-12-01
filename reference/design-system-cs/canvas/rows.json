@@ -1,0 +1,21 @@
+{
+ "rows": [
+  {"id": "s1", "n": "1", "name": "Opening", "job": "Show the system first and say what it is: the design system I made for Mondai, which designers, developers and AI agents now build the product from.", "when": "Written last", "open": "Nothing open. Mark it."},
+  {"id": "s2", "n": "2", "name": "The system", "job": "Show the system itself, at its best, through a few chosen parts, each with the decision I made and why.", "when": "", "pick": "p2"},
+  {"id": "s3", "n": "3", "name": "How it works", "job": "Show how a screen gets built from the system, by a person or an agent, so the reader sees why it scales.", "when": "", "open": "Nothing open. Mark it."},
+  {"id": "s4", "n": "4", "name": "What keeps work on the system", "job": "Show the checks that keep what gets built true to the system, as part of how it works.", "when": "", "open": "Nothing open. Mark it."},
+  {"id": "s5", "n": "5", "name": "What it delivers", "job": "Show what the system has made possible, in a few plain numbers.", "when": "", "open": "Nothing open. Mark it."},
+  {"id": "s6", "n": "6", "name": "Still being built", "job": "A short dated list of what is not finished yet, which I can update as it develops.", "when": "Written last", "open": "Nothing open. Mark it."}
+ ],
+ "picks": {
+  "p2": {
+   "q": "What do we show from the system?",
+   "why": "We are not showing everything. This decides what kind of thing goes in, not which details.",
+   "options": [
+    {"v": "a", "label": "A few parts, each with my decision", "rec": true, "what": "Three or four parts of the system, each shown big with one line on the decision behind it. The rest waits for a later full tour.", "reason": "Shows judgment instead of inventory, which is what reads senior, and keeps the section short."},
+    {"v": "b", "label": "One spread of the whole system", "what": "One large visual of the library as a whole, with no detail on any part.", "reason": "Fast to read and shows scale, but says nothing about how you think."},
+    {"v": "c", "label": "Only what people and agents build from", "what": "Just the parts someone building a screen actually reaches for, shown as they are used.", "reason": "Ties tightly to how it works, but can blur into section 3."}
+   ]
+  }
+ }
+}
