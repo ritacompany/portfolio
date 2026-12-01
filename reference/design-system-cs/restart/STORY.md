@@ -50,11 +50,7 @@ stays out (PROBLEMS.md, Rejected candidates).
 ## Hero
 
 Title: Design System CS
-Title, his call: keep Design System CS or change it? Yes to a change means AI Ready Design System CS, which puts the
-AI point where a skimmer sees it, or Mondai Design System CS, which names a product a cold reader cannot yet place. No
-means Design System CS, which matches Framework CS and Haven CS but is the title on the hero he called confusing on
-1 Dec. Lead's pick: no change, because the statement under it now carries the explaining; change it only if the title
-itself, not the old text under it, was what made no sense.
+Title decided: Design System CS (his "keep", 1 Dec).
 Role note: Founding designer matches the shipped CS2 and Mondai pages; his own phrase elsewhere is lead designer
 (CONTEXT.md:177). Changing it means changing all three pages.
 Role: Founding designer

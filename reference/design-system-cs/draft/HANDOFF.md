@@ -26,14 +26,16 @@ first. Nothing here quotes Mondai sources.
 - How rounds are shown is now the canvas, written into `WORKING_LOOP.md` (his yes, 1 Dec) in PR #75 to
   main; the merge was refused to this session, so it waits on him.
 
-## Next action (1 Dec, round 1 of The system is on the canvas)
+## Next action (1 Dec, after the restart)
 
-- Canvas now holds only the Master (his edited hero, title "Design System CS") and The system A, B and C. The eleven
-  placeholder artboards and the old stickies are off. Source in `../design-canvas/project/`; `next-round/` is folded in.
-- Round 1 text, points and every check are in `../versions/the-system.md`. Reader check ran twice
-  (`../reader-check/`, KNOWN file `known-the-system.md`); the last two fixes wait on a third run, which the hook holds for him.
-- Next: read his canvas comments, read them back as a numbered list, change only what he talked about, save the round
-  into the versions file, commit and push.
+- He rejected round 1 of The system (weird start, no reader, random headlines, layouts too early, no problems). The
+  restart is in `../restart/`: PLAN.md (his 13 asks and acceptance criteria), AUDIENCE.md, PROBLEMS.md (P1 to P3),
+  PROCESS.md (diagnosis and proposed rule changes, not applied), STORY.md (hero and six sections, content only).
+- STORY.md went through five independent reviews (7 to 9 of 10 at the last, not his 10 at 0.9 bar) and he has seen it.
+  Round 5 fixes are applied but not re-reviewed.
+- His ruling 1 Dec: title stays "Design System CS".
+- Next: his marks on STORY.md, read back as a numbered list first. Canvas untouched since round 1; it changes only
+  after he has marked the story. Proposed rule changes in PROCESS.md wait for his yes.
 
 ## His rulings since 20 Nov, in his words
 
