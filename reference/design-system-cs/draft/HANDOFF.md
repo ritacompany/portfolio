@@ -14,10 +14,15 @@ first. Nothing here quotes Mondai sources.
 - The concept (his words in CONTEXT.md): the design system he made for Mondai and how it works now that
   designers, developers and AI agents build the product from it. A tour of a new thing and how well it is
   made. Never a problem then fix story (his words, 30 Nov: "a horrible, horrible, horrible case study concept").
-- Step 1 is on the canvas: https://claude.ai/artifact/X2P5ierJGjUsZwvuCkhyeB (source `../canvas/`, rows in
-  `rows.json`). Six sections down the left, beside each what we are working on; the one pick is what we
-  show from the system in section 2 (my pick A, a few parts each with his decision). Marks save to the
-  db collection `marks`. The 29 Nov skeleton (`../skeleton/`) is superseded.
+- Step 1 is on a Claude Design canvas (his correction, 1 Dec: a Design canvas, not a page):
+  https://claude.ai/artifact/11rgFSRLntxeGJRgSxspHL. Source copied to `../design-canvas/project/`. Split the
+  way Haven and the framework CS are split: a hero, then one artboard per block (eyebrow, working headline,
+  what the block shows, a visual placeholder), one row per part: The system (grid, colour, components,
+  type), How it works (one file, built for agents, how a screen gets made, the marketing site), What keeps
+  work on the system (checks), What it delivers (numbers), Still being built. Headlines are working lines,
+  written properly at step 3. Open pick on a sticky: which parts of the system we show (my pick, those
+  four). He wants sections built first and visuals figured out after. The X2P5 page and `../canvas/` and
+  `../skeleton/` are superseded.
 - How rounds are shown is now the canvas, written into `WORKING_LOOP.md` (his yes, 1 Dec) in PR #75 to
   main; the merge was refused to this session, so it waits on him.
 

@@ -1,0 +1,27 @@
+{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-01T19:10:00Z"},"title":"CS3 design system case study","launch":{"view":"canvas"},"pages":[],
+"boards":{
+"Main.dc.html":{"x":0,"y":0,"w":1440,"h":900,"title":"Hero"},
+"system-grid.dc.html":{"x":0,"y":1400,"w":1440,"h":900,"title":"The grid"},
+"system-colour.dc.html":{"x":1520,"y":1400,"w":1440,"h":900,"title":"Colour"},
+"system-components.dc.html":{"x":3040,"y":1400,"w":1440,"h":900,"title":"Components"},
+"system-type.dc.html":{"x":4560,"y":1400,"w":1440,"h":900,"title":"Type for AI written pages"},
+"works-workspace.dc.html":{"x":0,"y":2800,"w":1440,"h":900,"title":"One file"},
+"works-agents.dc.html":{"x":1520,"y":2800,"w":1440,"h":900,"title":"Built for agents to read"},
+"works-screen.dc.html":{"x":3040,"y":2800,"w":1440,"h":900,"title":"How a screen gets made"},
+"works-brochure.dc.html":{"x":4560,"y":2800,"w":1440,"h":900,"title":"The marketing site"},
+"keep-checks.dc.html":{"x":0,"y":4200,"w":1440,"h":900,"title":"The checks"},
+"delivers-numbers.dc.html":{"x":0,"y":5600,"w":1440,"h":900,"title":"The numbers"},
+"open-still.dc.html":{"x":0,"y":7000,"w":1440,"h":900,"title":"Still being built"}
+},
+"order":["Main.dc.html","system-grid.dc.html","system-colour.dc.html","system-components.dc.html","system-type.dc.html","works-workspace.dc.html","works-agents.dc.html","works-screen.dc.html","works-brochure.dc.html","keep-checks.dc.html","delivers-numbers.dc.html","open-still.dc.html"],
+"notes":{
+"t-system":{"x":0,"y":1140,"text":"The system","kind":"title1","maxW":6000},
+"t-works":{"x":0,"y":2540,"text":"How it works","kind":"title1","maxW":6000},
+"t-keep":{"x":0,"y":3940,"text":"What keeps work on the system","kind":"title1","maxW":6000},
+"t-delivers":{"x":0,"y":5340,"text":"What it delivers","kind":"title1","maxW":6000},
+"t-open":{"x":0,"y":6740,"text":"Still being built","kind":"title1","maxW":6000},
+"s-howto":{"x":1520,"y":0,"w":460,"text":"How to read this: the case study runs top to bottom, one row per part, one artboard per block, the way Haven and the framework case study are split. Each block is an eyebrow and a working headline that says what the block is for. Visuals are placeholders for now. Talk through it part by part.","fill":"gray"},
+"s-pick":{"x":6080,"y":1400,"w":460,"text":"Open pick for this part: which parts of the system we show. My pick is these four, each with the decision behind it, and the rest waits for a later full tour. Swap, add or cut any of them.","fill":"orange"},
+"s-hero":{"x":1520,"y":620,"w":460,"text":"Working lines throughout. The real sentences get written at the rough page step, from your words first.","fill":"gray"}
+},
+"designSystems":[]}

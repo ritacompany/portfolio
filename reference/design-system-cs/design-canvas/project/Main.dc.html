@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Hero</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";font-weight:400;src:url("/_blob/a792f3c34429e0c8d27a061f30244d57") format("woff2")}
+@font-face{font-family:"Satoshi";font-weight:500;src:url("/_blob/bffed55b3d5255d887e3e35717e3c24c") format("woff2")}
+body{margin:0}
+a{color:#aeaeb4}a:hover{color:#ffffff}
+</style>
+</helmet>
+<div style="width: 1440px; height: 900px; box-sizing: border-box; padding: 80px; background: #000000; color: #f2f1f8; font-family: Satoshi, system-ui, sans-serif; display: flex; flex-direction: column; gap: 64px">
+<h1 style="margin: 0; font-size: 96px; line-height: 94px; font-weight: 500; letter-spacing: -0.02em">Mondai design system</h1>
+<div style="display: flex; gap: 48px; font-size: 14px; line-height: 20px; color: #aeaeb4">
+<p style="margin: 0"><span style="color: #7b7b86">Role</span><br>Lead designer, built it</p>
+<p style="margin: 0"><span style="color: #7b7b86">Affiliate</span><br>Mondai</p>
+<p style="margin: 0"><span style="color: #7b7b86">Focus</span><br>A design system people and AI agents build from</p>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 80px; align-items: start">
+<p style="margin: 0; font-size: 40px; line-height: 46px; font-weight: 500">The design system I built for Mondai, set up so designers, developers and AI agents can build the product from it.</p>
+<div style="display: flex; flex-direction: column; gap: 20px; font-size: 20px; line-height: 26px; color: #c9c9d4">
+<p style="margin: 0">Where it started: a call to action button, a colour palette, four brand images and two typefaces. I built the rest.</p>
+<p style="margin: 0">Where it is now: the library is where the design team works, and AI agents build screens straight from it, under my review.</p>
+</div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":900}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
