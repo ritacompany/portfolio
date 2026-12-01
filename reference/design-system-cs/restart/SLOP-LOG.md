@@ -1,11 +1,17 @@
-# no-ai-slop, detect mode, STORY.md round 2 copy (1 Dec)
+# no-ai-slop, detect mode, STORY.md round 4 copy (1 Dec)
 
-Loaded as the skill this session. Findings on the round 2 draft, each quoted, with the fix applied in STORY.md.
+Loaded as the skill this session (round 2); this pass re-run on the round 4 copy. Each finding quoted with the fix.
+Round 2 findings and fixes are in git history.
 
-1. Colon reveal, Section 1: "The field was moving the same way: 20 of 21 public design systems ..." Fix: one plain sentence, "Public design systems were moving the same way, and 20 of 21 in one survey ...".
-2. Binary contrast, Section 2 grid: "the grid is a rule, not a guide". Fix: state the rule directly, "content has to sit on it, because an agent places things by numbers and treats a guide as optional".
-3. Binary contrast, Section 3: "where the work happens rather than a reference beside it". Fix: "where the work happens".
-4. Fake profound kicker, Section 4: "so my judgment still reaches work I do not draw myself". Fix: deleted; the section ends on the concrete fact, "I review each round of screens before it ships."
-5. Checked and kept: the three item list in hero body 2 (three distinct facts, each sourced, not padding); the numbered sub point labels in Sections 1 and 2 (his own block anatomy); the Section 6 ending, a plain next action rather than a recap.
-
-Portability test: every headline names something only this system has (Mondai's screens, its library, its agents, its counts). None moves unchanged to another company.
+1. Colon use, Section 1 and Section 2 sub points ("01. Little was written down: only 4 of 94 ..."). Checked against
+   the colon reveal pattern: these are labels joined to their sentence, the use the skill allows (lists and labels),
+   not a dramatic reveal. Kept.
+2. Rule of three, Section 1 headline ("explained itself, agents drifted past the checks and one decision could not
+   reach every screen"). Three items because there are three problems (P1 to P3), each sourced. Kept.
+3. Binary contrast, hero scope line ("not how users respond to the product"). It states a real limit in the shipped
+   CS2 pattern ("shows the reasoning rather than results"). Kept.
+4. Fake profound kicker: none. Sections end on a fact (Section 4 "I review each round of screens by eye before it
+   ships") or a plain open problem (Section 6).
+5. Weasel attribution: "in one survey" names its source on the sources line as a public census of design systems,
+   marked estimate. Kept.
+6. Portability test: every headline names something only this system has. None moves unchanged to another company.
