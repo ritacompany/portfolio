@@ -1,7 +1,9 @@
 # How CS2 gets written now
 
-The loop that worked on 26 to 29 Oct. Every session on either account works this way. Read it in full
-before the first reply, then HANDOFF.md for where things stand.
+The loop that worked on 26 to 29 Oct. Its general method now lives in the case-study skill
+(`.claude/skills/case-study/SKILL.md`), shared by every case study; where the two differ on method, the skill
+wins. This file keeps CS2's specifics (its canvas, his frame, the layout pool coordinates). Load the skill,
+read this in full, then HANDOFF.md for where things stand.
 
 ## The roles
 
