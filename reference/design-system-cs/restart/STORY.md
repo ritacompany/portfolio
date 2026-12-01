@@ -63,8 +63,8 @@ Focus: Design systems and AI.
 Image: the Mondai mark, as on the CS2 hero.
 Statement: Designed so designers, developers and AI agents can all build one product from the same system.
 Body:
-Mondai is an AI guide for people finding their way into tech, built by a small team of designers and developers working alongside AI agents. When I took it on, the brand was a call to action button, a colour palette, four brand images and two typefaces. By the time agents were building screens, the library had 94 components and almost none described themselves to a stranger or an agent, so each new screen rested on what its builder guessed.
-I built the system out from there and wrote it down, so each colour you can pick has one job and agents read the same written rules people do. Mondai hasn't launched, so this case study shows how the team and its agents build from the system, not how users respond to the product.
+Mondai is an AI guide for people finding their way into tech, built by a small team of designers and developers working alongside AI agents. When I took it on, the brand was a call to action button, a colour palette, four brand images and two typefaces. By the time agents were building screens, the Figma library had 94 components and almost none described themselves to a stranger or an agent, so anyone who had not made a component had to guess what it was for.
+I built the system out from there and wrote it down, so each colour role you can pick has one job and agents read the same written rules people do. Mondai hasn't launched, so this case study shows how the team and its agents build from the system, not how users respond to the product.
 Evidence: product line from the shipped CS2 statement, site/mondai/framework/index.html (CONFIRMED, plain reworded);
 small team: three designers in the first system, SOURCES.md:38, developers present per ANSWERS.md:14 (CONFIRMED for
 designers; "small team" is a plain reading, ESTIMATE); working alongside AI agents, CONTEXT.md:58 to 75 and N28 (CONFIRMED); starting kit ANSWERS.md:8 (CONFIRMED); "almost nothing in the library described
@@ -78,12 +78,12 @@ body 2, the CS2 pattern.
 ## Section 1
 
 Eyebrow: Why it needed a system
-Headline: Little was written down, agents drifted off the system unseen and one decision had no way to reach every screen.
+Headline: Little was written down, agents drifted off the system past the checks and one decision had no way to reach every screen.
 Says:
 01. Little was written down: only 4 of 94 components said what they were for, and none of the variables had a name a developer could find in code.
 02. Agents drifted off the system: one agent built a screen with buttons the system never had, and the automated checks passed it until I rejected it by eye. A colour that was never in the system spread because each new session repeated it.
-03. Nothing was connected: the MVP's 236 buttons came in 33 different widths and spacing pointed at raw numbers, so one decision about the system had no way to reach every screen.
-04. The field was moving: in one survey, 20 of 21 public design systems already had a direct connection that AI tools could use to read them, so a system only people could read was out of step.
+03. Decisions were not connected to screens: the MVP's 236 buttons came in 33 different widths and spacing pointed at raw numbers, so one decision about the system had no way to reach every screen.
+04. The field was moving: in one survey, 20 of 21 public design systems already had a connection AI tools use to read a system, though not always one their owners run, so a system only people could read was out of step.
 Problem answered: P1, P2, P3 (all three, named once here as the setup)
 Evidence: P1 N22 4 of 94, N21 0 of 235 (CONFIRMED); P2 20 Sep buttons passing the spacing, type, colour and radius
 checks, rejected by eye, Mondai design-system-ai/EVIDENCE.md:39 (CONFIRMED), gold spreading, DECISIONS.md:457, 19 Aug
@@ -103,9 +103,9 @@ where the market is (his 1 Dec words); numbered sub points, his own anatomy.
 Eyebrow: The system
 Headline: Each rule is written down with its reason, so the next person or agent to build a screen can follow it.
 Says:
-01. Content sits on the grid: page margins land on the edges of a 12 column grid, and content that stretches to fill its space ends on a column edge too, because an agent places things by numbers and treats a guide as optional. The margin is 48 pixels, which keeps every column a whole number of pixels.
-02. Each colour has one job: a person or an agent picks a colour by what it does. The product is dark, and green is the colour that draws the eye and marks an action. Magenta marks work a person did not finish this week and carries into the next, because carrying work over is not a mistake and magenta sits softer than the orange of an alert or the red of an error.
-03. Button width follows the grid: a button outside a container is one or two grid columns wide, never sized to its label.
+01. Content sits on the grid: page margins land on the edges of a 12 column grid, and content that stretches to fill its space ends on a column edge too, because an agent places things by numbers and treats a guide as optional. The grid's own margin is 48 pixels, the smallest step that keeps every column a whole number of pixels.
+02. Each colour role has one job: a person or an agent picks a colour by what it does. The product is dark, and green is the colour that draws the eye and marks an action. Magenta, for one, marks work a person did not finish this week and carries into the next, because carrying work over is not a mistake and magenta sits softer than the orange of an alert or the red of an error.
+03. Button width follows the grid: a button outside a container is one or two grid columns wide, never sized to its label, so the width is decided once and not again on every screen.
 04. AI written pages have their own type: some pages are written entirely by AI, so I designed the text styles and templates that writing drops into, all in sentence case.
 Problem answered: P3 (one decision per choice, set on real screens), P2 for the grid as a rule agents follow, P1 for the type
 Evidence: grid as a rule because agents place by numbers, DECISIONS.md:615 to 619, 2 Oct (CONFIRMED); 48 margin, whole
@@ -124,7 +124,7 @@ foundation names (REFERENCE-BOARD.md t36); caption an image with a rule (CleverX
 Eyebrow: How it works
 Headline: Nearly every component says what it is for, so a designer, a developer or an agent can tell which one fits the job.
 Says:
-Little was written down, so nearly every component now says what it is for: components with a description went from 4 of 94 to 105 of 106, and variables with a name developers use in code went from none to 425 of 431.
+Components with a description went from 4 of 94 to 105 of 106, and variables with a name developers use in code went from none to 425 of 431.
 Each name says what it paints or spaces and means one value, and the colour pickers show only the colours named for their job, so they offer no raw colour.
 Every text style is tied to a named size, 19 of 19, so text written by AI lands in the same sizes as text a designer sets.
 Problem answered: P1
@@ -138,12 +138,11 @@ starting point printed with every number (t44), shown in Says line 1.
 ## Section 4
 
 Eyebrow: Building with AI
-Headline: I let agents build screens from written rules, and I trust a check only after it has caught mistakes planted on purpose.
+Headline: I let agents build screens from written rules, and I trust an automated check only after it has caught mistakes planted on purpose.
 Says:
 Agents drifted when a rule was only a guide, so the rules agents load before they build point back to dated decisions and their reasons. Any screen an agent draws outside Figma has to use the complete system too, because I cannot judge a screen that does not look like the real product.
 The log of those planted mistake tests has grown from 10 entries to 74, and a check with no passing entry in it is treated as untested.
-In one test build, an agent made three finished screens in Figma from the library in under ten minutes.
-I review each round of screens by eye before it ships.
+In one test build, an agent made three finished screens in Figma from the library in under ten minutes, and I still review each round of screens by eye before it ships.
 Problem answered: P2
 Evidence: dated decisions read by agents, Mondai DECISIONS.md (CONFIRMED); complete system rule and his reason,
 DECISIONS.md:594 to 596, 2 Oct (CONFIRMED, paraphrased, no quote on the page); N14 10 ledger rows to 74 (CONFIRMED; rows
@@ -160,8 +159,8 @@ move, the proof that the checks are tested, in Says line 2.
 Eyebrow: What changed
 Headline: Screens now reach developers with far fewer faults, and on the feature areas measured most spacing points to named values.
 Says:
-Faults the automated check finds in screens sent to developers fell from about six a screen across 99 screens to 1.3 across 72. The next two features were built under a rule that the check must come back clean, and they reached developers with none of the agents' own faults.
-Spacing on two feature areas had pointed at raw numbers, about 800 values by the design team's own estimate. A script moved 669 of them onto named spacing, and across the main product screens it re-linked 3,559 spacing, radius and border settings with no change in value.
+Faults the automated check finds in screens sent to developers were about six a screen across 99 screens on the first feature and 1.3 across 72 on the next. After that a Figma change ended only when the check came back clean, and the two features built that way reached developers with none of the agents' own faults.
+Spacing on two feature areas pointed at raw numbers, about 800 links by the project's written decisions, so a change to the system could not reach them. A script moved 669 of them onto named spacing, and across the main product screens it re-linked 3,559 spacing, radius and border settings with no change in value.
 Changes to a feature after it reached developers fell from 24 to 12, 7 and then 2, though the newer features have had less time to collect them.
 Problem answered: P2, P3
 Evidence: N9 596 on 99 screens (6.0 a screen), 97 on 72 (1.3, printed as is), then 0 of the agents' own on Mentor events and 0 on Studio
@@ -173,11 +172,11 @@ Tactic: baseline, change, after (design-impact-reporting), in every Says line; t
 ## Section 6
 
 Eyebrow: Still being built
-Headline: The system is not finished, and a fresh agent still makes about as many mistakes as one did before the latest round of work.
+Headline: The system is not finished, and an agent starting from nothing still makes about as many mistakes as one did a round of work ago.
 Says:
-Three fresh agents built the same screen from the library alone after the latest round of naming and rules, and made about 35 mistakes a build against about 31 before, counting wrong colours, components and spacing.
+Three fresh agents built the same screen from the library alone, and made about 35 mistakes a build against about 31 the first time the same test ran, counting wrong colours, components and spacing.
 When last measured, the library's own components were mostly not yet wired to the system: under 7 percent of their gaps and under 2 percent of their paddings used named spacing, though about 69 percent of their colour used the colours named for their job.
-My review rounds have not dropped either, so a first try that comes out clean is still the open problem.
+My review rounds have not dropped either, five on one feature, then nine, then five, so a first try that comes out clean is still the open problem I am working on.
 Problem answered: P1, P2 (what they still leave open)
 Evidence: N17 about 31 before and 35 after, 31 against 31 without two counts not the agents' own (CONFIRMED; that
 reading ESTIMATE); N25 gaps 0.7% to 6.7%, paddings 0.3% to 1.9%, colour on roles 69.0%, as of 19 Oct (CONFIRMED); N12
@@ -188,8 +187,9 @@ Tactic: close with limits, not a recap (CleverX, Valerie Lin); honest imperfecti
 ## Checks
 
 - check.mjs story: structure, problem ids carried, headline length, copy check on every copy line. STORY_OK.
-- Humanizer loaded and run on every copy line, one entry per line, HUMANIZER-LOG.md; no-ai-slop detect, SLOP-LOG.md.
-- Reader check and independent review, rounds 1 to 4: all FAIL, scores rising from 3 to 8 (round 1) to 8 to 9 (round
-  4); every finding of each round fixed in the next. Round 5: reader-check/restart5/ and REVIEW-round5.json.
+- Humanizer loaded and run on every copy line, HUMANIZER-LOG.md; no-ai-slop detect, SLOP-LOG.md.
+- Reader check and independent review, five rounds, all FAIL. Review scores: round 1, 3 to 8; round 2, 6 to 9;
+  round 3, 6 to 9; round 4, 6 to 9; round 5, 7 to 9 (confidence 0.75 to 0.85). Round 5's reader check had one flag,
+  a repeated line in Section 3. Every finding of round 5 is applied in this version (round 6), not yet re-reviewed.
 - Section 1 sub point 04 (the field) is market context by design and has no answering section.
-- Hero: "rested on what its builder guessed" is INFERENCE from the drift evidence in Section 1 02.
+- Hero: "had to guess what it was for" is INFERENCE from P1, Why it mattered.

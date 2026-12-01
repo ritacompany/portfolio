@@ -160,3 +160,20 @@ Fabrication check: every figure traces to the NUMBERS.md ids, Mondai lines and c
 - Says: Three fresh agents built the same screen from the library alone after the latest round of naming and rules, and made about 35 mistakes a build against about 31 before, counting wrong colours, components and spacing.
 - Says: When last measured, the library's own components were mostly not yet wired to the system: under 7 percent of their gaps and under 2 percent of their paddings used named spacing, though about 69 percent of their colour used the colours named for their job.
 - Says: My review rounds have not dropped either, so a first try that comes out clean is still the open problem.
+
+
+## Round 6 changes (after REVIEW-round5.json), audited the same way
+
+- Hero body 1: overreach ("each new screen rested on what its builder guessed") narrowed to P1's own reason; Figma library named.
+- Hero body 2 and Section 2 02: "colour" to "colour role", since magenta has two jobs in the product and the one job rule is for roles.
+- Section 1 headline: "unseen" contradicted the by eye rejection; now "past the checks".
+- Section 1 03: label narrowed; colour was wired, widths and spacing were not.
+- Section 1 04: census scope stated in the line.
+- Section 2 01: the 48 is the grid's own margin, the smallest step with whole pixel columns (DECISIONS.md:541).
+- Section 2 03: names the lack it answers.
+- Section 3 Says 1: dropped the restated lead in (reader S22, 3 of 3).
+- Section 4: two short facts merged into one sentence; headline names the automated check.
+- Section 5 Says 1: two features compared as two features, not one improving; the clean check rule told as what came after.
+- Section 5 Says 2: the 800 is the decision log's figure; the lack it answers is named.
+- Section 6: baseline described as the first run of the same test; review rounds counted (N12); "I am working on" from his 6 Nov words.
+No AI patterns introduced: checked for -ing analysis, puffery, binary contrast and staccato in each changed line. Dash scan: none.
