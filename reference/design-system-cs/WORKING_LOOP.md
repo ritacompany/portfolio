@@ -1,6 +1,6 @@
 # How CS3 gets written
 
-The method is the case-study skill (`.claude/skills/case-study/SKILL.md`): the CS2 canvas loop, a master that
+The method is the case-study-canvas skill (`.claude/skills/case-study-canvas/SKILL.md`): the CS2 canvas loop, a master that
 fills in as blocks are approved, one block at a time, points first, versions A, B and C beside the block. His
 call, 1 Dec, after the 28 Nov loop here (skeleton marks, one rough page, proposal rounds) sent sessions away
 from it: "We do it step by step ... Then we have the general one that fills in as we go and we update it with
@@ -39,7 +39,7 @@ horrible, horrible, horrible case study concept").
 
 ## What enforces it
 
-- `.claude/hooks/case-study-canvas-guard.mjs` refuses a publish to the canvas when the case-study skill is not
+- `.claude/hooks/case-study-canvas-guard.mjs` refuses a publish to the canvas when the case-study-canvas skill is not
   loaded, when anything but the master and one block's versions is on it, when an eyebrow is in capitals or a
   headline runs past three lines, and when the copy fails the copy check.
 - Voice (humanizer as the skill) and the reader check are run by the lead; the skill says when.

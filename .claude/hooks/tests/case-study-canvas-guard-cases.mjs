@@ -29,7 +29,7 @@ function canvas(title, boards, files) {
 function transcript(withSkill) {
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'csgt-')), 't.jsonl');
   const rows = [{ type: 'user', message: { content: 'start the next block' } }];
-  if (withSkill) rows.push({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'case-study' } }] } });
+  if (withSkill) rows.push({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'case-study-canvas' } }] } });
   fs.writeFileSync(f, rows.map(r => JSON.stringify(r)).join('\n'));
   return f;
 }

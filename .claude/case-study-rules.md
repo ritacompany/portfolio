@@ -1,7 +1,7 @@
 # Case study rules
 
-How a block is written on the canvas (the method and his block anatomy) is the case-study skill,
-`.claude/skills/case-study/SKILL.md`. This file holds evidence, scope and build rules only.
+How a block is written on the canvas (the method and his block anatomy) is the case-study-canvas skill,
+`.claude/skills/case-study-canvas/SKILL.md`. This file holds evidence, scope and build rules only.
 
 NOT loaded every turn. Read this only when working on a case study or on build/.
 Kept out of the standing injection on purpose, because it does not apply to About,

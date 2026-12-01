@@ -2,13 +2,13 @@
 // PreToolUse guard for case study canvases (his ask, 1 Dec: "do it properly with the proper harness and checks so we
 // have this problem not happening again"). A publish to a Claude Design canvas whose title names a case study is
 // refused (exit 2, reasons on stderr) unless:
-//   1. the case-study skill was loaded in this session since it started or last compacted;
+//   1. the case-study-canvas skill was loaded in this session since it started or last compacted;
 //   2. the canvas holds only the Master artboard and the versions of one block ("<Block> · A" to "· C");
 //   3. every artboard sent keeps his block anatomy: no capitals except numbered sub point labels ("01. Progress"),
 //      headlines (40px) at three lines or fewer at their width;
 //   4. its copy passes reference/cs2/check-copy.mjs (dashes, Oxford commas, quotes, AI vocabulary, colleague names).
 // Headline lines are estimated at 0.42em a character, calibrated on his built framework headlines (121 characters at 719px
-// and 135 at 842px are three lines each). The method itself lives in .claude/skills/case-study/SKILL.md. Tests: .claude/hooks/tests/case-study-canvas-guard-cases.mjs
+// and 135 at 842px are three lines each). The method itself lives in .claude/skills/case-study-canvas/SKILL.md. Tests: .claude/hooks/tests/case-study-canvas-guard-cases.mjs
 import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -41,8 +41,8 @@ if (tp && fs.existsSync(tp)) {
   const rows = fs.readFileSync(tp, 'utf8').trim().split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
   let since = 0;
   for (let i = rows.length - 1; i >= 0; i--) { const e = rows[i]; if ((e.type === 'system' && e.subtype === 'compact_boundary') || e.isCompactSummary) { since = i; break; } }
-  const loaded = rows.slice(since).some(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.type === 'tool_use' && x.name === 'Skill' && /(^|:)case-study$/.test((x.input && x.input.skill) || '')));
-  if (!loaded) problems.push('The case-study skill is not loaded in this session. Load it (Skill case-study) and follow it before publishing to a case study canvas.');
+  const loaded = rows.slice(since).some(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.type === 'tool_use' && x.name === 'Skill' && /(^|:)case-study-canvas$/.test((x.input && x.input.skill) || '')));
+  if (!loaded) problems.push('The case-study-canvas skill is not loaded in this session. Load it (Skill case-study-canvas) and follow it before publishing to a case study canvas.');
 }
 
 // 2. Master plus the versions of one block
@@ -92,5 +92,5 @@ if (pieces.length) {
 }
 
 if (!problems.length) process.exit(0);
-console.error('Case study canvas publish refused (.claude/skills/case-study/SKILL.md):\n- ' + problems.join('\n- '));
+console.error('Case study canvas publish refused (.claude/skills/case-study-canvas/SKILL.md):\n- ' + problems.join('\n- '));
 process.exit(2);

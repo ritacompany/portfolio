@@ -1,5 +1,5 @@
 ---
-name: case-study
+name: case-study-canvas
 description: How every portfolio case study block is written on the canvas, for CS2, CS3, Haven and any case study after them. Load before drafting, placing or revising any case study block, hero or ending, before building or changing a case study canvas, and whenever he says pick up, carry on or start a block on a case study. Holds the method that worked on CS2 (a master page that fills in, one block at a time, points first, versions A, B and C beside the block) and his block anatomy.
 ---
 
