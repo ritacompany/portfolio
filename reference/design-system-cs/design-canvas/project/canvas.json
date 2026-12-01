@@ -1,27 +1,94 @@
-{"v":3,"createdOnFiles":{"v":1,"at":"2026-12-01T19:10:00Z"},"title":"CS3 design system case study","launch":{"view":"canvas"},"pages":[],
-"boards":{
-"Main.dc.html":{"x":0,"y":0,"w":1440,"h":900,"title":"Hero"},
-"system-grid.dc.html":{"x":0,"y":1400,"w":1440,"h":900,"title":"The grid"},
-"system-colour.dc.html":{"x":1520,"y":1400,"w":1440,"h":900,"title":"Colour"},
-"system-components.dc.html":{"x":3040,"y":1400,"w":1440,"h":900,"title":"Components"},
-"system-type.dc.html":{"x":4560,"y":1400,"w":1440,"h":900,"title":"Type for AI written pages"},
-"works-workspace.dc.html":{"x":0,"y":2800,"w":1440,"h":900,"title":"One file"},
-"works-agents.dc.html":{"x":1520,"y":2800,"w":1440,"h":900,"title":"Built for agents to read"},
-"works-screen.dc.html":{"x":3040,"y":2800,"w":1440,"h":900,"title":"How a screen gets made"},
-"works-brochure.dc.html":{"x":4560,"y":2800,"w":1440,"h":900,"title":"The marketing site"},
-"keep-checks.dc.html":{"x":0,"y":4200,"w":1440,"h":900,"title":"The checks"},
-"delivers-numbers.dc.html":{"x":0,"y":5600,"w":1440,"h":900,"title":"The numbers"},
-"open-still.dc.html":{"x":0,"y":7000,"w":1440,"h":900,"title":"Still being built"}
-},
-"order":["Main.dc.html","system-grid.dc.html","system-colour.dc.html","system-components.dc.html","system-type.dc.html","works-workspace.dc.html","works-agents.dc.html","works-screen.dc.html","works-brochure.dc.html","keep-checks.dc.html","delivers-numbers.dc.html","open-still.dc.html"],
-"notes":{
-"t-system":{"x":0,"y":1140,"text":"The system","kind":"title1","maxW":6000},
-"t-works":{"x":0,"y":2540,"text":"How it works","kind":"title1","maxW":6000},
-"t-keep":{"x":0,"y":3940,"text":"What keeps work on the system","kind":"title1","maxW":6000},
-"t-delivers":{"x":0,"y":5340,"text":"What it delivers","kind":"title1","maxW":6000},
-"t-open":{"x":0,"y":6740,"text":"Still being built","kind":"title1","maxW":6000},
-"s-howto":{"x":1520,"y":0,"w":460,"text":"How to read this: the case study runs top to bottom, one row per part, one artboard per block, the way Haven and the framework case study are split. Each block is an eyebrow and a working headline that says what the block is for. Visuals are placeholders for now. Talk through it part by part.","fill":"gray"},
-"s-pick":{"x":6080,"y":1400,"w":460,"text":"Open pick for this part: which parts of the system we show. My pick is these four, each with the decision behind it, and the rest waits for a later full tour. Swap, add or cut any of them.","fill":"orange"},
-"s-hero":{"x":1520,"y":620,"w":460,"text":"Working lines throughout. The real sentences get written at the rough page step, from your words first.","fill":"gray"}
-},
-"designSystems":[]}
+{
+ "v": 3,
+ "attachments": {},
+ "boards": {
+  "Main.dc.html": {
+   "x": 0,
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Master"
+  },
+  "the-system-a.dc.html": {
+   "x": -1940,
+   "y": 900,
+   "w": 1440,
+   "h": 1937,
+   "title": "The system · A"
+  },
+  "the-system-b.dc.html": {
+   "x": -3480,
+   "y": 900,
+   "w": 1440,
+   "h": 2511,
+   "title": "The system · B"
+  },
+  "the-system-c.dc.html": {
+   "x": -5020,
+   "y": 900,
+   "w": 1440,
+   "h": 1852,
+   "title": "The system · C"
+  }
+ },
+ "createdOnFiles": {
+  "at": "2026-12-01T19:10:00Z",
+  "v": 1
+ },
+ "designSystems": [],
+ "launch": {
+  "view": "canvas"
+ },
+ "noteOrder": [
+  "label-A",
+  "label-B",
+  "label-C",
+  "s-master",
+  "s-next"
+ ],
+ "notes": {
+  "label-A": {
+   "x": -1940,
+   "y": 760,
+   "w": 1440,
+   "text": "A · layout T3I (three media and body, Midjourney) · the four parts in page order, grid first. Covers: A grid, B colour, C components, D type.",
+   "fill": "gray"
+  },
+  "label-B": {
+   "x": -3480,
+   "y": 760,
+   "w": 1440,
+   "text": "B · layout T3I l2 (one wide media over two, Robinhood) · leads with colour and components, the parts people see first. Covers: A grid, B colour, C components, D type.",
+   "fill": "gray"
+  },
+  "label-C": {
+   "x": -5020,
+   "y": 760,
+   "w": 1440,
+   "text": "C · layout T3I l4 (two media, text and a small media, Robinhood) · leads with the pages AI writes, picking up the hero's last line. Covers: A grid, B colour, C components, D type.",
+   "fill": "gray"
+  },
+  "s-master": {
+   "x": 1520,
+   "y": 0,
+   "w": 460,
+   "fill": "gray",
+   "text": "Master: the case study page in reading order. It holds only blocks you have approved, so it fills in as we go. The block in work sits to its left at the height of its place on the page."
+  },
+  "s-next": {
+   "x": 1520,
+   "y": 900,
+   "w": 460,
+   "fill": "orange",
+   "text": "In work: The system, the block straight under the hero. Three versions carry the same four points (grid, colour, components, type) in different layouts and orders. Talk through each; the one you keep moves into the master."
+  }
+ },
+ "order": [
+  "Main.dc.html",
+  "the-system-a.dc.html",
+  "the-system-b.dc.html",
+  "the-system-c.dc.html"
+ ],
+ "pages": [],
+ "title": "CS3 design system case study"
+}

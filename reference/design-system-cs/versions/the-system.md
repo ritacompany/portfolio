@@ -46,7 +46,7 @@ Headline: Every Mondai screen is built from four parts: a grid, a few colours, c
 Images: grid screen (top left square), components in colour (top right square), AI written page (bottom left square). Text in the fourth cell, two columns.
 
 ## Version B · T3I l2 one wide media over two · leads with colour and components
-Covers: B, C, A, D.
+Covers: B, A, C, D (grid moved before components after the reader check, so column edges are set up before buttons use them).
 Eyebrow: Foundations and components
 Headline: Each part of the system holds a call I made: which colour means action, where a margin sits and how wide a button is.
 Images: components in colour (wide, top), grid screen (square), AI written page (short, right). Text under the short image, two columns.
@@ -58,24 +58,27 @@ Headline: Some Mondai pages are written entirely by AI, so the grid, colours, co
 INFERENCE in the headline: "had to carry my rules on their own" (CONTEXT.md, What makes it his).
 Images: AI written page (square), grid screen (square), components in colour (small, right of the text).
 
-## Sub points, the same text in every version (order differs)
+## Sub points as published (1 Dec). A and B share this text; C differs where marked.
 
 Grid · A margin always lands on a column edge
-The grid has 12 columns, a 24 gutter and a 48 margin. Page margins sit at 48, 176, 304 or 432, each one a column edge, so content stays on the grid whichever margin a screen uses. A margin of 0 left content 24 pixels from the sidebar, and 40 made columns 105.33 pixels wide. I set 48 after judging it on five real screens.
+The grid has 12 columns, 24 pixel gutters and a 48 pixel margin. Page margins sit at 48, 176, 304 or 432, each on a column edge, so content stays on the grid whichever margin a screen uses. A margin of 0 put content 24 pixels from the sidebar, and 40 made columns 105.33 pixels wide. 48 is the smallest margin that keeps every column a whole number of pixels.
 
 Colour · Green is the one accent
-The product is black, and green is the only colour that draws the eye or marks an action. Magenta comes second and marks tasks carried into a new week. I chose it because carrying a task over is not a mistake, and magenta sits softer against the green and black than the orange we use for alerts or the red we use for errors. Mondai is dark only.
+The product is dark only, and green is the only colour that draws the eye or marks an action. Magenta comes second and marks work a person did not finish and carries into the next week. I chose it because carrying work over is not a mistake, and magenta sits softer against the green and black than the orange we use for alerts or the red we use for errors.
 
-Components · Buttons are one or two columns wide
+Components · Every component has a size and a use
 Outside a container a button is one or two columns wide and starts on a column edge. When buttons sized to their labels (80 of 145 did on one screen), their edges fell between columns and the layout broke when the screen resized. Chips and badges are one component with two variants, and I wrote the use case for each. 105 of 106 components now say when to use them.
 
 Type · Type for pages AI writes
-The pages that explain each task are written entirely by AI, so I designed the text styles and templates that content drops into. Every text style in the library, 19 of 19, is tied to a size variable, and everything is in sentence case, with capitals only where a sentence would have them.
+A and B: Each step in a person's plan gets its own page, written entirely by AI, so I designed the text styles and templates that writing drops into. The styles keep that writing consistent: all 19 are tied to a size variable, and everything is in sentence case, with capitals only where a sentence would have them.
+C (its headline already says AI writes the pages): Each step in a person's plan gets its own page, and I designed the text styles and templates the AI's writing drops into. Then the same second sentence.
 
 Sources: Mondai design decision log, 23 Sep to 2 Oct 2026; my design chats, Mar to Jul 2026; Figma library audit, Nov 2026.
 
-## Checks
-- Humanizer: loaded as the skill, pass run on every line (draft, audit, final).
-- Copy check: reference/cs2/check-copy.mjs --fragments, CS2COPY_PASS.
-- Canvas guard: .claude/hooks/case-study-canvas-guard.mjs on this folder, exit 0. Headlines render at three lines at 840.
-- Reader check: not run. This run had no way to start the three Sonnet readers.
+## Checks (1 Dec, lead session)
+- Facts rechecked in the Mondai repo: DECISIONS.md 23, 25 and 26 Sep and 2 Oct; PRODUCT_KNOWLEDGE_ARCHIVE.md line 132. Grid reason now from the 26 Sep entry ("the smallest spacing step that gives whole pixel columns") in place of how he approved it.
+- "Task" removed everywhere: PRODUCT_KNOWLEDGE_ARCHIVE.md line 15, an Action item is "never called a task". Now "step in a person's plan" (PARAPHRASE, plain words for Action Item).
+- Reader check round 1 (reader-check/2026-12-01): flagged the approval line as process, "dark only" repeating black, chips and badges under a buttons title, column edge used before the grid in B, and C's type line repeating its headline. All fixed.
+- Reader check round 2 (reader-check/2026-12-01b): those cleared; flagged "task" as an unexplained product term and the size variable line not following from the AI pages. Both fixed; a third round is held for him by the hook, so these last two fixes are not reader checked.
+- Copy check: check-copy.mjs --fragments on the extracted copy, CS2COPY_PASS. Canvas guard run on the publish set, exit 0.
+- Humanizer: the test session's pass; the edits since are small and in the same register.

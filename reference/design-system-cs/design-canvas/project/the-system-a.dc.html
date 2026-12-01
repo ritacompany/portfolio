@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The system · A</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";font-weight:400;src:url("/_blob/a792f3c34429e0c8d27a061f30244d57") format("woff2")}
+@font-face{font-family:"Satoshi";font-weight:500;src:url("/_blob/bffed55b3d5255d887e3e35717e3c24c") format("woff2")}
+body{margin:0}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 1937px; background: #000000; color: #f2f1f8; font-family: Satoshi, system-ui, sans-serif">
+<p style="position: absolute; left: 40px; top: 120px; margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #90909d">The system</p>
+<h2 style="position: absolute; left: 40px; top: 162px; width: 840px; margin: 0; font-size: 40px; line-height: 46px; font-weight: 500; color: #f2f1f8">Every Mondai screen is built from four parts: a grid, a few colours, components with rules and type for pages AI writes.</h2>
+<div style="position: absolute; left: 40px; top: 380px; width: 668px; height: 668px; box-sizing: border-box; border: 1px dashed #4b4b52; display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center; color: #7b7b86; font-size: 16px; line-height: 22px">Image: a real Mondai screen with the 12 column grid switched on, the page margins at 48, 176, 304 and 432 marked where they meet column edges</div>
+<div style="position: absolute; left: 732px; top: 380px; width: 668px; height: 668px; box-sizing: border-box; border: 1px dashed #4b4b52; display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center; color: #7b7b86; font-size: 16px; line-height: 22px">Image: buttons at one and two columns, chips and badges side by side, green on the actions and magenta on a carried over step, on black</div>
+<div style="position: absolute; left: 40px; top: 1065px; width: 668px; height: 668px; box-sizing: border-box; border: 1px dashed #4b4b52; display: flex; align-items: center; justify-content: center; padding: 32px; text-align: center; color: #7b7b86; font-size: 16px; line-height: 22px">Image: a step page written by AI, set in the text styles and template, a small label naming each style</div>
+<div style="position: absolute; left: 732px; top: 1065px; width: 668px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; row-gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.04em; text-transform: uppercase; color: #90909d">01. Grid</p><p style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #f2f1f8">A margin always lands on a column edge</p><p style="margin: 0; font-size: 16px; line-height: 22px; color: #d2d2db">The grid has 12 columns, 24 pixel gutters and a 48 pixel margin. Page margins sit at 48, 176, 304 or 432, each on a column edge, so content stays on the grid whichever margin a screen uses. A margin of 0 put content 24 pixels from the sidebar, and 40 made columns 105.33 pixels wide. 48 is the smallest margin that keeps every column a whole number of pixels.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.04em; text-transform: uppercase; color: #90909d">02. Colour</p><p style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #f2f1f8">Green is the one accent</p><p style="margin: 0; font-size: 16px; line-height: 22px; color: #d2d2db">The product is dark only, and green is the only colour that draws the eye or marks an action. Magenta comes second and marks work a person did not finish and carries into the next week. I chose it because carrying work over is not a mistake, and magenta sits softer against the green and black than the orange we use for alerts or the red we use for errors.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.04em; text-transform: uppercase; color: #90909d">03. Components</p><p style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #f2f1f8">Every component has a size and a use</p><p style="margin: 0; font-size: 16px; line-height: 22px; color: #d2d2db">Outside a container a button is one or two columns wide and starts on a column edge. When buttons sized to their labels (80 of 145 did on one screen), their edges fell between columns and the layout broke when the screen resized. Chips and badges are one component with two variants, and I wrote the use case for each. 105 of 106 components now say when to use them.</p></div>
+<div style="display: flex; flex-direction: column; gap: 8px"><p style="margin: 0; font-size: 14px; line-height: 20px; letter-spacing: 0.04em; text-transform: uppercase; color: #90909d">04. Type</p><p style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #f2f1f8">Type for pages AI writes</p><p style="margin: 0; font-size: 16px; line-height: 22px; color: #d2d2db">Each step in a person's plan gets its own page, written entirely by AI, so I designed the text styles and templates that writing drops into. The styles keep that writing consistent: all 19 are tied to a size variable, and everything is in sentence case, with capitals only where a sentence would have them.</p></div>
+</div>
+<p style="position: absolute; left: 40px; top: 1797px; margin: 0; font-size: 14px; line-height: 20px; color: #7b7b86">Sources: Mondai design decision log, 23 Sep to 2 Oct 2026; my design chats, Mar to Jul 2026; Figma library audit, Nov 2026.</p>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1937}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

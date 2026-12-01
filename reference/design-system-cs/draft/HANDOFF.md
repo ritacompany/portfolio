@@ -26,15 +26,14 @@ first. Nothing here quotes Mondai sources.
 - How rounds are shown is now the canvas, written into `WORKING_LOOP.md` (his yes, 1 Dec) in PR #75 to
   main; the merge was refused to this session, so it waits on him.
 
-## Next action (1 Dec, end of session)
+## Next action (1 Dec, round 1 of The system is on the canvas)
 
-- The method is now the case-study-canvas skill (PR #75 to main, waiting on his merge): Master plus one block's
-  versions A, B and C, points first. A guard refuses anything else on this canvas, so the eleven 1 Dec block
-  artboards must come off in the first publish; keep the Master hero as he edited it (read it from the canvas first).
-- A draft round for the first block, The system (one block, four numbered sub points: grid, colour, components,
-  type), was produced by a fresh test session and saved in `../design-canvas/next-round/` (versions file and
-  artboards). It has had humanizer but not the reader check, and its Master is the older hero. Use it as the
-  starting point: run the reader check, put his edited hero in the Master, publish, show him.
+- Canvas now holds only the Master (his edited hero, title "Design System CS") and The system A, B and C. The eleven
+  placeholder artboards and the old stickies are off. Source in `../design-canvas/project/`; `next-round/` is folded in.
+- Round 1 text, points and every check are in `../versions/the-system.md`. Reader check ran twice
+  (`../reader-check/`, KNOWN file `known-the-system.md`); the last two fixes wait on a third run, which the hook holds for him.
+- Next: read his canvas comments, read them back as a numbered list, change only what he talked about, save the round
+  into the versions file, commit and push.
 
 ## His rulings since 20 Nov, in his words
 
