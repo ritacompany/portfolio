@@ -632,8 +632,8 @@ means tuning twice.
 | 3 Responsive | 390 wide recompositions per page, then 768 and 1200 (built 9 Nov, ahead of the parked Phase 2 items) | No horizontal scroll at 390, 768, 1200 and 1440; he approves the 390 versions |
 | 4 Launch | Point `npm run build` at `site/`, remove the noindex header, robots allow, domain on Vercel (steps in `docs/SITE_SETUP.md`) | chadwickfenner.com serves the site, indexing on |
 
-Hosting needs no new setup: Vercel already deploys this repo from `dist/` and serves the holding
-page in `public/` until Phase 4 flips it.
+Hosting, 1 Dec: Cloudflare Pages behind a password, not Vercel; nothing ever deployed on Vercel. State and next
+action: `reports/go-live-2026-11-30/HANDOFF.md`.
 
 ## Figma rebinding, 8 Nov
 

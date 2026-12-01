@@ -1,0 +1,37 @@
+# Go live: where it stands and the next action
+
+Updated 1 Dec 2026. Read this first for any go live work, in Claude Code or in the browser.
+
+## Where it stands
+
+- The site code is on main (PR #69, merged 1 Dec). `npm run build` ships `site/`; `functions/_middleware.js`
+  locks every page behind one password; the login screen is `site/gate/` (his yes, 1 Dec, after he asked for a
+  plain form: 44 px field, 16 px corners, white button below).
+- Host: Cloudflare Pages, not Vercel. Why, with vendor sources: `DECISION.md`. Nothing deploys to Vercel.
+- Nothing is live yet. chadwickfenner.com still points at his old Framer site. His email (Google MX and TXT
+  records) is untouched.
+- Gates: `GATES.md`. 7 of 9 met. Open: G7 (domain live on Cloudflare) and G8 (email records unchanged after the
+  nameserver switch). Both need his steps first.
+- PR #68 (the old open launch on Vercel) is closed; do not reopen it. Indexing stays off while the site is locked.
+
+## Next action
+
+Chadwick does the four "do these yourself first" items at the top of `STEPS.md` (his own Cloudflare account, signed
+in to Cloudflare, GitHub and Porkbun in Chrome, picks the password). Then browser Claude does steps 2 to 19.
+
+## Rules for whoever does the clicking
+
+- Never type, read back or store the password. At step 9, stop and let him type it.
+- Never create an account or sign in for him. If a login screen appears, stop and ask him.
+- At step 12, before deleting anything or clicking Continue, confirm the copied records include five MX records
+  (aspmx.l.google.com and alt1 to alt4 .aspmx.l.google.com) and two TXT records (one `v=spf1 include:_spf.google.com ~all`,
+  one `google-site-verification=...`). If any is missing, stop and show him.
+- Delete only the two Framer A records (31.43.160.6, 31.43.161.6) and the www CNAME to sites.framer.app. Touch no
+  other record.
+- Change nameservers at Porkbun only after step 12 checks out, and only with his go ahead in that chat.
+
+## After his steps
+
+In Claude Code: `node reports/go-live-2026-11-30/checks/check-live.mjs site` (G7, LIVE_GATE_OK) and
+`node reports/go-live-2026-11-30/checks/check-live.mjs email` (G8, EMAIL_RECORDS_UNCHANGED), then run the gate
+checker on `GATES.md` and tell him the result. Opening the site to search engines is a separate step, only on his word.
