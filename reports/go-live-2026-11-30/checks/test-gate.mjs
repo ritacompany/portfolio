@@ -19,7 +19,7 @@ const fail = (msg) => failures.push(msg);
 
 execFileSync("npm", ["run", "build", "--silent"], { cwd: root, stdio: "inherit" });
 // Until his yes moves the page into site/gate/, test the proposal from site/dev/gate/.
-if (!existsSync(`${root}dist/gate/index.html`)) {
+if (!existsSync(`${root}dist/gate/index.html`) && existsSync(`${root}site/dev/gate`)) {
   cpSync(`${root}site/dev/gate`, `${root}dist/gate`, { recursive: true });
   console.log("note: gate page taken from site/dev/gate (proposal, not yet in site/gate)");
 }
@@ -51,6 +51,14 @@ try {
     if (!/noindex/.test(res.headers.get("x-robots-tag") || "")) fail(`G5 ${path}: gate response has no noindex header`);
     if (path !== "/" && !body.includes(`value="${path}"`)) fail(`G2 ${path}: gate does not remember the page asked for`);
   }
+
+  // The gate page's own files load without the password, from any depth (absolute paths).
+  const deep = await (await fetch(`${base}/mondai/framework`)).text();
+  for (const ref of [...deep.matchAll(/(?:href|src)="(\/[^"]+)"/g)].map((m) => m[1])) {
+    const r = await fetch(base + ref);
+    if (r.status !== 200) fail(`gate page file ${ref} is blocked (${r.status})`);
+  }
+  if (!/href="\/gate\/gate\.css"/.test(deep)) fail("gate page stylesheet is not an absolute /gate/ path");
 
   // Wrong password: gate again with the error showing, and no cookie.
   const wrong = await fetch(`${base}/__gate`, { method: "POST", redirect: "manual", body: new URLSearchParams({ password: "not-it", next: "/haven" }) });

@@ -16,11 +16,12 @@ const problems = [];
 const assignment = /GATE_PASSWORD\s*[:=]\s*(?!\$\{)(?![)\s,;]|$)["']?[^\s"'`;,)]{4,}/;
 
 if (mode === "secrets") {
-  // Positive control first, so a regex that can never match is caught.
+  // Positive control first, so a regex that can never match is caught. The planted samples are this
+  // file's own lines, so history lines that call assignment.test( are skipped below.
   if (!assignment.test('GATE_PASSWORD="hunter22"') || !assignment.test("GATE_PASSWORD=hunter22")) problems.push("self test: the pattern misses a planted password");
   if (assignment.test("const secret = env.GATE_PASSWORD;") || assignment.test("`GATE_PASSWORD=${password}`")) problems.push("self test: the pattern flags code that only reads the secret");
   const history = run("git", ["log", "-p", "--all", "--no-color", "--", "."]);
-  history.split("\n").forEach((line) => { if (/^[+-](?![+-])/.test(line) && assignment.test(line)) problems.push(`history: ${line.slice(0, 120)}`); });
+  history.split("\n").forEach((line) => { if (/^[+-](?![+-])/.test(line) && !line.includes("assignment.test(") && assignment.test(line)) problems.push(`history: ${line.slice(0, 120)}`); });
   const everTracked = run("git", ["log", "--all", "--name-only", "--format=", "--", ".dev.vars", "**/.dev.vars", ".env", ".env.local"]).trim();
   if (everTracked) problems.push(`secret file committed at some point: ${everTracked}`);
   if (problems.length) { console.error(problems.join("\n")); process.exit(1); }

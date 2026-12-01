@@ -2,7 +2,7 @@
    folder, the logo and the three Satoshi files, so the site's own stylesheets are out of reach. Colors are
    copied from site/css/tokens.css. His spec, 30 Nov: a plain login screen, field 44 px high with 16 px
    corners, a white submit button below it. Form pattern from the form-design skill: visible label above,
-   show and hide toggle, error under the field. */
+   show and hide toggle, error under the field. Approved by him 30 Nov ("yes"). */
 
 @font-face { font-family: "Satoshi"; src: url("/assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; font-display: swap; }
 @font-face { font-family: "Satoshi"; src: url("/assets/fonts/satoshi-700.woff2") format("woff2"); font-weight: 700; font-display: swap; }
