@@ -86,10 +86,10 @@
 
   // ---- Text
   const show = (el) => { el.style.visibility = "visible"; el.style.opacity = "1"; el.dataset.mmDone = "1"; };
-  function fade(el, delay) {
+  function fade(el, delay, k = 1) {
     el.dataset.mmDone = "0";
     el.style.visibility = "visible";
-    const a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T.textDur * 1000, delay, easing: TEXT_EASE, fill: "both" });
+    const a = el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: T.textDur * 1000 * k, delay, easing: TEXT_EASE, fill: "both" });
     a.finished.then(() => { show(el); a.cancel(); }, () => {});
   }
   // Items crossing the trigger in the same frame fade as one block: reading order, one step per line
@@ -147,7 +147,7 @@
   const fdPct = (v, of) => (v / of * 100).toFixed(3) + "%";
   const fdInset = (y0, y1, x0 = 0, x1 = FD.W) => `inset(${fdPct(y0, FD.H)} ${fdPct(FD.W - x1, FD.W)} ${fdPct(FD.H - y1, FD.H)} ${fdPct(x0, FD.W)})`;
   const clearCols = (img) => { if (img._mmLayer) { img._mmLayer.remove(); img._mmLayer = null; } };
-  function openCols(img, delay) {
+  function openCols(img, delay, pace = 1) {
     clearCols(img);
     const host = img.offsetParent || img.parentElement;
     const layer = document.createElement("div");
@@ -163,7 +163,7 @@
     // each piece is the same image drawn the same way, so the hand back to the real image is seamless
     const piece = (clip) => { const d = new Image(); d.src = src; d.alt = ""; d.style.cssText = `position:absolute;left:0;top:0;width:100%;height:100%;max-width:none;margin:0;clip-path:${clip}`; layer.appendChild(d); return d; };
     const up = [{ opacity: 0, transform: `translateY(${rise.toFixed(1)}px)` }, { opacity: 1, transform: "none" }];
-    const go = (el, kf, at, dur, easing = FD.ease) => anims.push(el.animate(kf, { duration: dur, delay: delay + at, easing, fill: "both" }));
+    const go = (el, kf, at, dur, easing = FD.ease) => anims.push(el.animate(kf, { duration: dur * pace, delay: delay + at * pace, easing, fill: "both" }));
     for (let i = 0; i < 5; i++) {
       const [x0, x1] = fdCol(i), t = i * FD.step;
       go(piece(fdInset(...FD_ROW.P, x0, x1)), up, t, FD.dur);
@@ -177,16 +177,16 @@
     Promise.all(anims.map((a) => a.finished)).then(() => { opened(img); clearCols(img); }, () => {});
   }
   const opened = (img) => { img.style.clipPath = "none"; img.style.transform = ""; img.style.willChange = ""; img.dataset.mmDone = "1"; };
-  function openMask(imgs, delay) {
+  function openMask(imgs, delay, k = 1) {
     imgs.forEach((i) => { i.loading = "eager"; i.dataset.mmDone = "0"; });
     Promise.all(imgs.map((i) => (i.decode ? i.decode().catch(() => {}) : null))).then(() => {
       const photo = maskFrames(T.from), flat = maskFrames(T.fromFlat);
       imgs.forEach((img) => {
         const id = img.dataset.figmaNode;
-        if (id === COLS) { openCols(img, delay); return; }
+        if (id === COLS) { openCols(img, delay, k); return; }
         img.style.willChange = "clip-path, transform";
         const f = PHOTO.includes(id) ? photo : flat;
-        const a = img.animate(f, { duration: T.maskDur * 1000, delay, easing: "linear", fill: "both" });
+        const a = img.animate(f, { duration: T.maskDur * 1000 * k, delay, easing: "linear", fill: "both" });
         a.finished.then(() => { opened(img); a.cancel(); }, () => {});
       });
     });
@@ -196,6 +196,7 @@
   let textIO = null, maskIO = null, fdIO = null;
   const textDone = new Set(), maskDone = new Set(); // triggered once; a new observer skips them
   function observe() {
+    if (framework) return pace();
     textIO && textIO.disconnect();
     maskIO && maskIO.disconnect();
     fdIO && fdIO.disconnect();
@@ -240,6 +241,94 @@
     texts.concat(weeks).forEach((el) => textDone.has(el) || textIO.observe(el));
     masks.concat(weeks).forEach((el) => maskDone.has(el) || (el.dataset.figmaNode === COLS ? fdIO : maskIO).observe(el));
   }
+  // ---- Framework pacing (A15, his note 2 Dec: content loaded in too late at a normal or fast scroll; every
+  // reveal should finish before he has scrolled past it). The collection page keeps the observers above.
+  // Measured before: at 700 px a second every text finished with its top about 200 px above the screen.
+  // Each frame, a waiting item starts as soon as any of it shows (text used to wait until 100 px inside). At
+  // rest or a slow scroll the reveal is Haven's in full; the faster the scroll, the more the whole reveal,
+  // stagger included, is compressed to end before its top reaches the middle of the screen, down to a quarter
+  // of its time. Only when even that cannot fit does it start just below the screen.
+  // The five Pathways diagram (A6) starts on its first pixel instead of once all of it is on screen, and is
+  // never compressed past 35 percent, so its Pathway by Pathway order still reads.
+  const PACE = { line: 0.5, margin: 0.75, min: 0.25, minCols: 0.35, catchUp: 6 };
+  const FD_TOTAL = (4 * FD.step + 2 * FD.down + FD.dur) / 1000;
+  let waiting = new Set(), running = new Set(), nearIO = null, paceOn = false, speed = 0, lastY = 0, lastT = 0;
+  const kindOf = (el) => (masks.includes(el) ? (el.dataset.figmaNode === COLS ? "cols" : "mask") : "text");
+  const settle = (el) => (kindOf(el) === "text" ? show(el) : opened(el));
+  function pace() {
+    nearIO && nearIO.disconnect();
+    waiting = new Set();
+    nearIO = new IntersectionObserver((entries) => {
+      for (const e of entries) if (e.isIntersecting || e.boundingClientRect.bottom < 0) { waiting.add(e.target); nearIO.unobserve(e.target); }
+    }, { rootMargin: "0px 0px 200% 0px" });
+    texts.concat(masks).forEach((el) => (textDone.has(el) || maskDone.has(el) || nearIO.observe(el)));
+    lastY = scrollY; lastT = performance.now();
+    if (!paceOn) { paceOn = true; requestAnimationFrame(paceFrame); }
+  }
+  function paceFrame(now) {
+    const y = scrollY, dt = now - lastT;
+    if (dt > 0) speed = speed * 0.7 + ((y - lastY) / dt) * 1000 * 0.3;
+    lastY = y; lastT = now;
+    if (waiting.size) {
+      const vh = innerHeight, v = Math.max(0, speed), start = [];
+      for (const el of waiting) {
+        const r = el.getBoundingClientRect(), kind = kindOf(el);
+        if (r.bottom < 0) { settle(el); waiting.delete(el); (kind === "text" ? textDone : maskDone).add(el); continue; }
+        const natural = kind === "text" ? T.textDur : kind === "mask" ? T.maskDur : FD_TOTAL;
+        const toMiddle = v > 20 ? (r.top - vh * PACE.line) / v : Infinity;
+        const fastest = natural * (kind === "cols" ? PACE.minCols : PACE.min) / PACE.margin;
+        if (r.top < vh || toMiddle <= fastest) start.push([el, r, kind, toMiddle]);
+      }
+      if (start.length) startPaced(start);
+    }
+    if (running.size) catchUp(Math.max(0, speed));
+    requestAnimationFrame(paceFrame);
+  }
+  // A reveal already playing speeds up when the scroll speeds up (Lenis eases in, so the first items on a
+  // fast scroll start slow): it plays faster until it would end by the middle again, at most six times.
+  const animsOf = (el) => (el._mmLayer ? [...el._mmLayer.children].flatMap((c) => c.getAnimations()) : el.getAnimations());
+  function catchUp(v) {
+    const vh = innerHeight;
+    for (const el of running) {
+      if (el.dataset.mmDone === "1") { running.delete(el); continue; }
+      const anims = animsOf(el).filter((a) => a.playState !== "finished");
+      if (!anims.length) continue;
+      const top = el.getBoundingClientRect().top, toMiddle = v > 20 ? ((top - vh * PACE.line) / v) * PACE.margin : Infinity;
+      if (!Number.isFinite(toMiddle)) continue;
+      const rate = anims[0].playbackRate || 1;
+      const left = Math.max(...anims.map((a) => (a.effect.getComputedTiming().endTime - (a.currentTime || 0)) / 1000)) / rate;
+      if (left <= Math.max(0.05, toMiddle)) continue;
+      const next = Math.min(PACE.catchUp, toMiddle > 0.05 ? (rate * left) / toMiddle : PACE.catchUp);
+      if (next > rate * 1.02) anims.forEach((a) => a.updatePlaybackRate(next));
+    }
+  }
+  const scaleFor = (toMiddle, total, min = PACE.min) => (Number.isFinite(toMiddle) ? Math.min(1, Math.max(min, (toMiddle * PACE.margin) / total)) : 1);
+  function startPaced(list) {
+    const base = arrivalMs();
+    list.sort((a, b) => a[1].top - b[1].top || a[1].left - b[1].left);
+    const lines = new Map();
+    for (const [el, r, kind, toMiddle] of list) {
+      waiting.delete(el);
+      if (kind !== "text") {
+        maskDone.add(el);
+        const k = kind === "mask" ? scaleFor(toMiddle, T.maskDur) : scaleFor(toMiddle, FD_TOTAL, PACE.minCols);
+        openMask([el], base, k);
+        running.add(el);
+        continue;
+      }
+      textDone.add(el);
+      running.add(el);
+      // one step per line within a section, as the observers do, at most five steps
+      const sec = el.closest("section, .ending-bar") || document.body;
+      const l = lines.get(sec) || { step: -1, top: -Infinity };
+      if (r.top - l.top > LINE) { l.step++; l.top = r.top; }
+      lines.set(sec, l);
+      const wait = Math.min(l.step, MAX_STEP) * T.stagger;
+      const k = scaleFor(toMiddle, wait + T.textDur);
+      fade(el, Math.round(base + wait * k * 1000), k);
+    }
+  }
+
   observe();
 
   // Screens load lazily; start loading and decoding them a screen and a half early, so a curtain never

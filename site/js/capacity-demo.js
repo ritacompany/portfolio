@@ -1,7 +1,8 @@
 // Capacity card demo on the framework page (Personalized timeline, node 5812:17089). His pick, 16 Nov:
 // option A. The panel starts empty, Set your capacity types on, the hours and buttons rise in, the
 // captions type on, then a cursor (his left_ptr.svg) clicks right, right, left, left (6, 7, 8, 7, 6 hours,
-// about 4, 4, 5, 4, 4 Action Items) and disappears in place. Plays once when the card is fully on screen.
+// about 4, 4, 5, 4, 4 Action Items) and disappears in place. Plays once when half the card is on screen
+// (A10, his note 2 Dec: it started too late when it waited for the whole card and a 0.3 s beat).
 // Reduced motion: nothing mounts and the card is the export at 6 hours.
 // Pure function of time: seek(t) paints frame t (docs/motion/capacity-stepper/, lab copy in
 // site/motion-lab/capacity-demo/options.js).
@@ -215,7 +216,7 @@ function live() {
     addEventListener("resize", demo.layout);
     let t0 = null;
     const tick = (now) => {
-      if (t0 === null) t0 = now;
+      if (t0 === null) { t0 = now; img.dataset.cdStart = "1"; } // read by the page checks
       const t = (now - t0) / 1000;
       demo.seek(t);
       if (t < DUR) requestAnimationFrame(tick);
@@ -223,8 +224,8 @@ function live() {
     const io = new IntersectionObserver((es) => {
       if (!es.some((e) => e.isIntersecting)) return;
       io.disconnect();
-      setTimeout(() => requestAnimationFrame(tick), 300); // a beat after the card is fully in view
-    }, { threshold: 0.9 });
+      requestAnimationFrame(tick);
+    }, { threshold: 0.5 });
     io.observe(img);
   };
   const ready = () => {

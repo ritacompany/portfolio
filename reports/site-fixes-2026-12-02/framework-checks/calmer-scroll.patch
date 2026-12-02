@@ -1,0 +1,27 @@
+diff --git a/site/js/mondai-motion.js b/site/js/mondai-motion.js
+index 17581ea..5a8644a 100644
+--- a/site/js/mondai-motion.js
++++ b/site/js/mondai-motion.js
+@@ -1,7 +1,8 @@
+ // Mondai pages motion: Haven's page motion on the Mondai collection (/mondai/) and the framework case
+ // study (/mondai/framework/). Pairs with css/mondai-motion.css; style guide and state list in
+ // docs/motion/mondai-motion/. Lenis is loaded by the page (/vendor/lenis-1.1.20.min.js) before this file.
+-//   Scroll   Lenis at Haven's setting: lerp 0.1, wheel multiplier 1.
++//   Scroll   Lenis at lerp 0.075, wheel multiplier 0.9: the 7 Oct values he picked for every page on 2 Dec (A19,
++//            Haven session; it read about 35 percent calmer than 0.1 and 1).
+ //   Text     each item fades in over 1.4 s, power1 out, once it is 100 px inside the screen, once. Items in
+ //            one section that arrive together step 0.15 s apart in reading order, at most five steps;
+ //            items on one line share a step.
+@@ -383,10 +384,10 @@
+   [laptop, ...still].filter(Boolean).forEach((e) => { e.style.visibility = "visible"; e.style.opacity = "1"; e.style.clipPath = "none"; e.dataset.mmDone = "1"; });
+   if (laptop) requestAnimationFrame(scrub);
+ 
+-  // ---- Smooth scroll: Haven's Lenis, fixed values
++  // ---- Smooth scroll: his 2 Dec pick for every page (A19), fixed values
+   let lenis = null;
+   if (window.Lenis) {
+-    lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1 });
++    lenis = new window.Lenis({ lerp: 0.075, wheelMultiplier: 0.9 });
+     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+     requestAnimationFrame(raf);
+     window.__mm.lenis = lenis;
