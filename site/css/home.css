@@ -9,13 +9,14 @@
 @media (min-width: 768px) { .home .navbar__role { display: none; } }
 
 /* Hero, 5812:22863 */
-/* A1 (his note, 2 Dec): the CHDWCK wordmark sits fully on the first screen. In a 1440 by 900 window the
-   design fits as drawn (wordmark bottom 17.49 px above the fold). In a shorter window the hero lifts by
-   the overflow: the space above the text shrinks, the text and wordmark move up together and keep their
-   distance and size. Capped at 300 px so the text never runs into the nav. Gate A1 in
+/* A1 (his notes, 2 Dec): the CHDWCK wordmark meets the bottom of the first screen and bleeds off it a
+   little, as the footer wordmark is cut by its edge: 22.9 percent of the letter height sits below the
+   fold, the share the footer cuts at 1440 (67 of 292.8 px). The hero moves by whatever puts it there: up
+   in a short window, down in a tall one. Text and wordmark move together and keep their distance and size.
+   Capped at 300 px up, so the text never runs into the nav, and 200 px down. Gate A1 in
    reports/site-fixes-2026-12-02/GATES-home.md. */
 .hero {
-  --hero-lift: clamp(0px, calc(589.51px + 100vw * 293 / 1440 + 17.49px - 100svh), 300px);
+  --hero-lift: clamp(-200px, calc(589.51px + 100vw * 293 / 1440 * (1 - 0.229) - 100svh), 300px);
   position: relative; height: calc(900px - var(--hero-lift));
 }
 .hero__intro { position: absolute; top: calc(451px - var(--hero-lift)); left: 0; right: 0; align-items: end; }
