@@ -49,7 +49,9 @@ try {
   }, { SECTION, NODE });
 
   await page.mouse.move(W / 2, H / 2);
-  const STEP = 100, every = (STEP / PACE) * 1000;
+  // each notch moves the page 100 px times the page's wheel multiplier, so the cadence is set from what it really moves
+  const mult = await page.evaluate(() => (window.__mm.lenis && window.__mm.lenis.options.wheelMultiplier) || 1);
+  const STEP = 100, every = ((STEP * mult) / PACE) * 1000;
   const t0 = Date.now();
   for (;;) {
     await page.mouse.wheel(0, STEP);
