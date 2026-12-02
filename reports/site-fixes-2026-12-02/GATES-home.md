@@ -4,7 +4,7 @@ OWNS: site/css/home.css, site/css/components.css, site/haven/haven.css, site/js/
 
 Scope: his four Home and site wide notes of 2 Dec, built on his yes (plan card answered Yes; logo look corrected by him: brighter on hover, darker when pressed).
 
-- [ ] A1: CHDWCK wordmark meets the bottom of the first screen and bleeds 22.9 percent of its height off it, the footer wordmark's cut at 1440 (his follow up, 2 Dec), at 1440x900, 1440x789, 1470x840, 1366x768, 1280x720, 1280x800, 1536x864, 1680x950, 1920x1080 and 1200x700; tablet 768x1024 and phone 390x844 fully on screen; text above moves with it (text to wordmark distance unchanged)
+- [x] A1: CHDWCK wordmark meets the bottom of the first screen and bleeds 22.9 percent of its height off it, the footer wordmark's cut at 1440 (his follow up, 2 Dec), at 1440x900, 1440x789, 1470x840, 1366x768, 1280x720, 1280x800, 1536x864, 1680x950, 1920x1080 and 1200x700; tablet 768x1024 and phone 390x844 fully on screen; text above moves with it (text to wordmark distance unchanged)
   CHECK: node scripts/site-fixes/home-gates.mjs a1
   EXPECT: A1_OK
   CWD: ../..
@@ -29,4 +29,4 @@ Scope: his four Home and site wide notes of 2 Dec, built on his yes (plan card a
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=bde5342a3f35/16 entries; EXPECT=matched; output-sha256=ce75e6eb43d8f014cf0ce61c7af913f36cecfe5c2be1fe764b913c646faddad7; output-bytes=140
 
 - [x] A0: He tries A1 to A4 on the test link and says yes (site review loop)
-  EVIDENCE: his "yes", 2 Dec, to the question to put all four fixes on the live site
+  EVIDENCE: his "yes", 2 Dec, to the question to put all four fixes on the live site; his "yes", 2 Dec, to the wordmark bleed on the test link
