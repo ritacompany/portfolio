@@ -123,6 +123,25 @@ try {
     must(fast.length === 0, `faster than the page: ${fast.slice(0, 8).join(' ')}`);
   }
 
+  if (id === 'scroll') {
+    // His pick, 2 Dec: Haven's smooth scroll at lerp 0.075, wheel 0.9; one wheel notch travels 90 px and peaks lower than at 0.1 and 1.
+    const p = await open(browser, port, 1440);
+    const o = await p.evaluate(() => { const l = window.__haven.lenis; return l ? { lerp: l.options.lerp, wheel: l.options.wheelMultiplier } : null; });
+    must(o && o.lerp === 0.075 && o.wheel === 0.9, `Lenis options ${JSON.stringify(o)}, want lerp 0.075 wheel 0.9`);
+    const notch = async () => {
+      await jump(p, 3000); await p.waitForTimeout(600); await p.mouse.move(700, 450);
+      await p.evaluate(() => { window.__s = []; const t0 = performance.now(); const f = () => { window.__s.push([performance.now() - t0, scrollY]); if (window.__s.length < 120) requestAnimationFrame(f); }; requestAnimationFrame(f); });
+      await p.mouse.wheel(0, 100); await p.waitForTimeout(2200);
+      const s = await p.evaluate(() => window.__s); let v = 0; for (let i = 1; i < s.length; i++) v = Math.max(v, (s[i][1] - s[i - 1][1]) / ((s[i][0] - s[i - 1][0]) / 1000));
+      return { total: s[s.length - 1][1] - s[0][1], peak: v };
+    };
+    const now = await notch();
+    await p.evaluate(() => { const l = window.__haven.lenis; l.options.lerp = 0.1; l.options.wheelMultiplier = 1; if (l.virtualScroll) l.virtualScroll.options.wheelMultiplier = 1; });
+    const live = await notch();
+    must(Math.abs(now.total - 90) <= 2, `one notch travels ${now.total}, want 90`);
+    must(now.peak < live.peak * 0.85, `peak ${now.peak.toFixed(0)} px/s not clearly below the old setting's ${live.peak.toFixed(0)}`);
+  }
+
   if (id === 'A20' || id === 'chat-lands') {
     for (const w of [1440, 1024, 390]) {
       const p = await open(browser, port, w, w < 768 ? 844 : 900);
@@ -155,6 +174,6 @@ try {
   await browser.close();
   server.close();
 }
-if (!['A16', 'A17', 'A18', 'A19', 'A20', 'A21', 'chat-lands'].includes(id)) { console.log('UNKNOWN ID'); process.exit(1); }
+if (!['A16', 'A17', 'A18', 'A19', 'A20', 'A21', 'chat-lands', 'scroll'].includes(id)) { console.log('UNKNOWN ID'); process.exit(1); }
 if (fails.length) { console.log('FAIL ' + id + '\n' + fails.join('\n')); process.exit(1); }
 console.log(`${id}_OK`);
