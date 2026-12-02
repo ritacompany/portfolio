@@ -1,8 +1,9 @@
 /* Insight tooltips on the pills. Hover after a short delay or keyboard focus opens one; never click.
    Each tip lives in one layer on body, so no section's clipping or transforms can cut it off.
    Values are tokens from /css/tokens.css (Tooltip). */
-.pill[aria-describedby] { cursor: default; transition: border-color var(--tooltip-in) linear; }
-.pill[aria-describedby]:hover, .pill[data-tip-open] { border-color: var(--n100); }
+.pill[aria-describedby] { cursor: default; transition: border-color var(--tooltip-in) linear, color var(--tooltip-in) linear; }
+/* Text brightens with the outline, from its darker rest (A21, 2 Dec). */
+.pill[aria-describedby]:hover, .pill[data-tip-open] { border-color: var(--n100); color: var(--n100); }
 .pill[aria-describedby]:focus { outline: none; }
 .pill[aria-describedby]:focus-visible { outline: 1px solid var(--n100); outline-offset: 3px; }
 
