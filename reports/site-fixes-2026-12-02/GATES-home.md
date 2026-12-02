@@ -4,7 +4,7 @@ OWNS: site/css/home.css, site/css/components.css, site/haven/haven.css, site/js/
 
 Scope: his four Home and site wide notes of 2 Dec, built on his yes (plan card answered Yes; logo look corrected by him: brighter on hover, darker when pressed).
 
-- [x] A1: CHDWCK wordmark fully on the first screen at load at 1440x900, 1440x789, 1470x840, 1366x768, 1280x720, 1280x800, 1536x864, 1680x950, 1920x1080, 1200x700, 768x1024 and 390x844; text above lifts with it (text to wordmark distance unchanged); 1440x900 unchanged from his design
+- [ ] A1: CHDWCK wordmark meets the bottom of the first screen and bleeds 22.9 percent of its height off it, the footer wordmark's cut at 1440 (his follow up, 2 Dec), at 1440x900, 1440x789, 1470x840, 1366x768, 1280x720, 1280x800, 1536x864, 1680x950, 1920x1080 and 1200x700; tablet 768x1024 and phone 390x844 fully on screen; text above moves with it (text to wordmark distance unchanged)
   CHECK: node scripts/site-fixes/home-gates.mjs a1
   EXPECT: A1_OK
   CWD: ../..

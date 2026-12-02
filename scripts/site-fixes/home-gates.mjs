@@ -33,7 +33,7 @@ async function page(w, h, url = "/") {
 const lum = c => { const m = c.match(/[\d.]+/g).map(Number); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
 
 if (which === "a1") {
-  // Wordmark bottom inside the first screen at common sizes; at 1440x900 nothing moves from the design.
+  // Desktop: wordmark bleeds 22.9 percent off the first screen (his 2 Dec follow up, the footer's cut). Tablet and phone: fully on screen.
   const sizes = [[1440, 900], [1440, 789], [1470, 840], [1366, 768], [1280, 720], [1280, 800], [1536, 864], [1680, 950], [1920, 1080], [1200, 700], [768, 1024], [390, 844]];
   let gap0 = null;
   for (const [w, h] of sizes) {
@@ -45,14 +45,16 @@ if (which === "a1") {
       const i = vis(wm) ? intro.getBoundingClientRect() : document.querySelector(".hero__where").getBoundingClientRect();
       return { top: r.top, bottom: r.bottom, introTop: i.top, introBottom: i.bottom, ih: innerHeight, phone: !vis(wm) };
     });
-    const ok = m.bottom <= m.ih + 0.5 && m.introTop >= (m.phone ? 0 : 90);
-    console.log(`${w}x${h} wordmark ${m.top.toFixed(1)} to ${m.bottom.toFixed(1)} of ${m.ih}, text top ${m.introTop.toFixed(1)}${m.phone ? " (phone layout)" : ""} ${ok ? "in" : "OUT"}`);
+    // Desktop (1200 up): the wordmark bleeds off the fold by the footer's share, 22.9 percent of its height.
+    const desk = w >= 1200 && !m.phone;
+    const cut = (m.bottom - m.ih) / (m.bottom - m.top);
+    const ok = desk ? Math.abs(cut - 0.229) < 0.01 && m.introTop >= 90 : m.bottom <= m.ih + 0.5;
+    console.log(`${w}x${h} wordmark ${m.top.toFixed(1)} to ${m.bottom.toFixed(1)} of ${m.ih}${desk ? `, cut ${(cut * 100).toFixed(1)}%` : ""}, text top ${m.introTop.toFixed(1)}${m.phone ? " (phone layout)" : ""} ${ok ? "ok" : "OFF"}`);
     if (!ok) fails.push(`${w}x${h}`);
     if (w >= 1200 && !m.phone) {
       const gap = m.top - m.introTop; // text to wordmark distance, the design's proportion
       if (gap0 === null) gap0 = gap; else if (Math.abs(gap - gap0) > 1) fails.push(`gap ${w}x${h} ${gap.toFixed(1)} vs ${gap0.toFixed(1)}`);
     }
-    if (w === 1440 && h === 900 && (Math.abs(m.top - 589.5) > 1 || Math.abs(m.introTop - 451) > 2)) fails.push("1440x900 moved from design");
     await p.close();
   }
   if (!fails.length) console.log("A1_OK");
