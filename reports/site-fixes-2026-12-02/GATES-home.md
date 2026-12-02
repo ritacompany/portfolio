@@ -16,17 +16,17 @@ Scope: his four Home and site wide notes of 2 Dec, built on his yes (plan card a
   CWD: ../..
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=bde5342a3f35/16 entries; EXPECT=matched; output-sha256=53bcf009026f034939548e1eb28be380ba0f43f6c94e32d3f086927098c00deb; output-bytes=97
 
-- [ ] A2: Learn more on both work cards turns white on click and stays white until the next page shows (pill brightness sampled for 1.25 s after the click with the next page held). Built only on main after the Mondai collection merge.
+- [x] A2: Learn more on both work cards turns white on click and stays white until the next page shows (pill brightness sampled for 1.25 s after the click with the next page held). Built only on main after the Mondai collection merge.
   CHECK: node scripts/site-fixes/home-gates.mjs a2
   EXPECT: A2_OK
   CWD: ../..
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=bde5342a3f35/16 entries; EXPECT=matched; output-sha256=c33829a865ee01e412e4b3e32e3f1d3849565b07e5b1cedcd579cd920c7f7ec6; output-bytes=171
 
-- [ ] A3: Footer Contact button fills white on hover, changes again on press like the other buttons, and its icon and label do not move in and out. Built only on main after the Mondai collection merge.
+- [x] A3: Footer Contact button fills white on hover, changes again on press like the other buttons, and its icon and label do not move in and out. Built only on main after the Mondai collection merge.
   CHECK: node scripts/site-fixes/home-gates.mjs a3
   EXPECT: A3_OK
   CWD: ../..
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=bde5342a3f35/16 entries; EXPECT=matched; output-sha256=ce75e6eb43d8f014cf0ce61c7af913f36cecfe5c2be1fe764b913c646faddad7; output-bytes=140
 
 - [ ] A0: He tries A1 and A4 on the preview link on his laptop and says yes (site review loop)
   EVIDENCE: pending

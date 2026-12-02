@@ -229,7 +229,18 @@
 .button-compact:is(:hover, :active) .button__icon img { filter: invert(1); }
 .button-compact:is(:hover, :active) .button__label { color: var(--neutral-900); }
 
-/* Gooey split (site/js/contact-goo.js, his pick 9 Nov): once the script runs, the pill borders go
+/* A3 (his note, 2 Dec): the Contact Button's hover and press match the Small button's (his pick 9 Nov): both
+   pills fill Neutral/100 with dark ink on hover; pressed sinks to Neutral/300 and scales to 98 percent. The
+   gooey pull on hover is switched off (contact-goo.js no longer starts on the site), so nothing moves in and
+   out; the pills keep their drawn outlines at rest. */
+.button:not(.button-compact) { transition: transform 120ms var(--ease-quart-out); }
+.button:not(.button-compact):hover :is(.button__icon, .button__label) { background: var(--neutral-100); }
+.button:not(.button-compact):is(:hover, :active) .button__icon img { filter: invert(1); }
+.button:not(.button-compact):is(:hover, :active) .button__label { color: var(--neutral-900); }
+.button:not(.button-compact):active :is(.button__icon, .button__label) { background: var(--neutral-300); border-color: var(--neutral-300); }
+.button:not(.button-compact):active { transform: scale(0.98); }
+
+/* Gooey split (site/js/contact-goo.js, his pick 9 Nov; off on the site since 2 Dec, A3, kept for the motion lab): once the script runs, the pill borders go
    transparent and a filtered shape layer behind the content draws the outline. Without the script, or
    with reduced motion, the borders stay. */
 .button.is-goo { position: relative; }
@@ -589,7 +600,9 @@ html.has-site-cursor :is(input:not([type="button"], [type="submit"], [type="chec
 
 /* Button pressed, his pick 21 Nov (A, from 21st.dev "Ripple Button": an outline button that fills from the
    press point): the white floods out from the pointer, the pill's centre. Same Neutral/100 as the stroke. */
-.site-cursor[data-state="pill"].is-pressed .site-cursor__ink { clip-path: circle(75% at 50% 50%); }
+.site-cursor[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__ink { clip-path: circle(75% at 50% 50%); }
+/* A2 (his note, 2 Dec): after the click the white stays until the next page shows (site-cursor.js holds it);
+   the press scale lets go on release as before. */
 
 .site-cursor.is-reduced, .site-cursor.is-reduced * { transition: none !important; animation: none !important; }
 

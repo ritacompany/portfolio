@@ -88,7 +88,9 @@ if (which === "a2") {
   // the mean brightness of the pill's pixels: white fill reads high, the outline look reads dark.
   for (const sel of [".work-card-mondai", ".work-card-haven"]) {
     const p = await page(1440, 900);
-    await p.route(/\/(mondai|haven)\/(index\.html)?$/, () => {}); // held: the next page never arrives during the samples
+    // The next page answers 204 No Content, so the browser stays on Home and the samples see what he sees
+    // between the click and the next page. (A request left hanging freezes headless Chromium's page.)
+    await p.route(/\/(mondai|haven)\/(index\.html)?$/, r => r.fulfill({ status: 204, body: "" }));
     const card = p.locator(sel);
     await card.scrollIntoViewIfNeeded();
     const bb = await card.locator(".work-card__media").boundingBox();
