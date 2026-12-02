@@ -72,7 +72,7 @@ Needs the dev server for browser checks: PORT=4318 node scripts/serve.mjs
   EVIDENCE: 2 Dec, his answer to the [site change] card: "UPDATED 2 spacing, UPDATED 1 locks (Recommended)".
 
 - [ ] G14: The picked version is built on /mondai/, checked against its frame at 1440 within 2 px, previewed, and merged on his yes.
-  EVIDENCE: pending
+  EVIDENCE: built and checked (G17); branch preview https://claude-mondai-collection-a5-vciy.chadwick-portfolio.pages.dev/mondai/; his yes to the [site change] card, 2 Dec: "Yes, merge (Recommended)". PR 83.
 
 - [x] G17: The picked build on /mondai/ passes: header and cards within 2 px of 6486:25986 at 1440, fit at four widths, copy, the old layout retired, the cursor reads "Framework case study" with the arrow and stays a dot over the two locked cards (lock and Coming soon on them), reduced motion, and Home's files untouched except the Mondai card description rule (the site cursor only gains lines).
   CHECK: node scripts/check-collection.mjs boxes && node scripts/check-collection.mjs fit && node scripts/check-collection.mjs copy && node scripts/check-collection.mjs retired && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs cursor && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs reduced && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs home2
@@ -82,7 +82,7 @@ Needs the dev server for browser checks: PORT=4318 node scripts/serve.mjs
 ## Step 3: Home card header
 
 - [ ] G15: After the Home session's fixes are on main, the Mondai card header on Home matches his frame (one line, "Tech career navigator" on the right, the work container's height), previewed and merged on his yes.
-  EVIDENCE: Home fixes merged as PR 82 (Home session's message, 2 Dec); main merged into this branch. At 1440 the description ends at 919, the card's right edge, header 14 tall; 1024, 768 and 390 unchanged against main (measured). His yes: pending
+  EVIDENCE: Home fixes merged as PR 82 (Home session's message, 2 Dec); main merged into this branch. At 1440 the description ends at 919, the card's right edge, header 14 tall; 1024, 768 and 390 unchanged against main (measured). His yes to the [site change] card, 2 Dec: "Yes, merge (Recommended)".
 
 - [ ] G16: A5 closed: he has the exact pages.dev link for each merge and confirms the page.
   EVIDENCE: pending
