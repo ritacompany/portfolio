@@ -68,11 +68,16 @@ Needs the dev server for browser checks: PORT=4318 node scripts/serve.mjs
 - [x] G12: Stills from each video match its frame: header line with "Tech career navigator" on the right, spacing per version, no card labels, button with the case study name and arrow, locked cards per version with the filled lock.
   EVIDENCE: 2 Dec, stills at 1.2, 1.9, 2.4, 3.6 and 4.9 s from both clips viewed. Measured in the copies at 1440: header 40,106 1360x14, "Tech career navigator" at 1261.6, cards 426.67x507.86 at x 40, 506.67, 973.33; tops 176 (UPDATED 1) and 135.7 (UPDATED 2), matching 6486:25332 and 6486:25986. UPDATED 1: lock and Coming soon on the locked cards, cursor stays a dot. UPDATED 2: plain cards, darker button with the name and a lock. Copies built by reports/mondai-collection-v2/build/build.py.
 
-- [ ] G13: His pick between the two versions, quoted here.
-  EVIDENCE: pending
+- [x] G13: His pick between the two versions, quoted here.
+  EVIDENCE: 2 Dec, his answer to the [site change] card: "UPDATED 2 spacing, UPDATED 1 locks (Recommended)".
 
 - [ ] G14: The picked version is built on /mondai/, checked against its frame at 1440 within 2 px, previewed, and merged on his yes.
   EVIDENCE: pending
+
+- [x] G17: The picked build on /mondai/ passes: header and cards within 2 px of 6486:25986 at 1440, fit at four widths, copy, the old layout retired, the cursor reads "Framework case study" with the arrow and stays a dot over the two locked cards (lock and Coming soon on them), reduced motion, and Home's files untouched (the site cursor only gains lines).
+  CHECK: node scripts/check-collection.mjs boxes && node scripts/check-collection.mjs fit && node scripts/check-collection.mjs copy && node scripts/check-collection.mjs retired && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs cursor && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs reduced && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs home2
+  EXPECT: HOME2 PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=757a509219b7/16 entries; EXPECT=matched; output-sha256=8d9727a3a76916ea3f562be8f1e3dc0deff16049e148a42a0829849a6d2ea57d; output-bytes=79
 
 ## Step 3: Home card header
 

@@ -69,7 +69,12 @@
     state = next;
     if (next === "pill") {
       const text = el.getAttribute("data-cursor-label") || "Learn more";
+      // An optional icon after the label (data-cursor-icon: arrow), and a solid page colour inside the
+      // outline (data-cursor-fill) where the cursor crosses a busy screenshot (the Mondai collection).
+      const icon = el.getAttribute("data-cursor-icon");
       label.textContent = inkLabel.textContent = probe.textContent = text;
+      if (icon === "arrow") for (const n of [label, inkLabel, probe]) n.insertAdjacentHTML("beforeend", '<i class="site-cursor__icon site-cursor__icon-arrow"></i>');
+      root.toggleAttribute("data-fill", el.hasAttribute("data-cursor-fill"));
       const r = probe.getBoundingClientRect();
       root.style.setProperty("--cur-pill-w", r.width + "px");
       root.style.setProperty("--cur-pill-h", r.height + "px");
