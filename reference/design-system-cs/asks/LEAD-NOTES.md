@@ -5,6 +5,10 @@ Where a point here disagrees with his words, his words win.
 
 ## The state, plainly
 
+- Update, 2 Dec, third lead: pickup read back (`READBACK-2.md`) graded 16 of 16 right by a fresh checker
+  (`READBACK-2-GRADE.md`); his "yes" to it in chat. Stage 2 and stage 3 (wave 2) sent out as one workflow, gates in
+  `wave2/GATES.md`. Stale against his checkpoint 1 notes, which win: the "AI product on a tight timeline" bullet below
+  and `wave1/WAVE2-BRIEF-NOTES.md` line 10; wave 2 briefs say so.
 - Update, 2 Dec, second lead: wave 1 ran (core on Fable, run loop, framing and judge on Opus). At checkpoint 1 he
   corrected the core idea (no "AI product" in the why; a startup building its own system with what it had, not a lack
   of people; timing not a main point, "this was the time to do it", never slow) and then said yes. Frozen items are in
