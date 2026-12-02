@@ -3,11 +3,32 @@
  "attachments": {},
  "boards": {
   "Main.dc.html": {
-   "h": 2400,
-   "title": "Master",
-   "w": 1440,
    "x": 0,
-   "y": 0
+   "y": 0,
+   "w": 1440,
+   "h": 900,
+   "title": "Master"
+  },
+  "structure-a.dc.html": {
+   "x": -1940,
+   "y": 0,
+   "w": 1440,
+   "h": 9200,
+   "title": "Structure \u00b7 A"
+  },
+  "structure-b.dc.html": {
+   "x": -3480,
+   "y": 0,
+   "w": 1440,
+   "h": 11000,
+   "title": "Structure \u00b7 B"
+  },
+  "structure-c.dc.html": {
+   "x": -5020,
+   "y": 0,
+   "w": 1440,
+   "h": 9200,
+   "title": "Structure \u00b7 C"
   }
  },
  "createdOnFiles": {
@@ -19,19 +40,46 @@
   "view": "canvas"
  },
  "noteOrder": [
+  "label-A",
+  "label-B",
+  "label-C",
   "s-master"
  ],
  "notes": {
-  "s-master": {
+  "label-A": {
+   "x": -1940,
+   "y": -160,
+   "w": 1440,
    "fill": "orange",
+   "text": "A \u00b7 The calls that shaped it (the judge's pick, 8 of 10). Mondai's situation and what was missing, then five design calls, each a question, the answer and the option left out, because a system scales to AI when its reasons are written down for a reader who was never in the room. Built from CASSI, Musterhall, Baseline and BILL, in your voice."
+  },
+  "label-B": {
+   "x": -3480,
+   "y": -160,
+   "w": 1440,
+   "fill": "gray",
+   "text": "B \u00b7 Your framework case study pattern (6.5 of 10). Context as numbered cards, the foundation, then the parts walked one by one with your reasoning. Reads most like your shipped page, but longest and closest to the parts tour you deferred."
+  },
+  "label-C": {
+   "x": -5020,
+   "y": -160,
+   "w": 1440,
+   "fill": "gray",
+   "text": "C \u00b7 A path in steps, from Nayara Marques (6 of 10). One path from brand kit to finished screen in six steps, drawn once and taken a chapter at a time."
+  },
+  "s-master": {
    "x": 1520,
    "y": 0,
    "w": 460,
-   "text": "The story at idea level: one line per section saying what it is about, in page order. No details or numbers yet. Mark the ideas; the details get written to them after."
+   "fill": "gray",
+   "text": "Master holds only what you approve. Three whole page structures sit to the left, each written as page copy, no numbers or detail yet. Pick one, or name what to take from each."
   }
  },
  "order": [
-  "Main.dc.html"
+  "Main.dc.html",
+  "structure-a.dc.html",
+  "structure-b.dc.html",
+  "structure-c.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"
