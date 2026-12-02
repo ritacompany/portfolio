@@ -15,45 +15,45 @@ Needs the dev server for browser checks: PORT=4318 node scripts/serve.mjs
   EXPECT: LIVE PASS
   EVIDENCE: pending
 
-- [ ] G2: At 1440 the wordmark, card headers and image slots sit within 2 px of frame 6331:27875.
+- [x] G2: At 1440 the wordmark, card headers and image slots sit within 2 px of frame 6331:27875.
   CHECK: node scripts/check-collection.mjs boxes
   EXPECT: BOXES PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=39b8913b4b933c7b224bfc92e5bd5dc0e36a7840e761d4cbf08882186ae1649c; output-bytes=11
 
-- [ ] G3: No sideways scroll and no overlapping text on /mondai/ at 390, 768, 1024 and 1440.
+- [x] G3: No sideways scroll and no overlapping text on /mondai/ at 390, 768, 1024 and 1440.
   CHECK: node scripts/check-collection.mjs fit
   EXPECT: FIT PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=137ba1b85e7ba40cd3afee6e182b9ffa6200dc1b041022b26ab88c32235ce089; output-bytes=9
 
-- [ ] G4: Over the Framework image the site cursor becomes the button reading "View case study"; over the two locked cards it stays a dot and they are not links.
+- [x] G4: Over the Framework image the site cursor becomes the button reading "View case study"; over the two locked cards it stays a dot and they are not links.
   CHECK: node reports/site-fixes-2026-12-02/check-mondai-a5.mjs cursor
   EXPECT: CURSOR PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=9fa4a4914ee3303c24483585d774696a2f368d58784bd85d3ab3133bccf417fd; output-bytes=12
 
-- [ ] G5: With reduced motion on, nothing on /mondai/ animates or stays hidden on load.
+- [x] G5: With reduced motion on, nothing on /mondai/ animates or stays hidden on load.
   CHECK: node reports/site-fixes-2026-12-02/check-mondai-a5.mjs reduced
   EXPECT: REDUCED PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=9f5ac0eb8402548c310126d007bd2b3f32d4d2eceb7916e9d61cf60caf027247; output-bytes=13
 
-- [ ] G6: Home differs from main only by the page fade stylesheet link (Home session's files untouched otherwise).
+- [x] G6: Home differs from main only by the page fade stylesheet link (Home session's files untouched otherwise).
   CHECK: node reports/site-fixes-2026-12-02/check-mondai-a5.mjs home
   EXPECT: HOME PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=02fd556f2a594497e0284821f7641031e37661a245ef39c2811c5a5485c70dfe; output-bytes=10
 
-- [ ] G7: The page fade is linked on Home, the collection and the framework page, and the old cursor button files are gone from site/.
+- [x] G7: The page fade is linked on Home, the collection and the framework page, and the old cursor button files are gone from site/.
   CHECK: node reports/site-fixes-2026-12-02/check-mondai-a5.mjs fade
   EXPECT: FADE PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=3ecebcfedbb95db9d23c0b8cd2f1d24dc03e62d02d31c1c2ff9b038f0bf213ee; output-bytes=10
 
-- [ ] G8: The grey box no longer shows behind the Framework picture before it opens (its slot has no fill).
+- [x] G8: The grey box no longer shows behind the Framework picture before it opens (its slot has no fill).
   CHECK: node reports/site-fixes-2026-12-02/check-mondai-a5.mjs greybox
   EXPECT: GREYBOX PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=3ef45e464d6693d6d7e8eb5b6604f07e99978fce46bae493223b6762bc386174; output-bytes=13
 
-- [ ] G9: Copy on the page passes the dash and Oxford comma rules and sentence case; the old list frame is retired.
+- [x] G9: Copy on the page passes the dash and Oxford comma rules and sentence case; the old list frame is retired.
   CHECK: node scripts/check-collection.mjs copy && node scripts/check-collection.mjs retired
   EXPECT: RETIRED PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=32fc5d1737a52b836ace51f4736d60f0f96976d7a613c9a3ede7fcd413bd084c; output-bytes=23
 
 - [ ] G10: Preview link republished from this branch at 390, 768 and 1440, and his yes to a [site change] card before merging to main.
   EVIDENCE: pending
