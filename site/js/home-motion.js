@@ -1,6 +1,7 @@
 // Home motion (his ask, 10 Nov; moved from the preview on his yes, 22 Nov). Pairs with the "Home motion"
 // block at the end of home.css.
-//   Scroll   Lenis at Haven's setting (lerp 0.1), so Home and Haven scroll the same. Off with reduced motion.
+//   Scroll   Lenis at the preview's 7 Oct setting (lerp 0.075, wheel 0.9), on every page by his pick 2 Dec (A19, [site change]
+//            card in the Haven session), so Home and Haven scroll the same. Off with reduced motion.
 //   Nav      fixed to the top from 768 up (home.css, once this script adds html.hm).
 //   Text     the card labels, About and Current role fade in as Haven's text blocks do: opacity only,
 //            1.4 s, 0.15 s apart, once the block is 100 px inside the screen. A block already above the
@@ -61,7 +62,7 @@
 
   window.__hm = { lenis: null };
   if (!reduced && window.Lenis) {
-    const lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1, anchors: true });
+    const lenis = new window.Lenis({ lerp: 0.075, wheelMultiplier: 0.9, anchors: true });
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     // The phone menu locks the page (body.is-locked); Lenis stops with it.
