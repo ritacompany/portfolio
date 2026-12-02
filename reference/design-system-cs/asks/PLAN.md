@@ -53,4 +53,4 @@ Wave 3: section by section at the idea level, then words, each with the reader c
 
 ## Limits (A18)
 
-See the chat message; the same list is kept here once he has read it.
+The list he was given is in `LEAD-NOTES.md`, Tooling and limits.
