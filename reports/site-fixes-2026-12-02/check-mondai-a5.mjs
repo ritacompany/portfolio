@@ -99,8 +99,12 @@ if (which === "home") {
 
 if (which === "home2") {
   // Step 2 against main: Home's page, styles and shared component sheet untouched; the site cursor only gains lines.
-  const page = execSync("git diff origin/main -- site/index.html site/css/home.css site/css/components.css").toString();
+  const page = execSync("git diff origin/main -- site/index.html site/css/components.css").toString();
   if (page.trim()) fail("Home files changed:\n" + page);
+  // Step 3: home.css may only change the Mondai card description rule (and its comment).
+  const css = execSync("git diff -U0 origin/main -- site/css/home.css").toString().split("\n").filter((l) => /^[+-](?![+-])/.test(l));
+  const stray = css.filter((l) => !/work-card-mondai \.work-card__desc|^\+\/\* Mondai: one header line|^\+   the same line the collection/.test(l));
+  if (stray.length) fail("home.css changes beyond the Mondai description:\n" + stray.join("\n"));
   const cur = execSync("git diff origin/main -- site/js/site-cursor.js").toString().split("\n").filter((l) => /^-(?!--)/.test(l));
   if (cur.length) fail("site cursor lines removed or changed:\n" + cur.join("\n"));
   done("HOME2 PASS");

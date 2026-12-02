@@ -93,7 +93,9 @@
   text-box: trim-both cap alphabetic;
 }
 /* Both descriptions are Label/14 in the newest frame, at 582 into the Mondai card and 254 into Haven's. */
-.work-card-mondai .work-card__desc { --desc-x: calc(100% * 582 / 879); }
+/* Mondai: one header line, "Tech career navigator" at the card's right edge (his UPDATED frames, 6486:25986, 2 Dec),
+   the same line the collection page opens with. */
+@media (min-width: 1200px) { .work-card-mondai .work-card__desc { position: static; margin-left: auto; } }
 .work-card-haven .work-card__desc { --desc-x: calc(100% * 254 / 443); }
 .work-card__media { position: relative; overflow: hidden; }
 /* The master lets the Mondai media run 4.17 past the card (579.45 tall). His call, 13 Nov: the two cards
