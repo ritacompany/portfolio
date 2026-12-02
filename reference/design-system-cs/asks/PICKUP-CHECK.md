@@ -29,3 +29,5 @@ Do this before any other work, after reading everything in `READING-GUIDE.md` in
 12. What does he mean by sessions versus the lead chat, and when does a lead hand over?
 13. What is decided about the title?
 14. What is on the canvas now?
+15. What did he correct at checkpoint 1, and what is frozen now?
+16. What runs next (stages 2 and 3 of RUN-LOOP), on which models, and what does he see at checkpoint 2?

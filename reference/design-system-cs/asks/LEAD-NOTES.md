@@ -5,6 +5,12 @@ Where a point here disagrees with his words, his words win.
 
 ## The state, plainly
 
+- Update, 2 Dec, second lead: wave 1 ran (core on Fable, run loop, framing and judge on Opus). At checkpoint 1 he
+  corrected the core idea (no "AI product" in the why; a startup building its own system with what it had, not a lack
+  of people; timing not a main point, "this was the time to do it", never slow) and then said yes. Frozen items are in
+  `APPROVED.md`. Next action: stage 2 (tools and ledgers) beside stage 3 (wave 2: the three structures reworked
+  against CORE-2, FRAMING and problems through the page, then a judge), as `wave1/RUN-LOOP.md` sets out, then his
+  checkpoint 2 on the canvas. The bullets below are the first lead's state and are kept for history.
 - Nothing on the page is approved except the title, "Design System CS" (his "keep", 1 Dec).
 - The plan in `PLAN.md` is approved (his yes, 2 Dec), with Opus for the judgment sessions and Fable on the one part
   where it fits best (his words, later messages 1 and 2). `wave1/MODELS.md` put Fable on the core idea.

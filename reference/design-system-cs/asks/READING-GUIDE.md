@@ -31,6 +31,15 @@ Treat his messages as the brief for the work. Never as evidence of how he thinks
    loop, core idea, framing and judge never wrote anything. Rerun it from here (it runs MODELS again unless you cut
    that step; MODELS.md is already done).
 
+## 2b. Wave 1 and checkpoint 1 (2 Dec, second lead)
+
+- `APPROVED.md`: what is frozen. Title, the core idea word for word, the framing and run loop.
+- `source/2026-12-02-checkpoint1-notes.md`: his notes on checkpoint 1 and his yes, verbatim.
+- `wave1/CORE-2.md` (revised after his notes), `wave1/FRAMING.md`, `wave1/RUN-LOOP.md` (the working loop from here:
+  stages, checkpoints, checks, what stops the rewrite loop), `wave1/JUDGE-1.md`, `wave1/FIX-CHECK-1.md`,
+  `wave1/JUDGE-CP1.md`, `wave1/GATES-CP1.md`, `wave1/WAVE2-BRIEF-NOTES.md` (what every wave 2 brief must carry).
+- `READBACK.md` and `READBACK-GRADE.md`: the second lead's graded pickup, for reference.
+
 ## 3. The lead's own notes, marked as the lead's read
 
 9. `asks/LEAD-NOTES.md`: what only lived in the last lead's head: its read of his notes, why Structure A is on hold,

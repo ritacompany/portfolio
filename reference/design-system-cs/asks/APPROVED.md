@@ -1,0 +1,18 @@
+# CS3: what Chadwick has approved (frozen)
+
+Nothing here changes unless he marks it reopen at a checkpoint; the reopen is written here with that checkpoint.
+
+## A1 Title (1 Dec)
+Design System CS. His "keep" (`../restart/HIS-NOTES-1DEC.md:4`).
+
+## A2 Core idea (checkpoint 1, 2 Dec)
+His "Yes" to the revised core idea after his notes (`source/2026-12-02-checkpoint1-notes.md`). The section as approved, from `wave1/CORE-2.md`:
+
+## The core idea
+
+CS3 is about an AI scalable design system: the one he built for Mondai, made so that AI can read it, interpret it and build Mondai's screens from it. Mondai is a startup that has not launched, and its product is expected to have a design system of its own, so it built one with the resources it has. This was the time to do it: there was room for the work and AI had become able to build inside a design file that year, even as the tools around it kept changing. So the system is designed for a reader that interprets: colours are named for their job, components say what they are for, the reasons behind its rules are kept with them and whatever has to hold on every screen is held by checks and by his approval. AI scalable means that Mondai's design can grow as AI's ability grows, without the quality of the product resting on who or what drew a screen. A reader leaves understanding what changes about a design system when AI builds from it, having seen how well this one is made and what it already does for a small team, and knowing it is still being built.
+
+The rest of `wave1/CORE-2.md` (where it is going, the four problems) went to him in summary and stands as the working core for wave 2; only the section above is frozen word for word.
+
+## A3 Framing and run loop (checkpoint 1, 2 Dec)
+His "Yes" covered the core and framing freezing and wave 2 starting. `wave1/FRAMING.md` and `wave1/RUN-LOOP.md` as committed at that point are the approved framing and loop; the judge rule (two failed rounds on one file goes to him in one line) was explained to him in chat and he did not object.
