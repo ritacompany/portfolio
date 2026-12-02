@@ -119,5 +119,6 @@ screen. Applies to the framework page only; the collection page keeps everything
 - Capacity demo (A10, capacity-demo.js): plays once half the card is on screen, with no extra wait (it waited for
   90 percent and 0.3 s more).
 - Checks: reports/site-fixes-2026-12-02/framework-checks (reveal-timing.mjs at 700 and 1800 px a second).
-- Smooth scroll on both Mondai pages: Lenis lerp 0.075, wheel multiplier 0.9, his pick of 2 Dec for every page (the
-  Haven session's A19 card), replacing Haven's 0.1 and 1 above.
+- Smooth scroll, waiting on his yes: Lenis lerp 0.075, wheel multiplier 0.9 on both Mondai pages, his pick of 2 Dec
+  for every page (the Haven session's A19 card), in place of Haven's 0.1 and 1 above. Held as
+  reports/site-fixes-2026-12-02/framework-checks/calmer-scroll.patch; the pages still run 0.1 and 1.
