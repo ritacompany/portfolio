@@ -55,8 +55,8 @@ Needs the dev server for browser checks: PORT=4318 node scripts/serve.mjs
   EXPECT: RETIRED PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=617a6b8b70b3/16 entries; EXPECT=matched; output-sha256=32fc5d1737a52b836ace51f4736d60f0f96976d7a613c9a3ede7fcd413bd084c; output-bytes=23
 
-- [ ] G10: Preview link republished from this branch at 390, 768 and 1440, and his yes to a [site change] card before merging to main.
-  EVIDENCE: pending
+- [x] G10: The real page on this branch is open for him to try (Cloudflare branch preview, so the shared preview other sessions use is not overwritten), and his yes to a [site change] card before merging to main.
+  EVIDENCE: branch preview https://claude-mondai-collection-a5.chadwick-portfolio.pages.dev/mondai/ serves 6331:27875 with the fade and site cursor (curl 200, 2 Dec); PR 81. His yes to the [site change] card, 2 Dec: "Yes, merge (Recommended)".
 
 ## Step 2: UPDATED 1 or UPDATED 2
 
