@@ -51,3 +51,13 @@ Each section, from the moment its first item is 100 px inside the screen:
 
 ## Reduced motion
 - 0.00 s: everything in its final state. Nothing fades, opens or smooths.
+
+## Framework pacing (A15, 2 Dec)
+- Rest or slow scroll: as above, except text starts at its first pixel, not 100 px inside, and the diagram starts on
+  its first pixel.
+- 700 px a second: an item entering at the bottom edge has about 0.64 s to the middle; its reveal is compressed to
+  end with its top 55 to 60 percent down the screen (measured lowest 57 percent).
+- 1800 px a second: reveals start just below the screen at a quarter of their time and end before the middle
+  (measured lowest 54 percent).
+- Speeding up mid reveal: a reveal already playing runs faster, up to six times, until it ends by the middle.
+- Capacity demo: starts on the frame half the card shows.

@@ -100,3 +100,22 @@ Everything shows at once in its final place. No Lenis, no fades, no curtains.
   scales, which looks the same as Haven's figure with a scaled inner layer.
 - Hidden states are in CSS so nothing flashes before the script runs, with a 3 s failsafe that shows
   everything if the script never starts.
+
+## Framework pacing (his note A15, 2 Dec)
+His note: content loads in too late when scrolling at a normal or fast pace; every reveal should finish before he
+has scrolled past it. Measured before: at 700 px a second every text finished with its top about 200 px above the
+screen. Applies to the framework page only; the collection page keeps everything above.
+
+- Start. Text starts the moment any of it shows (it used to wait until 100 px inside). Media frames as before, on
+  the first pixel. The five Pathways diagram starts on its first pixel instead of once all of it is on screen (A6).
+- Finish line. Each reveal, stagger included, ends before its top reaches the middle of the screen at the current
+  scroll speed. At rest or a slow scroll that leaves Haven's timing whole (1.4 s fades, 0.15 s steps, 1.2 s
+  curtain, the diagram's 1.56 s). The faster the scroll, the more the whole reveal is compressed, down to a quarter
+  of its time (the diagram to 35 percent, so its Pathway by Pathway order still reads). Only when even that cannot
+  fit does it start just below the screen.
+- Catch up. Lenis eases into a scroll, so a reveal that started slow speeds up if the scroll speeds up, until it
+  would end by the middle again, at most six times.
+- Same curves, same steps, same curtain: only the clock changes. Reduced motion is untouched.
+- Capacity demo (A10, capacity-demo.js): plays once half the card is on screen, with no extra wait (it waited for
+  90 percent and 0.3 s more).
+- Checks: reports/site-fixes-2026-12-02/framework-checks (reveal-timing.mjs at 700 and 1800 px a second).
