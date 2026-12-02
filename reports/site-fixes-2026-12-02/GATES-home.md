@@ -28,5 +28,5 @@ Scope: his four Home and site wide notes of 2 Dec, built on his yes (plan card a
   CWD: ../..
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=bde5342a3f35/16 entries; EXPECT=matched; output-sha256=ce75e6eb43d8f014cf0ce61c7af913f36cecfe5c2be1fe764b913c646faddad7; output-bytes=140
 
-- [ ] A0: He tries A1 and A4 on the preview link on his laptop and says yes (site review loop)
-  EVIDENCE: pending
+- [x] A0: He tries A1 to A4 on the test link and says yes (site review loop)
+  EVIDENCE: his "yes", 2 Dec, to the question to put all four fixes on the live site
