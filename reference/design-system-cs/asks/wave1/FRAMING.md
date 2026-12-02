@@ -152,8 +152,9 @@ moves through obstacles one after another. The new reference study calls it the 
 through problems, and it is also the warning: told as obstacle then
 fix, it becomes the loop CS3 must avoid.
 
-**A light way for CS3.** `CORE-2.md` names the conditions: more product than people, a reader that did not exist before,
-no room to stop, one person's eye, a field that keeps moving. Treat them as a pool the page draws on, not a slot map.
+**A light way for CS3.** `CORE-2.md` names the conditions: a system of its own built with what Mondai had, a reader that
+did not exist before, one person's eye, a field that keeps moving. Timing sits beside them and is not told as a pressure.
+Treat them as a pool the page draws on, not a slot map.
 - **A problem is a condition that stays true.** Mondai keeps growing and the tools keep moving after the system exists.
   Each part of the system is how Mondai works under a condition, so the part enters on the condition and the condition is
   still true at the end of the section. If a problem stops being true once the part arrives, it has been written as a
