@@ -96,4 +96,6 @@ export function startContactGoo(root = document, { speed = () => 1, force = fals
   (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(run);
 }
 
-if (!window.__GOO_MANUAL__) startContactGoo();
+// Off on the site since 2 Dec (A3, his note: the Contact button hovers and presses like the other buttons,
+// with no in and out movement; components.css). The motion lab and tuner still start it themselves.
+// if (!window.__GOO_MANUAL__) startContactGoo();
