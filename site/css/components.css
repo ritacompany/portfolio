@@ -18,6 +18,13 @@
 .navbar { align-items: center; }
 .navbar__logo { display: block; width: 47.358px; height: 14.037px; }
 .navbar__logo img { width: 100%; height: 100%; }
+/* A4 (his note, 2 Dec): the CW logo shows it is a link. Hover brightens it like the nav links (Neutral/200
+   to about Neutral/050, brightness 1.09 on #DEDEE5); press goes darker than rest (about Neutral/400,
+   brightness 0.9). Nothing on the site gets darker on hover. */
+.navbar__logo img { transition: filter 200ms var(--ease-quart-out); }
+@media (hover: hover) { .navbar__logo:hover img { filter: brightness(1.09); } }
+.navbar__logo:focus-visible img { filter: brightness(1.09); }
+.navbar__logo:active img, .navbar__logo:hover:active img { filter: brightness(0.9); transition-duration: 80ms; }
 .navbar__role {
   font: var(--body-16); letter-spacing: var(--body-16-track);
   color: var(--neutral-550); white-space: nowrap; padding-inline-end: 0.01em;

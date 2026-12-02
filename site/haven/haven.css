@@ -560,6 +560,10 @@ main { --g: calc(min(100cqw, 1920px) / 1440); --m: calc(40 * var(--g)); }
 .site-nav:not(.is-on-light) .link-nav:is(:hover, :active, .is-hover, .is-pressed) { color: var(--neutral-050); }
 .site-nav .navbar__logo img { transition: filter 0.3s ease; }
 .site-nav.is-on-light .navbar__logo img { filter: invert(1); }
+/* A4 over the light bridge: the logo is dark ink here, so hover gains contrast and press loses it, the
+   same direction as on dark (components.css). */
+@media (hover: hover) { .site-nav.is-on-light .navbar__logo:hover img { filter: invert(1) brightness(0.6); } }
+.site-nav.is-on-light .navbar__logo:active img { filter: invert(1) brightness(1.6); }
 
 /* Phone journey flow (his yes, 25 Nov) from his Figma frame "haven update journey mobile" (6445:24415), read 25 Nov.
    Only the vertical layout (under 768, where haven.js turns the flow vertical) changes.
