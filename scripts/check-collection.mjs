@@ -1,4 +1,5 @@
-// Checks for the Mondai case study collection (/mondai/, Figma 6331:27875) and the cursor button.
+// Checks for the Mondai case study collection (/mondai/): UPDATED 2 spacing (6486:25986) with UPDATED 1 locks, his pick 2 Dec.
+// The cursor, reduced and home modes belonged to the retired cursor button; A5 checks live in reports/site-fixes-2026-12-02/check-mondai-a5.mjs.
 // Gates: reports/mondai-collection-2026-11-20/GATES.md. Needs the dev server: PORT=4318 node scripts/serve.mjs
 // Usage: node scripts/check-collection.mjs boxes|fit|cursor|home|reduced|retired|copy
 import { createRequire } from "node:module";
@@ -16,12 +17,9 @@ const fail = (msg) => { console.log("FAIL: " + msg); process.exitCode = 1; };
 
 // Figma boxes at 1440, page coordinates (frame 6331:27875, from get_metadata on 20 Nov)
 const FIG = {
-  wordmark: { x: 373.27, y: 106, w: 586.43, h: 157.09 },
-  cards: [
-    { head: { x: 119, y: 319.09 }, media: { x: 119, y: 353.09, w: 394, h: 469 } },
-    { head: { x: 523.67, y: 318.75 }, media: { x: 523.67, y: 353.44, w: 394, h: 469 } },
-    { head: { x: 928.33, y: 318.75 }, media: { x: 928.33, y: 353.44, w: 394, h: 469 } },
-  ],
+  head: { x: 40, y: 106, w: 1360, h: 14 },
+  desc: { x: 1261, y: 108 },
+  cards: [40, 506.67, 973.33].map((x) => ({ x, y: 135.71, w: 426.67, h: 507.885 })),
 };
 const near = (a, b, tol = 2) => Math.abs(a - b) <= tol;
 
@@ -36,22 +34,16 @@ const browser = await chromium.launch();
 const page = await browser.newPage();
 try {
   if (which === "boxes") {
-    await open(page, "/mondai/", { reduced: true });
+    await open(page, "/mondai/", { h: 778, reduced: true });
     const r = await page.evaluate(() => {
       const box = (el) => { const b = el.getBoundingClientRect(); return { x: b.left, y: b.top + scrollY, w: b.width, h: b.height }; };
-      return {
-        wordmark: box(document.querySelector(".collection__wordmark img")),
-        heads: [...document.querySelectorAll(".cs-card__head")].map(box),
-        media: [...document.querySelectorAll(".cs-card__media")].map(box),
-      };
+      return { head: box(document.querySelector(".cv-head")), desc: box(document.querySelector(".cv-desc")), cards: [...document.querySelectorAll(".cv-card")].map(box) };
     });
-    const w = r.wordmark, f = FIG.wordmark;
-    if (!(near(w.x, f.x) && near(w.y, f.y) && near(w.w, f.w) && near(w.h, f.h))) fail(`wordmark ${JSON.stringify(w)} vs ${JSON.stringify(f)}`);
-    FIG.cards.forEach((c, i) => {
-      const hd = r.heads[i], m = r.media[i];
-      if (!hd || !near(hd.x, c.head.x) || !near(hd.y, c.head.y)) fail(`card ${i} head ${JSON.stringify(hd)} vs ${JSON.stringify(c.head)}`);
-      if (!m || !near(m.x, c.media.x) || !near(m.y, c.media.y) || !near(m.w, c.media.w) || !near(m.h, c.media.h)) fail(`card ${i} media ${JSON.stringify(m)} vs ${JSON.stringify(c.media)}`);
-    });
+    const h = r.head, f = FIG.head;
+    if (!(near(h.x, f.x) && near(h.y, f.y) && near(h.w, f.w) && near(h.h, f.h))) fail(`header ${JSON.stringify(h)} vs ${JSON.stringify(f)}`);
+    if (!near(r.desc.x, FIG.desc.x) || !near(r.desc.y, FIG.desc.y)) fail(`description ${JSON.stringify(r.desc)} vs ${JSON.stringify(FIG.desc)}`);
+    if (r.cards.length !== 3) fail(`${r.cards.length} cards`);
+    FIG.cards.forEach((c, i) => { const m = r.cards[i]; if (!m || !near(m.x, c.x) || !near(m.y, c.y) || !near(m.w, c.w) || !near(m.h, c.h)) fail(`card ${i} ${JSON.stringify(m)} vs ${JSON.stringify(c)}`); });
     if (!process.exitCode) console.log("BOXES PASS");
   }
 
@@ -60,7 +52,7 @@ try {
       await open(page, "/mondai/", { w, h: 900, reduced: true });
       const r = await page.evaluate(() => {
         const over = document.documentElement.scrollWidth - document.documentElement.clientWidth;
-        const sel = ".collection__wordmark, .collection__kind, .cs-card__title, .cs-card__icon, .cs-card__soon, .navbar__logo, .link-nav";
+        const sel = ".cv-name, .cv-slashes, .cv-kind, .cv-desc, .cv-soon, .navbar__logo, .link-nav";
         const els = [...document.querySelectorAll(sel)].filter((e) => e.getClientRects().length);
         const bx = els.map((e) => [e, e.getBoundingClientRect()]);
         const hits = [];
@@ -171,7 +163,8 @@ try {
     const old = ['"5812:22999"', '"5812:23014"', '"5812:23015"', '"5812:23016"', "collection__rows", 'href="#design-system"'];
     for (const f of files) { const s = readFileSync(f, "utf8"); old.forEach((o) => { if (s.includes(o)) fail(`${f} still has ${o}`); }); }
     const html = readFileSync("site/mondai/index.html", "utf8");
-    if (!html.includes('data-figma-node="6331:27875"')) fail("collection page is not from 6331:27875");
+    if (!html.includes('data-figma-node="6486:25986"')) fail("collection page is not from 6486:25986");
+    if (/collection__wordmark|cs-card__head|"6331:27875"/.test(html)) fail("collection page still has the 6331:27875 layout");
     const dec = readFileSync("docs/DECISIONS.md", "utf8");
     if (!/6331:27875/.test(dec) || !/5812:22999/.test(dec)) fail("DECISIONS.md does not record the retirement");
     if (!process.exitCode) console.log("RETIRED PASS");
@@ -179,7 +172,7 @@ try {
 
   if (which === "copy") {
     await open(page, "/mondai/", { reduced: true });
-    const text = await page.evaluate(() => document.body.innerText + " " + [...document.querySelectorAll("[data-cursor]")].map((e) => e.dataset.cursor).join(" ") + " " + [...document.querySelectorAll("img[alt]")].map((i) => i.alt).join(" ") + " " + document.title);
+    const text = await page.evaluate(() => document.body.innerText + " " + [...document.querySelectorAll("[data-cursor-label]")].map((e) => e.dataset.cursorLabel).join(" ") + " " + [...document.querySelectorAll("img[alt]")].map((i) => i.alt).join(" ") + " " + document.title);
     const home = readFileSync("site/index.html", "utf8").match(/data-cursor="[^"]*"/g) || [];
     const all = text + " " + home.join(" ");
     if (/[–—]|\s--\s|\w--\w/.test(all)) fail("a dash");

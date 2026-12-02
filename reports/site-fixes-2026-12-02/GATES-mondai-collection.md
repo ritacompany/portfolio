@@ -10,10 +10,10 @@ Needs the dev server for browser checks: PORT=4318 node scripts/serve.mjs
 
 ## Step 1: the 20 Nov page reaches the site
 
-- [ ] G1: A5, step 1: https://chadwick-portfolio.pages.dev/mondai/ serves the collection page from frame 6331:27875 with the page fade and the site cursor.
+- [x] G1: A5, step 1: https://chadwick-portfolio.pages.dev/mondai/ serves the collection page from frame 6331:27875 with the page fade and the site cursor.
   CHECK: node reports/site-fixes-2026-12-02/check-mondai-a5.mjs live
   EXPECT: LIVE PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=757a509219b7/16 entries; EXPECT=matched; output-sha256=294a4d6c2670013f5ed2f80a00fe20ec3faa11f557181888d0d9213daf17c9ae; output-bytes=10
 
 - [x] G2: At 1440 the wordmark, card headers and image slots sit within 2 px of frame 6331:27875.
   CHECK: node scripts/check-collection.mjs boxes
@@ -60,24 +60,29 @@ Needs the dev server for browser checks: PORT=4318 node scripts/serve.mjs
 
 ## Step 2: UPDATED 1 or UPDATED 2
 
-- [ ] G11: One real time desktop video per version (Home, hover the Mondai card, click, the collection arrives), each 1440x900 and 3 to 8 seconds, filmed from a copy of the site.
+- [x] G11: One real time desktop video per version (Home, hover the Mondai card, click, the collection arrives), each 1440x900 and 3 to 8 seconds, filmed from a copy of the site.
   CHECK: node reports/mondai-collection-v2/check-videos.mjs
   EXPECT: VIDEOS OK
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=757a509219b7/16 entries; EXPECT=matched; output-sha256=3be694568cccef39b77f04cae12f440c8a638418ff534a74a4347fa5854c69d8; output-bytes=132
 
-- [ ] G12: Stills from each video match its frame: header line with "Tech career navigator" on the right, spacing per version, no card labels, button with the case study name and arrow, locked cards per version with the filled lock.
-  EVIDENCE: pending
+- [x] G12: Stills from each video match its frame: header line with "Tech career navigator" on the right, spacing per version, no card labels, button with the case study name and arrow, locked cards per version with the filled lock.
+  EVIDENCE: 2 Dec, stills at 1.2, 1.9, 2.4, 3.6 and 4.9 s from both clips viewed. Measured in the copies at 1440: header 40,106 1360x14, "Tech career navigator" at 1261.6, cards 426.67x507.86 at x 40, 506.67, 973.33; tops 176 (UPDATED 1) and 135.7 (UPDATED 2), matching 6486:25332 and 6486:25986. UPDATED 1: lock and Coming soon on the locked cards, cursor stays a dot. UPDATED 2: plain cards, darker button with the name and a lock. Copies built by reports/mondai-collection-v2/build/build.py.
 
-- [ ] G13: His pick between the two versions, quoted here.
-  EVIDENCE: pending
+- [x] G13: His pick between the two versions, quoted here.
+  EVIDENCE: 2 Dec, his answer to the [site change] card: "UPDATED 2 spacing, UPDATED 1 locks (Recommended)".
 
 - [ ] G14: The picked version is built on /mondai/, checked against its frame at 1440 within 2 px, previewed, and merged on his yes.
-  EVIDENCE: pending
+  EVIDENCE: built and checked (G17); branch preview https://claude-mondai-collection-a5-vciy.chadwick-portfolio.pages.dev/mondai/; his yes to the [site change] card, 2 Dec: "Yes, merge (Recommended)". PR 83.
+
+- [x] G17: The picked build on /mondai/ passes: header and cards within 2 px of 6486:25986 at 1440, fit at four widths, copy, the old layout retired, the cursor reads "Framework case study" with the arrow and stays a dot over the two locked cards (lock and Coming soon on them), reduced motion, and Home's files untouched except the Mondai card description rule (the site cursor only gains lines).
+  CHECK: node scripts/check-collection.mjs boxes && node scripts/check-collection.mjs fit && node scripts/check-collection.mjs copy && node scripts/check-collection.mjs retired && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs cursor && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs reduced && node reports/site-fixes-2026-12-02/check-mondai-a5.mjs home2
+  EXPECT: HOME2 PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=757a509219b7/16 entries; EXPECT=matched; output-sha256=8d9727a3a76916ea3f562be8f1e3dc0deff16049e148a42a0829849a6d2ea57d; output-bytes=79
 
 ## Step 3: Home card header
 
 - [ ] G15: After the Home session's fixes are on main, the Mondai card header on Home matches his frame (one line, "Tech career navigator" on the right, the work container's height), previewed and merged on his yes.
-  EVIDENCE: pending
+  EVIDENCE: Home fixes merged as PR 82 (Home session's message, 2 Dec); main merged into this branch. At 1440 the description ends at 919, the card's right edge, header 14 tall; 1024, 768 and 390 unchanged against main (measured). His yes to the [site change] card, 2 Dec: "Yes, merge (Recommended)".
 
 - [ ] G16: A5 closed: he has the exact pages.dev link for each merge and confirms the page.
   EVIDENCE: pending

@@ -1,0 +1,24 @@
+/* Mondai case study collection UPDATED 1 (6486:25332) and UPDATED 2 (6486:25986), 1440 by 778.
+   Header row at 106, 14 tall, across the 1360 content width: the Home work card header, with
+   "Tech career navigator" at the right edge. Cards: three 426.67 by 507.885, 40 apart, from x 40.
+   UPDATED 1: cards 70 below the header top (56 gap). UPDATED 2: 29.71 below (15.71 gap, the Home card's). */
+.canvas:has(> .collection) { --navbar-top: 14px; }
+.collection { --w: min(100vw, 1440px); min-height: 100vh; padding: 106px 40px 120px; }
+.cv-head { display: flex; align-items: center; gap: 11.06px; height: 14px; }
+.cv-head .work-card__desc { position: static; margin-left: auto; }
+.cv-cards {
+  list-style: none; padding: 0; margin: 56px 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--w) * 40 / 1440);
+}
+.v2 .cv-cards { margin-top: 15.71px; }
+.cv-card { position: relative; display: block; aspect-ratio: 426.667 / 507.885; overflow: hidden; color: inherit; text-decoration: none; }
+.cv-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+a.cv-card > img { transform: scale(1); transition: transform 900ms var(--ease-expo-out); }
+@media (hover: hover) { a.cv-card:hover > img { transform: scale(1.035); } }
+/* UPDATED 1: the filled Material Symbols lock (31.88) over "Coming soon", Neutral/575, centred */
+.cv-soon {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-550); white-space: nowrap;
+}
+.cv-soon img { width: 31.88px; height: 31.88px; }
