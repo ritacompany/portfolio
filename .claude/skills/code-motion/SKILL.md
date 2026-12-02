@@ -27,3 +27,4 @@ wins over both.
    check passes for clips.
 6. Clips only: render twice before shipping, the sha256 lines must match. Run at most two renders at once;
    three in parallel crashed one Chrome.
+7. Send him the clip. Only after his yes to the clip does it go into site/ (site-review-gate refuses it before the review log passes); then he feels it on the preview.
