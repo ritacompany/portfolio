@@ -454,3 +454,25 @@
 /* Text entrances: opacity only, timed in the script. */
 html.hm .home .hm-item { opacity: 0; }
 html.hm .home .hm-item.hm-in { opacity: 1; }
+
+/* Room between CHDWCK and the work, and a held "Selected works" title (his asks and yes, 3 Dec;
+   docs/motion/home-chdwck-moment/). A screen of room above the title keeps CHDWCK and the work off the
+   screen together; js/home-chdwck.js drifts the hero up and dissolves it inside that room. The title is
+   Heading/64, centred, the style of his earlier desktop master; with motion on it holds in the middle of
+   the screen while the cards row (page colour) slides up over it. The phone keeps its own title. */
+@media (min-width: 768px) {
+  .works { padding-top: calc(100svh + 24px); }
+  .works__title, .works__title.visually-hidden {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0;
+    font: var(--heading-64); letter-spacing: var(--heading-64-track); color: var(--neutral-050);
+    text-align: center; white-space: nowrap; text-box: trim-both cap alphabetic;
+    padding-inline-start: 0.04em; /* the last letter carries -0.04em of tracking; this centres the word optically */
+  }
+  .works__cards { margin-top: 96px; }
+  .hero { will-change: transform; }
+}
+@media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+  .works { position: relative; }
+  .works__title, .works__title.visually-hidden { position: sticky; top: calc(50svh - 0.5em); z-index: 0; }
+  .works__cards { position: relative; z-index: 1; margin-top: 50svh; background: var(--neutral-900); }
+}

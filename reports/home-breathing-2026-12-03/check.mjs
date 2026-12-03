@@ -95,6 +95,30 @@ if (which === "fit") {
   done("FIT PASS");
 }
 
+if (which === "sweep") {
+  await pages(SIZES, async (p, w, h) => {
+    await p.emulateMedia({ reducedMotion: "no-preference" }); await p.reload({ waitUntil: "networkidle" }); await p.waitForTimeout(1200);
+    const E = await p.evaluate(() => window.__moment && window.__moment.E);
+    if (!E) { fail(`${w}x${h}: no moment script`); return; }
+    let shared = 0;
+    for (let s = 0; s <= E + 200; s += 4) {
+      const r = await p.evaluate((s) => { scrollTo({ top: s, behavior: "instant" }); window.__moment.draw();
+        const gone = /transparent, transparent/.test(document.querySelector(".hero").style.maskImage);
+        const img = document.querySelector(".hero__wordmark").getBoundingClientRect();
+        const t = document.querySelector(".works__title").getBoundingClientRect();
+        return !gone && img.bottom > 0 && img.top < innerHeight && t.top < innerHeight; }, s);
+      if (r) shared++;
+    }
+    if (shared) fail(`${w}x${h}: ${shared} positions share the screen`);
+  });
+  await pages([[1440, 900]], async (p) => {
+    await p.evaluate(() => scrollTo(0, 500)); await p.waitForTimeout(200);
+    const r = await p.evaluate(() => [document.querySelector(".hero").style.transform, getComputedStyle(document.querySelector(".works__title")).position]);
+    if (r[0] || r[1] !== "static") fail(`reduced motion: hero ${r[0] || "still"}, title ${r[1]}`);
+  });
+  done("SWEEP PASS");
+}
+
 if (which === "untouched") {
   const d = execSync("git diff origin/main -- site/index.html site/css/home.css").toString();
   if (d.trim()) fail("shipped Home changed:\n" + d.slice(0, 2000));
