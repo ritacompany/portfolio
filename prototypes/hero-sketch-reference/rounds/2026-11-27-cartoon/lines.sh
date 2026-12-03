@@ -1,0 +1,2 @@
+CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+for m in white clear; do q=""; [ $m = clear ] && q="?clear=1"; "$CH" --headless=new --allow-file-access-from-files --use-angle=metal --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir="$PWD/../chrome-lines" --window-size=2400,3200 --hide-scrollbars --default-background-color=00000000 --virtual-time-budget=20000 --screenshot="$PWD/base-$m.png" "file://$PWD/lines.html$q" 2>/dev/null >/dev/null; done

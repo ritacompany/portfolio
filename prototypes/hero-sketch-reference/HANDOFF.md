@@ -1,5 +1,7 @@
 # Hero sketch reference: where it stands (17 Nov)
 
+**From 3 Dec, read `BRIEF.md` first.** It is the one place for what the picture must be and how a round works. This file keeps the part history; where they disagree, BRIEF.md wins. The 25 and 27 Nov rounds and his full comment list are in `rounds/`.
+
 ## Settled by Chadwick
 - Layout is version 3 plus his fixes. The coral is tan for now so it reads apart from the tube, and the planter is opaque.
 - The power box sits whole in front of the tube. The tube has a hidden cutout behind it.

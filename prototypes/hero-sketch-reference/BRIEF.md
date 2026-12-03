@@ -1,0 +1,49 @@
+# Hero brief: what the picture must be (3 Dec)
+
+The one place for the hero. Read this first, then the newest folder in `rounds/`. HANDOFF.md keeps the part history; where it disagrees with this file, this file wins.
+
+## The picture in one paragraph
+A cartoon sketch on black of his frosted glass Y pipe, with a living cluster growing out of both openings. The hardware and the plants are one organism: cables leave the pipe, twist together and turn into stems; thin wires climb and wrap the coral; ribbed boots and zip ties sit where cable becomes plant. Stems grow like plants, each with its own lean and weight. Blooms tilt every way, overlap, and some sit behind others or behind the pipe. One big veined bloom leads; everything else is smaller and different. It is calm, not crowded, and the sketch is handed to an image model with a prompt to make it real, so it shows shape, placement and color, not finish.
+
+## The two sources (pieces on the parts board)
+- Sync Next 23 (`pieces/B2C3.jpg`): the frosted pipe, the sweep of glossy strands, the coral in a cup, the box with sliders.
+- Cable flower (`pieces/660C.jpg`): big veined blooms that hold hardware in their middles, stems that are bundled cables, wires wrapping everything, ribbed boots, zip ties.
+What they share and our drawings lacked: everything is tangled into one mass, nothing stands alone on a stick.
+
+## His standing rules, newest wins
+- One cartoon sketch style; no photo cutouts, no realistic 3D. "It all needs to be the same, like more cartoony vibe" (27 Nov).
+- Natural, never robotic: no ruler straight stems and no weird swoops. "They don't seem natural at all" (27 Nov), "robotic and like straight lines" (3 Dec).
+- Depth through overlap, not through realism. "things like being behind each other" (25 Nov).
+- Do not keep the old layout. "Why are you still sticking so strictly though to the way things were laid out before?" (25 Nov)
+- Less going on. "I think there's two much going on, it's over the top" (27 Nov).
+- Right side: big blooming veined flowers. "those right ones are supposed to be big blooming flowers for sure" (25 Nov). The veins look like Cable flower's.
+- The purple flower from A, bigger (27 Nov).
+- Left: the B flowers he liked most (wavy veined blooms and pink starbursts), or coral decorated with tiny flowers and metal pieces. No flowers on coral ends (27 Nov).
+- Puffs at different heights on plain colored stems, never dotted (27 Nov).
+- No leaves, or tiny ones only (27 Nov).
+- No white flowers, no caterpillar, no rose like flower, no blue flower (27 Nov).
+- Pipe bottom runs straight left, no twist (27 Nov).
+- Thin precious coral is out: he never wanted the skinny stick (25 Nov), though HANDOFF.md lists it.
+- Palette: his five families (HANDOFF.md, 25 Nov), spread, never grouped by part.
+- From 18 Nov, still standing: nothing droopy, nothing centered like an eye, no sunflowers or roses, blooms big enough to hold their own next to the tube.
+
+## How a round works
+1. Reread this file and his newest words. Write the round's gates before drawing.
+2. Draw three versions with different structures, not one idea reworded.
+3. Run `check.mjs` in the round folder. It must also fail the previous round where he called it wrong.
+4. An independent reviewer that did not draw the round answers the look questions below for each version, with the two sources beside it.
+5. Show him one page: the three versions large, one line each on the idea, my pick.
+6. Copy his words into the round folder word for word, then update this file. Nothing lives outside the repo.
+
+## Look questions for the reviewer (yes or no, with one line why)
+1. Do the stems read as grown, with no ruler lines and no arbitrary swoops?
+2. Does hardware turn into plant somewhere you can point to (a cable becoming a stem, wires wrapping)?
+3. Do things sit in front of and behind each other?
+4. Is there one clear lead bloom, with the rest smaller and varied?
+5. Is it one cartoon style throughout?
+6. Is it calm rather than crowded?
+7. Next to the previous round, is it less robotic?
+
+## Where it stands (3 Dec)
+- Round 8 is in `rounds/2026-12-03-round8/`: three versions, all checks met, independent review A 4/7, B 2/7, C 5/7. Review page: https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg (his marks save to collection "r8").
+- Next, if the direction lands: let the plants and cables spill over the rims and wrap the outside of the pipe, split the right cluster into more than one feed, and make stem taper visible.

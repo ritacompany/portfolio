@@ -1,0 +1,2 @@
+CH="/Applications/Google Chrome.app/Contents/MacOS/Google Chrome"
+for v in a b c; do "$CH" --headless=new --allow-file-access-from-files --use-angle=metal --enable-unsafe-swiftshader --ignore-gpu-blocklist --user-data-dir="$PWD/../chrome-3d" --window-size=1200,1600 --virtual-time-budget=20000 --dump-dom "file://$PWD/index.html?v=$v" 2>/dev/null | node -e 'let s=require("fs").readFileSync(0,"utf8");const m=s.match(/<pre id="stats"[^>]*>([\s\S]*?)<\/pre>/);if(!m){console.error("no stats");process.exit(1)}process.stdout.write(m[1])' > stats-$v.json; done

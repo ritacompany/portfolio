@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hero round 8</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=IBM+Plex+Sans+Mono:wght@400;500&display=swap">
+<style>
+:root{--bg:#000;--panel:#0e0e10;--line:#3a3a40;--fg:#ededf0;--dim:#a9a9b2;--hover:#1c1c21;--on:#2a2a31;color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font:15px/1.5 Heebo,system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
+.mono{font-family:"IBM Plex Sans Mono",ui-monospace,monospace}
+header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));flex-wrap:wrap}
+header h1{font-size:15px;font-weight:600;margin:0 8px 0 0}
+nav{display:flex;gap:0;flex-wrap:wrap}
+nav button,.btn{font:inherit;font-size:14px;color:var(--fg);background:transparent;border:1px solid var(--line);padding:6px 14px;cursor:pointer;margin-left:-1px}
+nav button:hover,.btn:hover{background:var(--hover)}
+nav button:active,.btn:active{background:var(--on)}
+nav button[aria-selected="true"]{background:var(--fg);color:#000;border-color:var(--fg)}
+#status{margin-left:auto;font-size:13px;color:var(--dim)}
+.wrap{flex:1;display:flex;min-height:0}
+.stage{flex:1;min-width:0;display:flex;align-items:center;justify-content:center;padding:12px;background:#050508}
+.stage img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+aside{width:var(--w,360px);min-width:260px;max-width:60vw;border-left:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;position:relative}
+aside.closed{width:44px;min-width:44px}
+aside.closed .inner{display:none}
+.grip{position:absolute;left:-4px;top:0;bottom:0;width:8px;cursor:col-resize}
+aside.closed .grip{display:none}
+.toggle{align-self:flex-start;margin:8px;font-size:13px;padding:4px 10px}
+.inner{padding:4px 18px 18px;overflow:auto;flex:1}
+h2{font-size:18px;font-weight:600;margin:4px 0 6px}
+p{margin:0 0 10px;color:var(--fg)}
+ul{margin:0 0 12px;padding-left:18px}li{margin-bottom:4px}
+.review{border:1px solid var(--line);padding:10px 12px;margin:12px 0;font-size:14px}
+.review b{font-family:"IBM Plex Sans Mono",monospace;font-weight:500}
+.lab{font-size:13px;color:var(--dim);margin:14px 0 6px}
+.choices{display:flex;flex-wrap:wrap}
+.choices .btn[aria-pressed="true"]{background:var(--fg);color:#000;border-color:var(--fg)}
+textarea{font:inherit;font-size:14px;width:100%;min-height:76px;background:#000;color:var(--fg);border:1px solid var(--line);padding:8px;resize:vertical}
+textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
+.foot{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
+.send{width:100%;margin:14px 0 0;padding:10px}
+@media (max-width:760px){body{height:auto;overflow:auto}.wrap{flex-direction:column}.stage{height:70vh}aside,aside.closed{width:100%;max-width:none;border-left:0;border-top:1px solid var(--line)}aside.closed{min-width:0}.grip{display:none}}
+</style>
+</head><body>
+<header>
+  <h1>Hero round 8</h1>
+  <nav role="tablist" aria-label="Versions">
+    <button role="tab" data-t="a" aria-selected="true">A. One sweep</button>
+    <button role="tab" data-t="b" aria-selected="false">B. Cable trunk</button>
+    <button role="tab" data-t="c" aria-selected="false">C. Lean in</button>
+    <button role="tab" data-t="before" aria-selected="false">Before (27 Nov)</button>
+  </nav>
+  <span id="status" role="status">Loading</span>
+</header>
+<div class="wrap">
+  <div class="stage"><img id="pic" alt=""></div>
+  <aside id="side">
+    <div class="grip" id="grip" aria-hidden="true"></div>
+    <button class="btn toggle" id="tog" aria-expanded="true">Hide notes</button>
+    <div class="inner">
+      <div id="text"></div>
+      <div id="react">
+        <div class="lab">Your take on this one</div>
+        <div class="choices">
+          <button class="btn" data-x="closest" aria-pressed="false">Closest</button>
+          <button class="btn" data-x="parts" aria-pressed="false">Parts of it</button>
+          <button class="btn" data-x="no" aria-pressed="false">Not this</button>
+        </div>
+        <div class="lab">Note</div>
+        <textarea id="note" aria-label="Note on this version" placeholder="What to keep, move or swap"></textarea>
+      </div>
+      <div class="lab">Anything across all of them</div>
+      <textarea id="overall" aria-label="Note across all versions" placeholder="For example: C with A's coral"></textarea>
+      <button class="btn send" id="done">I'm done, send it back</button>
+      <p class="foot">Same parts as 27 Nov. What changed is how things grow. Cables leave the pipe, twist together and turn into stems, and a wire winds up the coral. Stems bend under the weight of their flowers, and the blooms tilt and overlap. Arrow keys switch versions.</p>
+    </div>
+  </aside>
+</div>
+<script>
+const T={
+ a:{img:'img/r8-a.jpg',alt:'Version A: coral at lower left, cables braiding out of the right opening up to a big pink veined bloom, with a red bloom and the purple flower lower',
+  h:'A. One sweep',p:'Everything leans along one line, from the coral at lower left up to the big pink bloom at top right.',
+  li:['The cables braid out of the right opening and split into three stems.','A teal wire climbs the coral.'],
+  r:'4 of 7 yes',w:'The coral reads as a pink blob.'},
+ b:{img:'img/r8-b.jpg',alt:'Version B: the three cables braid into one trunk that splits, a big pink bloom in front with a deep red bloom behind, the purple flower out to the right, two wavy veined blooms and a starburst on the left',
+  h:'B. Cable trunk',p:'The three cables braid into one trunk that splits like a little tree.',
+  li:['The big pink bloom sits in front, with the deep red one tucked behind it.','The left keeps your two wavy veined blooms and one starburst.'],
+  r:'2 of 7 yes',w:'The left is still crowded and mixes styles.'},
+ c:{img:'img/r8-c.jpg',alt:'Version C: the big pink bloom reaches across the gap toward a starburst bunch on the left, low coral with tiny flowers, the purple flower behind and a red bloom low in front',
+  h:'C. Lean in',p:'The big bloom reaches across the gap, and the starburst bunch leans back to meet it.',
+  li:['A low coral with tiny flowers, with a wire wound up it.','The purple flower sits back and the red bloom sits low in front.'],
+  r:'5 of 7 yes, my pick',w:'The two stems on the right are clean, even curves.'},
+ before:{img:'img/before.jpg',alt:'The 27 Nov cartoon round, three versions side by side',h:'Before',p:'The 27 Nov round you called robotic, here to compare.',li:[],r:null}};
+const order=['a','b','c','before'];let cur='a';
+const state={},dirty=new Set(),timers={};let db=null;
+const get=id=>state[id]||(state[id]={v:'',note:''});
+const say=t=>document.getElementById('status').textContent=t;
+function show(k){cur=k;const t=T[k];const pic=document.getElementById('pic');pic.src=t.img;pic.alt=t.alt;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===k)));
+ document.getElementById('text').innerHTML=`<h2>${t.h}</h2><p>${t.p}</p>${t.li.length?'<ul>'+t.li.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}${t.r?`<div class="review"><b>Independent review: ${t.r}</b><br>Weakest spot: ${t.w}</div>`:''}`;
+ document.getElementById('react').hidden=k==='before';paint()}
+function paint(){document.querySelectorAll('.choices .btn').forEach(b=>b.setAttribute('aria-pressed',String(get(cur).v===b.dataset.x)));
+ const n=document.getElementById('note');if(document.activeElement!==n)n.value=get(cur).note;
+ const o=document.getElementById('overall');if(document.activeElement!==o)o.value=get('overall').note}
+function save(id,wait){dirty.add(id);say('Saving');clearTimeout(timers[id]);timers[id]=setTimeout(async()=>{
+ if(!db){say('Not saving in this view');return}const snap={...get(id)};
+ try{await db.doc('r8/'+id).set(snap);if(JSON.stringify(snap)===JSON.stringify(get(id)))dirty.delete(id);if(!dirty.size)say('Saved')}catch(e){say("That didn't save. Try again.")}},wait)}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
+document.querySelectorAll('.choices .btn').forEach(b=>b.onclick=()=>{const s=get(cur);s.v=s.v===b.dataset.x?'':b.dataset.x;paint();save(cur,250)});
+document.getElementById('note').oninput=e=>{get(cur).note=e.target.value;save(cur,800)};
+document.getElementById('overall').oninput=e=>{get('overall').note=e.target.value;save('overall',800)};
+document.getElementById('done').onclick=()=>{get('overall').done=new Date().toISOString();save('overall',0);say('Sent. Tell the chat you are done.')};
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const i=order.indexOf(cur);if(e.key==='ArrowRight')show(order[(i+1)%4]);if(e.key==='ArrowLeft')show(order[(i+3)%4])});
+const side=document.getElementById('side'),tog=document.getElementById('tog');
+tog.onclick=()=>{const c=side.classList.toggle('closed');tog.textContent=c?'Notes':'Hide notes';tog.setAttribute('aria-expanded',String(!c))};
+document.getElementById('grip').onpointerdown=e=>{e.preventDefault();const mv=ev=>side.style.setProperty('--w',Math.max(260,Math.min(innerWidth*.6,innerWidth-ev.clientX))+'px');const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
+show('a');
+(async()=>{try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
+ if(!db){say('Not saving in this view');return}
+ db.collection('r8').onSnapshot(q=>{q.docs.forEach(d=>{if(!dirty.has(d.id))state[d.id]={v:'',note:'',...d.data()}});paint();if(!dirty.size)say('Saved')},()=>say("Couldn't load saved notes. Reload to try again."))})();
+</script>
+</body></html>
