@@ -16,7 +16,16 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/home.css">
   <link rel="stylesheet" href="/dev/home-breathing/breathing.css">
-  <style>.hero { will-change: transform; position: relative; z-index: 0; } .works { position: relative; z-index: 1; }</style>
+  <style>
+  /* Version 2: the title holds in the middle of the screen while the cards pass over it */
+  .hero { will-change: transform; }
+  @media (min-width: 768px) and (prefers-reduced-motion: no-preference) {
+    .works { position: relative; }
+    .works__title, .works__title.visually-hidden { position: sticky; top: calc(50svh - 0.5em); z-index: 0; }
+    /* The cards row is the page colour, so the held title slides behind its top edge and under the images */
+    .works__cards { position: relative; z-index: 1; margin-top: 50svh; background: var(--neutral-900); }
+  }
+  </style>
   <link rel="stylesheet" href="/css/page-transition.css">
 </head>
 <body>

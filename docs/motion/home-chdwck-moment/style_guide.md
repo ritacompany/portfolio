@@ -1,31 +1,30 @@
-# Style guide: the CHDWCK moment on Home (direction B, hold then hand over)
+# Style guide: the CHDWCK moment on Home (version 2, after his correction)
 
 Kind: live (scroll driven, runs in the visitor's browser). Filmed for his review as a scroll render of a
 proposal page in site/dev/home-moment-b/, because his rule is a video first (27 Nov).
 
-His ask, 3 Dec: as you scroll down from the first screen, something happens to CHDWCK and the text above;
-CHDWCK and the work section are never on screen together; more room so it breathes. His pick of the three
-directions in reports/swipe-review-2026-12-03/TRANSITION.md: B, filmed first and shipped together with the room.
+## His words (the spec)
+- 3 Dec, first ask: "as you scroll down, I want ... something to happen with the CHDWIC or WCK and like the
+  text above"; "I don't want to be able to see the CHDWCK in the work section at all at the same time";
+  "I need more space for it to breathe".
+- 3 Dec, correction after version 1: "I've never asked you to make the two separate text sections above
+  that disappear first. I kind of imagine it like going up or something like floating out of view or like
+  disintegrating or whatever like something along that line and then I think select work should be
+  parallax and like stay in place and go behind the imagery".
 
-Reference: TRANSITION.md direction B (Swipe saves: staging the focus, one idea per screen, sticky stage),
-his own earlier stuck styles in style-lab (the hold survives, the overlap does not), motion-patterns.md
-(text fade; scrubs on sine in out).
+## Take
+- CHDWCK and the text above move as one block: it drifts up at half the speed of the page (so it reads as further away) and dissolves from its
+  foot upward as it goes, so it disintegrates out of view rather than being cut.
+- "Selected works" holds still in the middle of the screen while the work cards scroll up over it; the
+  card images pass in front of it.
 
-Take:
-- The hold: the first screen stays put while the text above leaves, so the scroll reads as "the intro
-  clears the stage", not as the page sliding away.
-- One clean horizontal edge that rises in the page colour and erases CHDWCK from its foot up. Flat, no
-  blur, no glow.
-- The text above leaves first, in reading order (the lede, then the city, then the move line), each a short
-  fade with a small lift.
-- Every bit of scroll moves something: the wipe ends just before "Selected works" rises into view.
+## Do not take
+- Text leaving on its own before CHDWCK (version 1, which he rejected).
+- A hold or a wipe edge on CHDWCK (version 1).
+- Any frame where part of CHDWCK and part of the title or cards share the screen.
+- Pixel blocks or particles (Swipe marks pixel mosaics a dated trend; particle bursts are banned in
+  motion-rules.md).
 
-Do not take:
-- Any moment where CHDWCK and the work (title or cards) share the screen. That rules out the version of B
-  where the edge reveals the title directly under the word.
-- Pixel blocks, particles, blur, scale or colour change on the word.
-- A pin that outlasts the wipe.
-
-Curves: sine in out, cubicBezier(0.37, 0, 0.63, 1), for every scrubbed value (motion-rules.md).
-Reduced motion: no hold, no fade, no wipe; the page scrolls plainly with the same room.
-Phone (under 768): untouched. The phone has its own vertical CHDWCK and no room is added there.
+Curves: sine in out, cubicBezier(0.37, 0, 0.63, 1), for every scrubbed value.
+Reduced motion: no float, no dissolve and no hold on the title; the page scrolls plainly with the same room.
+Phone (under 768): untouched.

@@ -1,19 +1,15 @@
-// Proposal, 3 Dec: the CHDWCK moment, direction B (docs/motion/home-chdwck-moment/). Desktop and tablet.
-// The hero holds while the text above leaves, then a page coloured edge rises and erases CHDWCK; the wipe
-// ends just before "Selected works" rises into view, so the word and the work never share the screen.
-// Every value is a pure function of the scroll position, so the renderer can scrub it.
+// Proposal, 3 Dec, version 2 (docs/motion/home-chdwck-moment/). Desktop and tablet.
+// CHDWCK and the text above float up as one block, faster than the page, and dissolve from the foot up,
+// gone before "Selected works" can show. The title then holds in the middle of the screen (CSS sticky)
+// while the work cards scroll over it. Every value is a pure function of the scroll position.
 (function moment() {
   const wide = matchMedia("(min-width: 768px)");
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
-  const hero = document.querySelector(".hero");
-  const word = document.querySelector(".hero__name");
-  const wordImg = document.querySelector(".hero__wordmark");
+  const block = document.querySelector(".hero");
   const title = document.querySelector(".works__title");
-  const texts = [".hero__lede", ".hero__city", ".hero__move"].map((s) => document.querySelector(s)).filter(Boolean);
-  if (!hero || !word || !title) return;
+  if (!block || !title) return;
   const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
   const range = (t, a, b) => clamp((t - a) / (b - a));
-  // Sine in out, cubicBezier(0.37, 0, 0.63, 1), as motion-rules.md sets for scrubs.
   const bez = (x1, y1, x2, y2) => (x) => {
     if (x <= 0) return 0;
     if (x >= 1) return 1;
@@ -24,40 +20,34 @@
     return c(y1, y2, clamp(t));
   };
   const ease = bez(0.37, 0, 0.63, 1);
-  const GLYPH = 1 - 0.229; // the SVG keeps 22.9 percent of its height below the letters
-  let E = 1, on = false;
+  const FLOAT = -0.5; // the block rises at half the page speed, so it drifts up and away while it dissolves across the whole room
+  let E = 1, on = false, top = 0, foot = 1, H = 1;
 
   const measure = () => {
-    // E: the scroll at which the title's top reaches the bottom of the screen.
+    const prev = block.style.transform; block.style.transform = "";
     const t = title.getBoundingClientRect().top + scrollY;
     E = Math.max(1, t - innerHeight);
+    // The content inside the hero box: from the top of the lede to the foot of the CHDWCK letters.
+    const hb = block.getBoundingClientRect(), lede = document.querySelector(".hero__intro").getBoundingClientRect();
+    const img = document.querySelector(".hero__wordmark").getBoundingClientRect();
+    H = hb.height; top = lede.top - hb.top; foot = img.top - hb.top + img.height * (1 - 0.229);
+    block.style.transform = prev;
   };
-  const reset = () => {
-    hero.style.transform = "";
-    word.style.clipPath = "";
-    texts.forEach((e) => { e.style.opacity = ""; e.style.transform = ""; });
-  };
+  const reset = () => { block.style.transform = ""; block.style.maskImage = block.style.webkitMaskImage = ""; document.documentElement.classList.remove("moment-on"); };
   const draw = () => {
     if (!on) return;
     const s = Math.max(0, scrollY), p = s / E;
-    // Hold: the hero moves with the scroll until the wipe is done, then lets go where it is.
-    const hold = Math.min(s, 0.95 * E);
-    hero.style.transform = `translateY(${hold}px)`;
-    // The text above leaves in reading order, 0 to 0.30.
-    texts.forEach((e, i) => {
-      const k = ease(range(p, i * 0.05, i * 0.05 + 0.2));
-      e.style.opacity = String(1 - k);
-      e.style.transform = `translateY(${-16 * k}px)`;
-    });
-    // The edge: from the foot of the letters to their top, 0.40 to 0.95.
-    const w = ease(range(p, 0.4, 0.95));
-    const foot = (1 - GLYPH) * 100; // percent of the image below the letters
-    const inset = foot + (100 - foot) * w;
-    wordImg.style.clipPath = `inset(0 0 ${inset.toFixed(3)}% 0)`;
+    const k = ease(range(p, 0, 0.97));
+    block.style.transform = `translate3d(0, ${(-FLOAT * s).toFixed(2)}px, 0)`;
+    // Dissolve from the foot up: a soft band sweeps from the foot of the letters to above the lede.
+    const band = 0.35 * (foot - top);
+    const edge = foot - k * (foot - top); // the band's lower edge, px from the top of the hero box: at the end it reaches the top of the lede
+    const m = `linear-gradient(to bottom, #000 ${(edge - band).toFixed(1)}px, transparent ${edge.toFixed(1)}px)`;
+    block.style.maskImage = block.style.webkitMaskImage = k >= 1 ? "linear-gradient(transparent, transparent)" : (k <= 0 ? "" : m);
   };
   const sync = () => {
     const want = wide.matches && !reduce.matches;
-    if (want !== on) { on = want; if (!on) { reset(); wordImg.style.clipPath = ""; } }
+    if (want !== on) { on = want; if (!on) reset(); else document.documentElement.classList.add("moment-on"); }
     measure(); draw();
   };
   addEventListener("scroll", draw, { passive: true });

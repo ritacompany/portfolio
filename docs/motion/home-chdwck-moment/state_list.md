@@ -1,16 +1,12 @@
-# State list: the CHDWCK moment (scroll progress, desktop and tablet)
+# State list: the CHDWCK moment, version 2 (scroll progress, desktop and tablet)
 
-Scroll s runs from 0 (the first screen) to the point where "Selected works" first shows at the bottom of
-the screen (call it E, about one screen). Positions are shares of E.
+E is the scroll at which "Selected works" first shows at the bottom of the screen (about one screen).
 
-| Position | State | What moves |
+| Position | State | From his words |
 | --- | --- | --- |
-| 0 | First screen as today: the lede, the city, the move line, CHDWCK at the foot. | nothing yet |
-| 0 to 0.30 | The hero holds still. The lede fades and lifts 16 px, then the city, then the move line, each over about 0.2. | text above |
-| 0.30 to 0.40 | Hold: CHDWCK alone on a dark screen. Short, so the scroll never sits dead. | nothing; the word holds |
-| 0.40 to 0.95 | A page coloured edge rises from the foot of the letters and erases CHDWCK upward. | the edge |
-| 0.95 to 1 | Dark screen; the word is gone; the hold lets go. | nothing on screen, about 4 percent of E |
-| 1 | "Selected works" starts to rise into view at the bottom; the page scrolls normally from here. | page |
-
-Never: any frame where a part of CHDWCK and a part of the title or the cards are both on screen.
-Reduced motion: the room with no hold, fade or wipe.
+| 0 | First screen as today: the lede, the city and move lines, CHDWCK at the foot. | "something to happen with the CHDWIC ... and like the text above" |
+| 0 to 0.97 E | The whole block (text and CHDWCK together) drifts up at half the speed of the page and dissolves from its foot upward, gone by 0.97 E. | "going up or something like floating out of view or like disintegrating" |
+| 0.97 E to E | Dark screen for a moment; nothing of CHDWCK is left. | "I don't want to be able to see the CHDWCK in the work section at all at the same time" |
+| E onward | "Selected works" rises to the middle of the screen and holds there. | "select work should be parallax and like stay in place" |
+| cards arrive | The work cards scroll up over the held title; the images pass in front of it; the title lets go when the work section ends. | "go behind the imagery" |
+| reduced motion | The room with no float, dissolve or hold. | added: motion-rules.md requires a reduced motion version |
