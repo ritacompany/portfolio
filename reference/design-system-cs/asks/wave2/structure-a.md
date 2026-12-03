@@ -21,9 +21,9 @@ The page follows the places Mondai's design system keeps what a designer would s
 ### Hero
 Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: A design system AI agents can build from.
-Statement: Designed as a way for AI agents to build Mondai's screens without guessing.
+Statement: Designed as a way for Mondai's small team to build its screens with AI agents.
 Body: Mondai is a startup that helps people from underrepresented backgrounds find their way into tech. It hasn't launched yet. Its product needs a design system of its own, so I built one from what Mondai had: a single button, a colour palette, four brand images and two typefaces. Today it has 106 components, and all but one carry a note in Figma saying what they're for.
-This year AI agents started building screens inside Figma. Teams usually write a design system for designers who already know the product. An agent doesn't know it, and it can't ask, so Mondai's system spells out what those designers pick up by eye. A script checks every change the agents make. Two features have since been built with the check running, and at handoff it found nothing left to fix in either. In a repeat test five weeks after the first, though, fresh agents rebuilding a screen from the library made no fewer mistakes than the first group had. I still review every screen.
+This year AI agents started building screens inside Figma. Teams usually write a design system for designers who already know the product. An agent doesn't know it, and it can't ask, so Mondai's system spells out what those designers pick up by eye. A script checks every change the agents make. Two features have been built with it running, and at handoff it found nothing left to fix in either. Five weeks after a first test, though, a new group of agents rebuilding a screen from the library made just as many mistakes. I still review every screen.
 Image: One screen from the October career tools sprint, built by an agent from the system, beside the four things the system started from: the button, the palette, a brand image and the two typefaces.
 
 ### Button widths
@@ -36,7 +36,7 @@ Image: The same row of buttons twice: as the agents first built it, each button 
 ### Colour names
 Eyebrow: Colour names
 Headline: A colour named Text/Placeholder sat on 213 layers across the product, and only 2 of them were placeholders.
-Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The library's own components are still catching up. A few days before the change, about a third of their colours pointed at raw shades.
+Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The components inside the library haven't all been switched over yet. Just before the change, about a third of their colours were still raw shades.
 Pressure: a reader that can't ask
 Image: The colour picker before and after: raw shades filling most of it, then named colours only, with Text/Meta shown on the times and dates it paints in a real screen.
 
@@ -50,14 +50,14 @@ Image: Two of the four preview screens at the same margin, one with 32 between t
 ### The check
 Eyebrow: The check
 Headline: When a script first checked one finished sprint's design file, it found 596 faults across 99 screens.
-Body: That sprint came before the check existed. The faults were the small kind that are easy to miss when you look at screen after screen: a colour typed in as a hex code instead of picked from the system, or a gap off the spacing steps. After that, every change an agent made had to pass the check before it went in, and the next two sprints were built that way. The agents still make these mistakes, but the check catches them before the change goes in.
+Body: That sprint came before the check existed. The faults were the small kind that are easy to miss when you look at screen after screen: a colour typed in as a hex code instead of picked from the system, or a gap off the spacing steps. After that, every change an agent made had to pass the check before it went in, and the next two sprints were built that way.
 Pressure: one person's eye
 Image: One sprint screen with the check run on it: the faults it flagged, marked on the screen, and the clean result after the agent's fix.
 
 ### A hand edit
 Eyebrow: A hand edit
 Headline: On one screen I moved the right edge of a content frame onto a grid column by hand, and that edit became a rule.
-Body: Back then the rules called the grid a guide, something you check alignment against. I'd been lining frames up to it by eye. Agents place things by their numbers, and none of them had ever lined a frame up to it. I rewrote that line so a content frame ends on the nearest column edge, and agents now find where the edges fall before they size anything.
+Body: Until then the written rules called the grid a guide, something you check alignment against. I'd been lining frames up to it by eye. Agents place frames by typing in numbers, so none of them had ever lined one up to the grid. I rewrote that line so a content frame ends on the nearest column edge, and agents now find where the edges fall before they size anything.
 Pressure: none
 Image: The content frame before and after his edit, its right edge moved onto the column, with the rule it became written beside it.
 
@@ -71,7 +71,7 @@ Image: Three screens from the career tools sprint, built by agents from the libr
 ### What's still open
 Eyebrow: What's still open
 Headline: Five weeks after a first test, fresh agents building a screen from the library alone made no fewer mistakes.
-Body: I gave three fresh agents a finished screen and the library, and counted every colour, component or gap they got wrong. The first group averaged 31 mistakes a build. Five weeks later the second came to 35, and back to 31 once I took out what a library change and a misread icon had caused. This time all three got the date block right, and all three still picked the wrong colour for the brightest text. My review hasn't got shorter either: the career tools took as many rounds as a sprint from before the check. So I still review every screen, and the next job is moving more of what I catch into the file.
+Body: I gave three fresh agents a finished screen and the library, and counted every colour, component or gap they got wrong. The first group averaged 31 mistakes a build. Five weeks later the second averaged 35, though about four a build came from a library change and a scoring script that misread an icon, not from the agents. This time all three got the date block right, and all three still picked the wrong colour for the brightest text. My review hasn't got shorter either: the career tools took as many rounds as a sprint from before the check. The next job is moving more of what I catch in review into the file.
 Pressure: one person's eye
 Image: The test screen as the reference shows it and as one fresh agent built it in November, with the date block it got right and the text colour it still missed.
 

@@ -21,7 +21,7 @@ The page follows one real screen, the shelf in Mondai's Studio, along the path e
 ### Hero
 Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: A design system that people and AI agents build from.
-Statement: Designed as a way for Mondai's designers and its AI agents to build the same screen the same way.
+Statement: Designed as a way for a small team to build Mondai's screens with AI agents and keep them looking like Mondai.
 Body: Mondai is a small startup that helps people from underrepresented backgrounds find their way into tech. It hasn't launched yet, and it needs a design system of its own. This year AI agents started building screens inside Figma, so the system had to work for them as well as for people. An agent can't stop and ask what a part is for. It builds from what the system tells it and guesses the rest, and when it guesses wrong, the screen stops looking like Mondai.
 When I started, Mondai's kit was a button, a palette, four brand images and two typefaces. I built the system from there. Agents now build sprint screens from it, in the same Figma file I design in. This page follows one of those screens, the shelf in Mondai's Studio, from an agent's first version to the developers, and ends on what still doesn't work.
 Image: The Studio shelf as it went to developers on 31 Oct, beside the first version an agent built the day before.
@@ -30,14 +30,14 @@ Image: The Studio shelf as it went to developers on 31 Oct, beside the first ver
 Eyebrow: The shelf
 Headline: An agent built the first Studio shelf in Figma, and every part on it came from my library.
 Body: Studio is where a learner keeps what they make in Mondai, like their resume, their skills and the videos they record. The shelf is its front page, with a card for each.
-Everything on the shelf had to come from the library as it was, so the agent picked each part by the note on its component saying what it was for. At the first audit, only 4 of the library's 94 components had that note. By the last count, 105 of 106 did.
-Agents don't add components on their own anymore. On an earlier redesign, one marked 41 kinds of element as new components, so now agents list what they think is missing and I decide which ones join the library.
+The agent can only use library components as they are, so it picks each one by the note that says what it's for. At the first audit, only 4 of the library's 94 components had that note. By the last count, 105 of 106 did.
+Agents don't add components on their own anymore. On an earlier redesign, one agent tagged 41 things as new components, so now agents list what they think is missing and I decide which ones join the library.
 Pressure: an agent can't ask what a part is for
 Image: The first shelf mid build in Figma, its layers panel showing only library components, with the card's library component open beside it and its note on what it's for showing.
 
 ### The check
 Eyebrow: The check
-Headline: Next, a script read the shelf and nine other screens and mostly flagged one word: Studio.
+Headline: A script read the shelf and nine other screens next, and the word it flagged most was Studio.
 Body: A sprint has more screens than I can study closely, so a script reads every frame first. It looks for things it can measure, like spacing off the scale, text with no style or two primary buttons on one screen. The shelf had none of those. It did flag Studio as a stray capital, because nobody had added the feature's name to its list.
 Ten rules have been cut from the check for being wrong too often, including one that flagged text overflow 13 times and was right once.
 Pressure: more screens than one person can study closely
@@ -46,7 +46,7 @@ Image: The check's result on the shelf, clean for spacing, text styles and butto
 ### Beside my screens
 Eyebrow: Beside my screens
 Headline: A second agent compared the shelf with my Action Hub and found its layout the weakest of ten screens.
-Body: This agent doesn't build anything. It opens each new frame next to the screen of mine it's meant to match, at the same zoom, and writes down what doesn't hold up. For the shelf, that was my Action Hub, where learners spend most of their week.
+Body: This agent doesn't build anything. It opens each new frame next to the screen of mine it's meant to match, at the same zoom, and writes down what doesn't hold up. For the shelf, that was my Action Hub, where learners spend most of their week. It read ten new screens this way and put the shelf's layout last.
 The shelf's type, mono labels and card borders matched the Action Hub. The resume card was the weak spot. Its left half had about 145 pixels of empty space, and its lines sat in a box inside another box. The agent also noticed the locked cards led nowhere and asked for a link on each, so a learner could find out how to unlock it.
 Pressure: none
 Image: The first shelf at the same zoom as my Action Hub list view, with the second agent's notes pinned to the resume card and the locked cards.
@@ -55,16 +55,15 @@ Image: The first shelf at the same zoom as my Action Hub list view, with the sec
 Eyebrow: In review
 Headline: I took every link off the shelf, including the one the second agent asked for.
 Body: Each card ended in a link. On an open card it took you to that part of Studio, and on a locked card it explained what would unlock it. The two looked the same and did different things.
-So the whole card became the button. Click Skills and you land in your skills. Each card got one line about what's inside, and a locked card can't be clicked; it just says what unlocks it.
-In the same review I flagged text being cropped at the edges of frames. I'd raised it once before. The day after, two things happened: the check got a rule for it, and in my final review the agents weren't cropping anything at all, photos included. So I asked for cropping back on photos only.
+So the whole card became the button. Click Skills and you land in your skills. Each card got one line about what's inside. A locked card can't be clicked. It just tells you what unlocks it.
+In the same review I flagged text cropped at the edges of frames, which I'd raised once before. The next day the check had a rule for it, and the agents stopped cropping photos too, so I asked for cropping back on photos only.
 Pressure: an agent takes a correction exactly as far as it's written
 Image: The shelf card before and after my review: the links gone, the whole card clickable and a line on each saying what's inside.
 
 ### At handoff
 Eyebrow: At handoff
 Headline: The shelf went to developers on 31 Oct with 41 other Studio screens, and the check found nothing on any of them.
-Body: The shelf's notes tell developers what each card opens, what a locked card says instead and that the hover covers the whole card.
-Mondai's mentor screens went to developers before the check existed. When it ran over them a week later, it found 596 problems across 99 screens, things like spacing typed in by hand and text with no style. On Studio it ran after every change, so by handoff it had nothing left to find. Next is a mobile version, about 120 screens, already under way in the library's own Figma file.
+Body: Mondai's mentor screens went to developers before the check existed. When it ran over them a week later, it found 596 problems across 99 screens, things like spacing typed in by hand and text with no style. On Studio it ran after every change, so by handoff it had nothing left to find. Next is a mobile version, about 120 screens, already under way in the library's own Figma file.
 Pressure: a product that keeps growing, with mobile ahead
 Image: The shelf on the Studio handoff board, with its notes and the hover mark covering the whole card.
 
