@@ -37,7 +37,7 @@ if (which === "live") {
   if (!html.includes(`data-figma-node="${want}"`)) fail(`live /mondai/ is not built from ${want}`);
   if (!html.includes("/css/page-transition.css")) fail("live /mondai/ has no page fade");
   if (!html.includes("/js/site-cursor.js")) fail("live /mondai/ has no site cursor");
-  if (!/data-cursor="button"[^>]*data-cursor-label="(View case study|Framework case study)"/.test(html)) fail("live Framework card has no cursor label");
+  if (!/data-cursor="button"[^>]*data-cursor-label="(View case study|Framework case study|Framework CS)"/.test(html)) fail("live Framework card has no cursor label");
   const home = execSync(`curl -sfL ${LIVE}/`).toString();
   if (!home.includes("/css/page-transition.css")) fail("live Home has no page fade");
   done("LIVE PASS");
@@ -55,7 +55,7 @@ if (which === "cursor") {
     if (!on) fail("no site cursor on the page");
     else {
       if (on.state !== "pill") fail(`over the Framework image the cursor is "${on.state}", not the button`);
-      if (on.label !== "Framework case study") fail(`button reads "${on.label}"`);
+      if (on.label !== "Framework CS") fail(`button reads "${on.label}"`);
       const icon = await page.evaluate(() => !!document.querySelector(".site-cursor__label .site-cursor__icon-arrow"));
       if (!icon) fail("no arrow after the label");
     }
