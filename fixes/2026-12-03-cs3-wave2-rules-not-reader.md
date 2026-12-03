@@ -1,6 +1,6 @@
 # Fix: CS3 wave 2 structures written to pass bans, with no reader, no tactics banks and no real voice pass
 
-Status: not verified
+Status: partly verified (C passes; A and B do not)
 
 ## Evidence
 Bad output: `reference/design-system-cs/asks/wave2/structure-a.md`, as published to the canvas on 3 Dec. "The system
@@ -61,12 +61,12 @@ Instruction lines: +0 / -0
 Net growth reason: n/a
 
 ## Verification
-Fresh run: not run yet.
-Before: as Evidence.
-After: not run.
-Check result after: not run.
-Second case: not run.
-Enforcement test: not run.
+Fresh run: 3 Dec, the reader led rewrite (plans with a tactic per section, a separate humanizer pass, three cold readers per round) and then line rewrites against the readers' flags, rounds 1 to 13, all in reference/design-system-cs/asks/wave2/reader-pass.
+Before: Structure A failed 3 of 3 cold readers (reader-pass/README.md); rounds 1 to 3 of the rewrite failed all three structures.
+After: Structure C passed 2 of 3 (rounds 6 and 9). A and B did not reach 2 of 3 in 13 rounds; their pass counts held at 0 or 1 of 3 whatever lines changed.
+Check result after: STRUCTURES OK, FROZEN OK, CS2COPY_PASS on the final copy.
+Second case: tagline test (wave2/tagline-test/RESULT.md): the "Designed as" tagline is flagged on every read; a plain tagline is flagged on 2 of 12 and lifts A to 3 of 6.
+Enforcement test: not run. The reader pass sits right at its threshold (fewer than three stiff lines), so the same text passes and fails across rounds; one round of three reads is a noisy gate.
 
 ## Report
 Unverified: everything after the diagnosis. Needs his yes on the output checks, then two or three setups run in fresh

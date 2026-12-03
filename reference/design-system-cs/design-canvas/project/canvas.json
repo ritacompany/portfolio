@@ -13,22 +13,22 @@
    "x": -1940,
    "y": 0,
    "w": 1440,
-   "h": 7340,
-   "title": "Structure \u00b7 A"
+   "h": 6560,
+   "title": "Structure · A"
   },
   "structure-b.dc.html": {
    "x": -3480,
    "y": 0,
    "w": 1440,
    "h": 6560,
-   "title": "Structure \u00b7 B"
+   "title": "Structure · B"
   },
   "structure-c.dc.html": {
    "x": -5020,
    "y": 0,
    "w": 1440,
-   "h": 6560,
-   "title": "Structure \u00b7 C"
+   "h": 5780,
+   "title": "Structure · C"
   }
  },
  "createdOnFiles": {
@@ -51,28 +51,28 @@
    "y": -160,
    "w": 1440,
    "fill": "orange",
-   "text": "A \u00b7 the system told by what each layer holds. The page follows where the system keeps its judgment: in a name, in a reason written beside a rule, in a check on the design file and in your review. It suits the core because a system written for a reader that interprets is exactly a system that has to decide what each of those layers carries, and the judgment shows in that split and in where a correction goes when one layer is not enough. The page moves from Mondai's situation to the new reader, draws the four layers once, gives each layer a part, three of them entering on the condition they answer, then shows the system at work and ends where it stops."
+   "text": "A · where his calls live, and how a correction reaches the next screen. The page follows the places Mondai's design system keeps what a designer would see by eye, so an agent that can't ask still finds it: a name, a written rule with its reason, a script that checks the file and his own review. Each section is one real moment from the build, told with its numbers, and the eyebrows name the thing (button widths, a colour name, a spacing rule, the check, a hand edit) rather than a category. The hand edit shows how one correction becomes a rule every later agent gets, and the page ends on two sprints built from the system and a repeat test that came back no better. Cold readers: did not pass (best round 1 of 3)."
   },
   "label-B": {
    "x": -3480,
    "y": -160,
    "w": 1440,
    "fill": "gray",
-   "text": "B \u00b7 the system told like your product pages, zooming in from a feature to a single rule. The page is told the way your framework page tells a product: the hero carries Mondai's situation, the foundation is drawn once and then the page zooms in, from a feature to a screen to a part to a rule, the way that page moves from the whole Growth Journey down to one Action Item. The builder, a designer or an agent, is treated as the system's user, and the system is designed around the question an agent can't ask: what is this for? It suits the core because a system made for a reader that interprets is best shown at the moments that reader meets it, and each of those moments enters on a standing condition that is still true when the section ends. After the rule comes review, where a screen built from those parts meets the checks and your eye, and from there the page ends where your pages end, on the least settled part, followed by the shared next case study card."
+   "text": "B · the system told like his framework case study, zooming in from a feature to a single rule. The page is told the way his framework case study tells a product: the hero gives Mondai's situation and the stake, one section shows where the values came from, and then the page zooms in from a feature to a screen to a part to one rule. Each step opens on a real moment or count from the records (Studio's 42 screens, a panel that missed its column, Text/Meta, the 51 parts agents flagged on one redesign) and shows what changes when an agent is the one building. After the rule comes review, where scripts and his eye meet what agents built, and the page ends where his pages end, on what is still open. Cold readers: did not pass (1 of 3 in most rounds)."
   },
   "label-C": {
    "x": -5020,
    "y": -160,
    "w": 1440,
    "fill": "gray",
-   "text": "C \u00b7 one screen walked along the path the system sets, from its first frame to developer handoff. The page draws, once, the real path a Mondai screen takes from a feature's flows to developer handoff, then walks one screen down it: the library it is built from, the check on the file, the second agent beside your screens, your review and the handoff. Each point shows what the system holds there and where your eye comes in, so the craft is seen at work and never toured. It suits the core because an AI scalable system is one where a screen comes out as Mondai whether a designer or an agent drew it, and the path is where that is made true or not. It ends where the path still leans on you and on parts not yet built."
+   "text": "C · one screen followed from the library to developer handoff. The page follows one real screen, the shelf in Mondai's Studio, along the path every Mondai screen takes: the library, a script that checks the file, a second agent, his review and the handoff to developers. Each stop gives the reader one thing to hold, a finding on the shelf, a moment from the review or a number with its starting point. It suits the core because the system exists so agents can build Mondai's screens and have each one still look like Mondai, and the path is where an agent's guesses get caught. It ends on what agents still get wrong with the library alone, and on the shelf's cards asked for again. Cold readers: passed, 2 of 3."
   },
   "s-master": {
    "x": 1520,
    "y": 0,
    "w": 460,
    "fill": "gray",
-   "text": "Master holds only what you approve. Three whole page structures sit to the left, each written as page copy, no numbers or detail yet. Pick one, or name what to take from each."
+   "text": "Master holds only what you approve. Three whole page structures sit to the left, rewritten section by section for a hiring manager reading cold. Pick one, or name what to take from each."
   }
  },
  "order": [
