@@ -29,14 +29,14 @@ Image: One screen from the October career tools sprint, built by an agent from t
 ### Button widths
 Eyebrow: Button widths
 Headline: When agents built one feature's screens in Figma, 80 of the 145 buttons came out shrunk to fit their labels.
-Body: Nothing in the file said how wide a button should be, so the agents fell back on the Figma plugin's default and shrank every frame to fit what was inside it. A designer sizes a button by eye, so nobody had ever written the widths down. I did. A standalone button is one or two grid columns wide, 104 or 232 pixels.
+Body: Nothing in the file said how wide a button should be, so the agents fell back on the Figma plugin's default and shrank every frame to fit what was inside it. A designer sizes a button by eye, so nobody had ever written the widths down. I did, and tied them to the grid, so a button on its own is now 104 or 232 pixels wide.
 Pressure: a reader that did not exist before
 Image: The same row of buttons twice: as the agents first built it, each button shrunk to its label, and as the file now has it, each button one or two columns wide on the grid.
 
 ### Colour names
 Eyebrow: Colour names
 Headline: A colour named Text/Placeholder sat on 213 layers across the product, and only 2 of them were placeholders.
-Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The components inside the library haven't all been switched over yet. Just before the change, about a third of the colours inside them were raw shades.
+Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The components inside the library haven't all been switched over yet. When I checked a few days earlier, about a third of their colours were raw shades.
 Pressure: a reader that can't ask
 Image: The colour picker before and after: raw shades filling most of it, then named colours only, with Text/Meta shown on the times and dates it paints in a real screen.
 
@@ -70,7 +70,7 @@ Image: Three screens from the career tools sprint, built by agents from the libr
 
 ### What's still open
 Eyebrow: What's still open
-Headline: Five weeks after a first test, fresh agents building a screen from the library alone made no fewer mistakes.
+Headline: Five weeks after the first test, a new group of agents building from the library alone made just as many mistakes.
 Body: I gave three fresh agents a finished screen and the library, and counted every colour, component or gap they got wrong. The first group averaged 31 mistakes a build. Five weeks later the second averaged 35, and about four of those per build weren't the agents' doing: they came from a library change and a scoring script that misread an icon. This time all three got the date block right, and all three still picked the wrong colour for the brightest text. My review hasn't got shorter either: the career tools still took five rounds, as many as a sprint before the check. The next job is moving more of what I catch in review into the file.
 Pressure: one person's eye
 Image: The test screen as the reference shows it and as one fresh agent built it in November, with the date block it got right and the text colour it still missed.

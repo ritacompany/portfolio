@@ -31,7 +31,7 @@ Image: The colour audit for three jobs (a title, an outline, a selected state), 
 
 ### Studio
 Eyebrow: Studio
-Headline: AI agents built all 42 screens of Studio, a recent Mondai feature, from the library.
+Headline: AI agents built every one of Studio's 42 screens from the library.
 Body: Studio is where a Mondai learner keeps their career work, like a resume, a cover letter or an elevator pitch. Every screen in it is made of library parts. It took four working days to go from the strategy doc to handoff, and I reviewed the screens in five rounds. Mondai's designers are already drawing a mobile version, about 120 screens, in the same Figma file as the library.
 Pressure: a product that keeps growing
 Image: Studio's 42 screens on one board in flow order, from its first screen to the handoff.
@@ -39,7 +39,7 @@ Image: Studio's 42 screens on one board in flow order, from its first screen to 
 ### The grid
 Eyebrow: The grid
 Headline: On the mentor screen for setting a student limit, a panel's right edge fell between two columns.
-Body: I lined it up by hand. No agent had ever lined anything up with the grid. The file called it a guide for checking alignment, and they took that as optional. They place frames by their numbers, and nothing told them to use the guide. So I rewrote that line to say panels end on a column edge.
+Body: I lined it up by hand. The agents' frames never lined up with the grid. The file called it a guide for checking alignment, and they took that as optional. They place frames by their numbers, and nothing told them to use the guide. So I rewrote that line to say panels end on a column edge.
 Pressure: a reader that did not exist before
 Image: The mentor screen with its 12 columns showing, the panel before and after its right edge met the column.
 
@@ -53,21 +53,21 @@ Image: The colour picker as a builder sees it, names only, with Text/Meta select
 ### Components
 Eyebrow: Components
 Headline: Agents marked 51 parts of one redesign as needing new library work, and 44 of them needed none.
-Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. I sort them by asking whether anyone clicks it, opens it or drags it, and agents ask the same thing now. Nobody does that to a quote, so it stays as text and a line. A list row does get clicked, so it's built from a library component, with hover and pressed states, from the first screen it's on. The seven that were real work came to me: six missing states on existing parts and one possible new part.
+Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. I sort them by asking whether anyone clicks it, opens it or drags it, and agents ask the same thing now. Nobody does that to a quote, so it stays as text and a line. A list row does get clicked, so it needs hover and pressed states from the first screen it's on, which means building it from a library component. The seven that were real work came to me: six missing states on existing parts and one possible new part.
 Pressure: none
 Image: The quote block as agents marked it, a new component, beside the same block taken apart into a text style and a line, with a clickable list row and its hover and pressed states next to it.
 
 ### Checks and review
 Eyebrow: Checks and review
 Headline: Scripts read every screen before I do.
-Body: They look for things like text with no style, spacing off the scale or two primary buttons on one screen. An earlier feature, built before the checks ran on every change, went to developers with 596 of those faults across its 99 screens. Studio went with none. By then the agents couldn't put a change in until the checks passed. The scripts only know what they've been told to look for, and my review didn't get lighter: Studio's last round had 21 changes, the most of its five.
+Body: They look for things like text with no style, spacing off the scale or two primary buttons on one screen. An earlier feature, built before the checks ran on every change, went to developers with 596 of those faults across its 99 screens. Studio went with none. By then the checks ran on every change before it could go in. The scripts only know what they've been told to look for, and my review didn't get lighter: Studio's last round had 21 changes, the most of its five.
 Pressure: one person's eye
 Image: One check run on a real Studio screen with the fault it names, beside the faults each feature handed off: 596 on the earlier one, none on Studio.
 
 ### What's still open
 Eyebrow: What's still open
 Headline: Five weeks later, fresh agents rebuilding one of Mondai's screens from the library alone made as many mistakes as before.
-Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, but about four of those per build traced back to a library change and a scoring script that misread an icon. Every agent in the second round got the date tile right, where none had in the first. Every agent in both rounds picked the wrong shade for the brightest text. For now, every Mondai screen still comes to me, the mobile ones included.
+Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, but about four of those per build came from a library change and a scoring script that misread an icon, not the agents. Every agent in the second round got the date tile right, where none had in the first. Every agent in both rounds picked the wrong shade for the brightest text. For now, every Mondai screen still comes to me, the mobile ones included.
 Pressure: one person's eye, and a product that keeps growing
 Image: The known screen beside one agent's build from the second round, with the date tile it got right and the text colour it missed marked.
 
