@@ -36,14 +36,14 @@ Image: The same row of buttons twice: as the agents first built it, each button 
 ### Colour names
 Eyebrow: Colour names
 Headline: A colour named Text/Placeholder sat on 213 layers across the product, and only 2 of them were placeholders.
-Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The components inside the library haven't all been switched over yet. When I checked a few days earlier, about a third of their colours were raw shades.
+Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The components inside the library haven't all been switched over yet. At that point about a third of the colours inside them were still raw shades.
 Pressure: a reader that can't ask
 Image: The colour picker before and after: raw shades filling most of it, then named colours only, with Text/Meta shown on the times and dates it paints in a real screen.
 
 ### Spacing between areas
 Eyebrow: Spacing between areas
 Headline: Two cards looked right 32 pixels apart. Bare text needed 48 before it read as its own area.
-Body: I found that by laying out four real screens at the same margin and trying the gaps on them. A card's border already separates it from its neighbour, so cards can sit closer. Text with nothing around it can't lean on a border.
+Body: I found that by laying out four real screens at the same margin and trying the gaps on them. A card's border already separates it from its neighbour, so cards can sit closer.
 Pressure: screens nobody has drawn yet
 Image: Two of the four preview screens at the same margin, one with 32 between two cards and one with 48 beside bare content, captioned with the rule and its reason.
 
@@ -64,14 +64,14 @@ Image: The content frame before and after his edit, its right edge moved onto th
 ### Two sprints
 Eyebrow: Two sprints
 Headline: AI agents built all 42 screens of Mondai's career tools from the library, and I reviewed them in five rounds.
-Body: The career tools came after a mentor events feature of 69 screens, and the check ran on both. A mobile version of about 120 screens is under way now in the same Figma file as the library.
+Body: Before them, agents built 69 screens for mentor events the same way, with the check running. Mobile is next, about 120 screens, already under way.
 Pressure: a product that keeps growing
 Image: Three screens from the career tools sprint, built by agents from the library, each with the check's clean result beside it.
 
 ### What's still open
 Eyebrow: What's still open
 Headline: Five weeks after the first test, a new group of agents building from the library alone made just as many mistakes.
-Body: I gave three fresh agents a finished screen and the library, and counted every colour, component or gap they got wrong. The first group averaged 31 mistakes a build. Five weeks later the second averaged 35, and about four of those per build weren't the agents' doing: they came from a library change and a scoring script that misread an icon. This time all three got the date block right, and all three still picked the wrong colour for the brightest text. My review hasn't got shorter either: the career tools still took five rounds, as many as a sprint before the check. The next job is moving more of what I catch in review into the file.
+Body: I gave three fresh agents a finished screen and the library, and counted every colour, component or gap they got wrong. The first group averaged 31 mistakes a build. Five weeks later the second averaged 35, though about four of those per build weren't the agents' fault. This time all three got the date block right, and all three still picked the wrong colour for the brightest text. My review hasn't got shorter either: the career tools still took five rounds, as many as a sprint before the check. The next job is moving more of what I catch in review into the file.
 Pressure: one person's eye
 Image: The test screen as the reference shows it and as one fresh agent built it in November, with the date block it got right and the text colour it still missed.
 

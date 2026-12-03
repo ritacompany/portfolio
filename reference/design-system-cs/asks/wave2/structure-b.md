@@ -53,7 +53,7 @@ Image: The colour picker as a builder sees it, names only, with Text/Meta select
 ### Components
 Eyebrow: Components
 Headline: Agents marked 51 parts of one redesign as needing new library work, and 44 of them needed none.
-Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. I sort them by asking whether anyone clicks it, opens it or drags it, and agents ask the same thing now. Nobody does that to a quote, so it stays as text and a line. A list row does get clicked, so it needs hover and pressed states from the first screen it's on, which means building it from a library component. The seven that were real work came to me: six missing states on existing parts and one possible new part.
+Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. Nobody clicks, opens or drags a quote, so it stays as text and a line. A list row gets clicked, so it needs hover and pressed states, and that means a library component. Agents now ask that same question of every part. That left seven real jobs for me: six missing states on parts we had, and one part that might be new.
 Pressure: none
 Image: The quote block as agents marked it, a new component, beside the same block taken apart into a text style and a line, with a clickable list row and its hover and pressed states next to it.
 
@@ -67,7 +67,7 @@ Image: One check run on a real Studio screen with the fault it names, beside the
 ### What's still open
 Eyebrow: What's still open
 Headline: Five weeks later, fresh agents rebuilding one of Mondai's screens from the library alone made as many mistakes as before.
-Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, but about four of those per build came from a library change and a scoring script that misread an icon, not the agents. Every agent in the second round got the date tile right, where none had in the first. Every agent in both rounds picked the wrong shade for the brightest text. For now, every Mondai screen still comes to me, the mobile ones included.
+Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, though about four of those per build weren't the agents' fault. Every agent in the second round got the date tile right, where none had in the first. Every agent in both rounds picked the wrong shade for the brightest text. For now, every Mondai screen still comes to me, the mobile ones included.
 Pressure: one person's eye, and a product that keeps growing
 Image: The known screen beside one agent's build from the second round, with the date tile it got right and the text colour it missed marked.
 
