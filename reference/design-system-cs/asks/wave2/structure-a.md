@@ -23,20 +23,20 @@ Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: A design system AI agents can build from.
 Statement: Designed as a way for Mondai's small team to build its screens with AI agents.
 Body: Mondai is a startup that helps people from underrepresented backgrounds find their way into tech. It hasn't launched yet. Its product needs a design system of its own, so I built one from what Mondai had: a single button, a colour palette, four brand images and two typefaces. Today it has 106 components, and all but one carry a note in Figma saying what they're for.
-This year AI agents started building screens inside Figma. Teams usually write a design system for designers who already know the product. An agent doesn't know it, and it can't ask, so Mondai's system spells out what those designers pick up by eye. A script checks every change the agents make. Two features have been built with it running, and at handoff it found nothing left to fix in either. Five weeks after a first test, though, a new group of agents rebuilding a screen from the library made just as many mistakes. I still review every screen.
+This year AI agents started building screens inside Figma. Teams usually write a design system for designers who already know the product. An agent doesn't know it, and it can't ask, so Mondai's system spells out what those designers pick up by eye. A script checks every change the agents make. Since then the agents have built two features with the script checking as they go, and neither reached handoff with a fault it could find. But when I tested fresh agents a second time, five weeks after the first, they made just as many mistakes rebuilding a screen from the library. I still review every screen.
 Image: One screen from the October career tools sprint, built by an agent from the system, beside the four things the system started from: the button, the palette, a brand image and the two typefaces.
 
 ### Button widths
 Eyebrow: Button widths
 Headline: When agents built one feature's screens in Figma, 80 of the 145 buttons came out shrunk to fit their labels.
-Body: Nothing in the file said how wide a button should be, so the agents fell back on the Figma plugin's default and shrank every frame to fit what was inside it. A designer sizes a button by eye, so nobody had ever written the widths down. I did: a button on its own is one or two grid columns, 104 or 232 pixels.
+Body: Nothing in the file said how wide a button should be, so the agents fell back on the Figma plugin's default and shrank every frame to fit what was inside it. A designer sizes a button by eye, so nobody had ever written the widths down. I did. A standalone button is one or two grid columns wide, 104 or 232 pixels.
 Pressure: a reader that did not exist before
 Image: The same row of buttons twice: as the agents first built it, each button shrunk to its label, and as the file now has it, each button one or two columns wide on the grid.
 
 ### Colour names
 Eyebrow: Colour names
 Headline: A colour named Text/Placeholder sat on 213 layers across the product, and only 2 of them were placeholders.
-Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The components inside the library haven't all been switched over yet. Just before the change, about a third of their colours were still raw shades.
+Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The components inside the library haven't all been switched over yet. Just before the change, about a third of the colours inside them were raw shades.
 Pressure: a reader that can't ask
 Image: The colour picker before and after: raw shades filling most of it, then named colours only, with Text/Meta shown on the times and dates it paints in a real screen.
 
@@ -64,14 +64,14 @@ Image: The content frame before and after his edit, its right edge moved onto th
 ### Two sprints
 Eyebrow: Two sprints
 Headline: AI agents built all 42 screens of a set of career tools from the library, and I reviewed them in five rounds.
-Body: It was the second feature built from the system that autumn. The first, for mentor events, had 69 screens. A mobile version of about 120 screens is under way now in the library's own Figma file.
+Body: Mentor events came first with 69 screens. Both features were built with the check running. A mobile version of about 120 screens is under way now in the same Figma file as the library.
 Pressure: a product that keeps growing
 Image: Three screens from the career tools sprint, built by agents from the library, each with the check's clean result beside it.
 
 ### What's still open
 Eyebrow: What's still open
 Headline: Five weeks after a first test, fresh agents building a screen from the library alone made no fewer mistakes.
-Body: I gave three fresh agents a finished screen and the library, and counted every colour, component or gap they got wrong. The first group averaged 31 mistakes a build. Five weeks later the second averaged 35, though about four a build came from a library change and a scoring script that misread an icon, not from the agents. This time all three got the date block right, and all three still picked the wrong colour for the brightest text. My review hasn't got shorter either: the career tools took as many rounds as a sprint from before the check. The next job is moving more of what I catch in review into the file.
+Body: I gave three fresh agents a finished screen and the library, and counted every colour, component or gap they got wrong. The first group averaged 31 mistakes a build. Five weeks later the second averaged 35, and about four of those per build weren't the agents' doing: they came from a library change and a scoring script that misread an icon. This time all three got the date block right, and all three still picked the wrong colour for the brightest text. My review hasn't got shorter either: the career tools still took five rounds, as many as a sprint before the check. The next job is moving more of what I catch in review into the file.
 Pressure: one person's eye
 Image: The test screen as the reference shows it and as one fresh agent built it in November, with the date block it got right and the text colour it still missed.
 

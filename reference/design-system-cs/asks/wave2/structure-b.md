@@ -17,7 +17,7 @@ The page is told the way his framework case study tells a product: the hero give
 ### Hero
 Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: Design systems and building with AI.
-Statement: Designed as a way for a small team and its AI agents to share one Figma library.
+Statement: Designed as a way for AI agents to build Mondai's screens without guessing what anything is for.
 Body: Mondai is a startup that hasn't launched, and five design sprints have already produced about 300 screens. It needed a design system of its own. AI agents could now build screens straight into Figma, so I built one they could work from. When an agent builds in the file, there's nobody to ask. If the file doesn't say what a grey is for, the agent guesses.
 When I started, Mondai had a button, a palette, four brand images and two typefaces. I built the system from there and wrote into the file what an agent can't work out by looking, like what each colour is for and where a panel should end. Agents have since built whole features from it, though it isn't finished: when I had fresh agents rebuild a screen from the library alone, they made about as many mistakes the second time as the first.
 Image: A Studio screen an agent built in Figma, with the colour names and component descriptions it used labelled beside it.
@@ -32,14 +32,14 @@ Image: The colour audit for three jobs (a title, an outline, a selected state), 
 ### Studio
 Eyebrow: Studio
 Headline: AI agents built all 42 screens of Studio, a recent Mondai feature, from the library.
-Body: Studio is where a Mondai learner keeps their career work, like a resume, a cover letter or an elevator pitch. Every screen in it is made of library parts. The sprint took four working days from strategy to handoff, and I reviewed the screens in five rounds. Mondai's designers are already drawing a mobile version, about 120 screens, in the same Figma file as the library.
+Body: Studio is where a Mondai learner keeps their career work, like a resume, a cover letter or an elevator pitch. Every screen in it is made of library parts. It took four working days to go from the strategy doc to handoff, and I reviewed the screens in five rounds. Mondai's designers are already drawing a mobile version, about 120 screens, in the same Figma file as the library.
 Pressure: a product that keeps growing
 Image: Studio's 42 screens on one board in flow order, from its first screen to the handoff.
 
 ### The grid
 Eyebrow: The grid
 Headline: On the mentor screen for setting a student limit, a panel's right edge fell between two columns.
-Body: I lined it up by hand. Agents had never lined anything up with the grid, because the file only called it a guide for checking alignment, and they read that as optional. They place frames by their numbers, and nothing told them to use the guide. So I rewrote that line: a panel ends on the nearest of the 12 column edges.
+Body: I lined it up by hand. No agent had ever lined anything up with the grid. The file called it a guide for checking alignment, and they took that as optional. They place frames by their numbers, and nothing told them to use the guide. So I rewrote that line to say panels end on a column edge.
 Pressure: a reader that did not exist before
 Image: The mentor screen with its 12 columns showing, the panel before and after its right edge met the column.
 
@@ -53,21 +53,21 @@ Image: The colour picker as a builder sees it, names only, with Text/Meta select
 ### Components
 Eyebrow: Components
 Headline: Agents marked 51 parts of one redesign as needing new library work, and 44 of them needed none.
-Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. My test is whether anyone clicks it, opens it or drags it. Nobody does that to a quote, so it stays as text and a line. A list row does get clicked, so it's built from a library component, with hover and pressed states, from the first screen it's on. Agents ask the same question now, because it's in the file. The seven that were real work came to me: six missing states on existing parts and one possible new part.
+Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. My test, now written into the file for agents too, is whether anyone clicks it, opens it or drags it. Nobody does that to a quote, so it stays as text and a line. A list row does get clicked, so it's built from a library component, with hover and pressed states, from the first screen it's on. The seven that were real work came to me: six missing states on existing parts and one possible new part.
 Pressure: none
 Image: The quote block as agents marked it, a new component, beside the same block taken apart into a text style and a line, with a clickable list row and its hover and pressed states next to it.
 
 ### Checks and review
 Eyebrow: Checks and review
 Headline: Scripts read every screen before I do.
-Body: They look for things like text with no style, spacing off the scale or two primary buttons on one screen. An earlier feature, built before the checks ran on every change, went to developers with 596 of those faults across its 99 screens. Studio went with none. By then every change an agent made had to pass the checks before it went in. That zero only counts what the scripts know to look for, and my review didn't get lighter: Studio's last round had 21 changes, the most of its five.
+Body: They look for things like text with no style, spacing off the scale or two primary buttons on one screen. An earlier feature, built before the checks ran on every change, went to developers with 596 of those faults across its 99 screens. Studio went with none. By then every change an agent made had to pass the checks before it went in. The scripts only know what they've been told to look for, and my review didn't get lighter: Studio's last round had 21 changes, the most of its five.
 Pressure: one person's eye
 Image: One check run on a real Studio screen with the fault it names, beside the faults each feature handed off: 596 on the earlier one, none on Studio.
 
 ### What's still open
 Eyebrow: What's still open
 Headline: Five weeks later, fresh agents rebuilding one of Mondai's screens from the library alone made as many mistakes as before.
-Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, though about four a build came from a library change and a scoring script that misread an icon, not from the agents. Every agent in the second round got the date tile right, where none had in the first. Every agent in both rounds missed the brightest text colour. Some of the library's own components still point at raw shades instead of colour names, and using the library outside Figma is still early. For now, every Mondai screen still comes to me, the mobile ones included.
+Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, though about four a build came from a library change and a scoring script that misread an icon, not from the agents. Every agent in the second round got the date tile right, where none had in the first. Every agent in both rounds picked the wrong shade for the brightest text. Inside the library, some components still use raw shades rather than named colours. For now, every Mondai screen still comes to me, the mobile ones included.
 Pressure: one person's eye, and a product that keeps growing
 Image: The known screen beside one agent's build from the second round, with the date tile it got right and the text colour it missed marked.
 
