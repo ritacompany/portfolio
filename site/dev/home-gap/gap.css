@@ -1,0 +1,18 @@
+/* Proposal, 3 Dec: a plain gap, no motion. His words: you shouldn't see Selected works until the white
+   CHDWCK has reached the top of the screen. So the title's top sits exactly one screen below CHDWCK's top:
+   it peeks in at the bottom of the screen at the moment CHDWCK's top meets the top of the screen.
+   CHDWCK's top is a fixed 310.49 px above the hero's foot from 1200 up (both follow --hero-lift in
+   home.css), and one wordmark height (293/1440 of the width) above it from 768 to 1199. The title is the
+   centred Heading/64 from his earlier desktop master; the phone keeps its own. */
+@media (min-width: 768px) {
+  .works__title, .works__title.visually-hidden {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0;
+    font: var(--heading-64); letter-spacing: var(--heading-64-track); color: var(--neutral-050);
+    text-align: center; white-space: nowrap; text-box: trim-both cap alphabetic;
+    padding-inline-start: 0.04em; /* the last letter carries -0.04em of tracking; this centres the word optically */
+  }
+  .works__cards { margin-top: 96px; }
+  /* +17 and +19.5: the title line box sits that far above its letters (measured at five sizes, constant) */
+  .works { padding-top: calc(100svh - 100vw * 293 / 1440 + 17px); }
+}
+@media (min-width: 1200px) { .works { padding-top: calc(100svh - 310.49px + 19.3px); } }
