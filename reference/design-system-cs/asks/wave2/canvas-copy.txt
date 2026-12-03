@@ -1,0 +1,81 @@
+Design System CS
+Role: Founding designer. Affiliate: Mondai. Focus: An AI scalable design system.
+Designed as a system that AI agents can read and build Mondai's screens from.
+Mondai is a startup that hasn't launched, and a product like it is expected to have a design system of its own, so it built one with the resources it has. The agents that build from the system interpret what they find and can't ask what was meant. AI scalable means Mondai's design can grow as AI gets better at reading it, without the product's quality resting on who or what drew a screen.
+I started from a button, a palette, four brand images and two typefaces. The system I built from them keeps its judgment in four places: its names, the reasons written beside its rules, checks on the design file and my review. This case study shows what each one holds and what the system already does for a small team. It is still being built.
+A new reader
+AI can now build inside a design file, but the ways of handing it a design system were made for one kept in code.
+Mondai's system lives in Figma, where its designers work. A file like that is written for people who already know the product. They see a shade and know what it's for, or a gap and know why it's that size. An agent building a screen reads the same file without any of that, and it fills whatever the file leaves unsaid with a guess. There was room for the work and AI could now do it, so this was the time to write the system for that reader.
+Where judgment lives
+The system gives each kind of judgment to the layer that can hold it: a name, a written reason, a check or my review.
+Some judgment has to be there at the moment something is picked, so it goes in a name. Some needs interpreting, so it sits in a written reason beside the rule. Whatever has to hold on every screen goes in a check that runs on the file, and what only judgment can settle comes to me. None of them is the system on its own. The judgment is in how the work is split between them and in where a correction goes when one layer isn't enough.
+What a name carries
+Colours are named for the job they do and offered only as those jobs, since whoever picks one can't ask what a shade is for.
+A designer or an agent building a screen reaches for a selected state or a title, and the colour pickers show nothing else. Each component carries a plain line saying what it is for. A name is also kept from promising more than it can hold: spacing sits on one ladder named by its value, and a written guide says which step suits which job, so the name stays true when a job changes. The reader still can't ask, so the name is all it has at the moment it chooses.
+What a reason carries
+Every rule keeps its reason beside it, because a reader that interprets will meet screens the rule never pictured.
+Each rule is written in one place with what it protects and who approved it. That lets some rules stay defaults instead of laws. Buttons in a dialog usually fill the width, and a popover whose content calls for something else keeps its own rule. Without the reason, an agent can only follow a rule or break it; with it, the agent can tell which case it's in. The reasons describe the design rather than one tool's format, since the ways of handing a system to AI changed more than once during the year the system was built, and they will change again.
+What a check holds
+More screens arrive than one person can study closely, so whatever has to hold on every screen is checked on the file.
+A written rule is advice an agent can miss, and an agent places things by numbers rather than by eye. So the parts of the standard a script can measure, like spacing off the ladder, text with no style or two primary buttons on one screen, are checked on the real file, and a change to the file isn't finished until its check is clean. A check's pass counts only once it has caught mistakes planted on purpose. Every screen still comes to me, with what a script can measure already settled.
+What comes to me
+I set the standard every screen has to meet, and what only judgment can settle still comes to me.
+Every build ends in my review, and the rules agents follow change only with my approval. When I correct something, the correction moves to the layer that can hold it from then on: a clearer name for what a colour paints, a reason added to a rule, a check a script can run or a line kept for judgment. A correction left in a review comment fixes one screen, while one moved into a layer reaches every screen built after it. My review is the last layer, and the others exist so it gets spent on what they can't settle.
+In the sprints
+Mondai designs one feature after another, and agents build each feature's screens from the same system the team uses.
+The system's rules were settled on real screens while features were being designed, from strategy through to developer handoff. Agents build those screens from the same parts and rules, and after my review they reach handoff already following the system. The product keeps growing, with a mobile version ahead, and the system is how its design grows with it using the resources Mondai has.
+What's still open
+In the agent test, mistakes didn't drop, so for now the checks and my review carry what the library can't yet carry alone.
+When the agent test was run a second time, fresh agents given only the library made about as many mistakes as on the first run, while screens from the later sprints, built with the checks and my review, reached handoff with none of the check's faults of their own. The library's own components aren't yet fully wired to the system, and its reach past the design file, into something other tools can read, is still being built. The tools keep changing, so the split between layers is meant to move. As AI gets better at interpreting, more of what comes to me today can be held by a reason, and the quality of a screen can rest less on who or what drew it.
+Design System CS
+Role: Founding designer. Affiliate: Mondai. Focus: An AI scalable design system.
+Designed as one system for the designers and AI agents who build Mondai's screens.
+Mondai is a startup that hasn't launched, and a product like it is expected to have a design system of its own. It built one with the resources it has, at a time when there was room for the work and AI could build inside a design file. An agent building from a file written for designers fills the gaps with a guess.
+When I started on the system, Mondai had a button, a palette, four brand images and two typefaces. I built the system from them with the builder as its user, whether that's a designer or an agent. I made it AI scalable: Mondai's design can grow as AI's ability grows, and the quality of a screen doesn't rest on who or what drew it. It's still being built, so this case study shows how it's made and what it already does for a small team, along with what it doesn't do yet.
+The foundation
+Designers and agents build Mondai's screens from the same design file, so every part of it says what it's for.
+What a designer would just know is written where an agent can read it. Colours are roles named for the job they do, components carry a line saying what they're for, spacing sits on one ladder with a guide to its steps and every rule keeps its reason beside it. Checks run on the file, and every build ends in my review.
+A feature
+Mondai grows one feature at a time, with a mobile version ahead, and every feature's screens are built from the system.
+Each feature runs as a sprint, from strategy to developer handoff, and the system's rules were settled on real screens while those sprints ran. Agents build a feature's screens from it, and after my review they reach handoff already following it. Every new feature brings screens the system hasn't held before, and the mobile version will bring many more.
+A screen
+An agent building a Mondai screen reads the file the way a new designer would, except it can't ask what anything means.
+I designed the system around the question an agent can't ask: what is this for? A file written for designers leaves that unsaid, because they already know the product. An agent fills the gaps with a guess, and it places things by numbers rather than by eye, so a grid kept only as a guide never gets used. In Mondai's system the grid is a rule, and a content frame's edge lands on a column. The agent still can't ask, so the answer has to be in the file before it starts.
+A part
+What a builder can pick are jobs, like a title colour or a selected state, so the right choice is also the easy one.
+The colour pickers show roles only, each named for what it paints, and the raw values stay out of sight. Each component carries a line saying what it's for, so a part gets chosen by its purpose and not by how it looks. Spacing works the other way. It sits on one ladder named by value, the job decides the step and a written guide says which step suits which job.
+A rule
+The ways of handing a system to AI kept changing, so each rule describes the design itself and keeps its reason beside it.
+A rule written for one tool's format dates with the tool. So each rule says what it decides, why and who approved it, all in one place. The reason also lets a rule stay a default. Buttons in a dialog usually fill the width, and a popover whose content calls for something else keeps its own rule. Given only the rule, an agent can follow it or break it, and the reason gives it something to judge by. The tools are still changing, which is why no rule is written for one of them.
+Review
+Agents build more than one person can study closely, so what a script can test is checked before a screen reaches me.
+Checks run on the real design file for faults a script can find, like text with no style, spacing off the ladder or two primary buttons on one screen. A change to the file isn't finished until its check is clean, and a check's pass counts only once it has caught mistakes planted on purpose. What only judgment can settle still comes to me. When I correct something, the correction goes where it can hold from then on: a clearer name, a reason added to a rule, a new check or a line kept for review. Every screen still ends with me.
+What's still open
+The least settled part is what the library teaches an agent on its own, since fresh agents still make about as many mistakes.
+Agents given only the library made about as many mistakes when the test ran again as they did before, so for now the checks and my review do work the library can't yet do alone. Some of its own components aren't fully wired to the roles, and its reach past the design file, into something other tools can read, is still being built. As agents get better at interpreting, more of what comes to me today can sit in the system itself. Mondai's design can then grow with them, and the quality of a screen doesn't have to rest on who or what drew it.
+Design System CS
+Role: Founding designer. Affiliate: Mondai. Focus: An AI scalable design system, from build to handoff.
+Designed as one system that designers and AI agents follow to build Mondai's screens, from the first frame to handoff.
+Mondai is a startup that hasn't launched, and a product like it is expected to have a design system of its own, so it built one with the resources it has. It was the time to do it: there was room for the work, and AI could now build inside a design file. So a Mondai screen can be drawn by a designer or by an agent, and it has to look like Mondai either way.
+I started from a button, a palette, four brand images and two typefaces. This case study follows one screen down the path the system sets, from its first frame to developer handoff, and shows what the system holds at each point and where my review comes in. It ends on what the system already does for a small team and what is still being built.
+One path
+Mondai keeps adding features, and every new screen takes the same path from a feature's flows to developer handoff.
+Each feature runs from strategy and flows to screens built in Figma, then to a handoff for developers. The system sets what happens in between, and agents build in the same file I edit in, from the same parts. The features keep arriving and each one's screens take this path, so it is drawn once here and then walked one screen at a time.
+From the library
+Designers and agents pick from one library, and since an agent can't ask what a part is for, every part says so.
+Colours are named for the job they do, so a builder reaches for a selected state rather than a shade. Each component carries a line saying what it is for, each rule keeps its reason beside it, so a builder can tell a default from a law, and spacing sits on one ladder, because an agent places things by numbers rather than by eye. Nothing is detached from the library, and the nearest shipped Mondai screen is read before drawing, so the result reads as Mondai. The agent still can't ask, and whatever the file leaves unsaid, it fills with a guess.
+On the file
+No frame is finished while the file shows a fault a script finds, since more screens arrive than one person can study closely.
+A check runs on the real design file for what a script can measure, and a change to a frame ends only when that check comes back clean. A check's pass counts only once it has caught mistakes planted on purpose. There are still more screens than one reviewer can study closely, which is why the check runs before anyone looks.
+Beside my screens
+Before a screen comes to me, the path sets it beside the shipped Mondai screen it should match.
+A second agent reads the new frame next to that screen at the same zoom, and a frame that doesn't look like the product beside it counts as a fault. It reads without editing and fails a screen only for a few kinds of fault. The path is set so that anything real it finds is fixed before the screen reaches me.
+In review
+Every screen still ends in my review, and each correction I make moves to whatever can hold it for the screens after.
+I review in Figma, talking a screen through, selecting parts and editing them myself. Every correction is kept and replayed, so a later change to how the work runs can't quietly undo it, and the rules agents follow change only with my approval. My eye is still the last point on the path, and the points before it are there so it goes to what they can't settle.
+At handoff
+Screens reach developers already following the system, and the next feature, with mobile ahead, starts down the same path.
+Before handoff, every screen is checked against its flows and my reviews, and it goes to developers with its marks and notes beside it. In the latest sprints, the check on the design file found nothing of the agents' own left to pass on. The product keeps growing one feature at a time, and the path is how Mondai's design grows with it on the resources it has.
+Still being built
+Given the library alone, a fresh agent makes about as many mistakes, so for now the whole path holds the standard.
+When the test was run again, fresh agents given only the library made about as many mistakes, while screens from the latest sprints, built with the check and my review, reached handoff with none of the check's faults of their own. Some components aren't fully wired yet, and the reach past the design file is still being built. The ways of handing a system to AI keep changing, so the reasons sit beside the rules and not in one tool's format. As AI gets better at reading a design, more of what reaches me can be held earlier, and a screen's quality can rest less on who or what drew it.
