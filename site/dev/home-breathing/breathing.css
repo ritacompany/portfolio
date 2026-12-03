@@ -1,0 +1,16 @@
+/* Proposal, 3 Dec: room between CHDWCK and the work, and a centred "Selected works" title.
+   His ask: CHDWCK and the work section are never on screen together. The work section starts right
+   under the hero, so a full screen of space above the title (100svh, the small viewport so a phone
+   browser's bars never shrink it) keeps the title below the fold until the wordmark has left the top.
+   The title is Heading/64, centred: the style of his earlier desktop master (6109:21845 history), the
+   phone keeps its Heading/40 title. This screen of space is also where the CHDWCK scroll moment will go. */
+@media (min-width: 768px) {
+  .works { padding-top: calc(100svh + 24px); }
+  .works__title, .works__title.visually-hidden {
+    position: static; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0;
+    font: var(--heading-64); letter-spacing: var(--heading-64-track); color: var(--neutral-050);
+    text-align: center; white-space: nowrap; text-box: trim-both cap alphabetic;
+    padding-inline-start: 0.04em; /* the last letter carries -0.04em of tracking; this puts the word optically on the centre */
+  }
+  .works__cards { margin-top: 96px; }
+}
