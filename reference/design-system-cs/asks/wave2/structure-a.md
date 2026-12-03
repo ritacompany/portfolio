@@ -1,93 +1,86 @@
-# Structure A: the system told by what each layer holds
+# Structure A: where his calls live, and how a correction reaches the next screen
 
 ## The idea of this structure
 
-The page follows where the system keeps its judgment: in a name, in a reason written beside a rule, in a check on the design file and in his review. It suits the core because a system written for a reader that interprets is exactly a system that has to decide what each of those layers carries, and the judgment shows in that split and in where a correction goes when one layer is not enough. The page moves from Mondai's situation to the new reader, draws the four layers once, gives each layer a part, three of them entering on the condition they answer, then shows the system at work and ends where it stops.
+The page follows the places Mondai's design system keeps what a designer would see by eye, so an agent that can't ask still finds it: a name, a written rule with its reason, a script that checks the file and his own review. Each section is one real moment from the build, told with its numbers, and the eyebrows name the thing (button widths, a colour name, a spacing rule, the check, a hand edit) rather than a category. The hand edit shows how one correction becomes a rule every later agent gets, and the page ends on two sprints built from the system and a repeat test that came back no better.
 
 ## Built from
 
-- **Vercel, design.md (REFERENCES, shorter entries):** the system split into what each layer holds (a stylesheet, a written file, checks). This is the spine.
-- **Nayara Marques (REFERENCES):** contracts and rules as one chapter and checks as another, the opening scenario as a lack in the world and a closing chapter on what the case does not cover.
-- **Salesforce, Coding agents and product design (NEW-REFERENCES 3):** judgment for the hard calls and linters for the rest, and teaching agents to find the why. Used for the reason and check parts.
-- **Coinbase (NEW-REFERENCES 6):** opening on who the system's reader now is. Used for "A new reader".
-- **Xinran Ma with Yan (NEW-REFERENCES 9):** one rule written down and then checked, as the small loop that carries the mechanism. Used for where a correction goes in "What comes to me".
+- **Vercel, design.md (REFERENCES, shorter entries):** a system split into what each part holds. This is the spine, carried by the bodies instead of the eyebrows.
+- **Nayara Marques (REFERENCES):** rules in one chapter and checks in another, and a closing chapter on what the case does not cover.
+- **Salesforce, Coding agents and product design (NEW-REFERENCES 3):** linters for what can be measured and agents taught to find the why. Used for "Spacing between areas" and "The check".
+- **Xinran Ma with Yan (NEW-REFERENCES 9):** one rule written down and then checked, as the small loop that carries the mechanism. Used for "A hand edit".
 - **CleverX (REFERENCES):** captions that are rules, and an ending on what was never measured.
-- **Wise (REFERENCES):** one screen that shows the system hold. Used for the image in "In the sprints".
-- **His page patterns (HIS-PATTERN):** the hero shape (title, three field meta row, a "Designed as" line, two paragraphs carrying the situation and where he came in); the Competitive analysis section as outside context before any of his work ("A new reader"); "The foundation we built on" as the vocabulary drawn once with one diagram ("Where judgment lives"); the Action Item section as the model for designing for an AI reader with restraint ("What a reason carries"); headlines as full sentences with the condition in the opening line; "What's still open" as the ending.
-- **FRAMING Examples, "Where judgment lives on strong pages":** item 1 (rules with a consequence), item 2 (how the parts relate, the spine), item 3 (restraint: a name kept from saying too much, rules kept as defaults), item 4 (knowing where it stops).
+- **His page patterns (HIS-PATTERN):** the hero shape (title, three field meta row, a "Designed as" line, a body with the situation and where he came in); plain eyebrows naming the thing, as Haven's do; headlines as one full sentence that introduces the section; "What's still open" as the ending.
+- **His shipped pages as the voice bar:** the framework page and Haven (short "I" sentences on his calls, the product in the present tense, one concrete moment per section).
+- **Cold reader reports, round 2 (reader-pass/a-round2-run1 to run3):** every flagged line rewritten or cut; taxonomy eyebrows replaced; the four places no longer announced; the ending cut to one test, one detail and one admission.
+- **Tactics, one per section (plan-a.md):** cs-t06, cs-t18, cs-t11, cs-t02, cs-t03, re-t30, cs-t33, cs-t28.
 
 ## The page
 
 ### Hero
 Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: An AI scalable design system.
-Statement: Designed as a system that AI agents can read and build Mondai's screens from.
-Body: Mondai is a startup that hasn't launched, and a product like it is expected to have a design system of its own, so it built one with the resources it has. The agents that build from the system interpret what they find and can't ask what was meant. AI scalable means Mondai's design can grow as AI gets better at reading it, without the product's quality resting on who or what drew a screen.
-I started from a button, a palette, four brand images and two typefaces. The system I built from them keeps its judgment in four places: its names, the reasons written beside its rules, checks on the design file and my review. This case study shows what each one holds and what the system already does for a small team. It is still being built.
-Image: One finished Mondai screen with its four layers made visible on it: the job name on a colour, the written use on a component, a check passing on the file and one of his review comments.
+Statement: Designed as a way for AI agents to build Mondai's screens from the same parts and rules its designers use.
+Body: Mondai is a startup that helps people from underrepresented backgrounds find their way into tech. It hasn't launched yet. Its product needs a design system of its own, so I built one from what Mondai had: a single button, a colour palette, four brand images and two typefaces. Today it has 106 components, and 105 of them say in Figma what they're for.
+This year AI agents started building screens inside Figma. Teams usually write a design system for designers who already know the product. An agent doesn't know it, and it can't ask, so I set Mondai's up to spell out what those designers pick up by eye. A script checks every change the agents make. When the two features they built with the check running reached handoff, it found none of their faults left in the screens. In a repeat test five weeks after the first, though, fresh agents rebuilding a screen from the library made no fewer mistakes than the first group had. I still review every screen.
+Image: One screen from the October career tools sprint, built by an agent from the system, beside the four things the system started from: the button, the palette, a brand image and the two typefaces.
 
-### A new reader
-Eyebrow: A new reader
-Headline: AI can now build inside a design file, but the ways of handing it a design system were made for one kept in code.
-Body: Mondai's system lives in Figma, where its designers work. A file like that is written for people who already know the product. They see a shade and know what it's for, or a gap and know why it's that size. An agent building a screen reads the same file without any of that, and it fills whatever the file leaves unsaid with a guess. There was room for the work and AI could now do it, so this was the time to write the system for that reader.
+### Button widths
+Eyebrow: Button widths
+Headline: When agents built one feature's screens in Figma, 80 of the 145 buttons came out shrunk to fit their labels.
+Body: Nothing in the file said how wide a button should be, so the agents fell back on the Figma plugin's default and shrank every frame to fit what was inside it. A designer sizes a button by eye, which is why nobody had written it down. So I wrote it down. Frames fill their space unless their content sets the size, the way a line of text or an icon does, and a button on its own takes one or two grid columns, 104 or 232 pixels.
 Pressure: a reader that did not exist before
-Image: One Mondai component as a designer meets it in the library and as an agent reads it, the second showing only what the file actually says.
+Image: The same row of buttons twice: as the agents first built it, each button shrunk to its label, and as the file now has it, each button one or two columns wide on the grid.
 
-### Where judgment lives
-Eyebrow: Where judgment lives
-Headline: The system gives each kind of judgment to the layer that can hold it: a name, a written reason, a check or my review.
-Body: Some judgment has to be there at the moment something is picked, so it goes in a name. Some needs interpreting, so it sits in a written reason beside the rule. Whatever has to hold on every screen goes in a check that runs on the file, and what only judgment can settle comes to me. None of them is the system on its own. The judgment is in how the work is split between them and in where a correction goes when one layer isn't enough.
-Pressure: none
-Image: The four layers drawn once around a single screen, each showing the kind of judgment it holds and the direction a correction travels between them.
-
-### What a name carries
-Eyebrow: What a name carries
-Headline: Colours are named for the job they do and offered only as those jobs, since whoever picks one can't ask what a shade is for.
-Body: A designer or an agent building a screen reaches for a selected state or a title, and the colour pickers show nothing else. Each component carries a plain line saying what it is for. A name is also kept from promising more than it can hold: spacing sits on one ladder named by its value, and a written guide says which step suits which job, so the name stays true when a job changes. The reader still can't ask, so the name is all it has at the moment it chooses.
+### Colour names
+Eyebrow: Colour names
+Headline: A colour named Text/Placeholder sat on 213 layers across the product, and only 2 of them were placeholders.
+Body: The other 211 were times, dates and inactive labels. An agent has only the name to go on, and this one said empty fields. I renamed it Text/Meta. In the same change I took the raw shades out of every colour picker, where they'd made up about three quarters of the list. That left 80 colours in the picker, every one named for the job it does. The library's own components haven't all caught up. At the last count, a few days before that change, about a third of their colours still pointed at raw shades.
 Pressure: a reader that can't ask
-Image: The same real sprint screen as the hero, with every colour on it labelled by its job and every component by its written use.
+Image: The colour picker before and after: raw shades filling most of it, then named colours only, with Text/Meta shown on the times and dates it paints in a real screen.
 
-### What a reason carries
-Eyebrow: What a reason carries
-Headline: Every rule keeps its reason beside it, because a reader that interprets will meet screens the rule never pictured.
-Body: Each rule is written in one place with what it protects and who approved it. That lets some rules stay defaults instead of laws. Buttons in a dialog usually fill the width, and a popover whose content calls for something else keeps its own rule. Without the reason, an agent can only follow a rule or break it; with it, the agent can tell which case it's in. The reasons describe the design rather than one tool's format, since the ways of handing a system to AI changed more than once during the year the system was built, and they will change again.
-Pressure: a reader that interprets, in a field that keeps moving
-Image: The same real sprint screen as the hero, with one of its rules shown as an agent reads it: the reason and the approval beside it, and where on the screen the rule holds.
+### Spacing between areas
+Eyebrow: Spacing between areas
+Headline: I set the gap between two areas by laying out four real screens side by side at the same margin.
+Body: Two cards can sit as close as 32 pixels, because each card's border already separates it from its neighbour. Bare content has no border, so when either side is bare the gap goes up to 48. I wrote the reason down next to the numbers, along with the four screens. That's what an agent needs on a screen nobody has drawn yet, where there's no example to copy and it has to work out the gap from which sides have a border.
+Pressure: screens nobody has drawn yet
+Image: Two of the four preview screens at the same margin, one with 32 between two cards and one with 48 beside bare content, captioned with the rule and its reason.
 
-### What a check holds
-Eyebrow: What a check holds
-Headline: More screens arrive than one person can study closely, so whatever has to hold on every screen is checked on the file.
-Body: A written rule is advice an agent can miss, and an agent places things by numbers rather than by eye. So the parts of the standard a script can measure, like spacing off the ladder, text with no style or two primary buttons on one screen, are checked on the real file, and a change to the file isn't finished until its check is clean. A check's pass counts only once it has caught mistakes planted on purpose. Every screen still comes to me, with what a script can measure already settled.
+### The check
+Eyebrow: The check
+Headline: When a script first checked one finished sprint's design file, it found 596 faults across 99 screens.
+Body: That sprint came before the check existed. The faults were the small kind that are easy to miss when you look at screen after screen: a colour typed in as a hex code instead of picked from the system, or a gap off the spacing steps. After that, every change an agent made had to pass the check before it went in, and the next two sprints were built that way. They still make these mistakes, and the check catches them before the change goes through. Before I trusted the check for label sizes, it had to find six wrong labels hidden in a copy of real screens. It found five the first time and all six after a fix.
 Pressure: one person's eye
-Image: The same real sprint screen as the hero with one check run on it: the rule it tests, the mistake planted to prove it and the clean result on that frame.
+Image: One sprint screen with the check run on it: the faults it flagged, marked on the screen, and the clean result after the agent's fix.
 
-### What comes to me
-Eyebrow: What comes to me
-Headline: I set the standard every screen has to meet, and what only judgment can settle still comes to me.
-Body: Every build ends in my review, and the rules agents follow change only with my approval. When I correct something, the correction moves to the layer that can hold it from then on: a clearer name for what a colour paints, a reason added to a rule, a check a script can run or a line kept for judgment. A correction left in a review comment fixes one screen, while one moved into a layer reaches every screen built after it. My review is the last layer, and the others exist so it gets spent on what they can't settle.
+### A hand edit
+Eyebrow: A hand edit
+Headline: On one screen I moved the right edge of a content frame onto a grid column by hand, and that edit became a rule.
+Body: Back then the rules called the grid a guide, something you check alignment against. A designer snaps to a guide by eye. Agents place things by their numbers, so they'd never snapped to it once. I rewrote that line so a content frame ends on the nearest column edge, and agents now find where the edges fall before they size anything. My other review corrections go into the file the same way, as a script check when it can be measured and as a written rule when it can't, so the next agent starts with them.
 Pressure: none
-Image: One of his review comments on the same real sprint screen as the hero, and what it became afterwards: the name, the rule or the check that now carries it.
+Image: The content frame before and after his edit, its right edge moved onto the column, with the rule it became written beside it.
 
-### In the sprints
-Eyebrow: In the sprints
-Headline: Mondai designs one feature after another, and agents build each feature's screens from the same system the team uses.
-Body: The system's rules were settled on real screens while features were being designed, from strategy through to developer handoff. Agents build those screens from the same parts and rules, and after my review they reach handoff already following the system. The product keeps growing, with a mobile version ahead, and the system is how its design grows with it using the resources Mondai has.
-Pressure: a system of its own, built with what it had
-Image: A screen from a recent sprint as an agent built it, with the names, reasons and checks it drew on and the strategy it came from.
+### Two sprints
+Eyebrow: Two sprints
+Headline: A set of career tools went from strategy to developer handoff in 42 screens, and agents built every one from the library.
+Body: It was the second feature they built from the system that autumn, after 69 screens for mentor events. I reviewed the career tools over five rounds before they went to developers. Next the system has to hold up on a phone: a mobile version of about 120 screens is already under way in the library's own Figma file.
+Pressure: a product that keeps growing
+Image: Three screens from the career tools sprint, built by agents from the library, each with the check's clean result beside it.
 
 ### What's still open
 Eyebrow: What's still open
-Headline: In the agent test, mistakes didn't drop, so for now the checks and my review carry what the library can't yet carry alone.
-Body: When the agent test was run a second time, fresh agents given only the library made about as many mistakes as on the first run, while screens from the later sprints, built with the checks and my review, reached handoff with none of the check's faults of their own. The library's own components aren't yet fully wired to the system, and its reach past the design file, into something other tools can read, is still being built. The tools keep changing, so the split between layers is meant to move. As AI gets better at interpreting, more of what comes to me today can be held by a reason, and the quality of a screen can rest less on who or what drew it.
-Pressure: a field that keeps moving, and one person's eye
-Image: The four layers again, each marked with what it holds today and what is still open in it.
+Headline: Five weeks after a first test, fresh agents building a screen from the library alone made no fewer mistakes.
+Body: The test gives three fresh agents a finished screen to rebuild from the library and counts every wrong colour, component or gap. The first group averaged 31 mistakes a build. The second averaged 35, or 31 without the mistakes that came from my own changes to the library or from a scoring script that misread an icon. This time all three got the date block right, and all three still missed the colour for the brightest text. My review hasn't got shorter either: the career tools took as many rounds as a sprint from before the check. Every screen still comes to me. The next job is moving more of what I catch into the file.
+Pressure: one person's eye
+Image: The test screen as the reference shows it and as one fresh agent built it in November, with the date block it got right and the text colour it still missed.
 
 ## Asks covered
 
-- **A7:** no line of his is quoted and his notes are not used as evidence. Every fact traces to NUMBERS, ANSWERS, his shipped pages or the Mondai records (see the HUMANIZER file's fact table). REFERENCES and HIS-PATTERN are used for reference moves and page patterns only.
-- **A8:** no reasoning is traced to him alone. "I" sits only on leading verbs (started, built, set, correct, review, approve); the reasoning is stated as what the system is and holds, in the present tense.
-- **A9:** judgment shows as the standard the system holds and in how its layers relate ("Where judgment lives", "What comes to me"), never as a list of options. AI is named as reader and builder throughout, with no disclaimer.
-- **A14:** standing conditions enter in the opening lines of five of the eight parts after the hero ("A new reader", "What a name carries", "What a reason carries", "What a check holds", "In the sprints") and return in the ending; four of the six parts that carry one sit past the opening third. Each is still true at the end of its part.
-- **A15:** no template. "Where judgment lives" and "What comes to me" open on a principle with no condition, the layer headlines do not share one shape ("What a check holds" opens on its condition), one condition (one person's eye) comes back twice, the parts carry different kinds of condition (a new reader, a moving field, a growing product, one person's review) and the ending leaves two open.
-- **A16:** every element stays in view: the point (an AI scalable system) in the hero and ending; Mondai's situation in the hero, "A new reader" and "In the sprints"; the craft in the four layer parts; people and agents building in "In the sprints" and "What comes to me"; the numbers held back but placed (the agent test, the faults at handoff, checks proven on planted mistakes); the unfinished parts in "What's still open".
-- **Checkpoint 1 notes:** Mondai's product is never described by its AI; the why is a startup building the system its product is expected to have with the resources it has; people are not the driver and nothing says the team was short or slow; timing appears once, as room for the work and AI able to do it.
+- **A7:** no line of his is quoted and his notes are not used as evidence. Every fact traces to NUMBERS, ANSWERS, the Mondai decision record, the agents' design skill or the archive, with file and line in plan-a.md.
+- **A8:** no reasoning is traced to him alone. "I" sits on what he did and owns (built, set up, renamed, took out, chose, moved, trusted, reviewed, make); reasons are stated about the design in the present tense.
+- **A9:** his standard shows as where the system keeps each call and how one correction reaches every later agent, never as options weighed. AI appears as the agent that builds from the file, with no disclaimer.
+- **A14:** standing conditions sit in six of the seven sections after the hero (a reader that did not exist before, a reader that can't ask, screens nobody has drawn yet, one person's eye, a product that keeps growing, one person's eye again at the end); four of the six sit past the first third. Each is still true at the end of its section.
+- **A15:** no template. One section carries no condition; the eyebrows name things, not categories; the headlines take different shapes (a "when" scene, a count with its denominator, a screen nobody has drawn yet, a first run count, an "I" moment, one sprint end to end, a plain admission).
+- **A16:** every element stays in view: the point (agents build Mondai's screens from it, and a correction made once reaches every later agent) in the hero and "A hand edit"; Mondai's situation in the hero; the craft in buttons, names, spacing and the check, each with a real rule; agents and his review building together in "A hand edit" and "Two sprints"; numbers with their starting points (80 of 145, 2 of 213, 596 on 99, 5 of 6, the agent test); the unfinished parts in "Colour names" and "What's still open".
+- **Checkpoint 1 notes:** Mondai is never described by its AI; the why is a startup building the design system its product needs with what it had; nothing says the team was short or slow; timing appears once, as agents starting to build inside Figma this year.
