@@ -23,7 +23,7 @@ Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: A design system AI agents can build from.
 Statement: Designed as a way for Mondai's small team to build its screens with AI agents.
 Body: Mondai is a startup that helps people from underrepresented backgrounds find their way into tech. It hasn't launched yet. Its product needs a design system of its own, so I built one from what Mondai had: a single button, a colour palette, four brand images and two typefaces. Today it has 106 components, and all but one carry a note in Figma saying what they're for.
-This year AI agents started building screens inside Figma. Teams usually write a design system for designers who already know the product. An agent doesn't know it, and it can't ask, so Mondai's system spells out what those designers pick up by eye. A script checks every change the agents make. Since then the agents have built two features with the script checking as they go, and neither reached handoff with a fault it could find. But when I tested fresh agents a second time, five weeks after the first, they made just as many mistakes rebuilding a screen from the library. I still review every screen.
+This year AI agents started building screens inside Figma. Most design systems assume a designer who already knows the product. An agent doesn't, and it can't ask, so I wrote down what a designer would pick up by eye. A script checks every change the agents make. Since then the agents have built two features with the script checking as they go, and at handoff it found nothing in either. But when I tested fresh agents a second time, five weeks after the first, they made just as many mistakes rebuilding a screen from the library. I still review every screen.
 Image: One screen from the October career tools sprint, built by an agent from the system, beside the four things the system started from: the button, the palette, a brand image and the two typefaces.
 
 ### Button widths
@@ -43,7 +43,7 @@ Image: The colour picker before and after: raw shades filling most of it, then n
 ### Spacing between areas
 Eyebrow: Spacing between areas
 Headline: Two cards looked right 32 pixels apart. Bare text needed 48 before it read as its own area.
-Body: I found that by laying out four real screens at the same margin and trying the gaps on them. A card's border already separates it from its neighbour, so cards can sit closer. Text with nothing around it can't lean on a border. Both numbers are in the file now, with the four screens beside them.
+Body: I found that by laying out four real screens at the same margin and trying the gaps on them. A card's border already separates it from its neighbour, so cards can sit closer. Text with nothing around it can't lean on a border.
 Pressure: screens nobody has drawn yet
 Image: Two of the four preview screens at the same margin, one with 32 between two cards and one with 48 beside bare content, captioned with the rule and its reason.
 
@@ -57,14 +57,14 @@ Image: One sprint screen with the check run on it: the faults it flagged, marked
 ### A hand edit
 Eyebrow: A hand edit
 Headline: On one screen I moved the right edge of a content frame onto a grid column by hand, and that edit became a rule.
-Body: Until then the written rules called the grid a guide, something you check alignment against. I'd been lining frames up to it by eye. Agents place frames by typing in numbers, so none of them had ever lined one up to the grid. I rewrote that line so a content frame ends on the nearest column edge, and agents now find where the edges fall before they size anything.
+Body: Until then the written rules called the grid a guide, something you check alignment against. I'd been lining frames up to it by eye. Agents place frames by typing in numbers, so none of them had ever lined one up to the grid. I rewrote that line: content frames end on the nearest column edge.
 Pressure: none
 Image: The content frame before and after his edit, its right edge moved onto the column, with the rule it became written beside it.
 
 ### Two sprints
 Eyebrow: Two sprints
-Headline: AI agents built all 42 screens of a set of career tools from the library, and I reviewed them in five rounds.
-Body: Mentor events came first with 69 screens. Both features were built with the check running. A mobile version of about 120 screens is under way now in the same Figma file as the library.
+Headline: AI agents built all 42 screens of Mondai's career tools from the library, and I reviewed them in five rounds.
+Body: The career tools came after a mentor events feature of 69 screens, and the check ran on both. A mobile version of about 120 screens is under way now in the same Figma file as the library.
 Pressure: a product that keeps growing
 Image: Three screens from the career tools sprint, built by agents from the library, each with the check's clean result beside it.
 
