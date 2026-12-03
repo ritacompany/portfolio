@@ -108,7 +108,7 @@ if (which === "strategies") {
   else {
     const s = readFileSync(f, "utf8");
     if (!/top 5/i.test(s)) fail("no top 5");
-    const rows = s.split("\n").filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l)).slice(1);
+    const rows = s.split("\n").filter((l) => /^\|/.test(l) && !/^\|\s*-/.test(l) && !/Swipe source/.test(l));
     if (rows.length < 5) fail(`only ${rows.length} table rows`);
     const noSource = rows.filter((l) => !/(captures|taste|layouts)\//.test(l));
     if (noSource.length) fail(`${noSource.length} rows without a Swipe source path`);

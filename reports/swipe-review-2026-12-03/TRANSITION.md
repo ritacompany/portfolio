@@ -16,17 +16,15 @@ A separate change adds about one screen of space between the hero and Selected w
 
 ## What I read, and what I did not
 
-Read in full: Swipe `README.md`, `CLAUDE.md`, `LEDGER.md`, `taste/INDEX.md`, `taste/README.md`, `masked-edges.md`,
-`layouts/README.md`, and these captures: ryannaghib 10 website effects, charles.unemployed 20 motion design
-effects, kopp services sections, 10 niche design hacks, ose.builds 5 hero styles, louyi.ux hero styles,
-ayzz 5 hero fixes, detailsdotso top 5, designbyshiv montage, welovedaily (websites that flow, motion portfolio),
-20 practical animation tips, 10 niche animation hacks, theecommguy animation tips, 10 niche typography hacks.
-Keyword scanned with surrounding lines, not read end to end: the other zachex reels, niki.aroca styles,
-davidm_ai layout types, welovedaily layouts part 2, the principles and UX laws reels, kopp navigations and
-unslop, 22 backgrounds, the vibe coding and security reels, `taste/INBOX.md`, `layouts/BUILT.md`. None of
-the scanned ones held a scroll moment I did not already have from the full reads; the scan terms were scroll,
-sticky, pin, parallax, wordmark, blend, mask, reveal, giant, cropped, zoom, stack. I did not open the
-reference images in `captures/img/`, so every "shown" below is the capture file's text, not my own look at the frames.
+Read in full: all 46 capture files in `/home/user/swipe/captures/` (the first pass read 15 in full and scanned the
+rest; the second pass read the remaining 31 line by line, with very long lines cut at 240 to 600 characters on
+that pass), plus Swipe `README.md`, `CLAUDE.md`, `LEDGER.md`, `taste/INDEX.md`, `taste/README.md`,
+`taste/entries/masked-edges.md` and `layouts/README.md`. `taste/INBOX.md`, `layouts/BUILT.md` and the other
+library entries were searched by keyword only, not read end to end.
+Images: I opened seven of the reference images in `captures/img/` that bear on this moment (H-115, H-109, H-081,
+H-107, H-085, H-060, L-012). They are stills, so none shows motion; they confirm the layouts and nothing more. The
+motion items (kopp, ryannaghib, charles.unemployed) have no stills in `captures/img/`, so their "shown" lines are
+the capture file's text, not my own look at the clips.
 Portfolio: `style-lab/README.md`, `.claude/motion-rules.md`, `.claude/motion-patterns.md`, `site/js/home-motion.js`,
 the hero and works parts of `site/css/home.css`, the hero markup in `site/index.html` and the style-lab
 `stuck-shared` and `stuck-invert` code.
@@ -37,6 +35,14 @@ the hero and works parts of `site/css/home.css`, the hero markup in `site/index.
   holds H-060, H-062, H-068, H-077, H-081, H-085, H-095, H-099, H-106, H-109, H-115 and more
   (`layouts/BUILT.md`). The ose.builds reel says of the wordmark hero "People leave the Hero section remembering
   your name" (`captures/2026-12-02-ose.builds-5-hero-styles.md`, item 5).
+- **Swipe shows**: the cropped-at-the-foot wordmark is a look he saves by name. zachex says "use large typography
+  at the bottom with edges cropped" (`captures/2026-12-01-zachex-editorial-four-ways.md` item 3, VISKN, seen in
+  `captures/img/2026-12-01-H-081.jpg`), and the giant word cut by the edge with objects over it appears in H-085,
+  H-109 and H-115. His hero already does this (22.9 percent below the fold). Swipe holds no scroll motion for it:
+  those layouts are stills or carousels.
+- **Swipe shows**: restraint is also saved. The product page reel calls its minimal style one where "that restraint is
+  what makes it feel truly expensive" (`captures/2026-12-01-zachex-product-page-types.md` item 4), and the unslop
+  reel says delete the eyebrow, captions and clutter (`captures/2026-12-03-kopp-unslop-your-ai-site.md` items 1 and 7).
 - **Swipe shows**: he has also saved three reels of expressive scroll and transition effects
   (ryannaghib, charles.unemployed motion effects, kopp services). So there is appetite for a scroll moment on a
   brochure style page.
@@ -82,14 +88,14 @@ existing Lenis in `home-motion.js` (`window.__hm.lenis.on("scroll", ...)`) that 
 | 2 | Zoom through | `captures/2026-12-02-charles.unemployed-20-motion-design-effects.md` item 1; same move as ryannaghib item 8 | The camera dives into something and comes out the other side. "Great for intros". | Same family as the portal: the view goes into the wordmark and out into the work section. Only worth it with a visible far side. | CSS or Lenis | 2 |
 | 3 | Mask transition | same file, item 6 | The next scene opens inside a growing shape. "For opening a project". | A shape grows from inside the wordmark (a counter of the C or the gap between letters) and the dark of Selected works opens in it. | CSS clip-path on a layer | 3 |
 | 4 | Shape or wipe transition | same file, item 12 | Shapes sweep across and uncover the next scene. | One straight edge sweeps up the screen. Above the edge: the wordmark. Below: the Selected works title. A plain wipe, no shape. | CSS clip-path inset, or Lenis | 4 |
-| 5 | Photo in type, pop out | `captures/2026-12-02-ayzz.thedesigner-5-hero-fixes.md` item 2 | Giant type used as an image mask with the photo showing through the letters. | Work art shows through CHDWCK as the gap scrolls. Needs the SVG split or a mask layer, since the wordmark is one `<path>`. | Static SVG mask + Lenis or CSS moving the art under it | 3 |
+| 5 | Photo in type, pop out | `captures/2026-12-02-ayzz.thedesigner-5-hero-fixes.md` item 2; also `captures/2026-12-01-welovedaily-web-design-layouts-part-2.md` item 1 (H-107, an image set inside a letter, seen in `img/2026-12-01-H-107.jpg`) and `captures/2026-12-01-zachex-mobile-editorial.md` item 2 (H-070) | Giant type used as an image mask with the photo showing through the letters. | Work art shows through CHDWCK as the gap scrolls. Needs the SVG split or a mask layer, since the wordmark is one `<path>`. | Static SVG mask + Lenis or CSS moving the art under it | 3 |
 | 6 | Text behind subject | same file, item 3 | A cast shadow under the subject and the word set behind it. | A card or the title crosses in front of CHDWCK. The new gap stops the first card and CHDWCK sharing a screen, so only a lighter piece (the title) could cross it. | z-index + CSS | 2 |
 | 7 | Image over type | `captures/2026-12-01-zachex-image-treatments.md` item 3 (H-085) | Giant background word with images placed over it. | The `stuck-behind` look. Dead as built for the same reason as fact 1. | CSS | 2 |
 | 8 | Kinetic typography | `captures/2026-12-02-charles.unemployed-20-motion-design-effects.md` item 7 | The text itself moves, letters flipping and spinning into a word. "Great for big headlines". | Six letters leave or move one at a time, each with its own offset. Close to the word cascades he rejected in Haven, but this is a wordmark, not copy. | GSAP or CSS with six split paths | 3 |
 | 9 | Line draw | same file, item 17 | A stroke animates along its path. "Great for charts". | CHDWCK gets an outline that draws or undraws as you scroll. The SVG is already outlined letters, so a stroke layer is cheap. | CSS (stroke-dashoffset on a scroll timeline) | 3 |
 | 10 | Motion trail | same file, item 14 | Fading copies follow a moving object. "Makes it feel fast". | Three to four faint copies of CHDWCK lag behind it as it leaves. Reads fast and loud. | Four stacked copies, CSS | 2 |
 | 11 | Jelly scroll | `captures/2026-12-02-ryannaghib-10-website-effects-ai-wont-add.md` item 5 | Cards curve and skew with scroll speed and flatten when it stops. | CHDWCK skews slightly with scroll speed and settles. Playful. His rules say exaggeration never on page text. | Lenis velocity to a CSS variable | 2 |
-| 12 | Particle scatter and pixel mosaics | same file item 1; `captures/2026-12-02-charles.unemployed-20-motion-design-effects.md` item 5; waiting in `taste/INBOX.md` as pixel-mosaics, dithered-images, ascii-and-pixels | A shape built from dots scatters. Pixel and dither looks are saved as trends. | This is his own `pixel-break` idea. Swipe backs the look, not the scroll version. `motion-rules.md` bans "particle bursts"; pixel-break differs (blocks sampled from the real letters, spread and fade) but that line needs his ruling. | Canvas, as the lab engine | 3 |
+| 12 | Particle scatter and pixel mosaics | same file item 1; `captures/2026-12-01-charles.unemployed-22-backgrounds.md` items 11, 15, 22 (dithered images, pixel mosaics, ASCII and pixels); `captures/2026-12-02-charles.unemployed-20-motion-design-effects.md` item 5; waiting in `taste/INBOX.md` as pixel-mosaics, dithered-images, ascii-and-pixels | A shape built from dots scatters. Pixel and dither looks are saved as trends. | This is his own `pixel-break` idea. Swipe backs the look, not the scroll version, and it tags pixel mosaics "a dated looking trend" (backgrounds item 15). `motion-rules.md` bans "particle bursts"; pixel-break differs (blocks sampled from the real letters, spread and fade) but that line needs his ruling. | Canvas, as the lab engine | 2 |
 | 13 | Glitch | item 10, same file | RGB split and slices. "Edgy brands only". | No. | | 1 |
 | 14 | Light sweep | item 19, same file | A band of light glides across a surface. "Feels premium". | A sheen crossing the letters once. Not driven by scroll, and close to the banned glow. | CSS | 1 |
 
@@ -123,6 +129,19 @@ existing Lenis in `home-motion.js` (`window.__hm.lenis.on("scroll", ...)`) that 
 | 28 | Scroll margin | `captures/2026-12-01-charles.unemployed-10-niche-design-hacks-part-2.md` item 6 | Give anchor targets a scroll margin the height of a sticky header. | The nav link to `#work` should land on the title, not on the empty screen above it. Infer: needs an offset. | CSS | 3 |
 | 29 | Big section index | `captures/2026-12-01-welovedaily-motion-portfolio.md` item 1 (H-103); `captures/2026-12-03-kopp-10-services-sections-not-ai-slop.md` item 3 | A large section number and word along the foot; very large numerals. | An option for the Selected works title. He asked for a centred title; this is a different title design. | CSS | 2 |
 | 30 | Balanced headlines | `taste/entries/balanced-headlines.md` | `text-wrap: balance` on short display text. | One line of CSS on the new title. | CSS | 3 |
+| 31 | Full-screen, one idea per screen | `captures/2026-12-02-davidm_ai-web-page-layout-types.md` item 12 (L-012, `img/2026-12-02-L-012.jpg`) | Each screen holds one idea, with dots to move between them. | Backs the added screen being its own beat with one idea in it (the title), not a stretch of padding. The dots are not wanted. | CSS | 4 |
+| 32 | Staging the focus | `captures/2026-12-01-charles.unemployed-20-principles-of-ux-and-animation.md` item 3 | Direct the eye to one thing at a time: one card lifted, the others faded. | While CHDWCK is the moving thing the text above is already gone, and when the title arrives CHDWCK is gone. One subject at a time. | CSS | 4 |
+| 33 | Peak-end and the odd one out | `captures/2026-12-01-charles.unemployed-20-design-laws.md` items 3 and 20; `captures/2026-12-01-adam_ha_yes-ux-laws-your-claude-needs.md` items 13 and 14 | The item that differs is remembered; people judge by the strongest moment and the end. | Supports having exactly one strong moment here and making the closing frame (the title) clean. Laws, no picture. | | 3 |
+| 34 | Cut things that do not earn their place | `captures/2026-12-03-kopp-unslop-your-ai-site.md` items 1 and 7; `captures/2026-12-01-charles.unemployed-20-design-laws.md` item 14 (Occam) | Delete the eyebrow, captions and clutter; fewer parts win. | Backs Direction A and an empty screen. No extra labels, arrows or scroll hints in the gap. | | 4 |
+| 35 | Shared element transition | `captures/2026-12-01-bendoescareer-19-principles-of-ux-and-animation.md` item 2 | The tapped card grows into the next page. The same picture the whole way. | CHDWCK is the one object that could travel across the change instead of two things crossfading, which his own craft rule asks for. The nav logo is a different drawing, so it cannot be the target; the title can. | Lenis or CSS transform | 3 |
+| 36 | Circular wipe from a point | `captures/2026-12-03-kopp-unslop-your-ai-site.md` item 10 | A black circle sweeps out from the icon and the page turns dark. | Same family as rows 3 and 4: a clean growing clip. A circle from inside a letter is a variant of the mask transition. | CSS clip-path circle | 3 |
+| 37 | Image tile grows into the page | `captures/2026-12-03-kopp-unslop-your-ai-site.md` item 11 | A small image tile cycles photos and expands until the page opens around it. | The nearest Swipe picture of Direction C: something small grows until it is the page. A preloader there, a scroll here. | CSS or Lenis scale | 3 |
+| 38 | Page pushes down or aside to uncover what sits under it | `captures/2026-12-02-kopp-10-navigations-not-ai-slop.md` items 4, 7, 9, 10 | The page slides away so the menu looks like it was underneath. | A hero that lifts off to uncover the title beneath it. A fourth structure, not tried here; it only reads as a menu on a click, not on a scroll. | CSS sticky + transform | 2 |
+| 39 | Bounce on a nav | `captures/2026-12-02-kopp-10-navigations-not-ai-slop.md` item 2 | The top bar grows into the menu "with a little bounce". | Opposite of `theecommguy` item 10, "no bounce on everyday UI". No bounce here. | | 1 |
+| 40 | Inertial scrolling and change blindness | `captures/2026-12-01-bendoescareer-19-principles-of-ux-and-animation.md` items 14 and 15 | Flicks glide to a stop; a quiet change away from where people look goes unseen. | Lenis already gives the glide (lerp 0.1). Change blindness argues the moment has to be big enough to notice: CHDWCK is the one thing they are looking at, so a change on it is seen. | | 3 |
+| 41 | Sticky panel, restored position | `captures/2026-12-01-zachex-product-page-types.md` item 2 (P-002); `captures/2026-12-01-theecommguy-10-design-tips-for-better-ui-ux.md` items 1 and 4 | A sticky panel holds while photos scroll; Back returns people to where they were. | Two build notes for B: a sticky stage has precedent in Swipe, and any scrubbed state must look right when the page restores at a scroll position (`home-motion.js` resets to the top on refresh, so only a hash link or Back can land mid gap). | CSS | 3 |
+
+Read and set aside: the security and vibe coding reels (`pierredelcourr`, `ayoships`), the layout type cards in `davidm_ai` items 1 to 11, the about page types in `zachex-about-pages`, the off-white and colour name reels (`marcelodesignxh`, `niki.aroca-brand-colour-names`), the form, state and touch rules in the UX law and principles reels, and the grid reels. None bears on a scroll moment for a wordmark.
 
 Not worth listing further: exploded view, flavour spin, page road, photo tunnel gallery, helix, gravity page,
 blueprint reveal (all product or photo effects, no CHDWCK link), neo brutalism and the other style trends
@@ -167,7 +186,7 @@ into blocks if he picks the pixel version (row 12). 70 to 100%: empty dark, then
 related to the stuck styles, which cannot work now.
 **Build.** CSS mask or clip-path inset on the wordmark (transform and clip-path only, as his rules allow),
 scroll timeline with a Lenis fallback. Smallest of the three, apart from the pixel version, which needs the lab's canvas engine.
-**Risk.** The most "nothing is there" of the three. If the empty half feels like a loading gap, it fails.
+**Risk.** Swipe tags pixel mosaics as "a dated looking trend" (`charles.unemployed-22-backgrounds` item 15), so the pixel version is the one that could read dated. The most "nothing is there" of the three. If the empty half feels like a loading gap, it fails.
 (Infer.)
 
 ### Direction B: Hold, then hand over
@@ -178,6 +197,7 @@ CHDWCK holds still on screen while the page scrolls under the pin (a deliberate 
 50 to 85%: one horizontal edge wipes up the stage with `clip-path: inset`; CHDWCK is above the edge and the
 "Selected works" title is revealed below it, in the same spot, so the name hands over to the work (row 4).
 85 to 100%: the pin releases with the title exactly where it will sit, so nothing jumps, and the cards scroll in.
+**Swipe backing.** Staging the focus (row 32), one idea per screen (row 31), peak and end (row 33) and a sticky stage (row 41).
 **What a visitor remembers.** CHDWCK being replaced by "Selected works" on one clean line, as if the name
 opens the door to the work.
 **How it uses the screen.** All of it: the pin is the screen. Nothing is empty.
@@ -195,6 +215,7 @@ up with the final title position to the pixel or the release shows a jump. (Infe
 **Beats.** 0 to 20%: text above fades (stagger, row 24). 15 to 80%: the page pushes into CHDWCK. A work image
 shows through the letters (row 5) and one letter grows until its counter fills the screen (row 1).
 80 to 100%: the image settles to the dark page and the title appears.
+**Swipe backing.** The letter portal (row 1) and, closer to what scroll can do, the tile that grows into the page (row 37).
 **What a visitor remembers.** Falling through the letters of his name into the work. The loudest of the three.
 **How it uses the screen.** All of it, with a long, continuous scale.
 **Style-lab.** New. Nothing in the lab does this. Closest to `pixel-break` in spirit (the name becomes the work).
