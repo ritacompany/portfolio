@@ -139,6 +139,32 @@ if (which === "a3") {
   if (!fails.length) console.log("A3_OK");
 }
 
+if (which === "c1") {
+  // His note, 3 Dec: after a click that changes page the site cursor is still drawn, at the same spot, on
+  // the new page, before any mouse move (no fall back to the system arrow). Home card to the Mondai
+  // collection, then the Framework card to the case study. Also the card's label reads Framework CS.
+  const p = await page(1440, 900);
+  const hop = async (sel, expectPath) => {
+    const el = p.locator(sel).first();
+    await el.scrollIntoViewIfNeeded(); await p.waitForTimeout(400);
+    const bb = await el.boundingBox();
+    const px = bb.x + bb.width / 2, py = bb.y + Math.min(bb.height / 2, 300);
+    await p.mouse.move(px - 20, py); await p.mouse.move(px, py, { steps: 5 }); await p.waitForTimeout(600);
+    const label = await p.evaluate(() => document.querySelector(".site-cursor__label")?.textContent.trim());
+    await Promise.all([p.waitForURL("**" + expectPath, { timeout: 8000 }), p.mouse.click(px, py)]);
+    await p.waitForLoadState("networkidle"); await p.waitForTimeout(300);
+    const m = await p.evaluate(() => { const r = document.querySelector(".site-cursor"); if (!r) return null; const t = /translate3d\(([-\d.]+)px, ([-\d.]+)px/.exec(r.style.transform); return { shown: r.classList.contains("is-shown"), cls: document.documentElement.classList.contains("has-site-cursor"), x: t && +t[1], y: t && +t[2], state: r.dataset.state }; });
+    const ok = m && m.shown && m.cls && Math.abs(m.x - px) < 1 && Math.abs(m.y - py) < 1;
+    console.log(`${sel} label "${label}" -> ${expectPath}: ${JSON.stringify(m)} ${ok ? "carried" : "LOST"}`);
+    if (!ok) fails.push(sel);
+    return label;
+  };
+  await hop(".work-card-mondai .work-card__media", "/mondai/");
+  const label = await hop('a.cv-card[href="/mondai/framework/"]', "/mondai/framework/");
+  if (!/^framework cs$/i.test(label || "")) fails.push(`label ${label}`);
+  if (!fails.length) console.log("C1_OK");
+}
+
 if (fails.length) console.log("FAIL " + fails.join(", "));
 await browser.close(); server.close();
 process.exit(fails.length ? 1 : 0);

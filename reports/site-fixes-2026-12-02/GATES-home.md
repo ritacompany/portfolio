@@ -30,3 +30,9 @@ Scope: his four Home and site wide notes of 2 Dec, built on his yes (plan card a
 
 - [x] A0: He tries A1 to A4 on the test link and says yes (site review loop)
   EVIDENCE: his "yes", 2 Dec, to the question to put all four fixes on the live site; his "yes", 2 Dec, to the wordmark bleed on the test link
+
+- [ ] C1: After a click that changes page (Home card to the Mondai collection, Framework card to the case study) the site cursor is drawn on the new page at the same spot before any mouse move, and the Framework card's label reads Framework CS (his note, 3 Dec)
+  CHECK: node scripts/site-fixes/home-gates.mjs c1
+  EXPECT: C1_OK
+  CWD: ../..
+  EVIDENCE: pending
