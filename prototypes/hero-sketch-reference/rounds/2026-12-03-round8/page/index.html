@@ -1,11 +1,11 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Hero round 8</title>
+<title>Hero parts list</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600&family=IBM+Plex+Sans+Mono:wght@400;500&display=swap">
 <style>
 :root{--bg:#000;--panel:#0e0e10;--line:#3a3a40;--fg:#ededf0;--dim:#a9a9b2;--hover:#1c1c21;--on:#2a2a31;color-scheme:dark}
-*{box-sizing:border-box}
+*{box-sizing:border-box}[hidden]{display:none!important}
 body{background:var(--bg);color:var(--fg);font:15px/1.5 Heebo,system-ui,sans-serif;height:100dvh;display:flex;flex-direction:column;overflow:hidden}
 .mono{font-family:"IBM Plex Sans Mono",ui-monospace,monospace}
 header{display:flex;align-items:center;gap:12px;border-bottom:1px solid var(--line);padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));flex-wrap:wrap}
@@ -38,19 +38,50 @@ textarea{font:inherit;font-size:14px;width:100%;min-height:76px;background:#000;
 textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-offset:1px}
 .foot{font-size:14px;color:var(--dim);border-top:1px solid var(--line);padding-top:12px;margin-top:16px}
 .send{width:100%;margin:14px 0 0;padding:10px}
+#list{flex:1;overflow:auto;padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+#list .col{max-width:1100px;margin:0 auto}
+#list h2{font-size:22px;margin:0 0 6px}
+#list h3{font-size:16px;font-weight:600;margin:28px 0 10px;color:var(--dim)}
+.intro{max-width:68ch;color:var(--dim)}
+.parts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.part{border:1px solid var(--line);background:var(--panel);display:flex;flex-direction:column;min-width:0}
+.part img{width:100%;aspect-ratio:1;object-fit:cover;display:block;background:#050508}
+.part .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:8px}
+.part h4{margin:0;font-size:15px;font-weight:600}
+.part p{margin:0;font-size:14px;color:var(--dim)}
+.part[data-v="in"]{border-color:var(--fg)}
+.part[data-v="out"] img{opacity:.35}
+.part textarea{min-height:44px}
+.fixed{font-size:13px;border:1px solid var(--line);padding:6px 8px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{display:flex;align-items:center;gap:8px}
+.sw{width:18px;height:18px;border:1px solid var(--line)}
+
 @media (max-width:760px){body{height:auto;overflow:auto}.wrap{flex-direction:column}.stage{height:70vh}aside,aside.closed{width:100%;max-width:none;border-left:0;border-top:1px solid var(--line)}aside.closed{min-width:0}.grip{display:none}}
 </style>
 </head><body>
 <header>
-  <h1>Hero round 8</h1>
+  <h1>Hero</h1>
   <nav role="tablist" aria-label="Versions">
-    <button role="tab" data-t="a" aria-selected="true">A. One sweep</button>
+    <button role="tab" data-t="list" aria-selected="true">Parts list</button>
+    <button role="tab" data-t="a" aria-selected="false">A. One sweep</button>
     <button role="tab" data-t="b" aria-selected="false">B. Cable trunk</button>
     <button role="tab" data-t="c" aria-selected="false">C. Lean in</button>
     <button role="tab" data-t="before" aria-selected="false">Before (27 Nov)</button>
   </nav>
   <span id="status" role="status">Loading</span>
 </header>
+<main id="list" data-scroll-ok><div class="col">
+  <h2>What goes in the hero</h2>
+  <p class="intro">Every part from round 8, cut out of the drawings. Mark each one in or out, and add a note on color, size or how many. Round 9 uses only what you mark in, on top of C's layout. The note box under each part saves as you type.</p>
+  <div id="groups"></div>
+  <h3>Colors</h3>
+  <p class="intro">Your five color families from 25 Nov. Tap the ones the hero should use. Fewer is calmer.</p>
+  <div class="chips" id="fam"></div>
+  <h3>Anything else</h3>
+  <textarea id="listnote" aria-label="Anything else about the parts" placeholder="Something missing, or how the bouquet should sit"></textarea>
+  <button class="btn send" id="listdone">I'm done, send it back</button>
+</div></main>
 <div class="wrap">
   <div class="stage"><img id="pic" alt=""></div>
   <aside id="side">
@@ -90,30 +121,60 @@ const T={
   li:['A low coral with tiny flowers, with a wire wound up it.','The purple flower sits back and the red bloom sits low in front.'],
   r:'5 of 7 yes, my pick',w:'The two stems on the right are clean, even curves.'},
  before:{img:'img/before.jpg',alt:'The 27 Nov cartoon round, three versions side by side',h:'Before',p:'The 27 Nov round you called robotic, here to compare.',li:[],r:null}};
-const order=['a','b','c','before'];let cur='a';
+const P=[
+ ['Right side, big blooms',[
+  ['pink-veined','Big pink veined bloom','The lead flower in all three versions, after your Cable flower.'],
+  ['red-veined','Red veined bloom','A smaller red one in the same shape.'],
+  ['purple','Purple flower','The bigger purple flower you asked for on 27 Nov.']]],
+ ['Left side',[
+  ['starburst','Pink starburst','Thin spokes with beaded tips around an orange middle.'],
+  ['wavy-veined','Wavy veined blooms','The teal and blue fan shapes from your favorite left side on 27 Nov.'],
+  ['coral-lavender','Lavender coral','Soft knobby arms with tiny flowers along them and a wire wound up it (C).'],
+  ['coral-pink','Pink coral','The same idea in pink with more arms (A).'],
+  ['metal','Metal wire spray','Small bursts of thin chrome wire on the coral.']]],
+ ['Small puffs',[
+  ['noodle','Orange noodle puff','A ball of curled strands on a thin plain stem.'],
+  ['pom','Yellow pom puff','The fuzzy yellow ball. In C it leans out to the right.']]],
+ ['Where the cables meet the stems',[
+  ['plugs','Plugs at the right opening','From 27 Nov: each cable ends in a ribbed plug and the stem grows out of it. Coming back in round 9.'],
+  ['braid','Twisted cable braid','Round 8 only. Out, your call on 3 Dec.',true]]]];
+const FAM=[['green','Green','#489E54','#215129'],['peri','Periwinkle','#9090F0','#2D1782'],['pink','Pink and red','#E58598','#C12F33'],['yellow','Pale yellow and olive','#E1EC9B','#88982F'],['violet','Violet','#C244F4','#54176D']];
+document.getElementById('groups').innerHTML=P.map(([g,items])=>`<h3>${g}</h3><div class="parts">${items.map(([id,n,d,fixed])=>`<article class="part" data-id="${id}"><img src="img/${id}.jpg" alt="${n}, cut out of the round 8 drawing"><div class="b"><h4>${n}</h4><p>${d}</p>${fixed?'<div class="fixed">Out</div>':`<div class="choices"><button class="btn" data-p="${id}" data-x="in" aria-pressed="false">In</button><button class="btn" data-p="${id}" data-x="out" aria-pressed="false">Out</button></div><textarea data-pn="${id}" aria-label="Note on ${n}" placeholder="Color, size, how many"></textarea>`}</div></article>`).join('')}</div>`).join('');
+document.getElementById('fam').innerHTML=FAM.map(([id,n,a,b])=>`<button class="btn chip" data-f="${id}" aria-pressed="false"><span class="sw" style="background:${a}"></span><span class="sw" style="background:${b}"></span>${n}</button>`).join('');
+const order=['list','a','b','c','before'];let cur='list';
 const state={},dirty=new Set(),timers={};let db=null;
 const get=id=>state[id]||(state[id]={v:'',note:''});
 const say=t=>document.getElementById('status').textContent=t;
-function show(k){cur=k;const t=T[k];const pic=document.getElementById('pic');pic.src=t.img;pic.alt=t.alt;
+function show(k){cur=k;const L=k==='list';document.getElementById('list').hidden=!L;document.querySelector('.wrap').hidden=L;
+ document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===k)));if(L){paint();return}const t=T[k];const pic=document.getElementById('pic');pic.src=t.img;pic.alt=t.alt;
  document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.t===k)));
  document.getElementById('text').innerHTML=`<h2>${t.h}</h2><p>${t.p}</p>${t.li.length?'<ul>'+t.li.map(x=>`<li>${x}</li>`).join('')+'</ul>':''}${t.r?`<div class="review"><b>Independent review: ${t.r}</b><br>Weakest spot: ${t.w}</div>`:''}`;
  document.getElementById('react').hidden=k==='before';paint()}
-function paint(){document.querySelectorAll('.choices .btn').forEach(b=>b.setAttribute('aria-pressed',String(get(cur).v===b.dataset.x)));
+function paintList(){document.querySelectorAll('[data-p]').forEach(b=>{const v=get('p-'+b.dataset.p).v;b.setAttribute('aria-pressed',String(v===b.dataset.x));b.closest('.part').dataset.v=v});
+ document.querySelectorAll('[data-pn]').forEach(t=>{if(document.activeElement!==t)t.value=get('p-'+t.dataset.pn).note});
+ const f=get('families').v||'';document.querySelectorAll('[data-f]').forEach(b=>b.setAttribute('aria-pressed',String(f.split(',').includes(b.dataset.f))));
+ const ln=document.getElementById('listnote');if(document.activeElement!==ln)ln.value=get('listnote').note}
+function paint(){paintList();if(cur==='list')return;document.querySelectorAll('#react .choices .btn').forEach(b=>b.setAttribute('aria-pressed',String(get(cur).v===b.dataset.x)));
  const n=document.getElementById('note');if(document.activeElement!==n)n.value=get(cur).note;
  const o=document.getElementById('overall');if(document.activeElement!==o)o.value=get('overall').note}
 function save(id,wait){dirty.add(id);say('Saving');clearTimeout(timers[id]);timers[id]=setTimeout(async()=>{
  if(!db){say('Not saving in this view');return}const snap={...get(id)};
  try{await db.doc('r8/'+id).set(snap);if(JSON.stringify(snap)===JSON.stringify(get(id)))dirty.delete(id);if(!dirty.size)say('Saved')}catch(e){say("That didn't save. Try again.")}},wait)}
 document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>show(b.dataset.t));
-document.querySelectorAll('.choices .btn').forEach(b=>b.onclick=()=>{const s=get(cur);s.v=s.v===b.dataset.x?'':b.dataset.x;paint();save(cur,250)});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{const s=get('p-'+b.dataset.p);s.v=s.v===b.dataset.x?'':b.dataset.x;paint();save('p-'+b.dataset.p,250)});
+document.querySelectorAll('[data-pn]').forEach(t=>t.oninput=()=>{get('p-'+t.dataset.pn).note=t.value;save('p-'+t.dataset.pn,800)});
+document.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{const s=get('families');const a=(s.v||'').split(',').filter(Boolean);const i=a.indexOf(b.dataset.f);i<0?a.push(b.dataset.f):a.splice(i,1);s.v=a.join(',');paint();save('families',250)});
+document.getElementById('listnote').oninput=e=>{get('listnote').note=e.target.value;save('listnote',800)};
+document.getElementById('listdone').onclick=()=>{get('listnote').done=new Date().toISOString();save('listnote',0);say('Sent. Tell the chat you are done.')};
+document.querySelectorAll('#react .choices .btn').forEach(b=>b.onclick=()=>{const s=get(cur);s.v=s.v===b.dataset.x?'':b.dataset.x;paint();save(cur,250)});
 document.getElementById('note').oninput=e=>{get(cur).note=e.target.value;save(cur,800)};
 document.getElementById('overall').oninput=e=>{get('overall').note=e.target.value;save('overall',800)};
 document.getElementById('done').onclick=()=>{get('overall').done=new Date().toISOString();save('overall',0);say('Sent. Tell the chat you are done.')};
-addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const i=order.indexOf(cur);if(e.key==='ArrowRight')show(order[(i+1)%4]);if(e.key==='ArrowLeft')show(order[(i+3)%4])});
+addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const i=order.indexOf(cur),n=order.length;if(e.key==='ArrowRight')show(order[(i+1)%n]);if(e.key==='ArrowLeft')show(order[(i+n-1)%n])});
 const side=document.getElementById('side'),tog=document.getElementById('tog');
 tog.onclick=()=>{const c=side.classList.toggle('closed');tog.textContent=c?'Notes':'Hide notes';tog.setAttribute('aria-expanded',String(!c))};
 document.getElementById('grip').onpointerdown=e=>{e.preventDefault();const mv=ev=>side.style.setProperty('--w',Math.max(260,Math.min(innerWidth*.6,innerWidth-ev.clientX))+'px');const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
-show('a');
+show('list');
 (async()=>{try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){say('Not saving in this view');return}
  db.collection('r8').onSnapshot(q=>{q.docs.forEach(d=>{if(!dirty.has(d.id))state[d.id]={v:'',note:'',...d.data()}});paint();if(!dirty.size)say('Saved')},()=>say("Couldn't load saved notes. Reload to try again."))})();

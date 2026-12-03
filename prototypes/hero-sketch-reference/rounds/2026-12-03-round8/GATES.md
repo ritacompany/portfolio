@@ -43,5 +43,5 @@ Render first with `sh render.sh a b c`; it writes a.png, b.png, c.png and stats-
 - [x] G8: An independent reviewer that did not draw the round answers the seven look questions in BRIEF.md for each version, with the two sources and the previous round beside it, and every no is either fixed or shown to him
   EVIDENCE: 3 Dec, a fresh Sonnet agent with only the images, sources and questions. A 4/7, B 2/7, C 5/7; strongest C. Full report in review-2026-12-03.md. Every no is shown to him on the review page (score and weakest spot per version). Not fixed this round: plants stop neatly at both openings and nothing spills over or wraps the outside of the pipe; stems are even curves off one wrap point; B's left is crowded and mixes styles. One reviewer claim is wrong against his rules: the puffs on plain stems are his 27 Nov ask, not a regression.
 
-- [ ] G9: He has seen the three versions and picked one, or named what to change
-  EVIDENCE: pending
+- [x] G9: He has seen the three versions and picked one, or named what to change
+  EVIDENCE: 3 Dec, he named the changes: C's flowers are the base, no cable braid, plugs back, one small light bouquet, fewer types and colors that he picks from the parts list. His words are in feedback-2026-12-03.md.
