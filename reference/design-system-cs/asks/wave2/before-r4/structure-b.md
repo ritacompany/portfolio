@@ -17,15 +17,15 @@ The page is told the way his framework case study tells a product: the hero give
 ### Hero
 Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: Design systems and building with AI.
-Statement: Designed as a Figma library that AI agents can use to build Mondai's screens.
+Statement: Designed as a Figma library that Mondai's designers and AI agents build screens from.
 Body: Mondai is a startup that hasn't launched, and five of its design sprints already add up to about 300 screens. It needed a design system of its own. AI agents could now build screens straight into Figma, so I built one they could work from. When an agent builds in the file, there's nobody to ask. If the file doesn't say what a grey is for, the agent guesses.
-When I started, Mondai had a button, a palette, four brand images and two typefaces. I built the system from there and wrote into the file what an agent can't work out by looking: what each colour is for, where a panel should end and when something counts as a component. Agents have since built whole features from it. It isn't finished. When I had fresh agents rebuild a screen from the library alone, they made about as many mistakes the second time as the first.
+When I started, Mondai had a button, a palette, four brand images and two typefaces. I built the system from there and wrote into the file what an agent can't work out by looking, like what each colour is for and where a panel should end. Agents have since built whole features from it, though it isn't finished: when I had fresh agents rebuild a screen from the library alone, they made about as many mistakes the second time as the first.
 Image: A Studio screen an agent built in Figma, with the colour names and component descriptions it used labelled beside it.
 
 ### The foundation
 Eyebrow: Colour and spacing
-Headline: For colour, I went back to the screens Mondai already had, which used a colour in about 40,000 places.
-Body: I had those colours sorted by the job each one did, like a title, an outline or a selected state. I gave each job one colour, the shade the screens already used most for it. Where one job was split across several shades, I picked which one stayed. I set the spacing on real screens too. I tried the gaps on four of them. Two cards looked right 32 pixels apart, but text with no card around it needed 48 before it read as its own area.
+Headline: Before naming any colours, I went back to Mondai's existing screens, which had about 40,000 colour uses between them.
+Body: Every use was sorted by the job it did, like a title, an outline or a selected state. For each job I kept the shade the screens already used most. Where one job was split across several shades, I picked which one stayed. I set the spacing on real screens too. I tried the gaps on four of them. Two cards looked right 32 pixels apart, but text with no card around it needed 48 before it read as its own area.
 Pressure: none
 Image: The colour audit for three jobs (a title, an outline, a selected state), each row showing the shades the screens used and the one colour it became, beside two of the spacing previews: two cards 32 apart, and bare text 48 from a card.
 
@@ -39,35 +39,35 @@ Image: Studio's 42 screens on one board in flow order, from its first screen to 
 ### The grid
 Eyebrow: The grid
 Headline: On the mentor screen for setting a student limit, a panel's right edge fell between two columns.
-Body: I lined it up by hand. Agents had never lined anything up with the grid, because the file only called it a guide for checking alignment, and they read that as optional. An agent places a frame by its numbers rather than by eye. Now the file tells an agent to read the grid, work out where each of the 12 columns ends and stretch every panel to the nearest one.
+Body: I lined it up by hand. Agents had never lined anything up with the grid, because the file only called it a guide for checking alignment, and they read that as optional. They place frames by their numbers, so a guide they aren't told to follow does nothing. So I changed the line. Agents now work out where the 12 columns end before they place anything, and each panel runs to the nearest edge.
 Pressure: a reader that did not exist before
 Image: The mentor screen with its 12 columns showing, the panel before and after its right edge met the column.
 
 ### Colour picker
 Eyebrow: Colour picker
 Headline: A colour called Text/Placeholder was on 213 layers in Mondai's file. Only 2 of them were placeholders.
-Body: The rest were times, dates and inactive labels. On a screen it's obvious what that grey is for, but an agent only sees the name. I renamed it Text/Meta. I also took the raw shades out of the colour picker. They had filled about three quarters of the list, and no layer changed colour when they went. The picker holds only colours named for the job they do. It was the same with components. At the first audit, 4 of the library's 94 had a line saying what they were for. Now 105 of 106 do.
+Body: The rest were times, dates and inactive labels. On a screen it's obvious what that grey is for, but an agent only sees the name. I renamed it Text/Meta. I also took the raw shades out of the colour picker. They had filled about three quarters of the list, and no layer changed colour when they went. Now the picker only has the named colours. Components had the same problem. At the first audit, 4 of the library's 94 had a line saying what they were for. Now 105 of 106 do.
 Pressure: none
 Image: The colour picker as a builder sees it, names only, with Text/Meta selected, beside the times and dates it colours on a real screen.
 
 ### Components
 Eyebrow: Components
 Headline: Agents marked 51 parts of one redesign as needing new library work, and 44 of them needed none.
-Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. Today an agent sorts each part with a question from the file: does a user click it, open it or drag it? A list row someone clicks needs a hover and a pressed state, so an agent builds it on a library component from the first screen it appears on. The seven that were real work came to me: six missing states on existing parts and one possible new part.
+Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. Nobody clicks a quote, opens it or drags it, so it stays as text and a line. A list row gets clicked, so it needs hover and pressed states and goes on a library component from the first screen it appears on. That click, open or drag question is now in the file for agents. The seven that were real work came to me: six missing states on existing parts and one possible new part.
 Pressure: none
 Image: The quote block as agents marked it, a new component, beside the same block taken apart into a text style and a line, with a clickable list row and its hover and pressed states next to it.
 
 ### Checks and review
 Eyebrow: Checks and review
-Headline: Before a screen reaches me, scripts check it for every mistake they can see.
-Body: They look for things like text with no style, spacing off the scale or two primary buttons on one screen. An earlier feature, built before the checks ran on every change, went to developers with 596 of those faults across its 99 screens. Studio went with none, because by then no change to the file counted as done until the checks came back clean. They're Mondai's own checks, so Studio's zero only covers what the scripts look for. My review didn't shrink. Studio's last round had 21 asks, the most of its five rounds.
+Headline: Scripts read every screen before I do.
+Body: They look for things like text with no style, spacing off the scale or two primary buttons on one screen. An earlier feature, built before the checks ran on every change, went to developers with 596 of those faults across its 99 screens. Studio went with none. By then every change an agent made had to pass the checks before it went in. That zero only counts what the scripts know to look for, and my review didn't get lighter: Studio's last round had 21 asks, the most of its five.
 Pressure: one person's eye
 Image: One check run on a real Studio screen with the fault it names, beside the faults each feature handed off: 596 on the earlier one, none on Studio.
 
 ### What's still open
 Eyebrow: What's still open
-Headline: Fresh agents rebuilding one of Mondai's screens from the library alone still make about 31 mistakes a build.
-Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, or 31 without two counts the agents didn't cause. Some things moved: every agent in the second round got the date tile right, and none had in the first. Every agent in both rounds missed the brightest text colour. The library's own components aren't fully wired to its colour names yet, and its reach past Figma is still being built. For now, every Mondai screen still comes to me, the mobile ones included.
+Headline: Fresh agents rebuilding one of Mondai's screens from the library alone made no fewer mistakes the second time.
+Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, or 31 without two counts the agents didn't cause. Some things moved: every agent in the second round got the date tile right, and none had in the first. Every agent in both rounds missed the brightest text colour. Some of the library's own components still point at raw shades instead of colour names, and using the library outside Figma is still early. For now, every Mondai screen still comes to me, the mobile ones included.
 Pressure: one person's eye, and a product that keeps growing
 Image: The known screen beside one agent's build from the second round, with the date tile it got right and the text colour it missed marked.
 

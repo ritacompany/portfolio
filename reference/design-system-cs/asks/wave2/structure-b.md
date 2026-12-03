@@ -17,7 +17,7 @@ The page is told the way his framework case study tells a product: the hero give
 ### Hero
 Title: Design System CS
 Meta row: Role: Founding designer. Affiliate: Mondai. Focus: Design systems and building with AI.
-Statement: Designed as a Figma library that Mondai's designers and AI agents build screens from.
+Statement: Designed as a way for Mondai's designers and AI agents to build screens from the same Figma library.
 Body: Mondai is a startup that hasn't launched, and five of its design sprints already add up to about 300 screens. It needed a design system of its own. AI agents could now build screens straight into Figma, so I built one they could work from. When an agent builds in the file, there's nobody to ask. If the file doesn't say what a grey is for, the agent guesses.
 When I started, Mondai had a button, a palette, four brand images and two typefaces. I built the system from there and wrote into the file what an agent can't work out by looking, like what each colour is for and where a panel should end. Agents have since built whole features from it, though it isn't finished: when I had fresh agents rebuild a screen from the library alone, they made about as many mistakes the second time as the first.
 Image: A Studio screen an agent built in Figma, with the colour names and component descriptions it used labelled beside it.
@@ -39,7 +39,7 @@ Image: Studio's 42 screens on one board in flow order, from its first screen to 
 ### The grid
 Eyebrow: The grid
 Headline: On the mentor screen for setting a student limit, a panel's right edge fell between two columns.
-Body: I lined it up by hand. Agents had never lined anything up with the grid, because the file only called it a guide for checking alignment, and they read that as optional. They place frames by their numbers, so a guide they aren't told to follow does nothing. So I changed the line. Agents now work out where the 12 columns end before they place anything, and each panel runs to the nearest edge.
+Body: I lined it up by hand. Agents had never lined anything up with the grid, because the file only called it a guide for checking alignment, and they read that as optional. They place frames by their numbers, so a guide they aren't told to follow does nothing. So I rewrote that line: a panel ends on the nearest of the 12 column edges.
 Pressure: a reader that did not exist before
 Image: The mentor screen with its 12 columns showing, the panel before and after its right edge met the column.
 
@@ -53,7 +53,7 @@ Image: The colour picker as a builder sees it, names only, with Text/Meta select
 ### Components
 Eyebrow: Components
 Headline: Agents marked 51 parts of one redesign as needing new library work, and 44 of them needed none.
-Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. Nobody clicks a quote, opens it or drags it, so it stays as text and a line. A list row gets clicked, so it needs hover and pressed states and goes on a library component from the first screen it appears on. That click, open or drag question is now in the file for agents. The seven that were real work came to me: six missing states on existing parts and one possible new part.
+Body: Most were library parts placed together. One was a past mentor's quote beside a thin line, which agents had marked as a new component on three screens. The rest were parts the library already had, or things the screen didn't need. What sorts them is whether anyone clicks it, opens it or drags it, and that question is in the file now so agents ask it too. Nobody does any of that to a quote, so it stays text and a line. A list row gets clicked, so it needs hover and pressed states and a library component from the first screen it appears on. The seven that were real work came to me: six missing states on existing parts and one possible new part.
 Pressure: none
 Image: The quote block as agents marked it, a new component, beside the same block taken apart into a text style and a line, with a clickable list row and its hover and pressed states next to it.
 
@@ -67,7 +67,7 @@ Image: One check run on a real Studio screen with the fault it names, beside the
 ### What's still open
 Eyebrow: What's still open
 Headline: Fresh agents rebuilding one of Mondai's screens from the library alone made no fewer mistakes the second time.
-Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second averaged 35, or 31 without two counts the agents didn't cause. Some things moved: every agent in the second round got the date tile right, and none had in the first. Every agent in both rounds missed the brightest text colour. Some of the library's own components still point at raw shades instead of colour names, and using the library outside Figma is still early. For now, every Mondai screen still comes to me, the mobile ones included.
+Body: I ran the test twice, five weeks apart. Each time, three fresh agents got the library and a saved copy of one existing screen to rebuild. The first round averaged about 31 mistakes. The second came to 35. Take out what came from a change to the library and a scoring script that misread an icon, and it was 31 again. Some things moved: every agent in the second round got the date tile right, and none had in the first. Every agent in both rounds missed the brightest text colour. Some of the library's own components still point at raw shades instead of colour names, and using the library outside Figma is still early. For now, every Mondai screen still comes to me, the mobile ones included.
 Pressure: one person's eye, and a product that keeps growing
 Image: The known screen beside one agent's build from the second round, with the date tile it got right and the text colour it missed marked.
 
