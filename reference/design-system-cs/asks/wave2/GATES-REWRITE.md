@@ -1,5 +1,7 @@
 # Gates: rewrite of the three structures for the reader (3 Dec)
 
+Retired 4 Dec: G1 made the cold reader pass the stop condition, against RUN-LOOP ("a reader PASS is an input to the judge, never the verdict"). The order is now wave3/LOOP.md; see fixes/2026-12-04-cs3-copy-before-outline.md.
+
 His ask, 3 Dec: do it again with humanizer, section by section, with the tactics bank and the reader in mind, and a
 reader pass. Before copies: `wave2/before/`. Run from `reference/design-system-cs/asks`.
 
