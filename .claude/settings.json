@@ -1,215 +1,225 @@
 {
-  "statusLine": {
-    "type": "command",
-    "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage-statusline.mjs\""
-  },
-  "hooks": {
-    "UserPromptSubmit": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "cat \"$CLAUDE_PROJECT_DIR/.claude/portfolio-rules.md\" 2>/dev/null || true",
-            "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/skills/fix-the-process/hooks/remind.mjs\"",
-            "timeout": 5
-          },
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage-checkpoint.mjs\" prompt",
-            "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-cost-guard.mjs\" prompt",
-            "timeout": 15
-          }
-        ]
-      }
-    ],
-    "PostToolUse": [
-      {
-        "matcher": "Agent|Task",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\" review",
-            "timeout": 30
-          }
-        ]
-      },
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\" post",
-            "timeout": 60
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/copy-check.sh\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/tuner-panel-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "PreToolUse": [
-      {
-        "matcher": "Write|Edit|NotebookEdit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/archive-guard.sh\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/record-intake.sh\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\"",
-            "timeout": 30
-          }
-        ]
-      },
-      {
-        "matcher": "Artifact",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/canvas-copy-guard.mjs\"",
-            "timeout": 30
-          }
-        ]
-      },
-      {
-        "matcher": "mcp__claude-code-remote__create_session",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-repo-guard.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "mcp__.*",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/figma-build-gate.mjs\"",
-            "timeout": 10
-          },
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/figma-copy-match.mjs\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "matcher": "Agent|Task|Write|Edit|MultiEdit",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-cost-guard.mjs\" pre",
-            "timeout": 15
-          }
-        ]
-      },
-      {
-        "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/site-review-gate.mjs\"",
-            "timeout": 10
-          }
-        ]
-      }
-    ],
-    "SubagentStop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\" subagent",
-            "timeout": 30
-          }
-        ]
-      }
-    ],
-    "Stop": [
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage-checkpoint.mjs\" stop",
-            "timeout": 15
-          },
-          {
-            "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/question-box.py\"",
-            "timeout": 10
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-unpushed-guard.mjs\""
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/unlazy-every-turn.mjs\""
-          }
-        ]
-      },
-      {
-        "hooks": [
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-cost-guard.mjs\" stop",
-            "timeout": 15
-          }
-        ]
-      }
+ "statusLine": {
+  "type": "command",
+  "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage-statusline.mjs\""
+ },
+ "hooks": {
+  "UserPromptSubmit": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "cat \"$CLAUDE_PROJECT_DIR/.claude/portfolio-rules.md\" 2>/dev/null || true",
+      "timeout": 5
+     },
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/skills/fix-the-process/hooks/remind.mjs\"",
+      "timeout": 5
+     },
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage-checkpoint.mjs\" prompt",
+      "timeout": 10
+     },
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-cost-guard.mjs\" prompt",
+      "timeout": 15
+     }
     ]
-  }
+   }
+  ],
+  "PostToolUse": [
+   {
+    "matcher": "Agent|Task",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\" review",
+      "timeout": 30
+     }
+    ]
+   },
+   {
+    "matcher": "Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\" post",
+      "timeout": 60
+     }
+    ]
+   },
+   {
+    "matcher": "Write|Edit|Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/copy-check.sh\"",
+      "timeout": 10
+     }
+    ]
+   },
+   {
+    "matcher": "Write|Edit",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/tuner-panel-guard.mjs\"",
+      "timeout": 10
+     }
+    ]
+   }
+  ],
+  "PreToolUse": [
+   {
+    "matcher": "Write|Edit|NotebookEdit|Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/archive-guard.sh\"",
+      "timeout": 10
+     }
+    ]
+   },
+   {
+    "matcher": "Write|Edit|MultiEdit",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "\"$CLAUDE_PROJECT_DIR/.claude/hooks/record-intake.sh\"",
+      "timeout": 10
+     }
+    ]
+   },
+   {
+    "matcher": "Write|Edit|MultiEdit|Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\"",
+      "timeout": 30
+     }
+    ]
+   },
+   {
+    "matcher": "Artifact",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/canvas-copy-guard.mjs\"",
+      "timeout": 30
+     }
+    ]
+   },
+   {
+    "matcher": "mcp__claude-code-remote__create_session",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/session-repo-guard.mjs\"",
+      "timeout": 10
+     }
+    ]
+   },
+   {
+    "matcher": "mcp__.*",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/figma-build-gate.mjs\"",
+      "timeout": 10
+     },
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/figma-copy-match.mjs\"",
+      "timeout": 10
+     }
+    ]
+   },
+   {
+    "matcher": "Agent|Task|Write|Edit|MultiEdit",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-cost-guard.mjs\" pre",
+      "timeout": 15
+     }
+    ]
+   },
+   {
+    "matcher": "Write|Edit|MultiEdit|NotebookEdit|Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/site-review-gate.mjs\"",
+      "timeout": 10
+     }
+    ]
+   },
+   {
+    "matcher": "Write|Edit|MultiEdit|NotebookEdit|Artifact|Workflow|Bash",
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs3-stage-gate.mjs\"",
+      "timeout": 20
+     }
+    ]
+   }
+  ],
+  "SubagentStop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-copy-guard.mjs\" subagent",
+      "timeout": 30
+     }
+    ]
+   }
+  ],
+  "Stop": [
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/usage-checkpoint.mjs\" stop",
+      "timeout": 15
+     },
+     {
+      "type": "command",
+      "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/question-box.py\"",
+      "timeout": 10
+     }
+    ]
+   },
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-unpushed-guard.mjs\""
+     }
+    ]
+   },
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/unlazy-every-turn.mjs\""
+     }
+    ]
+   },
+   {
+    "hooks": [
+     {
+      "type": "command",
+      "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/cs2-cost-guard.mjs\" stop",
+      "timeout": 15
+     }
+    ]
+   }
+  ]
+ }
 }

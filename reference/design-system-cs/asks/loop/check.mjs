@@ -5,6 +5,7 @@
 //   node loop/check.mjs page <PAGE.md> [--approved <APPROVED.md>]     the whole page in reading order
 //   node loop/check.mjs frozen [--root <design-system-cs folder>]      every frozen item in APPROVED.md is where it lives
 //   node loop/check.mjs marks <old PAGE.md> <new PAGE.md> <marks.json> only marked items changed; no third round
+//   node loop/check.mjs outline <OUTLINE.md>                          an outline before any copy (wave3/LOOP.md)
 //   node loop/check.mjs judge <JUDGE file> [--asks <asks folder>]      every ledger row and element is judged; verdict ready
 //   node loop/check.mjs --selftest                                     planted mistakes and a clean copy for every mode
 //
@@ -604,11 +605,85 @@ function selftest() {
   };
   for (const [label, [t, why]] of Object.entries(jp)) count('judge', expectFail('judge', label, ['judge', w(`j/${label.replace(/\W+/g, '-')}.md`, t), '--asks', jdir], why));
 
+
+  // outline
+  const cleanO = w('o/clean.md', CLEAN_OUTLINE);
+  expectPass('outline', 'clean outline', ['outline', cleanO], 'OUTLINE OK');
+  const op = {
+    'no argument': [plant(CLEAN_OUTLINE, /^Argument: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'Argument'],
+    'no repeatable thing': [plant(CLEAN_OUTLINE, /^Repeatable thing: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'Repeatable'],
+    'a section with no sources': [plant(CLEAN_OUTLINE, ' Draws on: CORE-2 problem 4; Vercel layers.', ''), 'no "Draws on:"'],
+    'a section drawing only on the core': [plant(CLEAN_OUTLINE, 'Draws on: CORE-2 problem 4; Vercel layers.', 'Draws on: CORE-2 problem 4; FRAMING.'), 'only on the core'],
+    'a fault title': [plant(CLEAN_OUTLINE, '4. Names that carry meaning.', '4. Agents shrank 80 of 145 buttons.'), 'built on a fault'],
+    'no problems set up': [plant(CLEAN_OUTLINE, '01 A new reader. 02 More screens than one eye. 03 Tools that keep moving. ', ''), 'three or more problems'],
+    'parts not tagged': [plant(plant(CLEAN_OUTLINE, ' Tag: 01.', ''), ' Tag: 03.', ''), 'tagged to a problem'],
+    'hero without his authorship': [plant(CLEAN_OUTLINE, 'he designed and built the system', 'the system exists'), 'designed and built'],
+    'AI credited with the system': [plant(CLEAN_OUTLINE, 'Repeatable thing:', 'Note: Claude built the system.\nRepeatable thing:'), 'credits AI'],
+    'too few sections': ['Argument: x.\nRepeatable thing: y.\n\n1. Hero. he designed and built it. Draws on: HIS-PATTERN; CORE-2.\n2. End. Draws on: framework; CleverX.\n', '5 or more'],
+  };
+  for (const [label, [t, why]] of Object.entries(op)) count('outline', expectFail('outline', label, ['outline', w(`o/${label.replace(/\W+/g, '-')}.md`, t)], why));
+
   fs.rmSync(tmp, { recursive: true, force: true });
   for (const [mode, [c, n]] of Object.entries(tally)) console.log(`${mode}: caught ${c} of ${n} planted`);
   for (const r of report) console.log(r);
   if (bad === 0) console.log('SELFTEST OK'); else { console.log(`SELFTEST FAIL: ${bad} slipped or false alarms`); process.exitCode = 1; }
 }
+
+
+// ---------------------------------------------------------------- outline (wave 3, 4 Dec)
+// The outline is the stage before any copy (wave3/LOOP.md). It passes only when it argues something, sets the
+// problems up as conditions before any of his work, ties each part to a problem, names what each section draws on
+// from the research (not only the core) and credits him with the system. Section titles may not be built on a
+// fault (shrunk, broke, faults, mislabelled ...): he rejected the problem then fix concept (restart/AUDIENCE.md).
+const RESEARCH = ['REFERENCES', 'NEW-REFERENCES', 'HIS-PATTERN', 'framework', 'Haven', 'Marques', 'CleverX', 'Wise', 'BILL', 'Usborne', 'Vercel', 'Salesforce', 'Atlassian', 'Coinbase', 'CASSI', 'Musterhall', 'Xinran', '1Password', 'IndiGo', 'Gale', 'Kukkasela'];
+const FAULT_TITLE = /\b(shrunk|shrank|broke|broken|faults?|bugs?|mislabel+ed|misnamed|wrong|fix(ed|es)?|failed|only \d+ (of|were))\b/i;
+function outlineMode(file) {
+  const f = [], name = path.basename(file);
+  let t; try { t = fs.readFileSync(file, 'utf8'); } catch { return [`${name}: could not be read`]; }
+  if (!/^Argument: \S/m.test(t)) f.push(`${name}: no "Argument:" line (what the page argues, one sentence)`);
+  if (!/^Repeatable thing: \S/m.test(t)) f.push(`${name}: no "Repeatable thing:" line (the one thing a reader retells)`);
+  const parts = t.split(/^(?=\d+\. )/m).slice(1).map((b) => b.split(/\n(?=\S)(?!Draws on|Tag)/)[0].trim());
+  const secs = t.split(/^(?=\d+\. )/m).slice(1).map((b) => b.replace(/\n\n[\s\S]*$/, ''));
+  if (secs.length < 5) f.push(`${name}: ${secs.length} numbered sections; an outline needs the whole page (5 or more)`);
+  const title = (b) => b.replace(/^\d+\.\s*/, '').split(/\.\s/)[0];
+  let probIdx = -1, firstTag = -1, tags = 0;
+  secs.forEach((b, i) => {
+    const label = `section ${i + 1} (${title(b).slice(0, 40)})`;
+    const isCard = /next case study/i.test(title(b));
+    if (!isCard) {
+      const m = /Draws on: ([^\n]+(?:\n(?!\d+\. )[^\n]+)*)/.exec(b);
+      if (!m) f.push(`${name}: ${label} has no "Draws on:" line`);
+      else {
+        const items = m[1].split(/;\s*/).filter((x) => x.trim());
+        if (items.length < 2) f.push(`${name}: ${label} draws on ${items.length} source; name at least two`);
+        if (!RESEARCH.some((r) => m[1].includes(r))) f.push(`${name}: ${label} draws only on the core; name the reference study or shipped page it takes from`);
+      }
+    }
+    if (FAULT_TITLE.test(title(b))) f.push(`${name}: ${label} title is built on a fault ("${title(b)}"); a part enters on the condition it answers, never on what broke`);
+    if (probIdx < 0 && /\b01\b[\s\S]*\b02\b[\s\S]*\b03\b/.test(b)) probIdx = i;
+    if (/^Tag: |\. Tag: |\bTag: 0\d/m.test(b)) { tags++; if (firstTag < 0) firstTag = i; }
+  });
+  if (probIdx < 0) f.push(`${name}: no section sets up three or more problems (01, 02, 03)`);
+  if (tags < 2) f.push(`${name}: ${tags} section(s) tagged to a problem; each part of the system names the problem it answers ("Tag: 01")`);
+  if (probIdx >= 0 && firstTag >= 0 && firstTag < probIdx) f.push(`${name}: a part is tagged before the problems are set up`);
+  if (secs[0] && !/designed and built/i.test(secs[0])) f.push(`${name}: the hero does not say he designed and built the system (ANSWERS.md item 17)`);
+  if (/\b(Claude|AI|agents?) (designed|built|created) (the|Mondai's) (design )?system\b/i.test(t)) f.push(`${name}: credits AI with creating the system (ANSWERS.md item 17)`);
+  return f;
+}
+const CLEAN_OUTLINE = `# Outline
+
+Argument: a design system for a team that builds with AI has to say what it means, and Mondai's does.
+Repeatable thing: colours and parts say what they're for.
+
+1. Hero. Mondai's situation; he designed and built the system, then made it readable to AI. Draws on: HIS-PATTERN hero; CORE-2 problem 1.
+2. What changed in the field. 01 A new reader. 02 More screens than one eye. 03 Tools that keep moving. Draws on: NEW-REFERENCES problem shapes; HIS-PATTERN context section.
+3. The system he designed, shown once. Draws on: framework foundation; CleverX brand before buttons.
+4. Names that carry meaning. Tag: 01. Draws on: CORE-2 problem 2; Haven insight chips.
+5. Reasons beside the rules. Tag: 03. Draws on: CORE-2 problem 4; Vercel layers.
+6. Checks and review. Tag: 02. Draws on: CORE-2 problem 3; Xinran Ma one rule.
+7. What's still open. Draws on: framework ending; CleverX what I never measured.
+8. Next case study card.
+`;
 
 // ---------------------------------------------------------------- command
 const args = process.argv.slice(2);
@@ -620,6 +695,7 @@ try {
   else if (mode === 'page') { const a = takeOpt(args, '--approved') || path.join(ASKS_DIR, 'APPROVED.md'); finish(args[0] ? pageMode(args[0], a) : ['page: name the PAGE.md file'], 'PAGE OK'); }
   else if (mode === 'frozen') finish(frozenMode(takeOpt(args, '--root') || CS_DIR), 'FROZEN OK');
   else if (mode === 'marks') finish(args.length === 3 ? marksMode(...args) : ['marks: needs <old PAGE.md> <new PAGE.md> <marks.json>'], 'MARKS OK');
+  else if (mode === 'outline') finish(args[0] ? outlineMode(args[0]) : ['outline: name the outline file'], 'OUTLINE OK');
   else if (mode === 'judge') { const a = takeOpt(args, '--asks') || ASKS_DIR; finish(args[0] ? judgeMode(args[0], a) : ['judge: name the JUDGE file'], 'JUDGE OK'); }
   else finish(['usage: node loop/check.mjs structures <files...> | page <PAGE.md> | frozen | marks <old> <new> <marks.json> | judge <JUDGE file> | --selftest'], '');
 } catch (e) { console.log('FAIL ' + (e && e.message ? e.message : e)); process.exitCode = 1; }

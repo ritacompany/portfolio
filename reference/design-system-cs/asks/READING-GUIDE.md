@@ -1,5 +1,7 @@
 # CS3: reading guide for the new lead (2 Dec)
 
+**From 4 Dec the working order is `wave3/LOOP.md`: an approved outline before any copy (a hook enforces it). The current outline is `wave3/OUTLINE-CONNECTED.md`; authorship is `../ANSWERS.md` item 17.**
+
 This is not a summary. Every point that matters lives in the files below, as source. Read them in this order, in full,
 before you do anything. Then do the check in `PICKUP-CHECK.md`. You are not the lead until Chadwick has confirmed your
 read back.
