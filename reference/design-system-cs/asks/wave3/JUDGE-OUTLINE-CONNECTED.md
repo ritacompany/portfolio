@@ -1,145 +1,150 @@
-# Judge: OUTLINE-CONNECTED.md (CS3 outline, version 2, 4 Dec)
+# Judge: OUTLINE-CONNECTED.md (CS3 outline, version 3, 4 Dec)
 
-File judged: `wave3/OUTLINE-CONNECTED.md`, judged on its own. Version 1 and its judge were not opened.
+Judged: `wave3/OUTLINE-CONNECTED.md`, on its own. The v1 and v2 outlines and their judges were not opened.
 
-Read in full for this judgement: ASKS.md, STANDING-1DEC.md, STANDING-LATER.md, STANDING-CP1.md, STANDING-4DEC.md, the 4 Dec source messages, ELEMENTS.md, APPROVED.md, wave1/CORE-2.md, wave1/FRAMING.md, restart/AUDIENCE.md (including what he rejected), ANSWERS.md item 17, NUMBERS.md, synthesis/HIS-PATTERN.md, REFERENCES.md and NEW-REFERENCES.md. Spot checks: the tactics bank entries the outline names (`docs/about-source/case_study_tactics.html`, `tactics_bank.html`) and the 9 Oct entry in the Mondai decision record for the dialog and popover rule.
+Read in full for this judgment: ASKS.md, STANDING-1DEC.md, STANDING-LATER.md, STANDING-CP1.md, STANDING-4DEC.md, ELEMENTS.md, APPROVED.md, wave1/CORE-2.md, wave1/FRAMING.md, restart/AUDIENCE.md, ANSWERS.md item 17, NUMBERS.md (N1 to N5, N9, N12, N13, N17, N18, N22 to N25 checked line by line), synthesis/HIS-PATTERN.md, synthesis/REFERENCES.md, synthesis/NEW-REFERENCES.md, the twelve tactic entries in docs/about-source/case_study_tactics.html and their short names in bank-walk.md, Mondai DECISIONS.md 9 Oct, Mondai design-system-ai/RESEARCH.md findings 1 to 4 and Mondai ops/check-ledger.md (dates of the Figma checks). Sources opened where a row needed it: restart/HIS-NOTES-1DEC.md, source/2026-12-02-checkpoint1-notes.md, source/2026-12-04-messages.md.
 
-Labels. Kept: the outline already shows it, with where. Missed: the outline could show it now and does not. Later: only judgeable once copy exists, with why. Process rows (how the work is run, not what the page says) are marked kept only as far as an outline can hold them: nothing in this outline breaks them, and whether the run met them is outside this file.
+Marks: kept (where), missed (what is missing), later (only judgeable at copy stage, or a process ask the lead's run answers rather than the page, with why).
 
 ## ASKS.md
 
-- A1: kept as far as an outline can hold it. Process ask (harness before notes); nothing here breaks it.
-- A2: kept as far as an outline can hold it. Process ask (the ledger); the outline header names every ledger as read.
-- A3: kept as far as an outline can hold it. Process ask (how sessions split); not an outline matter.
-- A4: kept. Every section carries an Asks line, and this judge names every row; nothing he said is dropped by the outline itself.
-- A5: kept as far as an outline can hold it. Process ask (use the harness); the outline went through the outline check and this judge.
-- A6: kept. The outline settles order and content before any copy, which is the step that stops copy rounds looping.
-- A7: kept. No sentence of his is quoted or used as support anywhere in the outline; his notes appear only as "his brief".
-- A8: kept. No reasoning is traced to him or to Claude; the authorship line points to ANSWERS.md item 17.
-- A9: kept. Sections 5 and 6 carry E16 (the call, not the conversation) and the hero states authorship per item 17, without a disclaimer line.
-- A10: kept as far as an outline can hold it. Process ask (structural cleanup); not an outline matter.
-- A11: kept as far as an outline can hold it. Process ask (where he comes in); not an outline matter.
-- A12: kept. Each section names what it tells the reader, its tactic, the asks it holds and its sources.
-- A13: kept. The outline answers the named problems with mechanisms on the page: conditions instead of faults (black and white framing), no quoting (quote mining), every element tagged (one focus).
-- A14: kept. Four conditions open in the hero and section 2 and recur in sections 3 to 8, each tagged.
-- A15: kept. Conditions are not one per section (sections carry one to three and they repeat), and the order follows cause, not a template.
-- A16: kept. Every section lists the elements it carries; E1 to E17 are each tagged somewhere.
-- A17: kept as far as an outline can hold it. Process ask (plan before sessions); not an outline matter.
-- A18: kept as far as an outline can hold it. Process ask (state limits); not an outline matter.
+- A1 later: process ask (harness built before his notes are read); answered by the run, not by an outline.
+- A2 kept: the header names every ledger and the outline cites row ids from each.
+- A3 later: process ask (how sessions are split); not a page matter.
+- A4 kept: every section carries ask ids and this judge names every row; note that E18 to E21 are cited in no section's Asks line (E19 is visible through the Draws on lines).
+- A5 later: process ask (harness use); the outline check and this judge are the harness, the outline itself cannot show it.
+- A6 kept: the outline stage comes before any copy (F6), which is the plan's guard against copy rewrite rounds.
+- A7 kept: no line of his is quoted or mined; sources are his shipped pages, the records and the research. The 9 Oct entry is used for its rule, not its quote.
+- A8 kept: authorship per ANSWERS item 17 in the header; no reasoning is traced to him alone; section 6 shows his standard as what the system holds.
+- A9 kept: section 6 (cs-t27, "I" on his calls, agents on theirs) and the hero's authorship line carry the framing; the voice itself is checked again at copy.
+- A10 later: process ask (structural cleanup of how the work runs).
+- A11 later: process ask (where he comes in on the run).
+- A12 later: process ask (each idea names its output and check); the outline does name an image, a tactic and sources per section.
+- A13 later: process ask (mechanisms against loops and lost asks).
+- A14 kept: four conditions recur across sections 1 to 8 (01 in 1, 3, 6, 7; 02 in 1 to 5; 03 in 2, 6, 7, 8; 04 in 2, 5, 8), never one block at the top.
+- A15 kept: conditions recur unevenly, no one problem per section, sections differ in shape (cards, spread, rule with reason, sprint, open list).
+- A16 kept: Argument, Story and per section Asks lines keep the point, the situation, the craft, the system at work, numbers and limits in view together.
+- A17 later: process ask (plan before sessions go out).
+- A18 later: process ask (limits on how it was done).
 
 ## STANDING-1DEC.md
 
-- D1: kept. The hero opens on Mondai's situation and the stake for a hiring manager deciding in a scan, not on a block of the system.
-- D2: kept. The outline settles what each section carries; the only form notes (numbered cards, one spread) are carriers taken from his shipped pages, not layout.
-- D3: later. Headlines do not exist yet; the section names are working labels. Judge at copy.
-- D4: later. No header copy yet. The working section names ("Meaning carried in the system", "Reasons kept beside the rules") must not become page headers; check at copy.
-- D5: later. Humanizer runs on copy; there is none yet.
-- D6: kept. Four problems (01 to 04); what existed is the starting kit in hero paragraph two; why and what it is for are the argument and the opening.
-- D7: kept. All four are conditions or absences ("Conditions of Mondai's situation, never faults").
-- D8: kept. The argument line is the AI scalable point, and the hero and section 2 start from where Mondai stands.
-- D9: later. Presenting the work at its best inside the record is a copy question.
-- D10: kept. The story line runs from Mondai's situation through the field change, the system, the sprint and the open end.
-- D11: kept. Every section names a tactic from the case study bank (cs) or the general bank (re).
-- D12: kept. The hero keeps "title" in his anatomy and nothing changes it (APPROVED A1). The outline does not write the title out; see the F10 change.
-- D13: kept. Built from the content and research, not patched from round 1 copy.
-- D14: kept. The why is four conditions of Mondai's whole situation, not one gap.
-- D15: later. The substance is in sections 4 and 5 (meaning and reasons carried for a reader that cannot ask). "Without saying it that way" is a wording test: the outline repeats "interprets" from the frozen core, and the copy has to find its own words.
-- D16: kept. Neither agents shipping nor a faster timeline is a reason anywhere; section 2 tells timing as room plus ability.
-- D17: kept. Argument, story and the section 8 ending keep the point and direction in view.
-- D18: kept. Each section states its idea first; details are confined to one example or number per section.
-- D19: kept. Every section has a Draws on line naming the reference or his page it takes from.
-- D20: later. Prose versus bullets is a copy test; a numbered outline is what F6 asks for at this step.
-- D21: kept. The header lists everything read and the argument holds the frozen core.
-- D22: kept as far as an outline can hold it. The research files exist and are cited section by section; the session split is process.
+- D1 kept: the hero and Opening start on Mondai's situation and why it needed its own system, not on a block of the system.
+- D2 kept: no layout anywhere; each section gives what it tells the reader and the image.
+- D3 kept for introducing the work (hero and section 2 come before any part); headlines later, the labels here are working names.
+- D4 kept: no internal label as a header; the title is the kept Design System CS.
+- D5 later: humanizer runs on copy.
+- D6 kept: four conditions (Problems line); what existed (starting kit, hero), why build (condition 01) and what it is for (Argument).
+- D7 kept: every condition is a lack or a pressure of Mondai's situation; none is a fault.
+- D8 kept: Argument and Opening; the AI scalable point starts from how Mondai set up.
+- D9 later: presenting the work at its best inside the record is a copy question.
+- D10 kept: the Story line runs one thread from where Mondai stands to the open end, ordered by cause (cs-t15).
+- D11 kept: every section names a case study tactic; the general bank is used once (re-t37 in section 3).
+- D12 kept: hero title Design System CS.
+- D13 kept: the outline is built from the content and the research, not patched from earlier copy.
+- D14 kept: the why is Mondai's whole situation (hero, condition 01) plus the field (section 2), not one gap.
+- D15 later: the page must make use of the reader that interprets without saying it that way. The Argument and condition 02 use the frozen core's wording ("interpret"), which is fine for the writer; the copy must translate it.
+- D16 kept: no section gives agents shipping work or a faster timeline as the reason; section 7 leaves days and speed out.
+- D17 kept: Argument, Repeatable thing and Story hold the point and the direction; section 8 ends on where it is going.
+- D18 kept: each section opens on one plain line of its idea; details sit in the writer's notes.
+- D19 kept: every section's Draws on line uses HIS-PATTERN, REFERENCES or NEW-REFERENCES as structure and moves.
+- D20 later: the outline is a numbered outline because F6 and F8 ask for one; prose sections are checked at copy.
+- D21 kept: the header lists every source brought together and the Argument holds the frozen core.
+- D22 kept: the deep reference research (REFERENCES, NEW-REFERENCES, HIS-PATTERN) feeds every section.
 
 ## STANDING-LATER.md
 
-- L1: kept. The page opens on Mondai's situation, not on the old library; the 4 of 94 and 596 figures sit inside later parts as how far the system moved. No part is built on decided and rejected.
-- L2: kept. No section tells process as verdicts over time.
-- L3: kept. The verdict frame is absent, not detailed.
-- L4: kept. No section sets out to explain how he thinks; the system and the sprint carry it.
-- L5: kept as far as an outline can hold it. Process ask; not an outline matter.
-- L6: kept as far as an outline can hold it. Process ask (models); not an outline matter.
-- L7: kept as far as an outline can hold it. Process ask (Fable); not an outline matter.
-- L8: kept as far as an outline can hold it. Process ask (where work runs); not an outline matter.
-- L9: kept as far as an outline can hold it. Process ask (sessions); not an outline matter.
-- L10: kept as far as an outline can hold it. Process ask; not an outline matter.
-- L11: kept as far as an outline can hold it. Process ask (lead takeover); not an outline matter.
-- L12: kept as far as an outline can hold it. Process ask (handoffs); not an outline matter.
-- L13: kept as far as an outline can hold it. Process ask (steps 1 to 3); not an outline matter.
+- L1 kept: the page opens on Mondai's situation, not the old library falling short; 4 of 94 appears only as the starting point of a count in section 4; no part rests on decided or rejected.
+- L2 kept: no section tells process as verdicts over time.
+- L3 kept: the verdict frame is gone, not detailed further.
+- L4 kept: every section is about the system and what it does; none sets out to explain how he thinks.
+- L5 later: process ask (feedback before decisions, new session).
+- L6 later: process ask (Opus on wave 1).
+- L7 later: process ask (Fable on the right part).
+- L8 later: process ask (where the agents run and how he sees them).
+- L9 later: process ask (sessions, not one chat).
+- L10 later: process ask (workflow acceptable when organised).
+- L11 later: process ask (lead takeover).
+- L12 later: process ask (handoffs lose nothing).
+- L13 later: process ask (steps 1 to 3, then a new lead).
 
 ## STANDING-CP1.md
 
-- C1: kept. The why starts from where Mondai stands, and Mondai is never called an AI product.
-- C2: kept. The driver in the opening is a startup building the system its product is expected to have with what it had (condition 01); people are never the reason.
-- C3: kept as far as an outline can hold it. Process ask (the cap rule); APPROVED A3.
-- C4: kept. Section 2: "there was room for the work and AI had become able to do it"; sprints appear only as the setting of section 7; nothing reads as slow.
-- C5: kept as far as an outline can hold it. Process ask (chat compression); not an outline matter.
-- C6: kept. The argument line matches the frozen core idea in APPROVED A2.
+- C1 kept: Mondai is never called an AI product; the Opening calls it a startup that has not launched.
+- C2 kept: Opening and hero give the driver as a startup building the system its product is expected to have with what it had; people are never the reason.
+- C3 later: process ask (the judge cap explained to him).
+- C4 missed: the Story line says the page "shows the change in the field that set the work going". His checkpoint note gives the trigger as partly the sprints and mainly that there was time to do it, and CORE-2 records that no file says why the system was built when it was. Section 2's own timing line is right ("there was room for the work and AI could now do it"); the Story line makes the field change the cause and so pushes timing toward a main point.
+- C5 later: process ask (no compression at that moment).
+- C6 kept: the Argument carries the frozen core idea (APPROVED A2).
 
 ## STANDING-4DEC.md
 
-- F1: later. Section by section writing, humanizer and natural tense apply to copy. Section 4 already asks for the reason in the present tense.
-- F2: kept. Every section names its tactic, and the hero names the reader (a hiring manager deciding in a scan). The reader's stop signals in AUDIENCE.md (a tokens explainer reads junior) bear on section 4 at copy.
-- F3: kept as far as an outline can hold it. Process ask on checks; this judge tests the outline against every ledger and the research, and writes what it found.
-- F4: kept as far as an outline can hold it. Process ask; not an outline matter.
-- F5: kept as far as an outline can hold it. Process ask; not an outline matter.
-- F6: kept. The outline is short enough to present in chat and carries no page copy or canvas.
-- F7: kept. Section 3 shows "His system as a piece of design"; section 6 makes his standard the thing the checks and his review hold. Watch at copy: condition 03 is worded "one person's eye", and section 8 says "One person's eye is still the last step"; that wording must read as review capacity, never as his design being calls made by eye.
-- F8: kept. Argument, repeatable thing, opening, problems and story all come before the section list.
-- F9: kept. The hero says he designed and built the system from the starting kit, then made it AI scalable; the header points to ANSWERS.md item 17; nothing credits AI or Claude with the system.
-- F10: missed. The section points mix what the reader is told with ask ids, condition numbers, tactic codes and source lists in one run on line, which is the "I don't even know what you're talking about" problem in his 4 Dec message. Specific gaps: tactic codes are given with names but no plain gloss except in section 1 ("Steal the thunder"); cs-t40 "The inevitable decision" is an anti pattern in the bank (its entry says "This is the failure") and the outline names it as a tactic without saying it is the failure being avoided; section 5's example (dialog buttons fill, a popover keeps its own rule) does not say why it matters to the reader; section 6's "each correction goes to whatever can hold it" is vague; "Haven condition chips" is a coined label (Haven's chips are insight chips); the title is not written out.
-- F11: kept. The header says the four conditions are his placeholders.
-- F12: missed. Sources are shown per section, but his visual input is not connected: he praised pages that "visually show" the system and AUDIENCE implication 8 says each section must say what image it needs; HIS-PATTERN change 4 says the strongest images are screens built from the system beside its legible layer. Only sections 2 (cards) and 3 (one spread) name a carrier; sections 4 to 8 name none, and section 7, the real sprint, does not name its screens.
-- F13: kept as far as an outline can hold it. Process ask; not an outline matter.
-- F14: kept as far as an outline can hold it. This judge covers every ledger and every element, not only the research.
+- F1 later: section by section writing, humanizer and tense are copy stage.
+- F2 kept: every section names its tactic; the hero names the hiring manager deciding in a scan; tactics such as cs-t38 are chosen for a stranger. Watch at copy: section 4 sits close to the tokens section and the colour section he rejected (AUDIENCE, What he rejected), so it has to read as judgment with a count, not an explainer.
+- F3 later: process ask (checks test the real work and are shown to him); this judge is one such check.
+- F4 later: process ask (cause and harness fix for a failure).
+- F5 later: process ask (keep working instead of checking in).
+- F6 kept: a short outline for chat, no canvas and no page copy.
+- F7 kept: section 3 "The system he designed" and section 4 present the system as his design; nothing reduces it to fixes or calls made by eye. Condition 03's name "one person's eye" is about review capacity, not his design; keep it that way in copy.
+- F8 kept: Argument, Opening, Problems and Story come before the section list.
+- F9 kept: header cites ANSWERS item 17; the hero says he designed and built the system and then made it AI scalable; nothing credits AI or Claude with creating it.
+- F10 kept: each section's first line says plainly what the reader is told; tactic codes and condition numbers sit in the writer's notes.
+- F11 kept: header says the four conditions are his placeholders.
+- F12 kept: each section draws on several kinds of source together (his pages, references, numbers, Mondai decisions, his rejections in AUDIENCE). Recommended, not blocking: the Marques page is the model he said yes to (AUDIENCE, What he liked), and sections 3 to 7 follow its chapter order (system, contracts and rules, checks, AI builds), yet it is named only in section 8. Name it where its shape is used.
+- F13 later: process ask (a fix that stops the loop recurring).
+- F14 kept: this judge tests the outline against every ledger of his asks and the research.
 
 ## ELEMENTS.md
 
-- E1: kept. Argument line and hero.
-- E2: kept. Argument line ("grow as AI's ability grows without the product's quality resting on who or what drew a screen").
-- E3: kept. Opening, hero paragraph one and condition 01.
-- E4: kept. No line gives people as the driver; the ending's "small team" is a setting. The positive half (fewer people is one thing AI makes easier) is not stated, and section 7 tags E4 and C2 without content that carries them; harmless, but the tag is empty.
-- E5: kept. Mondai is never called an AI product.
-- E6: kept. Section 2 tells timing as room plus ability, with the tools changing.
-- E7: kept. Sections 4 and 5.
-- E8: kept. Section 6.
-- E9: kept. Section 7.
-- E10: kept. Rule captions in section 3, restraint in section 5 (a default, not a law), where it stops in section 8, real screens in section 7.
-- E11: kept. Section 4 (4 of 94 to 105 of 106) and section 7 (596 against the Studio handoff), each with its starting point.
-- E12: kept. Section 8 names the flat agent test, the review that did not shrink, component wiring and reach past Figma; nothing claims faster drawing or fewer repeats.
-- E13: kept. Four conditions, tagged through sections 2 to 8, never faults, repeating rather than one per section.
-- E14: kept. Section 8 brings conditions 03 and 04 back as work in progress.
-- E15: kept. Section 8 ends looking ahead to a small team whose design keeps scaling with AI.
-- E16: later. Voice is a copy test; sections 5 and 6 set it up (cs-t27 puts him as subject of his calls).
-- E17: kept, with one risk. No section is a decided and rejected record. The risk is cs-t40 on section 4: the bank's fix for it is to say "what else it could plausibly have been", which in practice becomes options weighed. See the change below.
-- E18: later. The hero introduces the case study for its reader and the story line is whole, but headlines and prose do not exist yet.
-- E19: kept. Draws on lines take structure and moves from the references and his pages; none is used as a source of his thinking.
-- E20: later. Humanizer and the reader check run on copy.
-- E21: kept. CS2's ground does not appear, so nothing is absorbed.
+- E1 kept: Argument; hero; section 3.
+- E2 kept: Argument ("without the product's quality resting on who or what drew a screen"); hero; section 8.
+- E3 kept: Opening; hero.
+- E4 kept by absence: no section gives people as the driver. It is cited in section 7's Asks line, where nothing about people appears; drop it there or say where it lands.
+- E5 kept: no "AI product" anywhere.
+- E6 kept: section 2 timing line ("room for the work and AI could now do it"); sprints appear only as setting (section 7). The Story line fix is under C4.
+- E7 kept: section 4 (colours by job, components that say their use, one spacing ladder, reasons beside) and section 5.
+- E8 kept: section 6.
+- E9 kept: section 7 (built inside the live work, arriving at handoff clean, his review on every screen).
+- E10 kept: rule captions (section 3), a rule with its consequence and its limit (section 5), restraint in the popover exception (section 5), where it stops (section 8), real screens (section 7).
+- E11 kept: section 4 (4 of 94 to 105 of 106) and section 7 (596 then 0), both with starting points. Print 596 with its 99 screens and Studio's 42 at copy so the pair compares like with like.
+- E12 kept: section 8 (review not shrunk, fresh agents not better, wiring unfinished, reach past Figma).
+- E13 kept: four conditions spread across sections, still true at the end of each part, returning in section 8.
+- E14 kept: hero (cs-t25, still being built) and section 8.
+- E15 kept: section 8, toward a small team whose design keeps scaling with AI.
+- E16 kept: section 6 (cs-t27); no line on who drafted what; AI named as reader and builder. The voice itself is checked at copy.
+- E17 kept: no decided and rejected record, no options weighed, no timeline anywhere.
+- E18 later: the Story line makes it a story; headlines and prose are copy stage.
+- E19 kept: Draws on lines use the reference analysis and his page patterns as structure only.
+- E20 later: humanizer and the reader check run on copy.
+- E21 kept: CS2's ground (pages AI writes for each user) is not taken in anywhere.
 
-## Facts and numbers checked
+## Facts and numbers
 
 Traced:
-- Starting kit of a button, a palette, four brand images and two typefaces: ANSWERS.md item 4.
-- Components describing their use, 4 of 94 to 105 of 106: NUMBERS N22, CONFIRMED.
-- Studio, 42 screens: N2, CONFIRMED.
-- An earlier sprint drawn before the checks handed off 596 faults: N9 (Journey Advisement, 99 screens), with N4 for "before the library and checks were rebuilt".
-- The review has not shrunk: N12. Fresh agents not better yet: N17. Component wiring unfinished: N25. Reach past the design file unfinished: CORE-2, not verified list.
-- AI became able to build in a design file that year, ways of handing a system to AI kept changing: CORE-2 and APPROVED A2, from design-system-ai/RESEARCH.md. Section 2 does not cite CORE-2 or that research for it; its Draws on names only HIS-PATTERN and the reference files, which do not hold this fact.
-- Teams that pointed agents at systems written for people found the agents guessed: NEW-REFERENCES entries 2 and 7 (1Password, monday.com) and REFERENCES (Marques, Usborne).
-- Buttons in a dialog fill the width, a popover keeps its own rule: Mondai DECISIONS.md, 9 Oct ("usually fill ... the default, not a law"). The outline cites CORE-2 problem 4, which does not hold this example.
+- Starting kit (button, palette, four brand images, two typefaces): ANSWERS items 1 and 4.
+- Mondai a startup that has not launched: CORE-2 sources (framework page; startup from his direction).
+- AI able to build inside a design file that year: Mondai RESEARCH finding 4 (Figma opened the canvas to agents, 24 Mar 2026).
+- Teams that pointed agents at systems written for people found the agents guessed: NEW-REFERENCES entries 1, 2 and 7; RESEARCH finding 4. NEW-REFERENCES says its quotes are unchecked, so they go through a claim check before copy.
+- Ways of handing a system to AI changed more than once during the year: CORE-2 condition 4 citing RESEARCH findings 1, 3 and 4.
+- Components with a description 4 of 94 to 105 of 106: N22, CONFIRMED.
+- Colours by job and roles only in pickers: DECISIONS 17 and 22 Oct, N32. One spacing ladder: DECISIONS 12 Nov (via CORE-2).
+- Dialog rule: DECISIONS 9 Oct. The record says buttons in a dialog or popover usually fill, a default and not a law. The outline's example drops "usually"; the copy must keep it, since the default against law point is the section's whole warrant.
+- Corrections becoming checks or rules: DECISIONS 16 Oct; check-ledger (13 of his corrections as node tests, 16 Oct).
+- Studio 42 screens: N2. Studio handed off with 0 of the check's faults: N9. Earlier sprint 596: N9 (Journey Advisement, 99 screens). Finished before the check existed: Journey Advisement's handoff was 9 Oct (N4); the Figma screen check and craft check date from 14 and 16 Oct (check-ledger). Every change ending only with the check clean: N9 and check-ledger turn-check rule 5. Every screen through his review: DECISIONS 8 Oct, N12.
+- Review not shrunk: N12. Fresh agents not better: N17 (31 before, 35 after). Wiring unfinished: N25. Reach past Figma unbuilt: CORE-2 (INTEGRATION-PLAN, N21).
 
-Do not trace:
-- "with the tools changing several times a year" (problems line, condition 04). CORE-2 and APPROVED A2 say the tools "changed more than once during the year" and "kept changing". "Several times a year" is a stronger, unsourced frequency.
-- "Studio ... built by agents". N2 records days and screens built "on the rebuilt library with the checks and harness in place"; it does not say agents built them. The claim rests on CORE-2's reading (lines 13 and 29) and N9's "agents' own" for Mentor events, not on a Studio record. Needs a Studio source or softer wording.
+Does not trace:
+- Story line, "the change in the field that set the work going": no record gives the cause of the work's timing (CORE-2, Taken from his direction), and his own account names sprints in part and having the time (STANDING-CP1 C4). The field change is what made the work possible, not what set it going.
+
+Watch at copy (traces, but can overreach):
+- Repeatable thing, "a designer or an AI agent can build a Mondai screen from it without having to ask": state it as what the system is built to do, not a result; N17 shows fresh agents from the library alone still make about as many mistakes, and N12 shows review did not shrink.
+
+## Tactics
+
+All twelve exist in the banks under the names given and are used as the bank intends: cs-t17 and cs-t25 in the hero (situation and stake up front; the unfinished fact said first, which the reader would meet in section 8 anyway); cs-t15 for the order (cause before the system); cs-t38 in 3 and 4 (gloss only the terms the argument rests on); re-t37 in 3; cs-t11 in 4 (copy must give the derivation of 94 to 106, not just the two counts); cs-t02 in 5 (the warrant is the default against law reason); cs-t27 and cs-t03 in 6; cs-t12 in 7 with its cause named, as the bank asks (the gate rule, which N9 itself gives as the reason for the zero); cs-t33 in 7 (Studio is typical, since the other gated sprint also reached 0 of the agents' own faults; say so to avoid the best case read); cs-t28 in 8 (specific gaps with their numbers, near the end, not first).
 
 ## Verdict
 
-Not ready. The structure, argument, opening, problems and story hold his asks, and the record's limits are honoured. Five changes before it goes to him, each small:
+Not ready. One change, tied to C4: rewrite the Story line so the field change is what made the work possible and the timing stays light, as section 2 already says ("there was room for the work and AI could now do it"), with sprints as setting; do not name the field change as what set the work going. With that change made, every row and element above is kept or later and the outline is ready for him.
 
-1. F10: split each section into one plain line on what the reader is told, then the metadata (tactic, asks, sources) beneath it. Give every tactic a few plain words, as section 1 does. Write the title out in the hero ("Design System CS", APPROVED A1, D12). Replace "Haven condition chips" with what it is (Haven's insight chips, used as tags to the conditions). Rewrite section 5's example to say what it shows the reader (a rule kept as a default, with its reason, so an agent can tell an ordinary dialog from the case the rule leaves open), and section 6's "whatever can hold it" as what actually holds a correction (a check, a rule or his review).
-2. E17 and F10: on section 4, either drop cs-t40 or say plainly that it names the failure being avoided (the decision narrated as obvious), and that the page answers it with the reason for an interpreting reader, never with options weighed.
-3. F12: name the image each of sections 4 to 8 carries, from his own screens and system, as AUDIENCE implication 8 and HIS-PATTERN change 4 ask; at least section 7 must name a real Studio screen built from the system beside the parts it used.
-4. Fact, condition 04: change "several times a year" to the sourced "more than once during the year" (CORE-2, APPROVED A2).
-5. Fact, section 7 (E9, E11): source "built by agents" for Studio or word it as the record holds it, and name the cause of the 596 to zero difference in the outline now (N9: the later sprints ran under the rule that a Figma change ends only with the check clean), since cs-t12 fails when the cause is left for the reader to infer. Add CORE-2 or the RESEARCH.md findings to section 2's Draws on, and DECISIONS 9 Oct to section 5's.
+Recommended alongside it, not blocking: name the Marques page where its shape is used in sections 3 to 7 (F12); drop E4 from section 7's Asks line or place it (E4); keep "usually" in the dialog rule example (section 5); print 596 with 99 screens and 42 with Studio (E11); state the Repeatable thing as intent, not result (E12).
