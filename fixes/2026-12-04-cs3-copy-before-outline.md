@@ -27,12 +27,12 @@ Why not earlier layers: 1, the conflict (G1 against RUN-LOOP 149) is resolved to
 Replaces: n/a
 
 ## Check
-Check: node reference/design-system-cs/asks/loop/check.mjs outline <file> (argument, repeatable thing, 5 or more sections, three or more problems set up before any tagged part, two or more tagged parts, every section draws on the research and not only the core, no section title built on a fault, hero credits him with designing and building the system, nothing credits AI with creating it). Self test: outline caught 10 of 10 planted, clean copy passes (SELFTEST OK). Gate: .claude/hooks/cs3-stage-gate.mjs blocks writes, renders and canvas publishes of CS3 page copy unless APPROVED.md has an Outline entry whose file passes the check; .claude/hooks/tests/cs3-stage-gate-cases.mjs prints CASES OK (6 blocked, 4 allowed).
+Check: node reference/design-system-cs/asks/loop/check.mjs outline <file> (argument, repeatable thing, 5 or more sections, three or more problems set up before any tagged part, two or more tagged parts, every section draws on the research and not only the core, no section title built on a fault, hero credits him with designing and building the system, nothing credits AI with creating it). Self test: outline caught 10 of 10 planted, clean copy passes (SELFTEST OK). Gate: .claude/hooks/cs3-stage-gate.mjs blocks writes, renders and canvas publishes of CS3 page copy unless APPROVED.md has an Outline entry whose file passes the check; .claude/hooks/tests/cs3-stage-gate-cases.mjs prints CASES OK (6 blocked, 4 allowed). Added after his question on 4 Dec ("it's more than just the research ... everything I've talked about"): the gate also requires a separate judge's file for the approved outline that names every row of ASKS.md, every STANDING-*.md ledger (his 3 and 4 Dec messages are now STANDING-4DEC.md, copied by script, ASKS OK) and ELEMENTS.md with a ready verdict; tested: an approved but unjudged outline is blocked.
 Result on bad output: FAIL. wave3/OUTLINES.md: FAIL no "Argument:" line; FAIL section 1 (Opening) has no "Draws on:" line. wave3/OUTLINES-2.md: FAIL no "Argument:" line. wave2/structure-a.md: FAIL 0 numbered sections; FAIL no section sets up three or more problems.
 
 ## Change
 Files changed: reference/design-system-cs/asks/loop/check.mjs (outline mode and self test), .claude/hooks/cs3-stage-gate.mjs (new), .claude/hooks/tests/cs3-stage-gate-cases.mjs (new), .claude/settings.json (hook registered), reference/design-system-cs/asks/wave3/LOOP.md (new), reference/design-system-cs/asks/READING-GUIDE.md (one pointer line), reference/design-system-cs/ANSWERS.md (item 17, authorship)
-Instruction lines: +6 / -0
+Instruction lines: +7 / -0
 Net growth reason: LOOP.md's four steps and the reading guide pointer are the only instruction text; they name the gate and the check so a new lead knows why it is refused. The rule itself now lives in the hook and the check, not in text.
 
 ## Verification

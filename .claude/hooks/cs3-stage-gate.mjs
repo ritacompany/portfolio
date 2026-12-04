@@ -3,7 +3,8 @@
 // Page copy for CS3 cannot be written or put on the canvas until Chadwick has approved an outline. Approved means
 // reference/design-system-cs/asks/APPROVED.md has a heading "## A<n> Outline: <file under asks/> (<date>)" with
 // his words under it, and that file passes `node asks/loop/check.mjs outline <file>` (argument, problems set up
-// before his work, each part tagged to a problem, sources from the research on every section, his authorship).
+// before his work, each part tagged to a problem, sources from the research on every section, his authorship)
+// and asks/<dir>/JUDGE-<outline file> passes `check.mjs judge`: a separate judge named every row of his asks.
 // Gated: writes to asks/wave*/structure-*.md, asks/**/PAGE.md, versions/*.md and canvas boards other than Master;
 // Artifact publishes of those boards to the CS3 canvas; Workflow scripts and Bash commands that write those files.
 // What it cannot do: judge whether the outline is good, or stop a lead from writing a false approval line. Writing
@@ -51,6 +52,13 @@ function approvedOutline() {
   if (!fs.existsSync(file)) return `the approved outline ${m[1]} does not exist`;
   const r = spawnSync('node', [path.join(CS, 'asks/loop/check.mjs'), 'outline', file], { encoding: 'utf8' });
   if (r.status !== 0) return `the approved outline ${m[1]} fails the outline check:\n${(r.stdout || '').trim()}`;
+  // His words, not only the research: a separate judge reads the outline against every row of ASKS.md, every
+  // STANDING-*.md ledger and ELEMENTS.md, and its file must pass the judge check and name the outline.
+  const judge = path.join(path.dirname(file), `JUDGE-${path.basename(file)}`);
+  if (!fs.existsSync(judge)) return `no judge of the outline against his asks: ${path.relative(path.join(CS, 'asks'), judge)} is missing`;
+  if (!fs.readFileSync(judge, 'utf8').includes(path.basename(file))) return `${path.basename(judge)} does not name the outline it judged`;
+  const j = spawnSync('node', [path.join(CS, 'asks/loop/check.mjs'), 'judge', judge], { encoding: 'utf8' });
+  if (j.status !== 0) return `the outline's judge file fails (every ledger row and element must be named, verdict ready):\n${(j.stdout || '').trim()}`;
   return null;
 }
 const why = approvedOutline();
