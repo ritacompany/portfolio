@@ -610,16 +610,20 @@ function selftest() {
   const cleanO = w('o/clean.md', CLEAN_OUTLINE);
   expectPass('outline', 'clean outline', ['outline', cleanO], 'OUTLINE OK');
   const op = {
-    'no argument': [plant(CLEAN_OUTLINE, /^Argument: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'Argument'],
-    'no repeatable thing': [plant(CLEAN_OUTLINE, /^Repeatable thing: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'Repeatable'],
-    'a section with no sources': [plant(CLEAN_OUTLINE, ' Draws on: CORE-2 problem 4; Vercel layers.', ''), 'no "Draws on:"'],
-    'a section drawing only on the core': [plant(CLEAN_OUTLINE, 'Draws on: CORE-2 problem 4; Vercel layers.', 'Draws on: CORE-2 problem 4; FRAMING.'), 'only on the core'],
-    'a fault title': [plant(CLEAN_OUTLINE, '4. Names that carry meaning.', '4. Agents shrank 80 of 145 buttons.'), 'built on a fault'],
-    'no problems set up': [plant(CLEAN_OUTLINE, '01 A new reader. 02 More screens than one eye. 03 Tools that keep moving. ', ''), 'three or more problems'],
-    'parts not tagged': [plant(plant(CLEAN_OUTLINE, ' Tag: 01.', ''), ' Tag: 03.', ''), 'tagged to a problem'],
-    'hero without his authorship': [plant(CLEAN_OUTLINE, 'he designed and built the system', 'the system exists'), 'designed and built'],
+    'no argument': [plant(CLEAN_OUTLINE, /^Argument: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'no "Argument:"'],
+    'argument without the frozen point': [plant(CLEAN_OUTLINE, 'is AI scalable, so its design grows as AI\'s ability grows', 'says what it means'), 'frozen point'],
+    'no story line': [plant(CLEAN_OUTLINE, /^Story: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'no "Story:"'],
+    'no opening line': [plant(CLEAN_OUTLINE, /^Opening: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'no "Opening:"'],
+    'a fault in the repeatable thing': [plant(CLEAN_OUTLINE, 'the system carries its own meaning, so anyone can build from it without asking', 'Text/Placeholder sat on 213 layers, 2 real'), 'built on a fault'],
+    'a fault title': [plant(CLEAN_OUTLINE, '4. Meaning carried in the system', '4. Agents shrank 80 of 145 buttons'), 'built on a fault'],
+    'only two problems': [plant(CLEAN_OUTLINE, '; 03 one person\'s eye', ''), 'three or more'],
+    'a section with no sources': [plant(CLEAN_OUTLINE, ' Draws on: CORE-2 problem 3; Vercel.', ''), 'no "Draws on:"'],
+    'a section drawing only on the core': [plant(CLEAN_OUTLINE, 'Draws on: CORE-2 problem 3; Vercel.', 'Draws on: CORE-2 problem 3; FRAMING.'), 'only on the core'],
+    'a section with no tactic': [plant(CLEAN_OUTLINE, ' Tactic: cs-t40 The inevitable decision.', ''), 'no tactic'],
+    'a section with no ask ids': [plant(CLEAN_OUTLINE, ' Asks: E8.', ''), 'no ask ids'],
+    'a condition in one slot only': [plant(plant(CLEAN_OUTLINE, '5. Checks and review (condition 03)', '5. Checks and review (condition 02)'), '(conditions 03 and 01)', '(condition 01)'), 'condition 03 appears in'],
+    'hero without his authorship': [plant(CLEAN_OUTLINE, 'He designed and built the system (conditions', 'The system exists (conditions'), 'designed and built'],
     'AI credited with the system': [plant(CLEAN_OUTLINE, 'Repeatable thing:', 'Note: Claude built the system.\nRepeatable thing:'), 'credits AI'],
-    'too few sections': ['Argument: x.\nRepeatable thing: y.\n\n1. Hero. he designed and built it. Draws on: HIS-PATTERN; CORE-2.\n2. End. Draws on: framework; CleverX.\n', '5 or more'],
   };
   for (const [label, [t, why]] of Object.entries(op)) count('outline', expectFail('outline', label, ['outline', w(`o/${label.replace(/\W+/g, '-')}.md`, t)], why));
 
@@ -630,59 +634,69 @@ function selftest() {
 }
 
 
-// ---------------------------------------------------------------- outline (wave 3, 4 Dec)
-// The outline is the stage before any copy (wave3/LOOP.md). It passes only when it argues something, sets the
-// problems up as conditions before any of his work, ties each part to a problem, names what each section draws on
-// from the research (not only the core) and credits him with the system. Section titles may not be built on a
-// fault (shrunk, broke, faults, mislabelled ...): he rejected the problem then fix concept (restart/AUDIENCE.md).
+// ---------------------------------------------------------------- outline (wave 3, 4 Dec, revised after the first judge)
+// The outline is the stage before any copy (wave3/LOOP.md). Front matter: Argument (must carry the frozen point,
+// AI scalable), Repeatable thing, Opening, Problems (three or more numbered conditions) and Story. Each section
+// says which conditions it carries (they recur, so every condition appears in two or more sections, A15), names its
+// tactic (cs-t or re-t id, F2 D11), the ask ids it carries (F12) and what it draws on from the research beyond the
+// core. No title or front line is built on a fault (AUDIENCE "what he rejected", F7, F13). The hero credits him
+// with designing and building the system and nothing credits AI with creating it (ANSWERS item 17, F9). What it
+// cannot test is whether the outline honours his asks; the separate judge file does that (the stage gate needs both).
 const RESEARCH = ['REFERENCES', 'NEW-REFERENCES', 'HIS-PATTERN', 'framework', 'Haven', 'Marques', 'CleverX', 'Wise', 'BILL', 'Usborne', 'Vercel', 'Salesforce', 'Atlassian', 'Coinbase', 'CASSI', 'Musterhall', 'Xinran', '1Password', 'IndiGo', 'Gale', 'Kukkasela'];
-const FAULT_TITLE = /\b(shrunk|shrank|broke|broken|faults?|bugs?|mislabel+ed|misnamed|wrong|fix(ed|es)?|failed|only \d+ (of|were))\b/i;
+const FAULT = /\b(shrunk|shrank|broke|broken|faults?|bugs?|mislabel+ed|misnamed|wrong|fix(ed|es)?|failed|only \d+ (of|were)|\d+ real\b|Text\/Placeholder)/i;
 function outlineMode(file) {
   const f = [], name = path.basename(file);
   let t; try { t = fs.readFileSync(file, 'utf8'); } catch { return [`${name}: could not be read`]; }
-  if (!/^Argument: \S/m.test(t)) f.push(`${name}: no "Argument:" line (what the page argues, one sentence)`);
-  if (!/^Repeatable thing: \S/m.test(t)) f.push(`${name}: no "Repeatable thing:" line (the one thing a reader retells)`);
-  const parts = t.split(/^(?=\d+\. )/m).slice(1).map((b) => b.split(/\n(?=\S)(?!Draws on|Tag)/)[0].trim());
+  const front = (k) => { const m = new RegExp(`^${k}: (.+)$`, 'm').exec(t); return m ? m[1] : null; };
+  for (const [k, why] of [['Argument', 'what the page argues'], ['Repeatable thing', 'the one thing a reader retells'], ['Opening', 'how the page opens and its stake'], ['Problems', 'the conditions, numbered'], ['Story', 'how the page moves']]) {
+    const v = front(k);
+    if (!v) f.push(`${name}: no "${k}:" line (${why})`);
+    else if (k !== 'Problems' && FAULT.test(v)) f.push(`${name}: the ${k} line is built on a fault ("${v.match(FAULT)[0]}")`);
+  }
+  const arg = front('Argument');
+  if (arg && !/AI scalable/i.test(arg)) f.push(`${name}: the Argument does not carry the frozen point (an AI scalable design system, APPROVED A2)`);
+  const probs = [...(front('Problems') || '').matchAll(/\b0(\d)\b/g)].map((m) => '0' + m[1]);
+  if (new Set(probs).size < 3) f.push(`${name}: the Problems line numbers ${new Set(probs).size} conditions; set up three or more (01, 02, 03)`);
   const secs = t.split(/^(?=\d+\. )/m).slice(1).map((b) => b.replace(/\n\n[\s\S]*$/, ''));
   if (secs.length < 5) f.push(`${name}: ${secs.length} numbered sections; an outline needs the whole page (5 or more)`);
   const title = (b) => b.replace(/^\d+\.\s*/, '').split(/\.\s/)[0];
-  let probIdx = -1, firstTag = -1, tags = 0;
+  const seen = {};
   secs.forEach((b, i) => {
     const label = `section ${i + 1} (${title(b).slice(0, 40)})`;
-    const isCard = /next case study/i.test(title(b));
-    if (!isCard) {
-      const m = /Draws on: ([^\n]+(?:\n(?!\d+\. )[^\n]+)*)/.exec(b);
-      if (!m) f.push(`${name}: ${label} has no "Draws on:" line`);
-      else {
-        const items = m[1].split(/;\s*/).filter((x) => x.trim());
-        if (items.length < 2) f.push(`${name}: ${label} draws on ${items.length} source; name at least two`);
-        if (!RESEARCH.some((r) => m[1].includes(r))) f.push(`${name}: ${label} draws only on the core; name the reference study or shipped page it takes from`);
-      }
+    if (FAULT.test(title(b))) f.push(`${name}: ${label} title is built on a fault ("${title(b)}"); a part enters on the condition it answers, never on what broke`);
+    if (/next case study/i.test(title(b))) return;
+    const d = /Draws on: ([^\n]+)/.exec(b);
+    if (!d) f.push(`${name}: ${label} has no "Draws on:" line`);
+    else {
+      if (d[1].split(/;\s*/).filter((x) => x.trim()).length < 2) f.push(`${name}: ${label} draws on one source; name at least two`);
+      if (!RESEARCH.some((r) => d[1].includes(r))) f.push(`${name}: ${label} draws only on the core; name the reference study or shipped page it takes from`);
     }
-    if (FAULT_TITLE.test(title(b))) f.push(`${name}: ${label} title is built on a fault ("${title(b)}"); a part enters on the condition it answers, never on what broke`);
-    if (probIdx < 0 && /\b01\b[\s\S]*\b02\b[\s\S]*\b03\b/.test(b)) probIdx = i;
-    if (/^Tag: |\. Tag: |\bTag: 0\d/m.test(b)) { tags++; if (firstTag < 0) firstTag = i; }
+    if (!/Tactic: [^\n]*\b(cs|re)-t\d+/.test(b)) f.push(`${name}: ${label} names no tactic from the banks (cs-t or re-t id)`);
+    if (!/Asks: [^\n]*\b[A-Z]\d+\b/.test(b)) f.push(`${name}: ${label} names no ask ids it carries ("Asks: E1, D8 ...")`);
+    for (const m of b.matchAll(/conditions? ((?:0\d(?:,| and| or)? ?)+)/g)) for (const c of m[1].match(/0\d/g)) seen[c] = (seen[c] || 0) + 1;
   });
-  if (probIdx < 0) f.push(`${name}: no section sets up three or more problems (01, 02, 03)`);
-  if (tags < 2) f.push(`${name}: ${tags} section(s) tagged to a problem; each part of the system names the problem it answers ("Tag: 01")`);
-  if (probIdx >= 0 && firstTag >= 0 && firstTag < probIdx) f.push(`${name}: a part is tagged before the problems are set up`);
+  const carried = Object.keys(seen).length;
+  if (secs.length >= 5 && carried < 3) f.push(`${name}: sections name ${carried} condition(s); each section says which conditions it carries ("condition 02")`);
+  for (const c of new Set(probs)) if ((seen[c] || 0) < 2) f.push(`${name}: condition ${c} appears in ${seen[c] || 0} section(s); conditions recur through the page (two or more), never one slot each`);
   if (secs[0] && !/designed and built/i.test(secs[0])) f.push(`${name}: the hero does not say he designed and built the system (ANSWERS.md item 17)`);
   if (/\b(Claude|AI|agents?) (designed|built|created) (the|Mondai's) (design )?system\b/i.test(t)) f.push(`${name}: credits AI with creating the system (ANSWERS.md item 17)`);
   return f;
 }
 const CLEAN_OUTLINE = `# Outline
 
-Argument: a design system for a team that builds with AI has to say what it means, and Mondai's does.
-Repeatable thing: colours and parts say what they're for.
+Argument: Mondai's design system is AI scalable, so its design grows as AI's ability grows.
+Repeatable thing: the system carries its own meaning, so anyone can build from it without asking.
+Opening: a startup whose product needs its own design system; he designed and built it.
+Problems: 01 a system of its own; 02 a reader that cannot ask; 03 one person's eye.
+Story: from Mondai's situation to the system to it at work to what is open.
 
-1. Hero. Mondai's situation; he designed and built the system, then made it readable to AI. Draws on: HIS-PATTERN hero; CORE-2 problem 1.
-2. What changed in the field. 01 A new reader. 02 More screens than one eye. 03 Tools that keep moving. Draws on: NEW-REFERENCES problem shapes; HIS-PATTERN context section.
-3. The system he designed, shown once. Draws on: framework foundation; CleverX brand before buttons.
-4. Names that carry meaning. Tag: 01. Draws on: CORE-2 problem 2; Haven insight chips.
-5. Reasons beside the rules. Tag: 03. Draws on: CORE-2 problem 4; Vercel layers.
-6. Checks and review. Tag: 02. Draws on: CORE-2 problem 3; Xinran Ma one rule.
-7. What's still open. Draws on: framework ending; CleverX what I never measured.
-8. Next case study card.
+1. Hero. He designed and built the system (conditions 01 and 02). Tactic: cs-t17 The nut graf. Asks: E1, E3. Draws on: HIS-PATTERN hero; CORE-2.
+2. What changed in the field (conditions 02 and 03). Tactic: cs-t15 Order by cause. Asks: E13, D6. Draws on: NEW-REFERENCES problem shapes; HIS-PATTERN context.
+3. The system he designed, shown once (condition 01). Tactic: cs-t38 The curse of knowledge. Asks: E7. Draws on: framework foundation; CleverX brand before buttons.
+4. Meaning carried in the system (condition 02). Tactic: cs-t40 The inevitable decision. Asks: E7, F7. Draws on: CORE-2 problem 2; Musterhall.
+5. Checks and review (condition 03). Tactic: cs-t27 Put the agent in the sentence. Asks: E8. Draws on: CORE-2 problem 3; Vercel.
+6. What's still open (conditions 03 and 01). Tactic: cs-t28 The limitations paragraph. Asks: E14. Draws on: framework ending; CleverX.
+7. Next case study card.
 `;
 
 // ---------------------------------------------------------------- command
