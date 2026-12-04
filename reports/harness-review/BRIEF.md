@@ -1,0 +1,36 @@
+# Brief: why the harness is not enforcing what it was built to enforce
+
+Written 4 Dec 2026 by the CS3 lead session for a fresh session. His words are below verbatim (copied by script). Everything else here is the lead's evidence, marked as such; check it yourself.
+
+## The job, in his words
+### 2026-12-04T23:11 UTC
+
+But I don't see anything here in terms of making sure this process works properly next time. We don't have a lot of this kind of repetitive stuff going on again. Why did this happen like that? What can we do to fix it? /unlazy
+
+### 2026-12-04T23:25 UTC
+
+Wait, like just to check for like the research though? Like it's more than just the research, right? Like it's also like everything I've talked about and everything we've discussed. The check would have to do both of those things
+
+### 2026-12-04T23:43 UTC
+
+I think my biggest concern here is like, for instance, I say like it should be like this, it should be like this, you should pay attention to this, pay attention to this, blah blah blah. And it's like the idea of like what gets written down as a rule or something, but then it's also like you should be working with that stuff in mind instead of it being checked after the fact. Like there should be a better implementation of you doing it in the first place, because that's where utilization matters and like how you utilize the information, instead of like having it go back and say, oh wait, this wasn't there, so we're gonna fix that, and then it just basically like adds it to it based on like it's trying to find a room for it based on what's already there, is what I feel like. Secondly, or thirdly, I don't know, this is different, but the harness is supposed to be built in a way that works for all sessions. It's creating that harness. It's like has all those different elements to it, right? Like that we used to build the system for design for Monday. So I don't understand. And so I think I need you to give me more of a in-depth analysis and how this, not in-depth in terms of detail, but like actually make it, that's actually the opposite of what I want. I want it really clean and fairly easy to understand, because there's some kind of issue going on here that I'm not able to identify currently. /unlazy
+
+### 2026-12-04T23:49 UTC
+
+Essentially, the thing is that this was supposed to be harness environment in the first place. It was supposed to be to create a harness that enforces things like this. Even like you saying, like, yes, no, what you're saying makes sense, but I think a new session needs to go out and like just figure out how to solve this harness and look back at what it was originally intended to do and like contactoly and figure out how it's like not working because it was supposed to be something that was going to be built to work across files so that we wouldn't have to come and deal with these issues. To be very clear as well, this is not just a task related to writing, right? It's more than just writing, it's storytelling, it's a lot of different things. There's a lot of different things involved. Your scientist is about writing things. It could be about building, it could be whatever, and there should be a similar you should the idea of a harness, from my understanding, is that it works across different types of work, right? It doesn't only work in a specific context. Yes, maybe you create custom things or whatever, like you do things custom ways for like different use cases or something. You can like customize it for different use cases or whatever, but like have like multiple versions or like a spot if you're like you know at a point like if you're doing this or that it like does something different based on or you know like we could add more layers to this but I'm not gonna sit here and manually do this that's like a ridiculous but that's the whole point of am I like misunderstanding because I thought that's how harness is supposed to work but you need avenues I should go out and like figure this out for me like what went wrong is my understanding not correct why like like you spoke specifically to Mondays being better and then like something was not enforced or like part of the actual Claude environment like why is that the case how is that possible based on the conversation and everything that I had when we were building that harness Claude environment /unlazy
+
+## What he wants back
+A clean, easy to read answer (plain words, short) to: what the harness was originally meant to do, why it is not doing it here, whether his understanding of a harness is right, and a fix that works across every project and every kind of work (writing, storytelling, building, design, research), with layers or modes per kind of work rather than one-off rules. Then build the fix.
+
+## The lead's evidence (verify, do not trust)
+1. Three separate layers, not one system: the personal layer (~/.claude/CLAUDE.md and the skills in ritacompany/claude-harness: unlazy, tidy, taste, tool-defaults, fix-the-process, templates/lever-scorecard.md); the Mondai harness inside ritacompany/mondai (ops/asks: new.mjs, check.mjs, brief.mjs, the asks-judge agent, ops/hooks/turn-check.sh and the end of turn hooks); the portfolio's own hooks (.claude/settings.json and .claude/hooks here, mostly CS2 copy guards). The Mondai pieces that tie work to his words do not run in the portfolio.
+2. His input is used to check work after it is made, not to make it: on CS3 the writers got summaries; the asks ledgers and judges came after. Mondai's brief.mjs (his words copied into every brief) was never used in the portfolio. Evidence: fixes/2026-12-03-cs3-wave2-rules-not-reader.md, fixes/2026-12-04-cs3-copy-before-outline.md, reference/design-system-cs/asks/wave3/ (outline v1 to v3 and three judge files: each round patched the last).
+3. Hooks added to .claude/settings.json mid chat did not take effect in that chat (a test edit went through after .claude/hooks/cs3-stage-gate.mjs was registered). Most other harness content is instruction text, which a session can skip.
+4. The unlazy gates and checks hold a session to targets it writes itself; when the target was wrong (cold readers passing), the harness enforced the wrong target for 13 rounds.
+5. Mondai's own CLAUDE.md says its hooks are off in a chat not opened in the mondai folder.
+
+## How to work
+- Attach ritacompany/claude-harness and ritacompany/mondai (read) with add_repo; read the harness repo's history (git log, retired.md, decisions, README) and Mondai's process history (process/, ops/check-ledger.md, DECISIONS.md) to find what the harness was meant to do, in his words where they are recorded.
+- Use fix-the-process (its "when it keeps failing" section: two or three structurally different setups, compared on a fresh case) and unlazy gates. Search for existing tools first (resource-sourcing).
+- Build the fix in the harness repo on a branch with tests, proven in a fresh chat on two different kinds of work (one writing or storytelling, one building). Open a draft PR; do not merge; no change reaches every project until he says yes.
+- Report to him in the chat: the answer above in plain words, what you built, what was proven, one question at most. Follow his CLAUDE.md (no dashes, no Oxford commas, footer line).
