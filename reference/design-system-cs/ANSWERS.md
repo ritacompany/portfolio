@@ -18,3 +18,5 @@
 14. "a bit of both mybe but moreso setting it up so ai can use it honestly." The angle leans to a system set up so AI can build from it.
 15. "nothing is kept or hidden. we can do whatever." Any frame can be shown; no approval needed.
 16. "after for what? as opposed to what?" Explained back to him on 21 Oct, with a recommendation.
+
+17. 4 Dec 2026, in chat, on who made what. He designed and built the design system itself. Claude's part was the AI scalable layer under his direction: tokenizing it, helping with details, making a few new parts, refining and updating some of them quickly, and building the version AI agents read and build from. The copy never presents Claude or AI as the system's creator, and never implies he arrived after it was built.

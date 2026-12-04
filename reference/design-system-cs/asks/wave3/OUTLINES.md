@@ -2,7 +2,9 @@
 
 Why: the wave 2 rewrite chased the cold reader pass and turned every section into a fault and its fix (shrunk buttons, a misnamed colour). That breaks the core (`../wave1/CORE-2.md`: no stretch of the page is a fault being repaired; open on Mondai's situation; each part enters on the condition it answers) and shrinks his design work to small fixes. These outlines are built from the core first. Facts and examples come in later as evidence inside a section, never as the spine.
 
-Shared opening (all three): Mondai is a startup that hasn't launched. Its product is expected to have a design system of its own, so it built one with what it had: me as lead, a few part time designers and AI, which this year became able to build inside a design file. I built it to be AI scalable: AI can read it, interpret it and build Mondai's screens from it, so Mondai's design can grow as AI gets better, without quality resting on who or what drew a screen.
+Shared opening (all three): Mondai is a startup that hasn't launched, and its product is expected to have a design system of its own. I designed and built that system. This year AI became able to build inside a design file, so I made the system AI scalable as well: tokenized, with its details tightened and written so AI can read it, interpret it and build Mondai's screens from it. Mondai's design can then grow as AI gets better, without quality resting on who or what drew a screen.
+
+Authorship (ANSWERS.md item 17): he designed and built the system; AI helped make it AI scalable under his direction. No section credits AI with creating the system.
 
 ## A. Problem by problem
 1. Opening.
