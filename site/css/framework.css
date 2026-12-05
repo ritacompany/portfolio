@@ -22,6 +22,11 @@
 .a-center { text-align: center; }
 
 .s-display-212 { font: var(--display-212); letter-spacing: var(--display-212-track); }
+/* 4 Dec type update: the title and eyebrows are set in capitals. The text stays in sentence case in the
+   HTML, so screen readers and copy edits are unaffected; the style turns it into capitals. */
+.s-display-178 { font: var(--display-178); letter-spacing: var(--display-178-track); text-transform: uppercase; }
+.s-label-16-c { font: var(--label-16-c); letter-spacing: var(--label-16-c-track); text-transform: uppercase; }
+.u { text-transform: uppercase; }
 .s-display-96 { font: var(--display-96); letter-spacing: var(--display-96-track); }
 .s-heading-40 { font: var(--heading-40); letter-spacing: var(--heading-40-track); }
 .s-heading-24 { font: var(--heading-24); letter-spacing: var(--heading-24-track); }
@@ -124,6 +129,7 @@
   .framework .fw {
     --grid-columns: 12; --grid-margin: 40px; --grid-gutter: 40px;
     --display-212: 400 212px/176px var(--font);
+    --display-178: 400 178px/148px var(--font);
     --display-96: 500 96px/94px var(--font);
     --heading-64: 500 64px/70px var(--font);
   }
@@ -142,9 +148,9 @@
   .fw-sec > .s-body-16, .fw-sec > .s-heading-24, .fw-sec > .s-label-14, .fw-sec > .s-label-12-c { max-width: 640px; }
   .fw-sec > h2 + * { margin-top: 20px; }
   .fw-sec > .s-heading-40 + *, .fw-sec > .s-display-96 + * { margin-top: 40px; }
-  .fw-sec > .s-label-12 + .s-body-16, .fw-sec > .s-label-14-c + *, .fw-sec > .s-heading-20:not(h2) + .s-body-16 { margin-top: 10px; }
+  .fw-sec > .s-label-12 + .s-body-16, .fw-sec > :is(.s-label-14-c, .ref-label) + *, .fw-sec > .s-heading-20:not(h2) + .s-body-16 { margin-top: 10px; }
   .fw-sec > .s-label-12 { margin-top: 24px; }
-  .fw-sec > .s-label-14-c, .fw-sec > .s-heading-20:not(h2) { margin-top: 36px; }
+  .fw-sec > :is(.s-label-14-c, .ref-label), .fw-sec > .s-heading-20:not(h2) { margin-top: 36px; }
   .fw-sec > .fig, .fw-sec > .sow { margin-top: 40px; }
   .fw-sec > .fig + .s-body-16, .fw-sec > .fig + .s-label-12-c { margin-top: 32px; }
   .fw-sec > .s-label-12-c:last-child { margin-top: 40px; }
@@ -270,8 +276,8 @@
   .framework .fw .fw-sec > :is(.panel-card, .panel-example, .vrule) + h2 { margin-top: 0; }
   .framework .fw .fw-sec > * + :is(.fig, .sow) { margin-top: 40px; }
   .framework .fw .fw-sec > :is(.s-body-16, .s-heading-24) + :is(.s-body-16, .s-heading-24) { margin-top: 26.5px; }
-  .framework .fw .fw-sec > :is(.s-heading-20, .s-label-14-c) + :is(.s-body-16, .s-heading-24) { margin-top: 20px; }
-  .framework .fw .fw-sec > .s-label-14-c + .s-heading-20 { margin-top: 16px; }
+  .framework .fw .fw-sec > :is(.s-heading-20, :is(.s-label-14-c, .ref-label)) + :is(.s-body-16, .s-heading-24) { margin-top: 20px; }
+  .framework .fw .fw-sec > :is(.s-label-14-c, .ref-label) + .s-heading-20 { margin-top: 16px; }
   .framework .fw .fw-sec > .s-label-12 + .s-body-16 { margin-top: 16px; }
   .framework .fw .fw-sec > :is(h2, .s-heading-20:first-child) + :is(.s-heading-40, .s-display-96) { margin-top: 40px; }
   .framework .fw .fw-sec > :is(.s-heading-40, .s-display-96) + * { margin-top: 80px; }
@@ -469,7 +475,6 @@
 
   /* P3 and P4: eyebrow 16, Heading/40 28 on Haven's 1.15 line. */
   .framework .fw { --heading-40: 500 28px/32.2px var(--font); }
-  .framework .fw .fw-sec > h2.s-heading-20 { font-size: 16px; line-height: 21.12px; }
 
   /* P5: sections 64 top and 88 bottom; the hero keeps its own top. */
   .framework .fw .fw-sec { padding-top: 64px; padding-bottom: 88px; }
@@ -482,8 +487,8 @@
      subhead or label to its body 20; Label/12 to its value 16 (Haven's dt to dd); Label/14 C to its subhead 16. */
   .framework .fw .fw-sec > h2 + :is(.s-heading-40, .s-display-96) { margin-top: 40px; }
   .framework .fw .fw-sec > :is(.s-heading-40, .s-display-96) + * { margin-top: 80px; }
-  .framework .fw .fw-sec > :is(.s-heading-20:not(h2):not(.fb-effect), .s-label-14-c) + :is(.s-body-16, .s-heading-24) { margin-top: 20px; }
-  .framework .fw .fw-sec > .s-label-14-c + .s-heading-20 { margin-top: 16px; }
+  .framework .fw .fw-sec > :is(.s-heading-20:not(h2):not(.fb-effect), :is(.s-label-14-c, .ref-label)) + :is(.s-body-16, .s-heading-24) { margin-top: 20px; }
+  .framework .fw .fw-sec > :is(.s-label-14-c, .ref-label) + .s-heading-20 { margin-top: 16px; }
   .framework .fw .fw-sec > .s-label-12 + .s-body-16 { margin-top: 16px; }
   /* The Rollover effect subhead is a flex row, so its words are not trimmed (cap top 5.55 under the box,
      baseline 6 over its foot): the margins take that off so it reads like every other subhead. */
