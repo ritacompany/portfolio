@@ -21,8 +21,9 @@ The site gate holds `site/` until he approves, so nothing outside `site/dev` cha
 6. Point the checks at `/` and run them again.
 
 ## Open
-- Mondai lift: 20 percent as he asked (5 Dec). It cuts the laptop's top edge for most of the drift; the tuner's
-  Mondai lift slider shows any other value.
+- Mondai position: his decision, 5 Dec ("yes"): it is decided only in the marquee session's Mondai versions
+  (branch claude/home-b2-marquee, PR #98). The 20 percent lift here stays until he picks one, then comes out so
+  the two PRs agree.
 - Lenis: Branch 2 runs lerp 0.1 and wheel 1; commit 0682a22 on another branch records his pick of 0.075 and
   0.9 for every page. Not changed here; the tuner's Scroll tab lets him feel both.
 - The marquee for the SELECTED WORKS band is a separate session and PR (branch claude/home-b2-marquee).
