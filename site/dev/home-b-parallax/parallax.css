@@ -1,0 +1,33 @@
+/* Proposal, 5 Dec: Branch 2 Selected works picture parallax (docs/motion/home-b-parallax/style_guide.md).
+   On his yes these rules join site/css/home-b.css and replace its hover lines for the two pictures.
+   The moving layer ([data-parallax]) owns its transform; the hover zoom moves to an inner .wk-zoom. */
+
+/* Haven: the picture sits in a layer that fills the frame and scales from its bottom centre. Its resting
+   transform is the midpoint of the drift, the state reduced motion and a page without scripts show; the
+   script clears it (.is-parallax) before it takes the layer over. */
+.wk-par {
+  position: absolute; inset: 0; display: block;
+  transform-origin: 50% 100%; transform: translateY(9.5%) scale(1.19);
+}
+.wk-b2.is-parallax .wk-par { transform: none; }
+.wk-media-haven .wk-zoom { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* Mondai: the art layer drifts. It is centred with left instead of translate, because GSAP folds a CSS
+   translate into its own pixel offset and that offset would go stale on resize. 118.08 wide, so 9.04 out. */
+.wk-media-mondai__art { left: -9.04%; translate: none; transition: none; }
+/* His ask, 5 Dec: the laptop and chair sit about 20 percent higher in the frame. --mondai-lift is a percent of the
+   frame's height; the tuner sets it. Top and bottom move together so the art keeps its size. */
+.wk-media-mondai { --mondai-lift: 20; }
+.wk-media-mondai__art { top: calc(-27.2% - var(--mondai-lift) * 1%); bottom: calc(-94.64% + var(--mondai-lift) * 1%); }
+.wk-media-mondai__zoom { position: absolute; inset: 0; display: block; }
+
+/* Hover: the same 1.035 ease as before, now on the inner element. */
+.wk-zoom { transition: transform 900ms var(--ease-expo-out); }
+@media (hover: hover) {
+  .wk-card:hover .wk-media-mondai__art { transform: none; }
+  .wk-card:hover .wk-zoom { transform: scale(1.035); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wk-zoom { transition: none; transform: none !important; }
+}
