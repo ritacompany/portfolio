@@ -1,0 +1,19 @@
+/* Type, the 4 Dec capitals update (Desktop 1 (MVP), CS page, "Branch 1 and 2"). Loaded after /css/tokens.css
+   on the branch proposals only; moves into tokens.css on his yes. Roles: reports/branches-2026-12/TYPE_SYSTEM.md. */
+:root {
+  /* Display/178: the case study title, set in capitals (Framework CS example 6576:6840). Same face, line and
+     tracking as Display/212; capitals run wider, so it drops to 178 to fill the same width. */
+  --display-178: 400 178px/148px var(--font);
+  --display-178-track: -0.055em;
+  /* Label/16 C: the section eyebrow on the case study pages, Regular 16 in capitals, line 132 percent,
+     tracking 2 percent, Neutral/550 (Competitive analysis 6576:6864). */
+  --label-16-c: 400 16px/21px var(--font);
+  --label-16-c-track: 0.02em;
+  /* Label/20 C: "Case study collection" on the collection page, Regular 20 in capitals, 2 percent (6579:7145). */
+  --label-20-c: 400 20px/26px var(--font);
+  --label-20-c-track: 0.02em;
+}
+@media (max-width: 1199.98px) {
+  /* "FRAMEWORK CS" in capitals is 7.62 em wide, so 0.128 of the content width leaves it at 97 percent. */
+  :root { --display-178: 400 calc((100vw - 2 * var(--grid-margin)) * 0.128)/0.83 var(--font); }
+}

@@ -1,0 +1,172 @@
+/* Home, the 4 Dec branches (Desktop 1 (MVP), CS page, section "Branch 1 and 2"). Branch 1 is 6576:6745,
+   Branch 2 is 6581:7222. Both share the navbar, the empty hero frame, About and the footer; only Selected
+   works differs. Desktop is built at 1440 and scales with the window from 1200 (--w); tablet and phone are
+   recomposed below. Type comes from tokens.css; Display/96 is set in capitals here, the 4 Dec type update. */
+
+.home-b { --w: min(100vw, 1440px); --u: calc(var(--w) / 1440); overflow-x: clip; }
+
+/* Navbar: his frame draws it 52 tall from the top with the logo at 19, no role line, plain final letters. */
+.home-b { --navbar-top: 19px; }
+html.hb .home-b .page-header { position: fixed; top: var(--navbar-top); z-index: 30; pointer-events: none; }
+html.hb .home-b .page-header :is(a, button) { pointer-events: auto; }
+
+/* Hero: the frame is empty in both branches. 878 including the navbar, ruled at its foot. */
+.hero-b { position: relative; height: calc(878 * var(--u)); min-height: 560px; box-shadow: inset 0 -1px 0 var(--neutral-700); }
+
+/* Display/96 in capitals: the section titles, About and the About panel names */
+.wk__title, .ab__title, .ab-panel__name {
+  margin: 0; font: var(--display-96); letter-spacing: var(--display-96-track); text-transform: uppercase;
+  color: var(--neutral-200); white-space: nowrap; text-box: trim-both cap alphabetic;
+}
+
+/* Work card text, shared by both branches */
+.wk-card { color: inherit; text-decoration: none; }
+.wk-card__title { display: flex; align-items: center; gap: 11.056px; white-space: nowrap; }
+.wk-card__name { font: var(--heading-20); letter-spacing: var(--heading-20-track); color: var(--neutral-050); white-space: nowrap; text-box: trim-both cap alphabetic; }
+.wk-card__slashes { font: var(--body-16); color: var(--neutral-200); text-box: trim-both cap alphabetic; }
+.wk-card__kind { font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase; color: var(--neutral-200); text-box: trim-both cap alphabetic; }
+.wk-card__desc { font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-550); white-space: nowrap; text-box: trim-both cap alphabetic; }
+.wk-card__media { position: relative; display: block; overflow: hidden; }
+.wk-card__media img { display: block; }
+
+/* The Mondai picture: a 722 by 481.6 box, lit from the top (#19191d to black at half height), with the laptop
+   on its chair 852.6 wide, overhanging the box 27.2 percent above and 94.6 percent below, and the screen glow. */
+.wk-media-mondai { width: calc(722.039 * var(--u)); aspect-ratio: 722.039 / 481.594; background: linear-gradient(#19191d, #000 50%); }
+.wk-media-mondai__art { position: absolute; left: 50%; top: -27.2%; bottom: -94.64%; width: 118.08%; translate: -50% 0; }
+.wk-media-mondai__laptop { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: bottom; }
+.wk-media-mondai__glow { position: absolute; left: 31.342%; top: 15.203%; width: 34.496%; height: auto; }
+.wk-media-haven { width: calc(349 * var(--u)); aspect-ratio: 349 / 412.018; }
+.wk-media-haven img { width: 100%; height: 100%; object-fit: cover; }
+
+/* Hover: the picture eases in, as on the collection cards; the site cursor carries Learn more. */
+.wk-card__media > img, .wk-media-mondai__art { transition: transform 900ms var(--ease-expo-out); }
+@media (hover: hover) {
+  .wk-card:hover .wk-media-haven > img { transform: scale(1.035); }
+  .wk-card:hover .wk-media-mondai__art { transform: scale(1.035); }
+}
+.wk-card:focus-visible { outline: 2px solid var(--neutral-000); outline-offset: 6px; }
+
+/* Branch 1 (6581:7200): the title indented to 153, 125 above a ruled 921 tall card field. The Mondai row runs
+   the full width, ruled at its foot, picture on the right; Haven stands in a column from 40 to 390, ruled on
+   its right, its picture 64 off the bottom and overlapping the Mondai rule. Captions sit at 407. */
+.wk-b1 { padding-top: calc(85 * var(--u)); }
+.wk-b1 .wk__title { padding-left: calc(153 * var(--u)); }
+.wk-b1 .wk__cards { position: relative; height: calc(921 * var(--u)); margin-top: calc(125 * var(--u)); border-top: 1px solid var(--neutral-700); }
+.wk-b1 .wk__cards::before { content: ""; position: absolute; left: calc(390.27 * var(--u)); top: -1px; bottom: 0; width: 1px; background: var(--neutral-700); }
+.wk-b1 .wk-card-mondai { position: absolute; left: 0; right: 0; top: -1px; height: calc(481.594 * var(--u)); display: flex; justify-content: flex-end; box-shadow: inset 0 -1px 0 var(--neutral-700); }
+.wk-b1 .wk-card-mondai .wk-card__media { height: 100%; width: auto; }
+.wk-b1 .wk-card-mondai .wk-card__head { position: absolute; left: calc(407 * var(--u)); top: calc(80 * var(--u)); display: flex; flex-direction: column; gap: calc(74 * var(--u)); }
+.wk-b1 .wk-card-haven { position: absolute; left: calc(40.27 * var(--u)); top: calc(445 * var(--u)); z-index: 1; }
+.wk-b1 .wk-card-haven .wk-card__head { position: absolute; left: calc(366.73 * var(--u)); top: calc(245.07 * var(--u)); display: flex; align-items: center; gap: 60px; }
+
+/* Branch 2 (6581:7267): a ruled band of SELECTED WORKS and asterisks running off both edges, then the cards
+   staggered in a 921 field: Haven bottom left, Mondai top right reaching the window edge, captions 16 under. */
+.wk-b2 { padding-bottom: calc(270 * var(--u)); overflow: hidden; }
+.wk-b2 .wk__band { display: flex; align-items: center; gap: calc(65 * var(--u)); padding-block: calc(49 * var(--u)); box-shadow: inset 0 -1px 0 var(--neutral-700); white-space: nowrap; }
+.wk-b2 .wk__band img { flex: none; width: calc(83.316 * var(--u)); height: auto; }
+.wk-b2 .wk__cards { display: flex; justify-content: space-between; align-items: flex-start; height: calc(921 * var(--u)); padding-left: calc(40 * var(--u)); }
+.wk-b2 .wk-card { display: flex; flex-direction: column; gap: 16px; }
+.wk-b2 .wk-card-haven { align-self: flex-end; order: 1; }
+.wk-b2 .wk-card-mondai { order: 2; width: calc(699.719 * var(--u)); }
+.wk-b2 .wk-card-haven .wk-card__head { display: flex; align-items: center; gap: 60px; }
+.wk-b2 .wk-card-mondai .wk-card__head { display: flex; align-items: center; gap: calc(196 * var(--u)); }
+
+/* About (6576:6789): a 715 tall band, ruled on top, of 629 wide panels running past the right edge. The first
+   holds ABOUT in a box with the arrow; each after it a name, its tags, a picture frame and a paragraph.
+   It scrolls sideways for now; the motion is his to set. */
+.ab { box-shadow: inset 0 1px 0 var(--neutral-700); } /* the rule sits inside the 715, under the panels, as in the frame */
+.ab__track { display: flex; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x proximity; scrollbar-width: none; outline: none; }
+.ab__track::-webkit-scrollbar { display: none; }
+.ab__track:focus-visible { box-shadow: inset 0 0 0 2px var(--neutral-000); }
+.ab__lead, .ab-panel { flex: none; width: calc(629 * var(--u)); height: calc(715 * var(--u)); min-height: 560px; scroll-snap-align: start; }
+.ab__lead { position: relative; border-right: 1px solid var(--neutral-675); }
+.ab__title {
+  position: absolute; left: calc(35 * var(--u)); top: calc(37 * var(--u));
+  padding: 20px 20px 21px; border: 1px solid var(--neutral-550); border-radius: 16px; background: var(--neutral-900);
+}
+.ab__arrow { position: absolute; left: calc(411.52 * var(--u)); top: calc(39.18 * var(--u)); width: calc(96.0417 * var(--u)); height: auto; rotate: 90deg; }
+.ab-panel { display: flex; flex-direction: column; justify-content: space-between; padding: 48px 36px; border-right: 1px solid var(--neutral-700); }
+.ab-panel:last-child { border-right-color: var(--neutral-675); }
+.ab-panel__top { display: flex; flex-direction: column; gap: 52px; }
+.ab-panel__tags { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; max-width: 550px; }
+.ab-panel__tags li {
+  padding: 12px; border: 1px solid var(--neutral-550); border-radius: 48px;
+  font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase; color: var(--neutral-100);
+  white-space: nowrap; text-box: trim-both cap alphabetic;
+}
+/* The last panel tries bigger tags: 40 tall, 20 across, 20 apart, 48 under the name (6576:6820). */
+.ab-panel-lg .ab-panel__top { gap: 48px; }
+.ab-panel-lg .ab-panel__tags { gap: 20px; }
+.ab-panel-lg .ab-panel__tags li { display: flex; align-items: center; height: 40px; padding: 0 20px; }
+.ab-panel__foot { display: flex; gap: 32px; align-items: flex-start; }
+.ab-panel__frame { flex: none; width: 115px; height: 172px; border: 1px solid var(--neutral-550); border-radius: 16px; background: var(--neutral-900); }
+.ab-panel__body { flex: 1; margin: 0; font: var(--body-16); letter-spacing: var(--body-16-track); color: var(--neutral-400); text-box: trim-both cap alphabetic; }
+
+@media (prefers-reduced-motion: reduce) { .wk-card__media > img, .wk-media-mondai__art { transition: none; transform: none !important; } }
+
+/* Tablet, 768 to 1199: one column. Each card is its picture with the caption under it, Mondai first; the
+   panels shrink to 520 so a panel and a half shows, which says the band scrolls. */
+@media (max-width: 1199.98px) {
+  .home-b { --u: 1px; }
+  .hero-b { height: max(560px, 70svh); }
+  .wk-b1 { padding-top: 72px; }
+  .wk-b1 .wk__title { padding-left: var(--grid-margin); }
+  .wk-b1 .wk__cards, .wk-b2 .wk__cards {
+    position: static; height: auto; margin-top: 56px; padding: 48px var(--grid-margin) 96px;
+    display: flex; flex-direction: column; align-items: stretch; gap: 64px;
+  }
+  .wk-b2 .wk__cards { margin-top: 0; }
+  .wk-b1 .wk__cards::before { display: none; }
+  .wk-b1 .wk-card, .wk-b2 .wk-card { position: static; display: flex; flex-direction: column; justify-content: flex-start; gap: 20px; width: auto; height: auto; box-shadow: none; order: 0; align-self: stretch; }
+  .wk-b1 .wk-card .wk-card__head, .wk-b2 .wk-card .wk-card__head { position: static; flex-direction: row; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .wk-media-mondai { width: 100%; height: auto !important; }
+  .wk-media-haven { width: min(100%, 420px); }
+  .wk-b2 { padding-bottom: 0; }
+  .ab__lead, .ab-panel { width: 520px; height: 640px; }
+  .ab__title { left: 32px; top: 32px; }
+  .ab__arrow { left: 300px; top: 44px; width: 64px; }
+}
+
+/* Phone, under 768: the same order; panels take most of the screen so the next one peeks in. */
+@media (max-width: 767.98px) {
+  .hero-b { height: max(520px, 80svh); }
+  .wk-b1 { padding-top: 56px; }
+  .wk-b1 .wk__cards, .wk-b2 .wk__cards { margin-top: 40px; padding-top: 40px; padding-bottom: 72px; gap: 56px; }
+  .wk-b2 .wk__cards { margin-top: 0; }
+  .wk-b2 .wk__band { gap: 24px; padding-block: 32px; }
+  .wk-b2 .wk__band img { width: 32px; }
+  .wk-card__head { row-gap: 10px; }
+  .ab__lead { width: 64vw; height: auto; min-height: 0; padding: 24px; border-right: 0; }
+  .ab__lead { display: flex; align-items: flex-start; gap: 16px; }
+  .ab__title { position: static; padding: 12px 14px 13px; border-radius: 12px; }
+  .ab__arrow { position: static; width: 36px; margin-top: 12px; }
+  .ab__track { flex-direction: column; overflow: visible; }
+  .ab__lead, .ab-panel { width: auto; height: auto; min-height: 0; }
+  .ab-panel { gap: 48px; padding: 40px var(--grid-margin) 48px; border-right: 0; border-top: 1px solid var(--neutral-700); }
+  .ab-panel__top { gap: 28px; }
+  .ab-panel__foot { gap: 20px; }
+  .ab-panel__frame { width: 88px; height: 132px; }
+}
+
+/* Phone header and menu: the same pattern as the current Home (home.css, 4928:11959), the logo always shown
+   since the hero no longer carries the wordmark. */
+@media (max-width: 767.98px) {
+  .home-b { --navbar-top: 0px; }
+  .home-b .navbar { display: flex; align-items: center; padding-top: 24px; }
+  .home-b .navbar__links { display: none; }
+  .home-b .navbar__menu { display: grid; place-items: center; margin: -16px -13px -16px auto; padding: 16px 13px; background: none; border: 0; cursor: pointer; }
+  .home-b .navbar__menu img { width: 18px; height: 12px; }
+  .home-b .page-header.is-past-hero { position: fixed; top: 0; z-index: 5; background: var(--neutral-1000); }
+  .home-b .is-past-hero .navbar { padding-block: 18px; }
+  .menu { position: fixed; inset: 0; z-index: 20; display: flex; flex-direction: column; padding: 24px var(--grid-margin) 40px; background: var(--neutral-1000); opacity: 0; transition: opacity 200ms var(--ease-quart-out); }
+  .menu[hidden] { display: none; }
+  .menu[data-open] { opacity: 1; }
+  .menu__bar { display: flex; align-items: center; }
+  .menu__close { padding: 15px; margin: -15px -15px -15px auto; }
+  .menu__close img { width: 14px; height: 14px; }
+  .menu__body { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; gap: 100px; }
+  .menu__links { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; list-style: none; padding: 0; }
+  .menu__contact { display: flex; flex-direction: column; align-items: flex-start; }
+  .menu__contact .footer__email { margin-top: 26px; }
+}
+@media (min-width: 768px) { .home-b .navbar__menu { display: none; } }
