@@ -80,8 +80,8 @@ draft PR against claude/home-branch-2.
   recording at 1440 and 390, link given to him.
   EVIDENCE: https://claude.ai/artifact/9GnbxCdogRvente63McVY1, version 1, published 5 Dec. Opened locally before publish at 1440, 390 and Recordings with no console errors or failed requests; the four clips play.
 
-- [ ] G13: The session branch is pushed and a draft PR against claude/home-branch-2 is open.
-  EVIDENCE: pending
+- [x] G13: The session branch is pushed and a draft PR against claude/home-branch-2 is open.
+  EVIDENCE: branch claude/home-b2-parallax pushed; draft PR https://github.com/ritacompany/portfolio/pull/97 against claude/home-branch-2.
 
 - [ ] G14: He has felt it on the preview and sent values back or said it feels right (motion rules,
   interactive pieces). Stays open until he answers.
