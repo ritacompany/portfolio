@@ -1,5 +1,5 @@
 // Checks the 4 Dec branch build against the Figma frames (Desktop 1 (MVP), CS page, "Branch 1 and 2").
-// Pages are the proposals in site/dev (branch-1 or branch-2, framework-caps, collection-updated).
+// Pages are the real ones on each branch: the home page, /mondai/ and /mondai/framework/.
 // Starts its own server on a spare port, measures the real pages in Chromium and prints
 // "branches check OK" only when every assertion holds. Usage: node scripts/check-branches.mjs
 import { spawn } from "node:child_process";
@@ -30,9 +30,8 @@ try {
 
   // No sideways scroll anywhere, at every review width
   const fs = await import("node:fs");
-const homePath = ["/dev/branch-1/", "/dev/branch-2/"].find((p) => fs.existsSync(new URL(`../site${p}index.html`, import.meta.url)));
-if (!homePath) { console.error("no branch home page in site/dev"); process.exit(1); }
-for (const path of [homePath, "/dev/collection-updated/", "/dev/framework-caps/"]) for (const w of [390, 768, 1024, 1440]) {
+const homePath = "/";
+for (const path of [homePath, "/mondai/", "/mondai/framework/"]) for (const w of [390, 768, 1024, 1440]) {
     await open(path, w);
     const sw = await page.evaluate(() => document.documentElement.scrollWidth);
     yes(sw <= w, `${path} at ${w} scrolls sideways (${sw})`);
@@ -67,7 +66,7 @@ for (const path of [homePath, "/dev/collection-updated/", "/dev/framework-caps/"
   }
 
   // Framework case study
-  await open("/dev/framework-caps/", 1440);
+  await open("/mondai/framework/", 1440);
   const h1 = await box(".fw-title");
   yes(h1 && h1.fs === 178 && h1.tt === "uppercase", `Framework title is ${h1 && h1.fs}px ${h1 && h1.tt}, not Display/178 in capitals`);
   const eyebrows = await page.evaluate(() => [...document.querySelectorAll(".fw-sec > h2")].map((e) => [parseFloat(getComputedStyle(e).fontSize), getComputedStyle(e).textTransform]));
@@ -76,7 +75,7 @@ for (const path of [homePath, "/dev/collection-updated/", "/dev/framework-caps/"
   yes(refs.length === 4 && refs.every((fs) => fs === 12), "reference labels not Label/12 C");
 
   // Collection
-  await open("/dev/collection-updated/", 1440, 778);
+  await open("/mondai/", 1440, 778);
   const media = await page.evaluate(() => [...document.querySelectorAll(".cv-card__media")].map((e) => { const r = e.getBoundingClientRect(); return [r.left, r.top, r.width, r.height]; }));
   yes(media.length === 3, "collection does not have 3 cards");
   media.forEach(([x, y, w, hh], i) => { near(w, 295.8, 1, `card ${i + 1} width`); near(hh, 352.11, 1, `card ${i + 1} height`); near(y, 67, 1.5, `card ${i + 1} top`); });
