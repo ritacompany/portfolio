@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capabilities accordion</title>
+<!-- Review page for the capabilities accordion (docs/motion/capabilities-accordion/style_guide.md).
+     Reference: Reform Co's "Our capabilities" section, read from their shipped code. The section pins and
+     each panel narrows in turn while its words fade; the last panel grows to fill. Every frame is a pure
+     function of scroll progress, so render.mjs can scrub it.
+     The titles, tags and descriptions are Reform Co's words, kept as scaffold so text lengths match.
+     Not shippable: his own three capabilities replace them before this goes on the site. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  body { color: var(--neutral-300); }
+  .spacer { height: 70vh; display: grid; align-items: end; padding: 0 var(--grid-margin) 80px; }
+  .spacer p { font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-550); }
+
+  /* Reference: section 200vh with a 100vh pin, 12 timeline units. Three panels need 9 units at the same
+     pace (8.33vh each), so the pin is 75vh: the section is 100vh + 75vh. */
+  .cap { position: relative; height: calc(100vh + 75vh); }
+  .cap__pin {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+  }
+  .cap__label {
+    font: var(--heading-20); letter-spacing: var(--heading-20-track); color: var(--neutral-300);
+    margin: 0 0 40px; padding-left: calc(var(--off, 0px) + var(--grid-margin));
+    text-box: trim-both cap alphabetic;
+  }
+  .cap__row {
+    display: flex; flex-wrap: nowrap; overflow: hidden;
+    height: clamp(440px, 78vh, 700px);
+    box-shadow: inset 0 1px 0 var(--neutral-700), inset 0 -1px 0 var(--neutral-700);
+  }
+  .cap__panel {
+    flex: 0 0 auto; position: relative; overflow: hidden; height: 100%;
+    box-shadow: inset 1px 0 0 var(--neutral-700);
+  }
+  .cap__panel:first-child { box-shadow: none; }
+  .cap__panel:last-child { flex-grow: 1; }
+  /* The content keeps the open panel's width, so a narrowing panel clips its words and never reflows. */
+  .cap__inner {
+    width: var(--inner); height: 100%;
+    padding: 52px 0 52px var(--pad);
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .cap__top { display: flex; flex-direction: column; gap: 32px; width: calc(var(--inner) - var(--pad) - var(--grid-gutter)); }
+  .cap__title {
+    font: var(--heading-64); letter-spacing: var(--heading-64-track); color: var(--neutral-050);
+    text-box: trim-both cap alphabetic;
+  }
+  .cap__tags { display: flex; flex-wrap: wrap; gap: 12px; list-style: none; padding: 0; }
+  .cap__tags li {
+    font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-300);
+    padding: 7px 14px; border-radius: 999px; box-shadow: inset 0 0 0 1px var(--neutral-600);
+    white-space: nowrap;
+  }
+  .cap__bottom { display: flex; gap: 24px; align-items: flex-start; }
+  .cap__card {
+    flex: 0 0 auto; width: 130px; height: 180px; border-radius: 14px;
+    box-shadow: inset 0 0 0 1px var(--neutral-550);
+    display: flex; justify-content: center; padding-top: 16px;
+    font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--neutral-300);
+  }
+  .cap__desc {
+    width: 300px; max-width: calc(var(--inner) - var(--pad) - 130px - 24px - var(--grid-gutter));
+    font: var(--label-14-c); letter-spacing: var(--label-14-c-track); line-height: 20px;
+    text-transform: uppercase; color: var(--neutral-300);
+  }
+  .cap__fade { will-change: opacity; }
+
+  /* Phones: nothing pins or moves; the panels stack (as the reference does on mobile). */
+  @media (max-width: 767.98px) {
+    .cap { height: auto; }
+    .cap__pin { position: static; height: auto; }
+    .cap__label { margin-top: 80px; }
+    .cap__row { flex-direction: column; height: auto; box-shadow: none; }
+    .cap__panel, .cap__panel:first-child { width: auto !important; box-shadow: inset 0 1px 0 var(--neutral-700); }
+    .cap__panel:last-child { box-shadow: inset 0 1px 0 var(--neutral-700), inset 0 -1px 0 var(--neutral-700); }
+    .cap__inner { width: auto; padding: 40px var(--grid-margin) 48px; gap: 48px; }
+    .cap__top { width: auto; }
+    .cap__desc { width: auto; max-width: none; flex: 1; }
+    .cap__fade { opacity: 1 !important; }
+  }
+  /* Reduced motion, tablet and up: the panels sit side by side in equal thirds, everything visible. */
+  @media (min-width: 768px) and (prefers-reduced-motion: reduce) {
+    .cap { height: auto; }
+    .cap__pin { position: static; height: auto; padding-top: 80px; }
+    .cap__panel, .cap__panel:last-child { flex: 1 1 0; width: auto !important; }
+    .cap__inner { width: auto; gap: 48px; padding-right: var(--grid-gutter); }
+    .cap__top, .cap__desc { width: auto; max-width: none; }
+    .cap__bottom { flex-wrap: wrap; }
+    .cap__fade { opacity: 1 !important; }
+  }
+</style>
+</head>
+<body>
+<div class="spacer"><p>Scroll</p></div>
+<section class="cap" id="cap" aria-labelledby="cap-label">
+  <div class="cap__pin">
+    <h2 class="cap__label" id="cap-label">Capabilities</h2>
+    <div class="cap__row">
+      <article class="cap__panel">
+        <div class="cap__inner">
+          <div class="cap__top cap__fade">
+            <h3 class="cap__title">Branding</h3>
+            <ul class="cap__tags"><li>Brand Strategy</li><li>Logo Identity</li><li>Content Creation</li><li>Brand Motion</li><li>Brand Systems</li></ul>
+          </div>
+          <div class="cap__bottom">
+            <div class="cap__card" aria-hidden="true">BRND DSGN</div>
+            <p class="cap__desc cap__fade">From brand architecture to visual identity, we create systems that clarify who you are and amplify how you're seen.</p>
+          </div>
+        </div>
+      </article>
+      <article class="cap__panel">
+        <div class="cap__inner">
+          <div class="cap__top cap__fade">
+            <h3 class="cap__title">Digital Design</h3>
+            <ul class="cap__tags"><li>Websites</li><li>Interface Design</li><li>Motion Design</li><li>Prototyping</li><li>Illustration</li></ul>
+          </div>
+          <div class="cap__bottom">
+            <div class="cap__card" aria-hidden="true">DGTL DSGN</div>
+            <p class="cap__desc cap__fade">Websites that tell a story. Motion that feels alive. Prototypes that prove the point. We design for the people who use it.</p>
+          </div>
+        </div>
+      </article>
+      <article class="cap__panel">
+        <div class="cap__inner">
+          <div class="cap__top cap__fade">
+            <h3 class="cap__title">Development</h3>
+            <ul class="cap__tags"><li>Front End</li><li>WebGL</li><li>Architecture</li><li>Motion</li><li>Deployment</li></ul>
+          </div>
+          <div class="cap__bottom">
+            <div class="cap__card" aria-hidden="true">DVLPMNT</div>
+            <p class="cap__desc cap__fade">We bring design to life with code that performs. From frontend systems to advanced interactions, we build the infrastructure that keeps digital products moving.</p>
+          </div>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+<div class="spacer" style="height: 100vh"></div>
+
+<script src="../vendor/gsap-3.13.0.min.js"></script>
+<script src="../vendor/lenis-1.1.20.min.js"></script>
+<script type="module">
+  import { startMotion, reducedMotion } from "../js/motion.js";
+
+  const section = document.getElementById("cap");
+  const panels = [...section.querySelectorAll(".cap__panel")];
+  const phone = matchMedia("(max-width: 767.98px)");
+
+  // Timeline from the reference: units 0 to 3 hold, then each closing panel takes 3 units, linear.
+  // Panel i (0 based) closes over units 3 + 3i to 6 + 3i. The last panel never closes.
+  const HOLD = 3, SPAN = 3, UNITS = HOLD + SPAN * (panels.length - 1);
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+
+  // Panel edges sit on gutter centres of our grid, read from tokens.css so a token change moves them.
+  // Open panels are 5 grid units (4 on the 8 column grid), closed panels 2. A unit is a column plus a gutter.
+  let geo = null;
+  function measure() {
+    const cs = getComputedStyle(document.documentElement);
+    const n = parseFloat(cs.getPropertyValue("--grid-columns"));
+    const m = parseFloat(cs.getPropertyValue("--grid-margin"));
+    const g = parseFloat(cs.getPropertyValue("--grid-gutter"));
+    const max = parseFloat(cs.getPropertyValue("--page-max"));
+    const vw = document.documentElement.clientWidth;
+    const w = Math.min(vw, max), off = (vw - w) / 2;
+    const col = (w - 2 * m - (n - 1) * g) / n, unit = col + g;
+    const line = (k) => off + m + k * unit - g / 2;   // gutter centre after column k
+    const OPEN = Math.ceil((n * 5) / 12), CLOSED = 2;
+    const open = panels.map((_, i) => (i === 0 ? line(OPEN) : OPEN * unit));
+    const closed = panels.map((_, i) => (i === 0 ? line(CLOSED) : CLOSED * unit));
+    section.style.setProperty("--off", off + "px");
+    panels.forEach((p, i) => {
+      p.style.setProperty("--pad", (i === 0 ? off + m : g / 2) + "px");
+      p.style.setProperty("--inner", open[i] + "px");
+    });
+    geo = { open, closed };
+  }
+
+  function progress() {
+    const top = section.getBoundingClientRect().top;
+    const range = section.offsetHeight - innerHeight;
+    return range > 0 ? clamp01(-top / range) : 0;
+  }
+
+  function draw() {
+    if (phone.matches || reducedMotion.matches) {
+      panels.forEach((p) => (p.style.width = ""));
+      return;
+    }
+    const u = progress() * UNITS;
+    panels.forEach((p, i) => {
+      const last = i === panels.length - 1;
+      const t = last ? 0 : clamp01((u - HOLD - SPAN * i) / SPAN);
+      p.style.width = (last ? geo.open[i] : lerp(geo.open[i], geo.closed[i], t)) + "px";
+      p.querySelectorAll(".cap__fade").forEach((el) => (el.style.opacity = String(1 - t)));
+    });
+  }
+
+  measure(); draw();
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", () => { measure(); draw(); });
+  phone.addEventListener("change", () => { measure(); draw(); });
+  reducedMotion.addEventListener("change", draw);
+  document.fonts.ready.then(() => { measure(); draw(); });
+  if (!window.__RENDER__) startMotion();
+</script>
+</body>
+</html>
