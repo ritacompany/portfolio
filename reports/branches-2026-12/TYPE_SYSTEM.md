@@ -46,7 +46,7 @@ the HTML keeps sentence case, so screen readers and later copy edits still work.
 
 ## In code
 
-`site/css/tokens.css` adds `--display-178`, `--label-16-c` and `--label-20-c`. Display/96 stays as it was;
+`site/dev/branches/type-caps.css` adds `--display-178`, `--label-16-c` and `--label-20-c` on top of `site/css/tokens.css`, so the shipped site is untouched until you pick a branch. Display/96 stays as it was;
 capitals come from `text-transform` in the classes that use it. The framework page's 14 eyebrows all moved to
 Label/16 C, not only the two in the example frame, so the page reads as one system.
 
