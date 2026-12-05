@@ -10,12 +10,12 @@ review preview for each.
   (picture boxes, title sizes and case, panel count, section tops) and none scrolls sideways at 390, 768, 1024, 1440.
   CHECK: node scripts/check-branches.mjs
   EXPECT: branches check OK
-  EVIDENCE: G1 PASS 5 Dec: node scripts/check-branches.mjs printed branches check OK on claude/home-branch-1 and on claude/home-branch-2. Negative control (card width forced to 290) failed as it should.
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=e8c3bbf479d0/16 entries; EXPECT=matched; output-sha256=19d0db8371a769ddf20c29665c11e5c1809ea12a79266361a7efd651b066aa40; output-bytes=18
 
 - [x] G2: Every local link and asset in site resolves and nothing points at a temporary Figma URL.
   CHECK: npm run check
   EXPECT: site check OK
-  EVIDENCE: G2 PASS 5 Dec: npm run check printed site check OK (25 page(s)).
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=e8c3bbf479d0/16 entries; EXPECT=matched; output-sha256=80a20d18cf6cd58c9715858ce19dcc9bf97f2fb9a954d3770de7d9311ec5d40d; output-bytes=67
 
 - [x] G3: Pixel comparison against the frame screenshots at 1440: under 4 percent of pixels off by more than 40
   in every 300 px band for both branches and the collection, differences explained where they are pre-existing.
@@ -24,7 +24,7 @@ review preview for each.
 - [x] G4: The shipped site is unchanged on both branches (no file outside site/dev changed under site/).
   CHECK: node -e "const o=require('child_process').execSync('git diff --name-only origin/main -- site').toString().split('\\n').filter(f=>f&&!f.startsWith('site/dev/'));if(o.length){console.log(o.join(' '));process.exit(1)}console.log('shipped site unchanged')"
   EXPECT: shipped site unchanged
-  EVIDENCE: G4 PASS 5 Dec: printed shipped site unchanged on all three branches.
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=e8c3bbf479d0/16 entries; EXPECT=matched; output-sha256=97a96450b99e901c5603adcc7d405c3aa0a6ba98b91f0dcaec4471001455a677; output-bytes=23
 
 - [x] G5: The type role map is written with old style to new style, and the framework page's eyebrows all use the new role.
   EVIDENCE: G5 PASS 5 Dec: TYPE_SYSTEM.md has the old to new map and the roles table; check-branches confirms all 14 framework eyebrows at 16 px in capitals.
