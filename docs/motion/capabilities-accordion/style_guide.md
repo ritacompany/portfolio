@@ -16,17 +16,17 @@ a different colour); the last box meets the screen edge with no line.
   (scaled) as DSGN GUY so the closed columns match. No card (his call, 5 Dec, round 4: "it just seems
   pointless").
 - DSGN GUY box (6576:6795): closes second.
-- NORMIE box (6576:6807): starts cut off at the right edge and fills the row at the end. Its content is
-  laid out at that end width, so its description runs to the box's right padding when the row settles and
-  is clipped, never reflowed, while the box grows (his call, 5 Dec: "it's not filling the screen").
+- NORMIE box (6576:6807): starts cut off at the right edge and closes third, like the others.
+- End panel: Reform's blue "Start a project" panel, as a fourth box in the row (his call, 5 Dec: "the
+  original had a blue panel and it came at the end... It's literally just a panel"). White (Neutral/000)
+  and blank for now ("I haven't decided what I want to put there yet"). It starts off the screen, slides in
+  as DSGN GUY and NORMIE close, and fills what the three closed boxes leave. This also fills the screen at
+  the end (his "it's not filling the screen").
 - A small ABOUT label sits above the row at the top left, in the place of Reform's "Our capabilities" label
   (his call, 5 Dec). Heading/20 in normal case (round 4), scaled with the section.
 - The row's fourth box (6576:6819, a second NORMIE with other pills) is left out: he named two boxes beside
   ABOUT.
 - NORMIE's description in Figma is the same text as DSGN GUY's. Kept as set.
-- After the row: a blank white (Neutral/000) section one screen tall, as an ending, the way Reform's page
-  ends on its own section. Content to come (his call, 5 Dec: "I haven't decided what I want to put there
-  yet but just create it for now").
 
 ## Motion reference
 
@@ -34,8 +34,9 @@ Reform Co's About page, "Our capabilities" section (https://www.reformcollective
 2026) from their shipped code, measured at 1440 by 900:
 
 - The section pins for one screen of scroll; GSAP timeline, `scrub: true`, `ease: "linear"`, 3 units per
-  tween. Units 0 to 3 hold, then each panel narrows in turn from 615 to 223 px while its top block and
-  description fade from 1 to 0 on the same span. The card never fades. Text is clipped, never reflowed.
+  tween. Units 0 to 3 hold, then each of the three capability panels narrows in turn from 615 to 223 px
+  while its top block and description fade from 1 to 0 on the same span, and the blue "Start a project"
+  panel slides in from the right and fills the rest. 12 units in a 200vh section. The card never fades. Text is clipped, never reflowed.
 - 75 px of scroll per unit at 900 tall (8.33vh).
 - On mobile their timeline is not built.
 
@@ -52,8 +53,10 @@ Reform Co's About page, "Our capabilities" section (https://www.reformcollective
 ## What we take
 
 - The mechanic: hold, then each box narrows in turn with its words fading on the same span, linear,
-  scrubbed straight from the scroll position, cards staying, the last box filling. ABOUT then DSGN GUY.
-- The pace: 8.33vh of scroll per unit; 9 units (hold 3, two closings of 3) is a 75vh pin.
+  scrubbed straight from the scroll position, cards staying, the end panel filling. ABOUT, DSGN GUY,
+  NORMIE.
+- The pace: 8.33vh of scroll per unit; 12 units (hold 3, three closings of 3) is a 100vh pin in a 200vh
+  section, as Reform's.
 - The viewport behaviour above, with our sizes: boxes 629, row 715, padding 36 by 48, card 115 by 172, all
   times the scale.
 - Clipping, not reflow.
@@ -64,8 +67,7 @@ Reform Co's About page, "Our capabilities" section (https://www.reformcollective
 - On a short screen their row pushes the label to the very top edge. Ours keeps a 40 (scaled) gap above the
   label too, so the row gives way first and the label is never cut.
 - Phones (under 768) and reduced motion: nothing pins or moves, the boxes stack.
-- NORMIE's content takes its end width so the last frame fills the screen (Reform's last panel keeps its
-  open width and leaves the rest empty).
+- The end panel is white and blank, not Reform's blue with copy.
 
 ## Curve
 

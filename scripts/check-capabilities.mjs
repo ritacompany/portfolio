@@ -4,9 +4,9 @@
 // tablets; label 40 above a bottom anchored row that shrinks on short screens; hold 3 units, then each box
 // closes over 3, linear). Nothing is read from the page's own script.
 //
-// Round 4 (his calls, 5 Dec): the About label in normal case, every line Neutral/700 and none at the screen
-// edge, no card in ABOUT, NORMIE's content laid out at its end width (filling the screen, never reflowing)
-// and a blank white section straight after the row.
+// Round 4 and 5 (his calls, 5 Dec): the About label in normal case, every line Neutral/700, no card in
+// ABOUT, and Reform's end panel: NORMIE closes too and a blank white panel slides in from off the screen and
+// fills the row (12 units, as Reform's 200vh section).
 //
 //   node scripts/check-capabilities.mjs        prints CAPABILITIES_GEOMETRY_OK and ROUND4_OK when every
 //                                               check passes
@@ -27,9 +27,10 @@ const chromium = pw.chromium || pw.default.chromium;
 const scaleFor = (vw) => (vw >= 1200 ? vw / 1440 : 1);
 function expected(vw, u) {
   const s = scaleFor(vw), open = 629 * s, shut = (36 + 115 + 36) * s;
-  const t = [0, 1].map((i) => Math.min(1, Math.max(0, (u - 3 - 3 * i) / 3)));
-  const w0 = open + (shut - open) * t[0], w1 = open + (shut - open) * t[1];
-  return { s, edges: [w0, w0 + w1], normieRight: Math.max(vw, w0 + w1 + open), fades: [1 - t[0], 1 - t[1], 1] };
+  const t = [0, 1, 2].map((i) => Math.min(1, Math.max(0, (u - 3 - 3 * i) / 3)));
+  const w = t.map((ti) => open + (shut - open) * ti);
+  const edges = [w[0], w[0] + w[1], w[0] + w[1] + w[2]];
+  return { s, edges, endRight: Math.max(vw, edges[2] + open), fades: t.map((ti) => 1 - ti) };
 }
 
 const types = { ".html": "text/html", ".css": "text/css", ".js": "text/javascript", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
@@ -44,6 +45,7 @@ const url = `http://127.0.0.1:${server.address().port}/motion-lab/capabilities-a
 
 const fails = [], r4 = [];
 let normieAt0;
+const U = 12;
 const near = (a, b, tol, what) => { if (!(Math.abs(a - b) <= tol)) fails.push(`${what}: got ${Number(a).toFixed(2)}, expected ${Number(b).toFixed(2)}`); };
 const browser = await chromium.launch();
 
@@ -70,7 +72,8 @@ async function at(page, p) {
       lines: boxes.map((b) => getComputedStyle(b).boxShadow),
       descs: boxes.map((b) => b.querySelector(".ab__desc")).map((d) => d && [R(d).width, R(d).right, d.getClientRects().length && Math.round(R(d).height)]),
       labelCase: getComputedStyle(label).textTransform, labelText: label.textContent.trim(),
-      end: (() => { const e = document.getElementById("end"); return e && { prev: e.previousElementSibling === s, bg: getComputedStyle(e).backgroundColor, h: R(e).height, top: R(e).top, sBottom: R(s).bottom }; })(),
+      endBg: boxes[3] && getComputedStyle(boxes[3]).backgroundColor, endText: boxes[3] && boxes[3].textContent.trim(),
+      endSection: !!document.getElementById("end"), sectionH: s.offsetHeight,
       rowTop: R(row).top, rowBottom: R(row).bottom, labelTop: R(label).top, labelBottom: R(label).bottom, labelLeft: R(label).left,
       pinTop: R(s.querySelector(".ab__pin")).top, pinPos: getComputedStyle(s.querySelector(".ab__pin")).position,
       reached: Math.min(1, Math.max(0, (scrollY - top) / (s.offsetHeight - innerHeight))),
@@ -79,25 +82,30 @@ async function at(page, p) {
   }, p);
 }
 
-// Desktop and tablet: hold, ABOUT closes, then DSGN GUY closes; cards stay; NORMIE fills; the reference's
+// Desktop and tablet: hold, ABOUT, DSGN GUY and NORMIE close in turn; cards stay; the end panel fills; the reference's
 // viewport behaviour for size and height.
 for (const [vw, vh] of [[1440, 900], [1440, 700], [1920, 1080], [1280, 800], [1024, 768]]) {
   const { ctx, page } = await open(vw, vh);
-  for (const u of [0, 1.5, 3, 4.5, 6, 7.5, 9]) {
-    const r = await at(page, u / 9), e = expected(vw, r.reached * 9), tag = `${vw}x${vh} u=${u}`;
+  for (const u of [0, 1.5, 3, 4.5, 6, 7.5, 9, 10.5, 12]) {
+    const r = await at(page, u / U), e = expected(vw, r.reached * U), tag = `${vw}x${vh} u=${u}`;
+    if (r.rights.length !== 4) { fails.push(`${tag}: ${r.rights.length} boxes, expected ABOUT, DSGN GUY, NORMIE and the end panel`); continue; }
     near(r.rights[0], e.edges[0], 0.75, `${tag} ABOUT right edge`);
     near(r.rights[1], e.edges[1], 0.75, `${tag} DSGN GUY right edge`);
-    near(r.rights[2], e.normieRight, 0.75, `${tag} NORMIE right edge`);
+    near(r.rights[2], e.edges[2], 0.75, `${tag} NORMIE right edge`);
+    near(r.rights[3], e.endRight, 0.75, `${tag} end panel right edge`);
+    if (u === 0 && r.lefts[3] < vw) r4.push(`${tag}: end panel already on the screen at the start (left ${r.lefts[3]})`);
+    if (r.endBg !== "rgb(255, 255, 255)") r4.push(`${tag}: end panel is ${r.endBg}, not white`);
+    if (r.endText) r4.push(`${tag}: end panel is not blank ("${r.endText}")`);
     r.fades.forEach((fs, i) => fs.forEach((o) => near(o, e.fades[i], 0.02, `${tag} box ${i + 1} words opacity`)));
     if (r.cards[0]) r4.push(`${tag}: ABOUT still has a card`);
-    r.cards.slice(1).forEach((c, j) => { const i = j + 1; if (!c) return fails.push(`${tag}: card ${i + 1} missing`); const [w, o, x] = c; near(w, 115 * e.s, 0.75, `${tag} card ${i + 1} width`); near(o, 1, 0, `${tag} card ${i + 1} opacity`); near(x, 36 * e.s, 0.75, `${tag} card ${i + 1} inset`); });
-    // Lines: ABOUT and DSGN GUY end on a 1 px Neutral/700 line (#1d1d21); NORMIE meets the screen edge with none.
-    r.lines.slice(0, 2).forEach((l, i) => { if (!(l.includes("rgb(29, 29, 33)") && l.includes("-1px"))) r4.push(`${tag}: box ${i + 1} line is ${l}, not Neutral/700`); });
-    if (r.lines[2] !== "none") r4.push(`${tag}: NORMIE has a line at the screen edge (${r.lines[2]})`);
-    // NORMIE's words keep one layout from start to end, and at the end they run to its right padding.
+    if (r.cards[3]) r4.push(`${tag}: end panel has a card`);
+    r.cards.slice(1, 3).forEach((c, j) => { const i = j + 1; if (!c) return fails.push(`${tag}: card ${i + 1} missing`); const [w, o, x] = c; near(w, 115 * e.s, 0.75, `${tag} card ${i + 1} width`); near(o, 1, 0, `${tag} card ${i + 1} opacity`); near(x, 36 * e.s, 0.75, `${tag} card ${i + 1} inset`); });
+    // Lines: ABOUT, DSGN GUY and NORMIE end on a 1 px Neutral/700 line (#1d1d21); the end panel has none.
+    r.lines.slice(0, 3).forEach((l, i) => { if (!(l.includes("rgb(29, 29, 33)") && l.includes("-1px"))) r4.push(`${tag}: box ${i + 1} line is ${l}, not Neutral/700`); });
+    if (r.lines[3] !== "none") r4.push(`${tag}: end panel has a line (${r.lines[3]})`);
+    // NORMIE's words keep one layout while its box changes width.
     if (u === 0) normieAt0 = r.descs[2];
     else { near(r.descs[2][0], normieAt0[0], 0.5, `${tag} NORMIE description reflowed (width)`); near(r.descs[2][2], normieAt0[2], 0.5, `${tag} NORMIE description reflowed (height)`); }
-    if (u === 9) near(r.descs[2][1], Math.max(vw, e.edges[1] + 629 * e.s) - 36 * e.s, 1.5, `${tag} NORMIE description does not reach its box's right padding at the end`);
     near(r.pinTop, 0, 0.75, `${tag} pinned`);
     near(r.rowBottom, vh, 0.75, `${tag} row sits on the screen bottom`);
     near(r.rowBottom - r.rowTop, Math.min(715 * e.s, vh - 40 * e.s - (r.labelBottom - r.labelTop) - 40 * e.s), 1, `${tag} row height`);
@@ -107,14 +115,10 @@ for (const [vw, vh] of [[1440, 900], [1440, 700], [1920, 1080], [1280, 800], [10
   }
   const end = await at(page, 1);
   if (end.labelCase !== "none" || end.labelText !== "About") r4.push(`${vw}x${vh}: label is "${end.labelText}" with text-transform ${end.labelCase}, not normal case About`);
-  if (!end.end) r4.push(`${vw}x${vh}: no ending section`);
-  else {
-    if (!end.end.prev) r4.push(`${vw}x${vh}: ending section does not follow the row`);
-    if (end.end.bg !== "rgb(255, 255, 255)") r4.push(`${vw}x${vh}: ending section is ${end.end.bg}, not white`);
-    near(end.end.h, vh, 1, `${vw}x${vh} ending section height`);
-    near(end.end.top, end.end.sBottom, 0.5, `${vw}x${vh} ending section starts where the row's section ends`);
-  }
-  if (end.rights[2] < vw - 0.75) fails.push(`${vw}x${vh} end: NORMIE stops short of the edge`);
+  if (end.endSection) r4.push(`${vw}x${vh}: a separate ending section is back; the ending is the end panel in the row`);
+  if (end.rights[3] < vw - 0.75) fails.push(`${vw}x${vh} end: the end panel stops short of the edge`);
+  // Reform's section is 200vh: the 12 units take one screen of scroll.
+  near(end.sectionH, 2 * vh, 1, `${vw}x${vh} section height`);
   if (end.overflow > 0) fails.push(`${vw}x${vh}: horizontal overflow ${end.overflow}px`);
   await ctx.close();
 }

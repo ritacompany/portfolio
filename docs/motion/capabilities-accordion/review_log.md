@@ -40,3 +40,14 @@ Fresh eyes: every change is there; nothing pops, re-wraps or crops; the timing m
 - P2: about 10.30 s. A faint dark line at the top of the screen is the row's lower edge leaving as the white rises; intended.
 - P2: 1440 end. NORMIE's description runs about 140 characters a line at full width, long for body text; it is what filling the screen means with his copy as set.
 Own checks: geometry and round 4 checks pass at 1440 by 900 and 700, 1920, 1280 and 1024 plus 390 and reduced motion; the round 4 check catches 6 of 6 planted mistakes (label in capitals, ABOUT line Neutral/675, card back in ABOUT, NORMIE content at 629, NORMIE content reflowing, ending black) plus a line at the screen edge, 7 in all.
+
+## Round 6
+His round 5 note: the ending is Reform's blue "Start a project" panel, a fourth panel in the row, not a section after it ("It's literally just a panel"). Rebuilt: NORMIE closes too, a white blank end panel slides in from off the screen and fills the row; 12 units in a 200vh section as Reform's; the separate white section is gone.
+Fresh eyes: the end panel matches the reference's blue panel in structure; timing holds at every state list time with no pops, jumps or re-wraps; no section after the row at 1440 or 1920.
+- P1: 3.0 to 6.0 s. A blank white panel reads as background being uncovered rather than a box arriving; the reference's panel carries copy clipped by its edge. Blank and white are his calls ("I haven't decided what I want to put there yet"); left for his content.
+- P1: 6.0 s. White against the near black page is a harder jump than Reform's blue on cream. His colour call; kept.
+- P1: 390 wide. The blank white panel at the foot of the stack reads empty. Same cause.
+- P2: 3.0 s. The white sliver shows on the 3.0 s frame itself; state list wording fixed.
+- P2: 1024 by 768. The boxes keep their 1440 sizes, so the panel enters later (about 4.4 s) and slides in over a shorter span, as Reform's tablet sizing does.
+- P2: NORMIE's Neutral/700 line barely shows against the white; the panel edge itself marks the box.
+Own checks: geometry and round 4 and 5 checks pass at 1440 by 900 and 700, 1920, 1280 and 1024 plus 390 and reduced motion; the round 5 checks catch 5 of 5 planted mistakes (NORMIE not closing, panel not white, a separate section in place of the panel, the old 175vh section, copy in the panel).
