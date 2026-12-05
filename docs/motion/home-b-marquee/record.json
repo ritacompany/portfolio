@@ -1,0 +1,5 @@
+[
+  { "goto": "/dev/home-b-marquee/" },
+  { "scrollTo": ".wk-b2 .wk__band" },
+  { "wait": 8000, "mark": "Band at start values, 40 px/s" }
+]

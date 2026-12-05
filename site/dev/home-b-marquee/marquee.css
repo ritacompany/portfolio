@@ -1,0 +1,17 @@
+/* Proposal, 5 Dec: the SELECTED WORKS band on Branch 2's Home as an endless marquee
+   (docs/motion/home-b-marquee/style_guide.md). On his yes these rules join site/css/home-b.css.
+
+   Spacing: --mq-k is the tuner's spacing over today's 65, so 1 keeps today's gaps exactly: 65 at 1440 (scaled
+   by --u like the rest of the band), 65 on tablet, 24 on the phone. It applies with or without motion. */
+.wk-b2 .wk__band { --mq-k: 1; --mq-gap: calc(65 * var(--u) * var(--mq-k)); gap: var(--mq-gap); }
+
+/* Marquee on: the band's words and asterisks sit in one group, repeated along a track that slides. Each group
+   ends with the same gap that sits between its items, so one group's width is exactly one period of the
+   loop and the seam lands on a gap like every other gap. */
+.wk-b2 .wk__band.is-marquee { gap: 0; }
+.mq__track { display: flex; flex: none; align-items: center; will-change: transform; }
+.mq__group { display: flex; flex: none; align-items: center; gap: var(--mq-gap); padding-right: var(--mq-gap); }
+
+@media (max-width: 767.98px) {
+  .wk-b2 .wk__band { --mq-gap: calc(24px * var(--mq-k)); }
+}
