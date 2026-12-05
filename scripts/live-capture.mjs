@@ -31,7 +31,10 @@ if (!PAGE || !TARGET) { console.error('Usage: node scripts/live-capture.mjs --pa
 const ITEMS = str("items", null), HOVER = str("hover", null);
 const WIDTHS = str("widths", "1440,390").split(",").map(Number);
 const DUR = Number(str("dur", 3)), FPS = Number(str("fps", 30)), SCROLL = Number(str("scroll", 0.6)), EVERY = Number(str("every", 0.1));
-const name = path.basename(PAGE).replace(/\.html$/, "");
+// A page under site/ that uses root paths (/css/...) needs the site served at its root: pass its URL instead
+// (node scripts/serve.mjs, then --page http://127.0.0.1:4318/dev/<name>/).
+const IS_URL = /^https?:\/\//.test(PAGE);
+const name = IS_URL ? (new URL(PAGE).pathname.split("/").filter(Boolean).pop() || "index") : path.basename(PAGE).replace(/\.html$/, "");
 const OUT = path.join(root, "output/motion/live", name);
 rmSync(OUT, { recursive: true, force: true }); mkdirSync(OUT, { recursive: true });
 
@@ -50,7 +53,7 @@ const server = createServer(async (req, res) => {
   } catch { res.writeHead(404); res.end(); }
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const url = `http://127.0.0.1:${server.address().port}/${PAGE.replace(/^\//, "")}`;
+const url = IS_URL ? PAGE : `http://127.0.0.1:${server.address().port}/${PAGE.replace(/^\//, "")}`;
 const browser = await chromium.launch({ headless: true, channel: process.env.MOTION_BROWSER || "chrome" }).catch(() => chromium.launch({ headless: true }));
 
 const step = 1000 / FPS, frames = Math.round(DUR * FPS);
