@@ -4,7 +4,7 @@
   const HB = window.HomeB;
   // Reduced motion: nothing moves, so nothing to tune. The renderer films the page without the tuner.
   if (!HB || window.__RENDER__) return;
-  const SPEC = { on: true, travel: 19, zoomFollows: true, scale: 1.19, start: 100, end: 0, scrub: 0 };
+  const SPEC = { on: true, travel: 19, zoomFollows: true, scale: 1.19, start: 100, end: 0, scrub: 0, lift: 20 };
 
   let queued = null;
   const push = (v) => {
@@ -27,6 +27,7 @@
       { key: "scale", label: "Haven zoom", min: 1, max: 1.5, step: 0.005, unit: "x", value: SPEC.scale, hint: "Less than 1 plus travel shows the frame's edge", enabledWhen: (v) => v.on && !v.zoomFollows, onInput },
       { key: "start", label: "Starts when the frame's top reaches", min: 0, max: 100, step: 1, unit: "%", value: SPEC.start, hint: "100 is the bottom of the screen", enabledWhen: (v) => v.on, onInput },
       { key: "end", label: "Ends when the frame's bottom reaches", min: 0, max: 100, step: 1, unit: "%", value: SPEC.end, hint: "0 is the top of the screen", enabledWhen: (v) => v.on, onInput },
+      { key: "lift", label: "Mondai lift", min: 0, max: 40, step: 1, unit: "%", value: SPEC.lift, hint: "Raises the laptop and chair in its frame, in percent of the frame's height. 0 is the Figma frame", onInput: (v) => { const m = document.querySelector(".wk-media-mondai"); if (m) m.style.setProperty("--mondai-lift", v); window.ScrollTrigger && window.ScrollTrigger.refresh(); } },
       { key: "scrub", label: "Catch up", min: 0, max: 1.5, step: 0.05, unit: "s", value: SPEC.scrub, hint: "0 follows the scroll exactly; more lets the picture trail behind", enabledWhen: (v) => v.on, onInput },
     ],
     actions: [{ label: "Spec values", onClick: (g) => g.reset() }],

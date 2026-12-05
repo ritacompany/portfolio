@@ -15,6 +15,10 @@
 /* Mondai: the art layer drifts. It is centred with left instead of translate, because GSAP folds a CSS
    translate into its own pixel offset and that offset would go stale on resize. 118.08 wide, so 9.04 out. */
 .wk-media-mondai__art { left: -9.04%; translate: none; transition: none; }
+/* His ask, 5 Dec: the laptop and chair sit about 20 percent higher in the frame. --mondai-lift is a percent of the
+   frame's height; the tuner sets it. Top and bottom move together so the art keeps its size. */
+.wk-media-mondai { --mondai-lift: 20; }
+.wk-media-mondai__art { top: calc(-27.2% - var(--mondai-lift) * 1%); bottom: calc(-94.64% + var(--mondai-lift) * 1%); }
 .wk-media-mondai__zoom { position: absolute; inset: 0; display: block; }
 
 /* Hover: the same 1.035 ease as before, now on the inner element. */

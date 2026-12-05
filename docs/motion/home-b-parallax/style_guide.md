@@ -24,8 +24,6 @@ site/vendor/ScrollTrigger-3.13.0.min.js.
 - Mondai, the same drift in the frame: 0 to 19 percent of the frame's height over the same range, no
   easing. No scale: the laptop is a cutout whose art already overhangs the frame by 27 percent above, so
   the drift can never open a gap, and scaling would make the laptop 19 percent bigger than he drew it.
-  Starting at 0 keeps the laptop's top edge clear of the frame at the start of the drift; a centred drift
-  (minus 9.5 to plus 9.5) would cut it for the first part of the scroll.
 - The effect owns the transform of the moving layer. Hover keeps its 1.035 zoom on an inner element.
 - One loop: Lenis runs on gsap.ticker and tells ScrollTrigger about every scroll. Lenis keeps Branch 2's
   values (lerp 0.1, wheel 1).
@@ -42,13 +40,20 @@ site/vendor/ScrollTrigger-3.13.0.min.js.
   the drift scales with them: on a 390 phone Haven drifts about 78 px over about one and a half screens,
   which reads as gentle. On touch, Lenis does not smooth, so the drift follows the finger exactly.
 
-## Haven picture until the expand lands
-The frame always shows 1/1.19 of the picture. The expanded Haven file (the other chat) is 1.19 times the
-size with his original centred, so at the midpoint of the scroll the frame shows exactly his composition.
-That file replaces site/assets/home-b/haven-card.webp with no code change. Until then the current picture
-loses about 8 percent on each side.
+## Haven picture, expanded (5 Dec)
+The frame always shows 1/1.19 of the picture, so the picture is now 1.19 times larger each way with his original
+pixels in the centre: site/dev/home-b-parallax/haven-card-expanded.webp (982 by 1219). The margin is an AI
+outpaint (FLORA, Nano Banana Pro, two runs at $0.18 each, the cleaner one kept), the original pasted back exactly
+and the seam tone matched in the margin only (reports/home-b2-parallax-2026-12/haven-expand/comp.py). At the
+midpoint of the scroll the frame shows exactly his composition at its designed size; before this the 1.19 zoom
+blew up the old file, which is why the phone read too big and soft.
+
+## Mondai lift (5 Dec)
+His ask: the laptop and chair about 20 percent higher. The art sits 20 percent of the frame's height higher than
+the Figma frame (`--mondai-lift`, a tuner control). The cost: the laptop's top edge crosses the frame's top for
+the first part of the drift (15 percent above it at the start, 6 percent at the midpoint, clear by the end).
 
 ## Reduced motion
 Nothing moves with scroll and Lenis is off. Haven sits at the midpoint still (scale 1.19, 9.5 percent
 down), the state the motion argues for: with the expanded file that is exactly his composition. Mondai
-sits as drawn.
+sits at its lift.

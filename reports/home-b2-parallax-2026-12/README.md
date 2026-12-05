@@ -15,10 +15,14 @@ The site gate holds `site/` until he approves, so nothing outside `site/dev` cha
    `.wk-par` wrapper, the Mondai `.wk-media-mondai__zoom` wrapper), and GSAP plus ScrollTrigger before Lenis.
 4. `parallax.css` joins `site/css/home-b.css`, replacing the old hover lines for the two pictures and the
    Mondai art's `translate` centring.
-5. Point the checks at `/` and run them again.
+5. `site/dev/home-b-parallax/haven-card-expanded.webp` replaces `site/assets/home-b/haven-card.webp` (and the
+   img's width and height become 982 and 1219). His original is in its centre; the margin is an AI outpaint
+   (FLORA, Nano Banana Pro, $0.36 for two runs), rebuilt by `haven-expand/comp.py`.
+6. Point the checks at `/` and run them again.
 
 ## Open
-- The expanded Haven file (other chat) replaces `site/assets/home-b/haven-card.webp` with no code change;
-  it must keep the current file's proportions. Until then about 8 percent is trimmed on each side.
+- Mondai lift: 20 percent as he asked (5 Dec). It cuts the laptop's top edge for most of the drift; the tuner's
+  Mondai lift slider shows any other value.
 - Lenis: Branch 2 runs lerp 0.1 and wheel 1; commit 0682a22 on another branch records his pick of 0.075 and
   0.9 for every page. Not changed here; the tuner's Scroll tab lets him feel both.
+- The marquee for the SELECTED WORKS band is a separate session and PR (branch claude/home-b2-marquee).

@@ -22,3 +22,29 @@ Fresh eyes
 - P2: Mondai frame's lit top reads as a lighter slab: by design.
 
 No P0 open.
+
+## Round 2
+After his 5 Dec notes: the Haven picture replaced by the expanded file (AI margin, his pixels in the centre) and
+Mondai lifted 20 percent. Re-rendered both scrubs and the close clips; live-capture clean.
+
+Fresh eyes: two joins in the Haven margin read as broken cable (a notch at the top crossing, a line across the cable at the right crossing), faint tone steps in the margin, Mondai's laptop lid clipped by the lift and Mondai's drift faint at 1440.
+
+- P0: Haven top join, cable crossing: a notch in the cable where the AI cable meets his a pixel or two off.
+- P0: Haven right join, cable crossing: a thin light line across the cable at the join.
+- P1: Haven margin: faint tone steps along the bottom and side joins, visible only on a bright screen at 2x.
+- P1: Mondai, all widths and reduced motion: at his 20 percent lift the laptop's top edge is cut by the frame until late in the drift. His request, shown to him with the Lift slider to lower it.
+- P1: Mondai at 1440: drift reads faint (same 19 percent as Haven on a darker picture). His Travel slider.
+- P2: navbar over frames on the way out: the page.
+
+## Round 3
+Fix: his outer 12 px now blend into the AI margin on a cosine ramp so the cable bends instead of stepping, and the
+margin tone match spans the whole margin instead of fading in 24 px. Inside that 12 px band every pixel is his.
+A further try (smoothing the dark AI ground) cut the cable glow at the join and was reverted.
+
+Fresh eyes: no notch, step or line across the cable at either crossing and no invented objects; only low contrast tone and grain differences in the dark ground, worst along the bottom join, visible when hunting at 2x.
+
+- P1: Haven margin, bottom join: faint tone and grain step in the near black ground, 1 to 2 levels out of 255.
+- P1: Mondai lift and faint 1440 drift, as round 2: his to set on the tuner.
+- P2: faint purple haze at the top edge of the margin near the cable, very low contrast.
+
+No P0 open.

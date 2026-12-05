@@ -1,5 +1,5 @@
 // Checks for the Branch 2 Selected works parallax proposal (reports/home-b2-parallax-2026-12/GATES.md).
-// Usage: node scripts/check-home-b-parallax.mjs <vendor|loop|haven|mondai|hover|reduced|swap|tuner|clean|toolcheck>
+// Usage: node scripts/check-home-b-parallax.mjs <vendor|loop|haven|mondai|hover|reduced|swap|expanded|tuner|clean|toolcheck>
 // Each mode prints its OK token only after every assertion in it passes, and exits 1 on any failure.
 import { readFileSync, existsSync, mkdirSync, writeFileSync } from "node:fs";
 import { readFile } from "node:fs/promises";
@@ -102,7 +102,7 @@ const rects = (page, sels) => page.evaluate((sels) => sels.map((s) => { const r 
 const prop = (page, sel, k) => page.evaluate(([sel, k]) => window.gsap.getProperty(document.querySelector(sel), k), [sel, k]);
 const SAMPLES = Array.from({ length: 21 }, (_, i) => i / 20);
 
-if (["loop", "haven", "mondai", "hover", "reduced", "swap", "tuner", "clean", "toolcheck"].includes(mode)) {
+if (["loop", "haven", "mondai", "hover", "reduced", "swap", "expanded", "tuner", "clean", "toolcheck"].includes(mode)) {
   const { server, base } = await serve();
   const browser = await chromium().launch();
   try {
@@ -154,14 +154,18 @@ if (["loop", "haven", "mondai", "hover", "reduced", "swap", "tuner", "clean", "t
           ok(near(y, 0.19 * f.h * pr, 1), `${tag} p${p}: art drift ${y.toFixed(1)} px, expected ${(0.19 * f.h * pr).toFixed(1)}`);
           ok(a.t < f.t - 1, `${tag} p${p}: art top inside the frame`);
           ok(a.l <= f.l && a.r >= f.r && a.b >= f.b, `${tag} p${p}: art does not span the frame`);
+          // His 5 Dec ask lifts the art about 20 percent, which puts the laptop's top edge past the frame for part
+          // of the drift. That is reported for him to judge, not failed.
           const laptopTop = lap.t + (147 / 1024) * lap.h; // first opaque row of the laptop cutout
-          ok(laptopTop >= f.t, `${tag} p${p}: the laptop's top edge is cut by the frame`);
+          if ([0, 0.5, 1].includes(p)) console.log(`INFO ${tag} p${p}: laptop top ${(((laptopTop - f.t) / f.h) * 100).toFixed(1)}% of the frame below its top edge (negative is cut)`);
         }
-        // Positioned as drawn at p 0: the art 118.08% wide, centred, 27.2% above the frame.
+        // At rest: the art 118.08% wide and centred as drawn, 27.2% above the frame plus his lift (percent of the frame).
         await at(MONDAI, 0);
         const [f, a] = await rects(page, [MONDAI, `${MONDAI} .wk-media-mondai__art`]);
         const y0 = await prop(page, `${MONDAI} .wk-media-mondai__art`, "y");
-        ok(near(a.w, 1.1808 * f.w, 1) && near(a.l, f.l - 0.0904 * f.w, 1) && near(a.t - y0, f.t - 0.272 * f.h, 1), `${tag}: art at rest is not where the design draws it`);
+        const lift = await page.evaluate((s) => parseFloat(getComputedStyle(document.querySelector(s)).getPropertyValue("--mondai-lift")), MONDAI);
+        ok(near(lift, 20, 0.01), `${tag}: Mondai lift is ${lift}, not his 20`);
+        ok(near(a.w, 1.1808 * f.w, 1) && near(a.l, f.l - 0.0904 * f.w, 1) && near(a.t - y0, f.t - (0.272 + lift / 100) * f.h, 1), `${tag}: art at rest is not at the drawn place plus the lift`);
         await ctx.close();
       }
       finish("MONDAI_OK");
@@ -231,7 +235,7 @@ c = Image.new("RGB", (W, H), (0, 255, 0)); c.paste(im, ((W - im.width) // 2, (H 
 print(W, H)`], { encoding: "utf8" });
       ok(py.status === 0, "could not build the stand in file: " + py.stderr);
       const body = readFileSync(tmp);
-      const route = { match: "**/assets/home-b/haven-card.webp", handler: (r) => r.fulfill({ body, contentType: "image/png" }) };
+      const route = { match: "**/haven-card*.webp", handler: (r) => r.fulfill({ body, contentType: "image/png" }) };
       for (const vp of WIDTHS) {
         const { page, ctx, at } = await open(browser, base, vp, { route });
         // The frame's ends are off screen at p 0 and 1, so the positive control holds the frame at the
@@ -260,6 +264,30 @@ print(W, H)`], { encoding: "utf8" });
         await ctx.close();
       }
       finish("SWAP_OK");
+    }
+
+    if (mode === "expanded") {
+      // The page serves the expanded Haven file: 1.19 times the original each way, the original exactly in the
+      // centre (only the margin is AI), and at the scroll midpoint the frame shows the original picture.
+      const html = readFileSync(path.join(site, DIR, "index.html"), "utf8");
+      const m = html.match(/wk-media-haven[^>]*>\s*<span[^>]*>\s*<img[^>]*src="([^"]+)"/);
+      ok(m && /haven-card-expanded\.webp$/.test(m[1]), "the Haven frame does not load the expanded file");
+      const py = spawnSync("python3", ["-I", "-c", `
+from PIL import Image
+import numpy as np
+e = np.asarray(Image.open(${JSON.stringify(path.join(site, DIR, "haven-card-expanded.webp"))}).convert("RGB")).astype(int)
+o = np.asarray(Image.open(${JSON.stringify(path.join(site, "assets/home-b/haven-card.webp"))}).convert("RGB")).astype(int)
+H, W = e.shape[:2]; h, w = o.shape[:2]
+oy, ox = (H - h) // 2, (W - w) // 2
+print(W, H, round(W / w, 4), round(H / h, 4), round(float(np.abs(e[oy:oy+h, ox:ox+w] - o).mean()), 3))`], { encoding: "utf8" });
+      ok(py.status === 0, "could not read the files: " + py.stderr);
+      if (py.status === 0) {
+        const [W, H, rx, ry, diff] = py.stdout.trim().split(/\s+/).map(Number);
+        ok(near(rx, 1.19, 0.002) && near(ry, 1.19, 0.002), `expanded file is ${W} by ${H}, ${rx} and ${ry} times the original, not 1.19`);
+        ok(diff < 1.5, `the centre differs from the original by ${diff} on average (more than encoding noise)`);
+        ok(W * 1 >= 349 * 1.19 * 2 * 1.0 && W >= 830, `expanded file ${W} px wide is under 2x at the 1440 frame`);
+      }
+      finish("EXPANDED_OK");
     }
 
     if (mode === "tuner") {
@@ -351,6 +379,6 @@ print(W, H)`], { encoding: "utf8" });
     await browser.close(); server.close();
   }
 } else if (!["vendor"].includes(mode)) {
-  console.log("Usage: node scripts/check-home-b-parallax.mjs <vendor|loop|haven|mondai|hover|reduced|swap|tuner|clean|toolcheck>");
+  console.log("Usage: node scripts/check-home-b-parallax.mjs <vendor|loop|haven|mondai|hover|reduced|swap|expanded|tuner|clean|toolcheck>");
   process.exit(2);
 }

@@ -10,12 +10,12 @@ Haven (picture layer, origin bottom centre)
 - p 1: scale 1.19, 19 percent down. The picture's top sits on the frame's top.
 
 Mondai (art layer, no scale)
-- p 0: as drawn. The laptop's top edge just under the frame's top, the glow on the screen.
-- p 0.5: 9.5 percent of the frame's height lower.
-- p 1: 19 percent lower. The art's top is still above the frame; the gradient behind never changes.
+- p 0: 20 percent higher than drawn (his lift). The laptop's top edge 15 percent above the frame's top.
+- p 0.5: 9.5 percent of the frame's height lower; the laptop's top edge 6 percent above the frame's top.
+- p 1: 19 percent lower; the laptop's top edge just inside the frame. The art's top is still above the frame; the gradient behind never changes.
 
 Hover (both, any p)
 - The picture inside the moving layer eases to 1.035 over 0.9 s (expo out) and back; the drift keeps going.
 
 Reduced motion
-- Haven held at its p 0.5 state, Mondai as drawn. Nothing moves with scroll.
+- Haven held at its p 0.5 state, Mondai at its lift. Nothing moves with scroll.
