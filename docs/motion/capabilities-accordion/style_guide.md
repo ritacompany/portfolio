@@ -8,19 +8,25 @@ video first rule.
 His Branch 1 homepage: MVP file 5RO0m4bYYrTvbiaOgaU3tI, CS page, section "Branch 1 and 2", row 6576:6789
 (Branch 2 has the same row, 6581:7290). Everything on the page comes from that row: the copy, the
 uppercase Display/96 titles, the Label/12 C pills, Body/16 descriptions, the 115 by 172 cards, the
-outlined ABOUT pill and its arrow (exported from the frame), the Neutral/700 and Neutral/675 lines and the
-629 of 1440 box width.
+outlined ABOUT pill and its arrow (exported from the frame), the 629 of 1440 box width. Every line between
+and above the boxes is Neutral/700 (his call, 5 Dec: the frame's Neutral/675 line left of DSGN GUY read as
+a different colour); the last box meets the screen edge with no line.
 
-- ABOUT box (6576:6791): behaves like the others (his call, 5 Dec): it closes first. It gets a card at
-  the bottom left, the same 115 by 172 outlined card as the other boxes, as a placeholder (his words: "we
-  can put a square").
+- ABOUT box (6576:6791): behaves like the others (his call, 5 Dec): it closes first, to the same 187
+  (scaled) as DSGN GUY so the closed columns match. No card (his call, 5 Dec, round 4: "it just seems
+  pointless").
 - DSGN GUY box (6576:6795): closes second.
-- NORMIE box (6576:6807): starts cut off at the right edge and fills the row at the end.
+- NORMIE box (6576:6807): starts cut off at the right edge and fills the row at the end. Its content is
+  laid out at that end width, so its description runs to the box's right padding when the row settles and
+  is clipped, never reflowed, while the box grows (his call, 5 Dec: "it's not filling the screen").
 - A small ABOUT label sits above the row at the top left, in the place of Reform's "Our capabilities" label
-  (his call, 5 Dec). Heading/20 set in capitals, scaled with the section.
+  (his call, 5 Dec). Heading/20 in normal case (round 4), scaled with the section.
 - The row's fourth box (6576:6819, a second NORMIE with other pills) is left out: he named two boxes beside
   ABOUT.
 - NORMIE's description in Figma is the same text as DSGN GUY's. Kept as set.
+- After the row: a blank white (Neutral/000) section one screen tall, as an ending, the way Reform's page
+  ends on its own section. Content to come (his call, 5 Dec: "I haven't decided what I want to put there
+  yet but just create it for now").
 
 ## Motion reference
 
@@ -58,8 +64,8 @@ Reform Co's About page, "Our capabilities" section (https://www.reformcollective
 - On a short screen their row pushes the label to the very top edge. Ours keeps a 40 (scaled) gap above the
   label too, so the row gives way first and the label is never cut.
 - Phones (under 768) and reduced motion: nothing pins or moves, the boxes stack.
-- At the end NORMIE is wider than its content, so its right part is empty, as Reform's last panel would be
-  without its own layout.
+- NORMIE's content takes its end width so the last frame fills the screen (Reform's last panel keeps its
+  open width and leaves the rest empty).
 
 ## Curve
 

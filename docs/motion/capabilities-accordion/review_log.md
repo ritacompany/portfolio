@@ -32,3 +32,11 @@ Fresh eyes: all five frames hold the brief; the About label is whole with a clea
 - P2: 1440 by 700 and 1024 by 768. The visible gaps around the label read about 35 to 38 px because the 40 is measured to the text box, not the letters; the geometry check holds the 40 to the box.
 - P2: 1440 by 900 at the end. A faint hairline at the right screen edge from NORMIE's border.
 Own checks: as round 3; the clip and frames postdate the last page change.
+
+## Round 5
+His round 3 notes: the About label in normal case, the last frame filling the screen, every line Neutral/700, no card in ABOUT, and a blank white ending section. The clip now runs 10.5 s, through the white ending.
+Fresh eyes: every change is there; nothing pops, re-wraps or crops; the timing matches the state list; the white ending rises smoothly from the pin release; NORMIE's description keeps its three-line wrap while the box grows and runs to the right padding at 1440, 1920 and 1024.
+- P2: 3.00 to 4.50 s. The closed ABOUT column is an empty black strip now that it has no card; that follows from his call. The state list's card wording for ABOUT is fixed.
+- P2: about 10.30 s. A faint dark line at the top of the screen is the row's lower edge leaving as the white rises; intended.
+- P2: 1440 end. NORMIE's description runs about 140 characters a line at full width, long for body text; it is what filling the screen means with his copy as set.
+Own checks: geometry and round 4 checks pass at 1440 by 900 and 700, 1920, 1280 and 1024 plus 390 and reduced motion; the round 4 check catches 6 of 6 planted mistakes (label in capitals, ABOUT line Neutral/675, card back in ABOUT, NORMIE content at 629, NORMIE content reflowing, ending black) plus a line at the screen edge, 7 in all.

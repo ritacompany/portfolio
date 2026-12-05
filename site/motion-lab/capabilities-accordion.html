@@ -33,7 +33,7 @@
     flex: 0 0 auto; margin: 0 0 calc(40px * var(--s)) calc(36px * var(--s));
     font: var(--heading-20); letter-spacing: var(--heading-20-track); color: var(--neutral-200);
     font-size: calc(20px * var(--s)); line-height: 1;
-    text-transform: uppercase; text-box: trim-both cap alphabetic;
+    text-box: trim-both cap alphabetic;
   }
   /* Row 6576:6789: 715 tall at 1440, shrinking to what the screen has left (as the reference's row does). */
   .ab__row {
@@ -44,8 +44,9 @@
   }
   .ab__box { flex: 0 0 auto; position: relative; overflow: hidden; height: 100%; width: var(--box); }
   .ab__box:last-child { flex-grow: 1; }
-  .ab__box--about { box-shadow: inset -1px 0 0 var(--neutral-675); }
-  .ab__box--card { box-shadow: inset -1px 0 0 var(--neutral-700); }
+  /* Every line is Neutral/700 (his call, 5 Dec). The last box meets the screen edge, so it has none. */
+  .ab__box { box-shadow: inset -1px 0 0 var(--neutral-700); }
+  .ab__box:last-child { box-shadow: none; }
 
   /* Every box: padding 48 by 36, top block, card at the bottom left. The content keeps the open width,
      so a narrowing box clips its words and never reflows them. */
@@ -74,6 +75,9 @@
     transform: translate(-50%, -50%) rotate(90deg);
   }
   .ab__inner--about { justify-content: flex-end; }
+  /* NORMIE's content is laid out at the width its box ends at, so it fills the screen at the end and is
+     clipped, never reflowed, while the box grows (his call, 5 Dec). The script sets --end-w. */
+  .ab__box:last-child .ab__inner { width: var(--end-w, var(--box)); }
 
   .ab__top { display: flex; flex-direction: column; gap: calc(52px * var(--s)); }
   .ab__title {
@@ -101,6 +105,8 @@
   }
   .ab__fade { will-change: opacity; }
 
+  .end { height: 100vh; background: var(--neutral-000); }
+
   /* Phones and reduced motion: nothing pins or moves, the boxes stack at their 1440 type sizes stepped down
      by the phone tokens (the reference does not run its timeline on phones either). */
   @media (max-width: 767.98px), (prefers-reduced-motion: reduce) {
@@ -108,7 +114,8 @@
     .ab__pin { position: static; height: auto; padding-top: 80px; }
     .ab__row { flex-direction: column; flex-basis: auto; }
     .ab__box, .ab__box:last-child { width: auto !important; height: auto; box-shadow: inset 0 -1px 0 var(--neutral-700); }
-    .ab__inner { width: auto; gap: 64px; padding: 48px var(--grid-margin); }
+    .ab__box:last-child { box-shadow: none; }
+    .ab__inner, .ab__box:last-child .ab__inner { width: auto; gap: 64px; padding: 48px var(--grid-margin); }
     .ab__inner--about { min-height: 380px; }
     .ab__fade { opacity: 1 !important; }
   }
@@ -134,9 +141,6 @@
           <div class="ab__about-top ab__fade">
             <p class="ab__pill" aria-hidden="true">About</p>
             <span class="ab__arrow" aria-hidden="true"><img src="assets/capabilities/about-arrow.svg" alt=""></span>
-          </div>
-          <div class="ab__bottom">
-            <div class="ab__card" aria-hidden="true"></div>
           </div>
         </div>
       </div>
@@ -167,7 +171,9 @@
     </div>
   </div>
 </section>
-<div class="spacer" style="height: 100vh"></div>
+<!-- The ending: a blank white section the row hands over to, as Reform's page ends on its own section.
+     Content to come (his call, 5 Dec: "I haven't decided what I want to put there yet"). -->
+<section class="end" id="end" aria-label="Ending"></section>
 
 <script src="../vendor/gsap-3.13.0.min.js"></script>
 <script src="../vendor/lenis-1.1.20.min.js"></script>
@@ -199,6 +205,7 @@
     section.style.setProperty("--s", String(s));
     if (still.matches || reducedMotion.matches) { closing.forEach((b) => (b.style.width = "")); return; }
     const open = 629 * s, shut = (36 + 115 + 36) * s;   // a closed box is its card with the box padding
+    section.style.setProperty("--end-w", Math.max(open, document.documentElement.clientWidth - shut * closing.length) + "px");
     const u = progress() * UNITS;
     closing.forEach((box, i) => {
       const t = clamp01((u - HOLD - SPAN * i) / SPAN);
