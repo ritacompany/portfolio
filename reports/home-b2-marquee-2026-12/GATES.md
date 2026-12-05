@@ -87,8 +87,8 @@ horizontal elements or something"; /unlazy.
   link given to him.
   EVIDENCE: https://claude.ai/artifact/HDerjtbVEosZryceSeXyWZ, version 1, published 5 Dec. Opened locally before publish at 390, 768 and 1440 (marquee running, edit panel and its stylesheet loaded) and Recording (both clips play), no failed requests or page errors.
 
-- [ ] G13: The branch claude/home-b2-marquee is pushed and a draft PR against claude/home-branch-2 is open.
-  EVIDENCE: pending
+- [x] G13: The branch claude/home-b2-marquee is pushed and a draft PR against claude/home-branch-2 is open.
+  EVIDENCE: branch claude/home-b2-marquee pushed; draft PR https://github.com/ritacompany/portfolio/pull/98 against claude/home-branch-2.
 
 - [ ] G14: He has felt it on the preview and sent values back or said it feels right (motion rules,
   interactive pieces). Stays open until he answers.
