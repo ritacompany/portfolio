@@ -42,7 +42,7 @@ for (const path of [homePath, "/dev/collection-updated/", "/dev/framework-caps/"
   await open(homePath, 1440);
   const branch = await page.evaluate(() => (document.querySelector(".wk-b1") ? 1 : document.querySelector(".wk-b2") ? 2 : 0));
   yes(branch > 0, "home has neither branch's works section");
-  const t = await box(".wk__title");
+  const t = await box(".wk__title, .wk__band-text");
   yes(t && t.fs === 96 && t.tt === "uppercase", "Selected works is not Display/96 in capitals");
   const panels = await page.evaluate(() => document.querySelectorAll(".ab-panel").length);
   yes(panels === 3, `About has ${panels} panels, Figma has 3`);

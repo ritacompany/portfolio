@@ -170,3 +170,6 @@ html.hb .home-b .page-header :is(a, button) { pointer-events: auto; }
   .menu__contact .footer__email { margin-top: 26px; }
 }
 @media (min-width: 768px) { .home-b .navbar__menu { display: none; } }
+
+/* Branch 2 band text: Display/96 in capitals, the same as the other section titles */
+.wk__band-text { font: var(--display-96); letter-spacing: var(--display-96-track); text-transform: uppercase; color: var(--neutral-200); text-box: trim-both cap alphabetic; }
