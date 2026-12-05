@@ -7,9 +7,10 @@
 <!-- Review page for the About row scroll accordion (docs/motion/capabilities-accordion/style_guide.md).
      Design: his Branch 1 homepage, MVP file 5RO0m4bYYrTvbiaOgaU3tI, CS page, section "Branch 1 and 2",
      row 6576:6789 (ABOUT 6576:6791, DSGN GUY 6576:6795, NORMIE 6576:6807). Copy is his, as set there.
-     Motion: Reform Co's capabilities accordion, read from their shipped code. The row pins, holds, then
-     DSGN GUY narrows to its card while its words fade and NORMIE slides in to fill. Every frame is a pure
-     function of scroll progress, so render.mjs can scrub it. -->
+     Motion and viewport behaviour: Reform Co's capabilities section, read from their shipped code and
+     measured at seven screen sizes. The section pins; ABOUT then DSGN GUY narrow to their cards while
+     their words fade; NORMIE fills. Every frame is a pure function of scroll progress, so render.mjs can
+     scrub it. -->
 <link rel="stylesheet" href="../css/tokens.css">
 <link rel="stylesheet" href="../css/base.css">
 <style>
@@ -17,14 +18,28 @@
   .spacer { height: 70vh; display: grid; align-items: end; padding: 0 var(--grid-margin) 80px; }
   .spacer p { font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-550); }
 
-  /* Reference pace: 8.33vh of scroll per timeline unit. Six units (hold 3, one closing of 3) is a 50vh pin. */
-  .ab { position: relative; height: calc(100vh + 50vh); }
-  .ab__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: center; }
-
-  /* Row 6576:6789: page black, Neutral/700 line on top, boxes 715 tall and 629 of 1440 wide. */
+  /* --s is the reference's scale: every size is its 1440 value times the page width over 1440 from the
+     desktop grid up (1200 and wider), and the 1440 value as is on tablets. The script sets it. */
+  .ab { --s: 1; position: relative; height: calc(100vh + 75vh); }
+  /* Reference: a 100vh pin, label and row at the bottom of the screen, the label 40 above the row. */
+  .ab__pin {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    /* Not in the reference: on a short screen its row pushes the label to the very top edge. Keeping the
+       label's own 40 gap above it too means the row gives way first. */
+    padding-top: calc(40px * var(--s));
+  }
+  .ab__label {
+    flex: 0 0 auto; margin: 0 0 calc(40px * var(--s)) calc(36px * var(--s));
+    font: var(--heading-20); letter-spacing: var(--heading-20-track); color: var(--neutral-200);
+    font-size: calc(20px * var(--s)); line-height: 1;
+    text-transform: uppercase; text-box: trim-both cap alphabetic;
+  }
+  /* Row 6576:6789: 715 tall at 1440, shrinking to what the screen has left (as the reference's row does). */
   .ab__row {
-    --box: calc(100vw * 629 / 1440);
-    display: flex; flex-wrap: nowrap; overflow: hidden; height: 715px;
+    --box: calc(629px * var(--s));
+    flex: 0 1 calc(715px * var(--s)); min-height: 0;
+    display: flex; flex-wrap: nowrap; overflow: hidden;
     background: var(--neutral-900); box-shadow: inset 0 1px 0 var(--neutral-700);
   }
   .ab__box { flex: 0 0 auto; position: relative; overflow: hidden; height: 100%; width: var(--box); }
@@ -32,72 +47,98 @@
   .ab__box--about { box-shadow: inset -1px 0 0 var(--neutral-675); }
   .ab__box--card { box-shadow: inset -1px 0 0 var(--neutral-700); }
 
-  /* ABOUT box 6576:6791: outlined pill at 35, 37 and the arrow at 409, 42. */
-  .ab__pill {
-    position: absolute; left: 35px; top: 37px;
-    padding: 20px 20px 21px; border-radius: 16px; box-shadow: inset 0 0 0 1px var(--neutral-550);
-    font: var(--display-96); letter-spacing: var(--display-96-track); color: var(--neutral-200);
-    text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic;
-  }
-  .ab__arrow { position: absolute; left: 409px; top: 42px; width: 100.84px; height: 96.04px; }
-  .ab__arrow img { width: 96.04px; height: 100.84px; transform: translate(2.4px, -2.4px) rotate(90deg); display: block; }
-
-  /* DSGN GUY and NORMIE boxes 6576:6795 and 6576:6807: padding 48 and 36, title, tags 52 below,
-     card and description at the bottom. The content keeps the open width, so a narrowing box clips. */
+  /* Every box: padding 48 by 36, top block, card at the bottom left. The content keeps the open width,
+     so a narrowing box clips its words and never reflows them. */
   .ab__inner {
-    width: var(--box); height: 100%; padding: 48px 36px;
+    position: relative; width: var(--box); height: 100%;
+    padding: calc(48px * var(--s)) calc(36px * var(--s));
     display: flex; flex-direction: column; justify-content: space-between;
   }
-  .ab__top { display: flex; flex-direction: column; gap: 52px; }
-  .ab__title {
+  /* ABOUT box 6576:6791: outlined pill at 35, 37 and the arrow at 409, 42 (from the box corner). */
+  .ab__about-top { position: absolute; inset: 0; }
+  .ab__pill {
+    position: absolute; left: calc(35px * var(--s)); top: calc(37px * var(--s));
+    padding: calc(20px * var(--s)) calc(20px * var(--s)) calc(21px * var(--s));
+    border-radius: calc(16px * var(--s)); box-shadow: inset 0 0 0 1px var(--neutral-550);
     font: var(--display-96); letter-spacing: var(--display-96-track); color: var(--neutral-200);
-    white-space: nowrap; text-box: trim-both cap alphabetic;
-  }
-  .ab__tags { display: flex; flex-wrap: wrap; gap: 12px; width: min(550px, 100%); list-style: none; padding: 0; }
-  .ab__tags li {
-    padding: 12px; border-radius: 48px; box-shadow: inset 0 0 0 1px var(--neutral-550);
-    font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--neutral-100);
+    font-size: calc(96px * var(--s)); line-height: calc(94px * var(--s));
     text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic;
   }
-  .ab__bottom { display: flex; gap: 32px; align-items: flex-start; }
+  .ab__arrow {
+    position: absolute; left: calc(409px * var(--s)); top: calc(42px * var(--s));
+    width: calc(100.84px * var(--s)); height: calc(96.04px * var(--s));
+  }
+  .ab__arrow img {
+    position: absolute; left: 50%; top: 50%; display: block;
+    width: calc(96.04px * var(--s)); height: calc(100.84px * var(--s));
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .ab__inner--about { justify-content: flex-end; }
+
+  .ab__top { display: flex; flex-direction: column; gap: calc(52px * var(--s)); }
+  .ab__title {
+    font: var(--display-96); letter-spacing: var(--display-96-track); color: var(--neutral-200);
+    font-size: calc(96px * var(--s)); line-height: calc(94px * var(--s));
+    white-space: nowrap; text-box: trim-both cap alphabetic;
+  }
+  .ab__tags { display: flex; flex-wrap: wrap; gap: calc(12px * var(--s)); width: calc(550px * var(--s)); list-style: none; padding: 0; }
+  .ab__tags li {
+    padding: calc(12px * var(--s)); border-radius: calc(48px * var(--s)); box-shadow: inset 0 0 0 1px var(--neutral-550);
+    font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--neutral-100);
+    font-size: calc(12px * var(--s)); line-height: 1.4;
+    text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic;
+  }
+  .ab__bottom { display: flex; gap: calc(32px * var(--s)); align-items: flex-start; }
   .ab__card {
-    flex: 0 0 auto; width: 115px; height: 172px; border-radius: 16px;
+    flex: 0 0 auto; width: calc(115px * var(--s)); height: calc(172px * var(--s)); border-radius: calc(16px * var(--s));
     background: var(--neutral-900); box-shadow: inset 0 0 0 1px var(--neutral-550);
   }
   .ab__desc {
     flex: 1 1 0; min-width: 0;
     font: var(--body-16); letter-spacing: var(--body-16-track); color: var(--neutral-400);
+    font-size: calc(16px * var(--s)); line-height: 1.4;
     text-box: trim-both cap alphabetic;
   }
   .ab__fade { will-change: opacity; }
 
-  /* Below the desktop grid and with reduced motion: nothing pins or moves, the boxes stack. */
-  @media (max-width: 1199.98px), (prefers-reduced-motion: reduce) {
-    .ab { height: auto; }
+  /* Phones and reduced motion: nothing pins or moves, the boxes stack at their 1440 type sizes stepped down
+     by the phone tokens (the reference does not run its timeline on phones either). */
+  @media (max-width: 767.98px), (prefers-reduced-motion: reduce) {
+    .ab { height: auto; --s: 1 !important; }
     .ab__pin { position: static; height: auto; padding-top: 80px; }
-    .ab__row { flex-direction: column; height: auto; }
+    .ab__row { flex-direction: column; flex-basis: auto; }
     .ab__box, .ab__box:last-child { width: auto !important; height: auto; box-shadow: inset 0 -1px 0 var(--neutral-700); }
-    .ab__box--about { height: 186px; }
     .ab__inner { width: auto; gap: 64px; padding: 48px var(--grid-margin); }
+    .ab__inner--about { min-height: 380px; }
     .ab__fade { opacity: 1 !important; }
   }
   @media (max-width: 767.98px) {
-    .ab__box--about { height: 130px; }
-    .ab__pill { left: var(--grid-margin); top: 32px; padding: 14px 14px 15px; border-radius: 12px; }
+    .ab__label { margin-left: var(--grid-margin); }
+    .ab__inner--about { min-height: 320px; }
+    .ab__pill { left: var(--grid-margin); top: 32px; padding: 14px 14px 15px; border-radius: 12px; font: var(--display-96); letter-spacing: var(--display-96-track); }
     .ab__arrow { left: auto; right: var(--grid-margin); top: 34px; transform: scale(0.64); transform-origin: top right; }
-    .ab__title { white-space: normal; }
+    .ab__title { font: var(--display-96); letter-spacing: var(--display-96-track); white-space: normal; }
+    .ab__tags { width: auto; }
     .ab__bottom { gap: 20px; }
   }
 </style>
 </head>
 <body>
 <div class="spacer"><p>Scroll</p></div>
-<section class="ab" id="ab" aria-label="About">
+<section class="ab" id="ab" aria-labelledby="ab-label">
   <div class="ab__pin">
+    <h2 class="ab__label" id="ab-label">About</h2>
     <div class="ab__row">
-      <div class="ab__box ab__box--about">
-        <h2 class="ab__pill">About</h2>
-        <span class="ab__arrow" aria-hidden="true"><img src="assets/capabilities/about-arrow.svg" alt=""></span>
+      <div class="ab__box ab__box--about" data-closes>
+        <div class="ab__inner ab__inner--about">
+          <div class="ab__about-top ab__fade">
+            <p class="ab__pill" aria-hidden="true">About</p>
+            <span class="ab__arrow" aria-hidden="true"><img src="assets/capabilities/about-arrow.svg" alt=""></span>
+          </div>
+          <div class="ab__bottom">
+            <div class="ab__card" aria-hidden="true"></div>
+          </div>
+        </div>
       </div>
       <article class="ab__box ab__box--card" data-closes>
         <div class="ab__inner">
@@ -134,13 +175,19 @@
   import { startMotion, reducedMotion } from "../js/motion.js";
 
   const section = document.getElementById("ab");
-  const closing = section.querySelector("[data-closes]");
-  const still = matchMedia("(max-width: 1199.98px)");
+  const closing = [...section.querySelectorAll("[data-closes]")];
+  const still = matchMedia("(max-width: 767.98px)");
 
-  // Timeline from the reference: hold 3 units, then the closing box narrows over 3 units, linear, while
-  // its title, tags and description fade on the same span. The card stays. The last box fills.
-  const HOLD = 3, SPAN = 3, UNITS = HOLD + SPAN;
+  // Timeline from the reference: hold 3 units, then each closing box narrows over 3 units in turn, linear,
+  // while its words fade on the same span. Cards stay. The last box fills. 9 units at 8.33vh each.
+  const HOLD = 3, SPAN = 3, UNITS = HOLD + SPAN * closing.length;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+  // The reference's scale: page width over 1440 from 1200 up, 1 on tablets.
+  function scale() {
+    const vw = document.documentElement.clientWidth;
+    return vw >= 1200 ? vw / 1440 : 1;
+  }
 
   function progress() {
     const range = section.offsetHeight - innerHeight;
@@ -148,14 +195,16 @@
   }
 
   function draw() {
-    // 629 of 1440, from the page width without the scrollbar so the boxes and the script agree.
-    const open = document.documentElement.clientWidth * 629 / 1440;
-    section.querySelector(".ab__row").style.setProperty("--box", open + "px");
-    if (still.matches || reducedMotion.matches) { closing.style.width = ""; return; }
-    const closed = 36 + 115 + 36;   // the card with its own 36 px padding either side
-    const t = clamp01((progress() * UNITS - HOLD) / SPAN);
-    closing.style.width = open + (closed - open) * t + "px";
-    closing.querySelectorAll(".ab__fade").forEach((el) => (el.style.opacity = String(1 - t)));
+    const s = scale();
+    section.style.setProperty("--s", String(s));
+    if (still.matches || reducedMotion.matches) { closing.forEach((b) => (b.style.width = "")); return; }
+    const open = 629 * s, shut = (36 + 115 + 36) * s;   // a closed box is its card with the box padding
+    const u = progress() * UNITS;
+    closing.forEach((box, i) => {
+      const t = clamp01((u - HOLD - SPAN * i) / SPAN);
+      box.style.width = open + (shut - open) * t + "px";
+      box.querySelectorAll(".ab__fade").forEach((el) => (el.style.opacity = String(1 - t)));
+    });
   }
 
   draw();

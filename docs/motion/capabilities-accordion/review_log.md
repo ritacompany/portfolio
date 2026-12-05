@@ -14,3 +14,21 @@ Rebuilt from his Branch 1 About row in the MVP file (round 1 used Reform's conte
 Fresh eyes: the 1440 row matches his Figma start frame; ABOUT stays, DSGN GUY holds then narrows from 629 to 187 px with its words fading while NORMIE slides in; the phone stacks with every box readable.
 - P2: 3.00 s. The closed DSGN GUY column is black above its card, so the card reads a little alone. As the brief: Reform's closed panels do the same.
 Own checks: geometry check passes at 1440, 1680 and 1280 plus 1024, 390 and reduced motion, and catches 4 of 4 planted mistakes (short hold, Reform's closed width, no fade, still pinned below desktop).
+
+## Round 3
+His round 2 notes: ABOUT closes like the others with a card bottom left, a small About label top left like Reform's kicker, and the row sizes itself to the screen the way Reform's does.
+Fresh eyes: the 1440 row matches his Figma frame; the hold, then ABOUT and then DSGN GUY closing to their cards while NORMIE fills, all land at the state list times with no pops; 1920, 1440 by 700 and the phone stack behave.
+- P0 (closed, stale frame): 1024 by 768 at 50%, the About label was cut at the top. The still it saw was rendered before the 40 px top gap went in; re-rendered after, the label sits whole with 40 above and 40 below, and the geometry check asserts the label is never cropped at 1024 by 768.
+- P1: 4.5 s. NORMIE's content is 629 wide inside a box about 1066 wide, so the right third is empty when the pin lets go. It comes from ABOUT closing like the others, which he asked for; noted in the style guide and left for his call on the clip. No end hold, matching Reform's timeline.
+- P2: 1440 by 700. Row about 605 tall against Reform's 646, because our label gap and top gap take room first; nothing is cropped.
+- P2: 390 wide. The small About label sits right above the big ABOUT title, so the word shows twice on the phone.
+- P2: 390 wide. The description beside the card wraps to 8 or 9 short lines.
+- P2: the hairline across the top of the row is his Neutral/700 frame line; intended.
+Own checks: geometry check passes at 1440 by 900 and 700, 1920, 1280 and 1024 plus 390 and reduced motion, and catches 4 of 4 planted mistakes (ABOUT stays open, no scaling, no top gap, fixed row height).
+
+## Round 4
+Re-check of the round 3 P0 on frames rendered from the current page (1024 by 768 at 50%, 1440 by 900 at start and end, 1920 at 25%, 1440 by 700 at start).
+Fresh eyes: all five frames hold the brief; the About label is whole with a clear gap above and below in every one and nothing is cropped that should not be.
+- P2: 1440 by 700 and 1024 by 768. The visible gaps around the label read about 35 to 38 px because the 40 is measured to the text box, not the letters; the geometry check holds the 40 to the box.
+- P2: 1440 by 900 at the end. A faint hairline at the right screen edge from NORMIE's border.
+Own checks: as round 3; the clip and frames postdate the last page change.
