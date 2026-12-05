@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>About row accordion</title>
+<!-- Review page for the About row scroll accordion (docs/motion/capabilities-accordion/style_guide.md).
+     Design: his Branch 1 homepage, MVP file 5RO0m4bYYrTvbiaOgaU3tI, CS page, section "Branch 1 and 2",
+     row 6576:6789 (ABOUT 6576:6791, DSGN GUY 6576:6795, NORMIE 6576:6807). Copy is his, as set there.
+     Motion and viewport behaviour: Reform Co's capabilities section, read from their shipped code and
+     measured at seven screen sizes. The section pins; ABOUT then DSGN GUY narrow to their cards while
+     their words fade; NORMIE closes last and a blank white end panel (Reform's blue "Start a project"
+     panel, his call 5 Dec) slides in and fills. Every frame is a pure function of scroll progress, so render.mjs can
+     scrub it. -->
+<link rel="stylesheet" href="../css/tokens.css">
+<link rel="stylesheet" href="../css/base.css">
+<style>
+  body { color: var(--neutral-200); }
+  .spacer { height: 70vh; display: grid; align-items: end; padding: 0 var(--grid-margin) 80px; }
+  .spacer p { font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-550); }
+
+  /* --s is the reference's scale: every size is its 1440 value times the page width over 1440 from the
+     desktop grid up (1200 and wider), and the 1440 value as is on tablets. The script sets it. */
+  .ab { --s: 1; position: relative; height: calc(100vh + 100vh); }
+  /* Reference: a 100vh pin, label and row at the bottom of the screen, the label 40 above the row. */
+  .ab__pin {
+    position: sticky; top: 0; height: 100vh; overflow: hidden;
+    display: flex; flex-direction: column; justify-content: flex-end;
+    /* Not in the reference: on a short screen its row pushes the label to the very top edge. Keeping the
+       label's own 40 gap above it too means the row gives way first. */
+    padding-top: calc(40px * var(--s));
+  }
+  .ab__label {
+    flex: 0 0 auto; margin: 0 0 calc(40px * var(--s)) calc(36px * var(--s));
+    font: var(--heading-20); letter-spacing: var(--heading-20-track); color: var(--neutral-200);
+    font-size: calc(20px * var(--s)); line-height: 1;
+    text-box: trim-both cap alphabetic;
+  }
+  /* Row 6576:6789: 715 tall at 1440, shrinking to what the screen has left (as the reference's row does). */
+  .ab__row {
+    --box: calc(629px * var(--s));
+    flex: 0 1 calc(715px * var(--s)); min-height: 0;
+    display: flex; flex-wrap: nowrap; overflow: hidden;
+    background: var(--neutral-900); box-shadow: inset 0 1px 0 var(--neutral-700);
+  }
+  .ab__box { flex: 0 0 auto; position: relative; overflow: hidden; height: 100%; width: var(--box); }
+  .ab__box:last-child { flex-grow: 1; }
+  /* Every line is Neutral/700 (his call, 5 Dec). The last box meets the screen edge, so it has none. */
+  .ab__box { box-shadow: inset -1px 0 0 var(--neutral-700); }
+  .ab__box:last-child { box-shadow: none; }
+
+  /* Every box: padding 48 by 36, top block, card at the bottom left. The content keeps the open width,
+     so a narrowing box clips its words and never reflows them. */
+  .ab__inner {
+    position: relative; width: var(--box); height: 100%;
+    padding: calc(48px * var(--s)) calc(36px * var(--s));
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  /* ABOUT box 6576:6791: outlined pill at 35, 37 and the arrow at 409, 42 (from the box corner). */
+  .ab__about-top { position: absolute; inset: 0; }
+  .ab__pill {
+    position: absolute; left: calc(35px * var(--s)); top: calc(37px * var(--s));
+    padding: calc(20px * var(--s)) calc(20px * var(--s)) calc(21px * var(--s));
+    border-radius: calc(16px * var(--s)); box-shadow: inset 0 0 0 1px var(--neutral-550);
+    font: var(--display-96); letter-spacing: var(--display-96-track); color: var(--neutral-200);
+    font-size: calc(96px * var(--s)); line-height: calc(94px * var(--s));
+    text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic;
+  }
+  .ab__arrow {
+    position: absolute; left: calc(409px * var(--s)); top: calc(42px * var(--s));
+    width: calc(100.84px * var(--s)); height: calc(96.04px * var(--s));
+  }
+  .ab__arrow img {
+    position: absolute; left: 50%; top: 50%; display: block;
+    width: calc(96.04px * var(--s)); height: calc(100.84px * var(--s));
+    transform: translate(-50%, -50%) rotate(90deg);
+  }
+  .ab__inner--about { justify-content: flex-end; }
+  /* The end panel: Reform's blue "Start a project" panel, in white and blank for now (his call, 5 Dec: "the
+     original had a blue panel and it came at the end"). It starts off the screen and fills what the closed
+     boxes leave. */
+  .ab__box--end { background: var(--neutral-000); }
+
+  .ab__top { display: flex; flex-direction: column; gap: calc(52px * var(--s)); }
+  .ab__title {
+    font: var(--display-96); letter-spacing: var(--display-96-track); color: var(--neutral-200);
+    font-size: calc(96px * var(--s)); line-height: calc(94px * var(--s));
+    white-space: nowrap; text-box: trim-both cap alphabetic;
+  }
+  .ab__tags { display: flex; flex-wrap: wrap; gap: calc(12px * var(--s)); width: calc(550px * var(--s)); list-style: none; padding: 0; }
+  .ab__tags li {
+    padding: calc(12px * var(--s)); border-radius: calc(48px * var(--s)); box-shadow: inset 0 0 0 1px var(--neutral-550);
+    font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--neutral-100);
+    /* Never under 12, the smallest size in his type scale: on 1200 to 1440 wide screens the scale would
+       take these to 10 to 12 px. */
+    font-size: max(12px, calc(12px * var(--s))); line-height: 1.4;
+    text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic;
+  }
+  .ab__bottom { display: flex; gap: calc(32px * var(--s)); align-items: flex-start; }
+  .ab__card {
+    flex: 0 0 auto; width: calc(115px * var(--s)); height: calc(172px * var(--s)); border-radius: calc(16px * var(--s));
+    background: var(--neutral-900); box-shadow: inset 0 0 0 1px var(--neutral-550);
+  }
+  .ab__desc {
+    flex: 1 1 0; min-width: 0;
+    font: var(--body-16); letter-spacing: var(--body-16-track); color: var(--neutral-400);
+    font-size: calc(16px * var(--s)); line-height: 1.4;
+    text-box: trim-both cap alphabetic;
+  }
+  .ab__fade { will-change: opacity; }
+
+
+  /* Phones and reduced motion: nothing pins or moves, the boxes stack at their 1440 type sizes stepped down
+     by the phone tokens (the reference does not run its timeline on phones either). */
+  @media (max-width: 767.98px), (prefers-reduced-motion: reduce) {
+    .ab { height: auto; --s: 1 !important; }
+    .ab__pin { position: static; height: auto; padding-top: 80px; }
+    .ab__row { flex-direction: column; flex-basis: auto; }
+    .ab__box, .ab__box:last-child { width: auto !important; height: auto; box-shadow: inset 0 -1px 0 var(--neutral-700); }
+    .ab__box:last-child { box-shadow: none; }
+    .ab__box--end { min-height: 70vh; }
+    .ab__inner { width: auto; gap: 64px; padding: 48px var(--grid-margin); }
+    .ab__inner--about { min-height: 380px; }
+    .ab__fade { opacity: 1 !important; }
+  }
+  @media (max-width: 767.98px) {
+    .ab__label { margin-left: var(--grid-margin); }
+    .ab__inner--about { min-height: 320px; }
+    .ab__pill { left: var(--grid-margin); top: 32px; padding: 14px 14px 15px; border-radius: 12px; font: var(--display-96); letter-spacing: var(--display-96-track); }
+    .ab__arrow { left: auto; right: var(--grid-margin); top: 34px; transform: scale(0.64); transform-origin: top right; }
+    .ab__title { font: var(--display-96); letter-spacing: var(--display-96-track); white-space: normal; }
+    .ab__tags { width: auto; }
+    .ab__bottom { gap: 20px; }
+  }
+</style>
+</head>
+<body>
+<div class="spacer"><p>Scroll</p></div>
+<section class="ab" id="ab" aria-labelledby="ab-label">
+  <div class="ab__pin">
+    <h2 class="ab__label" id="ab-label">About</h2>
+    <div class="ab__row">
+      <div class="ab__box ab__box--about" data-closes>
+        <div class="ab__inner ab__inner--about">
+          <div class="ab__about-top ab__fade">
+            <p class="ab__pill" aria-hidden="true">About</p>
+            <span class="ab__arrow" aria-hidden="true"><img src="assets/capabilities/about-arrow.svg" alt=""></span>
+          </div>
+        </div>
+      </div>
+      <article class="ab__box ab__box--card" data-closes>
+        <div class="ab__inner">
+          <div class="ab__top ab__fade">
+            <h3 class="ab__title">DSGN GUY</h3>
+            <ul class="ab__tags"><li>systems thinker</li><li>future oriented</li><li>impact driven</li><li>collaborator</li><li>action oriented</li></ul>
+          </div>
+          <div class="ab__bottom">
+            <div class="ab__card" aria-hidden="true"></div>
+            <p class="ab__desc ab__fade">A system-minded, nuance led designer, looking for tomorrow’s problem in today’s perfectly reasonable decision. Design in all forms, more now than ever, requires the ability to always be two steps ahead. I design with systematic, future-focused intentionality.</p>
+          </div>
+        </div>
+      </article>
+      <article class="ab__box ab__box--card" data-closes>
+        <div class="ab__inner">
+          <div class="ab__top ab__fade">
+            <h3 class="ab__title">NORMIE</h3>
+            <ul class="ab__tags"><li>cat dad</li><li>weirdo</li><li>other things</li><li>idk</li><li>action oriented</li></ul>
+          </div>
+          <div class="ab__bottom">
+            <div class="ab__card" aria-hidden="true"></div>
+            <p class="ab__desc ab__fade">A system-minded, nuance led designer, looking for tomorrow’s problem in today’s perfectly reasonable decision. Design in all forms, more now than ever, requires the ability to always be two steps ahead. I design with systematic, future-focused intentionality.</p>
+          </div>
+        </div>
+      </article>
+      <!-- Content to come (his call, 5 Dec: "I haven't decided what I want to put there yet"). -->
+      <div class="ab__box ab__box--end" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+<div class="spacer" style="height: 100vh"></div>
+
+<script src="../vendor/gsap-3.13.0.min.js"></script>
+<script src="../vendor/lenis-1.1.20.min.js"></script>
+<script type="module">
+  import { startMotion, reducedMotion } from "../js/motion.js";
+
+  const section = document.getElementById("ab");
+  const closing = [...section.querySelectorAll("[data-closes]")];
+  const still = matchMedia("(max-width: 767.98px)");
+
+  // Timeline from the reference: hold 3 units, then each closing box narrows over 3 units in turn, linear,
+  // while its words fade on the same span. Cards stay. The end panel fills. 12 units at 8.33vh each, as Reform's 200vh section.
+  const HOLD = 3, SPAN = 3, UNITS = HOLD + SPAN * closing.length;
+  const clamp01 = (v) => Math.min(1, Math.max(0, v));
+
+  // The reference's scale: page width over 1440 from 1200 up, 1 on tablets.
+  function scale() {
+    const vw = document.documentElement.clientWidth;
+    return vw >= 1200 ? vw / 1440 : 1;
+  }
+
+  function progress() {
+    const range = section.offsetHeight - innerHeight;
+    return range > 0 ? clamp01(-section.getBoundingClientRect().top / range) : 0;
+  }
+
+  function draw() {
+    const s = scale();
+    section.style.setProperty("--s", String(s));
+    if (still.matches || reducedMotion.matches) { closing.forEach((b) => (b.style.width = "")); return; }
+    const open = 629 * s, shut = (36 + 115 + 36) * s;   // a closed box is its card with the box padding
+    const u = progress() * UNITS;
+    closing.forEach((box, i) => {
+      const t = clamp01((u - HOLD - SPAN * i) / SPAN);
+      box.style.width = open + (shut - open) * t + "px";
+      box.querySelectorAll(".ab__fade").forEach((el) => (el.style.opacity = String(1 - t)));
+    });
+  }
+
+  draw();
+  addEventListener("scroll", draw, { passive: true });
+  addEventListener("resize", draw);
+  still.addEventListener("change", draw);
+  reducedMotion.addEventListener("change", draw);
+  // Draw in the same frame Lenis moves the page, not on the scroll event a frame later, so the boxes never
+  // trail the pinned row.
+  if (!window.__RENDER__) startMotion().lenis?.on("scroll", draw);
+</script>
+</body>
+</html>
