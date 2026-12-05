@@ -1,63 +1,55 @@
-# Capabilities accordion style guide
+# About row accordion style guide
 
-Live motion (a scroll scrub on the page). The clip in output/motion is only for his review, per the video
-first rule.
+Live motion (a scroll scrub on the page). The clips in output/motion are for his review only, per the
+video first rule.
 
-## Reference
+## Design (his)
+
+His Branch 1 homepage: MVP file 5RO0m4bYYrTvbiaOgaU3tI, CS page, section "Branch 1 and 2", row 6576:6789
+(Branch 2 has the same row, 6581:7290). Everything on the page comes from that row: the copy, the
+uppercase Display/96 titles, the Label/12 C pills, Body/16 descriptions, the 115 by 172 cards, the
+outlined ABOUT pill and its arrow (exported from the frame), the Neutral/700 and Neutral/675 lines and the
+629 of 1440 box width.
+
+- ABOUT box (6576:6791): stays put. It is the left column that stands in for Reform's Start a Project panel
+  at the other end.
+- DSGN GUY box (6576:6795): the box that animates.
+- NORMIE box (6576:6807): starts cut off at the right edge and slides in as DSGN GUY closes.
+- The row's fourth box (6576:6819, a second NORMIE with other pills) is left out: he named two boxes beside
+  ABOUT.
+- NORMIE's description in Figma is the same text as DSGN GUY's. Kept as set.
+
+## Motion reference
 
 Reform Co's About page, "Our capabilities" section (https://www.reformcollective.com/about, read 5 Dec
-2026). Read from their shipped code (Next.js chunk for the About page) and measured in a headless browser at
-1440 by 900, so nothing here is guessed from a recording:
+2026) from their shipped code, measured at 1440 by 900:
 
-- The section is 200vh tall; its inner block is 100vh and pins from "top top" to "bottom bottom", so the pin
-  lasts one screen of scroll. GSAP timeline, `scrub: true` (no lag), `ease: "linear"`, every tween 3 units.
-- Four panels in a row that overflows the screen: three capability panels 615 px wide and a 697 px blue
-  "Start a Project" panel. The row is `overflow: hidden`, so the third panel is cut off at the right edge.
-- Timeline, 12 units over the pin: units 0 to 3 hold; 3 to 6 panel 1 narrows from 615 to 223 px; 6 to 9
-  panel 2 does the same; 9 to 12 panel 3. While a panel narrows, its top block (title and tags) and its
-  description fade from opacity 1 to 0 on the same span. The card (a 130 by 180 illustration) never fades,
-  so a closed panel shows only its card.
-- Panel content keeps its own width (title block 525 px) while the panel narrows, so text is clipped by the
-  panel edge, never reflowed.
-- Measured: 900 px of pin at 900 tall is 75 px of scroll per unit. Panel 1 was 484 px wide at scroll 2200
-  (a third of its span), which matches a linear tween.
-- On their mobile layout the timeline is not built: panels stack and nothing moves.
+- The section pins for one screen of scroll; GATES timeline, `scrub: true`, `ease: "linear"`, 3 units per
+  tween. Units 0 to 3 hold, then each panel narrows in turn from 615 to 223 px while its top block and
+  description fade from 1 to 0 on the same span. The card never fades. Text is clipped, never reflowed.
+- 75 px of scroll per unit at 900 tall (8.33vh).
+- On mobile their timeline is not built.
 
 ## What we take
 
-- The mechanic exactly: hold, then each panel narrows in turn with its words fading on the same span,
-  linear, scrubbed straight from the scroll position, cards staying.
-- The scroll pace: 75 px of scroll per unit at 900 tall, written as 8.33vh per unit.
-- Clipping, not reflow, while a panel narrows.
-- No motion on phones.
+- The mechanic: hold, then the box narrows with its words fading on the same span, linear, scrubbed
+  straight from the scroll position, card staying, the next box filling.
+- The pace: 8.33vh of scroll per unit. One closing box makes 6 units, a 50vh pin.
+- Clipping, not reflow.
 
-## What we do not take
+## What we change
 
-- The fourth "Start a Project" panel (his call, 5 Dec). With three panels the last one, Development, never
-  closes: it grows to fill what the first two give up. The timeline is therefore 9 units (hold 3, two
-  closings of 3), and the pin is 75vh so each unit is still 8.33vh of scroll.
-- Their grid. Panel edges sit on our grid: the centre of a gutter in the 12 column grid (8 on tablet). Open
-  panels are 5 grid units (4 on tablet), closed panels 2 units, where a unit is one column plus one gutter.
-  At 1440 that puts the dividers at 603 and 1187 px at the start (theirs: 615 and 1230) and at 253 and 487
-  px at the end. Panel content starts on a column edge (the grid margin for panel 1, half a gutter inside
-  the others).
-- Their type, colour and illustrations. Ours: Heading/64 titles, Label/14 pills, Label/14 C description,
-  the page black with Neutral/700 lines as on the About rows. Cards are a plain outlined frame with a short
-  label; their drawn icons are theirs and are not copied.
-- Their copy. The titles, tags and descriptions in the lab page are their words, kept only as scaffold so
-  the text lengths match. Not shippable: his own three capabilities and copy replace them before this goes
-  on the site.
+- A closed box is its card plus the box's own 36 px padding each side, 187 px, not Reform's 223: the card
+  sits in the closed box exactly as it sits in the open one.
+- Boxes scale with the page (629 of 1440 wide); the card, type and padding stay at their Figma sizes.
+- Only the desktop grid (1200 and up) pins and moves. Below that, and with reduced motion, the boxes stack
+  and nothing moves: at tablet widths two 629 boxes cannot sit beside ABOUT without crushing the text.
+- At the end NORMIE keeps its own width (629 of 1440), so at 1440 it runs 5 px past the screen edge.
 
 ## Curve
 
-Linear on each span, as theirs. Our scroll scrub rule asks for sine in out to avoid a steep curve; linear is
-not steep, and he asked for it as they have it. Live, Lenis already softens the scroll itself.
-
-## Reduced motion
-
-Nothing pins and nothing moves. On tablet and desktop the three panels sit side by side in equal thirds with
-everything visible; on phones they stack, as on every phone.
+Linear, as theirs. Lenis softens the scroll itself on the live page.
 
 ## Banned
 
-As motion-rules.md. No parallax on text, no fade on the cards, no reflowing text.
+As motion-rules.md. No fade on the cards, no reflowing text, nothing moving on ABOUT.
