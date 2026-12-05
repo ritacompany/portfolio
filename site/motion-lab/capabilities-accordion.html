@@ -91,7 +91,9 @@
   .ab__tags li {
     padding: calc(12px * var(--s)); border-radius: calc(48px * var(--s)); box-shadow: inset 0 0 0 1px var(--neutral-550);
     font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--neutral-100);
-    font-size: calc(12px * var(--s)); line-height: 1.4;
+    /* Never under 12, the smallest size in his type scale: on 1200 to 1440 wide screens the scale would
+       take these to 10 to 12 px. */
+    font-size: max(12px, calc(12px * var(--s))); line-height: 1.4;
     text-transform: uppercase; white-space: nowrap; text-box: trim-both cap alphabetic;
   }
   .ab__bottom { display: flex; gap: calc(32px * var(--s)); align-items: flex-start; }
@@ -220,7 +222,9 @@
   addEventListener("resize", draw);
   still.addEventListener("change", draw);
   reducedMotion.addEventListener("change", draw);
-  if (!window.__RENDER__) startMotion();
+  // Draw in the same frame Lenis moves the page, not on the scroll event a frame later, so the boxes never
+  // trail the pinned row.
+  if (!window.__RENDER__) startMotion().lenis?.on("scroll", draw);
 </script>
 </body>
 </html>

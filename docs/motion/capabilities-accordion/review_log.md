@@ -51,3 +51,9 @@ Fresh eyes: the end panel matches the reference's blue panel in structure; timin
 - P2: 1024 by 768. The boxes keep their 1440 sizes, so the panel enters later (about 4.4 s) and slides in over a shorter span, as Reform's tablet sizing does.
 - P2: NORMIE's Neutral/700 line barely shows against the white; the panel edge itself marks the box.
 Own checks: geometry and round 4 and 5 checks pass at 1440 by 900 and 700, 1920, 1280 and 1024 plus 390 and reduced motion; the round 5 checks catch 5 of 5 planted mistakes (NORMIE not closing, panel not white, a separate section in place of the panel, the old 175vh section, copy in the panel).
+
+## Round 7
+His ask: make it something he can open and scroll from either account and feel the interaction. live.html is the page in one file (fonts, GSAP and Lenis inside), published as an artifact on his main account and committed for the other one.
+Own checks: a live check with real wheel scrolling and Lenis on found the boxes trailing the scroll by one frame (they redrew on the scroll event, a frame after Lenis moved the page); fixed by drawing on Lenis's own scroll callback. The tool check found the pill labels at 10.7 px on 1280 wide screens; they now never go under 12 px. The live check catches 4 of 4 planted mistakes (Lenis off, the one frame lag back, Satoshi missing, the pin off), and the file passes in a sandboxed frame under a strict content policy like the artifact viewer's.
+Fresh eyes: a separate reviewer scrolled live.html with a real wheel at 1440, 1280 and 1024 and as a 390 phone. The row holds at the screen bottom for the whole pin, the boxes close in order with no jumps or backward moves, the largest move per frame is 31 to 39 px, pills read at 1280 and the phone stacks and stays still.
+No problems found.

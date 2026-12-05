@@ -68,6 +68,8 @@ Reform Co's About page, "Our capabilities" section (https://www.reformcollective
   label too, so the row gives way first and the label is never cut.
 - Phones (under 768) and reduced motion: nothing pins or moves, the boxes stack.
 - The end panel is white and blank, not Reform's blue with copy.
+- The pill labels never drop under 12 px (the smallest size in his type scale), where the scale would take them
+  to 10 to 12 px on screens 1200 to 1440 wide.
 
 ## Curve
 
