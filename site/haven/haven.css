@@ -194,7 +194,7 @@ main { --g: calc(min(100cqw, 1920px) / 1440); --m: calc(40 * var(--g)); }
 .task__title { font-size: 20px; line-height: 1.32; letter-spacing: -0.02em; color: var(--n100); max-width: 206px; }
 .ticker { height: 38px; overflow: hidden; display: flex; align-items: center; }
 .ticker__track { display: flex; width: max-content; }
-.ticker__set { display: flex; align-items: center; gap: 12px; padding-right: 12px; font-size: 16px; line-height: 1.4; letter-spacing: -0.01em; font-weight: 400; color: var(--n200); white-space: nowrap; text-box: trim-both cap alphabetic; }
+.ticker__set { display: flex; align-items: center; gap: 12px; padding-right: 12px; font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--n200); /* Label/12 C, his 6 Dec type audit */ white-space: nowrap; text-box: trim-both cap alphabetic; }
 /* Arrows green (#71F949, his frame) and centred between the labels, 12 each side, across the loop seam too (his board note, 29 Nov). */
 .ticker__set i { width: 15.68px; height: 15.84px; flex: none; background: url("assets/ticker-arrow.svg") center / contain no-repeat; }
 .cards-testing { display: flex; gap: calc(28 * var(--g)); padding: 48px var(--m) 50px; }
