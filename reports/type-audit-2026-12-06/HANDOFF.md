@@ -17,10 +17,9 @@ Read this, then `HAVEN_TYPE_PLAN.md`. The published comparison page (Figma style
 - 20 and 24: Heading/20 is eyebrows, card titles, step numbers and the footer "currently living in" line. Heading/24 is flow titles, two statement lines and the footer links. He likes the hierarchy between them; Jon Howell uses the same 20 and 24 pair. Undecided until the other systems are compared.
 
 ## Open
-- Satoshi reads lighter as dark on light than light on dark. Is it a known Satoshi trait, and would Plus Jakarta Sans do the same? He is keeping Satoshi for now; a side session can check.
-- Body/16 M on Home: my lean is the About paragraph goes to Body/16 (reading text), the short hero lede keeps 16 M. He is undecided.
+- Later, not now (his call): Satoshi reads lighter as dark on light. Known trait? Would Plus Jakarta Sans do better? Keeping Satoshi.
 - Caps at 12 and 14 doing one job (Label/12 C and Label/14 C): fold or keep.
-- Body/16 M: keep or fold into Body/16.
+- Body/16 M: Home About on phone moved to Body/16 (6 Dec). Hero lede left as is for now; Haven flow boxes and end captions still use it.
 - Measure the Mondai case study page the same way before cutting anything.
 - Search for an existing type audit tool (resource-sourcing skill) before more custom scripts.
 

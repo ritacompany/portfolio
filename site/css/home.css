@@ -402,14 +402,14 @@
   .work-card:active .work-card__phone-art img { transform: scale(1.01); transition-duration: 150ms; }
 
   /* About, 4929:12243. Each row: a line, the label at the left, the body indented by the About label's
-     width (53) and starting 90 below the label. Body/16 M, a blank line between paragraphs. */
+     width (53) and starting 90 below the label. Body/16 (his 6 Dec type audit, was 16 M), a blank line between paragraphs. */
   .about__row { display: grid; grid-template-columns: 53px minmax(0, 1fr); column-gap: 0; padding-top: 32px; box-shadow: inset 0 1px 0 var(--neutral-700); }
   .about-story { padding-bottom: 64px; }
   .about-role { padding-bottom: 89px; }
   .about__row > :first-child { grid-column: 1; grid-row: 1; }
   .about__body, .about-story .about__body {
     grid-column: 2; grid-row: 1; width: auto; margin: 90px 0 0;
-    font: var(--body-16-m); letter-spacing: var(--body-16-m-track); color: var(--neutral-300);
+    font: var(--body-16); letter-spacing: var(--body-16-track); color: var(--neutral-300);
   }
   .about__body > * + * { margin-top: 21px; }
   .about-role .about__label { color: var(--neutral-200); }
