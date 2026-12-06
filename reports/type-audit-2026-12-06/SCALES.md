@@ -8,15 +8,29 @@ Sizes at 1440, from `data/`. `scale-fit.mjs` does the fitting.
 | Jon Howell | 10 (caps), 20, 24 | 80 for titles, plus one offs at 40, 44, 60, 72, and 201 | 2.00, 1.20, then uneven |
 | Metalab | 12, 16, 20 | 64, 88, 140 | 1.33, 1.25, then 3.20, 1.38, 1.59 |
 
+## How close each one is to a single ratio
+
+Each ramp fitted to the one ratio that suits it best (`scale-fit.mjs`). "Off" is how far the real sizes sit from that ratio's ideal sizes.
+
+| Ramp | Best ratio | Nearest named scale | Average off | Worst off |
+|---|---|---|---|---|
+| His text 12, 14, 16, 20, 24 | 1.19 | minor third (1.2) | 1.7% | 4.1% |
+| His display 24, 40, 64, 96 | 1.59 | golden ratio (1.618) | 2.6% | 3.0% |
+| His display with 212 | 1.69 | major sixth | 7.1% | 13.8% |
+| Metalab text 12, 16, 20 | 1.29 | major third (1.25) | 1.4% | 2.2% |
+| Metalab display 64, 88, 140 | 1.48 | perfect fifth (1.5) | 3.2% | 4.7% |
+| Metalab 20 into 64 | 3.2 jump | none | | |
+| Jon text 20, 24 | 1.20 | minor third | 0% | 0% |
+| Jon display 24 to 80 | 1.26 | none really | 8.0% | 14.5% |
+
 ## Findings
 
-- None of the three follows one modular ratio. Each runs two scales: a small text ramp and a separate display ramp with a big jump between them. That is the normal pro pattern.
-- Text ramps are 4px steps, not a ratio. Metalab 12, 16, 20 sits on a major third (1.25) from 16 within 3 percent. His 16, 20, 24 is the same ramp plus 12 and 14 below it. Jon's 20, 24 is a minor third (1.2).
-- His display ramp is the most regular of the three: 24, 40, 64, 96 is close to a 1.6 ratio (24 times 1.6 is 38, then 61, then 98). Nearest named scale: the golden ratio (1.618), within about 4 percent. 212 is a one off hero size outside any scale, like Jon's 201.
-- His weakest steps are 12 to 14 (1.17) and 14 to 16 (1.14). Under about 1.2 the eye barely sees a different size, which is why 12 caps and 14 lowercase read as near the same. Metalab skips 14 entirely.
+- His system is the closest to a scale of the three: text on a minor third, display on the golden ratio, both within about 3 percent. Metalab is as tight inside each ramp but leaps 3.2 times from 20 to 64. Jon's display sizes are page one offs that fit no ratio.
+- 14 is on his text scale. Cutting it is a question of whether 12 and 14 read as different sizes (a 1.17 step), not of scale fit. Without 14 the fit gets slightly worse (2.6 percent).
+- 212 is the only size off any scale. On the golden ratio from 24 the sizes after 96 are about 160 and 260.
 
 ## What it suggests for his
 
-1. Keep the display ramp as is and name it: 24, 40, 64, 96 on roughly 1.6. If a size is ever added, take it from that ratio (about 150 between 96 and 212).
-2. The text ramp is where to cut. 14 is the size doing the least work. Folding Label/14 C into Label/12 C (already open) and testing card body at 16 would leave 12, 16, 20, 24, which is Metalab's ramp plus his 24.
-3. Keep 20 and 24 together: a 1.2 step, the same pair Jon uses.
+1. Write the system down as two ratios: text 1.2 from 16, display 1.6 from 24. Any new size comes from those.
+2. 96 is his furthest display size from its ideal (about 99). Not worth changing.
+3. 212 is a deliberate one off for the title. Leave it or move it to 260 on scale; that is taste.
