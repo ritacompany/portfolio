@@ -23,5 +23,9 @@ Read this, then `HAVEN_TYPE_PLAN.md`. The published comparison page (Figma style
 - Measure the Mondai case study page the same way before cutting anything.
 - Search for an existing type audit tool (resource-sourcing skill) before more custom scripts.
 
+## Scales and labels (6 Dec, late)
+- `SCALES.md`: his text is on a minor third, display on about 1.6; closest to a scale of the three. Display matters less (his view).
+- `LABELS.md`: proposed label rule (caps is a tag, 500 is a link), drops Label/14 C. Waiting on his call, including data card titles.
+
 ## Next action
 Measure the Mondai page with the same browser script (see how data/haven-*.raw.json were made), add it to the plan table, then decide the open items with him.
