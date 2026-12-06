@@ -1,0 +1,20 @@
+--- a/scripts/verify-responsive.mjs
++++ b/scripts/verify-responsive.mjs
+@@ -93,10 +93,16 @@
+         const ownText = (e) => [...e.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim());
+         const textRect = (e) => {
+           const range = document.createRange(); let box = null;
++          // Text ranges report the font's full em box. An element trimmed with text-box (cap to alphabetic) draws
++          // its ink inside its own box, so clip each range to that box on the trimmed sides; otherwise a 136 px
++          // numeral's ascender space reads as an overlap with the label above it (the framework test results).
++          const trim = getComputedStyle(e).textBoxTrim || "none", eb = e.getBoundingClientRect();
++          const cutTop = trim === "trim-both" || trim === "trim-start", cutBottom = trim === "trim-both" || trim === "trim-end";
+           for (const n of e.childNodes) {
+             if (n.nodeType !== 3 || !n.textContent.trim()) continue;
+             range.selectNodeContents(n);
+-            for (const r of range.getClientRects()) {
++            for (const q of range.getClientRects()) {
++              const r = { left: q.left, right: q.right, width: q.width, top: cutTop ? Math.max(q.top, eb.top) : q.top, bottom: cutBottom ? Math.min(q.bottom, eb.bottom) : q.bottom };
+               if (r.width < 0.5) continue;
+               box = box ? { l: Math.min(box.l, r.left), t: Math.min(box.t, r.top), r: Math.max(box.r, r.right), b: Math.max(box.b, r.bottom), rects: [...box.rects, r] } : { l: r.left, t: r.top, r: r.right, b: r.bottom, rects: [r] };
+             }
