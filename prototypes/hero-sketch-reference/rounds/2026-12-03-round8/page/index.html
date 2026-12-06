@@ -52,6 +52,8 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 .part[data-v="in"]{border-color:var(--fg)}
 .part[data-v="out"] img{opacity:.35}
 .part textarea{min-height:44px}
+.part.wide{grid-column:1/-1}
+.part.wide img{aspect-ratio:auto;object-fit:contain}
 .fixed{font-size:13px;border:1px solid var(--line);padding:6px 8px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
 .chip{display:flex;align-items:center;gap:8px}
@@ -74,10 +76,10 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 </header>
 <main id="list" data-scroll-ok><div class="col">
   <h2>What goes in the hero</h2>
-  <p class="intro">Every part from round 8, cut out of the drawings. Mark each one in or out, and add a note on color, size or how many. Round 9 uses only what you mark in, on top of C's layout. The note box under each part saves as you type.</p>
+  <p class="intro">The three flower shapes at the top are drawn in grey, so color doesn't sway you. Each one is shown facing you, tilted and side on. Below them are the other parts from round 8. Mark each one in or out and add a note if you want. Everything saves as you go.</p>
   <div id="groups"></div>
   <h3>Colors</h3>
-  <p class="intro">Your five color families from 25 Nov. Tap the ones the hero should use. Fewer is calmer.</p>
+  <p class="intro">Your five color families from 25 Nov. Color comes after shape, so you can leave these for now.</p>
   <div class="chips" id="fam"></div>
   <h3>Anything else</h3>
   <textarea id="listnote" aria-label="Anything else about the parts" placeholder="Something missing, or how the bouquet should sit"></textarea>
@@ -123,6 +125,10 @@ const T={
   r:'5 of 7 yes, my pick',w:'The two stems on the right are clean, even curves.'},
  before:{img:'img/before.jpg',alt:'The 27 Nov cartoon round, three versions side by side',h:'Before',p:'The 27 Nov round you called robotic, here to compare.',li:[],r:null}};
 const P=[
+ ['Flower shapes, in grey',[
+  ['shape-veined','Veined bloom','The big pink bloom and the red one are this same shape.',false,true],
+  ['shape-iris','Purple flower','The iris shape you asked to see bigger on 27 Nov.',false,true],
+  ['shape-starburst','Starburst','You marked it in. Here it is bigger so you can judge the shape.',false,true]]],
  ['Right side, big blooms',[
   ['pink-veined','Big pink veined bloom','The lead flower in all three versions, after your Cable flower.'],
   ['red-veined','Red veined bloom','A smaller red one in the same shape.'],
@@ -137,10 +143,10 @@ const P=[
   ['noodle','Orange noodle puff','A ball of curled strands on a thin plain stem.'],
   ['pom','Yellow pom puff','The fuzzy yellow ball. In C it leans out to the right.']]],
  ['Where the cables meet the stems',[
-  ['plugs','Plugs at the right opening','From 27 Nov: each cable ends in a ribbed plug and the stem grows out of it. Coming back in round 9.'],
+  ['plugs','Plugs at the right opening','From 27 Nov. Out, your call on 6 Dec: the stems go into the spring instead.'],
   ['braid','Twisted cable braid','Round 8 only. Out, your call on 3 Dec.',true]]]];
 const FAM=[['green','Green','#489E54','#215129'],['peri','Periwinkle','#9090F0','#2D1782'],['pink','Pink and red','#E58598','#C12F33'],['yellow','Pale yellow and olive','#E1EC9B','#88982F'],['violet','Violet','#C244F4','#54176D']];
-document.getElementById('groups').innerHTML=P.map(([g,items])=>`<h3>${g}</h3><div class="parts">${items.map(([id,n,d,fixed])=>`<article class="part" data-id="${id}"><img src="img/${id}.jpg" alt="${n}, cut out of the round 8 drawing"><div class="b"><h4>${n}</h4><p>${d}</p>${fixed?'<div class="fixed">Out</div>':`<div class="choices"><button class="btn" data-p="${id}" data-x="in" aria-pressed="false">In</button><button class="btn" data-p="${id}" data-x="out" aria-pressed="false">Out</button></div><textarea data-pn="${id}" aria-label="Note on ${n}" placeholder="Color, size, how many"></textarea>`}</div></article>`).join('')}</div>`).join('');
+document.getElementById('groups').innerHTML=P.map(([g,items])=>`<h3>${g}</h3><div class="parts">${items.map(([id,n,d,fixed,wide])=>`<article class="part${wide?' wide':''}" data-id="${id}"><img src="img/${id}.jpg" alt="${n}, cut out of the round 8 drawing"><div class="b"><h4>${n}</h4><p>${d}</p>${fixed?'<div class="fixed">Out</div>':`<div class="choices"><button class="btn" data-p="${id}" data-x="in" aria-pressed="false">In</button><button class="btn" data-p="${id}" data-x="out" aria-pressed="false">Out</button></div><textarea data-pn="${id}" aria-label="Note on ${n}" placeholder="Color, size, how many"></textarea>`}</div></article>`).join('')}</div>`).join('');
 document.getElementById('fam').innerHTML=FAM.map(([id,n,a,b])=>`<button class="btn chip" data-f="${id}" aria-pressed="false"><span class="sw" style="background:${a}"></span><span class="sw" style="background:${b}"></span>${n}</button>`).join('');
 const order=['list','a','b','c','before'];let cur='list';
 const state={},dirty=new Set(),timers={};let db=null;
