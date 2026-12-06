@@ -3,7 +3,7 @@
 The one place for the hero. Read this first, then the newest folder in `rounds/`. HANDOFF.md keeps the part history; where it disagrees with this file, this file wins.
 
 ## The picture in one paragraph
-A cartoon sketch on black of his frosted glass Y pipe, with a small, light bouquet growing out of both openings. The hardware and the plants belong to each other: cables end in plugs at the right opening and the stems grow from them; thin wires climb and wrap the coral. Stems grow like plants, each with its own lean and weight. Blooms tilt every way, overlap, and some sit behind others or behind the pipe. One big veined bloom leads; everything else is smaller and different. It is calm, not crowded, and the sketch is handed to an image model with a prompt to make it real, so it shows shape, placement and color, not finish.
+A cartoon sketch on black of his frosted glass Y pipe, with a small, light bouquet growing out of both openings. The hardware and the plants belong to each other: the stems go down into the spring, which holds them; thin wires climb and wrap the coral. Stems grow like plants, each with its own lean and weight. Blooms tilt every way, overlap, and some sit behind others or behind the pipe. One big veined bloom leads; everything else is smaller and different. It is calm, not crowded, and the sketch is handed to an image model with a prompt to make it real, so it shows shape, placement and color, not finish.
 
 ## The two sources (pieces on the parts board)
 - Sync Next 23 (`pieces/B2C3.jpg`): the frosted pipe, the sweep of glossy strands, the coral in a cup, the box with sliders.
@@ -25,10 +25,11 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 - Pipe bottom runs straight left, no twist (27 Nov).
 - Thin precious coral is out: he never wanted the skinny stick (25 Nov), though HANDOFF.md lists it.
 - Palette: his five families (HANDOFF.md, 25 Nov), spread, never grouped by part.
-- No twisted cable braid. "the weird twisty chordy thingy ... I like hate that" (3 Dec). The plugs at the right opening come back.
+- No twisted cable braid. "the weird twisty chordy thingy ... I like hate that" (3 Dec). No plugs either: the stems go down into the spring, which is there to hold them (6 Dec). The spring can be smaller, or more stems can fill it.
 - One small, light bouquet: everything sits together, nothing leans out on its own. "I want them to be like integrated ... more like a small like light bouquet" (3 Dec).
 - Few flower types and few colors, picked by him from a list. "I didn't expect so many different types of flowers" (3 Dec).
 - C's flowers are the base (3 Dec).
+- Shape before color: he picks flower types from drawings in one neutral color, each at a few angles. Color comes after (6 Dec). So far in: pink starburst, noodle puff, pom puff; out: wavy veined blooms, both corals, metal wire spray. See rounds/2026-12-03-round8/list-picks-2026-12-06.md.
 - From 18 Nov, still standing: nothing droopy, nothing centered like an eye, no sunflowers or roses, blooms big enough to hold their own next to the tube.
 
 ## How a round works
