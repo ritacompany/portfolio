@@ -54,6 +54,31 @@ He does not think the system should have both 12 and 14: neither outside site do
 - Footer caps 14 ("Back to top" and the footer meta line, `components.css` lines 288, 353, 364): move to Label/12 C. Not built yet.
 - "Neither site uses both 12 and 14" means small sizes 2px apart. Metalab's small sizes are 12 and 16 (one font); Jon's only small size is the 10px mono label, then 20 body. It is about size steps, not fonts.
 
+## The system as it stands after 6 Dec (target, not built)
+
+Ten styles, down from 14. Rows marked "not built" are agreed direction, not yet on the site.
+
+| Style | Size, weight, case | Use case |
+|---|---|---|
+| Display/212 | 212, 400 | Case study page title. One off, off scale by choice |
+| Display/96 | 96, 500 | Ending title |
+| Heading/64 | 64, 500 | Big statements on Home and the framework page (no longer on Haven) |
+| Heading/40 | 40, 500 | Section headings, Haven bridge line |
+| Heading/24 | 24, 500 | Flow titles, statement lines, footer links |
+| Heading/20 | 20, 500 | Eyebrows, card titles, step numbers, footer "currently living in" line, Home About on desktop |
+| Body/16 | 16, 400 | All reading text, including card body now at 14 (not built) and Home About on phone |
+| Label/12 | 12, 400 | Notes, legends, scope lines, field labels |
+| Label/12 C | 12, 400, caps | Tags and names: source labels, interview pills, ticker, kickers, footer meta (not built), data card titles (or Heading/20, his call) |
+| Label/12 C M | 12, 500, caps | New style, not in Figma yet. Small links: source links, card links, ending bar links, link blocks. The nav is his to redo |
+
+Dropped: Body/20 (unused), Body/16 M (he said it is not needed; the Home hero lede keeps it for now and Haven flow boxes still use it), Label/14, Label/14 C, Label/14 C M.
+
+Rules behind it:
+- Text sizes 12, 16, 20, 24 (about 1.2 steps from 16). Display 24, 40, 64, 96 (about 1.6). No two small sizes 2px apart.
+- Caps is a second voice: tags and names at 12, or display titles. Never a sentence, never at neighbouring sizes doing the same job.
+- At label size, 500 means you can click it.
+- Contrast: anything a reader needs (body, links, labels, captions) meets WCAG AA (4.5 to 1, or 3 to 1 at 24px and up). Mood text can stay dark by choice: the footer "currently living in" line (grey 590, 2.37 to 1), copyright and clock. His call after the 6 Dec check; Jon Howell makes the same trade.
+
 ## Where 14 is used today, and what moves if it goes
 
 Shared across every page (`site/css/components.css`):
