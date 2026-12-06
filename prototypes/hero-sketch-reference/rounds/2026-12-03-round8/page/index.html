@@ -66,10 +66,12 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 <header>
   <h1>Hero</h1>
   <nav role="tablist" aria-label="Versions">
-    <button role="tab" data-t="list" aria-selected="true">Parts list</button>
-    <button role="tab" data-t="a" aria-selected="false">A. One sweep</button>
-    <button role="tab" data-t="b" aria-selected="false">B. Cable trunk</button>
-    <button role="tab" data-t="c" aria-selected="false">C. Lean in</button>
+    <button role="tab" data-t="r9a" aria-selected="true">Round 9 A. Two sides</button>
+    <button role="tab" data-t="r9b" aria-selected="false">Round 9 B. One bouquet</button>
+    <button role="tab" data-t="list" aria-selected="false">Parts list</button>
+    <button role="tab" data-t="a" aria-selected="false">Round 8 A</button>
+    <button role="tab" data-t="b" aria-selected="false">Round 8 B</button>
+    <button role="tab" data-t="c" aria-selected="false">Round 8 C</button>
     <button role="tab" data-t="before" aria-selected="false">Before (27 Nov)</button>
   </nav>
   <span id="status" role="status">Loading</span>
@@ -111,6 +113,12 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 </div>
 <script>
 const T={
+ r9a:{img:'img/r9-a.jpg',alt:'Round 9 version A in grey: the cup bloom, ruffle bloom and pom grow out of the spring at the right opening, the burst and noodle puff grow from the pot on the left, and the cup bloom leans across to meet the burst',
+  h:'Round 9 A. Two sides lean in',p:'C\'s layout with your picks. The spring holds the cup bloom, the ruffle bloom and the pom. The pot on the left holds the burst and the noodle puff, and the cup bloom leans across to meet the burst.',
+  li:['No braid and no plugs.','Every head is tilted. None faces you straight on and none is side on.','Drawn in grey so you judge shape first.'],r:'6 of 7 yes, my pick',w:'The two stems on the left come out of a bare rim with nothing holding them.'},
+ r9b:{img:'img/r9-b.jpg',alt:'Round 9 version B in grey: all five stems go down into the spring at the right opening and the heads gather above it as one bouquet',
+  h:'Round 9 B. One bouquet',p:'All five stems go down into the spring, so the right opening holds one small bouquet. The left opening keeps only the pot.',
+  li:['No braid and no plugs.','Every head is tilted. None faces you straight on and none is side on.','Drawn in grey so you judge shape first.'],r:'4.5 of 7 yes',w:'The heads crowd together at top right, and the stems fan out of one point.'},
  a:{img:'img/r8-a.jpg',alt:'Version A: coral at lower left, cables braiding out of the right opening up to a big pink veined bloom, with a red bloom and the purple flower lower',
   h:'A. One sweep',p:'Everything leans along one line, from the coral at lower left up to the big pink bloom at top right.',
   li:['The cables braid out of the right opening and split into three stems.','A teal wire climbs the coral.'],
@@ -148,7 +156,7 @@ const P=[
 const FAM=[['green','Green','#489E54','#215129'],['peri','Periwinkle','#9090F0','#2D1782'],['pink','Pink and red','#E58598','#C12F33'],['yellow','Pale yellow and olive','#E1EC9B','#88982F'],['violet','Violet','#C244F4','#54176D']];
 document.getElementById('groups').innerHTML=P.map(([g,items])=>`<h3>${g}</h3><div class="parts">${items.map(([id,n,d,fixed,wide])=>`<article class="part${wide?' wide':''}" data-id="${id}"><img src="img/${id}.jpg" alt="${n}, cut out of the round 8 drawing"><div class="b"><h4>${n}</h4><p>${d}</p>${fixed?'<div class="fixed">Out</div>':`<div class="choices"><button class="btn" data-p="${id}" data-x="in" aria-pressed="false">In</button><button class="btn" data-p="${id}" data-x="out" aria-pressed="false">Out</button></div><textarea data-pn="${id}" aria-label="Note on ${n}" placeholder="Color, size, how many"></textarea>`}</div></article>`).join('')}</div>`).join('');
 document.getElementById('fam').innerHTML=FAM.map(([id,n,a,b])=>`<button class="btn chip" data-f="${id}" aria-pressed="false"><span class="sw" style="background:${a}"></span><span class="sw" style="background:${b}"></span>${n}</button>`).join('');
-const order=['list','a','b','c','before'];let cur='list';
+const order=['r9a','r9b','list','a','b','c','before'];let cur='r9a';
 const state={},dirty=new Set(),timers={};let db=null;
 const get=id=>state[id]||(state[id]={v:'',note:''});
 const say=t=>document.getElementById('status').textContent=t;
@@ -181,7 +189,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const i=o
 const side=document.getElementById('side'),tog=document.getElementById('tog');
 tog.onclick=()=>{const c=side.classList.toggle('closed');tog.textContent=c?'Notes':'Hide notes';tog.setAttribute('aria-expanded',String(!c))};
 document.getElementById('grip').onpointerdown=e=>{e.preventDefault();const mv=ev=>side.style.setProperty('--w',Math.max(260,Math.min(innerWidth*.6,innerWidth-ev.clientX))+'px');const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
-show('list');
+show('r9a');
 (async()=>{try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){say('Not saving in this view');return}
  db.collection('r8').onSnapshot(q=>{q.docs.forEach(d=>{if(!dirty.has(d.id))state[d.id]={v:'',note:'',...d.data()}});paint();if(!dirty.size)say('Saved')},()=>say("Couldn't load saved notes. Reload to try again."))})();

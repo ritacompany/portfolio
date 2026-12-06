@@ -51,6 +51,7 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 6. Is it calm rather than crowded?
 7. Next to the previous round, is it less robotic?
 
-## Where it stands (3 Dec)
-- Round 8 is in `rounds/2026-12-03-round8/`: three versions, all checks met, independent review A 4/7, B 2/7, C 5/7. Review page: https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg (his marks save to collection "r8").
-- Next, if the direction lands: let the plants and cables spill over the rims and wrap the outside of the pipe, split the right cluster into more than one feed, and make stem taper visible.
+## Where it stands (6 Dec)
+- Round 9 is in `rounds/2026-12-06-round9/`: two versions in grey, A two sides lean in and B one bouquet. All checks pass and the control fails round 8. Independent review: A 6/7, B 4.5/7. Review page: https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg (opens on round 9; his marks save to collection "r8").
+- Waiting on his pick. Known weak spots, not yet fixed: in A the left stems come out of a bare rim with nothing holding them; in B the heads crowd top right and the stems fan from one point.
+- Round 8 history stays below in git; the parts list and his 6 Dec picks are in `rounds/2026-12-03-round8/list-picks-2026-12-06.md`.
