@@ -48,6 +48,12 @@ Where he landed in conversation: caps can be treated as his second voice, like t
 
 He does not think the system should have both 12 and 14: neither outside site does, and 12 caps already reads close to 14 lowercase. Folding Label/14 C into Label/12 C was the first step proposed. Taken all the way, every 14 goes and the text ramp becomes 12, 16, 20, 24 (Metalab's ramp plus his 24), which also stays on his minor third scale except for the 12 to 16 jump. Where each 14 would go is not decided. The obvious mapping: caps tags at 14 to Label/12 C; sentence 14 reading text (card body) to Body/16; sentence 14 notes to Label/12; links at 14 C M to a new 12 caps at 500 (caps 12 reads about like 14).
 
+## Decided after the handoff was first written (his calls, 6 Dec)
+
+- Nav bar text: he is changing it himself. Leave it.
+- Footer caps 14 ("Back to top" and the footer meta line, `components.css` lines 288, 353, 364): move to Label/12 C. Not built yet.
+- "Neither site uses both 12 and 14" means small sizes 2px apart. Metalab's small sizes are 12 and 16 (one font); Jon's only small size is the 10px mono label, then 20 body. It is about size steps, not fonts.
+
 ## Where 14 is used today, and what moves if it goes
 
 Shared across every page (`site/css/components.css`):
