@@ -29,6 +29,8 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 - One small, light bouquet: everything sits together, nothing leans out on its own. "I want them to be like integrated ... more like a small like light bouquet" (3 Dec).
 - Few flower types and few colors, picked by him from a list. "I didn't expect so many different types of flowers" (3 Dec).
 - C's flowers are the base (3 Dec).
+- One of each shape: a cup bloom, a ruffle bloom and a burst. Name parts by shape, never by color (6 Dec).
+- Only in-between angles: no head faces straight at the viewer and none is a flat side profile. Each tilts its own way. "it feels very inorganic the way they're positioned" (6 Dec).
 - Shape before color: he picks flower types from drawings in one neutral color, each at a few angles. Color comes after (6 Dec). So far in: pink starburst, noodle puff, pom puff; out: wavy veined blooms, both corals, metal wire spray. See rounds/2026-12-03-round8/list-picks-2026-12-06.md.
 - From 18 Nov, still standing: nothing droopy, nothing centered like an eye, no sunflowers or roses, blooms big enough to hold their own next to the tube.
 

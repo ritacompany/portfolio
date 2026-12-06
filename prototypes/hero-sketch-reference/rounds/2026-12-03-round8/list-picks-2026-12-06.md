@@ -16,3 +16,11 @@ Color chips: violet, green, yellow. He then said color is not being decided yet 
 - The chips did save; the page never showed a picked chip. Fixed 6 Dec (version 6).
 - Shape before color: pick flower types from drawings in one neutral color, each at several angles.
 - No plugs and no braid. Stems go down into the spring, which holds them; the spring may be smaller, or more stems fill it.
+
+## His words on the shape sheet, 6 Dec
+"I think I'd like to do with one version of like each of these, but stop calling them purple or vein flower, like, you know, call them something different, but I think, like, also, like, if these only angle, like the middle angles, like, are the ones that like make the most sense. Like the left ones don't ever, or the right ones don't ever use those because they're way too like I don't know the right word, but they're like very specific. Like, they're not any kind of like unique angle. There's nothing like it feels very inorganic the way they're positioned, so that would look really weird in the actual design."
+
+What it changes:
+- One of each shape in the bouquet: cup bloom (was veined), ruffle bloom (was purple iris), burst (was starburst).
+- Names by shape, never by color.
+- Only in-between angles. No head faces straight at you and none is a flat side profile; each tilts its own way, like the middle column of the sheet.
