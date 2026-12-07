@@ -56,13 +56,12 @@ He does not think the system should have both 12 and 14: neither outside site do
 
 ## The system as it stands after 6 Dec (target, not built)
 
-Ten styles, down from 14. Rows marked "not built" are agreed direction, not yet on the site.
+Nine styles, down from 14. Rows marked "not built" are agreed direction, not yet on the site.
 
 | Style | Size, weight, case | Use case |
 |---|---|---|
 | Display/212 | 212, 400 | Case study page title. One off, off scale by choice |
 | Display/96 | 96, 500 | Ending title |
-| Heading/64 | 64, 500 | Big statements on Home and the framework page (no longer on Haven) |
 | Heading/40 | 40, 500 | Section headings, Haven bridge line |
 | Heading/24 | 24, 500 | Flow titles, statement lines, footer links |
 | Heading/20 | 20, 500 | Eyebrows, card titles, step numbers, footer "currently living in" line, Home About on desktop |
@@ -71,13 +70,29 @@ Ten styles, down from 14. Rows marked "not built" are agreed direction, not yet 
 | Label/12 C | 12, 400, caps | Tags and names: source labels, interview pills, ticker, kickers, footer meta (not built), data card titles (or Heading/20, his call) |
 | Label/12 C M | 12, 500, caps | New style, not in Figma yet. Small links: source links, card links, ending bar links, link blocks. The nav is his to redo |
 
-Dropped: Body/20 (unused), Body/16 M (he said it is not needed; the Home hero lede keeps it for now and Haven flow boxes still use it), Label/14, Label/14 C, Label/14 C M.
+Dropped: Heading/64 (he deleted it in Figma on 6 Dec; the site still uses it for the Home works title, `home.css` line 64, and the shared context block title, `components.css` line 162, so those need Heading/40 or Display/96 before the token goes), Body/20 (unused), Body/16 M (he said it is not needed; the Home hero lede keeps it for now and Haven flow boxes still use it), Label/14, Label/14 C, Label/14 C M.
 
 Rules behind it:
 - Text sizes 12, 16, 20, 24 (about 1.2 steps from 16). Display 24, 40, 64, 96 (about 1.6). No two small sizes 2px apart.
 - Caps is a second voice: tags and names at 12, or display titles. Never a sentence, never at neighbouring sizes doing the same job.
 - At label size, 500 means you can click it.
 - Contrast: anything a reader needs (body, links, labels, captions) meets WCAG AA (4.5 to 1, or 3 to 1 at 24px and up). Mood text can stay dark by choice: the footer "currently living in" line (grey 590, 2.37 to 1), copyright and clock. His call after the 6 Dec check; Jon Howell makes the same trade.
+
+## Sizes against Jon Howell and Metalab after the cleanup (1440)
+
+| Job | His | Jon Howell | Metalab |
+|---|---|---|---|
+| Biggest display | 212 | 201 | 140 |
+| Second display | 96 | 80 | 88 |
+| Other display | none | 72, 60, 44 one offs | 64 |
+| Section heading | 40 | 40 | none |
+| Sub heading | 24 | 24 | none |
+| Small heading, eyebrow | 20 | none | 20 serif |
+| Body | 16 | 20 | 16 |
+| Small text and labels | 12 (plain, caps, caps 500) | 10 mono caps | 12 |
+| Distinct sizes | 7 | 9 | 6 |
+
+His small end now matches Metalab (16 body, 12 labels). He is the only one with a full heading ladder (40, 24, 20), which case study section structure needs.
 
 ## Where 14 is used today, and what moves if it goes
 
