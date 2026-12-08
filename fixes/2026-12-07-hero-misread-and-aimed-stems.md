@@ -38,10 +38,10 @@ Net growth reason: n/a
 ## Verification
 Fresh run: not done. The next round must grow each stem first and set each head along its stem tip, then pass node check.mjs grown.
 Before: c.png, 5 grown failures.
-After: not run.
-Check result after: not run.
+After: rounds/2026-12-06-round9/d.png, version D built with grow() (stem first, head on its tip).
+Check result after: node check.mjs all stats- d prints ALL_OK, grown included; node control.mjs prints CONTROL_FAILS_OK. Run in the same context that made the fix, so this is not the fresh run.
 Second case: not run.
 Enforcement test: n/a
 
 ## Report
-Unverified: the redraw. He must confirm the read back of his asks before it starts.
+Unverified: no fresh context run yet, and his own look at D is still to come. He confirmed the read back of his asks before the redraw.

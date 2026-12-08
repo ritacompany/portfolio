@@ -29,9 +29,10 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 - One small, light bouquet: everything sits together, nothing leans out on its own. "I want them to be like integrated ... more like a small like light bouquet" (3 Dec).
 - Few flower types and few colors, picked by him from a list. "I didn't expect so many different types of flowers" (3 Dec).
 - C's flowers are the base (3 Dec).
-- One of each shape: a cup bloom, a ruffle bloom and a burst. Name parts by shape, never by color (6 Dec).
+- Flowers by shape, never by color (6 Dec). Now (7 Dec): veined cup blooms on the left pipe; ruffle blooms on the right, the veined ruffle lead the largest; bursts in varied sizes on the right. No noodle and no pom.
+- Stems grow first and each flower sits on its stem tip facing along it. No stem reaches sideways to meet a head and none twists. "I told you 16 times the original stem sucked" (7 Dec). Checked by node check.mjs grown.
 - Only in-between angles: no head faces straight at the viewer and none is a flat side profile. Each tilts its own way. "it feels very inorganic the way they're positioned" (6 Dec).
-- Shape before color: he picks flower types from drawings in one neutral color, each at a few angles. Color comes after (6 Dec). So far in: pink starburst, noodle puff, pom puff; out: wavy veined blooms, both corals, metal wire spray. See rounds/2026-12-03-round8/list-picks-2026-12-06.md.
+- Shape before color: he picks flower types from drawings in one neutral color, each at a few angles. Color comes after (6 Dec). Color waits until he asks for it in words; an unclear message gets a read back, never a guess (7 Dec). See rounds/2026-12-03-round8/list-picks-2026-12-06.md.
 - From 18 Nov, still standing: nothing droopy, nothing centered like an eye, no sunflowers or roses, blooms big enough to hold their own next to the tube.
 
 ## How a round works
@@ -51,7 +52,7 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 6. Is it calm rather than crowded?
 7. Next to the previous round, is it less robotic?
 
-## Where it stands (6 Dec)
-- Round 9 is in `rounds/2026-12-06-round9/`: two versions in grey, A two sides lean in and B one bouquet. All checks pass and the control fails round 8. Independent review: A 6/7, B 4.5/7. Review page: https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg (opens on round 9; his marks save to collection "r8").
-- Waiting on his pick. Known weak spots, not yet fixed: in A the left stems come out of a bare rim with nothing holding them; in B the heads crowd top right and the stems fan from one point.
+## Where it stands (7 Dec)
+- Round 9 D (grown stems, grey) is the current version in `rounds/2026-12-06-round9/`, default tab on https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg. It passes every check including grown, and the control fails round 8.
+- Waiting on his look at D. Known weak spot: the top right burst sits tight behind the lead and the pink ruffle.
 - Round 8 history stays below in git; the parts list and his 6 Dec picks are in `rounds/2026-12-03-round8/list-picks-2026-12-06.md`.
