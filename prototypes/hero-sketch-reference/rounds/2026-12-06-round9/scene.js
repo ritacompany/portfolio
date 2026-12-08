@@ -1,4 +1,4 @@
-import {THREE,V,COL,F,pipe,guts,tube,mat,aim,spray,plate,lumpArm,tiny,stamens,reseed,rnd} from './kit.js';
+import {THREE,V,COL,F,pipe,guts,tube,mat,aim,spray,plate,lumpArm,tiny,stamens,reseed,rnd,skin,petalMat,petalGeo} from './kit.js';
 /* Round 9 (6 Dec). One cup bloom, one ruffle bloom, one burst, a noodle puff and a pom puff. No braid, no plugs: stems go down into the spring.
    Only in-between angles: no head faces straight out and none is side on. Drawn in grey so shape is judged before color. */
 const which=new URLSearchParams(location.search).get('v')||'a';
@@ -55,6 +55,20 @@ function wavePlate(p,r,tip,turn,c,stemCol){const l=plate(r,...c,6,.2);l.position
 
 pipe(S);
 
+/* color: ?color=1 draws in his five families; without it the round stays grey so shape is judged first */
+const colorOn=new URLSearchParams(location.search).get('color')==='1';
+/* the ruffle bloom with its own palette: same petals and the same random draws as kit's iris, so the grey shape does not move */
+function ring(G,n,geoOpt,m,{start=0,tilt=0,z=0,jit=.08,r=.02}={}){Array.from({length:n},(_,i)=>start+i*360/n).forEach((a,i)=>{const h=new THREE.Group();h.rotation.z=THREE.MathUtils.degToRad(a-90)+rnd(-jit,jit);
+  const p=new THREE.Mesh(petalGeo({...geoOpt,phase:i*1.7+rnd(0,3)}),m);p.castShadow=p.receiveShadow=true;p.rotation.x=tilt+rnd(-jit,jit);p.position.set(0,r,z+i*.006);p.scale.setScalar(rnd(.93,1.07));h.add(p);G.add(h)})}
+const RUF={
+ violet:{up:{base:COL.butter,mid:COL.violet,tip:'#e59af2',vein:COL.navy,edge:'#ffe9fb'},low:{base:'#f6d94a',mid:'#6b2fc0',tip:'#46209e',vein:'#f0c2ff',edge:'#f3c9ff'},st:['#fff0a8','#f6d94a']},
+ peri:{up:{base:'#eef0ff',mid:COL.peri,tip:'#c9c9ff',vein:COL.navy,edge:'#f4f4ff'},low:{base:'#c9ccff',mid:'#4a3cc0',tip:COL.navy,vein:'#d8dcff',edge:'#dcdcff'},st:['#fff0c8',COL.butter]},
+ pink:{up:{base:'#fff0f3',mid:COL.pink,tip:'#f7b8c4',vein:COL.red,edge:'#fff4f6'},low:{base:'#f7c6cf',mid:COL.red,tip:'#7a1020',vein:'#ffd2da',edge:'#ffdbe1'},st:['#fff0c8','#ffd95a']}};
+F.ruffle=function(s,o={}){const P=RUF[o.pal||'violet'],G=new THREE.Group();
+  const up=petalMat(skin({...P.up,veins:11,veinW:1.5,edgeW:11})),low=petalMat(skin({...P.low,veins:11,veinW:1.5,edgeW:11}));
+  ring(G,3,{len:s*1.02,wid:s*.6,cup:.12,across:.18,shape:'cut',ruffle:.14,waves:3.2},low,{start:270,tilt:.1,jit:.04});
+  ring(G,3,{len:s*.8,wid:s*.48,cup:.3,across:.28,shape:'cut',ruffle:.15,waves:3.2},up,{start:90,tilt:.34,z:s*.09,jit:.04});
+  stamens(G,s*.8,...P.st,9);return G};
 /* a stem that starts down inside the spring and grows up out of the right opening */
 const SP=[1.55,-.35,-1.5];
 function springStem(off,to,face,r,col,info,g={}){const from=[SP[0]+off[0],off[1],off[2]];const pts=growPts(from,[0,1,0],to,face,{s0:.36,...g});
@@ -84,14 +98,14 @@ b(){reseed(21);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
 
 /* C. Fuller bouquet (7 Dec, second pass): a ruffle bloom leads, with two more on the right; four bursts from the spring and two from the pot on the left; no cup bloom, no puffs. */
 V_.c=function(){reseed(47);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
- const c=bloom('iris',2.0,[-.15,-1.25,.08],[1.05,3.45,.55],[-.5,.35,.78],.2,'ruffle bloom','big',{sag:.05,s0:.4,twist:.1});
- bloom('iris',1.45,[.16,-1.15,-.1],[3.0,4.75,-.75],[.55,.45,.7],-.3,'ruffle bloom','big',{sag:.04,twist:-.06});
- bloom('iris',1.25,[.18,-1.0,.08],[3.15,2.2,.2],[.5,.2,.75],.6,'ruffle bloom','big',{sag:.2,s0:.28,s1:.42,twist:.32});
- bloom('starburst',.78,[.05,-1.1,.17],[1.05,5.7,-.95],[.25,.6,.75],.2,'burst','burst',{sag:.04,s0:.4,s1:.4,twist:.32});
- bloom('starburst',.62,[-.02,-1.05,-.18],[.2,1.45,.95],[.35,.3,.85],0,'burst','burst',{sag:.08,s0:.4,s1:.3,twist:-.06});
- bloom('starburst',.48,[.1,-.9,.2],[1.85,.95,1.5],[-.35,.45,.8],.3,'burst','burst',{sag:.02,s0:.45,s1:.3,twist:.04});
- leftBloom('starburst',1.15,[-1.55,3.85,-.1],[.15,.55,.8],COL.olive,'burst',{sag:.06,twist:.08});
- leftBloom('starburst',.7,[-2.5,2.6,.35],[-.8,.15,.6],COL.olive,'burst',{sag:.1,twist:-.12});
+ const c=bloom('ruffle',2.0,[-.15,-1.25,.08],[1.05,3.45,.55],[-.5,.35,.78],.2,'ruffle bloom','big',{sag:.05,s0:.4,twist:.1},{pal:'violet'});
+ bloom('ruffle',1.45,[.16,-1.15,-.1],[3.0,4.75,-.75],[.55,.45,.7],-.3,'ruffle bloom','big',{sag:.04,twist:-.06},{pal:'pink'});
+ bloom('ruffle',1.25,[.18,-1.0,.08],[3.15,2.2,.2],[.5,.2,.75],.6,'ruffle bloom','big',{sag:.2,s0:.28,s1:.42,twist:.32},{pal:'peri'});
+ bloom('starburst',.78,[.05,-1.1,.17],[1.05,5.7,-.95],[.25,.6,.75],.2,'burst','burst',{sag:.04,s0:.4,s1:.4,twist:.32},{col:'#ff9fc2'});
+ bloom('starburst',.62,[-.02,-1.05,-.18],[.2,1.45,.95],[.35,.3,.85],0,'burst','burst',{sag:.08,s0:.4,s1:.3,twist:-.06},{col:'#b3b3ff'});
+ bloom('starburst',.48,[.1,-.9,.2],[1.85,.95,1.5],[-.35,.45,.8],.3,'burst','burst',{sag:.02,s0:.45,s1:.3,twist:.04},{col:'#E1EC9B'});
+ leftBloom('starburst',1.15,[-1.55,3.85,-.1],[.15,.55,.8],COL.olive,'burst',{sag:.06,twist:.08},{col:'#e09af7'});
+ leftBloom('starburst',.7,[-2.5,2.6,.35],[-.8,.15,.6],COL.olive,'burst',{sag:.1,twist:-.12},{col:'#8fd39a'});
  wrap(c,'#c244f4',2.5,.12,.2,.7,'wire round the lead stem')};
 V_[which]();
 
@@ -108,13 +122,13 @@ const quad=new THREE.Mesh(new THREE.PlaneGeometry(2,2),new THREE.ShaderMaterial(
  float lin(vec2 p){float z=texture2D(d,p).x*2.-1.;return 2.*near*far/(far+near-z*(far-near));}
  void main(){float z=lin(u);vec3 nn=texture2D(n,u).xyz;float e=0.,en=0.,mz=z;
   for(int i=0;i<8;i++){float a=float(i)*.7854;vec2 p=u+vec2(cos(a),sin(a))*px*2.1;float q=lin(p);mz=min(mz,q);e=max(e,smoothstep(.14,.24,abs(q-z)));en=max(en,smoothstep(.85,1.15,length(texture2D(n,p).xyz-nn)));}
-  float k=max(e,en*.7)*step(mz,far*.9);vec4 col=texture2D(c,u);vec3 ink=mix(col.rgb,vec3(.035,.015,.075),k);gl_FragColor=vec4(vec3(dot(ink,vec3(.299,.587,.114))),1.);
+  float k=max(e,en*.7)*step(mz,far*.9);vec4 col=texture2D(c,u);vec3 ink=mix(col.rgb,vec3(.035,.015,.075),k);gl_FragColor=vec4(${colorOn?'ink':'vec3(dot(ink,vec3(.299,.587,.114)))'},1.);
   #include <colorspace_fragment>
  }`,depthTest:false}));
 const qs=new THREE.Scene();qs.add(quad);R.setRenderTarget(null);R.render(qs,new THREE.OrthographicCamera(-1,1,1,-1,0,1));
 
 const kinds=new Set();let textured=0;S.traverse(o=>{if(o.material){kinds.add(o.material.type);const m=o.material.map;if(m&&!(m.image instanceof HTMLCanvasElement))textured++}});
-stats.grey=true;stats.materials=[...kinds];stats.photoTextures=textured;stats.items=parts;
+stats.grey=!colorOn;stats.materials=[...kinds];stats.photoTextures=textured;stats.items=parts;
 stats.pipeRects=[[-2.05-.56,-2.55,-2.05+.56,1.0],[1.55-.56,-4.95,1.55+.56,-.05]].map(([x0,y0,x1,y1])=>{const a=scr([x0,y1,0]),b=scr([x1,y0,0]);return[a[0],a[1],b[0],b[1]]});
 stats.camDir=cam.getWorldDirection(V(0,0,0)).toArray();
 const pre=document.createElement('pre');pre.id='stats';pre.style.display='none';pre.textContent=JSON.stringify(stats);document.body.appendChild(pre);

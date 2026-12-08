@@ -66,7 +66,8 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 <header>
   <h1>Hero</h1>
   <nav role="tablist" aria-label="Versions">
-    <button role="tab" data-t="r9c" aria-selected="true">Round 9 C. Fuller bouquet</button>
+    <button role="tab" data-t="r9cc" aria-selected="true">Round 9 C in color</button>
+    <button role="tab" data-t="r9c" aria-selected="false">Round 9 C in grey</button>
     <button role="tab" data-t="r9a" aria-selected="false">Round 9 A. Two sides</button>
     <button role="tab" data-t="r9b" aria-selected="false">Round 9 B. One bouquet</button>
     <button role="tab" data-t="list" aria-selected="false">Parts list</button>
@@ -114,6 +115,9 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 </div>
 <script>
 const T={
+ r9cc:{img:'img/r9-c-color.jpg',alt:'Round 9 version C in color: a violet ruffle bloom leads, a pink one at top right and a periwinkle one lower right, bursts in pink, periwinkle, pale yellow, light violet and green, green stems going into a pink spring, a violet pot on the left',
+  h:'Round 9 C in color',p:'The same layout as the grey C, colored from your five families and spread out so no family sits in one place.',
+  li:['Ruffle blooms: violet lead, pink at top right, periwinkle lower right.','Bursts in pink, periwinkle, pale yellow, light violet and green. Their orange middles are from the settled part and are the same on all of them.','Yellow stays small, in a few middles and one burst.'],r:null},
  r9c:{img:'img/r9-c.jpg',alt:'Round 9 version C in grey: a big veined ruffle bloom leads out of the spring with two more ruffle blooms on the right, small bursts in front of the vase, and two bursts growing from the pot on the left',
   h:'Round 9 C. Fuller bouquet',p:'Your second pass on C. The lead is now the ruffle type, veined and the biggest flower, and the cup bloom is gone. All three ruffle blooms are on the right. The left pipe grows two bursts from the pot.',
   li:['The low left burst moved up and to the right.','The small burst now sits at the front of the vase, in front of everything and just right of center.','Every head is tilted and it is still grey.'],r:null},
@@ -160,7 +164,7 @@ const P=[
 const FAM=[['green','Green','#489E54','#215129'],['peri','Periwinkle','#9090F0','#2D1782'],['pink','Pink and red','#E58598','#C12F33'],['yellow','Pale yellow and olive','#E1EC9B','#88982F'],['violet','Violet','#C244F4','#54176D']];
 document.getElementById('groups').innerHTML=P.map(([g,items])=>`<h3>${g}</h3><div class="parts">${items.map(([id,n,d,fixed,wide])=>`<article class="part${wide?' wide':''}" data-id="${id}"><img src="img/${id}.jpg" alt="${n}, cut out of the round 8 drawing"><div class="b"><h4>${n}</h4><p>${d}</p>${fixed?'<div class="fixed">Out</div>':`<div class="choices"><button class="btn" data-p="${id}" data-x="in" aria-pressed="false">In</button><button class="btn" data-p="${id}" data-x="out" aria-pressed="false">Out</button></div><textarea data-pn="${id}" aria-label="Note on ${n}" placeholder="Color, size, how many"></textarea>`}</div></article>`).join('')}</div>`).join('');
 document.getElementById('fam').innerHTML=FAM.map(([id,n,a,b])=>`<button class="btn chip" data-f="${id}" aria-pressed="false"><span class="sw" style="background:${a}"></span><span class="sw" style="background:${b}"></span>${n}</button>`).join('');
-const order=['r9c','r9a','r9b','list','a','b','c','before'];let cur='r9c';
+const order=['r9cc','r9c','r9a','r9b','list','a','b','c','before'];let cur='r9cc';
 const state={},dirty=new Set(),timers={};let db=null;
 const get=id=>state[id]||(state[id]={v:'',note:''});
 const say=t=>document.getElementById('status').textContent=t;
@@ -193,7 +197,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const i=o
 const side=document.getElementById('side'),tog=document.getElementById('tog');
 tog.onclick=()=>{const c=side.classList.toggle('closed');tog.textContent=c?'Notes':'Hide notes';tog.setAttribute('aria-expanded',String(!c))};
 document.getElementById('grip').onpointerdown=e=>{e.preventDefault();const mv=ev=>side.style.setProperty('--w',Math.max(260,Math.min(innerWidth*.6,innerWidth-ev.clientX))+'px');const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
-show('r9c');
+show('r9cc');
 (async()=>{try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){say('Not saving in this view');return}
  db.collection('r8').onSnapshot(q=>{q.docs.forEach(d=>{if(!dirty.has(d.id))state[d.id]={v:'',note:'',...d.data()}});paint();if(!dirty.size)say('Saved')},()=>say("Couldn't load saved notes. Reload to try again."))})();
