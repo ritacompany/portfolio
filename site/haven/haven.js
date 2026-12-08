@@ -9,12 +9,11 @@
   // If GSAP failed to load, never leave content hidden.
   if (!G) document.documentElement.classList.remove("js-motion");
 
-  // ---- Smooth scroll: one Lenis lerp for every wheel and trackpad. His pick, 2 Dec (A19): the 7 Oct values the
-  // review preview runs, lerp 0.075 and wheel 0.9, on every page; the live 0.1 and 1 rose about 35% faster.
+  // ---- Smooth scroll: one Lenis lerp for every wheel and trackpad, slightly slower than default.
   // An earlier version handed trackpads to native scroll; switching mid gesture read as stopping. ----
   var lenis = null;
   if (motion && !reduce && window.Lenis) {
-    lenis = new window.Lenis({ lerp: 0.075, wheelMultiplier: 0.9 });
+    lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     G.ticker.add(function (t) { lenis.raf(t * 1000); });
     G.ticker.lagSmoothing(0);
   }

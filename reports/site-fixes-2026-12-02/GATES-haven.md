@@ -15,7 +15,7 @@ A19 cause, measured 2 Dec at 1440, corrected the same day. Three findings:
    its peak than the preview he reviews on. The setting is shared by Home, Haven and the Mondai pages: his call.
 3. The profile phone's screen scrolls up inside the phone at up to 1.6 times page speed on screen. Waiting on
    his call; re-measured once the scroll setting is decided, because it is driven by the scroll.
-His pick on 2 (card, 2 Dec): the preview speed, every page. Haven in G5; Home and the Mondai pages asked of their sessions. 3 is G10.
+G5 stays unmet until 2 and 3 are settled.
 
 Every check below failed on main before the fix (positive control, 2 Dec), except chat-lands, which is a
 regression guard that passes on main and must keep passing.
@@ -40,12 +40,9 @@ regression guard that passes on main and must keep passing.
   EXPECT: A18_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=cbe6c74b1d7b/16 entries; EXPECT=matched; output-sha256=7a8b257a3b4a280f289fe1a657177d0a150a5bbdee80d39e13dd001528d5f379; output-bytes=7
 
-- [x] G5: A19 Haven's smooth scroll at his pick (2 Dec): lerp 0.075, wheel 0.9; one wheel notch travels 90 px and peaks clearly below the old setting
-  CHECK: node reports/site-fixes-2026-12-02/check-haven.mjs scroll
-  EXPECT: scroll_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=cbe6c74b1d7b/16 entries; EXPECT=matched; output-sha256=0529837273a7bc0e74c90efa6d719e1bc14a18bac3b6a9f6ba85c5039bf04d5a; output-bytes=10
-
-- [ ] G10: A19 profile phone screen: his call on its in-phone scroll, which reaches up to 1.6 times page speed on screen (diagnostic: check-haven.mjs A19 sweeps the whole page and names anything over 1.15)
+- [ ] G5: A19 nothing on Haven rises faster than the page scrolls (no tracked element over 1.15 times page speed, whole page at 1440)
+  CHECK: node reports/site-fixes-2026-12-02/check-haven.mjs A19
+  EXPECT: A19_OK
   EVIDENCE: pending
 
 - [x] G6: A20 no dead scroll in the chat section at 1440, 1024 and 390: every 20 px of scroll moves something in it by at least 4 px
