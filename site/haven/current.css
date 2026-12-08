@@ -100,7 +100,7 @@
   .access { min-height:1745px; }
   .mvp { min-height:1172px; }
   .wires { min-height:922px; }
-  .program { min-height:1152px; }
+  .program { min-height:1112px; } /* 40 px less with the gap cut above the image (A17, 2 Dec) */
   .profile { min-height:1371px; }
   .schedule { min-height:1103px; }
   .security { min-height:1425px; }
@@ -289,7 +289,7 @@
   .ending-bar a:hover:not(:active) img { filter: none; }
   .resources a:hover:not(:active) { background: var(--n050); }
   .resources a:active { background: var(--n400); }
-  .pill[aria-describedby]:hover:not([data-tip-open]) { border-color: var(--n550); }
+  .pill[aria-describedby]:hover:not([data-tip-open]) { border-color: var(--n550); color: var(--n300); }
   /* The logo had only the grey flash as its press; it dims while pressed instead. */
   .site-nav .navbar__logo:active img { opacity: 0.6; }
 
