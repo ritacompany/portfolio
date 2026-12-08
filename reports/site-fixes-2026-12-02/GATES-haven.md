@@ -17,6 +17,10 @@ A19 cause, measured 2 Dec at 1440, corrected the same day. Three findings:
    his call; re-measured once the scroll setting is decided, because it is driven by the scroll.
 G5 stays unmet until 2 and 3 are settled.
 
+8 Dec: scroll speed paused in his words ("let's pause in the scroll speed"), so the slower scroll commit was
+reverted before the motion round went live; Haven stays at lerp 0.1, wheel 1 like every other page. Home's PR 86
+was closed with its branch kept. Finding 3 stays open and G5 with it.
+
 Every check below failed on main before the fix (positive control, 2 Dec), except chat-lands, which is a
 regression guard that passes on main and must keep passing.
 
