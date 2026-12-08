@@ -1,5 +1,17 @@
 # Portfolio decisions
 
+## 2026-11-20: The Mondai collection page is the "Mondai case study collection" frame
+
+Chadwick's 20 Nov review: the new frame "Mondai case study collection" (6331:27875, file
+5RO0m4bYYrTvbiaOgaU3tI, page CS) replaces the old "Mondai Case Studies" list (Transported Multi-CS
+Model 5812:22999 and the list frame 4288:36293 in the Portfolio Design file); that page will not be
+used. `/mondai/` (site/mondai/index.html, site/css/collection.css) was rebuilt from 6331:27875: the
+Mondai wordmark with the "Case study collection" label, then three cards (Framework CS live, Operations
+CS and Design system CS locked with "(Coming soon)"). The frame is unfinished: the Operations and Design
+system images are still to come, so their slots hold Figma's placeholders at the true 394 by 469. He is
+editing the frame himself; build from the live frame, never over his changes. The old rows (intro
+paragraph, list with badges, Design system linking to #design-system) are gone from the site.
+
 ## 2026-11-22: Testimonials stays hidden on the home page
 
 The Testimonials section is in his newest home frame (6364:29031) but stays hidden on the site, with

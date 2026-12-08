@@ -1,0 +1,13 @@
+[
+ { "goto": "/" },
+ { "scrollTo": ".work-card-mondai" },
+ { "wait": 500 },
+ { "hover": ".work-card-mondai .work-card__media" },
+ { "wait": 800 },
+ { "click": ".work-card-mondai .work-card__media", "mark": "Click the Mondai card" },
+ { "wait": 1300 },
+ { "hover": "a.cv-card", "mark": "Framework card" },
+ { "wait": 900 },
+ { "hover": "li:nth-child(3) .cv-card", "mark": "Design system card" },
+ { "wait": 1000 }
+]

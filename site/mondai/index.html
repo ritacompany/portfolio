@@ -16,11 +16,12 @@
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/collection.css">
   <link rel="stylesheet" href="/css/mondai-motion.css">
+  <link rel="stylesheet" href="/css/page-transition.css">
 </head>
 <body>
-  <div class="canvas" id="top" data-figma-node="5812:22999">
+  <div class="canvas" id="top" data-figma-node="6486:25986">
     <header class="page-header">
-      <nav class="navbar grid" data-figma-node="5812:23035" aria-label="Main">
+      <nav class="navbar grid" data-figma-node="6331:27887" aria-label="Main">
         <a class="navbar__logo col-1" href="/" aria-label="Chadwick Fenner, home"><img src="/assets/ui/logo.svg" alt=""></a>
         <ul class="navbar__links col-8 span-5">
           <li><a class="link-nav" href="/#about" aria-label="About"><span aria-hidden="true">Abou<span class="mirror">7</span></span></a></li>
@@ -30,42 +31,33 @@
       </nav>
     </header>
 
-    <main class="collection grid">
-      <section class="col-1 span-12" aria-labelledby="collection-title">
-        <div class="collection__brand">
-          <span class="collection__mark" data-figma-node="5812:23003"><img src="/assets/ui/mondai-mark.svg" alt="" width="42" height="43"></span>
-          <h1 id="collection-title" data-figma-node="5812:23006">Mondai</h1>
-        </div>
-        <p class="collection__intro" data-figma-node="5812:23007">I lead design at Mondai, a tech career tool that the industry forgot to map. Two years, one of four people deciding what it becomes. I met the founder when he was my mentor. Now I'm one of the voices he argues with.</p>
-      </section>
-
-      <section class="collection__list col-1 span-12" aria-labelledby="collection-label">
-        <div class="collection__label">
-          <span class="collection__slashes" data-figma-node="5812:23010" aria-hidden="true">//</span>
-          <h2 id="collection-label" data-figma-node="5812:23011">Case study collection</h2>
-        </div>
-        <ul class="collection__rows">
-          <li>
-            <a class="context context-top" data-figma-node="5812:23014" href="/mondai/framework/">
-              <span class="context__title">Framework CS</span><span class="context__icon" aria-hidden="true"></span>
-              <span class="badge badge-lg"><span>Case study 1</span></span>
-            </a>
-          </li>
-          <li>
-            <a class="context context-both" data-figma-node="5812:23015" href="#design-system">
-              <span class="context__title">Design system CS</span><span class="context__icon" aria-hidden="true"></span>
-              <span class="badge badge-lg"><span>Case study 2</span></span>
-            </a>
-          </li>
-          <li>
-            <div class="context context-locked context-bottom" data-figma-node="5812:23016" aria-disabled="true">
-              <span class="context__title">Operations CS</span><span class="context__icon" aria-hidden="true"></span>
-              <span class="badge badge-lg badge-locked"><span>Case study 3</span></span>
-              <span class="context__status">Currently unavailable</span>
-            </div>
-          </li>
-        </ul>
-      </section>
+    <main class="collection" data-figma-node="6486:25986">
+      <div class="cv-head" data-figma-node="6486:26000">
+        <h1 class="cv-name">Mondai</h1>
+        <span class="cv-slashes" aria-hidden="true">//</span>
+        <span class="cv-kind">Case study collection</span>
+        <span class="cv-desc">Tech career navigator</span>
+      </div>
+      <ul class="cv-cards" data-figma-node="6486:26010" aria-label="Case studies">
+        <li>
+          <a class="cv-card" href="/mondai/framework/" data-figma-node="6486:26011" data-cursor="button" data-cursor-label="Framework CS" data-cursor-icon="arrow" data-cursor-fill>
+            <img src="/assets/collection/framework-v2@2x.webp" alt="Framework case study: Mondai's weekly Action hub in a browser window over a glitch texture" width="854" height="1016">
+            <span class="button-sm cv-focus" aria-hidden="true">Framework CS</span>
+          </a>
+        </li>
+        <li>
+          <div class="cv-card" data-figma-node="6486:27344">
+            <img src="/assets/collection/operations-v2@2x.webp" alt="" width="854" height="1016" loading="lazy">
+            <span class="cv-soon"><img src="/assets/collection/lock-filled.svg" alt="" width="32" height="32"><span class="visually-hidden">Operations case study, </span>Coming soon</span>
+          </div>
+        </li>
+        <li>
+          <div class="cv-card" data-figma-node="6486:27351">
+            <img src="/assets/collection/design-system-v2@2x.webp" alt="" width="854" height="1016" loading="lazy">
+            <span class="cv-soon"><img src="/assets/collection/lock-filled.svg" alt="" width="32" height="32"><span class="visually-hidden">Design system case study, </span>Coming soon</span>
+          </div>
+        </li>
+      </ul>
     </main>
   </div>
 <script src="/vendor/lenis-1.1.20.min.js" defer></script>

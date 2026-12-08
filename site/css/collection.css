@@ -1,45 +1,83 @@
-/* Collection page (Mondai), Figma 5812:22999 at 1440 by 900. Layout only: color and type come from
-   tokens.css, the parts from components.css. */
+/* Mondai case study collection: "UPDATED 2" spacing (6486:25986) with the "UPDATED 1" locked cards
+   (6486:25332), his pick 2 Dec. Replaced 6331:27875 (wordmark, card labels). 1440 by 778.
+   Header row at 106, 14 tall, across the 1360 content width: the Home work card header (home.css
+   .work-card__head), with "Tech career navigator" at the right edge. Cards: three 426.67 by 507.885,
+   40 apart, from x 40, 15.71 below the header (the Home card's gap, so the header lands where it was). */
 
-.collection { min-height: 100vh; align-content: start; padding-top: 167px; padding-bottom: 25px; }
+/* Figma draws the navbar at the frame's top edge here: logo 13.98 down, links 9 down in a 42 bar. */
+.canvas:has(> .collection) { --navbar-top: 14px; }
 
-.collection__brand { display: flex; align-items: center; gap: 20px; }
-/* The mark's ring stroke bleeds 0.79 px past its 40 by 40.57 Figma box; the box keeps Figma's size. */
-.collection__mark { flex: none; position: relative; width: 40px; height: 40.57px; }
-.collection__mark img { position: absolute; left: -0.793px; top: -0.793px; width: 41.586px; height: 42.156px; max-width: none; }
-.collection__brand h1 {
-  font: var(--heading-40); letter-spacing: var(--heading-40-track);
-  color: var(--neutral-050); padding-inline-end: 0.04em;
-  text-box: trim-both cap alphabetic;
-}
-.collection__intro {
-  width: min(668.69px, 100%); margin-top: 40px;
-  font: var(--heading-20); letter-spacing: var(--heading-20-track);
-  color: var(--neutral-300);
-  text-box: trim-both cap alphabetic;
-}
+.collection { --w: min(100vw, 1440px); min-height: 100vh; padding: 106px var(--grid-margin, 40px) 120px; }
 
-.collection__list { margin-top: 94.43px; }
-.collection__label { display: flex; align-items: center; gap: 16px; }
-.collection__slashes {
-  font: var(--mark-15); letter-spacing: var(--mark-15-track); color: var(--neutral-500);
-  text-box: trim-both cap alphabetic;
+/* Header: the same type as the Home Mondai card (home.css), on one line */
+.cv-head { display: flex; align-items: center; gap: 11.06px; height: 14px; }
+.cv-name {
+  font: var(--heading-20); letter-spacing: var(--heading-20-track); color: var(--neutral-050);
+  white-space: nowrap; padding-inline-end: 0.02em; text-box: trim-both cap alphabetic;
 }
-.collection__label h2 {
+.cv-slashes { font: var(--mark-15); letter-spacing: var(--mark-15-track); color: var(--neutral-200); text-box: trim-both cap alphabetic; }
+.cv-kind {
   font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
-  color: var(--neutral-400); font-weight: 400;
-  text-box: trim-both cap alphabetic;
+  color: var(--neutral-200); white-space: nowrap; text-box: trim-both cap alphabetic;
 }
-.collection__rows { list-style: none; padding: 0; margin-top: 20px; }
+.cv-desc {
+  margin-left: auto; padding-top: 2px;
+  font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-550);
+  white-space: nowrap; text-box: trim-both cap alphabetic;
+}
 
-/* Phase 3: the page keeps its order and spacing rhythm; only the top padding and gaps tighten. */
+/* Cards */
+.cv-cards {
+  list-style: none; padding: 0; margin: 15.71px 0 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(var(--w) * 40 / 1440);
+}
+.cv-card { position: relative; display: block; aspect-ratio: 426.667 / 507.885; overflow: hidden; color: inherit; text-decoration: none; }
+.cv-card > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+/* Live card: the site cursor becomes the button (site-cursor.js, data-cursor="button") with the case
+   study's name and an arrow; the picture eases in as on the Home cards. Keyboard focus gets the same
+   button, still, in the middle. */
+a.cv-card > img { transform: scale(1); transition: transform 900ms var(--ease-expo-out); }
+@media (hover: hover) { a.cv-card:hover > img { transform: scale(1.035); } }
+a.cv-card:active > img { transform: scale(1.01); transition-duration: 150ms; }
+a.cv-card:focus-visible { outline: 2px solid var(--neutral-000); outline-offset: 6px; }
+a.cv-card:focus-visible > img { transform: scale(1.035); }
+.cv-focus {
+  position: absolute; left: 50%; top: 50%; translate: -50% -50%;
+  opacity: 0; pointer-events: none; background: var(--neutral-900); transition: opacity 300ms var(--ease-quart-out);
+}
+a.cv-card:focus-visible .cv-focus { opacity: 1; }
+/* Without the site cursor (touch, or a failed script) the button shows on hover instead */
+@media (hover: hover) { html:not(.has-site-cursor) a.cv-card:hover .cv-focus { opacity: 1; } }
+
+/* Locked cards: the filled Material Symbols lock (31.88) over "Coming soon", Neutral/575 lock and
+   Neutral/550 text, centred. No hover. */
+.cv-soon {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  font: var(--label-14); letter-spacing: var(--label-14-track); color: var(--neutral-550); white-space: nowrap;
+}
+.cv-soon img { width: 31.88px; height: 31.88px; }
+
+@media (prefers-reduced-motion: reduce) { a.cv-card > img { transition: none; transform: none !important; } }
+
+/* Tablet: the same composition inside the page margins */
 @media (max-width: 1199.98px) {
-  .collection { padding-top: 136px; padding-bottom: 64px; }
-  .collection__list { margin-top: 72px; }
+  .collection { --w: 100vw; padding-top: 112px; padding-bottom: 96px; }
+  .cv-cards { column-gap: 12px; }
 }
+/* Phone: the description drops under the title; one card per row */
 @media (max-width: 767.98px) {
-  .collection { padding-top: 112px; }
-  .collection__brand { gap: 16px; }
-  .collection__intro { margin-top: 28px; }
-  .collection__list { margin-top: 56px; }
+  .collection { padding-top: 96px; padding-bottom: 72px; }
+  .cv-head { flex-wrap: wrap; height: auto; row-gap: 12px; }
+  .cv-desc { flex-basis: 100%; margin-left: 0; padding-top: 0; }
+  .cv-cards { grid-template-columns: minmax(0, 1fr); row-gap: 24px; margin-top: 24px; }
 }
+
+/* The site cursor here (site-cursor.js): an arrow after the label (data-cursor-icon="arrow"), sized to the
+   16 px uppercase label, and the page colour inside the outline (data-cursor-fill) so the label never
+   collides with the busy screenshot behind it. Kept in this sheet so Home's cursor is unchanged. */
+.site-cursor__label:has(> .site-cursor__icon), .site-cursor__probe:has(> .site-cursor__icon) { display: inline-flex; align-items: center; gap: 8px; }
+.site-cursor__icon { display: block; flex: none; background: currentColor; }
+.site-cursor__icon-arrow { width: 14px; height: 11.5px; -webkit-mask: url(/assets/collection/arrow.svg) center / contain no-repeat; mask: url(/assets/collection/arrow.svg) center / contain no-repeat; }
+.site-cursor[data-fill][data-state="pill"] .site-cursor__shape { background: var(--neutral-900); }
