@@ -82,16 +82,17 @@ b(){reseed(21);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
  sPuff('noodle',.3,[-.1,-.9,-.14],[-.7,5.05,.9],{sag:.03,twist:-.2});
  wrap(c,'#c244f4',2.5,.12,.2,.7,'wire round the cup stem')}};
 
-/* C. Fuller bouquet (7 Dec): B's one bouquet with his new mix. Cup bloom leads, two ruffle blooms on the right, four bursts in four sizes; no puffs. Flowers bigger. */
+/* C. Fuller bouquet (7 Dec, second pass): a ruffle bloom leads, with two more on the right; four bursts from the spring and two from the pot on the left; no cup bloom, no puffs. */
 V_.c=function(){reseed(47);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
- const c=bloom('veined',2.0,[-.15,-1.25,.08],[.7,3.4,.6],[-.55,.35,.75],.25,'cup bloom','big',{sag:.05,s0:.4,twist:.12},pink);
- bloom('iris',1.5,[.16,-1.15,-.1],[2.75,4.55,-.7],[.55,.45,.7],-.3,'ruffle bloom','big',{sag:.04,twist:-.06});
- bloom('iris',1.3,[.18,-1.0,.08],[3.0,2.15,.3],[.5,.2,.75],.6,'ruffle bloom','big',{sag:.2,s0:.28,s1:.42,twist:.32});
- bloom('starburst',.62,[-.02,-1.05,-.18],[-.3,1.05,.95],[-.6,.35,.7],0,'burst','burst',{sag:.1,s0:.4,s1:.3,twist:-.08});
- bloom('starburst',1.15,[-.18,-.95,-.05],[-.75,4.75,-.4],[-.45,.5,.7],.4,'burst','burst',{sag:.06,s0:.45,twist:-.15});
- bloom('starburst',.78,[.05,-1.1,.17],[1.45,5.75,-.95],[.25,.6,.75],.2,'burst','burst',{sag:.04,s0:.4,s1:.4,twist:.32});
- bloom('starburst',.48,[.1,-.9,-.15],[2.15,1.25,1.15],[.4,.3,.8],.3,'burst','burst',{sag:.06,s0:.4,twist:.12});
- wrap(c,'#c244f4',2.5,.12,.2,.7,'wire round the cup stem')};
+ const c=bloom('iris',2.0,[-.15,-1.25,.08],[1.05,3.45,.55],[-.5,.35,.78],.2,'ruffle bloom','big',{sag:.05,s0:.4,twist:.1});
+ bloom('iris',1.45,[.16,-1.15,-.1],[3.0,4.75,-.75],[.55,.45,.7],-.3,'ruffle bloom','big',{sag:.04,twist:-.06});
+ bloom('iris',1.25,[.18,-1.0,.08],[3.15,2.2,.2],[.5,.2,.75],.6,'ruffle bloom','big',{sag:.2,s0:.28,s1:.42,twist:.32});
+ bloom('starburst',.78,[.05,-1.1,.17],[1.05,5.7,-.95],[.25,.6,.75],.2,'burst','burst',{sag:.04,s0:.4,s1:.4,twist:.32});
+ bloom('starburst',.62,[-.02,-1.05,-.18],[.2,1.45,.95],[.35,.3,.85],0,'burst','burst',{sag:.08,s0:.4,s1:.3,twist:-.06});
+ bloom('starburst',.48,[.1,-.9,.2],[1.85,.95,1.5],[-.35,.45,.8],.3,'burst','burst',{sag:.02,s0:.45,s1:.3,twist:.04});
+ leftBloom('starburst',1.15,[-1.55,3.85,-.1],[.15,.55,.8],COL.olive,'burst',{sag:.06,twist:.08});
+ leftBloom('starburst',.7,[-2.5,2.6,.35],[-.8,.15,.6],COL.olive,'burst',{sag:.1,twist:-.12});
+ wrap(c,'#c244f4',2.5,.12,.2,.7,'wire round the lead stem')};
 V_[which]();
 
 /* ink pass, unchanged from 27 Nov: colour, then edges from depth and facing */
