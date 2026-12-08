@@ -15,13 +15,14 @@ Enforcement: nothing stops a guess on an unclear message. The stem checks measur
 Check: a check on the head's on-screen tilt against its stem tip, and on stems that meet their head from the side. Neither existed.
 
 ## Causes
-- Cause 1: heads are placed and faced first, then growPts (round 8's bezier) bends a stem to reach each one. For: the periwinkle ruffle at [3.15,2.2] faces [.5,.2,.75] while its stem rises nearly straight up, 68 degrees apart on screen. Against: the 3D stem does end along the face, so 3D checks passed it.
-- Cause 2: I acted on an unclear message by matching it to my own last question. For: "Yeah" answered the box only in my reading; the rest of his message was about the left flowers. Against: none.
+- Cause 1: heads are placed and faced first, then growPts (round 8's bezier) bends a stem to reach each one. | For: the periwinkle ruffle at [3.15,2.2] faces [.5,.2,.75] while its stem rises nearly straight up, 68 degrees apart on screen. | Against: the 3D stem does end along the face, so 3D checks passed it.
+- Cause 2: I acted on an unclear message by matching it to my own last question. | For: "Yeah" answered the box only in my reading; the rest of his message was about the left flowers. | Against: none.
 History: 3 Dec fix (fixes/2026-12-03-hero-robotic-straight-lines.md) added bend and variety checks; the same robotic look came back in a new form because no check looked at head against stem.
 Chosen cause: both. Cause 1 makes the picture wrong; cause 2 sent the wrong work.
 
 ## Layer
-Layer: 2 for the stems (fix the source: check.mjs gains a grown check that fails heads turned away from their stems). Layer 6 for the misread.
+Layer: 2
+The stems are fixed at the source: check.mjs gains a grown check that fails heads turned away from their stems. The misread is layer 6.
 Why not earlier layers: layer 1, nothing to remove. Layer 3 and 4 for the misread: a hook cannot tell whether a message is clear.
 Replaces: no line; the read back already exists in the standing rules and was skipped. Not verified until a fresh run.
 
