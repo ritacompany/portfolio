@@ -66,9 +66,12 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 <header>
   <h1>Hero</h1>
   <nav role="tablist" aria-label="Versions">
-    <button role="tab" data-t="r9e" aria-selected="true">Gap fill E. Ruffle</button>
-    <button role="tab" data-t="r9f" aria-selected="false">Gap fill F. Burst</button>
+    <button role="tab" data-t="r9h" aria-selected="true">Type H. Orchid</button>
+    <button role="tab" data-t="r9k" aria-selected="false">Type K. Carnation</button>
+    <button role="tab" data-t="r9l" aria-selected="false">Type L. Hellebore</button>
     <button role="tab" data-t="r9g" aria-selected="false">Gap fill G. Cup bloom</button>
+    <button role="tab" data-t="r9e" aria-selected="false">Gap fill E. Ruffle</button>
+    <button role="tab" data-t="r9f" aria-selected="false">Gap fill F. Burst</button>
     <button role="tab" data-t="r9d" aria-selected="false">Round 9 D. Grown stems</button>
     <button role="tab" data-t="r9cc" aria-selected="false">Round 9 C in color</button>
     <button role="tab" data-t="r9c" aria-selected="false">Round 9 C in grey</button>
@@ -119,6 +122,15 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 </div>
 <script>
 const T={
+ r9h:{img:'img/r9-h.jpg',alt:'Type H: D with an orchid in the gap of the right set, three narrow petals behind two wide ones and a lip at the centre',
+  h:'Type H. An orchid',p:'Same spot and stem as G, with an orchid in place of the cup bloom.',
+  li:['The only one that is lopsided: narrow back petals, wide side petals and a lip in the middle.','Reads most unlike everything else in the bunch.','Everything else is D unchanged.'],r:null},
+ r9k:{img:'img/r9-k.jpg',alt:'Type K: D with a carnation in the gap of the right set, a dense ball of frilled petals',
+  h:'Type K. A carnation',p:'Same spot and stem as G, with a carnation: a tight ball of frilled petals and no open centre.',
+  li:['Solid and round, so it calms the middle where the bursts are busy.','Its frills are close kin to the ruffles, so the right side stays in one family.','Everything else is D unchanged.'],r:null},
+ r9l:{img:'img/r9-l.jpg',alt:'Type L: D with a hellebore in the gap of the right set, wide pale petals around a closed cup at the centre',
+  h:'Type L. A hellebore',p:'Same spot and stem as G, with a hellebore: wide pale petals around a small closed cup.',
+  li:['The brightest of the three, so it pulls the eye most.','Cleanest outline in the bunch, which sets it apart from the ragged ruffles.','Everything else is D unchanged.'],r:null},
  r9e:{img:'img/r9-e.jpg',alt:'Gap fill E: D with a fourth ruffle bloom on its own stem filling the open space in the middle of the right set',
   h:'Gap fill E. A fourth ruffle',p:'D with one more ruffle bloom in the hole you circled. It sits above the lower ruffle, smaller than the lead, on its own stem from the spring.',
   li:['Fills the hole fully. The biggest gap left is under half of what D had.','Four ruffles on the right makes that side the heaviest of the three options.','Everything else is D unchanged.'],r:null},
@@ -180,7 +192,7 @@ const P=[
 const FAM=[['green','Green','#489E54','#215129'],['peri','Periwinkle','#9090F0','#2D1782'],['pink','Pink and red','#E58598','#C12F33'],['yellow','Pale yellow and olive','#E1EC9B','#88982F'],['violet','Violet','#C244F4','#54176D']];
 document.getElementById('groups').innerHTML=P.map(([g,items])=>`<h3>${g}</h3><div class="parts">${items.map(([id,n,d,fixed,wide])=>`<article class="part${wide?' wide':''}" data-id="${id}"><img src="img/${id}.jpg" alt="${n}, cut out of the round 8 drawing"><div class="b"><h4>${n}</h4><p>${d}</p>${fixed?'<div class="fixed">Out</div>':`<div class="choices"><button class="btn" data-p="${id}" data-x="in" aria-pressed="false">In</button><button class="btn" data-p="${id}" data-x="out" aria-pressed="false">Out</button></div><textarea data-pn="${id}" aria-label="Note on ${n}" placeholder="Color, size, how many"></textarea>`}</div></article>`).join('')}</div>`).join('');
 document.getElementById('fam').innerHTML=FAM.map(([id,n,a,b])=>`<button class="btn chip" data-f="${id}" aria-pressed="false"><span class="sw" style="background:${a}"></span><span class="sw" style="background:${b}"></span>${n}</button>`).join('');
-const order=['r9e','r9f','r9g','r9d','r9cc','r9c','r9a','r9b','list','a','b','c','before'];let cur='r9e';
+const order=['r9h','r9k','r9l','r9g','r9e','r9f','r9d','r9cc','r9c','r9a','r9b','list','a','b','c','before'];let cur='r9h';
 const state={},dirty=new Set(),timers={};let db=null;
 const get=id=>state[id]||(state[id]={v:'',note:''});
 const say=t=>document.getElementById('status').textContent=t;
@@ -213,7 +225,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const i=o
 const side=document.getElementById('side'),tog=document.getElementById('tog');
 tog.onclick=()=>{const c=side.classList.toggle('closed');tog.textContent=c?'Notes':'Hide notes';tog.setAttribute('aria-expanded',String(!c))};
 document.getElementById('grip').onpointerdown=e=>{e.preventDefault();const mv=ev=>side.style.setProperty('--w',Math.max(260,Math.min(innerWidth*.6,innerWidth-ev.clientX))+'px');const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
-show('r9e');
+show('r9h');
 (async()=>{try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){say('Not saving in this view');return}
  db.collection('r8').onSnapshot(q=>{q.docs.forEach(d=>{if(!dirty.has(d.id))state[d.id]={v:'',note:'',...d.data()}});paint();if(!dirty.size)say('Saved')},()=>say("Couldn't load saved notes. Reload to try again."))})();

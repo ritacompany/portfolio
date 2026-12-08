@@ -130,6 +130,13 @@ V_.d=()=>dBase();
 V_.e=function(){dBase();grown('ruffle',1.15,[1.62,-1.05,-.05],{len:4.51,lx:-0.17,lz:0.49,droop:0.32,k:1.36,bow:0.57},'ruffle bloom','big','spring',{pal:'peri'},.9)};
 V_.f=function(){dBase({noTall:true});grown('starburst',.78,[1.55,-1.1,-.18],{len:6.93,lx:0.02,lz:0.61,droop:0.07,k:1.67,bow:-0.15},'burst','burst','spring',{col:'#ff9fc2'});grown('starburst',1.1,[1.62,-1.05,-.05],{len:4.51,lx:-0.16,lz:0.43,droop:0.19,k:1.65,bow:0.59},'burst','burst','spring',{col:'#b3b3ff'})};
 V_.g=function(){dBase();grown('veined',1.0,[1.62,-1.05,-.05],{len:4.73,lx:-0.16,lz:0.47,droop:0.24,k:1.67,bow:0.53},'cup bloom','big','spring',pink,-.6)};
+// 8 Dec: other flower types in G's spot (not the left pipe's veined type)
+const gStem={len:4.73,lx:-0.16,lz:0.47,droop:0.24,k:1.67,bow:0.53},gRoot=[1.62,-1.05,-.05];
+V_.h=function(){dBase();grown('orchid',1.0,gRoot,gStem,'orchid','big','spring',{},-.6)};
+V_.i=function(){dBase();grown('hibiscus',1.0,gRoot,gStem,'hibiscus','big','spring',{},-.6)};
+V_.j=function(){dBase();grown('iris',1.0,gRoot,gStem,'iris','big','spring',{},-.6)};
+V_.k=function(){dBase();grown('carnation',1.0,gRoot,gStem,'carnation','big','spring',{},-.6)};
+V_.l=function(){dBase();grown('hellebore',1.0,gRoot,gStem,'hellebore','big','spring',{},-.6)};
 V_[which]();
 
 /* ink pass, unchanged from 27 Nov: colour, then edges from depth and facing */
