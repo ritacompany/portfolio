@@ -41,6 +41,18 @@ const checks={
    D.forEach(d=>d.heads.forEach(h=>{let cov=0;d.heads.forEach(o=>{if(o===h||eyeD(o.pos)>=eyeD(h.pos))return;cov+=lens(h.sr,o.sr,Math.hypot(h.sx-o.sx,h.sy-o.sy))});
      need(cov/(Math.PI*h.sr*h.sr)<=.5,`${d.v} ${h.name} is ${Math.round(100*cov/(Math.PI*h.sr*h.sr))} percent hidden`)}))},
  // grown, not aimed (7 Dec): a real stem rises before it leans. It gains more height than it travels sideways, and it reaches its head from below (last stretch within 55 deg of straight up), never from the side.
+ // stems show (8 Dec): every flower's stem can be seen from the rim to its head. Visible length counts stem points on screen outside the pipe and outside every head (80 percent of its radius); each stem needs 90 px. Heads face up or out, never down.
+ stemshow(){D.forEach(d=>{const R=d.pipeRects||[];d.stems.filter(s=>s.kind!=='puff').forEach((s,i)=>{const sp=s.pts.map(proj);let vis=0;
+   for(let k=1;k<sp.length;k++){const m=[(sp[k][0]+sp[k-1][0])/2,(sp[k][1]+sp[k-1][1])/2];
+     const inPipe=R.some(([x0,y0,x1,y1])=>m[0]>=x0&&m[0]<=x1&&m[1]>=y0&&m[1]<=y1),inHead=d.heads.some(h=>Math.hypot(m[0]-h.sx,m[1]-h.sy)<h.sr*.8);
+     if(!inPipe&&!inHead)vis+=Math.hypot(sp[k][0]-sp[k-1][0],sp[k][1]-sp[k-1][1])}
+   need(vis>=90,`${d.v} ${s.name} ${i} stem barely shows (${vis.toFixed(0)} px)`)});
+  d.heads.forEach((h,i)=>need(nrm(h.face)[1]>=0,`${d.v} ${h.name} ${i} faces down`))})},
+ // no flower parked on another's middle (8 Dec): a head's center stays outside 85 percent of any bigger head's radius on screen.
+ apart(){D.forEach(d=>d.heads.forEach((h,i)=>d.heads.forEach((o,j)=>{if(i===j||o.sr<=h.sr)return;const dd=Math.hypot(h.sx-o.sx,h.sy-o.sy);need(dd>=o.sr*.85,`${d.v} ${h.name} ${i} sits on the middle of ${o.name} ${j}`)})))},
+ // the lead is clearly the biggest (8 Dec): every other head is at most 1/1.2 of the lead's radius on screen. Bursts do not bunch: two bursts sit at least 1.1 times their radii apart.
+ leadsize(){D.forEach(d=>{const L=d.heads.reduce((m,h)=>h.sr>m.sr?h:m);d.heads.forEach((h,i)=>{if(h!==L)need(h.sr<=L.sr/1.2,`${d.v} ${h.name} ${i} is nearly as big as the lead`)});
+  const B=d.heads.filter(h=>h.kind==='burst');B.forEach((a,i)=>B.slice(i+1).forEach(b=>need(Math.hypot(a.sx-b.sx,a.sy-b.sy)>=(a.sr+b.sr)*1.1,`${d.v} bursts bunch together`)))})},
  grown(){D.forEach(d=>d.stems.filter(s=>s.kind!=='puff').forEach((s,i)=>{const p=s.pts,a=p[0],b=p.at(-1),q=p.at(-6);const side=Math.hypot(b[0]-a[0],b[2]-a[2]),rise=b[1]-a[1];
    need(rise>=side,`${d.v} ${s.name} ${i} reaches sideways (up ${rise.toFixed(1)}, across ${side.toFixed(1)})`);
    const t=nrm(sub(b,q)),ang=deg(Math.acos(Math.max(-1,Math.min(1,t[1]))));need(ang<=55,`${d.v} ${s.name} ${i} meets its head from the side (${ang.toFixed(0)} deg off up)`);

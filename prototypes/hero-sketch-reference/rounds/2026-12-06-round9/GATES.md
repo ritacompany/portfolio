@@ -52,4 +52,4 @@ Render first with `sh render.sh a b c`. C (7 Dec) is his mix on B: cup bloom, tw
   EXPECT: GROWN_FAILS_C
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/chadwickfenner/Code/portfolio/prototypes/hero-sketch-reference/rounds/2026-12-06-round9; path=107572ec95e7/16 entries; EXPECT=matched; output-sha256=ad93bcb9c756579a8cfd8eebb2d6a93d0bf26eba83f5d9c175e8ef77a9107638; output-bytes=358
 - [ ] G13: An independent reviewer that did not draw D checks it against his six confirmed points (7 Dec) and every no is fixed or shown to him
-  EVIDENCE: review run, two noes (points 4 and 5) in review-2026-12-07-d.md; shown to him 7 Dec, not yet fixed (usage stop at 93 percent of the 5 hour limit)
+  EVIDENCE: four reviews in review-2026-12-07-d.md. The 7 Dec noes were fixed with new checks; the final review still says partly no on 4 and mostly no on 5. Shown to him 8 Dec, not settled.

@@ -52,7 +52,7 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 6. Is it calm rather than crowded?
 7. Next to the previous round, is it less robotic?
 
-## Where it stands (7 Dec)
-- Round 9 D (grown stems, grey) is the current version in `rounds/2026-12-06-round9/`, default tab on https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg. It passes every check including grown, and the control fails round 8.
-- Waiting on his look at D. Known weak spot: the top right burst sits tight behind the lead and the pink ruffle.
+## Where it stands (8 Dec)
+- Round 9 D (grown stems, grey) is the current version, default tab on https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg. It passes every check, now including stemshow, apart and leadsize, and the control fails round 8.
+- Fresh reviews still flag the lower right ruffle (reads as turned off its stem) and overlap at the top of the bouquet. Waiting on his look.
 - Round 8 history stays below in git; the parts list and his 6 Dec picks are in `rounds/2026-12-03-round8/list-picks-2026-12-06.md`.

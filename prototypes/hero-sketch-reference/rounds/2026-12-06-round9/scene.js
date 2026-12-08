@@ -116,14 +116,14 @@ function grown(type,size,root,g,name,kind,origin,look={},roll=0,col=COL.green){c
   stemFrom(pts,size>1.2?.09:.065,col,{kind:'bloom',name,origin,full:pts.map(p=>p.toArray())});
   put(F[type](size,look),tip.toArray(),dir.toArray(),roll,{name,kind,size,side:tip.x>-.3?'right':'left'});return pts}
 V_.d=function(){reseed(52);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
- const L=grown('ruffle',2.0,[1.42,-1.2,.05],{bow:.5,len:5.79,lx:-0.43,lz:0.56,droop:0.19,k:1.4},'ruffle bloom','big','spring',{pal:'violet'},.2);
- grown('ruffle',1.45,[1.68,-1.15,-.1],{len:5.51,lx:0.32,lz:0.42,droop:0.2,k:1.86},'ruffle bloom','big','spring',{pal:'pink'},-.3);
- grown('ruffle',1.25,[1.72,-1.0,.1],{len:1.84,lx:0.31,lz:0.31,droop:0.26,k:2.23},'ruffle bloom','big','spring',{pal:'peri'},.5);
- grown('starburst',.78,[1.55,-1.1,-.18],{len:6.9,lx:0.05,lz:0.34,droop:0.09,k:2.83},'burst','burst','spring',{col:'#ff9fc2'});
- grown('starburst',.62,[1.38,-1.0,.15],{len:3.65,lx:-0.07,lz:1.34,droop:0,k:1.02},'burst','burst','spring',{col:'#b3b3ff'});
- grown('starburst',.48,[1.6,-.9,.2],{len:1.85,lx:-0.72,lz:0.61,droop:0.02,k:1.16},'burst','burst','spring',{col:'#E1EC9B'});
- grown('veined',1.6,[-2.0,.45,-.15],{len:4,lx:-0.08,lz:0.5,droop:0.16,k:1.88},'cup bloom','big','pot',pink,.3);
- grown('veined',1.05,[-2.12,.45,-.05],{len:2.29,lx:-0.35,lz:0.3,droop:0.04,k:2.55},'cup bloom','big','pot',{base:'#3a0410',mid:'#b81f33',tip:'#f0606a',vein:'#5c0612',anther:'#ffd95a'},-.4);
+ const L=grown('ruffle',2.0,[1.42,-1.2,.05],{bow:0.5,len:6,lx:-0.55,lz:0.4,droop:0,k:2.01},'ruffle bloom','big','spring',{pal:'violet'},.2);
+ grown('ruffle',1.45,[1.68,-1.15,-.1],{bow:-0.35,len:5.7,lx:0.43,lz:0.38,droop:0.08,k:2.11},'ruffle bloom','big','spring',{pal:'pink'},-.3);
+ grown('ruffle',1.25,[1.72,-1.0,.1],{len:2.91,lx:0.09,lz:0.37,droop:0.24,k:2.7},'ruffle bloom','big','spring',{pal:'peri'},.5);
+ grown('starburst',.78,[1.55,-1.1,-.18],{len:6.78,lx:0.01,lz:0.64,droop:0,k:1.76},'burst','burst','spring',{col:'#ff9fc2'});
+ grown('starburst',.62,[1.38,-1.0,.15],{len:3.47,lx:-0.5,lz:0.79,droop:0.23,k:1},'burst','burst','spring',{col:'#b3b3ff'});
+ grown('starburst',.48,[1.6,-.9,.2],{len:2.13,lx:-0.97,lz:0.53,droop:0.02,k:1.06},'burst','burst','spring',{col:'#E1EC9B'});
+ grown('veined',1.35,[-2.0,.45,-.15],{len:4.42,lx:-0.23,lz:0.43,droop:0.01,k:2.02},'cup bloom','big','pot',pink,.3);
+ grown('veined',1.05,[-2.12,.45,-.05],{len:2.73,lx:-0.33,lz:0.27,droop:0.25,k:2.17},'cup bloom','big','pot',{base:'#3a0410',mid:'#b81f33',tip:'#f0606a',vein:'#5c0612',anther:'#ffd95a'},-.4);
  wrap(L,'#c244f4',2.5,.12,.2,.7,'wire round the lead stem')};
 V_[which]();
 
