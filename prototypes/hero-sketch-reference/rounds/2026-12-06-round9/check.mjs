@@ -40,6 +40,12 @@ const checks={
    const a=r*r*Math.acos((dd*dd+r*r-R*R)/(2*dd*r)),b=R*R*Math.acos((dd*dd+R*R-r*r)/(2*dd*R)),c=.5*Math.sqrt((-dd+r+R)*(dd+r-R)*(dd-r+R)*(dd+r+R));return a+b-c};
    D.forEach(d=>d.heads.forEach(h=>{let cov=0;d.heads.forEach(o=>{if(o===h||eyeD(o.pos)>=eyeD(h.pos))return;cov+=lens(h.sr,o.sr,Math.hypot(h.sx-o.sx,h.sy-o.sy))});
      need(cov/(Math.PI*h.sr*h.sr)<=.5,`${d.v} ${h.name} is ${Math.round(100*cov/(Math.PI*h.sr*h.sr))} percent hidden`)}))},
+ // grown, not aimed (7 Dec): a real stem rises before it leans. It gains more height than it travels sideways, and it reaches its head from below (last stretch within 55 deg of straight up), never from the side.
+ grown(){D.forEach(d=>d.stems.filter(s=>s.kind!=='puff').forEach((s,i)=>{const p=s.pts,a=p[0],b=p.at(-1),q=p.at(-6);const side=Math.hypot(b[0]-a[0],b[2]-a[2]),rise=b[1]-a[1];
+   need(rise>=side,`${d.v} ${s.name} ${i} reaches sideways (up ${rise.toFixed(1)}, across ${side.toFixed(1)})`);
+   const t=nrm(sub(b,q)),ang=deg(Math.acos(Math.max(-1,Math.min(1,t[1]))));need(ang<=55,`${d.v} ${s.name} ${i} meets its head from the side (${ang.toFixed(0)} deg off up)`);
+   let lean=0;for(let k=6;k<p.length;k+=3){const u=nrm(sub(p[k],p[k-6]));lean=Math.max(lean,deg(Math.acos(Math.max(-1,Math.min(1,u[1])))))}const h=d.heads.reduce((m,x)=>Math.hypot(...sub(x.pos,b))<Math.hypot(...sub(m.pos,b))?x:m,d.heads[0]);const fa=deg(Math.acos(Math.max(-1,Math.min(1,dot(nrm(h.face),t)))));const sp=s.scr,sq=sp.at(-6),se=sp.at(-1),hf=nrm(h.face),ta=deg(Math.atan2(dot(hf,rt),dot(hf,up))),sa=deg(Math.atan2(se[0]-sq[0],sq[1]-se[1]));let sd=Math.abs(ta-sa);sd=Math.min(sd,360-sd);need(sd<=35,`${d.v} ${h.name} ${i} turns ${sd.toFixed(0)} deg away from its stem on screen`);
+   need(lean<=60,`${d.v} ${s.name} ${i} runs sideways partway (${lean.toFixed(0)} deg off up)`)}))},
  // depth: heads overlap, and something sits behind
  depth(){D.forEach(d=>{const hs=d.heads.filter(h=>h.kind!=='puff'||h.size>.25);let ov=0,behind=0;
    for(let i=0;i<hs.length;i++)for(let j=i+1;j<hs.length;j++){const a=hs[i],b=hs[j];if(Math.hypot(a.sx-b.sx,a.sy-b.sy)<(a.sr+b.sr)*.85){ov++;const back=a.pos[2]<b.pos[2]?a:b,front=back===a?b:a;if(front.pos[2]-back.pos[2]>=.6)behind++}}
