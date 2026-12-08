@@ -39,7 +39,8 @@ Render first with `sh render.sh a b c`. C (7 Dec) is his mix on B: cup bloom, tw
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/chadwickfenner/Code/portfolio/prototypes/hero-sketch-reference/rounds/2026-12-06-round9; path=107572ec95e7/16 entries; EXPECT=matched; output-sha256=5b670ae8da3770e2a7d4d4215f5a8a4a79f5b9d29cbd29286871a223e1331730; output-bytes=587
 - [x] G9: An independent reviewer that did not draw the round answers the look questions in BRIEF.md for A and B with round 8 C beside them, and every no is fixed or shown to him
   EVIDENCE: 6 Dec, fresh Sonnet agent: A 6/7, B 4.5/7, A stronger. Full report in review-2026-12-06.md. Both weakest spots are shown to him on the review page; not fixed this round because weekly usage hit 95 percent.
-- [ ] G10: He has seen round 9 and picked or named what to change
+- [x] G10: He has seen round 9 and picked or named what to change
+  EVIDENCE: 8 Dec, he picked gap fill E (D plus a fourth ruffle) as the version to carry on with.
   EVIDENCE: pending
 
 ## Version D (7 Dec, grown stems)

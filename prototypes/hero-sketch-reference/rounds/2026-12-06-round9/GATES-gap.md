@@ -19,4 +19,5 @@ His ask: "the right flower set ... there's like a weird gap ... add one more flo
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/chadwickfenner/Code/portfolio/prototypes/hero-sketch-reference/rounds/2026-12-06-round9; path=107572ec95e7/16 entries; EXPECT=matched; output-sha256=e6b7e5088a2feeb68b18f240d6acea81d835d077c5209575552d5e9c0c082da7; output-bytes=27
 - [x] G5: The three options sit side by side on the review page, D's tab beside them, grey, published
   EVIDENCE: 8 Dec, review page version 15, tabs Gap fill E, F, G then Round 9 D; all grey.
-- [ ] G6: He has seen the three and picked one or named what to change
+- [x] G6: He has seen the three and picked one or named what to change
+  EVIDENCE: 8 Dec, his words: "its better if its just like another purple flower instead. just do that so gap fill E". Orchid, carnation and hellebore (H, K, L) are dropped.

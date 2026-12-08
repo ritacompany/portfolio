@@ -56,3 +56,9 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 - Round 9 D (grown stems, grey) is the current version, default tab on https://claude.ai/artifact/8dyqjCFLYaGXuUP5sHcnCg. It passes every check, now including stemshow, apart and leadsize, and the control fails round 8.
 - Fresh reviews still flag the lower right ruffle (reads as turned off its stem) and overlap at the top of the bouquet. Waiting on his look.
 - Round 8 history stays below in git; the parts list and his 6 Dec picks are in `rounds/2026-12-03-round8/list-picks-2026-12-06.md`.
+
+## Picked (8 Dec, later)
+- Gap fill E is the current hero: D plus a fourth ruffle in the hole in the right set. His words: "its better if its just like another purple flower instead. just do that so gap fill E".
+- The other types tried in that spot (cup bloom, orchid, carnation, hellebore) are dropped.
+- Next, his ask, not started: "try flipping the right section of flowers and seeing what it looks like". Build it as a new version from E: mirror the right set about the spring (root x about the spring, lx and bow negated, rolls negated), then run check.mjs and gapcheck.py and add a tab next to E on the review page.
+- Still grey. Color waits until he asks.
