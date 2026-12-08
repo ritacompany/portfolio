@@ -3,7 +3,7 @@
 OWNS: prototypes/hero-sketch-reference/rounds/2026-12-06-round9/
 
 Scope: his 6 Dec picks on round 8. One cup bloom, one ruffle bloom, one burst, a noodle puff and a pom puff; no braid and no plugs, stems go down into the spring; only in-between angles; drawn in grey. Two versions with different structures: A two sides lean in (C's layout), B one bouquet from the spring. A third would have been one of these reworded.
-Render first with `sh render.sh a b`.
+Render first with `sh render.sh a b c`. C (7 Dec) is his mix on B: cup bloom, two ruffle blooms, three bursts, the pom, no noodle.
 
 - [x] G1: Stems are grown curves: no ruler lines, no loops, no kinks, and one clearly curving stem per version
   CHECK: node check.mjs natural

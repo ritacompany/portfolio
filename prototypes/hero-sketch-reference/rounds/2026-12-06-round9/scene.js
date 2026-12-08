@@ -81,6 +81,17 @@ b(){reseed(21);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
  sPuff('pom',.3,[.12,-.95,.13],[2.25,2.1,1.05],{sag:.05,twist:.08});
  sPuff('noodle',.3,[-.1,-.9,-.14],[-.7,5.05,.9],{sag:.03,twist:-.2});
  wrap(c,'#c244f4',2.5,.12,.2,.7,'wire round the cup stem')}};
+
+/* C. Fuller bouquet (7 Dec): B's one bouquet with his new mix. Cup bloom leads, two ruffle blooms on the right, three bursts, the pom; no noodle. Flowers bigger. */
+V_.c=function(){reseed(47);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
+ const c=bloom('veined',2.0,[-.15,-1.25,.08],[.7,3.4,.6],[-.55,.35,.75],.25,'cup bloom','big',{sag:.05,s0:.4,twist:.12},pink);
+ bloom('iris',1.5,[.16,-1.15,-.1],[2.75,4.55,-.7],[.55,.45,.7],-.3,'ruffle bloom','big',{sag:.04,twist:-.06});
+ bloom('iris',1.3,[.18,-1.0,.08],[3.0,2.15,.3],[.5,.2,.75],.6,'ruffle bloom','big',{sag:.2,s0:.28,s1:.42,twist:.32});
+ bloom('starburst',1.0,[-.02,-1.05,-.18],[-1.1,2.3,1.0],[-.7,.3,.6],0,'burst','burst',{sag:.18,s0:.55,s1:.3,twist:-.1});
+ bloom('starburst',.9,[-.18,-.95,-.05],[-.6,4.85,-.4],[-.45,.5,.7],.4,'burst','burst',{sag:.06,s0:.45,twist:-.15});
+ bloom('starburst',.8,[.05,-1.1,.17],[1.45,5.7,-.95],[.25,.6,.75],.2,'burst','burst',{sag:.04,s0:.4,s1:.4,twist:.32});
+ sPuff('pom',.3,[.1,-.9,-.15],[2.0,1.55,1.15],{sag:.05,twist:.1});
+ wrap(c,'#c244f4',2.5,.12,.2,.7,'wire round the cup stem')};
 V_[which]();
 
 /* ink pass, unchanged from 27 Nov: colour, then edges from depth and facing */

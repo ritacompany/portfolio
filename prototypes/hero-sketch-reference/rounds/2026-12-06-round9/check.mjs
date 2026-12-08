@@ -1,7 +1,7 @@
 // Look checks for hero round 9. Usage: node check.mjs <natural|variety|angles|spring|depth|frame|lead|rules|all> [statsPrefix] [versions]
 // statsPrefix defaults to "stats-" and versions to "ab"; control.mjs points it at round 8.
 import fs from 'node:fs';
-const mode=process.argv[2]||'all',pre=process.argv[3]||'stats-',vs=(process.argv[4]||'ab').split('');
+const mode=process.argv[2]||'all',pre=process.argv[3]||'stats-',vs=(process.argv[4]||'abc').split('');
 const W=1200,H=1600;
 // same camera as scene.js: position (-3.6,1.5,26), lookAt (.1,-.05,0), fov 28, aspect 3:4
 const eye=[-3.6,1.5,26],tgt=[.1,-.05,0];const sub=(a,b)=>a.map((x,i)=>x-b[i]),dot=(a,b)=>a.reduce((s,x,i)=>s+x*b[i],0),nrm=a=>{const l=Math.hypot(...a);return a.map(x=>x/l)},cross=(a,b)=>[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];
@@ -50,8 +50,8 @@ const checks={
  lead(){D.forEach(d=>{const s=d.heads.filter(h=>h.kind!=='puff'&&h.kind!=='burst').map(h=>h.size).sort((a,b)=>b-a);need(s.length>=2&&s[0]>=1.2*s[1],`${d.v} no clear lead (${s.slice(0,2).map(x=>x.toFixed(2))})`)})},
  // his standing rules: one of each picked shape and nothing else, grey, settled parts unchanged
  rules(){const kit=fs.readFileSync('kit.js','utf8'),old=fs.readFileSync('../2026-11-27-cartoon/kit.js','utf8');need(kit===old,'kit.js changed: settled parts must stay as 27 Nov');
-   const want=['cup bloom','ruffle bloom','burst','noodle puff','pom puff'];
-   D.forEach(d=>{const names=d.heads.map(h=>h.name).sort();need(JSON.stringify(names)===JSON.stringify([...want].sort()),`${d.v} heads are ${names.join(', ')}`);
+   const W={a:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],b:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],c:['cup bloom','ruffle bloom','ruffle bloom','burst','burst','burst','pom puff']};
+   D.forEach(d=>{const want=W[d.v]||W.a;const names=d.heads.map(h=>h.name).sort();need(JSON.stringify(names)===JSON.stringify([...want].sort()),`${d.v} heads are ${names.join(', ')}`);
      d.items.forEach(n=>need(!/coral|metal|tiny|wavy|leaf|braid|plug|veined|iris|purple/i.test(n),`${d.v} has ${n}`));
      need(d.grey===true,`${d.v} not drawn in grey`);need(d.photoTextures===0,`${d.v} has photo textures`)})}};
 const run=mode==='all'?Object.keys(checks):[mode];run.forEach(m=>checks[m]());
