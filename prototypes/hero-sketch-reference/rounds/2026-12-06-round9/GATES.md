@@ -41,3 +41,15 @@ Render first with `sh render.sh a b c`. C (7 Dec) is his mix on B: cup bloom, tw
   EVIDENCE: 6 Dec, fresh Sonnet agent: A 6/7, B 4.5/7, A stronger. Full report in review-2026-12-06.md. Both weakest spots are shown to him on the review page; not fixed this round because weekly usage hit 95 percent.
 - [ ] G10: He has seen round 9 and picked or named what to change
   EVIDENCE: pending
+
+## Version D (7 Dec, grown stems)
+- [x] G11: D passes every check, grown included: stems rise into their heads, no head turned off its stem, nothing sideways or twisted
+  CHECK: node check.mjs all stats- d
+  EXPECT: ALL_OK
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/chadwickfenner/Code/portfolio/prototypes/hero-sketch-reference/rounds/2026-12-06-round9; path=107572ec95e7/16 entries; EXPECT=matched; output-sha256=640ca09bddf358cafa2ec750a110456130a4427b1630b7806846215b4c001c28; output-bytes=7
+- [x] G12: The grown check still fails the old aimed stems of C
+  CHECK: node check.mjs grown stats- c || echo GROWN_FAILS_C
+  EXPECT: GROWN_FAILS_C
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/Users/chadwickfenner/Code/portfolio/prototypes/hero-sketch-reference/rounds/2026-12-06-round9; path=107572ec95e7/16 entries; EXPECT=matched; output-sha256=ad93bcb9c756579a8cfd8eebb2d6a93d0bf26eba83f5d9c175e8ef77a9107638; output-bytes=358
+- [ ] G13: An independent reviewer that did not draw D checks it against his six confirmed points (7 Dec) and every no is fixed or shown to him
+  EVIDENCE: review run, two noes (points 4 and 5) in review-2026-12-07-d.md; shown to him 7 Dec, not yet fixed (usage stop at 93 percent of the 5 hour limit)
