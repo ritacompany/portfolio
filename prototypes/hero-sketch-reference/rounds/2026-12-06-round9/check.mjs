@@ -50,7 +50,7 @@ const checks={
  lead(){D.forEach(d=>{const s=d.heads.filter(h=>h.kind!=='puff'&&h.kind!=='burst').map(h=>h.size).sort((a,b)=>b-a);need(s.length>=2&&s[0]>=1.2*s[1],`${d.v} no clear lead (${s.slice(0,2).map(x=>x.toFixed(2))})`)})},
  // his standing rules: one of each picked shape and nothing else, grey, settled parts unchanged
  rules(){const kit=fs.readFileSync('kit.js','utf8'),old=fs.readFileSync('../2026-11-27-cartoon/kit.js','utf8');need(kit===old,'kit.js changed: settled parts must stay as 27 Nov');
-   const W={a:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],b:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],c:['cup bloom','ruffle bloom','ruffle bloom','burst','burst','burst','pom puff']};
+   const W={a:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],b:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],c:['cup bloom','ruffle bloom','ruffle bloom','burst','burst','burst','burst']};
    D.forEach(d=>{const want=W[d.v]||W.a;const names=d.heads.map(h=>h.name).sort();need(JSON.stringify(names)===JSON.stringify([...want].sort()),`${d.v} heads are ${names.join(', ')}`);
      d.items.forEach(n=>need(!/coral|metal|tiny|wavy|leaf|braid|plug|veined|iris|purple/i.test(n),`${d.v} has ${n}`));
      need(d.grey===true,`${d.v} not drawn in grey`);need(d.photoTextures===0,`${d.v} has photo textures`)})}};
