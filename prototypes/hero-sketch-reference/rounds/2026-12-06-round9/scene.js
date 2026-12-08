@@ -115,16 +115,21 @@ function grow(root,{len,lx,lz,droop=.1,k=1,bow=0,seg=48}){let p=V(...root);const
 function grown(type,size,root,g,name,kind,origin,look={},roll=0,col=COL.green){const {pts,tip,dir}=grow(root,g);
   stemFrom(pts,size>1.2?.09:.065,col,{kind:'bloom',name,origin,full:pts.map(p=>p.toArray())});
   put(F[type](size,look),tip.toArray(),dir.toArray(),roll,{name,kind,size,side:tip.x>-.3?'right':'left'});return pts}
-V_.d=function(){reseed(52);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
+function dBase(o={}){reseed(52);guts(S,COL.violet,['#ff7a45',COL.violet,COL.green,COL.pink]);
  const L=grown('ruffle',2.0,[1.42,-1.2,.05],{bow:0.5,len:6,lx:-0.55,lz:0.4,droop:0,k:2.01},'ruffle bloom','big','spring',{pal:'violet'},.2);
  grown('ruffle',1.45,[1.68,-1.15,-.1],{bow:-0.35,len:5.7,lx:0.43,lz:0.38,droop:0.08,k:2.11},'ruffle bloom','big','spring',{pal:'pink'},-.3);
  grown('ruffle',1.25,[1.72,-1.0,.1],{len:2.91,lx:0.09,lz:0.37,droop:0.24,k:2.7},'ruffle bloom','big','spring',{pal:'peri'},.5);
- grown('starburst',.78,[1.55,-1.1,-.18],{len:6.78,lx:0.01,lz:0.64,droop:0,k:1.76},'burst','burst','spring',{col:'#ff9fc2'});
+ if(!o.noTall)grown('starburst',.78,[1.55,-1.1,-.18],{len:6.78,lx:0.01,lz:0.64,droop:0,k:1.76},'burst','burst','spring',{col:'#ff9fc2'});
  grown('starburst',.62,[1.38,-1.0,.15],{len:3.47,lx:-0.5,lz:0.79,droop:0.23,k:1},'burst','burst','spring',{col:'#b3b3ff'});
  grown('starburst',.48,[1.6,-.9,.2],{len:2.13,lx:-0.97,lz:0.53,droop:0.02,k:1.06},'burst','burst','spring',{col:'#E1EC9B'});
  grown('veined',1.35,[-2.0,.45,-.15],{len:4.42,lx:-0.23,lz:0.43,droop:0.01,k:2.02},'cup bloom','big','pot',pink,.3);
  grown('veined',1.05,[-2.12,.45,-.05],{len:2.73,lx:-0.33,lz:0.27,droop:0.25,k:2.17},'cup bloom','big','pot',{base:'#3a0410',mid:'#b81f33',tip:'#f0606a',vein:'#5c0612',anther:'#ffd95a'},-.4);
- wrap(L,'#c244f4',2.5,.12,.2,.7,'wire round the lead stem')};
+ wrap(L,'#c244f4',2.5,.12,.2,.7,'wire round the lead stem')}
+V_.d=()=>dBase();
+// 8 Dec: three ways to fill the hole in D's right set, each D plus one flower (params from tune-d.mjs EXTRA)
+V_.e=function(){dBase();grown('ruffle',1.15,[1.62,-1.05,-.05],{len:4.51,lx:-0.17,lz:0.49,droop:0.32,k:1.36,bow:0.57},'ruffle bloom','big','spring',{pal:'peri'},.9)};
+V_.f=function(){dBase({noTall:true});grown('starburst',.78,[1.55,-1.1,-.18],{len:6.93,lx:0.02,lz:0.61,droop:0.07,k:1.67,bow:-0.15},'burst','burst','spring',{col:'#ff9fc2'});grown('starburst',1.1,[1.62,-1.05,-.05],{len:4.51,lx:-0.16,lz:0.43,droop:0.19,k:1.65,bow:0.59},'burst','burst','spring',{col:'#b3b3ff'})};
+V_.g=function(){dBase();grown('veined',1.0,[1.62,-1.05,-.05],{len:4.73,lx:-0.16,lz:0.47,droop:0.24,k:1.67,bow:0.53},'cup bloom','big','spring',pink,-.6)};
 V_[which]();
 
 /* ink pass, unchanged from 27 Nov: colour, then edges from depth and facing */

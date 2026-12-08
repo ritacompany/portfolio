@@ -66,7 +66,10 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 <header>
   <h1>Hero</h1>
   <nav role="tablist" aria-label="Versions">
-    <button role="tab" data-t="r9d" aria-selected="true">Round 9 D. Grown stems</button>
+    <button role="tab" data-t="r9e" aria-selected="true">Gap fill E. Ruffle</button>
+    <button role="tab" data-t="r9f" aria-selected="false">Gap fill F. Burst</button>
+    <button role="tab" data-t="r9g" aria-selected="false">Gap fill G. Cup bloom</button>
+    <button role="tab" data-t="r9d" aria-selected="false">Round 9 D. Grown stems</button>
     <button role="tab" data-t="r9cc" aria-selected="false">Round 9 C in color</button>
     <button role="tab" data-t="r9c" aria-selected="false">Round 9 C in grey</button>
     <button role="tab" data-t="r9a" aria-selected="false">Round 9 A. Two sides</button>
@@ -116,6 +119,15 @@ textarea:focus-visible,button:focus-visible{outline:2px solid var(--fg);outline-
 </div>
 <script>
 const T={
+ r9e:{img:'img/r9-e.jpg',alt:'Gap fill E: D with a fourth ruffle bloom on its own stem filling the open space in the middle of the right set',
+  h:'Gap fill E. A fourth ruffle',p:'D with one more ruffle bloom in the hole you circled. It sits above the lower ruffle, smaller than the lead, on its own stem from the spring.',
+  li:['Fills the hole fully. The biggest gap left is under half of what D had.','Four ruffles on the right makes that side the heaviest of the three options.','Everything else is D unchanged.'],r:null},
+ r9f:{img:'img/r9-f.jpg',alt:'Gap fill F: D with a large burst on a tall stem in the middle of the right set',
+  h:'Gap fill F. A big burst',p:'D with a large burst in the hole. The tall burst at the top moves a little left to make room.',
+  li:['Lightest of the three: the burst is see-through, so the stems still read behind it.','A smaller hole stays above it, under the tall burst, and it sits close to the small burst on the left. The checks flag both.','Everything else is D unchanged.'],r:null},
+ r9g:{img:'img/r9-g.jpg',alt:'Gap fill G: D with a veined cup bloom in the middle of the right set, facing the viewer',
+  h:'Gap fill G. A cup bloom',p:'D with a veined cup bloom in the hole, the same type as the left pipe, so the two sides talk to each other.',
+  li:['Fills the hole and brings a cup bloom to the right side for the first time.','It faces you more openly than the ruffles, so it pulls the eye a little toward the middle.','Everything else is D unchanged.'],r:null},
  r9d:{img:'img/r9-d.jpg',alt:'Round 9 version D in grey: two veined blooms grow from the pot on the left pipe, a big veined ruffle bloom leads on the right with two more ruffle blooms and three bursts, every stem rising into its flower',
   h:'Round 9 D. Grown stems',p:'Every stem grows first now, and its flower sits on the tip facing the way the stem points. The left pipe grows two veined blooms from the pot. The ruffle blooms stay on the right, and the veined lead is the biggest flower.',
   li:['Each stem shows from the rim up and curves into its flower, so nothing looks stuck on the vase.','The lead is clearly the biggest. The lower ruffle sits upright on its own stem, and the bursts spread out.','Still grey. Color waits until you ask for it.'],r:null},
@@ -168,7 +180,7 @@ const P=[
 const FAM=[['green','Green','#489E54','#215129'],['peri','Periwinkle','#9090F0','#2D1782'],['pink','Pink and red','#E58598','#C12F33'],['yellow','Pale yellow and olive','#E1EC9B','#88982F'],['violet','Violet','#C244F4','#54176D']];
 document.getElementById('groups').innerHTML=P.map(([g,items])=>`<h3>${g}</h3><div class="parts">${items.map(([id,n,d,fixed,wide])=>`<article class="part${wide?' wide':''}" data-id="${id}"><img src="img/${id}.jpg" alt="${n}, cut out of the round 8 drawing"><div class="b"><h4>${n}</h4><p>${d}</p>${fixed?'<div class="fixed">Out</div>':`<div class="choices"><button class="btn" data-p="${id}" data-x="in" aria-pressed="false">In</button><button class="btn" data-p="${id}" data-x="out" aria-pressed="false">Out</button></div><textarea data-pn="${id}" aria-label="Note on ${n}" placeholder="Color, size, how many"></textarea>`}</div></article>`).join('')}</div>`).join('');
 document.getElementById('fam').innerHTML=FAM.map(([id,n,a,b])=>`<button class="btn chip" data-f="${id}" aria-pressed="false"><span class="sw" style="background:${a}"></span><span class="sw" style="background:${b}"></span>${n}</button>`).join('');
-const order=['r9d','r9cc','r9c','r9a','r9b','list','a','b','c','before'];let cur='r9d';
+const order=['r9e','r9f','r9g','r9d','r9cc','r9c','r9a','r9b','list','a','b','c','before'];let cur='r9e';
 const state={},dirty=new Set(),timers={};let db=null;
 const get=id=>state[id]||(state[id]={v:'',note:''});
 const say=t=>document.getElementById('status').textContent=t;
@@ -201,7 +213,7 @@ addEventListener('keydown',e=>{if(e.target.tagName==='TEXTAREA')return;const i=o
 const side=document.getElementById('side'),tog=document.getElementById('tog');
 tog.onclick=()=>{const c=side.classList.toggle('closed');tog.textContent=c?'Notes':'Hide notes';tog.setAttribute('aria-expanded',String(!c))};
 document.getElementById('grip').onpointerdown=e=>{e.preventDefault();const mv=ev=>side.style.setProperty('--w',Math.max(260,Math.min(innerWidth*.6,innerWidth-ev.clientX))+'px');const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up)};addEventListener('pointermove',mv);addEventListener('pointerup',up)};
-show('r9d');
+show('r9e');
 (async()=>{try{db=window.claude?await window.claude.use('db'):null}catch(e){db=null}
  if(!db){say('Not saving in this view');return}
  db.collection('r8').onSnapshot(q=>{q.docs.forEach(d=>{if(!dirty.has(d.id))state[d.id]={v:'',note:'',...d.data()}});paint();if(!dirty.size)say('Saved')},()=>say("Couldn't load saved notes. Reload to try again."))})();

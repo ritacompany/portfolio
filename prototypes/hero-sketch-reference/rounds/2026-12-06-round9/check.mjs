@@ -53,6 +53,12 @@ const checks={
  // the lead is clearly the biggest (8 Dec): every other head is at most 1/1.2 of the lead's radius on screen. Bursts do not bunch: two bursts sit at least 1.1 times their radii apart.
  leadsize(){D.forEach(d=>{const L=d.heads.reduce((m,h)=>h.sr>m.sr?h:m);d.heads.forEach((h,i)=>{if(h!==L)need(h.sr<=L.sr/1.2,`${d.v} ${h.name} ${i} is nearly as big as the lead`)});
   const B=d.heads.filter(h=>h.kind==='burst');B.forEach((a,i)=>B.slice(i+1).forEach(b=>need(Math.hypot(a.sx-b.sx,a.sy-b.sy)>=(a.sr+b.sr)*1.1,`${d.v} bursts bunch together`)))})},
+ // no hole in the bouquet (8 Dec, his red circle): inside the outline of the right side heads, the biggest empty circle (outside every head at 90 percent of its radius) is under 80 px across its radius.
+ gap(){D.forEach(d=>{const R=d.heads.filter(h=>h.side==='right'||h.sx>600);if(R.length<3)return;const P=R.map(h=>[h.sx,h.sy]);
+  const hull=(()=>{const p=[...P].sort((a,b)=>a[0]-b[0]||a[1]-b[1]);const cr=(o,a,b)=>(a[0]-o[0])*(b[1]-o[1])-(a[1]-o[1])*(b[0]-o[0]);const lo=[],up=[];for(const q of p){while(lo.length>1&&cr(lo.at(-2),lo.at(-1),q)<=0)lo.pop();lo.push(q)}for(const q of [...p].reverse()){while(up.length>1&&cr(up.at(-2),up.at(-1),q)<=0)up.pop();up.push(q)}return lo.slice(0,-1).concat(up.slice(0,-1))})();
+  const inside=q=>{let s=0;for(let i=0;i<hull.length;i++){const a=hull[i],b=hull[(i+1)%hull.length];const c=(b[0]-a[0])*(q[1]-a[1])-(b[1]-a[1])*(q[0]-a[0]);if(c!==0){if(s===0)s=Math.sign(c);else if(Math.sign(c)!==s)return false}}return true};
+  let best=0,at=null;for(let x=0;x<1200;x+=6)for(let y=0;y<1600;y+=6){if(!inside([x,y]))continue;const r=Math.min(...d.heads.map(h=>Math.hypot(x-h.sx,y-h.sy)-h.sr*.9));if(r>best){best=r;at=[x,y]}}
+  need(best<80,`${d.v} hole in the bouquet ${best.toFixed(0)} px at ${at&&at.join(',')}`);note.push(`${d.v} gap ${best.toFixed(0)}`)})},
  grown(){D.forEach(d=>d.stems.filter(s=>s.kind!=='puff').forEach((s,i)=>{const p=s.pts,a=p[0],b=p.at(-1),q=p.at(-6);const side=Math.hypot(b[0]-a[0],b[2]-a[2]),rise=b[1]-a[1];
    need(rise>=side,`${d.v} ${s.name} ${i} reaches sideways (up ${rise.toFixed(1)}, across ${side.toFixed(1)})`);
    const t=nrm(sub(b,q)),ang=deg(Math.acos(Math.max(-1,Math.min(1,t[1]))));need(ang<=55,`${d.v} ${s.name} ${i} meets its head from the side (${ang.toFixed(0)} deg off up)`);
@@ -68,7 +74,7 @@ const checks={
  lead(){D.forEach(d=>{const s=d.heads.filter(h=>h.kind!=='puff'&&h.kind!=='burst').map(h=>h.size).sort((a,b)=>b-a);need(s.length>=2&&s[0]>=1.2*s[1],`${d.v} no clear lead (${s.slice(0,2).map(x=>x.toFixed(2))})`)})},
  // his standing rules: one of each picked shape and nothing else, grey, settled parts unchanged
  rules(){const kit=fs.readFileSync('kit.js','utf8'),old=fs.readFileSync('../2026-11-27-cartoon/kit.js','utf8');need(kit===old,'kit.js changed: settled parts must stay as 27 Nov');
-   const W={a:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],b:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],c:['ruffle bloom','ruffle bloom','ruffle bloom','burst','burst','burst','burst','burst'],d:['ruffle bloom','ruffle bloom','ruffle bloom','burst','burst','burst','cup bloom','cup bloom']};
+   const W={a:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],b:['cup bloom','ruffle bloom','burst','noodle puff','pom puff'],c:['ruffle bloom','ruffle bloom','ruffle bloom','burst','burst','burst','burst','burst'],d:['ruffle bloom','ruffle bloom','ruffle bloom','burst','burst','burst','cup bloom','cup bloom'],e:['ruffle bloom','ruffle bloom','ruffle bloom','burst','burst','burst','cup bloom','cup bloom','ruffle bloom'],f:['ruffle bloom','ruffle bloom','ruffle bloom','burst','burst','cup bloom','cup bloom','burst','burst'],g:['ruffle bloom','ruffle bloom','ruffle bloom','burst','burst','burst','cup bloom','cup bloom','cup bloom']};
    D.forEach(d=>{const want=W[d.v]||W.a;const names=d.heads.map(h=>h.name).sort();need(JSON.stringify(names)===JSON.stringify([...want].sort()),`${d.v} heads are ${names.join(', ')}`);
      d.items.forEach(n=>need(!/coral|metal|tiny|wavy|leaf|braid|plug|veined|iris|purple/i.test(n),`${d.v} has ${n}`));
      need(d.grey===true,`${d.v} not drawn in grey`);need(d.photoTextures===0,`${d.v} has photo textures`)})}};
