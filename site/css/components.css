@@ -550,6 +550,18 @@ html.has-site-cursor :is(input:not([type="button"], [type="submit"], [type="chec
   --cur-drop: 0 12px 24px rgb(0 0 0 / 0.2);
 }
 .site-cursor.is-shown { opacity: 1; }
+/* His note, 3 Dec: the cursor stays on screen through a page change. It is its own layer in the page fade
+   (page-transition.css), so it is not faded out with the old page, and nothing in the fade shows the
+   system arrow. site-cursor.js redraws it on the new page at the same spot. */
+.site-cursor { view-transition-name: site-cursor; }
+::view-transition-group(site-cursor) { animation-duration: 0s; z-index: 2147483000; }
+/* The new page's cursor replaces the old one at once; if the new page has not drawn it yet, the old one
+   (the white Learn more, say) holds for the whole fade instead of fading out. */
+::view-transition-old(site-cursor) { display: none; }
+::view-transition-old(site-cursor):only-child { display: block; animation: none; }
+::view-transition-new(site-cursor) { animation: none; }
+@media (hover: hover) and (pointer: fine) { html:active-view-transition, html:active-view-transition * { cursor: none !important; } }
+::view-transition { cursor: none; }
 .site-cursor[data-state="hidden"] { opacity: 0; }
 
 /* One shape, out of the page flow so its size changes move nothing else. Every size change runs on the

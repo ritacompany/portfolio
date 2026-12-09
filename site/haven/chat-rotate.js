@@ -1,5 +1,5 @@
 // Chat section phone: travels down the page to the paragraph while it turns from the Figma frame 1 tilt
-// to face the reader, then holds beside it. Rules: .claude/motion-rules.md. Every frame is a pure function of scroll position.
+// to face the reader, then lands beside it and carries on up the page with it. Rules: .claude/motion-rules.md. Every frame is a pure function of scroll position.
 //
 // Frame 1 (Figma 4262:4971) and frame 2 (4268:8819) are the two ends. The tilt is the Mokker camera
 // recovered from the frame 1 render (fov 45.2, phone 459 mm away, 30 degrees off face on). The phone is
@@ -18,7 +18,7 @@ const CHIP = [415.22, 396.34];                       // chip top above the phone
 const R1 = [[0.87704, -0.3656, -0.31166], [-0.25304, 0.1999, -0.94658], [0.40837, 0.90905, 0.08281]];
 const DIST = 458.9;                                  // mm, camera to phone, as Mokker
 const ease = cubicBezier(0.37, 0, 0.63, 1);          // gentle sine in out for scrubs
-const HOLD = 1.0;                                    // screens of scroll the met pair stays put
+const HOLD = 0;                                      // screens of scroll the met pair stays put: none, so scrolling always moves it (his note, 2 Dec, A20)
 
 const SH = 2.0, W = 77.6 - SH, L = 160.9 - SH, D = 8.25, RC = 13.5, B = 1.4, DD = 0.4;
 const LOOK = { bc: 0x6a4fc0, br: 0.26, ei: 0.9, kv: 0.9, ks: 7, ko: 3.2, kf: 0.05, cc: 1.0, nw: 1, bz: 6.5, bb: 0x8a5cff, be: 1.6 };
@@ -159,9 +159,10 @@ export async function mountChatPhone(section) {
     if (u === last) return;
     last = u;
     const k = ease(u);                                    // turn and slide: sine in out
-    // Travel down the page: leaves at page speed and arrives at rest on screen exactly as the hold starts,
-    // so the phone lands without overshooting. Cubic with slope 0 at the start and c at the end.
-    const c = Lo.drop ? (Lo.sMeet - Lo.sGo) / Lo.drop : 1, fall = (3 - c) * u * u + (c - 2) * u * u * u;
+    // Travel down the page: leaves at page speed and settles into the page beside the paragraph, so with no hold
+    // the pair then carries on up the screen together with no jolt. Cubic with slope 0 at the start and c at the
+    // end: c 0 lands it in the page; with a hold, c lands it at rest on screen as the hold starts.
+    const c = Lo.drop && Lo.hold ? (Lo.sMeet - Lo.sGo) / Lo.drop : 0, fall = (3 - c) * u * u + (c - 2) * u * u * u;
     const cx = lerp(Lo.x1, Lo.x2, k), cy = Lo.y1 + fall * Lo.drop;
     const ppm = lerp(Lo.ppm1, Lo.ppm2, k), turn = k;
     holder.style.transform = `translate(${cx - Lo.box / 2}px, ${cy - Lo.box / 2}px)`;

@@ -95,7 +95,7 @@ main { --g: calc(min(100cqw, 1920px) / 1440); --m: calc(40 * var(--g)); }
 
 /* ---------- Pills and insight tooltips ---------- */
 .pills { display: flex; flex-wrap: wrap; gap: 14px; }
-.pill { height: 40px; padding: 0 20px; border: 1px solid var(--n550); border-radius: 48px; display: inline-flex; align-items: center; font-size: 12px; line-height: 1.4; letter-spacing: 0.08em; font-weight: 400; text-transform: uppercase; color: var(--n100); white-space: nowrap; }
+.pill { height: 40px; padding: 0 20px; border: 1px solid var(--n550); border-radius: 48px; display: inline-flex; align-items: center; font-size: 12px; line-height: 1.4; letter-spacing: 0.08em; font-weight: 400; text-transform: uppercase; color: var(--n300); white-space: nowrap; } /* rests a shade darker so hover reads lighter (A21, 2 Dec) */
 
 /* ---------- Hero, 3558:22720 ---------- */
 .hero { position: relative; padding: 131px var(--m) 184px; border-bottom: 1px solid var(--neutral-700); }
@@ -195,7 +195,7 @@ main { --g: calc(min(100cqw, 1920px) / 1440); --m: calc(40 * var(--g)); }
 .ticker { height: 38px; overflow: hidden; display: flex; align-items: center; }
 .ticker__track { display: flex; width: max-content; }
 .ticker__set { display: flex; align-items: center; gap: 12px; padding-right: 12px; font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--n200); /* Label/12 C, his 6 Dec type audit */ white-space: nowrap; text-box: trim-both cap alphabetic; }
-/* Arrows green (#71F949, his frame) and centred between the labels, 12 each side, across the loop seam too (his board note, 29 Nov). */
+/* Arrows back to their grey #36363C (his note, 2 Dec, A16), centred between the labels, 12 each side, across the loop seam too (his board note, 29 Nov). */
 .ticker__set i { width: 15.68px; height: 15.84px; flex: none; background: url("assets/ticker-arrow.svg") center / contain no-repeat; }
 .cards-testing { display: flex; gap: calc(28 * var(--g)); padding: 48px var(--m) 50px; }
 .tcard { flex: 1; display: flex; flex-direction: column; gap: 20px; }
@@ -219,7 +219,7 @@ main { --g: calc(min(100cqw, 1920px) / 1440); --m: calc(40 * var(--g)); }
 /* ---------- The Confidante program, 3515:11603 ---------- */
 .program { padding: 64px 0 173px var(--m); }
 .program__text { width: calc(646 * var(--g)); display: flex; flex-direction: column; gap: 39px; }
-.program__row { margin-top: 281px; display: flex; justify-content: flex-end; gap: calc(87 * var(--g)); }
+.program__row { margin-top: 241px; /* 40 px cut, his note 2 Dec (A17) */ display: flex; justify-content: flex-end; gap: calc(87 * var(--g)); }
 .program__intro { width: 266px; flex: none; letter-spacing: -0.02em; color: var(--n200); } /* 3515:11639 */
 .program__media { width: calc(893 * var(--g)); aspect-ratio: 893 / 459; background: var(--program-plate); flex: none; container-type: inline-size; }
 .program__texture { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill; }

@@ -210,25 +210,13 @@
     // Each column triggers from its label, so the tallest pillar reads first as the section scrolls in
     cols.forEach(function (c) { colIO.observe(c.querySelector(".qcol__label")); });
 
-    // Phone: once in view it holds its place on screen, centered, until its bottom is 100px above the
-    // section's bottom rule, then it travels on with the page.
-    var shown = false, section = stage.closest("section"), STOP = 100;
+    // Phone: sits in its place among the pillars and moves exactly with the page (his note, 2 Dec, A18 and A19).
+    // The earlier hold on screen, then an exit at 1.9 times page speed, read as sinking and then rising too fast.
+    // It only fades in once, as the stage enters.
+    var shown = false;
     G.ticker.add(function () {
-      var r = stage.getBoundingClientRect(), vh = innerHeight;
-      if (r.bottom < -600 || r.top > vh + 400) return;
-      if (!shown && r.top < vh * 0.85) { shown = true; phone.style.opacity = "1"; phone.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900 }); }
-      var y0 = phone.offsetTop, h = phone.offsetHeight;
-      var pin = Math.max(72, (vh - h) / 2);
-      var natural = r.top + y0;
-      var maxO = section.getBoundingClientRect().bottom - STOP - (r.top + y0 + h);
-      var raw = pin - natural, K = 90, o;
-      // Soft release: the pin hands over to the page over 180px instead of snapping from still to moving
-      if (raw <= maxO - K) o = raw; else if (raw >= maxO + K) o = maxO; else o = raw - Math.pow(raw - (maxO - K), 2) / (4 * K);
-      o = Math.max(0, o);
-      // Exit: once released, the phone rises faster than the page and clears the screen quickly,
-      // so the next section arrives on its own
-      var past = Math.max(0, raw - maxO);
-      phone.style.transform = "translate3d(0," + (o - past * 0.9).toFixed(1) + "px,0)";
+      if (shown) return;
+      if (stage.getBoundingClientRect().top < innerHeight * 0.85) { shown = true; phone.style.opacity = "1"; phone.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 900 }); }
     });
   })();
 
