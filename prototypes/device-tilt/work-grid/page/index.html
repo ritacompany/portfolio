@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <title>Work grid with 3D devices</title>
+  <meta name="claude:search" content="Tuner for the work grid version C with the live 3D laptop and phone: size, pose, hover and light, light and dark, desktop tablet and phone previews">
+  <link rel="stylesheet" href="css/tuner.css">
+  <script>
+    // Saved panel width and open or hidden state from localStorage, applied before the first paint so the
+    // preview does not jump when the tuner script loads (taste: layout-shift).
+    try {
+      const s = JSON.parse(localStorage.getItem('wg3d-tuner-v1') || '{}'), h = document.documentElement;
+      if (s.panelW) h.style.setProperty('--panel-w', Math.round(s.panelW) + 'px');
+      if (s.collapsed === true || (s.collapsed === undefined && innerWidth <= 760)) h.classList.add('tu-shut');
+    } catch {}
+  </script>
+</head>
+<body>
+  <div class="tu" id="tu">
+    <header class="tu-bar">
+      <h1 class="tu-bar__title">Work grid with 3D devices</h1>
+      <div class="tu-seg" role="radiogroup" aria-label="Version">
+        <button type="button" role="radio" data-set="theme" data-value="light">Light</button>
+        <button type="button" role="radio" data-set="theme" data-value="dark">Dark</button>
+      </div>
+      <div class="tu-seg" role="radiogroup" aria-label="Preview width">
+        <button type="button" role="radio" data-view="1440">Desktop</button>
+        <button type="button" role="radio" data-view="1000">Tablet</button>
+        <button type="button" role="radio" data-view="390">Phone</button>
+      </div>
+      <span class="tu-bar__fill"></span>
+      <button type="button" class="tu-btn" id="copy">Copy values</button>
+      <button type="button" class="tu-btn tu-btn--icon" id="panel-toggle" aria-controls="panel" aria-expanded="true" aria-label="Hide controls" title="Hide controls">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" fill="none" stroke="currentColor"/><path d="M10 2.5v11" stroke="currentColor"/></svg>
+      </button>
+    </header>
+    <main class="tu-stage" id="stage" aria-label="Preview" data-scroll-ok>
+      <div class="tu-frame" id="frame-box"><iframe id="frame" src="grid.html" title="Work grid preview"></iframe></div>
+      <p class="tu-stage__note" id="scale-note"></p>
+    </main>
+    <aside class="tu-panel" id="panel" aria-label="Controls">
+      <div class="tu-panel__edge" id="edge" role="separator" aria-orientation="vertical" aria-label="Panel width" tabindex="0" title="Drag to resize, double click for the default width"></div>
+      <div class="tu-panel__scroll" id="controls" data-scroll-ok></div>
+    </aside>
+  </div>
+  <div class="tu-toast" id="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="js/tuner.js"></script>
+</body>
+</html>

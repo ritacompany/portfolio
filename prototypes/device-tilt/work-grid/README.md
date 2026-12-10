@@ -1,15 +1,24 @@
-# Devices in the work grid
+# Work grid with 3D devices: the tuner
 
-`devices-grid.js` puts the 3D laptop and phone into the Framework and Haven squares of the work grid,
-version C (PR 102, `site/dev/work-grid/c/`). The preview page is that version's own HTML and CSS with this
-script, the shared edit panel and the site cursor added. Model urls point at assets uploaded to the preview
-artifact; on localhost it reads `/dev3d/<kind>.glb`.
+The work grid, version C (PR 102, `site/dev/work-grid/c/`), with the live 3D laptop in the Framework card and the
+phone in the Haven card, inside a tuner built to the tool-defaults skill and the Swipe taste library's product UI
+defaults. Nothing under `site/` is changed.
 
-Light and dark tabs at the top switch between version C and its dark version. Sliders: size of both devices, laptop size, phone size, grey square on or off, the
-resting pose and the hover behaviour. The panel gets the system pointer back, since the site cursor hides it
-and draws its own under the panel. Nothing under `site/` is changed.
+- `page/index.html`, `page/css/tuner.css`, `page/js/tuner.js`: the tuner. Top bar: Light or Dark, Desktop,
+  Tablet or Phone preview width, Copy values, hide or show the controls. Right panel: drag its left edge to
+  resize (double click for the default width), groups fold open and shut. Sliders and number fields are
+  continuous; drag a number field sideways to scrub it, Shift for ten times finer.
+- `page/grid.html`: version C's own HTML and CSS with `page/js/devices-grid.js` and the site cursor. It runs in
+  the tuner's preview frame at a real width, scaled down to fit when the stage is narrower.
+- `page/js/defaults.js`: the starting values, shared by both.
+- Everything saves on its own in localStorage (`wg3d-tuner-v1`).
 
-Placement (his ask, 10 Dec): each device stands where the grey square is. Its bottom sits on the square's
-bottom edge, so the gap to the text below is always the square's gap, at every width and while it turns or
-grows on hover. At size 1 the device's longer side equals the square's side; bigger sizes grow upward and
-stop at the top of the art area.
+Placement (his ask, 10 Dec): each device stands where the grey square is. Its drawn bottom sits on the square's
+bottom edge, so the gap to the text below is always the square's gap, at every width and while it turns or grows
+on hover. At size 1 the device's longer side equals the square's side; bigger sizes grow upward and stop at the
+top of the art area. Parts hidden behind the body (the laptop's feet) are measured out from the drawn pixels.
+
+Models are not in git: copy `laptop.glb` and `phone.glb` (made with `../export.py`) into `page/dev3d/` to run it
+locally. The published preview loads them from assets uploaded to the artifact.
+
+Checks: `GATES.md`, run with `node check-ui.cjs <resize|collapse|sliders|taste|state|gap|toolcheck>`.

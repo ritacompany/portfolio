@@ -1,5 +1,6 @@
 // Preview only: the live 3D laptop and phone in the work grid (version C, PR 102), in the Framework and
-// Haven squares. Tilt toward the cursor, drift back to a resting pose, drag to twist the pose, sizes on sliders.
+// Haven squares. Tilt toward the cursor, drift back to a resting pose, drag to twist the pose. Runs inside the
+// tuner's preview frame (../index.html, js/tuner.js): values arrive as messages and saved values are read at start.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -7,12 +8,11 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const MODELS = { laptop: '/_blob/3b53e39ed7b3e15d4e35937ac5e1c08e', phone: '/_blob/a9be4326d7c3b2379477944d92d8cfe5' };
 const local = location.hostname === 'localhost';
 // starting values: his last settings on the Device tilt test page
-const S = {
-  side: 21, updown: 10, follow: 0.1, lift: 1.04, leave: 'back', back: 0.02,
-  lapTurn: 28, lapTip: 40, lapLean: -6, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
-  size: 1, lapSize: 1, phoneSize: 1, square: 'off', theme: localStorage.getItem('wg3d-theme') === 'dark' ? 'dark' : 'light',
-  camHeight: 10, shine: 0.2, light: 0.8, screen: 1,
-};
+import { DEFAULTS, KEY } from './defaults.js';
+const TO = location.origin === 'null' ? '*' : location.origin;
+const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').values || {}; } catch { return {}; } })();
+const S = { ...DEFAULTS };
+for (const k in saved) if (k in DEFAULTS && typeof saved[k] === typeof DEFAULTS[k]) S[k] = saved[k];
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rad = THREE.MathUtils.degToRad;
@@ -27,23 +27,6 @@ css.textContent = `
   .wg-card__media.dev3d.dragging { cursor: grabbing; }
   .dev3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
   html[data-dev-square="off"] .dev3d .wg-card__ph { visibility: hidden; }
-  /* The site cursor hides the system pointer everywhere and draws its own under the panel, so over the
-     panel the pointer vanished. The panel gets the system pointer back. */
-  html.has-site-cursor .ep, html.has-site-cursor .ep * { cursor: auto !important; }
-  html.has-site-cursor .ep :is(button, select, [role="tab"], summary) { cursor: pointer !important; }
-  html.has-site-cursor .ep input[type="range"] { cursor: ew-resize !important; }
-  html.has-site-cursor .ep :is(input[type="text"], textarea) { cursor: text !important; }
-  html.has-site-cursor body:has(.ep:hover) .site-cursor { opacity: 0 !important; }
-  /* the light and dark versions, switched from a tab bar at the top */
-  .wg-tabs { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2147483050;
-    display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #17171a; box-shadow: 0 0 0 1px #2a2a2e, 0 8px 24px rgb(0 0 0 / 0.18);
-    font: 500 13px/1 Satoshi, system-ui, sans-serif; letter-spacing: 0.01em; }
-  .wg-tabs button { appearance: none; border: 0; border-radius: 999px; padding: 9px 16px; background: transparent; color: #9a9aa3; font: inherit; }
-  .wg-tabs button:hover { color: #f2f1f8; }
-  .wg-tabs button[aria-selected="true"] { background: #f2f1f8; color: #040405; }
-  .wg-tabs button:focus-visible { outline: 2px solid #f2f1f8; outline-offset: 2px; }
-  html.has-site-cursor .wg-tabs, html.has-site-cursor .wg-tabs * { cursor: pointer !important; }
-  html.has-site-cursor body:has(.wg-tabs:hover) .site-cursor { opacity: 0 !important; }
 `;
 document.head.append(css);
 
@@ -82,13 +65,22 @@ function layout(d) {
   // never taller than the room above the square's bottom, never wider than the card
   d.zoom = Math.min(side * S.size * own / Math.max(wpx, hpx), bottom / hpx, d.w / wpx);
   d.cx = (x.x0 + x.x1) / 2;
-  d.ax = (centre / d.w) * 2 - 1; d.by = 1 - (bottom / d.hgt) * 2;
+  d.ax = (centre / d.w) * 2 - 1; d.by = 1 - (bottom / d.hgt) * 2; d.occl = 0;
+  // Parts hidden behind the body (the feet, when the laptop tips toward us) count in the vertex measure but are
+  // never drawn, so the drawn bottom can sit higher than the measured one. Draw once, read the lowest drawn row
+  // and carry the difference, so the visible bottom lands on the square's bottom edge.
+  place(d); d.renderer.render(d.scene, cam);
+  const gl = d.renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(w * h * 4);
+  gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
+  let row = -1;
+  for (let r = 0; r < h && row < 0; r++) for (let x = 0, i = r * w * 4 + 3; x < w; x++, i += 4) if (px[i] > 40) { row = r; break; }
+  if (row >= 0) d.occl = (row / h) * 2 - 1 - d.by;
 }
 function place(d) {
   const cam = d.camera, y0 = extents(d, d.pivot.quaternion, d.pivot.scale.x).y0;
   cam.zoom = d.zoom; cam.updateProjectionMatrix();
   const m = cam.projectionMatrix.elements;
-  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.zoom * y0;
+  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.occl - d.zoom * y0;
 }
 
 function makeDevice(card, kind) {
@@ -178,8 +170,8 @@ function makeDevice(card, kind) {
   });
   const end = () => {
     if (!drag) return; drag = null; media.classList.remove('dragging');
-    const [t, p, l] = keys(kind), g = window.EditPanel && window.EditPanel.group('device-grid');
-    if (g) g.set({ [t]: S[t], [p]: S[p], [l]: S[l] });
+    const [t, p, l] = keys(kind);
+    if (parent !== window) parent.postMessage({ type: 'wg3d:pose', values: { [t]: S[t], [p]: S[p], [l]: S[l] } }, TO);
   };
   media.addEventListener('pointerup', end); media.addEventListener('pointercancel', end);
   card.addEventListener('click', (e) => { e.preventDefault(); moved = false; }, true); // preview: cards go nowhere
@@ -203,7 +195,6 @@ function apply() {
   const root = document.documentElement;
   root.dataset.devSquare = S.square;
   document.querySelector('.wg-page')?.classList.toggle('wg-dark', S.theme === 'dark');
-  for (const b of tabs.querySelectorAll('button')) b.setAttribute('aria-selected', String(b.dataset.theme === S.theme));
   for (const d of devices) {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
     for (const m of d.screens) m.color.setScalar(S.screen);
@@ -212,20 +203,6 @@ function apply() {
   }
 }
 
-const tabs = document.createElement('div');
-tabs.className = 'wg-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Version');
-tabs.innerHTML = '<button type="button" role="tab" data-theme="light">Light</button><button type="button" role="tab" data-theme="dark">Dark</button>';
-document.body.prepend(tabs);
-tabs.addEventListener('click', (e) => {
-  const b = e.target.closest('button'); if (!b) return;
-  S.theme = b.dataset.theme; localStorage.setItem('wg3d-theme', S.theme); schedule();
-});
-tabs.addEventListener('keydown', (e) => {
-  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
-  S.theme = S.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('wg3d-theme', S.theme); apply();
-  tabs.querySelector(`[data-theme="${S.theme}"]`).focus();
-});
-
 const cards = document.querySelectorAll('.wg-card');
 const framework = [...cards].find((c) => c.dataset.card === 'framework');
 const haven = [...cards].find((c) => c.dataset.card === 'haven');
@@ -233,32 +210,13 @@ if (framework) makeDevice(framework, 'laptop');
 if (haven) makeDevice(haven, 'phone');
 apply();
 
-const on = (k) => (v) => { S[k] = v; schedule(); devices.forEach(kick); };
-const C = (key, label, min, max, step, unit, hint) => ({ key, label, min, max, step, unit, value: S[key], hint, onInput: on(key) });
-const group = {
-  id: 'device-grid', title: '3D devices in the work grid', tab: 'Motion',
-  note: 'Drag a device to twist its pose; Shift while dragging leans it',
-  controls: [
-    C('size', 'Size of both devices', 0.4, 2, 0.001, '×', 'At 1 the longer side of each device matches the grey square; it grows upward, the gap to the text stays'),
-    C('lapSize', 'Laptop size', 0.4, 2, 0.001, '×'),
-    C('phoneSize', 'Phone size', 0.4, 2, 0.001, '×'),
-    { key: 'square', label: 'Grey square behind', type: 'select', options: [['off', 'Hidden'], ['on', 'Shown']], value: S.square, onInput: on('square') },
-    C('side', 'Turn left and right', 0, 45, 0.1, '°'),
-    C('updown', 'Turn up and down', 0, 30, 0.1, '°'),
-    C('follow', 'Follow speed', 0.02, 0.3, 0.001, '', 'Lower trails behind the cursor longer'),
-    C('lift', 'Grow on hover', 1, 1.15, 0.001, '×'),
-    { key: 'leave', label: 'When the pointer leaves', type: 'select', options: [['back', 'Drifts back to its pose'], ['stay', 'Stays where it is']], value: S.leave, onInput: on('leave') },
-    { ...C('back', 'Drift back speed', 0.005, 0.1, 0.001, '', 'Lower drifts back more slowly'), enabledWhen: (v) => v.leave === 'back' },
-    C('lapTurn', 'Laptop: turn', -180, 180, 0.1, '°'),
-    C('lapTip', 'Laptop: tip toward you', -70, 70, 0.1, '°'),
-    C('lapLean', 'Laptop: lean sideways', -60, 60, 0.1, '°'),
-    C('phoneTurn', 'Phone: turn', -180, 180, 0.1, '°'),
-    C('phoneTip', 'Phone: tip toward you', -70, 70, 0.1, '°'),
-    C('phoneLean', 'Phone: lean sideways', -60, 60, 0.1, '°'),
-    C('camHeight', 'Camera height', 0, 35, 0.1, '°', 'How far above the device we look from'),
-    C('shine', 'Shine on the body', 0, 1, 0.01, '', '0 is fully matte'),
-    C('light', 'Light on the body', 0.2, 2.5, 0.01, '×'),
-    C('screen', 'Screen brightness', 0.4, 1, 0.01, '×'),
-  ],
-};
-window.EditPanel ? window.EditPanel.register(group) : (window.EditPanelQueue ||= []).push(group);
+// values from the tuner, drawn once per frame however fast they arrive
+addEventListener('message', (e) => {
+  if ((e.source !== parent && e.source !== window) || !e.data || e.data.type !== 'wg3d:set') return;
+  for (const [k, v] of Object.entries(e.data.values || {})) if (k in DEFAULTS && typeof v === typeof DEFAULTS[k]) S[k] = v;
+  schedule(); devices.forEach(kick);
+});
+// tell the tuner how tall the page is, so the preview frame can show all of it
+const report = () => { if (parent !== window) parent.postMessage({ type: 'wg3d:height', h: Math.ceil(document.querySelector('.wg').getBoundingClientRect().bottom + scrollY) }, TO); };
+new ResizeObserver(report).observe(document.body); report();
+window.__wg3d = { S, devices };
