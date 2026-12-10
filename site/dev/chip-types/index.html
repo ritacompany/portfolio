@@ -76,6 +76,11 @@ section { padding: 56px 0 48px; border-bottom: 1px solid var(--rule); }
 .ctx .card__body { font-size: 16px; line-height: 1.4; color: var(--neutral-300); }
 .ctx .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 
+.wg-pair { grid-template-columns: repeat(2, 1fr); }
+.wg-mock { border: 1px solid var(--rule); padding: 20px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+.wg-mock__desc { font-size: 16px; line-height: 1.4; color: var(--neutral-300); max-width: 34ch; }
+.wg-chip-now { height: 28px; padding: 0 12px; border: 1px solid var(--neutral-550); border-radius: 48px; display: inline-flex; align-items: center;
+  font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--neutral-300); }
 .rule-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14px; line-height: 1.45; }
 .rule-table th, .rule-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
 .rule-table th { color: var(--ink-3); font-weight: 400; }
@@ -203,6 +208,30 @@ ol.why b { color: var(--ink); font-weight: 500; }
   </div>
 </section>
 
+<section>
+  <p class="eyebrow">Same rule on the work grid</p>
+  <h2>The category badge on the home cards becomes a label too</h2>
+  <p class="note">The home work cards (draft PR 102) show the category as an outlined pill. That is the Haven insight pill shape, which means hover for more. On the card it does nothing, since the whole card is the link. Set it as the same plain label and the outline keeps one meaning across the site.</p>
+  <div class="trio wg-pair">
+    <div class="cell">
+      <p class="cell__head">Now, on PR 102</p>
+      <div class="wg-mock">
+        <p class="wg-mock__desc">The weekly framework I designed to turn an AI written curriculum into weeks each user can finish.</p>
+        <span class="wg-chip-now">Web app</span>
+      </div>
+      <p class="note">Same outline as the hover pill on Haven.</p>
+    </div>
+    <div class="cell">
+      <p class="cell__head">Recommended</p>
+      <div class="wg-mock">
+        <p class="wg-mock__desc">The weekly framework I designed to turn an AI written curriculum into weeks each user can finish.</p>
+        <span class="label">Web app</span>
+      </div>
+      <p class="note">Label 12, sentence case, Neutral 525. The card's own hover still says it is a link.</p>
+    </div>
+  </div>
+</section>
+
 <section id="evidence">
   <p class="eyebrow">Evidence</p>
   <h2>How portfolios and guidelines handle it</h2>
@@ -218,6 +247,7 @@ ol.why b { color: var(--ink); font-weight: 500; }
 <li><b>Shape means action, everywhere on the page.</b> The outline pill opens a tooltip and the white square opens a page. A third shape would make readers test it to find out it does nothing.</li>
 <li><b>It is not a new type.</b> Haven already sets card labels, hero metadata and the legend this way. Calling those badges adds a name, not a component.</li>
 <li><b>Case changes the read too.</b> Both clickable types are uppercase. The label stays sentence case, so it reads as text even at the same size.</li>
+<li><b>One rule for the whole site.</b> The category badge on the home work cards follows it too: plain label, no outline.</li>
 <li><b>The evidence points one way.</b> Every case study checked kept static labels as plain text, and both guidelines say a static label must not look clickable.</li>
 </ol>
 <p class="note">What would change it: a block where many statuses sit in a grid and need to be scanned at a glance, where a quiet filled tag might earn its place. Or a usability pass where readers skip the label because it is too faint. In that case, raise it to Neutral 200 before you give it a shape.</p>
