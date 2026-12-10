@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=IBM+Plex+Sans+Mono:wght@400&display=swap" rel="stylesheet">
 <script src="edit-panel.js" data-fluid defer></script>
 <style>
-  :root { --bg:#0b0b0c; --surface:#141416; --line:#2c2c30; --text:#ececee; --muted:#a3a3aa; }
+  :root { --bg:#040405; --surface:#040405; --line:#1c1c1f; --text:#ececee; --muted:#a3a3aa; }
   * { box-sizing:border-box; margin:0; min-width:0; }
   html, body { background:var(--bg); color:var(--text); font-family:Heebo, system-ui, sans-serif; }
   body { min-height:100vh; display:flex; flex-direction:column; container-type:inline-size; overflow-x:clip; }
@@ -18,12 +18,12 @@
   .hint { margin-top:8px; color:var(--muted); font-size:16px; line-height:1.5; max-width:70ch; }
   main { flex:1; max-width:1440px; width:100%; margin:0 auto; padding:clamp(16px,3vw,40px);
          display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(12px,2vw,24px); }
-  .card { background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; }
+  .card { background:var(--surface); display:flex; flex-direction:column; }
   .stage { position:relative; flex:1; min-height:clamp(320px,56vh,680px); }
   .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
   .loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted);
              font-family:"IBM Plex Sans Mono", monospace; font-size:13px; pointer-events:none; }
-  .meta { border-top:1px solid var(--line); padding:14px 18px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .meta { padding:14px 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
   .meta b { font-weight:500; font-size:16px; }
   .meta span { font-family:"IBM Plex Sans Mono", monospace; font-size:13px; color:var(--muted); align-self:center; }
   @container (max-width: 900px) {
@@ -35,7 +35,7 @@
 <body>
 <header>
   <h1>Device tilt test</h1>
-  <p class="hint">Both devices are live 3D models, so they really turn and show their sides. Move your pointer over one. The sliders are in the panel on the right edge (press E to open it); every change saves on its own, and Copy values gives you a list to send back.</p>
+  <p class="hint">Both devices are live 3D models, so they really turn and show their sides. Move your pointer over one; it stays where you leave it. The sliders are in the panel on the right edge (press E to open it); every change saves on its own, and Copy values gives you a list to send back.</p>
 </header>
 <main>
   <section class="card" aria-label="Framework case study card">
@@ -60,7 +60,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const S = {
   side: 22, updown: 10, follow: 0.08, lift: 1.03, reach: 'card',
-  size: 1, glare: 0.15, restLaptop: -18, restPhone: -14, camHeight: 10, light: 0.8, screen: 1.0, idle: true,
+  size: 1, glare: 0, shine: 0.2, leave: 'stay', back: 0.03, restLaptop: -18, restPhone: -14, camHeight: 10, light: 0.8, screen: 1.0, idle: true,
 };
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -80,7 +80,7 @@ function makeDevice(stage) {
   const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 3, 4); scene.add(key);
   const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 50);
   const pivot = new THREE.Group(); scene.add(pivot);
-  const d = { kind, stage, renderer, scene, camera, pivot, key, radius: 1, screens: [], glass: [],
+  const d = { kind, stage, renderer, scene, camera, pivot, key, radius: 1, screens: [], glass: [], body: [], leaving: false,
               tx: 0, ty: 0, x: 0, y: 0, hover: 0, h: 0, raf: 0, ready: false };
 
   const fit = () => {
@@ -112,11 +112,14 @@ function makeDevice(stage) {
       if (!o.isMesh || !o.material) return;
       const m = o.material;
       if (m.name === 'screen') {
-        // the screen gives off its own light and takes no reflections, so it never washes out
-        m.roughness = 1; m.metalness = 0; m.envMapIntensity = 0; m.color.set(0x000000); m.toneMapped = false;
-        if (m.emissiveMap) { m.emissiveMap.anisotropy = renderer.capabilities.getMaxAnisotropy(); m.emissiveMap.needsUpdate = true; }
-        d.screens.push(m);
-      } else if (m.transmission > 0 || m.name === 'Glass') {
+        // the screen is drawn exactly as the image: no lights, reflections or sheen on it
+        const tex = m.emissiveMap; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const flat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: m.side });
+        flat.name = 'screen'; o.material = flat; d.screens.push(flat);
+      } else if (!(m.transmission > 0 || m.name === 'Glass')) {
+        m.userData.rough = m.roughness ?? 0.5; d.body.push(m);
+      }
+      if (m.name !== 'screen' && (m.transmission > 0 || m.name === 'Glass')) {
         // the cover glass over the screen: it only shows as a faint reflection, set by the glare slider
         m.transmission = 0; m.transparent = true; m.depthWrite = false; m.color.set(0xffffff);
         m.roughness = 0.05; m.metalness = 0;
@@ -143,7 +146,12 @@ function makeDevice(stage) {
     };
     stage.addEventListener('pointerenter', () => { d.hover = 1; kick(d); });
     stage.addEventListener('pointermove', (e) => { if (S.reach === 'card') { target(e); kick(d); } });
-    stage.addEventListener('pointerleave', () => { d.hover = 0; if (S.reach === 'card') { d.tx = 0; d.ty = 0; } kick(d); });
+    stage.addEventListener('pointerenter', () => { d.leaving = false; });
+    stage.addEventListener('pointerleave', () => {
+      d.hover = 0;
+      if (S.reach === 'card' && S.leave === 'back') { d.tx = 0; d.ty = 0; d.leaving = true; }
+      kick(d);
+    });
     addEventListener('pointermove', (e) => { if (S.reach === 'page') { target(e); kick(d); } });
   }
   devices.push(d);
@@ -151,8 +159,8 @@ function makeDevice(stage) {
 }
 
 function step(d) {
-  const k = S.follow;
-  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * k;
+  const k = d.leaving ? S.back : S.follow;
+  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * S.follow;
   const rest = d.kind === 'laptop' ? S.restLaptop : S.restPhone;
   d.pivot.rotation.set(rad(d.y * S.updown), rad(rest + d.x * S.side), 0);
   const s = 1 + (S.lift - 1) * d.h; d.pivot.scale.setScalar(s);
@@ -164,7 +172,8 @@ function kick(d) { if (d.ready && !d.raf) d.raf = requestAnimationFrame(() => st
 function apply() {
   for (const d of devices) {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
-    for (const m of d.screens) m.emissiveIntensity = S.screen;
+    for (const m of d.screens) m.color.setScalar(S.screen);
+    for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; m.needsUpdate = true; }
     for (const m of d.glass) { m.opacity = 0.12 * S.glare; m.envMapIntensity = S.glare; }
     if (d.ready) { d.fit(); d.pivot.rotation.y = rad((d.kind === 'laptop' ? S.restLaptop : S.restPhone) + d.x * S.side); d.draw(); }
   }
@@ -181,14 +190,17 @@ const group = {
     { key: 'updown', label: 'Turn up and down', min: 0, max: 30, step: 1, unit: '°', value: S.updown, onInput: on('updown') },
     { key: 'follow', label: 'Follow speed', min: 0.02, max: 0.3, step: 0.01, unit: '', value: S.follow, hint: 'Lower trails behind the cursor longer', onInput: on('follow') },
     { key: 'lift', label: 'Grow on hover', min: 1, max: 1.15, step: 0.01, unit: '×', value: S.lift, onInput: on('lift') },
+    { key: 'leave', label: 'When the pointer leaves', type: 'select', options: [['stay', 'Stays where it is'], ['back', 'Drifts back to rest']], value: S.leave, onInput: on('leave') },
+    { key: 'back', label: 'Drift back speed', min: 0.005, max: 0.1, step: 0.005, unit: '', value: S.back, hint: 'Lower drifts back more slowly', enabledWhen: (v) => v.leave === 'back', onInput: on('back') },
     { key: 'reach', label: 'Follows the cursor', type: 'select', options: [['card', 'Only over its card'], ['page', 'Anywhere on the page']], value: S.reach, onInput: on('reach') },
     { key: 'restLaptop', label: 'Laptop resting angle', min: -45, max: 45, step: 1, unit: '°', value: S.restLaptop, onInput: on('restLaptop') },
     { key: 'restPhone', label: 'Phone resting angle', min: -45, max: 45, step: 1, unit: '°', value: S.restPhone, onInput: on('restPhone') },
     { key: 'camHeight', label: 'Camera height', min: 0, max: 35, step: 1, unit: '°', value: S.camHeight, hint: 'How far above the device we look from', onInput: on('camHeight') },
     { key: 'size', label: 'Device size in the card', min: 0.6, max: 1.4, step: 0.01, unit: '×', value: S.size, onInput: on('size') },
+    { key: 'shine', label: 'Shine on the body', min: 0, max: 1, step: 0.05, unit: '', value: S.shine, hint: '0 is fully matte', onInput: on('shine') },
     { key: 'glare', label: 'Glare on the glass', min: 0, max: 1, step: 0.05, unit: '', value: S.glare, onInput: on('glare') },
     { key: 'light', label: 'Light on the body', min: 0.2, max: 2.5, step: 0.05, unit: '×', value: S.light, onInput: on('light') },
-    { key: 'screen', label: 'Screen brightness', min: 0.4, max: 2, step: 0.05, unit: '×', value: S.screen, onInput: on('screen') },
+    { key: 'screen', label: 'Screen brightness', min: 0.4, max: 1, step: 0.05, unit: '×', value: S.screen, onInput: on('screen') },
   ],
 };
 window.EditPanel ? window.EditPanel.register(group) : (window.EditPanelQueue ||= []).push(group);

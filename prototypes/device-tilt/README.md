@@ -10,7 +10,8 @@ pointer leaves. Started 10 Dec 2026. Not on the site; nothing here is approved.
 - Phone: iPhone 17 Pro Max (Sketchfab), with `site/haven/assets/chat-screen.webp` on its screen.
 - Sliders sit in the shared edit panel (`site/dev/preview/edit-panel.js`, copied beside the page when
   published): turn range, follow speed, grow on hover, cursor reach, resting angles, camera height,
-  size, glare, body light and screen brightness.
+  size, glare, shine, body light, screen brightness and what happens when the pointer leaves (stays
+  where it is by default, or drifts back to rest at a set speed).
 - Published as the "Device tilt test" artifact. The models are uploaded to it as assets; the page loads
   `laptop.glb` and `phone.glb` from this folder when served on localhost.
 - `export.py` makes those files (pip package `bpy`): it swaps the model's screen for an image and
