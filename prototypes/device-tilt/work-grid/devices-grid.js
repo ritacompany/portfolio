@@ -10,7 +10,7 @@ const local = location.hostname === 'localhost';
 const S = {
   side: 21, updown: 10, follow: 0.1, lift: 1.04, leave: 'back', back: 0.02,
   lapTurn: 28, lapTip: 40, lapLean: -6, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
-  size: 1, lapSize: 1, phoneSize: 0.8, square: 'off', theme: localStorage.getItem('wg3d-theme') === 'dark' ? 'dark' : 'light',
+  size: 1, lapSize: 1, phoneSize: 1, square: 'off', theme: localStorage.getItem('wg3d-theme') === 'dark' ? 'dark' : 'light',
   camHeight: 10, shine: 0.2, light: 0.8, screen: 1,
 };
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -56,6 +56,41 @@ function pose(d) {
   d.pivot.quaternion.copy(qRest).premultiply(qHover);
 }
 
+const vp = new THREE.Matrix4(), pv = new THREE.Vector3();
+// extents of the device on screen, in clip units at zoom 1, for a given turn and scale
+function extents(d, q, sc) {
+  const cam = d.camera; cam.zoom = 1; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  vp.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse);
+  let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity; const P = d.pts;
+  for (let i = 0; i < P.length; i += 3) {
+    pv.set(P[i], P[i + 1], P[i + 2]).applyQuaternion(q).multiplyScalar(sc).applyMatrix4(vp);
+    if (pv.x < x0) x0 = pv.x; if (pv.x > x1) x1 = pv.x; if (pv.y < y0) y0 = pv.y; if (pv.y > y1) y1 = pv.y;
+  }
+  return { x0, x1, y0, y1 };
+}
+function layout(d) {
+  const cam = d.camera, ph = d.media.querySelector('.wg-card__ph');
+  cam.aspect = d.w / Math.max(1, d.hgt);
+  const dist = d.radius * 4, e = rad(S.camHeight);
+  cam.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist); cam.lookAt(0, 0, 0);
+  const [t, p, l] = keys(d.kind).map((k) => S[k]);
+  qRest.setFromAxisAngle(AY, rad(t)); qa.setFromAxisAngle(AX, rad(p)); qRest.premultiply(qa); qa.setFromAxisAngle(AZ, rad(l)); qRest.premultiply(qa);
+  const x = extents(d, qRest, 1);
+  const wpx = (x.x1 - x.x0) / 2 * d.w, hpx = (x.y1 - x.y0) / 2 * d.hgt;
+  const side = ph.offsetWidth, bottom = ph.offsetTop + ph.offsetHeight, centre = ph.offsetLeft + side / 2;
+  const own = d.kind === 'laptop' ? S.lapSize : S.phoneSize;
+  // never taller than the room above the square's bottom, never wider than the card
+  d.zoom = Math.min(side * S.size * own / Math.max(wpx, hpx), bottom / hpx, d.w / wpx);
+  d.cx = (x.x0 + x.x1) / 2;
+  d.ax = (centre / d.w) * 2 - 1; d.by = 1 - (bottom / d.hgt) * 2;
+}
+function place(d) {
+  const cam = d.camera, y0 = extents(d, d.pivot.quaternion, d.pivot.scale.x).y0;
+  cam.zoom = d.zoom; cam.updateProjectionMatrix();
+  const m = cam.projectionMatrix.elements;
+  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.zoom * y0;
+}
+
 function makeDevice(card, kind) {
   const media = card.querySelector('.wg-card__media');
   media.classList.add('dev3d');
@@ -68,26 +103,20 @@ function makeDevice(card, kind) {
   const scene = new THREE.Scene();
   scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
   const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 3, 4); scene.add(key);
-  const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 50);
+  const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 100);
   const pivot = new THREE.Group(); scene.add(pivot);
   const d = { kind, card, media, renderer, scene, camera, pivot, key, radius: 1, screens: [], body: [],
               tx: 0, ty: 0, x: 0, y: 0, hover: 0, h: 0, raf: 0, ready: false, leaving: false, w: 0, hgt: 0 };
-  const draw = () => { if (d.ready) renderer.render(scene, camera); };
-  // resize the drawing buffer only when the box changes; a slider only moves the camera
+  // The device sits where the grey square is: its bottom on the square's bottom edge, so the gap to the text
+  // below is always the square's gap, and centred on the square. Size 1 makes its larger side the square's side;
+  // a bigger size grows it upward, never down into the text. The bottom is held while it turns and lifts.
+  const draw = () => { if (!d.ready) return; place(d); renderer.render(scene, camera); };
   const resize = () => {
     const r = media.getBoundingClientRect(); if (!r.width) return;
     if (r.width !== d.w || r.height !== d.hgt) { d.w = r.width; d.hgt = r.height; renderer.setSize(r.width, r.height, false); }
     frame();
   };
-  const frame = () => {
-    if (!d.w) return;
-    camera.aspect = d.w / Math.max(1, d.hgt);
-    const fov = rad(camera.fov), f = d.radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
-    const own = kind === 'laptop' ? S.lapSize : S.phoneSize;
-    const dist = f * 0.95 / (S.size * own), e = rad(S.camHeight);
-    camera.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist);
-    camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
-  };
+  const frame = () => { if (d.w && d.ready) layout(d); };
   d.frame = frame; d.draw = draw;
   new ResizeObserver(() => { resize(); draw(); }).observe(media);
 
@@ -106,6 +135,15 @@ function makeDevice(card, kind) {
         m.transmission = 0; m.transparent = true; m.opacity = 0; m.depthWrite = false;
       } else { m.userData.rough = m.roughness ?? 0.5; d.body.push(m); }
     });
+    pivot.updateMatrixWorld(true);
+    const meshes = []; let total = 0;
+    model.traverse((o) => { if (o.isMesh && o.material && o.material.opacity !== 0) { meshes.push(o); total += o.geometry.attributes.position.count; } });
+    const stride = Math.max(1, Math.ceil(total / 4000)), pts = [], v = new THREE.Vector3();
+    for (const o of meshes) {
+      const a = o.geometry.attributes.position;
+      for (let i = 0; i < a.count; i += stride) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); pts.push(v.x, v.y, v.z); }
+    }
+    d.pts = new Float32Array(pts);
     d.ready = true; resize(); schedule();
   });
 
@@ -136,7 +174,7 @@ function makeDevice(card, kind) {
     const c = (v, m) => Math.max(-m, Math.min(m, Math.round(v * 10) / 10));
     if (e.shiftKey) S[l] = c(drag.l + dx * 0.3, 60);
     else { S[t] = c(drag.t + dx * 0.4, 180); S[p] = c(drag.p + dy * 0.3, 70); }
-    pose(d); draw();
+    layout(d); pose(d); draw();
   });
   const end = () => {
     if (!drag) return; drag = null; media.classList.remove('dragging');
@@ -201,7 +239,7 @@ const group = {
   id: 'device-grid', title: '3D devices in the work grid', tab: 'Motion',
   note: 'Drag a device to twist its pose; Shift while dragging leans it',
   controls: [
-    C('size', 'Size of both devices', 0.4, 2, 0.001, '×', 'Scales the laptop and the phone together'),
+    C('size', 'Size of both devices', 0.4, 2, 0.001, '×', 'At 1 the longer side of each device matches the grey square; it grows upward, the gap to the text stays'),
     C('lapSize', 'Laptop size', 0.4, 2, 0.001, '×'),
     C('phoneSize', 'Phone size', 0.4, 2, 0.001, '×'),
     { key: 'square', label: 'Grey square behind', type: 'select', options: [['off', 'Hidden'], ['on', 'Shown']], value: S.square, onInput: on('square') },
