@@ -1,0 +1,69 @@
+// Checks for the work grid proposal (site/dev/work-grid). Serves site/ itself, loads the page at four
+// widths and prints one PASS or FAIL line per gate. Usage: node reports/work-grid-2026-12/check.mjs <gate>
+import { createRequire } from "node:module";
+const { chromium } = createRequire(import.meta.url)("playwright");
+import { spawn } from "node:child_process";
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
+const gate = process.argv[2];
+const port = 8000 + Math.floor(Math.random() * 900);
+const widths = [390, 768, 1024, 1440];
+
+if (gate === "tokens") {
+  const css = readFileSync(join(root, "site/dev/work-grid/work-grid.css"), "utf8");
+  const hex = css.match(/#[0-9a-f]{3,8}\b/gi) || [];
+  const rawFont = css.match(/font:(?!\s*var\()/g) || [];
+  console.log(hex.length === 0 && rawFont.length === 0 ? "tokens PASS" : `tokens FAIL hex=${hex} rawFont=${rawFont.length}`);
+  process.exit(0);
+}
+
+const srv = spawn("python3", ["-m", "http.server", String(port), "--directory", join(root, "site")], { stdio: "ignore" });
+await new Promise(r => setTimeout(r, 800));
+const browser = await chromium.launch();
+const fails = [];
+try {
+  for (const w of widths) {
+    const page = await browser.newPage({ viewport: { width: w, height: 900 } });
+    await page.goto(`http://localhost:${port}/dev/work-grid/`, { waitUntil: "networkidle" });
+    await page.evaluate(() => document.fonts.ready);
+    const r = await page.evaluate(() => {
+      const cards = [...document.querySelectorAll(".wg-card")];
+      return {
+        overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+        names: cards.map(c => c.querySelector(".wg-card__name").textContent.trim()),
+        lefts: cards.map(c => Math.round(c.getBoundingClientRect().left)),
+        tops: cards.map(c => Math.round(c.getBoundingClientRect().top)),
+        bg: getComputedStyle(document.querySelector(".wg-page")).backgroundColor,
+        bodyBg: getComputedStyle(document.body).backgroundColor,
+        ph: cards.map(c => { const p = c.querySelector(".wg-card__ph"); const b = p.getBoundingClientRect(); return { bg: getComputedStyle(p).backgroundColor, w: Math.round(b.width), h: Math.round(b.height) }; }),
+        clipped: cards.filter(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1).length,
+        font: getComputedStyle(document.querySelector(".wg-card__name")).fontFamily,
+        text: document.querySelector(".wg").innerText,
+      };
+    });
+    const tag = `@${w}`;
+    if (gate === "order") {
+      if (r.names.join("|") !== "Framework|Design system|Haven") fails.push(`${tag} names ${r.names}`);
+      const rowSorted = w >= 768 ? r.lefts[0] < r.lefts[1] && r.lefts[1] < r.lefts[2] : r.tops[0] < r.tops[1] && r.tops[1] < r.tops[2];
+      if (!rowSorted) fails.push(`${tag} order left=${r.lefts} top=${r.tops}`);
+    }
+    if (gate === "fit") {
+      if (r.overflowX > 0) fails.push(`${tag} overflowX ${r.overflowX}`);
+      if (r.clipped) fails.push(`${tag} clipped cards ${r.clipped}`);
+    }
+    if (gate === "look") {
+      if (r.bg !== "rgb(255, 255, 255)" || r.bodyBg !== "rgb(255, 255, 255)") fails.push(`${tag} bg ${r.bg} ${r.bodyBg}`);
+      for (const p of r.ph) if (p.bg !== "rgb(222, 222, 229)" || Math.abs(p.w - p.h) > 1 || p.w < 80) fails.push(`${tag} placeholder ${JSON.stringify(p)}`);
+      if (!/Satoshi/.test(r.font)) fails.push(`${tag} font ${r.font}`);
+    }
+    if (gate === "copy") {
+      if (/[–—]|--/.test(r.text)) fails.push(`${tag} dash`);
+      if (/,\s+(and|or)\s/i.test(r.text)) fails.push(`${tag} oxford`);
+    }
+    await page.close();
+  }
+} finally { await browser.close(); srv.kill(); }
+console.log(fails.length ? `${gate} FAIL ${fails.join("; ")}` : `${gate} PASS`);
