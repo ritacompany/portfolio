@@ -107,7 +107,7 @@ ol.why b { color: var(--ink); font-weight: 500; }
 <header class="top">
   <h1>Three small labels, one rule</h1>
   <p class="lede"><b>The rule: if it has a shape, it does something.</b> A pill outline means hover for more. A white square means it goes somewhere. Anything that only labels gets no shape at all: it is the same label 12 text Haven already uses for Insight 1, Role and Phase 1.</p>
-  <p class="lede">So the third type is not a new chip. It is a text style the page already has.</p>
+  <p class="lede">That makes the third type a text style Haven already has. You add no new component.</p>
 </header>
 
 <section>
@@ -206,12 +206,21 @@ ol.why b { color: var(--ink); font-weight: 500; }
 <section id="evidence">
   <p class="eyebrow">Evidence</p>
   <h2>How portfolios and guidelines handle it</h2>
-  <div data-slot="evidence"></div>
+  <table class="rule-table"><thead><tr><th>Example</th><th>Labels that do nothing</th><th>Small things you can click</th><th>How sure</th></tr></thead><tbody><tr><td><a href="https://metalab.com/work/headspace">Metalab, Headspace</a></td><td>Hero metadata as a plain list. Deliverables are inline spans in a subtle text color, comma separated, with no border or fill.</td><td>None on the page.</td><td><span class="tag-v">Verified</span> from the page CSS</td></tr><tr><td><a href="https://www.clay.global/work/fiverr">Clay, Fiverr</a></td><td>Service categories as a plain bold text list. The only rule on them is spacing.</td><td>Links get a thin grey underline that a full color line wipes across on hover.</td><td><span class="tag-v">Verified</span> from the page CSS</td></tr><tr><td><a href="https://www.locomotive.ca/en/work/age-of-union">Locomotive, Age of Union</a></td><td>Category, city and year as plain text set on the grid.</td><td>None small. The next project block repeats the category as plain text.</td><td><span class="tag-v">Verified</span> for the labels</td></tr><tr><td><a href="https://www.fantasy.co/work/amper">Fantasy, Amper</a></td><td>Section eyebrow as plain text, dimmed on mobile.</td><td>An outlined pill with an arrow. On hover it fills with the text color.</td><td><span class="tag-v">Verified</span> markup and hover CSS</td></tr><tr><td><a href="https://www.instrument.com/work/oura-smart-ring">Instrument, Oura</a></td><td>Breadcrumb as a bare text span.</td><td>Discipline tags are links, marked with a # before the word, not a pill.</td><td><span class="tag-i">Partly inferred</span>: markup seen, tag styling not found</td></tr><tr><td><a href="https://smart-interface-design-patterns.com/articles/badges-chips-tags-pills/">Smart Interface Design Patterns (Vitaly Friedman)</a></td><td>"Don't design non-interactive components to appear like buttons."</td><td>"Confusion comes when static and interactive components share the same or similar visual style."</td><td><span class="tag-v">Verified</span>: quotes read on the page</td></tr><tr><td><a href="https://designsystem.coloplast.com/latest/build/components/tag/usage-and-guidelines-9FIcyMVR">Coloplast design system, Tag</a></td><td>"Non-interactive tags should not appear clickable or afford interaction through styling or motion."</td><td></td><td><span class="tag-v">Verified</span>: quote read on the page</td></tr></tbody></table>
+<p class="note">What the pattern is: in every case study checked, labels that do nothing are plain text with no outline, fill or pill. Clickable things get the container, arrow, underline or fill. No page used one shape for both. The sample is five studio case studies and two guideline pages. The galleries (UXfolio, Bestfolios, Read.cv) refused or failed to load, so no personal designer portfolio is in it. Treat it as a consistent pattern, not a count.</p>
+<p class="note">Haven already follows this: Insight 1 on the research cards, Role in the hero and Phase 1 in the legend are all 12px plain labels in Neutral 525 or 500, with no shape.</p>
 </section>
 
 <section>
   <p class="eyebrow">Recommendation</p>
-  <div data-slot="rec"></div>
+  <p class="rec">Make the third type a plain label: the 12px sentence case text Haven already uses for Insight 1, with no outline, no fill and no hover. When a status needs color, put a 6px dot before the word.</p>
+<ol class="why">
+<li><b>Shape means action, everywhere on the page.</b> The outline pill opens a tooltip and the white square opens a page. A third shape would make readers test it to find out it does nothing.</li>
+<li><b>It is not a new type.</b> Haven already sets card labels, hero metadata and the legend this way. Calling those badges adds a name, not a component.</li>
+<li><b>Case changes the read too.</b> Both clickable types are uppercase. The label stays sentence case, so it reads as text even at the same size.</li>
+<li><b>The evidence points one way.</b> Every case study checked kept static labels as plain text, and both guidelines say a static label must not look clickable.</li>
+</ol>
+<p class="note">What would change it: a block where many statuses sit in a grid and need to be scanned at a glance, where a quiet filled tag might earn its place. Or a usability pass where readers skip the label because it is too faint. In that case, raise it to Neutral 200 before you give it a shape.</p>
 </section>
 
 </div>
