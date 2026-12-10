@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const gate = process.argv[2];
 const port = 8000 + Math.floor(Math.random() * 900);
 const pagePath = process.env.WG_PAGE || "/dev/work-grid/";
-const widths = gate === "align" ? [390, 768, 1024, 1200, 1440, 1920] : [390, 768, 1024, 1440];
+const widths = gate === "align" || gate === "lines" ? [390, 768, 1024, 1200, 1300, 1440, 1920] : [390, 768, 1024, 1440];
 
 if (gate === "tokens") {
   const css = readFileSync(join(root, "site/dev/work-grid/work-grid.css"), "utf8");
