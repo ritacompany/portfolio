@@ -10,7 +10,7 @@ const local = location.hostname === 'localhost';
 const S = {
   side: 21, updown: 10, follow: 0.1, lift: 1.04, leave: 'back', back: 0.02,
   lapTurn: 28, lapTip: 40, lapLean: -6, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
-  size: 1, lapSize: 1, phoneSize: 0.8, square: 'off', theme: 'light',
+  size: 1, lapSize: 1, phoneSize: 0.8, square: 'off', theme: localStorage.getItem('wg3d-theme') === 'dark' ? 'dark' : 'light',
   camHeight: 10, shine: 0.2, light: 0.8, screen: 1,
 };
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -34,6 +34,16 @@ css.textContent = `
   html.has-site-cursor .ep input[type="range"] { cursor: ew-resize !important; }
   html.has-site-cursor .ep :is(input[type="text"], textarea) { cursor: text !important; }
   html.has-site-cursor body:has(.ep:hover) .site-cursor { opacity: 0 !important; }
+  /* the light and dark versions, switched from a tab bar at the top */
+  .wg-tabs { position: fixed; top: 16px; left: 50%; transform: translateX(-50%); z-index: 2147483050;
+    display: flex; gap: 2px; padding: 3px; border-radius: 999px; background: #17171a; box-shadow: 0 0 0 1px #2a2a2e, 0 8px 24px rgb(0 0 0 / 0.18);
+    font: 500 13px/1 Satoshi, system-ui, sans-serif; letter-spacing: 0.01em; }
+  .wg-tabs button { appearance: none; border: 0; border-radius: 999px; padding: 9px 16px; background: transparent; color: #9a9aa3; font: inherit; }
+  .wg-tabs button:hover { color: #f2f1f8; }
+  .wg-tabs button[aria-selected="true"] { background: #f2f1f8; color: #040405; }
+  .wg-tabs button:focus-visible { outline: 2px solid #f2f1f8; outline-offset: 2px; }
+  html.has-site-cursor .wg-tabs, html.has-site-cursor .wg-tabs * { cursor: pointer !important; }
+  html.has-site-cursor body:has(.wg-tabs:hover) .site-cursor { opacity: 0 !important; }
 `;
 document.head.append(css);
 
@@ -155,6 +165,7 @@ function apply() {
   const root = document.documentElement;
   root.dataset.devSquare = S.square;
   document.querySelector('.wg-page')?.classList.toggle('wg-dark', S.theme === 'dark');
+  for (const b of tabs.querySelectorAll('button')) b.setAttribute('aria-selected', String(b.dataset.theme === S.theme));
   for (const d of devices) {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
     for (const m of d.screens) m.color.setScalar(S.screen);
@@ -162,6 +173,20 @@ function apply() {
     if (d.ready) { d.frame(); pose(d); d.draw(); }
   }
 }
+
+const tabs = document.createElement('div');
+tabs.className = 'wg-tabs'; tabs.setAttribute('role', 'tablist'); tabs.setAttribute('aria-label', 'Version');
+tabs.innerHTML = '<button type="button" role="tab" data-theme="light">Light</button><button type="button" role="tab" data-theme="dark">Dark</button>';
+document.body.prepend(tabs);
+tabs.addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  S.theme = b.dataset.theme; localStorage.setItem('wg3d-theme', S.theme); schedule();
+});
+tabs.addEventListener('keydown', (e) => {
+  if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+  S.theme = S.theme === 'light' ? 'dark' : 'light'; localStorage.setItem('wg3d-theme', S.theme); apply();
+  tabs.querySelector(`[data-theme="${S.theme}"]`).focus();
+});
 
 const cards = document.querySelectorAll('.wg-card');
 const framework = [...cards].find((c) => c.dataset.card === 'framework');
@@ -179,7 +204,6 @@ const group = {
     C('size', 'Size of both devices', 0.4, 2, 0.001, '×', 'Scales the laptop and the phone together'),
     C('lapSize', 'Laptop size', 0.4, 2, 0.001, '×'),
     C('phoneSize', 'Phone size', 0.4, 2, 0.001, '×'),
-    { key: 'theme', label: 'Grid colours', type: 'select', options: [['light', 'Light (the one being built)'], ['dark', 'Dark']], value: S.theme, onInput: on('theme') },
     { key: 'square', label: 'Grey square behind', type: 'select', options: [['off', 'Hidden'], ['on', 'Shown']], value: S.square, onInput: on('square') },
     C('side', 'Turn left and right', 0, 45, 0.1, '°'),
     C('updown', 'Turn up and down', 0, 30, 0.1, '°'),
