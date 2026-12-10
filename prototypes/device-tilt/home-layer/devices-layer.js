@@ -1,0 +1,181 @@
+// Preview only: puts the live 3D laptop and phone in the homepage work cards, in place of the card art.
+// Tilt toward the cursor, drift back to a resting pose, drag to twist the pose, sizes on sliders.
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const MODELS = { laptop: '/_blob/3b53e39ed7b3e15d4e35937ac5e1c08e', phone: '/_blob/a9be4326d7c3b2379477944d92d8cfe5' };
+const local = location.hostname === 'localhost';
+// starting values: his last settings on the Device tilt test page
+const S = {
+  side: 21, updown: 10, follow: 0.1, lift: 1.04, leave: 'back', back: 0.02,
+  lapTurn: 28, lapTip: 40, lapLean: -6, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
+  size: 1, lapSize: 1, phoneSize: 1, camHeight: 10, shine: 0.2, light: 0.8, screen: 1, bg: 'black',
+};
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rad = THREE.MathUtils.degToRad;
+const qHover = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qa = new THREE.Quaternion(), eu = new THREE.Euler();
+const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
+const keys = (kind) => kind === 'laptop' ? ['lapTurn', 'lapTip', 'lapLean'] : ['phoneTurn', 'phoneTip', 'phoneLean'];
+const devices = [];
+
+const css = document.createElement('style');
+css.textContent = `
+  .dev3d .work-card__desk-art, .dev3d .work-card__phone-art { display: none !important; }
+  .dev3d { cursor: grab; touch-action: pan-y; }
+  .dev3d.dragging { cursor: grabbing; }
+  .dev3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+  html[data-dev-bg="black"] .dev3d { background: var(--neutral-900) !important; }
+  .dev3d .button-sm { z-index: 2; }
+`;
+document.head.append(css);
+
+function pose(d) {
+  const [t, p, l] = keys(d.kind).map((k) => S[k]);
+  qRest.setFromAxisAngle(AY, rad(t));
+  qa.setFromAxisAngle(AX, rad(p)); qRest.premultiply(qa);
+  qa.setFromAxisAngle(AZ, rad(l)); qRest.premultiply(qa);
+  qHover.setFromEuler(eu.set(rad(d.y * S.updown), rad(d.x * S.side), 0));
+  d.pivot.quaternion.copy(qRest).premultiply(qHover);
+}
+
+function makeDevice(card, kind) {
+  const media = card.querySelector('.work-card__media');
+  media.classList.add('dev3d');
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  media.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 3, 4); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 50);
+  const pivot = new THREE.Group(); scene.add(pivot);
+  const d = { kind, card, media, renderer, scene, camera, pivot, key, radius: 1, screens: [], glass: [], body: [],
+              tx: 0, ty: 0, x: 0, y: 0, hover: 0, h: 0, raf: 0, ready: false, leaving: false };
+  const draw = () => { if (d.ready) renderer.render(scene, camera); };
+  const fit = () => {
+    const r = media.getBoundingClientRect(); if (!r.width) return;
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height);
+    const fov = rad(camera.fov), f = d.radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
+    const own = kind === 'laptop' ? S.lapSize : S.phoneSize;
+    const dist = f * 0.95 / (S.size * own), e = rad(S.camHeight);
+    camera.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist);
+    camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); draw();
+  };
+  d.fit = fit; d.draw = draw;
+  new ResizeObserver(fit).observe(media);
+
+  new GLTFLoader().load(local ? `/dev3d/${kind}.glb` : MODELS[kind], (gltf) => {
+    const model = gltf.scene, box = new THREE.Box3().setFromObject(model);
+    model.position.sub(box.getCenter(new THREE.Vector3())); pivot.add(model);
+    d.radius = box.getSize(new THREE.Vector3()).length() / 2;
+    model.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const m = o.material;
+      if (m.name === 'screen') {
+        const tex = m.emissiveMap; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const flat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: m.side });
+        flat.name = 'screen'; o.material = flat; d.screens.push(flat);
+      } else if (m.transmission > 0 || m.name === 'Glass') {
+        m.transmission = 0; m.transparent = true; m.opacity = 0; m.depthWrite = false;
+      } else { m.userData.rough = m.roughness ?? 0.5; d.body.push(m); }
+    });
+    d.ready = true; apply(); fit(); kick(d);
+  });
+
+  if (canHover && !still) {
+    card.addEventListener('pointerenter', () => { d.hover = 1; d.leaving = false; kick(d); });
+    card.addEventListener('pointermove', (e) => {
+      const r = media.getBoundingClientRect();
+      d.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      d.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      kick(d);
+    });
+    card.addEventListener('pointerleave', () => {
+      d.hover = 0; if (S.leave === 'back') { d.tx = 0; d.ty = 0; d.leaving = true; } kick(d);
+    });
+  }
+  // drag the device to twist its resting pose; Shift leans it. A drag never opens the card's link.
+  let drag = null, moved = false;
+  media.addEventListener('pointerdown', (e) => {
+    if (!d.ready || e.button !== 0) return;
+    const [t, p, l] = keys(kind);
+    drag = { x: e.clientX, y: e.clientY, t: S[t], p: S[p], l: S[l] }; moved = false;
+    media.setPointerCapture(e.pointerId); media.classList.add('dragging'); e.preventDefault();
+  });
+  media.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const [t, p, l] = keys(kind), dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
+    const c = (v, m) => Math.max(-m, Math.min(m, Math.round(v)));
+    if (e.shiftKey) S[l] = c(drag.l + dx * 0.3, 60);
+    else { S[t] = c(drag.t + dx * 0.4, 180); S[p] = c(drag.p + dy * 0.3, 70); }
+    pose(d); draw();
+  });
+  const end = () => {
+    if (!drag) return; drag = null; media.classList.remove('dragging');
+    const [t, p, l] = keys(kind), g = window.EditPanel && window.EditPanel.group('device-cards');
+    if (g) g.set({ [t]: S[t], [p]: S[p], [l]: S[l] });
+  };
+  media.addEventListener('pointerup', end); media.addEventListener('pointercancel', end);
+  card.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  card.addEventListener('dragstart', (e) => e.preventDefault());
+  devices.push(d);
+}
+
+function step(d) {
+  const k = d.leaving ? S.back : S.follow;
+  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * S.follow;
+  pose(d); d.pivot.scale.setScalar(1 + (S.lift - 1) * d.h); d.draw();
+  const moving = Math.abs(d.tx - d.x) > 0.0005 || Math.abs(d.ty - d.y) > 0.0005 || Math.abs(d.hover - d.h) > 0.0005;
+  d.raf = moving ? requestAnimationFrame(() => step(d)) : 0;
+}
+function kick(d) { if (d.ready && !d.raf) d.raf = requestAnimationFrame(() => step(d)); }
+function apply() {
+  document.documentElement.dataset.devBg = S.bg;
+  for (const d of devices) {
+    d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
+    for (const m of d.screens) m.color.setScalar(S.screen);
+    for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; m.needsUpdate = true; }
+    if (d.ready) { d.fit(); pose(d); d.draw(); }
+  }
+}
+
+const mondai = document.querySelector('.work-card-mondai'), haven = document.querySelector('.work-card-haven');
+if (mondai) makeDevice(mondai, 'laptop');
+if (haven) makeDevice(haven, 'phone');
+apply();
+
+const on = (k) => (v) => { S[k] = v; apply(); devices.forEach(kick); };
+const C = (key, label, min, max, step, unit, hint) => ({ key, label, min, max, step, unit, value: S[key], hint, onInput: on(key) });
+const group = {
+  id: 'device-cards', title: '3D devices in the work cards', tab: 'Motion',
+  note: 'Drag a device to twist its pose; Shift while dragging leans it',
+  controls: [
+    C('size', 'Size of both devices', 0.5, 1.6, 0.01, '×', 'Scales the laptop and the phone together'),
+    C('lapSize', 'Laptop size', 0.5, 1.6, 0.01, '×'),
+    C('phoneSize', 'Phone size', 0.5, 1.6, 0.01, '×'),
+    { key: 'bg', label: 'Card background', type: 'select', options: [['black', 'Black'], ['card', 'Current card colours']], value: S.bg, onInput: on('bg') },
+    C('side', 'Turn left and right', 0, 45, 1, '°'),
+    C('updown', 'Turn up and down', 0, 30, 1, '°'),
+    C('follow', 'Follow speed', 0.02, 0.3, 0.01, '', 'Lower trails behind the cursor longer'),
+    C('lift', 'Grow on hover', 1, 1.15, 0.01, '×'),
+    { key: 'leave', label: 'When the pointer leaves', type: 'select', options: [['back', 'Drifts back to its pose'], ['stay', 'Stays where it is']], value: S.leave, onInput: on('leave') },
+    { ...C('back', 'Drift back speed', 0.005, 0.1, 0.005, '', 'Lower drifts back more slowly'), enabledWhen: (v) => v.leave === 'back' },
+    C('lapTurn', 'Laptop: turn', -180, 180, 1, '°'),
+    C('lapTip', 'Laptop: tip toward you', -70, 70, 1, '°'),
+    C('lapLean', 'Laptop: lean sideways', -60, 60, 1, '°'),
+    C('phoneTurn', 'Phone: turn', -180, 180, 1, '°'),
+    C('phoneTip', 'Phone: tip toward you', -70, 70, 1, '°'),
+    C('phoneLean', 'Phone: lean sideways', -60, 60, 1, '°'),
+    C('camHeight', 'Camera height', 0, 35, 1, '°', 'How far above the device we look from'),
+    C('shine', 'Shine on the body', 0, 1, 0.05, '', '0 is fully matte'),
+    C('light', 'Light on the body', 0.2, 2.5, 0.05, '×'),
+    C('screen', 'Screen brightness', 0.4, 1, 0.05, '×'),
+  ],
+};
+window.EditPanel ? window.EditPanel.register(group) : (window.EditPanelQueue ||= []).push(group);
