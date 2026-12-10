@@ -7,6 +7,7 @@
   <title>Work grid</title>
   <link rel="stylesheet" href="/css/tokens.css">
   <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/dev/work-grid/work-grid.css">
 </head>
 <body>
@@ -17,7 +18,7 @@
       <div class="wg__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <ul class="wg__grid" aria-label="Case studies">
         <li>
-          <a class="wg-card" href="/mondai/framework/" data-card="framework">
+          <a class="wg-card" href="/mondai/framework/" data-card="framework" data-cursor="button" data-cursor-label="Framework CS" data-cursor-icon="arrow">
             <span class="wg-card__head">
               <span class="wg-card__name">Framework</span>
               <svg class="wg-card__arrow" viewBox="0 0 10.8333 10.8333" aria-hidden="true"><path d="M0.833333 0V1.66667H7.99167L0 9.65833L1.175 10.8333L9.16667 2.84167V10H10.8333V0H0.833333Z"/></svg>
@@ -31,7 +32,7 @@
           </a>
         </li>
         <li>
-          <a class="wg-card" href="/mondai/" data-card="design-system">
+          <a class="wg-card" href="/mondai/" data-card="design-system" data-cursor="button" data-cursor-label="Coming soon">
             <span class="wg-card__head">
               <span class="wg-card__name">Design system</span>
               <svg class="wg-card__arrow" viewBox="0 0 10.8333 10.8333" aria-hidden="true"><path d="M0.833333 0V1.66667H7.99167L0 9.65833L1.175 10.8333L9.16667 2.84167V10H10.8333V0H0.833333Z"/></svg>
@@ -45,7 +46,7 @@
           </a>
         </li>
         <li>
-          <a class="wg-card" href="/haven/" data-card="haven">
+          <a class="wg-card" href="/haven/" data-card="haven" data-cursor="button" data-cursor-label="Haven CS" data-cursor-icon="arrow">
             <span class="wg-card__head">
               <span class="wg-card__name">Haven</span>
               <svg class="wg-card__arrow" viewBox="0 0 10.8333 10.8333" aria-hidden="true"><path d="M0.833333 0V1.66667H7.99167L0 9.65833L1.175 10.8333L9.16667 2.84167V10H10.8333V0H0.833333Z"/></svg>
@@ -62,5 +63,6 @@
       <div class="wg__ticks" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     </section>
   </main>
+<script src="/js/site-cursor.js" defer></script>
 </body>
 </html>
