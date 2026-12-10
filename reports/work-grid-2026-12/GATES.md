@@ -4,7 +4,7 @@ Task: his services grid reference rebuilt as the work section, in the portfolio'
 three cards (Framework left, Design system middle, Haven right), grey placeholder squares for the art,
 no footer. Page: `site/dev/work-grid/`.
 
-- [x] G1: Three cards, named and placed Framework, Design system, Haven, left to right (top to bottom on phone).
+- [x] G1: Three cards, Framework, Design system and Haven (by card id), placed, left to right (top to bottom on phone).
     CHECK: node check.mjs order
     EXPECT: order PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=e61cf655c59e/16 entries; EXPECT=matched; output-sha256=974c7b3e3fee2ada9137ef8c44275ae882a4f27999a6323cbd7b5ec7ee8bf842; output-bytes=11

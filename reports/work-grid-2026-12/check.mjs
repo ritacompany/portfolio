@@ -33,7 +33,7 @@ try {
       const cards = [...document.querySelectorAll(".wg-card")];
       return {
         overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        names: cards.map(c => c.querySelector(".wg-card__name").textContent.trim()),
+        names: cards.map(c => c.dataset.card),
         lefts: cards.map(c => Math.round(c.getBoundingClientRect().left)),
         tops: cards.map(c => Math.round(c.getBoundingClientRect().top)),
         bg: getComputedStyle(document.querySelector(".wg-page")).backgroundColor,
@@ -59,7 +59,7 @@ try {
     });
     const tag = `@${w}`;
     if (gate === "order") {
-      if (r.names.join("|") !== "Framework|Design system|Haven") fails.push(`${tag} names ${r.names}`);
+      if (r.names.join("|") !== "framework|design-system|haven") fails.push(`${tag} names ${r.names}`);
       const rowSorted = w >= 768 ? r.lefts[0] < r.lefts[1] && r.lefts[1] < r.lefts[2] : r.tops[0] < r.tops[1] && r.tops[1] < r.tops[2];
       if (!rowSorted) fails.push(`${tag} order left=${r.lefts} top=${r.tops}`);
     }

@@ -5,7 +5,7 @@
 .wg-page {
   --wg-paper: var(--neutral-000);
   --wg-ink: var(--neutral-900);
-  --wg-mute: var(--neutral-650);
+  --wg-mute: var(--neutral-900); /* higher contrast, his call 10 Dec: the company line and category in full ink */
   --wg-rule: var(--neutral-300);
   --wg-tick: var(--neutral-500);
   --wg-ph: var(--neutral-200);
@@ -85,7 +85,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
 .wg-card__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; }
 /* The category is plain text, not a chip: on this site a shape means it does something (outline pill:
    hover for more; white square: link), and the whole card is already the link. His call, 10 Dec, from the
-   chip types research (site/dev/chip-types/), set in the capitals line's dark grey for contrast. */
+   chip types research (site/dev/chip-types/), set in full ink like the company line. */
 .wg-chip {
   font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
   color: var(--wg-mute); white-space: nowrap; transition: color 400ms var(--ease-quart-out);
@@ -100,7 +100,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
 .wg-card:focus-visible .wg-card__kind,
 .wg-card.is-hover .wg-card__kind,
 .wg-card:focus-visible .wg-chip,
-.wg-card.is-hover .wg-chip { color: var(--neutral-300); }
+.wg-card.is-hover .wg-chip { color: var(--neutral-000); }
 .wg-card:focus-visible .wg-card__desc,
 .wg-card.is-hover .wg-card__desc { color: var(--neutral-000); }
 .wg-card:focus-visible .wg-card__ph,
@@ -111,7 +111,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
 @media (hover: hover) and (min-width: 1200px) {
   .wg-card:hover { background: var(--wg-ink); color: var(--neutral-000); }
   .wg-card:hover { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
-  .wg-card:hover .wg-card__kind, .wg-card:hover .wg-chip { color: var(--neutral-300); }
+  .wg-card:hover .wg-card__kind, .wg-card:hover .wg-chip { color: var(--neutral-000); }
   .wg-card:hover .wg-card__desc { color: var(--neutral-000); }
   .wg-card:hover .wg-card__ph { background: var(--wg-ph-hover); transform: scale(1.035); }
   .wg-card:hover .wg-card__arrow { transform: translate(2px, -2px); }
@@ -124,7 +124,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
   .wg__ticks i:nth-child(n+9) { display: none; }
   .wg-card__ph { width: 56%; }
   .wg-card__desc { min-height: calc(4 * 22px); }
-  .wg-card__kind { min-height: calc(2 * 17px); }
+  .wg-card__head { min-height: calc(2 * 28px); }
   .wg-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
   .wg-card__chips { justify-content: flex-start; }
 }
@@ -139,7 +139,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
   .wg-card { aspect-ratio: 1; min-height: 0; }
   .wg-card__ph { width: 48%; }
   .wg-card__desc { min-height: 0; }
-  .wg-card__kind { min-height: 0; }
+  .wg-card__head { min-height: 0; }
   .wg-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
   .wg-card__chips { justify-content: flex-start; }
 }
