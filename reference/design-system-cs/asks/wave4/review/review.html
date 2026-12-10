@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS3 outline review</title>
+<meta name="claude:search" content="A review board for a case study outline, one part at a time. Each part shows what it says and why it is there, with a recommendation; the reviewer marks it keep, change or cut and adds a note, and the answers save on their own and go back with one send. Dark, quiet interface with a part list on the left and a response panel on the right.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tool.css">
+<style>
+/* VOICE work: a quiet review board. IDEA a marked up proof, one part at a time.
+   PICTURE the part itself, large, with the story strip above showing where it sits.
+   COLOUR the starter's dark neutrals only. TYPE Aspekta. LAYOUT parts left, the part centre, answer right; phone stacks part then answer. */
+.strip{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:2px 0 4px;margin-bottom:28px}
+.strip button{flex:none;height:30px;padding:0 10px;border-radius:999px;background:var(--fill);color:var(--dim);font-size:var(--fs-s);white-space:nowrap}
+.strip button:hover{background:var(--fill2);color:var(--text)}
+.strip button[aria-current=true]{background:var(--fill3);color:var(--text)}
+.strip button[data-v=keep]::after{content:" · keep"}
+.strip button[data-v=change]::after{content:" · change"}
+.strip button[data-v=cut]::after{content:" · cut"}
+.part{display:grid;gap:22px;max-width:760px}
+.part .kicker{color:var(--dim);font-size:var(--fs-m)}
+.part h1{font-size:var(--fs-title);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.part .lead{font-size:20px;line-height:1.4;color:var(--text);max-width:34em}
+.blk{display:grid;gap:10px;padding:18px 20px;border:1px solid var(--line);border-radius:16px;background:var(--fill)}
+.blk h2{font-size:var(--fs-m);font-weight:500;color:var(--dim)}
+.blk ul{margin:0;padding-left:18px;display:grid;gap:8px;font-size:var(--fs-l);line-height:1.45}
+.blk p{font-size:var(--fs-l);line-height:1.45}
+.chain{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:var(--fs-m)}
+.chain span{padding:4px 10px;border-radius:999px;background:var(--fill2)}
+.chain b{color:var(--dim);font-weight:400}
+.nav2{display:flex;gap:8px;align-items:center}
+.ans{display:grid;gap:14px;align-content:start}
+.ans .seg{width:100%}
+.ans .seg button{flex:1}
+.take{padding:12px 14px;border-radius:12px;background:var(--fill);font-size:var(--fs-m);line-height:1.45}
+.take b{font-weight:500}
+textarea#note{width:100%;min-height:180px;resize:vertical;padding:12px;border:1px solid var(--line2);border-radius:12px;background:var(--fill);font-size:16px;line-height:1.5}
+textarea#note:focus{border-color:var(--line3);outline:0}
+.mic[aria-pressed=true]{background:var(--fill3);color:var(--text)}
+.done{display:grid;gap:8px;padding:14px;border-radius:12px;background:var(--fill2);font-size:var(--fs-m)}
+.row b{margin-left:auto;font-weight:400;font-size:var(--fs-s);color:var(--dim)}
+@media(max-width:760px){.part .lead{font-size:18px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Parts">
+    <div class="brandrow">
+      <span class="brand">CS3 outline</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the part list" title="Hide the part list"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+    </div>
+    <div><span class="label">Parts</span><nav class="nav" id="list" aria-label="Parts"></nav></div>
+    <p class="hint" style="padding:0 8px" id="count"></p>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the part list" title="Show the part list"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+
+  <main class="centre">
+    <div class="top">
+      <div class="nav2">
+        <button class="ib" type="button" id="prev" aria-label="Previous part" title="Previous part (left arrow)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5l-5 5 5 5"/></svg></button>
+        <button class="ib" type="button" id="next" aria-label="Next part" title="Next part (right arrow)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5l5 5-5 5"/></svg></button>
+      </div>
+      <span class="what" id="what"></span>
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="solid" type="button" id="finish">Send to Claude</button>
+    </div>
+    <div class="stage"><div class="wrap">
+      <div class="strip" id="strip" aria-label="Where this part sits in the page"></div>
+      <article class="part" id="part"></article>
+    </div></div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the response panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Your response">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
+      <button role="tab" id="tabAns" aria-controls="paneAns" aria-selected="true">Your response</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the response panel" title="Hide the response panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane ans" id="paneAns" role="tabpanel" aria-labelledby="tabAns">
+      <div class="take" id="take"></div>
+      <div class="seg" role="group" aria-label="Your call on this part">
+        <button type="button" data-v="keep" aria-pressed="false">Keep</button>
+        <button type="button" data-v="change" aria-pressed="false">Change</button>
+        <button type="button" data-v="cut" aria-pressed="false">Cut</button>
+      </div>
+      <label class="label" for="note">Your notes on this part</label>
+      <textarea id="note" placeholder="What to change, add or drop, in your words"></textarea>
+      <button class="ghost mic" type="button" id="mic" hidden aria-pressed="false">Speak a note</button>
+      <p class="hint" id="where">Saved on this device as you type.</p>
+      <div class="done" id="done" hidden></div>
+    </div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the response panel" title="Show the response panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<script src="tool.js"></script>
+<script>
+{
+const P = [
+ {id:'argument', short:'The argument', kicker:'What the page argues', title:'An AI scalable design system',
+  lead:'I designed Mondai\'s design system so people and AI can read it, know what each part is for and build screens from it.',
+  says:['Mondai\'s design can grow as AI gets better.','Quality doesn\'t depend on who or what drew a screen.'],
+  extra:['What a reader should retell','The system is made to explain itself and carry my standard, so a person or an AI can build a Mondai screen without asking me, and it still looks like Mondai.'],
+  take:'Keep. It\'s the core idea you approved on 2 Dec, in plain words.'},
+ {id:'opening', short:'How it opens', kicker:'The first thing a reader learns', title:'A startup that needed its own system',
+  lead:'Mondai hasn\'t launched, and a product like it is expected to have a design system of its own. I designed and built it.',
+  says:['The stake: AI can now build screens in a design file, but it\'s only as good as what the system tells it.','A system written for people who already know the product leaves an AI guessing.'],
+  take:'Keep. It opens on Mondai\'s situation, not on a library that fell short.'},
+ {id:'problems', short:'The problems', kicker:'Four conditions, all still true at the end', title:'What the system works under',
+  lead:'None of these is something broken. Each later part opens on one of them.',
+  says:['A system of its own, built with what Mondai had: me as lead, a small part time team and AI.','A new kind of reader: an AI that builds from the system and can\'t ask what anything is for.','One person\'s eye: AI can make more screens than one lead can look at closely.','A field that keeps moving: the tools for handing a system to AI changed more than once this year.'],
+  take:'Keep for now. These are still your placeholders from 4 Dec. "One person\'s eye" may want a plainer name.'},
+ {id:'story', short:'The story', kicker:'How the page moves', title:'From where Mondai stands to what\'s still open',
+  chain:['Where Mondai stands','The four problems','The system in one view','Built for a reader that can\'t ask','Reasons kept with the rules','My standard, checks and review','The system at work','What\'s still open'],
+  says:['Timing is a plain fact: there was room to do the work, the year AI could build in a design file.','Each part opens on the problem it answers.'],
+  take:'Keep. One thread, in the order things cause each other.'},
+ {id:'s1', short:'1 Hero', kicker:'Section 1', title:'The hero',
+  says:['What Mondai is, and that it needed its own design system.','I designed and built it from a button, a palette, four brand images and two typefaces.','I made it so AI can build from it too, and it\'s still being built.'],
+  why:'A hiring manager decides in seconds, so the top carries the situation, the stake and my role, like my framework and Haven pages.',
+  take:'Keep. Same shape as your two shipped pages.'},
+ {id:'s2', short:'2 Where Mondai stands', kicker:'Section 2', title:'Where Mondai stands',
+  says:['Mondai designs one feature after another in short sprints.','This year AI could build in a design file, and there was room to do the work.','Four numbered cards, one per problem, two sentences each.'],
+  why:'The reader meets the problems once, before any of my work. It does what "The data" does on Haven.',
+  take:'Keep. This is where the problems you asked to see on 4 Dec now live.'},
+ {id:'s3', short:'3 The system in one view', kicker:'Section 3', title:'The system I designed, in one view',
+  says:['Colour, type, grid and components, grown from the starting kit.','Made for people and AI to build from the same source.','One diagram: pick a part, read what it\'s for, use its named values, hand off with the same names.'],
+  why:'The reader sees it as my design before seeing how it works, like the framework page\'s foundation section.',
+  take:'Keep. It shows the system as your design, not as fixes.'},
+ {id:'s4', short:'4 Built for a reader', kicker:'Section 4, answers problem 2', title:'Built for a reader that can\'t ask',
+  says:['Colours are named for their job, and the colour picker offers only those jobs.','Spacing sits on one scale with a guide.','Components say what they\'re for: 4 of 94 on 1 Oct, 105 of 106 on 6 Nov.'],
+  why:'This is what AI scalable means in practice, shown on the parts themselves.',
+  take:'Keep, and keep it from turning into a tour of colour, spacing and components.'},
+ {id:'s5', short:'5 Reasons with rules', kicker:'Section 5, answers problems 2 and 4', title:'Reasons kept with the rules',
+  says:['Each rule carries its reason, so a builder can tell a default from a law.','Example: buttons in a dialog or popover usually fill it; a popover that needs otherwise keeps its own rule.','Designed not to be tied to one tool; getting it beyond the design file is still being built.'],
+  why:'Judgment shown as a rule with its reason, not as a list of calls.',
+  take:'Keep. The example is your own 9 Oct decision.'},
+ {id:'s6', short:'6 Checks and review', kicker:'Section 6, answers problem 3', title:'My standard, held by checks and by my review',
+  says:['What a script can test is checked on the real design file.','What needs judgment comes to me, and each correction becomes a new check or rule.','A check only counts once it catches mistakes planted on purpose. The log of those grew from 10 entries on 14 Oct to 74 on 6 Nov.'],
+  why:'This is how quality stops depending on who drew a screen.',
+  take:'Keep.'},
+ {id:'s7', short:'7 At work', kicker:'Section 7, answers problems 1 and 3', title:'The system at work',
+  says:['Real sprints are built from it; Studio, 42 screens, is the latest.','The design check looks for five kinds of break, like a value not tied to the system.','Two earlier features reached developers with 596 and 97 of those. The two since: none from the agents.'],
+  why:'The whole thing working once, before the limits. Sprints are the setting, never a speed story.',
+  take:'Keep. Every number is checked against the record.'},
+ {id:'s8', short:'8 Still open', kicker:'Section 8', title:'What\'s still open, and where it goes',
+  says:['AI agents given only the library aren\'t better yet: about 31 mistakes a build in October, 35 in November (about 31 once mistakes that weren\'t theirs are taken out).','My review is still the last step and hasn\'t shrunk.','Spacing inside components is mostly not tied to the scale yet, and reaching other tools is still being built.','Direction: as AI gets better, a small team\'s design keeps growing with it.'],
+  why:'Honest gaps make the rest believable, and it ends on where it\'s going, like the framework page.',
+  take:'Keep.'},
+ {id:'s9', short:'9 Next case study', kicker:'Section 9', title:'A card to the next case study',
+  says:['The same card your framework and Haven pages end on.'],
+  take:'Keep.'}
+];
+const st = Tool.store('cs3-outline-review-v1', { i:0, a:{} });
+let db = null, live = {};
+const ans = id => ({ ...(st.get().a[id]||{}), ...(live[id]||{}) });
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const label = v => v ? v[0].toUpperCase()+v.slice(1) : '';
+
+function drawList(){
+  const n = $('#list'); n.textContent = '';
+  P.forEach((p,i) => {
+    const b = document.createElement('button'); b.type='button'; b.className='row';
+    b.setAttribute('aria-current', String(i===st.get().i));
+    b.innerHTML = '<span></span><b></b>'; b.firstChild.textContent = p.short; b.lastChild.textContent = label(ans(p.id).v);
+    b.onclick = () => go(i); n.appendChild(b);
+  });
+  const done = P.filter(p => ans(p.id).v).length;
+  $('#count').textContent = done + ' of ' + P.length + ' parts answered. Left and right arrows move between parts.';
+}
+function drawStrip(){
+  const s = $('#strip'); s.textContent = '';
+  P.forEach((p,i) => { const b = document.createElement('button'); b.type='button'; b.textContent = p.short;
+    b.setAttribute('aria-current', String(i===st.get().i)); if (ans(p.id).v) b.dataset.v = ans(p.id).v; b.onclick = () => go(i); s.appendChild(b); });
+  s.querySelector('[aria-current=true]')?.scrollIntoView({block:'nearest',inline:'nearest'});
+}
+function drawPart(){
+  const p = P[st.get().i];
+  let h = '<span class="kicker">'+esc(p.kicker)+'</span><h1>'+esc(p.title)+'</h1>';
+  if (p.lead) h += '<p class="lead">'+esc(p.lead)+'</p>';
+  if (p.chain) h += '<div class="blk"><h2>The order</h2><div class="chain">'+p.chain.map(esc).map(c=>'<span>'+c+'</span>').join('<b>then</b>')+'</div></div>';
+  h += '<div class="blk"><h2>'+(p.id.startsWith('s')&&p.id!=='story'?'What it says':'In short')+'</h2><ul>'+p.says.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  if (p.extra) h += '<div class="blk"><h2>'+esc(p.extra[0])+'</h2><p>'+esc(p.extra[1])+'</p></div>';
+  if (p.why) h += '<div class="blk"><h2>Why it\'s here</h2><p>'+esc(p.why)+'</p></div>';
+  $('#part').innerHTML = h;
+  $('#what').textContent = (st.get().i+1)+' of '+P.length+': '+p.short;
+  $('#take').innerHTML = '<b>My take.</b> '; $('#take').append(p.take);
+  const a = ans(p.id);
+  document.querySelectorAll('[data-v]').forEach(b => { if (b.closest('.seg')) b.setAttribute('aria-pressed', String(b.dataset.v===a.v)); });
+  if (document.activeElement !== $('#note')) $('#note').value = a.note || '';
+}
+function drawAll(){ drawList(); drawStrip(); drawPart(); }
+function go(i){ st.set({ i: Math.max(0, Math.min(P.length-1, i)) }); drawAll(); }
+
+let tmr;
+function save(id, patch){
+  const a = { ...ans(id), ...patch, at: Date.now() };
+  st.set({ a: { ...st.get().a, [id]: a } }); live[id] = a; drawList(); drawStrip();
+  if (!db) return;
+  clearTimeout(tmr); tmr = setTimeout(() => {
+    db.doc('outline-review/'+id).set(a).then(() => { $('[data-saved]').textContent = 'Saved for Claude'; })
+      .catch(() => { $('[data-saved]').textContent = 'Saved on this device only'; });
+  }, 500);
+}
+document.querySelectorAll('.seg [data-v]').forEach(b => b.onclick = () => { const p = P[st.get().i]; save(p.id, { v: ans(p.id).v===b.dataset.v ? '' : b.dataset.v }); drawPart(); });
+$('#note').addEventListener('input', e => save(P[st.get().i].id, { note: e.target.value }));
+$('#prev').onclick = () => go(st.get().i-1);
+$('#next').onclick = () => go(st.get().i+1);
+addEventListener('keydown', e => { if (e.target.closest('textarea,input')) return; if (e.key==='ArrowLeft') go(st.get().i-1); if (e.key==='ArrowRight') go(st.get().i+1); });
+
+function summary(){
+  return P.map(p => { const a = ans(p.id); return p.short+': '+(label(a.v)||'no answer')+(a.note?'\n  '+a.note.replace(/\n/g,'\n  '):''); }).join('\n');
+}
+$('#finish').onclick = async () => {
+  const open = P.filter(p => !ans(p.id).v).map(p => p.short);
+  const d = $('#done'); d.hidden = false;
+  if (db) {
+    try { await db.doc('outline-review/_finish').set({ at: Date.now(), open }); d.textContent = 'Sent. Claude reads your answers from here; go back to the chat when you like.' + (open.length ? ' Still unanswered: ' + open.join(', ') + '.' : ''); return; }
+    catch (e) {}
+  }
+  d.textContent = 'This view can\'t reach Claude directly, so copy your answers into the chat.';
+  Tool.send('Your answers on the CS3 outline', summary());
+};
+
+Tool.shell(st); Tool.tabs(st); drawAll();
+
+(async () => {
+  try {
+    db = await window.claude?.use?.('db');
+    if (!db) return;
+    $('#where').textContent = 'Saved as you type. Claude reads these when you press Send to Claude.';
+    const t = setTimeout(() => {}, 10000);
+    db.collection('outline-review').onSnapshot(snap => {
+      clearTimeout(t);
+      for (const d of snap.docs) if (d.id !== '_finish') live[d.id] = d.data();
+      drawAll();
+    }, () => clearTimeout(t));
+  } catch (e) { db = null; }
+})();
+(async () => {
+  try {
+    const dict = await window.claude?.use?.('dictation'); if (!dict) return;
+    const m = $('#mic'); m.hidden = false; let on = false;
+    dict.onFinal(({text}) => { const n = $('#note'); n.value = (n.value ? n.value.trimEnd()+' ' : '') + text; save(P[st.get().i].id, { note: n.value }); });
+    dict.onState(({state}) => { on = state === 'listening'; m.setAttribute('aria-pressed', String(on)); m.textContent = on ? 'Stop' : 'Speak a note'; });
+    m.onclick = () => { if (on) dict.stop(); else dict.start().catch(() => { m.hidden = true; }); };
+  } catch (e) {}
+})();
+}
+</script>
+</body>
+</html>
