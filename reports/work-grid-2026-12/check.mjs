@@ -81,7 +81,18 @@ try {
       if (/[–—]|--/.test(r.text)) fails.push(`${tag} dash`);
       if (/,\s+(and|or)\s/i.test(r.text)) fails.push(`${tag} oxford`);
     }
+    if (gate === "dark") {
+      if (r.bg !== "rgb(4, 4, 5)" || r.bodyBg !== "rgb(4, 4, 5)") fails.push(`${tag} page bg ${r.bg} ${r.bodyBg}`);
+      const d = await page.evaluate(async () => {
+        const c = document.querySelector(".wg-card"), pick = el => [getComputedStyle(c).backgroundColor, ...[".wg-card__name", ".wg-card__desc", ".wg-card__tags"].map(s => getComputedStyle(c.querySelector(s)).color)];
+        const rest = pick(); c.classList.add("is-hover"); await new Promise(f => setTimeout(f, 800)); const hov = pick(); c.classList.remove("is-hover"); return { rest, hov };
+      });
+      const light = "rgb(242, 241, 248)", dark = "rgb(4, 4, 5)";
+      if (!/rgba\(0, 0, 0, 0\)|rgb\(4, 4, 5\)/.test(d.rest[0]) || d.rest.slice(1).some(x => x !== light)) fails.push(`${tag} rest ${d.rest}`);
+      if (d.hov[0] !== light || d.hov.slice(1).some(x => x !== dark)) fails.push(`${tag} hover ${d.hov}`);
+    }
     await page.close();
   }
 } finally { await browser.close(); srv.kill(); }
+if (gate === "dark" && /#[0-9a-f]{3,8}\b/i.test(readFileSync(join(root, "site/dev/work-grid/c-dark/dark.css"), "utf8"))) fails.push("hex in dark.css");
 console.log(fails.length ? `${gate} FAIL ${fails.join("; ")}` : `${gate} PASS`);

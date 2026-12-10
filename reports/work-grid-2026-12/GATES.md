@@ -42,3 +42,27 @@ no footer. Page: `site/dev/work-grid/`.
 - [x] G6: A review preview at 390, 768, 1024, 1150 and 1440 is published and its link is in the reply.
     MANUAL: published artifact URL recorded here.
     EVIDENCE: https://claude.ai/artifact/CyWRt1pvuLFyhbGmjLtofU, version 1796862428-e3c9, 10 Dec.
+
+- [x] G9: Dark version: black page, light type at rest; the hovered card turns light with black type; no hex in its stylesheet.
+    CHECK: WG_PAGE=/dev/work-grid/c-dark/ node check.mjs dark
+    EXPECT: dark PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=0f1dfa6cb585/16 entries; EXPECT=matched; output-sha256=d99e996a57bd0f64d10b1b8874f39ed987eef914d0cd082dd879df093bc48561; output-bytes=10
+
+- [x] G10: Dark version: no card clips and nothing scrolls sideways at any width.
+    CHECK: WG_PAGE=/dev/work-grid/c-dark/ node check.mjs fit
+    EXPECT: fit PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=0f1dfa6cb585/16 entries; EXPECT=matched; output-sha256=9739a0765a6b4c06a390d401940ec0e25ff71ae698c7736172fcbbd05e884937; output-bytes=9
+
+- [x] G12: Dark version: every overview is three lines or fewer and no title is in capitals.
+    CHECK: WG_PAGE=/dev/work-grid/c-dark/ node check.mjs lines
+    EXPECT: lines PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=0f1dfa6cb585/16 entries; EXPECT=matched; output-sha256=35ad970fc7e034d8a3fd6e515ea83b98a008faf68870f22cfec6d41722ecd9c8; output-bytes=11
+
+- [x] G13: Dark version: cards and title sit on the site grid.
+    CHECK: WG_PAGE=/dev/work-grid/c-dark/ node check.mjs align
+    EXPECT: align PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=0f1dfa6cb585/16 entries; EXPECT=matched; output-sha256=35a3e4a9972b11e133af09a4b84d4f955f4c82fa3f60322026896b29055e5e88; output-bytes=11
+
+- [x] G11: The dark review preview is published and its link is in the reply.
+    MANUAL: published artifact URL recorded here.
+    EVIDENCE: https://claude.ai/artifact/Mhh3wxMaUqCsm4P3s2L7YQ, version 1796871607-2fc1, 10 Dec.
