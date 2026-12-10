@@ -7,7 +7,6 @@
   --wg-ink: var(--neutral-900);
   --wg-mute: var(--neutral-900); /* higher contrast, his call 10 Dec: the company line and category in full ink */
   --wg-rule: var(--neutral-300);
-  --wg-tick: var(--neutral-500);
   --wg-ph: var(--neutral-200);
   --wg-ph-hover: var(--neutral-600);
   --wg-pad: 20px;
@@ -23,17 +22,8 @@ body:has(.wg-page) { background: var(--neutral-000); }
 
 /* On the site grid (12 columns, 40 margin, 40 gutter at 1440). Each card cell runs half a gutter past its
    four columns on both sides, so the hairlines fall in the middle of the gutters and the card text, padded
-   half a gutter, starts exactly on columns 1, 5 and 9, in line with the title. The dots sit on the same
-   gutter centres as the hairlines. */
+   half a gutter, starts exactly on columns 1, 5 and 9, in line with the title. */
 .wg { --half: calc(var(--grid-gutter) / 2); }
-.wg__ticks {
-  position: relative; display: grid; height: 2px;
-  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gutter);
-  margin-inline: var(--grid-margin);
-}
-.wg__ticks i { width: 2px; height: 2px; border-radius: 50%; background: var(--wg-tick); transform: translateX(calc(-1 * var(--half) - 1px)); }
-.wg__ticks::after { content: ""; position: absolute; right: calc(-1 * var(--half) - 1px); top: 0; width: 2px; height: 2px; border-radius: 50%; background: var(--wg-tick); }
-.wg__grid + .wg__ticks { margin-top: 40px; }
 
 .wg__title {
   display: flex; align-items: baseline; gap: 0.18em;
@@ -121,7 +111,6 @@ body:has(.wg-page) { background: var(--neutral-000); }
 @media (max-width: 1199.98px) {
   .wg-page { --wg-pad: 16px; padding-block: 96px; }
   .wg-card { aspect-ratio: auto; min-height: 400px; }
-  .wg__ticks i:nth-child(n+9) { display: none; }
   .wg-card__ph { width: 56%; }
   .wg-card__desc { min-height: calc(4 * 22px); }
   .wg-card__head { min-height: calc(2 * 28px); }
@@ -133,7 +122,6 @@ body:has(.wg-page) { background: var(--neutral-000); }
 @media (max-width: 767.98px) {
   .wg-page { padding-block: 72px; }
   .wg__title { padding-block: 32px; }
-  .wg__ticks i:nth-child(n+5) { display: none; }
   .wg__grid { grid-template-columns: 1fr; margin-top: 24px; }
   .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
   .wg-card { aspect-ratio: 1; min-height: 0; }

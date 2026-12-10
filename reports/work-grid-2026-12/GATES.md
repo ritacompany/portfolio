@@ -63,6 +63,16 @@ no footer. Page: `site/dev/work-grid/`.
     EXPECT: align PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=0f1dfa6cb585/16 entries; EXPECT=matched; output-sha256=35a3e4a9972b11e133af09a4b84d4f955f4c82fa3f60322026896b29055e5e88; output-bytes=11
 
+- [x] G14: Light version C has no grid dots above the title, under the title or under the cards.
+    CHECK: WG_PAGE=/dev/work-grid/c/ node check.mjs dots
+    EXPECT: dots PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=d84d01c9cfba/16 entries; EXPECT=matched; output-sha256=d6dcd1790a589bda8a9a55858a603591fcf4276ee542637119e0606c68b56f74; output-bytes=10
+
+- [x] G15: Dark version C has no grid dots either.
+    CHECK: WG_PAGE=/dev/work-grid/c-dark/ node check.mjs dots
+    EXPECT: dots PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=d84d01c9cfba/16 entries; EXPECT=matched; output-sha256=d6dcd1790a589bda8a9a55858a603591fcf4276ee542637119e0606c68b56f74; output-bytes=10
+
 - [x] G11: The dark review preview is published and its link is in the reply.
     MANUAL: published artifact URL recorded here.
     EVIDENCE: https://claude.ai/artifact/Mhh3wxMaUqCsm4P3s2L7YQ, version 1796871607-2fc1, 10 Dec.

@@ -81,6 +81,7 @@ try {
       if (/[–—]|--/.test(r.text)) fails.push(`${tag} dash`);
       if (/,\s+(and|or)\s/i.test(r.text)) fails.push(`${tag} oxford`);
     }
+    if (gate === "dots") { const n = await page.evaluate(() => document.querySelectorAll(".wg__ticks, .wg__ticks i").length); if (n) fails.push(`${tag} ${n} grid dots`); }
     if (gate === "dark") {
       if (r.bg !== "rgb(4, 4, 5)" || r.bodyBg !== "rgb(4, 4, 5)") fails.push(`${tag} page bg ${r.bg} ${r.bodyBg}`);
       const d = await page.evaluate(async () => {

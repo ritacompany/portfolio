@@ -6,7 +6,6 @@ body:has(.wg-dark) { background: var(--neutral-900); }
   --wg-ink: var(--neutral-050);
   --wg-mute: var(--neutral-050);
   --wg-rule: var(--neutral-675);
-  --wg-tick: var(--neutral-590);
   --wg-ph: var(--neutral-700);
   --wg-ph-hover: var(--neutral-300);
 }
