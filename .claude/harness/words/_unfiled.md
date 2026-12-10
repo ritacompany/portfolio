@@ -14,3 +14,6 @@ What do you mean the harness filed the restart brief as your words? I don't know
 ## 2026-12-09T20:08Z session cdd54961-04a
 Well we the thing I remember the most recently is us discussing like we made some changes because the output was shit and like also wasn't following along with the other process previously but we've made quite a lot of updates we've also added some other things that should help with the process I believe so I'm a little bit like I didn't I've never I don't think I've read an outline I've read something similar to an outline oh no I have read outlines recently and I didn't like them so it probably did want us to start over in that context if you can look up that context?
 
+## 2026-12-10T19:37Z session cdd54961-04a
+yes
+

@@ -118,6 +118,30 @@ export function appendEntry(file, session, text, ts = new Date().toISOString().s
   return true;
 }
 
+// Whether a prompt was typed by him. The transcript marks each message's origin ("human" for him;
+// "task-notification" for the brief that opens a session another chat started). When the row is
+// there, its origin decides. When it is not yet written, a session opened by another chat
+// (CLAUDE_CODE_CHILD_SESSION) whose transcript has no message from him yet is on its opening brief,
+// so it is not filed; anything he types later is still picked up from the transcript by first-touch.
+export function typedByHim(transcriptPath, text) {
+  const rows = [];
+  if (transcriptPath && fs.existsSync(transcriptPath)) {
+    for (const line of fs.readFileSync(transcriptPath, "utf8").split("\n")) {
+      if (!line.trim()) continue;
+      try { rows.push(JSON.parse(line)); } catch {}
+    }
+  }
+  const users = rows.filter(r => r && r.type === "user" && !r.isSidechain && !r.isMeta && r.origin && typeof r.origin === "object");
+  const want = String(text).trim();
+  for (let i = users.length - 1; i >= 0; i--) {
+    const c = (users[i].message || {}).content;
+    const t = typeof c === "string" ? c : Array.isArray(c) ? c.filter(b => b && b.type === "text").map(b => b.text || "").join("\n") : "";
+    if (cleanPrompt(t) === want) return users[i].origin.kind === "human";
+  }
+  if (process.env.CLAUDE_CODE_CHILD_SESSION === "1" && !users.some(r => r.origin.kind === "human")) return false;
+  return true;
+}
+
 // His typed messages in a chat, read from its transcript, oldest first. Used when the prompt hook
 // did not run for a message (the chat was opened in another folder, or the kit arrived mid chat).
 export function typedMessages(transcriptPath) {
