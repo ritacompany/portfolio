@@ -1,4 +1,4 @@
-// Preview only: the live 3D laptop and phone in the work grid (version C, PR 102), in the Framework and
+// Preview only: the live 3D laptop and phone in the work grid (version D, his Figma "new work section"), in the Framework and
 // Haven squares. Tilt toward the cursor, drift back to a resting pose, drag to twist the pose. Runs inside the
 // tuner's preview frame (../index.html, js/tuner.js): values arrive as messages and saved values are read at start.
 import * as THREE from 'three';
@@ -24,16 +24,13 @@ const css = document.createElement('style');
 css.textContent = `
   .wg-card__media.dev3d { position: relative; cursor: grab; touch-action: pan-y; }
   .wg-card__media.dev3d.dragging { cursor: grabbing; }
-  .dev3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  .dev3d canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
   html[data-dev-square="off"] .dev3d .wg-card__ph { visibility: hidden; }
-  /* Spacing, from the tuner: square size, square moved up or down, room above and below it */
-  .wg-page .wg-card__ph { width: calc(44% * var(--sq-size, 1)); position: relative; top: var(--sq-y, 0px); }
-  .wg-page .wg-card__media { padding-block: max(0px, calc(24px + var(--sq-room, 0px))); }
-  @media (max-width: 1199.98px) { .wg-page .wg-card__ph { width: calc(56% * var(--sq-size, 1)); } }
-  @media (max-width: 767.98px) {
-    .wg-page .wg-card__ph { width: calc(48% * var(--sq-size, 1)); }
-    .wg-page.wg-c .wg-card__media { padding-block: max(0px, calc(32px + var(--sq-room, 0px))); }
-  }
+  /* Spacing, from the tuner: square size, square moved up or down, room above and below it (version D numbers) */
+  .wg-page .wg-card__ph { width: calc(46.82% * var(--sq-size, 1)); position: relative; top: var(--sq-y, 0px); }
+  .wg-page .wg-card__media { padding-block: max(0px, var(--sq-room, 0px)); }
+  @media (max-width: 1199.98px) { .wg-page .wg-card__media { padding-block: max(0px, calc(32px + var(--sq-room, 0px))); } }
+  @media (max-width: 767.98px) { .wg-page .wg-card__media { padding-block: max(0px, var(--sq-room, 0px)); } }
 `;
 document.head.append(css);
 

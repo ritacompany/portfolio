@@ -1,0 +1,92 @@
+/* Version D (10 Dec, his ask): the "new work section" frame in the Desktop 1 MVP Figma file, CS page
+   (node 6640:27637). Replaces version C here. Big "Work" title, three full bleed cards, each with a two line
+   heading (company, then the case study), the art square centred between the heading and a centred row of
+   tags split by thin bars. The frame is dark; the dark colours are its own, light is the same layout in the
+   site's light tokens. Layout numbers are from the frame at 1440; colours and type are tokens. */
+
+.wg-d {
+  --wg-head: var(--neutral-900);
+  --wg-tag: var(--neutral-900);
+  --wg-sep: var(--neutral-400);
+  --wg-card-pad: 40px;
+  padding-block: 112px 104px;
+}
+.wg-d.wg-dark {
+  --wg-head: var(--neutral-100);  /* Figma: portfolio neutral 100 */
+  --wg-tag: var(--neutral-000);   /* white */
+  --wg-sep: var(--neutral-590);
+  --wg-rule: var(--neutral-700);  /* the frame's hairlines and the square share neutral 700 */
+  --wg-ph: var(--neutral-700);
+}
+
+.wg-d .wg { max-width: none; }
+
+/* Title: Satoshi Medium 199 at 1440, line height 0.98, tracking -0.04em, padded 32 and 40 */
+.wg-d .wg__title {
+  display: block; padding: 32px var(--grid-margin);
+  font: 500 clamp(64px, 13.83vw, 199px)/0.98 var(--font); letter-spacing: -0.04em;
+  color: var(--wg-head); text-box: trim-both cap alphabetic;
+}
+
+/* Grid: full bleed, three cells of a third each, hairlines top and bottom and between, and down the right */
+.wg-d .wg__grid {
+  margin: 0; grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--wg-rule); border-right: 1px solid var(--wg-rule);
+}
+
+/* Card: 480 by 507 at 1440, padded 40; heading at the top, tags at the bottom, the square centred between */
+.wg-d .wg-card {
+  aspect-ratio: 480 / 507;
+  grid-template-rows: auto auto 1fr auto;
+  padding: var(--wg-card-pad);
+}
+.wg-d .wg-card__head { align-items: flex-start; }
+.wg-d .wg-card__name,
+.wg-d .wg-card__kind {
+  font: var(--heading-24); letter-spacing: var(--heading-24-track);
+  text-transform: none; max-width: none; margin: 0;
+  color: var(--wg-head); text-box: trim-both cap alphabetic;
+}
+.wg-d .wg-card__kind { margin-top: 8px; }
+.wg-d .wg-card__arrow { margin: 0 1px 0 0; color: var(--wg-head); }
+.wg-d .wg-card__media { padding-block: 0; }
+.wg-d .wg-card__ph { width: 46.82%; } /* 187.28 of the 400 content width */
+
+.wg-d .wg-card__tags {
+  display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 9px;
+  font: var(--label-12-c); font-weight: 500; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--wg-tag); white-space: nowrap; text-align: center;
+}
+.wg-d .wg-card__tags > span { text-box: trim-both cap alphabetic; transition: color 400ms var(--ease-quart-out); }
+.wg-d .wg-card__tags > .wg-sep { font-size: 16px; font-weight: 400; letter-spacing: 0.1em; color: var(--wg-sep); }
+
+/* hover and focus: the card reverses (dark.css), so the heading and tags follow the card's text colour */
+.wg-d .wg-card:focus-visible :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags),
+.wg-d .wg-card.is-hover :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: inherit; }
+@media (hover: hover) and (min-width: 1200px) {
+  .wg-d .wg-card:hover :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: inherit; }
+}
+
+/* Below 1440 the card keeps its proportion and the padding eases down with the site's grid margin */
+@media (max-width: 1439.98px) { .wg-d { --wg-card-pad: clamp(24px, 2.78vw, 40px); } }
+
+/* Tablet, 768 to 1199: still three across, too narrow for the tag row, so the tags stack centred without bars */
+@media (max-width: 1199.98px) {
+  .wg-d { padding-block: 96px; --wg-card-pad: 24px; }
+  .wg-d .wg-card { aspect-ratio: auto; min-height: 460px; }
+  .wg-d .wg-card__head { min-height: 0; }
+  .wg-d .wg-card__media { padding-block: 32px; }
+  .wg-d .wg-card__tags { flex-direction: column; align-items: center; gap: 8px; }
+  .wg-d .wg-card__tags > .wg-sep { display: none; }
+}
+
+/* Phone, under 768: one card per row in the frame's proportion, the tag row fits again */
+@media (max-width: 767.98px) {
+  .wg-d { padding-block: 72px; }
+  .wg-d .wg__grid { grid-template-columns: 1fr; border-right: 0; }
+  .wg-d .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
+  .wg-d .wg-card { aspect-ratio: 480 / 507; min-height: 0; }
+  .wg-d .wg-card__media { padding-block: 0; }
+  .wg-d .wg-card__tags { flex-direction: row; gap: 9px; }
+  .wg-d .wg-card__tags > .wg-sep { display: inline; }
+}

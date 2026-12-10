@@ -1,6 +1,8 @@
 # Work grid with 3D devices: the tuner
 
-The work grid, version C (PR 102, `site/dev/work-grid/c/`), with the live 3D laptop in the Framework card and the
+The work grid, version D: his "new work section" frame in the Desktop 1 MVP Figma file, CS page (node 6640:27637),
+built in `page/css/d.css` on top of version A's `work-grid.css` and the dark layer from PR 102. It replaced
+version C here on 10 Dec. It opens in Dark, the frame's own colours; Light is the same layout in the light tokens. With the live 3D laptop in the Framework card and the
 phone in the Haven card, inside a tuner built from the tool-defaults starter kit (claude-harness `skills/tool-defaults/starter/`) with the
 Swipe taste library's product UI defaults. Nothing under `site/` is changed.
 
@@ -11,7 +13,7 @@ Swipe taste library's product UI defaults. Nothing under `site/` is changed.
   and Notes tabs, drag its left edge to resize (double click for the default width), hide it to a rail, groups
   fold open and shut. Sliders and number fields are continuous; drag a field's label sideways to scrub it, Shift
   for ten times finer. At phone width the panel stacks under the preview.
-- `page/grid.html`: version C's own HTML and CSS with `page/js/devices-grid.js` and the site cursor. It runs in
+- `page/grid.html`: version D's HTML and CSS with `page/js/devices-grid.js` and the site cursor. It runs in
   the tuner's preview frame at a real width, scaled down to fit when the stage is narrower.
 - `page/js/defaults.js`: the starting values, shared by both.
 - Everything saves on its own in localStorage (`wg3d-tuner-v2`).

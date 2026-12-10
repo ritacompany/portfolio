@@ -12,7 +12,7 @@
   const R = (key, label, min, max, dp, unit = '', hint = '') => ({ key, label, min, max, dp, unit, hint, kind: 'range' });
   const O = (key, label, options) => ({ key, label, options, kind: 'options' });
   const GROUPS = [
-    { title: 'Size', note: 'At 1 the longer side of each device matches the grey square. Bigger grows upward; the gap to the text below stays.', rows: [
+    { title: 'Size', note: 'At 1 the longer side of each device matches the grey square. Bigger grows upward; the gap to the tags below stays.', rows: [
       R('size', 'Both', 0.4, 2, 2, '×'),
       R('lapSize', 'Laptop', 0.4, 2, 2, '×'),
       R('phoneSize', 'Phone', 0.4, 2, 2, '×'),
@@ -22,7 +22,7 @@
       R('sqSize', 'Square size', 0.5, 1.6, 2, '×', 'The devices scale with it'),
       R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
       R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
-      R('room', 'Room above and below', -24, 96, 0, 'px', 'Tablet and phone only: the desktop card stays square'),
+      R('room', 'Room above and below', -24, 96, 0, 'px', 'Tablet only: on desktop and phone the card keeps the Figma proportion'),
     ] },
     { title: 'Resting pose', note: 'Or drag a device in the preview. Hold Shift while dragging to lean it.', rows: [
       R('lapTurn', 'Laptop turn', -180, 180, 1, '°'),

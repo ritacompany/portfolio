@@ -153,8 +153,9 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     if (mode === 'state') {
       const p = await open();
       const frameEval = (fn) => p.frame({ url: /grid\.html/ }).evaluate(fn);
-      await p.click('[data-theme="dark"]'); await p.waitForTimeout(300);
-      ok(await frameEval(() => document.querySelector('.wg-page').classList.contains('wg-dark')), 'Dark did not reach the preview');
+      ok(await frameEval(() => document.querySelector('.wg-page').classList.contains('wg-dark')), 'preview does not open in Dark, the Figma frame');
+      await p.click('[data-theme="light"]'); await p.waitForTimeout(300);
+      ok(!(await frameEval(() => document.querySelector('.wg-page').classList.contains('wg-dark'))), 'Light did not reach the preview');
       await p.click('[data-view="390"]'); await p.waitForTimeout(300);
       ok(await p.evaluate(() => document.querySelector('#frame').style.width) === '390px', 'Phone width not applied');
       ok(await frameEval(() => innerWidth) === 390, 'preview not 390 wide');
@@ -164,12 +165,12 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
       const back = await p.evaluate(() => ({ theme: window.__tuner.V.theme, view: +window.__tuner.st.get().view, sq: window.__tuner.V.square, t: window.__tuner.V.lapTurn }));
       const fr = await frameEval(() => ({ dark: document.querySelector('.wg-page').classList.contains('wg-dark'), t: window.__wg3d.S.lapTurn, sq: document.documentElement.dataset.devSquare }));
-      ok(back.theme === 'dark' && back.view === 390 && back.sq === 'on' && back.t === 47.3, 'tuner lost values on reload ' + JSON.stringify(back));
-      ok(fr.dark && fr.t === 47.3 && fr.sq === 'on', 'preview lost values on reload ' + JSON.stringify(fr));
+      ok(back.theme === 'light' && back.view === 390 && back.sq === 'on' && back.t === 47.3, 'tuner lost values on reload ' + JSON.stringify(back));
+      ok(!fr.dark && fr.t === 47.3 && fr.sq === 'on', 'preview lost values on reload ' + JSON.stringify(fr));
       // Send back opens the starter's dialog with the moved values in words
       await p.click('#sendBtn'); await p.waitForTimeout(200);
       const sent = await p.evaluate(() => document.querySelector('#sendDialog pre')?.textContent || '');
-      ok(/Laptop turn: 47\.3°/.test(sent) && /Version: Dark/.test(sent), 'Send back text wrong: ' + sent);
+      ok(/Laptop turn: 47\.3°/.test(sent) && /Version: Light/.test(sent), 'Send back text wrong: ' + sent);
       console.log('after reload', JSON.stringify(back), JSON.stringify(fr), '| send:', sent.replace(/\n/g, ' / '));
     }
     if (mode === 'gap') {
@@ -241,6 +242,30 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const line = await p.evaluate(() => document.getElementById('live-gaps').textContent);
       ok(/Laptop: -?\d+ px above, -?\d+ px below\. Phone: -?\d+ px above, -?\d+ px below/.test(line), 'live gaps line: ' + line);
       console.log('moved', JSON.stringify(g1.map((d) => [d.kind, d.phTop, d.side, +d.bottom.toFixed(1)])), '| centred', JSON.stringify(g2.map((d) => [d.kind, +(d.top - d.phTop).toFixed(1), +(d.phBottom - d.bottom).toFixed(1)])), '|', line);
+    }
+    if (mode === 'figma') {
+      // positions from the Figma frame (content starts 111.5 down; card cells 480 wide; card padding 40)
+      const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+      p.on('pageerror', (e) => errs.push(e.message));
+      await p.goto(base + 'grid.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
+      const g = await p.evaluate(() => {
+        const r = (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top + scrollY, w: b.width, h: b.height }; };
+        return { dark: document.querySelector('.wg-page').classList.contains('wg-dark'), title: r(document.querySelector('.wg__title')),
+          cards: [...document.querySelectorAll('.wg-card')].map((c) => ({ card: r(c), name: r(c.querySelector('.wg-card__name')), kind: r(c.querySelector('.wg-card__kind')), ph: r(c.querySelector('.wg-card__ph')), tags: r(c.querySelector('.wg-card__tags > span')), tagsBox: r(c.querySelector('.wg-card__tags')), text: c.querySelector('.wg-card__kind').textContent })) };
+      });
+      const near = (a, b, what) => ok(Math.abs(a - b) <= 2, `${what}: ${a.toFixed(1)} against Figma ${b}`);
+      ok(g.dark, 'not opening in Dark');
+      near(g.title.y, 111.5, 'title top'); near(g.title.h, 208, 'title band height');
+      const T = 111.5 + 208, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
+      g.cards.forEach((c, i) => {
+        near(c.card.x, 480 * i + (i ? 0 : 0), `card ${i + 1} left`); near(c.card.w, 480, `card ${i + 1} width`); near(c.card.h, 507, `card ${i + 1} height`);
+        near(c.name.y, T + 41, `card ${i + 1} name top`); near(c.kind.y, T + 41 + 26, `card ${i + 1} second line top`);
+        near(c.ph.y, T + 41 + 134.86, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`);
+        near(c.ph.x + c.ph.w / 2, 480 * i + 240, `card ${i + 1} square centre`);
+        near(c.tags.y, T + 41 + 414, `card ${i + 1} tags top`); near(c.tagsBox.x + c.tagsBox.w / 2, 480 * i + 240, `card ${i + 1} tags centre`);
+        ok(c.text === kinds[i], `card ${i + 1} second line "${c.text}"`);
+      });
+      console.log(JSON.stringify({ title: g.title, card1: g.cards[0] }));
     }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';
