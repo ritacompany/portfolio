@@ -34,6 +34,11 @@ no footer. Page: `site/dev/work-grid/`.
     EXPECT: align PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=e61cf655c59e/16 entries; EXPECT=matched; output-sha256=35a3e4a9972b11e133af09a4b84d4f955f4c82fa3f60322026896b29055e5e88; output-bytes=11
 
+- [x] G8: Version C: every overview is three lines or fewer and no title is set in capitals, at every width.
+    CHECK: WG_PAGE=/dev/work-grid/c/ node check.mjs lines
+    EXPECT: lines PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=0f1dfa6cb585/16 entries; EXPECT=matched; output-sha256=35ad970fc7e034d8a3fd6e515ea83b98a008faf68870f22cfec6d41722ecd9c8; output-bytes=11
+
 - [x] G6: A review preview at 390, 768, 1024, 1150 and 1440 is published and its link is in the reply.
     MANUAL: published artifact URL recorded here.
     EVIDENCE: https://claude.ai/artifact/CyWRt1pvuLFyhbGmjLtofU, version 1796862428-e3c9, 10 Dec.

@@ -43,6 +43,8 @@ try {
         clipped: cards.filter(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1).length,
         font: getComputedStyle(document.querySelector(".wg-card__name")).fontFamily,
         text: document.querySelector(".wg").innerText,
+        descLines: cards.map(c => { const d = c.querySelector(".wg-card__desc"); const r = document.createRange(); r.selectNodeContents(d); return Math.round(r.getBoundingClientRect().height / parseFloat(getComputedStyle(d).lineHeight)); }),
+        upper: cards.filter(c => getComputedStyle(c.querySelector(".wg-card__name")).textTransform === "uppercase").length,
         align: (() => {
           const cs = getComputedStyle(document.documentElement);
           const cols = +cs.getPropertyValue("--grid-columns"), m = parseFloat(cs.getPropertyValue("--grid-margin")), g = parseFloat(cs.getPropertyValue("--grid-gutter"));
@@ -73,6 +75,7 @@ try {
       for (const p of r.ph) if (p.bg !== "rgb(222, 222, 229)" || Math.abs(p.w - p.h) > 1 || p.w < 80) fails.push(`${tag} placeholder ${JSON.stringify(p)}`);
       if (!/Satoshi/.test(r.font)) fails.push(`${tag} font ${r.font}`);
     }
+    if (gate === "lines") { if (Math.max(...r.descLines) > 3) fails.push(`${tag} overview lines ${r.descLines}`); if (r.upper) fails.push(`${tag} ${r.upper} titles in capitals`); }
     if (gate === "align" && r.align > 1.5) fails.push(`${tag} off grid by ${r.align.toFixed(1)}px`);
     if (gate === "copy") {
       if (/[–—]|--/.test(r.text)) fails.push(`${tag} dash`);
