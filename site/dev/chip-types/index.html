@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Chip types</title>
+<link rel="stylesheet" href="/css/tokens.css">
+<link rel="stylesheet" href="/css/base.css">
+<style>
+/* Proposal page for the three small label types on the Haven case study. Every value is a token from
+   /css/tokens.css or a value copied from site/haven/haven.css and current.css, named where it came from. */
+:root {
+  --bg: var(--neutral-900);
+  --ink: var(--neutral-050);
+  --ink-2: var(--neutral-300);
+  --ink-3: var(--neutral-525);
+  --rule: var(--neutral-700);
+}
+body { background: var(--bg); color: var(--ink); font-family: var(--font); padding: 0 16px 160px; }
+.wrap { max-width: 1240px; margin: 0 auto; }
+.top { padding: 56px 0 40px; border-bottom: 1px solid var(--rule); }
+h1 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; margin-bottom: 16px; }
+h2 { font-size: 24px; line-height: 1.16; letter-spacing: -0.01em; font-weight: 500; margin-bottom: 12px; }
+.lede { color: var(--ink-2); font-size: 16px; line-height: 1.45; max-width: 720px; }
+.lede + .lede { margin-top: 10px; }
+.lede b { color: var(--ink); font-weight: 500; }
+section { padding: 56px 0 48px; border-bottom: 1px solid var(--rule); }
+.eyebrow { font-size: 20px; line-height: 1.32; font-weight: 500; color: var(--ink-3); margin-bottom: 8px; }
+.note { color: var(--ink-3); font-size: 14px; line-height: 1.45; max-width: 720px; margin-top: 8px; }
+
+/* ---------- The three types, as they are on the Haven page ---------- */
+
+/* 1. Insight pill: haven.css .pill plus pill-tips.css hover. Hover only, never click. */
+.pill { height: 40px; padding: 0 20px; border: 1px solid var(--neutral-550); border-radius: 48px; display: inline-flex; align-items: center;
+  font-size: 12px; line-height: 1.4; letter-spacing: 0.08em; font-weight: 400; text-transform: uppercase; color: var(--neutral-300);
+  white-space: nowrap; cursor: default; transition: border-color 160ms linear, color 160ms linear; }
+.pill:hover, .pill:focus-visible, .pill.is-hover { border-color: var(--neutral-100); color: var(--neutral-100); }
+.pill:focus-visible { outline: 1px solid var(--neutral-100); outline-offset: 3px; }
+
+/* 2. Link chip: current.css .resources a. White square, goes somewhere. */
+.link-chip { display: inline-block; padding: 7px 6px; font-size: 14px; line-height: 1; letter-spacing: .06em; text-transform: uppercase;
+  font-weight: 700; background: var(--neutral-050); color: var(--neutral-900); text-decoration: none; }
+.link-chip:hover, .link-chip.is-hover { background: var(--neutral-400); }
+
+/* 3a. Recommended: plain label, the label 12 already used for .card__label, .meta dt and .legend__phase. */
+.label { font-size: 12px; line-height: 1.4; letter-spacing: 0.04em; font-weight: 400; color: var(--neutral-525); }
+.label--lit { color: var(--neutral-200); }
+/* 3b. Same label with a leading dot, for a status that needs a color (the Haven legend swatch idea). */
+.label--dot { display: inline-flex; align-items: center; gap: 8px; }
+.label--dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--neutral-525); }
+.label--dot[data-tone="go"]::before { background: var(--babylon-100); }
+/* 3c. Not recommended: a filled pill with no border. Reads as a fourth button. */
+.badge-fill { height: 28px; padding: 0 12px; border-radius: 48px; display: inline-flex; align-items: center; background: var(--neutral-700);
+  font-size: 12px; letter-spacing: 0.04em; color: var(--neutral-300); }
+
+/* ---------- Layout ---------- */
+.trio { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--rule); border: 1px solid var(--rule); margin-top: 32px; }
+.cell { background: var(--bg); padding: 28px 24px 32px; display: flex; flex-direction: column; gap: 20px; }
+.cell__head { font-size: 14px; color: var(--ink-3); }
+.cell__name { font-size: 20px; font-weight: 500; line-height: 1.32; }
+.cell__demo { min-height: 72px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.cell dl { display: grid; grid-template-columns: 92px 1fr; gap: 8px 12px; font-size: 14px; line-height: 1.4; }
+.cell dt { color: var(--ink-3); }
+.cell dd { color: var(--ink-2); }
+
+/* In context: a Haven style block with all three on it */
+.ctx { margin-top: 32px; border: 1px solid var(--rule); padding: 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; }
+.ctx .h40 { font-size: 40px; line-height: 1.1; letter-spacing: -0.02em; font-weight: 500; max-width: 560px; }
+.ctx .body { font-size: 16px; line-height: 1.4; color: var(--neutral-300); margin-top: 20px; max-width: 480px; }
+.ctx .pills { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 32px; }
+.ctx .card { border-top: 1px solid var(--rule); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+.ctx .card + .card { margin-top: 28px; }
+.ctx .card__row { display: flex; gap: 16px; align-items: baseline; flex-wrap: wrap; }
+.ctx .card__title { font-size: 20px; font-weight: 500; line-height: 1.32; }
+.ctx .card__body { font-size: 16px; line-height: 1.4; color: var(--neutral-300); }
+.ctx .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+
+.rule-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 14px; line-height: 1.45; }
+.rule-table th, .rule-table td { text-align: left; vertical-align: top; padding: 12px 16px 12px 0; border-bottom: 1px solid var(--rule); }
+.rule-table th { color: var(--ink-3); font-weight: 400; }
+.rule-table td { color: var(--ink-2); }
+.rule-table td:first-child { color: var(--ink); }
+.rule-table a { color: var(--ink); text-underline-offset: 3px; }
+.tag-v, .tag-i { font-size: 12px; letter-spacing: 0.04em; }
+.tag-v { color: var(--babylon-100); }
+.tag-i { color: var(--juice-100); }
+
+.rec { font-size: 24px; line-height: 1.25; font-weight: 500; max-width: 820px; }
+ol.why { margin-top: 20px; padding-left: 20px; color: var(--ink-2); font-size: 16px; line-height: 1.5; max-width: 760px; }
+ol.why li + li { margin-top: 8px; }
+ol.why b { color: var(--ink); font-weight: 500; }
+
+@media (max-width: 900px) {
+  .trio { grid-template-columns: 1fr; }
+  .ctx { grid-template-columns: 1fr; padding: 24px; gap: 40px; }
+  .ctx .h40 { font-size: 32px; }
+  .rule-table thead { display: none; }
+  .rule-table tr { display: block; border-bottom: 1px solid var(--rule); padding: 12px 0; }
+  .rule-table td { display: block; border: 0; padding: 4px 0; }
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <h1>Three small labels, one rule</h1>
+  <p class="lede"><b>The rule: if it has a shape, it does something.</b> A pill outline means hover for more. A white square means it goes somewhere. Anything that only labels gets no shape at all: it is the same label 12 text Haven already uses for Insight 1, Role and Phase 1.</p>
+  <p class="lede">So the third type is not a new chip. It is a text style the page already has.</p>
+</header>
+
+<section>
+  <p class="eyebrow">Side by side</p>
+  <h2>Shape tells you what it does</h2>
+  <p class="note">Hover the first two to see their states. The third has no hover on purpose.</p>
+  <div class="trio">
+    <div class="cell">
+      <p class="cell__head">1. Insight pill</p>
+      <p class="cell__name">Hover for the insight</p>
+      <div class="cell__demo">
+        <span class="pill" tabindex="0">Interview insight 1</span>
+        <span class="pill is-hover">Testing insight 4</span>
+      </div>
+      <dl>
+        <dt>Shape</dt><dd>1px outline, fully round, 40 tall</dd>
+        <dt>Type</dt><dd>12, uppercase, 0.08em, Neutral 300</dd>
+        <dt>Signal</dt><dd>Outline and text brighten to Neutral 100</dd>
+        <dt>Does</dt><dd>Opens a tooltip on hover or focus</dd>
+      </dl>
+    </div>
+    <div class="cell">
+      <p class="cell__head">2. Link chip</p>
+      <p class="cell__name">Takes you somewhere</p>
+      <div class="cell__demo">
+        <a class="link-chip" href="https://www.thetrevorproject.org/">The Trevor Project</a>
+        <a class="link-chip is-hover" href="https://pflag.org/">PFLAG</a>
+      </div>
+      <dl>
+        <dt>Shape</dt><dd>Solid white square, no radius</dd>
+        <dt>Type</dt><dd>14, uppercase, bold, Neutral 900</dd>
+        <dt>Signal</dt><dd>Fill drops to Neutral 400</dd>
+        <dt>Does</dt><dd>Opens a page</dd>
+      </dl>
+    </div>
+    <div class="cell">
+      <p class="cell__head">3. Label (the open one)</p>
+      <p class="cell__name">Only names something</p>
+      <div class="cell__demo">
+        <span class="label">Insight 1</span>
+        <span class="label label--lit">Shipped</span>
+        <span class="label label--dot" data-tone="go">In testing</span>
+      </div>
+      <dl>
+        <dt>Shape</dt><dd>None. No outline, no fill</dd>
+        <dt>Type</dt><dd>12, sentence case, 0.04em, Neutral 525 (200 when it should stand out)</dd>
+        <dt>Signal</dt><dd>None. No hover, default cursor</dd>
+        <dt>Status</dt><dd>Add a 6px dot only when color carries meaning</dd>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">In context</p>
+  <h2>All three on one block</h2>
+  <p class="note">A Haven style block with filler copy. Each type is placed where it would live.</p>
+  <div class="ctx">
+    <div>
+      <p class="h40">Users wanted to know the expert would understand them before booking.</p>
+      <p class="body">Filler body text so the block reads at its real weight. The pills under it cite the insights this decision came from.</p>
+      <div class="pills">
+        <span class="pill" tabindex="0">Interview insight 1</span>
+        <span class="pill" tabindex="0">Interview insight 3</span>
+      </div>
+      <div class="links">
+        <a class="link-chip" href="https://www.thetrevorproject.org/">The Trevor Project</a>
+        <a class="link-chip" href="https://pflag.org/">PFLAG</a>
+      </div>
+    </div>
+    <div>
+      <div class="card">
+        <div class="card__row"><span class="label">Insight 1</span><span class="label label--dot" data-tone="go">Shipped in MVP</span></div>
+        <p class="card__title">Humanizing experts</p>
+        <p class="card__body">Filler card text. The label row above it is the third type: two plain labels, one with a status dot.</p>
+      </div>
+      <div class="card">
+        <div class="card__row"><span class="label">Insight 4</span><span class="label label--dot">Phase 2</span></div>
+        <p class="card__title">Scheduling concerns</p>
+        <p class="card__body">Filler card text. Nothing in this row reacts to the pointer, so nothing in it has a shape.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <p class="eyebrow">What not to do</p>
+  <h2>A filled badge reads as a fourth button</h2>
+  <div class="trio">
+    <div class="cell"><div class="cell__demo"><span class="pill">Interview insight 1</span></div><p class="note">Outline: hover</p></div>
+    <div class="cell"><div class="cell__demo"><a class="link-chip" href="https://pflag.org/">PFLAG</a></div><p class="note">Fill: link</p></div>
+    <div class="cell"><div class="cell__demo"><span class="badge-fill">Shipped</span></div><p class="note">A rounded fill sits between the two. A reader cannot tell it apart without trying it.</p></div>
+  </div>
+</section>
+
+<section id="evidence">
+  <p class="eyebrow">Evidence</p>
+  <h2>How portfolios and guidelines handle it</h2>
+  <div data-slot="evidence"></div>
+</section>
+
+<section>
+  <p class="eyebrow">Recommendation</p>
+  <div data-slot="rec"></div>
+</section>
+
+</div>
+</body>
+</html>
