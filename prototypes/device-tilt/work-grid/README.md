@@ -1,17 +1,20 @@
 # Work grid with 3D devices: the tuner
 
 The work grid, version C (PR 102, `site/dev/work-grid/c/`), with the live 3D laptop in the Framework card and the
-phone in the Haven card, inside a tuner built to the tool-defaults skill and the Swipe taste library's product UI
-defaults. Nothing under `site/` is changed.
+phone in the Haven card, inside a tuner built from the tool-defaults starter kit (claude-harness `skills/tool-defaults/starter/`) with the
+Swipe taste library's product UI defaults. Nothing under `site/` is changed.
 
-- `page/index.html`, `page/css/tuner.css`, `page/js/tuner.js`: the tuner. Top bar: Light or Dark, Desktop,
-  Tablet or Phone preview width, Copy values, hide or show the controls. Right panel: drag its left edge to
-  resize (double click for the default width), groups fold open and shut. Sliders and number fields are
-  continuous; drag a number field sideways to scrub it, Shift for ten times finer.
+- `page/tool.css`, `page/tool.js`, `page/fonts/`: the starter's chrome, copied unchanged. Do not restyle them;
+  take a newer copy from the harness instead.
+- `page/index.html`, `page/js/tuner.js`: the tuner's own content on that chrome. Top bar: Light or Dark,
+  Desktop, Tablet or Phone preview width, Send back (the moved values and notes in words). Right panel: Devices
+  and Notes tabs, drag its left edge to resize (double click for the default width), hide it to a rail, groups
+  fold open and shut. Sliders and number fields are continuous; drag a field's label sideways to scrub it, Shift
+  for ten times finer. At phone width the panel stacks under the preview.
 - `page/grid.html`: version C's own HTML and CSS with `page/js/devices-grid.js` and the site cursor. It runs in
   the tuner's preview frame at a real width, scaled down to fit when the stage is narrower.
 - `page/js/defaults.js`: the starting values, shared by both.
-- Everything saves on its own in localStorage (`wg3d-tuner-v1`).
+- Everything saves on its own in localStorage (`wg3d-tuner-v2`).
 
 Placement (his ask, 10 Dec): each device stands where the grey square is. Its drawn bottom sits on the square's
 bottom edge, so the gap to the text below is always the square's gap, at every width and while it turns or grows
@@ -20,5 +23,8 @@ top of the art area. Parts hidden behind the body (the laptop's feet) are measur
 
 Models are not in git: copy `laptop.glb` and `phone.glb` (made with `../export.py`) into `page/dev3d/` to run it
 locally. The published preview loads them from assets uploaded to the artifact.
+
+To publish, inline the chrome with the starter's `inline.mjs page/index.html <out>` and send that file as
+`index.html` with the rest of `page/`.
 
 Checks: `GATES.md`, run with `node check-ui.cjs <resize|collapse|sliders|taste|state|gap|toolcheck>`.

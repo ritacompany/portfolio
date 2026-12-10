@@ -2,44 +2,44 @@
 
 OWNS: prototypes/device-tilt/work-grid/**
 
-Scope: the work grid preview with the 3D laptop and phone gets its own tuner shell built to the tool-defaults skill and the Swipe taste library's product UI defaults: a right panel he can drag wider or narrower and collapse, sliders that move continuously with no preset points, the Light and Dark switch and the preview width in a top bar, everything saved on its own and the device placement rule kept.
+Scope: the work grid preview with the 3D laptop and phone gets its own tuner, built from the tool-defaults starter kit (his dark rounded Aspekta look, the starter's chrome kept as it is) and the Swipe taste library's product UI defaults: a right panel he can drag wider or narrower and collapse, sliders that move continuously with no preset points, the Light and Dark switch and the preview width in a top bar, everything saved on its own and the device placement rule kept.
 
 Running list (his words, 10 Dec): drag and resize the right side panel; sliders smooth, no preset points, edit as much as he wants; clean the UI up using the strategy in Swipe (the taste library, not the builder); keep the Light and Dark tabs at the top; keep the gap between the device and the text.
 
-- [x] G1: dragging the panel's left edge changes the panel width and the preview area follows; the width survives a reload; double click on the edge restores the default
+- [x] G1: dragging the panel's left edge changes the panel width and the preview area follows; the width survives a reload; double click on the edge restores the starter's default 360 px
   CHECK: node check-ui.cjs resize
   EXPECT: resize check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=de79c1cea6a0/16 entries; EXPECT=matched; output-sha256=190dacadb499f6f733e16af9424c8f8f2f8778aba227a6873ed8eee6135cf73d; output-bytes=66
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=d27b55bb3ad7/16 entries; EXPECT=matched; output-sha256=def831518d5ca99496b937e0b6b432475f2aae4379a744197e1354d38a0f8b1f; output-bytes=66
 
-- [x] G2: the panel hides from a button in the top bar and comes back, the preview takes the room, and the state survives a reload
+- [x] G2: the panel hides from a button in the top bar and comes back, the preview takes the room, and the state survives a reload; at phone width the panel stacks under the preview inside the screen, as the starter does
   CHECK: node check-ui.cjs collapse
   EXPECT: collapse check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=de79c1cea6a0/16 entries; EXPECT=matched; output-sha256=80b9875f2e12fba713a1c98b43a3017c2e6aac38815ea78650a793ec899ff003; output-bytes=80
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=d27b55bb3ad7/16 entries; EXPECT=matched; output-sha256=15137f2f5654b9f488d35678bf988a205cd8b6222d769d98f14e23c80083cd9e; output-bytes=114
 
 - [x] G3: sliders are continuous: a 200 pixel drag in 1 pixel moves gives at least 190 distinct values with no jump bigger than three times the average step, a typed value is kept exactly, and dragging the value field scrubs it
   CHECK: node check-ui.cjs sliders
   EXPECT: sliders check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=de79c1cea6a0/16 entries; EXPECT=matched; output-sha256=7ddee654fb0a6d54fa9a54972ca41fbbe82c735a1ae40aa90bc4bec8c15e9c49; output-bytes=103
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=d27b55bb3ad7/16 entries; EXPECT=matched; output-sha256=026ffa2e456c083602fa60f24641433ce8a10ac9964455a248fe96f3e4b0ddf0; output-bytes=103
 
-- [x] G4: taste library product UI defaults hold in the tuner chrome: every control hit area at least 24 px (touch-target), panel text at least 4.5:1 (improve-text-contrast), values in tabular figures (tabular-numbers), chrome transitions at most 300 ms (fast-ui-animations), hover styles only inside a hover media query (hover-only-on-pointer), the selected option carries two cues and aria state (obvious-selected-states)
+- [x] G4: taste library product UI defaults hold in the tuner chrome: every control hit area at least 24 px (touch-target), panel text at least 4.5:1 (improve-text-contrast), values in tabular figures (tabular-numbers), chrome transitions at most 300 ms (fast-ui-animations), hover styles in the tool's own styles only inside a hover media query (hover-only-on-pointer; the starter's tool.css is his kit and is not judged), the selected option carries two cues and aria state (obvious-selected-states)
   CHECK: node check-ui.cjs taste
   EXPECT: taste check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=de79c1cea6a0/16 entries; EXPECT=matched; output-sha256=8948d54a31f8a0da00e9a6aa0e34b9909c81d7a1b8a5c79ae0fe6d187a3e176a; output-bytes=87
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=d27b55bb3ad7/16 entries; EXPECT=matched; output-sha256=8948d54a31f8a0da00e9a6aa0e34b9909c81d7a1b8a5c79ae0fe6d187a3e176a; output-bytes=87
 
-- [x] G5: Light and Dark and Desktop, Tablet and Phone switch the preview, values reach the devices, and a reload keeps every value
+- [x] G5: Light and Dark and Desktop, Tablet and Phone switch the preview, values reach the devices, a reload keeps every value and Send back lists the moved values in words
   CHECK: node check-ui.cjs state
   EXPECT: state check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=de79c1cea6a0/16 entries; EXPECT=matched; output-sha256=95f16ba7933c14a6d9f9bfe42a937545f7737edce7f33e7773465ad00285a334; output-bytes=112
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=d27b55bb3ad7/16 entries; EXPECT=matched; output-sha256=ae3d8f87a79d2d8dcc386ace229ee9e3758dce192063baa3523d89089ce4e03c; output-bytes=204
 
 - [x] G6: the drawn device bottom sits within 1.5 px of the grey square's bottom edge in Light and Dark at desktop, tablet and phone preview widths, and no page errors at 390, 1000 and 1440 browser widths
   CHECK: node check-ui.cjs gap
   EXPECT: gap check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=de79c1cea6a0/16 entries; EXPECT=matched; output-sha256=c26999ffd1e33691842e05767314f70918ae43e283eb06bde468e784a246fb49; output-bytes=999
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=d27b55bb3ad7/16 entries; EXPECT=matched; output-sha256=c26999ffd1e33691842e05767314f70918ae43e283eb06bde468e784a246fb49; output-bytes=999
 
-- [x] G7: the tool-defaults checker reports no failure on the tuner page
+- [x] G7: the tool-defaults checker reports no failure on the tuner page inlined with the starter's inline.mjs
   CHECK: node check-ui.cjs toolcheck
   EXPECT: toolcheck check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=de79c1cea6a0/16 entries; EXPECT=matched; output-sha256=6eb4fb352374281919d5f8a411bf2bf85fecdc98226038cdb3d276af1f729154; output-bytes=74
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=d27b55bb3ad7/16 entries; EXPECT=matched; output-sha256=6eb4fb352374281919d5f8a411bf2bf85fecdc98226038cdb3d276af1f729154; output-bytes=74
 
-- [x] G8: screenshots at phone and desktop width looked at against the running list: quiet dark chrome, nothing cramped, nothing spilling
-  EVIDENCE: manual, 10 Dec: tuner at 1440 (Light and Dark) and 390 (panel shut and open) looked at. First pass found labels cut off by over wide number fields ("Laptop tip tow...") and hints that read as part of the next row; fixed (fixed 84 px number fields, hint under its label), phone now opens on the Phone preview. Second pass: nothing cut, nothing spilling, chrome dark grey with light lines, no accent colour.
+- [x] G8: screenshots at phone and desktop width looked at against the running list and the starter: the starter's dark rounded Aspekta chrome, nothing cramped, nothing spilling, field, slider and options on one right edge
+  EVIDENCE: manual, 10 Dec, starter rebuild: tuner at 1440 and 390 looked at beside the starter. First pass: number fields stopped short of the slider and the options because the hidden reset kept its own column; fixed by putting the reset inside the field, so field, slider and options share one right edge and controls sit 18 px apart with the hint hugging its slider. Second pass: the starter's top bar, tabs, groups and fields unchanged, Aspekta throughout, nothing cut or spilling; at 390 the top bar wraps as the starter does and the panel follows the preview.

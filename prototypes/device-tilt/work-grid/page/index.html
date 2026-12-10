@@ -1,52 +1,85 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="robots" content="noindex, nofollow">
-  <meta name="color-scheme" content="dark">
-  <title>Work grid with 3D devices</title>
-  <meta name="claude:search" content="Tuner for the work grid version C with the live 3D laptop and phone: size, pose, hover and light, light and dark, desktop tablet and phone previews">
-  <link rel="stylesheet" href="css/tuner.css">
-  <script>
-    // Saved panel width and open or hidden state from localStorage, applied before the first paint so the
-    // preview does not jump when the tuner script loads (taste: layout-shift).
-    try {
-      const s = JSON.parse(localStorage.getItem('wg3d-tuner-v1') || '{}'), h = document.documentElement;
-      if (s.panelW) h.style.setProperty('--panel-w', Math.round(s.panelW) + 'px');
-      if (s.collapsed === true || (s.collapsed === undefined && innerWidth <= 760)) h.classList.add('tu-shut');
-    } catch {}
-  </script>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Work grid with 3D devices</title>
+<meta name="claude:search" content="Tuner for the work grid version C with the live 3D laptop and phone: size, resting pose, hover and light, Light and Dark versions, desktop, tablet and phone previews. Dark rounded tool with a right control panel that drags wider and hides, continuous sliders, Send back with the values.">
+<link rel="stylesheet" href="tool.css">
+<style>
+/* The tool's own content; the chrome is the starter's tool.css (tool-defaults), unchanged. */
+.stage>.wrap{display:grid;align-content:start;justify-items:center;gap:12px}
+.frame{position:relative;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line)}
+.frame iframe{display:block;border:0;transform-origin:0 0;background:#fff}
+/* a control: the field (type a value or drag its label to scrub) with a reset beside it, the slider under it */
+.ctl{display:grid;gap:8px}
+.fields:has(.ctl){row-gap:18px}
+/* a number control is one block: the reset lives inside the field so field, slider and options share one right edge */
+.ctl.num{row-gap:6px}
+.ctl.num .line{display:block}
+.ctl.num .nf .ib.reset{flex:none;width:26px;height:26px;margin-right:4px}
+.ctl.num>.hint{margin-top:-4px}
+.ctl .nf{flex:1}
+.ctl .nf .u{flex:none;padding-right:10px;font-size:var(--fs-s);color:var(--dim)}
+.ctl .nf input{text-align:right;padding-right:2px}
+.ctl .ib.reset{visibility:hidden}
+.ctl.changed .ib.reset{visibility:visible}
+.ctl.off{opacity:.45}
+.ctl .seg{display:flex}
+.ctl .seg button{flex:1}
+/* slider: continuous, no steps; the tick marks the starting value */
+.sl{position:relative;height:24px;cursor:pointer;touch-action:none;margin:0 7px}
+.sl::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:var(--r-pill);background:var(--fill2)}
+.sl .fill{position:absolute;left:0;top:10px;height:4px;border-radius:var(--r-pill);background:var(--line3)}
+.sl .tick{position:absolute;top:6px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:var(--line2)}
+.sl .thumb{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--text)}
+.sl:focus-visible{outline:0}
+.sl:focus-visible .thumb{outline:1px solid var(--line3);outline-offset:3px}
+.pane .note{margin:-4px 0 12px}
+</style>
 </head>
 <body>
-  <div class="tu" id="tu">
-    <header class="tu-bar">
-      <h1 class="tu-bar__title">Work grid with 3D devices</h1>
-      <div class="tu-seg" role="radiogroup" aria-label="Version">
-        <button type="button" role="radio" data-set="theme" data-value="light">Light</button>
-        <button type="button" role="radio" data-set="theme" data-value="dark">Dark</button>
+<div class="app">
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Version">
+        <button type="button" data-theme="light" aria-pressed="true">Light</button>
+        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
       </div>
-      <div class="tu-seg" role="radiogroup" aria-label="Preview width">
-        <button type="button" role="radio" data-view="1440">Desktop</button>
-        <button type="button" role="radio" data-view="1000">Tablet</button>
-        <button type="button" role="radio" data-view="390">Phone</button>
+      <div class="seg" role="group" aria-label="Preview width">
+        <button type="button" data-view="1440" aria-pressed="true">Desktop</button>
+        <button type="button" data-view="1000" aria-pressed="false">Tablet</button>
+        <button type="button" data-view="390" aria-pressed="false">Phone</button>
       </div>
-      <span class="tu-bar__fill"></span>
-      <button type="button" class="tu-btn" id="copy">Copy values</button>
-      <button type="button" class="tu-btn tu-btn--icon" id="panel-toggle" aria-controls="panel" aria-expanded="true" aria-label="Hide controls" title="Hide controls">
-        <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" fill="none" stroke="currentColor"/><path d="M10 2.5v11" stroke="currentColor"/></svg>
-      </button>
-    </header>
-    <main class="tu-stage" id="stage" aria-label="Preview" data-scroll-ok>
-      <div class="tu-frame" id="frame-box"><iframe id="frame" src="grid.html" title="Work grid preview"></iframe></div>
-      <p class="tu-stage__note" id="scale-note"></p>
-    </main>
-    <aside class="tu-panel" id="panel" aria-label="Controls">
-      <div class="tu-panel__edge" id="edge" role="separator" aria-orientation="vertical" aria-label="Panel width" tabindex="0" title="Drag to resize, double click for the default width"></div>
-      <div class="tu-panel__scroll" id="controls" data-scroll-ok></div>
-    </aside>
-  </div>
-  <div class="tu-toast" id="toast" role="status" aria-live="polite"></div>
-  <script type="module" src="js/tuner.js"></script>
+      <span class="what" id="what"></span>
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="solid" type="button" id="sendBtn">Send back</button>
+    </div>
+    <div class="stage" data-scroll-ok><div class="wrap">
+      <div class="frame" id="frameBox"><iframe id="frame" src="grid.html" title="Work grid preview"></iframe></div>
+    </div></div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" title="Drag to resize, double click for the default width" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
+      <button role="tab" id="tabDevices" aria-controls="paneDevices" aria-selected="true">Devices</button>
+      <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="paneDevices" role="tabpanel" aria-labelledby="tabDevices" data-scroll-ok></div>
+    <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
+      <label class="label" for="notes" style="padding:0;margin-bottom:8px">Notes for the devices</label>
+      <textarea id="notes" rows="8" placeholder="What should change, in your words"></textarea>
+      <p class="hint" style="margin-top:10px">Notes go back with the values when you press Send back.</p>
+    </div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<script src="tool.js"></script>
+<script src="js/defaults.js"></script>
+<script src="js/tuner.js"></script>
 </body>
 </html>

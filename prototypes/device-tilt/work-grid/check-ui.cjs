@@ -9,7 +9,7 @@ for (const where of [undefined, '/opt/node22/lib/node_modules', '/usr/local/lib/
 }
 const mode = process.argv[2];
 const ROOT = path.join(__dirname, 'page');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.glb': 'model/gltf-binary' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary' };
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 
@@ -40,47 +40,46 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     return p;
   };
   try {
+    const panelW = (p) => p.evaluate(() => document.querySelector('[data-part=panel]').getBoundingClientRect().width);
+    const centreW = (p) => p.evaluate(() => document.querySelector('.centre').getBoundingClientRect().width);
     if (mode === 'resize') {
       const p = await open();
-      const panelW = () => p.evaluate(() => document.querySelector('#panel').getBoundingClientRect().width);
-      const stageW = () => p.evaluate(() => document.querySelector('#stage').getBoundingClientRect().width);
-      const w0 = await panelW(), s0 = await stageW();
-      const e = await p.locator('#edge').boundingBox();
+      const w0 = await panelW(p), s0 = await centreW(p);
+      const e = await p.locator('[data-grip]').boundingBox();
       await p.mouse.move(e.x + e.width / 2, 400); await p.mouse.down();
       for (let i = 1; i <= 20; i++) await p.mouse.move(e.x + e.width / 2 - i * 10, 400);
       await p.mouse.up(); await p.waitForTimeout(300);
-      const w1 = await panelW(), s1 = await stageW();
+      const w1 = await panelW(p), s1 = await centreW(p);
       ok(Math.abs(w1 - (w0 + 200)) <= 3, `panel width after a 200 px drag: ${w0} to ${w1}`);
-      ok(Math.abs((s0 - s1) - (w1 - w0)) <= 3, `stage did not follow: ${s0} to ${s1}`);
+      ok(Math.abs((s0 - s1) - (w1 - w0)) <= 3, `preview did not follow: ${s0} to ${s1}`);
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(400);
-      ok(Math.abs((await panelW()) - w1) <= 2, 'width lost on reload');
-      await p.locator('#edge').dblclick(); await p.waitForTimeout(200);
-      ok(Math.abs((await panelW()) - 340) <= 2, 'double click did not restore 340');
-      console.log(`panel ${w0} -> ${w1} -> reload ${w1} -> default ${await panelW()}`);
+      ok(Math.abs((await panelW(p)) - w1) <= 2, 'width lost on reload');
+      await p.locator('[data-grip]').dblclick(); await p.waitForTimeout(200);
+      ok(Math.abs((await panelW(p)) - 360) <= 2, 'double click did not restore 360');
+      console.log(`panel ${w0} -> ${w1} -> reload ${w1} -> default ${await panelW(p)}`);
     }
     if (mode === 'collapse') {
       const p = await open();
-      const s0 = await p.evaluate(() => document.querySelector('#stage').getBoundingClientRect().width);
-      await p.click('#panel-toggle'); await p.waitForTimeout(300);
-      const vis = await p.evaluate(() => getComputedStyle(document.querySelector('#panel')).visibility);
-      const s1 = await p.evaluate(() => document.querySelector('#stage').getBoundingClientRect().width);
-      ok(vis === 'hidden', 'panel still visible after hide');
-      ok(s1 >= 1440 - 1, `stage did not take the room: ${s0} to ${s1}`);
-      ok(await p.getAttribute('#panel-toggle', 'aria-expanded') === 'false', 'toggle aria-expanded not false');
+      const s0 = await centreW(p);
+      await p.click('[data-collapse=panel]'); await p.waitForTimeout(300);
+      const hidden = await p.evaluate(() => document.querySelector('[data-part=panel]').hidden);
+      const s1 = await centreW(p);
+      ok(hidden, 'panel still shown after hide');
+      ok(s1 >= 1440 - 60, `preview did not take the room: ${s0} to ${s1}`);
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(400);
-      ok(await p.evaluate(() => getComputedStyle(document.querySelector('#panel')).visibility) === 'hidden', 'hidden state lost on reload');
-      await p.click('#panel-toggle'); await p.waitForTimeout(300);
-      ok(await p.evaluate(() => getComputedStyle(document.querySelector('#panel')).visibility) === 'visible', 'panel did not come back');
+      ok(await p.evaluate(() => document.querySelector('[data-part=panel]').hidden), 'hidden state lost on reload');
+      await p.click('[data-open=panel]'); await p.waitForTimeout(300);
+      ok(!(await p.evaluate(() => document.querySelector('[data-part=panel]').hidden)), 'panel did not come back');
+      // phone: the starter stacks the panel under the preview as one page, inside the screen width
       const m = await open(390, 844);
-      ok(await m.evaluate(() => getComputedStyle(document.querySelector('#panel')).visibility) === 'hidden', 'phone: panel should start hidden');
-      await m.click('#panel-toggle'); await m.waitForTimeout(300);
-      const r = await m.evaluate(() => { const b = document.querySelector('#panel').getBoundingClientRect(); return { l: b.left, r: b.right, w: innerWidth }; });
-      ok(r.l >= 0 && r.r <= r.w + 1, `phone: panel spills ${JSON.stringify(r)}`);
-      console.log(`stage ${s0} -> ${s1}; phone panel ${JSON.stringify(r)}`);
+      const r = await m.evaluate(() => { const b = document.querySelector('[data-part=panel]').getBoundingClientRect(), f = document.querySelector('.centre').getBoundingClientRect(); return { l: b.left, r: b.right, top: b.top, centreBottom: f.bottom, w: innerWidth, sx: document.documentElement.scrollWidth }; });
+      ok(r.l >= 0 && r.r <= r.w + 1 && r.sx <= r.w, `phone: panel spills ${JSON.stringify(r)}`);
+      ok(r.top >= r.centreBottom - 1, `phone: panel not under the preview ${JSON.stringify(r)}`);
+      console.log(`preview ${s0} -> ${s1}; phone ${JSON.stringify(r)}`);
     }
     if (mode === 'sliders') {
       const p = await open();
-      const sl = p.locator('[aria-label="Size of both"][role="slider"]');
+      const sl = p.locator('[aria-label="Both"][role="slider"]');
       const bb = await sl.boundingBox(), y = bb.y + bb.height / 2, x0 = bb.x + 40;
       const vals = [];
       await p.mouse.move(x0, y); await p.mouse.down();
@@ -91,19 +90,16 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const avg = steps.reduce((a, b) => a + b, 0) / steps.length, max = Math.max(...steps);
       ok(distinct >= 190, `only ${distinct} distinct values over 200 px`);
       ok(max <= avg * 3, `jump ${max} against average ${avg}`);
-      // typed value kept exactly
-      await p.click('#c-size-num'); await p.waitForTimeout(100);
-      await p.fill('#c-size-num', '1.237'); await p.keyboard.press('Enter');
+      await p.click('#f-size'); await p.waitForTimeout(100);
+      await p.fill('#f-size', '1.237'); await p.keyboard.press('Enter');
       ok(await p.evaluate(() => window.__tuner.V.size) === 1.237, 'typed 1.237 not kept');
-      // scrub the number field
-      const nb = await p.locator('.tu-num:has(#c-lapTip-num)').boundingBox();
+      const nb = await p.locator('.nf:has(#f-lapTip) .nl').boundingBox();
       const before = await p.evaluate(() => window.__tuner.V.lapTip);
-      await p.mouse.move(nb.x + 20, nb.y + nb.height / 2); await p.mouse.down();
-      for (let i = 1; i <= 30; i++) await p.mouse.move(nb.x + 20 + i, nb.y + nb.height / 2);
+      await p.mouse.move(nb.x + 10, nb.y + nb.height / 2); await p.mouse.down();
+      for (let i = 1; i <= 30; i++) await p.mouse.move(nb.x + 10 + i, nb.y + nb.height / 2);
       await p.mouse.up();
       const after = await p.evaluate(() => window.__tuner.V.lapTip);
       ok(after > before + 5, `scrub moved lapTip ${before} to ${after}`);
-      // values reach the preview frame
       await p.waitForTimeout(200);
       const inFrame = await p.frame({ url: /grid\.html/ }).evaluate(() => window.__wg3d && window.__wg3d.S.size);
       ok(inFrame === 1.237, `frame got size ${inFrame}`);
@@ -112,35 +108,40 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     if (mode === 'taste') {
       const p = await open();
       const r = await p.evaluate(() => {
-        const lum = (c) => { const m = c.match(/[\d.]+/g).map(Number).slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
-        const bgOf = (el) => { for (let e = el; e; e = e.parentElement) { const b = getComputedStyle(e).backgroundColor; if (b && !/rgba\(0, 0, 0, 0\)|transparent/.test(b)) return b; } return 'rgb(0,0,0)'; };
+        const rgba = (c) => { const m = (c.match(/[\d.]+/g) || [0, 0, 0]).map(Number); return [m[0], m[1], m[2], m.length > 3 ? m[3] : 1]; };
+        const over = (top, under) => top.slice(0, 3).map((v, i) => v * top[3] + under[i] * (1 - top[3])).concat(1);
+        // the colour really behind an element: its own and its parents' backgrounds composited from the page up
+        const behind = (el) => { const chain = []; for (let e = el; e; e = e.parentElement) chain.push(rgba(getComputedStyle(e).backgroundColor)); let c = [0, 0, 0, 1]; for (const b of chain.reverse()) c = over(b, c); return c; };
+        const lum = (c) => { const m = c.slice(0, 3).map((v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }); return 0.2126 * m[0] + 0.7152 * m[1] + 0.0722 * m[2]; };
         const out = { small: [], contrast: [], tab: [], slow: [], sel: [] };
-        const chrome = document.querySelectorAll('.tu-bar, .tu-panel');
-        for (const root of chrome) for (const el of root.querySelectorAll('button, [role="slider"], input, .tu-num, [role="separator"]')) {
-          const b = el.getBoundingClientRect(); if (!b.width || getComputedStyle(el).visibility === 'hidden') continue;
-          if (b.height < 24 || (b.width < 24 && el.getAttribute('role') !== 'separator')) out.small.push(el.className || el.tagName);
+        const chrome = [...document.querySelectorAll('.top, .panel')];
+        for (const root of chrome) for (const el of root.querySelectorAll('button, [role="slider"], .nf, [role="tab"]')) {
+          const b = el.getBoundingClientRect(); if (!b.width || el.closest('[hidden]') || getComputedStyle(el).visibility === 'hidden') continue;
+          if (b.height < 24 || b.width < 24) out.small.push((el.className || el.tagName) + ' ' + Math.round(b.width) + 'x' + Math.round(b.height));
         }
         for (const root of chrome) for (const el of root.querySelectorAll('*')) {
           if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim())) continue;
-          const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || el.closest('.is-off')) continue;
-          const a = lum(cs.color), c = lum(bgOf(el)), ratio = (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
-          if (ratio < 4.5) out.contrast.push(`${el.textContent.trim().slice(0, 20)} ${ratio.toFixed(2)}`);
+          const cs = getComputedStyle(el); if (cs.visibility === 'hidden' || el.closest('[hidden]') || el.closest('.off')) continue;
+          const bg = behind(el), fg = over(rgba(cs.color), bg), a = lum(fg), c = lum(bg), ratio = (Math.max(a, c) + 0.05) / (Math.min(a, c) + 0.05);
+          if (ratio < 4.5) out.contrast.push(`${el.textContent.trim().slice(0, 24)} ${ratio.toFixed(2)}`);
         }
-        for (const el of document.querySelectorAll('.tu-num input')) if (!/tabular-nums/.test(getComputedStyle(el).fontVariantNumeric)) out.tab.push(el.id);
-        for (const el of document.querySelectorAll('.tu *, .tu')) {
+        for (const el of document.querySelectorAll('.nf input')) if (!/tabular-nums/.test(getComputedStyle(el).fontVariantNumeric)) out.tab.push(el.id);
+        for (const el of document.querySelectorAll('.app, .app *')) {
           const ds = getComputedStyle(el).transitionDuration.split(',').map((s) => parseFloat(s) * (s.includes('ms') ? 1 : 1000));
           if (ds.some((d) => d > 300)) out.slow.push(el.className);
         }
-        for (const el of document.querySelectorAll('[aria-checked="true"]')) {
-          const cs = getComputedStyle(el), off = el.parentElement.querySelector('[aria-checked="false"]'), co = off && getComputedStyle(off);
+        for (const el of document.querySelectorAll('[aria-pressed="true"], [role=tab][aria-selected="true"]')) {
+          const off = el.parentElement.querySelector('[aria-pressed="false"], [role=tab][aria-selected="false"]'); if (!off) continue;
+          const cs = getComputedStyle(el), co = getComputedStyle(off);
           const cues = [cs.backgroundColor !== co.backgroundColor, cs.borderTopColor !== co.borderTopColor, cs.color !== co.color].filter(Boolean).length;
-          if (cues < 2) out.sel.push(el.textContent);
+          const aria = el.hasAttribute('aria-pressed') || el.hasAttribute('aria-selected');
+          if (cues < 2 || !aria) out.sel.push(el.textContent);
         }
         return out;
       });
-      const css = require('fs').readFileSync(path.join(ROOT, 'css/tuner.css'), 'utf8');
-      // every :hover rule sits inside an @media (hover: hover) block
-      const outside = css.replace(/@media \(hover: hover\)[^{]*\{([^{}]*\{[^{}]*\})*[^{}]*\}/g, '').match(/[^{}]*:hover[^{}]*\{/g) || [];
+      // hover rules in this tool's own styles sit inside a hover media query; tool.css is the starter, his kit, kept as it is
+      const own = fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').match(/<style>([\s\S]*?)<\/style>/)[1];
+      const outside = own.replace(/@media \(hover: hover\)[^{]*\{([^{}]*\{[^{}]*\})*[^{}]*\}/g, '').match(/[^{}]*:hover[^{}]*\{/g) || [];
       ok(!r.small.length, 'hit areas under 24 px: ' + r.small.join(', '));
       ok(!r.contrast.length, 'text under 4.5:1: ' + r.contrast.join(' | '));
       ok(!r.tab.length, 'values without tabular figures: ' + r.tab.join(', '));
@@ -152,20 +153,24 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     if (mode === 'state') {
       const p = await open();
       const frameEval = (fn) => p.frame({ url: /grid\.html/ }).evaluate(fn);
-      await p.click('[data-set="theme"][data-value="dark"]'); await p.waitForTimeout(300);
+      await p.click('[data-theme="dark"]'); await p.waitForTimeout(300);
       ok(await frameEval(() => document.querySelector('.wg-page').classList.contains('wg-dark')), 'Dark did not reach the preview');
       await p.click('[data-view="390"]'); await p.waitForTimeout(300);
       ok(await p.evaluate(() => document.querySelector('#frame').style.width) === '390px', 'Phone width not applied');
       ok(await frameEval(() => innerWidth) === 390, 'preview not 390 wide');
-      await p.click('.tu-opts [data-v="on"]'); await p.waitForTimeout(200);
+      await p.click('.seg [data-v="on"]'); await p.waitForTimeout(200);
       await p.evaluate(() => window.__tuner.set('lapTurn', 47.3));
       await p.waitForTimeout(400);
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-      const back = await p.evaluate(() => ({ theme: window.__tuner.V.theme, view: window.__tuner.ui.view, sq: window.__tuner.V.square, t: window.__tuner.V.lapTurn }));
+      const back = await p.evaluate(() => ({ theme: window.__tuner.V.theme, view: +window.__tuner.st.get().view, sq: window.__tuner.V.square, t: window.__tuner.V.lapTurn }));
       const fr = await frameEval(() => ({ dark: document.querySelector('.wg-page').classList.contains('wg-dark'), t: window.__wg3d.S.lapTurn, sq: document.documentElement.dataset.devSquare }));
       ok(back.theme === 'dark' && back.view === 390 && back.sq === 'on' && back.t === 47.3, 'tuner lost values on reload ' + JSON.stringify(back));
       ok(fr.dark && fr.t === 47.3 && fr.sq === 'on', 'preview lost values on reload ' + JSON.stringify(fr));
-      console.log('after reload', JSON.stringify(back), JSON.stringify(fr));
+      // Send back opens the starter's dialog with the moved values in words
+      await p.click('#sendBtn'); await p.waitForTimeout(200);
+      const sent = await p.evaluate(() => document.querySelector('#sendDialog pre')?.textContent || '');
+      ok(/Laptop turn: 47\.3°/.test(sent) && /Version: Dark/.test(sent), 'Send back text wrong: ' + sent);
+      console.log('after reload', JSON.stringify(back), JSON.stringify(fr), '| send:', sent.replace(/\n/g, ' / '));
     }
     if (mode === 'gap') {
       const has = fs.existsSync(path.join(ROOT, 'dev3d/laptop.glb')) && fs.existsSync(path.join(ROOT, 'dev3d/phone.glb'));
@@ -207,7 +212,9 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';
       let out = '';
       // run it as a child without blocking, since this process is serving the page it loads
-      out = await new Promise((res) => require('child_process').execFile('node', [tc, base, '--out', path.join(require('os').tmpdir(), 'wg3d-toolcheck')], { encoding: 'utf8', timeout: 240000 }, (e, so, se) => res((so || '') + (se || ''))));
+      const kit = '/home/user/ritacompany/claude-harness/skills/tool-defaults/starter/inline.mjs';
+      require('child_process').execFileSync('node', [kit, path.join(ROOT, 'index.html'), path.join(ROOT, 'index.inline.html')]);
+      out = await new Promise((res) => require('child_process').execFile('node', [tc, base + 'index.inline.html', '--out', path.join(require('os').tmpdir(), 'wg3d-toolcheck')], { encoding: 'utf8', timeout: 240000 }, (e, so, se) => res((so || '') + (se || ''))));
       console.log(out.trim().split('\n').slice(-12).join('\n'));
       ok(/tool-check passed/.test(out), 'tool-check did not pass');
     }

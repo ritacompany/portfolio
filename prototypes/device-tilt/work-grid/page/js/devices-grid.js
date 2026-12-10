@@ -7,8 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const MODELS = { laptop: '/_blob/3b53e39ed7b3e15d4e35937ac5e1c08e', phone: '/_blob/a9be4326d7c3b2379477944d92d8cfe5' };
 const local = location.hostname === 'localhost';
-// starting values: his last settings on the Device tilt test page
-import { DEFAULTS, KEY } from './defaults.js';
+const { DEFAULTS, KEY } = globalThis.WG3D;
 const TO = location.origin === 'null' ? '*' : location.origin;
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').values || {}; } catch { return {}; } })();
 const S = { ...DEFAULTS };
