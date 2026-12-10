@@ -6,7 +6,18 @@ left off then?"). CS3 is now written by `reference/design-system-cs/WORKING_LOOP
 `claude/busy-hawking-pf14c4`, draft PR #47 into `claude/design-system-cs-draft` (not merged). Read this
 first. Nothing here quotes Mondai sources.
 
-## Where it stands (1 Dec)
+## Where it stands (10 Dec, newest first; read this before anything older below)
+
+- 8 Dec: on his yes in his status chat, the old lead was archived and a fresh lead started to rebuild the outline on the
+  harness kit (`.claude/harness/`), instead of patching `asks/wave3/OUTLINE-CONNECTED.md` (version 3, which failed its
+  third judge on C4).
+- 10 Dec: the kit's prompt hook had filed the new lead's opening brief, written by another chat, as his CS3 words. On his
+  yes the entry was dropped and the hook now files a message only when the transcript marks it as typed by him.
+- 10 Dec: outline rebuilt from scratch at `asks/wave4/OUTLINE.md` (OUTLINE OK). Each section says what the reader learns
+  and why it is there, in plain words. A fresh judge writes `asks/wave4/JUDGE-OUTLINE.md`. The working order is still
+  `asks/wave3/LOOP.md`: judge ready, then the outline to him in chat, then his yes into `asks/APPROVED.md`, then copy.
+
+## Where it stood (1 Dec)
 
 - Read `../realign/CONTEXT.md` first: the full CS3 context from his build chats (Mar to Sep, repo
   ritacompany/mondaihistory) and both sides of every CS3 chat, 51 quotes checked. It replaces outline 2.

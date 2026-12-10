@@ -17,3 +17,6 @@ Well we the thing I remember the most recently is us discussing like we made som
 ## 2026-12-10T19:37Z session cdd54961-04a
 yes
 
+## 2026-12-10T19:39Z session cdd54961-04a
+go
+

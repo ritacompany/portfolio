@@ -74,3 +74,15 @@ But I don't see anything here in terms of making sure this process works properl
 ## 2026-12-04T23:25 session seed:2026-12-04-messages
 Wait, like just to check for like the research though? Like it's more than just the research, right? Like it's also like everything I've talked about and everything we've discussed. The check would have to do both of those things
 
+## 2026-12-09T20:03Z session cdd54961-04a
+What do you mean the harness filed the restart brief as your words? I don't know what that means. Does that mean I said that? I don't know if I asked. Can't you look it up and figure it out? /unlazy
+
+## 2026-12-09T20:08Z session cdd54961-04a
+Well we the thing I remember the most recently is us discussing like we made some changes because the output was shit and like also wasn't following along with the other process previously but we've made quite a lot of updates we've also added some other things that should help with the process I believe so I'm a little bit like I didn't I've never I don't think I've read an outline I've read something similar to an outline oh no I have read outlines recently and I didn't like them so it probably did want us to start over in that context if you can look up that context?
+
+## 2026-12-10T19:37Z session cdd54961-04a
+yes
+
+## 2026-12-10T19:39Z session cdd54961-04a
+go
+
