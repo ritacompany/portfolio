@@ -21,6 +21,7 @@
   .card { background:var(--surface); display:flex; flex-direction:column; }
   .stage { position:relative; flex:1; min-height:clamp(320px,56vh,680px); }
   .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .stage { cursor:grab; touch-action:pan-y; } .stage.dragging { cursor:grabbing; }
   .loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted);
              font-family:"IBM Plex Sans Mono", monospace; font-size:13px; pointer-events:none; }
   .meta { padding:14px 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
@@ -35,7 +36,7 @@
 <body>
 <header>
   <h1>Device tilt test</h1>
-  <p class="hint">Both devices are live 3D models, so they really turn and show their sides. Move your pointer over one; it stays where you leave it. The sliders are in the panel on the right edge (press E to open it); every change saves on its own, and Copy values gives you a list to send back.</p>
+  <p class="hint">Both devices are live 3D models, so they really turn and show their sides. Move your pointer over one and it turns toward you; when you leave, it drifts slowly back to its resting pose. Drag a device to twist it into a new resting pose, and hold Shift while dragging to lean it sideways. The sliders are in the panel on the right edge (press E to open it); every change saves on its own, and Copy values gives you a list to send back.</p>
 </header>
 <main>
   <section class="card" aria-label="Framework case study card">
@@ -59,13 +60,26 @@ import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const S = {
-  side: 22, updown: 10, follow: 0.08, lift: 1.03, reach: 'card',
-  size: 1, glare: 0, shine: 0.2, leave: 'stay', back: 0.03, restLaptop: -18, restPhone: -14, camHeight: 10, light: 0.8, screen: 1.0, idle: true,
+  side: 21, updown: 10, follow: 0.1, lift: 1.04, reach: 'card',
+  size: 1, glare: 0, shine: 0.2, leave: 'back', back: 0.02,
+  lapTurn: -30, lapTip: 20, lapLean: -6, phoneTurn: -24, phoneTip: 12, phoneLean: 8, camHeight: 10, light: 0.8, screen: 1.0, idle: true,
 };
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rad = THREE.MathUtils.degToRad;
 const devices = [];
+const qHover = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qa = new THREE.Quaternion(), eu = new THREE.Euler();
+const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
+const poseKeys = (kind) => kind === 'laptop' ? ['lapTurn', 'lapTip', 'lapLean'] : ['phoneTurn', 'phoneTip', 'phoneLean'];
+// resting pose: turn around the upright axis, then tip toward the viewer, then lean sideways, all as seen from the camera
+function pose(d) {
+  const [t, p, l] = poseKeys(d.kind).map((k) => S[k]);
+  qRest.setFromAxisAngle(AY, rad(t));
+  qa.setFromAxisAngle(AX, rad(p)); qRest.premultiply(qa);
+  qa.setFromAxisAngle(AZ, rad(l)); qRest.premultiply(qa);
+  qHover.setFromEuler(eu.set(rad(d.y * S.updown), rad(d.x * S.side), 0));
+  d.pivot.quaternion.copy(qRest).premultiply(qHover);
+}
 
 function makeDevice(stage) {
   const kind = stage.dataset.device;
@@ -89,7 +103,7 @@ function makeDevice(stage) {
     camera.aspect = r.width / Math.max(1, r.height);
     // keep the whole model in frame at the widest turn
     const fov = rad(camera.fov), fit = d.radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
-    const dist = fit * 0.86 / S.size, e = rad(S.camHeight);
+    const dist = fit * 0.95 / S.size, e = rad(S.camHeight);
     camera.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist);
     camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
     draw();
@@ -154,6 +168,28 @@ function makeDevice(stage) {
     });
     addEventListener('pointermove', (e) => { if (S.reach === 'page') { target(e); kick(d); } });
   }
+  // drag a device to twist it into its resting pose; Shift while dragging leans it sideways
+  let drag = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (!d.ready || e.button !== 0) return;
+    const [t, p, l] = poseKeys(kind);
+    drag = { x: e.clientX, y: e.clientY, t: S[t], p: S[p], l: S[l] };
+    stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); e.preventDefault();
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const [t, p, l] = poseKeys(kind), dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    const clamp = (v, m) => Math.max(-m, Math.min(m, Math.round(v)));
+    if (e.shiftKey) S[l] = clamp(drag.l + dx * 0.3, 60);
+    else { S[t] = clamp(drag.t + dx * 0.4, 180); S[p] = clamp(drag.p + dy * 0.3, 70); }
+    pose(d); d.draw();
+  });
+  const endDrag = () => {
+    if (!drag) return; drag = null; stage.classList.remove('dragging');
+    const [t, p, l] = poseKeys(kind), g = window.EditPanel && window.EditPanel.group('device-tilt');
+    if (g) g.set({ [t]: S[t], [p]: S[p], [l]: S[l] });
+  };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
   devices.push(d);
   return d;
 }
@@ -161,8 +197,7 @@ function makeDevice(stage) {
 function step(d) {
   const k = d.leaving ? S.back : S.follow;
   d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * S.follow;
-  const rest = d.kind === 'laptop' ? S.restLaptop : S.restPhone;
-  d.pivot.rotation.set(rad(d.y * S.updown), rad(rest + d.x * S.side), 0);
+  pose(d);
   const s = 1 + (S.lift - 1) * d.h; d.pivot.scale.setScalar(s);
   d.draw();
   const moving = Math.abs(d.tx - d.x) > 0.0005 || Math.abs(d.ty - d.y) > 0.0005 || Math.abs(d.hover - d.h) > 0.0005;
@@ -175,7 +210,7 @@ function apply() {
     for (const m of d.screens) m.color.setScalar(S.screen);
     for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; m.needsUpdate = true; }
     for (const m of d.glass) { m.opacity = 0.12 * S.glare; m.envMapIntensity = S.glare; }
-    if (d.ready) { d.fit(); d.pivot.rotation.y = rad((d.kind === 'laptop' ? S.restLaptop : S.restPhone) + d.x * S.side); d.draw(); }
+    if (d.ready) { d.fit(); pose(d); d.draw(); }
   }
 }
 
@@ -190,11 +225,15 @@ const group = {
     { key: 'updown', label: 'Turn up and down', min: 0, max: 30, step: 1, unit: '°', value: S.updown, onInput: on('updown') },
     { key: 'follow', label: 'Follow speed', min: 0.02, max: 0.3, step: 0.01, unit: '', value: S.follow, hint: 'Lower trails behind the cursor longer', onInput: on('follow') },
     { key: 'lift', label: 'Grow on hover', min: 1, max: 1.15, step: 0.01, unit: '×', value: S.lift, onInput: on('lift') },
-    { key: 'leave', label: 'When the pointer leaves', type: 'select', options: [['stay', 'Stays where it is'], ['back', 'Drifts back to rest']], value: S.leave, onInput: on('leave') },
+    { key: 'leave', label: 'When the pointer leaves', type: 'select', options: [['back', 'Drifts back to its pose'], ['stay', 'Stays where it is']], value: S.leave, onInput: on('leave') },
     { key: 'back', label: 'Drift back speed', min: 0.005, max: 0.1, step: 0.005, unit: '', value: S.back, hint: 'Lower drifts back more slowly', enabledWhen: (v) => v.leave === 'back', onInput: on('back') },
     { key: 'reach', label: 'Follows the cursor', type: 'select', options: [['card', 'Only over its card'], ['page', 'Anywhere on the page']], value: S.reach, onInput: on('reach') },
-    { key: 'restLaptop', label: 'Laptop resting angle', min: -45, max: 45, step: 1, unit: '°', value: S.restLaptop, onInput: on('restLaptop') },
-    { key: 'restPhone', label: 'Phone resting angle', min: -45, max: 45, step: 1, unit: '°', value: S.restPhone, onInput: on('restPhone') },
+    { key: 'lapTurn', label: 'Laptop: turn', min: -180, max: 180, step: 1, unit: '°', value: S.lapTurn, hint: 'Resting pose. Or drag the laptop to set it', onInput: on('lapTurn') },
+    { key: 'lapTip', label: 'Laptop: tip toward you', min: -70, max: 70, step: 1, unit: '°', value: S.lapTip, onInput: on('lapTip') },
+    { key: 'lapLean', label: 'Laptop: lean sideways', min: -60, max: 60, step: 1, unit: '°', value: S.lapLean, onInput: on('lapLean') },
+    { key: 'phoneTurn', label: 'Phone: turn', min: -180, max: 180, step: 1, unit: '°', value: S.phoneTurn, hint: 'Resting pose. Or drag the phone to set it', onInput: on('phoneTurn') },
+    { key: 'phoneTip', label: 'Phone: tip toward you', min: -70, max: 70, step: 1, unit: '°', value: S.phoneTip, onInput: on('phoneTip') },
+    { key: 'phoneLean', label: 'Phone: lean sideways', min: -60, max: 60, step: 1, unit: '°', value: S.phoneLean, onInput: on('phoneLean') },
     { key: 'camHeight', label: 'Camera height', min: 0, max: 35, step: 1, unit: '°', value: S.camHeight, hint: 'How far above the device we look from', onInput: on('camHeight') },
     { key: 'size', label: 'Device size in the card', min: 0.6, max: 1.4, step: 0.01, unit: '×', value: S.size, onInput: on('size') },
     { key: 'shine', label: 'Shine on the body', min: 0, max: 1, step: 0.05, unit: '', value: S.shine, hint: '0 is fully matte', onInput: on('shine') },
