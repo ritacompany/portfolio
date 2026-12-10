@@ -42,10 +42,21 @@ if (mode === 'pre') {
   if (tool === 'Agent' || tool === 'Task') {
     const sonnet = /\b(sonnet|haiku)\b/i.test(inp.model || '');
     if (!sonnet && !/\bopus\b/i.test(ask)) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Sub-agents run on Sonnet (model: "sonnet"); forks and Opus agents need him to ask for Opus. Pass model: "sonnet".' } });
-    const before = uses(start).filter(x => (x.name === 'Agent' || x.name === 'Task') && x.id !== p.tool_use_id).length;
+    // A round is the agents launched together in one message (the reader check is three at once): at most
+    // three a round, six a turn, and a second three agent round only after aggregate.py. One agent at a time
+    // (a fix and re-judge loop) no longer stops on him after three (10 Dec, fixes/2026-12-10-cs3-judge-loop-stopped-on-him.md).
+    const agentRows = rows.slice(start).filter(e => e.type === 'assistant' && !e.isSidechain && ((e.message && e.message.content) || []).some(x => (x.name === 'Agent' || x.name === 'Task') && x.id !== p.tool_use_id));
+    const thisMsg = (rows.slice(start).find(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.id === p.tool_use_id)) || {}).message;
+    const msgId = m => (m && m.id) || '';
+    const before = agentRows.flatMap(e => e.message.content.filter(x => (x.name === 'Agent' || x.name === 'Task') && x.id !== p.tool_use_id)).length;
+    const inThisRound = thisMsg ? agentRows.filter(e => msgId(e.message) === msgId(thisMsg)).flatMap(e => e.message.content.filter(x => (x.name === 'Agent' || x.name === 'Task') && x.id !== p.tool_use_id)).length : 0;
+    const fullRoundBefore = agentRows.some(e => msgId(e.message) !== msgId(thisMsg) && e.message.content.filter(x => x.name === 'Agent' || x.name === 'Task').length >= 3);
     const combined = uses(start).some(x => x.name === 'Bash' && /(^|[;&|(]\s*)python3?\s+(-\S+\s+)*\S*aggregate\.py\b/m.test((x.input && x.input.command) || ''));
-    const cap = combined ? 6 : 3;
-    if (before >= cap && !/\b(more agents|another round|re-?run|run (it|them|the check) again|fan out|\d+ agents)\b/i.test(ask)) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: cap === 3 ? 'Three sub-agents already ran this turn (one reader-check round). Combine it with aggregate.py, fix the flags, then one re-check round is allowed.' : 'Two reader-check rounds already ran this turn. A third waits for him.' } });
+    const askedMore = /\b(more agents|another round|re-?run|run (it|them|the check) again|fan out|\d+ agents)\b/i.test(ask);
+    const deny = r => out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: r } });
+    if (!askedMore && inThisRound >= 3) deny('Three sub-agents are already in this round. A round is at most three agents launched together.');
+    if (!askedMore && before >= 6) deny('Six sub-agents already ran this turn. More waits for him.');
+    if (!askedMore && fullRoundBefore && inThisRound + 1 >= 2 && !combined) deny('A three agent round already ran this turn (one reader-check round). Combine it with aggregate.py, fix the flags, then one re-check round is allowed.');
   }
   if ((tool === 'Write' || tool === 'Edit' || tool === 'MultiEdit') && PROCESS_DOCS.test(rel(inp.file_path)) && !skillLoaded('fix-the-process')) {
     out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: `${rel(inp.file_path)} is a process doc. Load the fix-the-process skill first: a change to how sessions work needs a cause, a layer and a fix record, and a rule with nothing enforcing it is not a fix.` } });

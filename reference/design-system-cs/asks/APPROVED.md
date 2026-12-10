@@ -16,3 +16,5 @@ The rest of `wave1/CORE-2.md` (where it is going, the four problems) went to him
 
 ## A3 Framing and run loop (checkpoint 1, 2 Dec)
 His "Yes" covered the core and framing freezing and wave 2 starting. `wave1/FRAMING.md` and `wave1/RUN-LOOP.md` as committed at that point are the approved framing and loop; the judge rule (two failed rounds on one file goes to him in one line) was explained to him in chat and he did not object.
+
+Reopened by him, 10 Dec, when an outline that failed two judges came to him for a yes to a third: "It shouldn't take this long in this switch back and forth to get an outline done, so I don't know why you're asking me to do this. Like, if something's not working right, fix it". From then: a judge that fails sends the file back to the lead, who fixes and re-judges until it passes. It goes to him only when the fix needs something only he holds (a fact about his work, his taste, a ruling), as one question. A failing judge is never a reason on its own to ask him. This matches his 3 Dec ask (STANDING-4DEC F5).
