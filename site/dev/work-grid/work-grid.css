@@ -21,12 +21,18 @@ body:has(.wg-page) { background: var(--neutral-000); }
 
 .wg { max-width: var(--page-max); margin-inline: auto; }
 
-/* The dotted row from the reference: one small mark on each column line of the 12 column grid. */
+/* On the site grid (12 columns, 40 margin, 40 gutter at 1440). Each card cell runs half a gutter past its
+   four columns on both sides, so the hairlines fall in the middle of the gutters and the card text, padded
+   half a gutter, starts exactly on columns 1, 5 and 9, in line with the title. The dots sit on the same
+   gutter centres as the hairlines. */
+.wg { --half: calc(var(--grid-gutter) / 2); }
 .wg__ticks {
-  display: flex; justify-content: space-between;
+  position: relative; display: grid; height: 2px;
+  grid-template-columns: repeat(var(--grid-columns), minmax(0, 1fr)); column-gap: var(--grid-gutter);
   margin-inline: var(--grid-margin);
 }
-.wg__ticks i { width: 2px; height: 2px; border-radius: 50%; background: var(--wg-tick); }
+.wg__ticks i { width: 2px; height: 2px; border-radius: 50%; background: var(--wg-tick); transform: translateX(calc(-1 * var(--half) - 1px)); }
+.wg__ticks::after { content: ""; position: absolute; right: calc(-1 * var(--half) - 1px); top: 0; width: 2px; height: 2px; border-radius: 50%; background: var(--wg-tick); }
 .wg__grid + .wg__ticks { margin-top: 40px; }
 
 .wg__title {
@@ -37,7 +43,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
 .wg__slash { font-weight: 400; }
 
 .wg__grid {
-  list-style: none; padding: 0; margin-top: 32px;
+  list-style: none; padding: 0; margin: 32px calc(var(--grid-margin) - var(--half)) 0;
   display: grid; grid-template-columns: repeat(3, 1fr);
   border-block: 1px solid var(--wg-rule);
 }
@@ -48,7 +54,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
   display: grid;
   grid-template-rows: auto auto 1fr auto;
   aspect-ratio: 1;
-  padding: var(--wg-pad);
+  padding: var(--wg-pad) var(--half);
   color: var(--wg-ink); text-decoration: none;
   background: var(--wg-paper);
   transition: background-color 400ms var(--ease-quart-out), color 400ms var(--ease-quart-out);
@@ -77,12 +83,12 @@ body:has(.wg-page) { background: var(--neutral-000); }
 .wg-card__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
 .wg-card__desc { max-width: 34ch; min-height: calc(3 * 22px); display: flex; align-items: flex-end; font: var(--body-16); letter-spacing: var(--body-16-track); color: var(--wg-ink); transition: color 400ms var(--ease-quart-out); }
 .wg-card__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; }
-/* A category badge, not a control: nothing happens on it, the whole card is the link. */
+/* The category is plain text, not a chip: on this site a shape means it does something (outline pill:
+   hover for more; white square: link), and the whole card is already the link. His call, 10 Dec, from the
+   chip types research (site/dev/chip-types/), set in the capitals line's dark grey for contrast. */
 .wg-chip {
-  display: inline-flex; align-items: center; height: 26px; padding-inline: 11px;
-  border: 1px solid currentColor; border-radius: 999px;
   font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
-  white-space: nowrap;
+  color: var(--wg-mute); white-space: nowrap; transition: color 400ms var(--ease-quart-out);
 }
 
 /* The black card in the reference is its hover state (the cursor sits on it), so the card turns to ink on
@@ -92,7 +98,9 @@ body:has(.wg-page) { background: var(--neutral-000); }
 .wg-card.is-hover { background: var(--wg-ink); color: var(--neutral-000); }
 .wg-card:focus-visible, .wg-card.is-hover { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
 .wg-card:focus-visible .wg-card__kind,
-.wg-card.is-hover .wg-card__kind { color: var(--neutral-300); }
+.wg-card.is-hover .wg-card__kind,
+.wg-card:focus-visible .wg-chip,
+.wg-card.is-hover .wg-chip { color: var(--neutral-300); }
 .wg-card:focus-visible .wg-card__desc,
 .wg-card.is-hover .wg-card__desc { color: var(--neutral-000); }
 .wg-card:focus-visible .wg-card__ph,
@@ -103,7 +111,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
 @media (hover: hover) and (min-width: 1200px) {
   .wg-card:hover { background: var(--wg-ink); color: var(--neutral-000); }
   .wg-card:hover { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
-  .wg-card:hover .wg-card__kind { color: var(--neutral-300); }
+  .wg-card:hover .wg-card__kind, .wg-card:hover .wg-chip { color: var(--neutral-300); }
   .wg-card:hover .wg-card__desc { color: var(--neutral-000); }
   .wg-card:hover .wg-card__ph { background: var(--wg-ph-hover); transform: scale(1.035); }
   .wg-card:hover .wg-card__arrow { transform: translate(2px, -2px); }
@@ -113,6 +121,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
 @media (max-width: 1199.98px) {
   .wg-page { --wg-pad: 16px; padding-block: 96px; }
   .wg-card { aspect-ratio: auto; min-height: 400px; }
+  .wg__ticks i:nth-child(n+9) { display: none; }
   .wg-card__ph { width: 56%; }
   .wg-card__desc { min-height: calc(4 * 22px); }
   .wg-card__kind { min-height: calc(2 * 17px); }
@@ -124,7 +133,7 @@ body:has(.wg-page) { background: var(--neutral-000); }
 @media (max-width: 767.98px) {
   .wg-page { padding-block: 72px; }
   .wg__title { padding-block: 32px; }
-  .wg__ticks i:nth-child(even) { display: none; }
+  .wg__ticks i:nth-child(n+5) { display: none; }
   .wg__grid { grid-template-columns: 1fr; margin-top: 24px; }
   .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
   .wg-card { aspect-ratio: 1; min-height: 0; }

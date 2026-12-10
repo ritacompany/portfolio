@@ -10,7 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const gate = process.argv[2];
 const port = 8000 + Math.floor(Math.random() * 900);
-const widths = [390, 768, 1024, 1440];
+const widths = gate === "align" ? [390, 768, 1024, 1200, 1440, 1920] : [390, 768, 1024, 1440];
 
 if (gate === "tokens") {
   const css = readFileSync(join(root, "site/dev/work-grid/work-grid.css"), "utf8");
@@ -42,6 +42,19 @@ try {
         clipped: cards.filter(c => c.scrollHeight > c.clientHeight + 1 || c.scrollWidth > c.clientWidth + 1).length,
         font: getComputedStyle(document.querySelector(".wg-card__name")).fontFamily,
         text: document.querySelector(".wg").innerText,
+        align: (() => {
+          const cs = getComputedStyle(document.documentElement);
+          const cols = +cs.getPropertyValue("--grid-columns"), m = parseFloat(cs.getPropertyValue("--grid-margin")), g = parseFloat(cs.getPropertyValue("--grid-gutter"));
+          const wg = document.querySelector(".wg").getBoundingClientRect();
+          const colw = (wg.width - 2 * m - (cols - 1) * g) / cols;
+          const start = k => wg.left + m + k * (colw + g);
+          const names = cards.map(c => c.querySelector(".wg-card__name").getBoundingClientRect().left);
+          const title = document.querySelector(".wg__title").getBoundingClientRect().left + parseFloat(getComputedStyle(document.querySelector(".wg__title")).paddingLeft);
+          const want = cols === 12 ? [0, 4, 8] : [0, 0, 0];
+          const off = cols === 8 ? [Math.abs(names[0] - start(0))] : names.map((x, i) => Math.abs(x - start(want[i])));
+          off.push(Math.abs(title - start(0)));
+          return Math.max(...off);
+        })(),
       };
     });
     const tag = `@${w}`;
@@ -59,6 +72,7 @@ try {
       for (const p of r.ph) if (p.bg !== "rgb(222, 222, 229)" || Math.abs(p.w - p.h) > 1 || p.w < 80) fails.push(`${tag} placeholder ${JSON.stringify(p)}`);
       if (!/Satoshi/.test(r.font)) fails.push(`${tag} font ${r.font}`);
     }
+    if (gate === "align" && r.align > 1.5) fails.push(`${tag} off grid by ${r.align.toFixed(1)}px`);
     if (gate === "copy") {
       if (/[–—]|--/.test(r.text)) fails.push(`${tag} dash`);
       if (/,\s+(and|or)\s/i.test(r.text)) fails.push(`${tag} oxford`);

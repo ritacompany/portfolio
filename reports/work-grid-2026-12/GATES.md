@@ -29,6 +29,11 @@ no footer. Page: `site/dev/work-grid/`.
     EXPECT: copy PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=e61cf655c59e/16 entries; EXPECT=matched; output-sha256=60a60b6deda6d139cc729365a115466e6beaa4f1287676d86ee9aa4d3b48d7fd; output-bytes=10
 
+- [x] G7: Card text and the title sit on the site grid: at desktop the three cards start on columns 1, 5 and 9; on phone on the margin; at tablet (8 columns, which three cards cannot split evenly) the first card starts on the margin.
+    CHECK: node check.mjs align
+    EXPECT: align PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=e61cf655c59e/16 entries; EXPECT=matched; output-sha256=35a3e4a9972b11e133af09a4b84d4f955f4c82fa3f60322026896b29055e5e88; output-bytes=11
+
 - [x] G6: A review preview at 390, 768, 1024, 1150 and 1440 is published and its link is in the reply.
     MANUAL: published artifact URL recorded here.
     EVIDENCE: https://claude.ai/artifact/CyWRt1pvuLFyhbGmjLtofU, version 1796862428-e3c9, 10 Dec.
