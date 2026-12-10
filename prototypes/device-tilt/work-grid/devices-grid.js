@@ -1,5 +1,5 @@
-// Preview only: puts the live 3D laptop and phone in the homepage work cards, in place of the card art.
-// Tilt toward the cursor, drift back to a resting pose, drag to twist the pose, sizes on sliders.
+// Preview only: the live 3D laptop and phone in the work grid (version C, PR 102), in the Framework and
+// Haven squares. Tilt toward the cursor, drift back to a resting pose, drag to twist the pose, sizes on sliders.
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
@@ -10,7 +10,8 @@ const local = location.hostname === 'localhost';
 const S = {
   side: 21, updown: 10, follow: 0.1, lift: 1.04, leave: 'back', back: 0.02,
   lapTurn: 28, lapTip: 40, lapLean: -6, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
-  size: 1, lapSize: 1, phoneSize: 1, camHeight: 10, shine: 0.2, light: 0.8, screen: 1, bg: 'black',
+  size: 1, lapSize: 1, phoneSize: 0.8, square: 'off', theme: 'light',
+  camHeight: 10, shine: 0.2, light: 0.8, screen: 1,
 };
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -22,12 +23,17 @@ const devices = [];
 
 const css = document.createElement('style');
 css.textContent = `
-  .dev3d .work-card__desk-art, .dev3d .work-card__phone-art { display: none !important; }
-  .dev3d { cursor: grab; touch-action: pan-y; }
-  .dev3d.dragging { cursor: grabbing; }
-  .dev3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-  html[data-dev-bg="black"] .dev3d { background: var(--neutral-900) !important; }
-  .dev3d .button-sm { z-index: 2; }
+  .wg-card__media.dev3d { position: relative; cursor: grab; touch-action: pan-y; }
+  .wg-card__media.dev3d.dragging { cursor: grabbing; }
+  .dev3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
+  html[data-dev-square="off"] .dev3d .wg-card__ph { visibility: hidden; }
+  /* The site cursor hides the system pointer everywhere and draws its own under the panel, so over the
+     panel the pointer vanished. The panel gets the system pointer back. */
+  html.has-site-cursor .ep, html.has-site-cursor .ep * { cursor: auto !important; }
+  html.has-site-cursor .ep :is(button, select, [role="tab"], summary) { cursor: pointer !important; }
+  html.has-site-cursor .ep input[type="range"] { cursor: ew-resize !important; }
+  html.has-site-cursor .ep :is(input[type="text"], textarea) { cursor: text !important; }
+  html.has-site-cursor body:has(.ep:hover) .site-cursor { opacity: 0 !important; }
 `;
 document.head.append(css);
 
@@ -41,9 +47,10 @@ function pose(d) {
 }
 
 function makeDevice(card, kind) {
-  const media = card.querySelector('.work-card__media');
+  const media = card.querySelector('.wg-card__media');
   media.classList.add('dev3d');
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
   renderer.toneMapping = THREE.NeutralToneMapping;
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -53,21 +60,26 @@ function makeDevice(card, kind) {
   const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 3, 4); scene.add(key);
   const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 50);
   const pivot = new THREE.Group(); scene.add(pivot);
-  const d = { kind, card, media, renderer, scene, camera, pivot, key, radius: 1, screens: [], glass: [], body: [],
-              tx: 0, ty: 0, x: 0, y: 0, hover: 0, h: 0, raf: 0, ready: false, leaving: false };
+  const d = { kind, card, media, renderer, scene, camera, pivot, key, radius: 1, screens: [], body: [],
+              tx: 0, ty: 0, x: 0, y: 0, hover: 0, h: 0, raf: 0, ready: false, leaving: false, w: 0, hgt: 0 };
   const draw = () => { if (d.ready) renderer.render(scene, camera); };
-  const fit = () => {
+  // resize the drawing buffer only when the box changes; a slider only moves the camera
+  const resize = () => {
     const r = media.getBoundingClientRect(); if (!r.width) return;
-    renderer.setSize(r.width, r.height, false);
-    camera.aspect = r.width / Math.max(1, r.height);
+    if (r.width !== d.w || r.height !== d.hgt) { d.w = r.width; d.hgt = r.height; renderer.setSize(r.width, r.height, false); }
+    frame();
+  };
+  const frame = () => {
+    if (!d.w) return;
+    camera.aspect = d.w / Math.max(1, d.hgt);
     const fov = rad(camera.fov), f = d.radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
     const own = kind === 'laptop' ? S.lapSize : S.phoneSize;
     const dist = f * 0.95 / (S.size * own), e = rad(S.camHeight);
     camera.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist);
-    camera.lookAt(0, 0, 0); camera.updateProjectionMatrix(); draw();
+    camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
   };
-  d.fit = fit; d.draw = draw;
-  new ResizeObserver(fit).observe(media);
+  d.frame = frame; d.draw = draw;
+  new ResizeObserver(() => { resize(); draw(); }).observe(media);
 
   new GLTFLoader().load(local ? `/dev3d/${kind}.glb` : MODELS[kind], (gltf) => {
     const model = gltf.scene, box = new THREE.Box3().setFromObject(model);
@@ -84,7 +96,7 @@ function makeDevice(card, kind) {
         m.transmission = 0; m.transparent = true; m.opacity = 0; m.depthWrite = false;
       } else { m.userData.rough = m.roughness ?? 0.5; d.body.push(m); }
     });
-    d.ready = true; apply(); fit(); kick(d);
+    d.ready = true; resize(); schedule();
   });
 
   if (canHover && !still) {
@@ -111,18 +123,18 @@ function makeDevice(card, kind) {
     if (!drag) return;
     const [t, p, l] = keys(kind), dx = e.clientX - drag.x, dy = e.clientY - drag.y;
     if (Math.abs(dx) + Math.abs(dy) > 3) moved = true;
-    const c = (v, m) => Math.max(-m, Math.min(m, Math.round(v)));
+    const c = (v, m) => Math.max(-m, Math.min(m, Math.round(v * 10) / 10));
     if (e.shiftKey) S[l] = c(drag.l + dx * 0.3, 60);
     else { S[t] = c(drag.t + dx * 0.4, 180); S[p] = c(drag.p + dy * 0.3, 70); }
     pose(d); draw();
   });
   const end = () => {
     if (!drag) return; drag = null; media.classList.remove('dragging');
-    const [t, p, l] = keys(kind), g = window.EditPanel && window.EditPanel.group('device-cards');
+    const [t, p, l] = keys(kind), g = window.EditPanel && window.EditPanel.group('device-grid');
     if (g) g.set({ [t]: S[t], [p]: S[p], [l]: S[l] });
   };
   media.addEventListener('pointerup', end); media.addEventListener('pointercancel', end);
-  card.addEventListener('click', (e) => { if (moved) { e.preventDefault(); moved = false; } }, true);
+  card.addEventListener('click', (e) => { e.preventDefault(); moved = false; }, true); // preview: cards go nowhere
   card.addEventListener('dragstart', (e) => e.preventDefault());
   devices.push(d);
 }
@@ -135,47 +147,56 @@ function step(d) {
   d.raf = moving ? requestAnimationFrame(() => step(d)) : 0;
 }
 function kick(d) { if (d.ready && !d.raf) d.raf = requestAnimationFrame(() => step(d)); }
+
+// slider changes are drawn once per frame, however fast the slider fires
+let pending = 0;
+function schedule() { if (!pending) pending = requestAnimationFrame(() => { pending = 0; apply(); }); }
 function apply() {
-  document.documentElement.dataset.devBg = S.bg;
+  const root = document.documentElement;
+  root.dataset.devSquare = S.square;
+  document.querySelector('.wg-page')?.classList.toggle('wg-dark', S.theme === 'dark');
   for (const d of devices) {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
     for (const m of d.screens) m.color.setScalar(S.screen);
-    for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; m.needsUpdate = true; }
-    if (d.ready) { d.fit(); pose(d); d.draw(); }
+    for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; }
+    if (d.ready) { d.frame(); pose(d); d.draw(); }
   }
 }
 
-const mondai = document.querySelector('.work-card-mondai'), haven = document.querySelector('.work-card-haven');
-if (mondai) makeDevice(mondai, 'laptop');
+const cards = document.querySelectorAll('.wg-card');
+const framework = [...cards].find((c) => c.dataset.card === 'framework');
+const haven = [...cards].find((c) => c.dataset.card === 'haven');
+if (framework) makeDevice(framework, 'laptop');
 if (haven) makeDevice(haven, 'phone');
 apply();
 
-const on = (k) => (v) => { S[k] = v; apply(); devices.forEach(kick); };
+const on = (k) => (v) => { S[k] = v; schedule(); devices.forEach(kick); };
 const C = (key, label, min, max, step, unit, hint) => ({ key, label, min, max, step, unit, value: S[key], hint, onInput: on(key) });
 const group = {
-  id: 'device-cards', title: '3D devices in the work cards', tab: 'Motion',
+  id: 'device-grid', title: '3D devices in the work grid', tab: 'Motion',
   note: 'Drag a device to twist its pose; Shift while dragging leans it',
   controls: [
-    C('size', 'Size of both devices', 0.5, 1.6, 0.01, '×', 'Scales the laptop and the phone together'),
-    C('lapSize', 'Laptop size', 0.5, 1.6, 0.01, '×'),
-    C('phoneSize', 'Phone size', 0.5, 1.6, 0.01, '×'),
-    { key: 'bg', label: 'Card background', type: 'select', options: [['black', 'Black'], ['card', 'Current card colours']], value: S.bg, onInput: on('bg') },
-    C('side', 'Turn left and right', 0, 45, 1, '°'),
-    C('updown', 'Turn up and down', 0, 30, 1, '°'),
-    C('follow', 'Follow speed', 0.02, 0.3, 0.01, '', 'Lower trails behind the cursor longer'),
-    C('lift', 'Grow on hover', 1, 1.15, 0.01, '×'),
+    C('size', 'Size of both devices', 0.4, 2, 0.001, '×', 'Scales the laptop and the phone together'),
+    C('lapSize', 'Laptop size', 0.4, 2, 0.001, '×'),
+    C('phoneSize', 'Phone size', 0.4, 2, 0.001, '×'),
+    { key: 'theme', label: 'Grid colours', type: 'select', options: [['light', 'Light (the one being built)'], ['dark', 'Dark']], value: S.theme, onInput: on('theme') },
+    { key: 'square', label: 'Grey square behind', type: 'select', options: [['off', 'Hidden'], ['on', 'Shown']], value: S.square, onInput: on('square') },
+    C('side', 'Turn left and right', 0, 45, 0.1, '°'),
+    C('updown', 'Turn up and down', 0, 30, 0.1, '°'),
+    C('follow', 'Follow speed', 0.02, 0.3, 0.001, '', 'Lower trails behind the cursor longer'),
+    C('lift', 'Grow on hover', 1, 1.15, 0.001, '×'),
     { key: 'leave', label: 'When the pointer leaves', type: 'select', options: [['back', 'Drifts back to its pose'], ['stay', 'Stays where it is']], value: S.leave, onInput: on('leave') },
-    { ...C('back', 'Drift back speed', 0.005, 0.1, 0.005, '', 'Lower drifts back more slowly'), enabledWhen: (v) => v.leave === 'back' },
-    C('lapTurn', 'Laptop: turn', -180, 180, 1, '°'),
-    C('lapTip', 'Laptop: tip toward you', -70, 70, 1, '°'),
-    C('lapLean', 'Laptop: lean sideways', -60, 60, 1, '°'),
-    C('phoneTurn', 'Phone: turn', -180, 180, 1, '°'),
-    C('phoneTip', 'Phone: tip toward you', -70, 70, 1, '°'),
-    C('phoneLean', 'Phone: lean sideways', -60, 60, 1, '°'),
-    C('camHeight', 'Camera height', 0, 35, 1, '°', 'How far above the device we look from'),
-    C('shine', 'Shine on the body', 0, 1, 0.05, '', '0 is fully matte'),
-    C('light', 'Light on the body', 0.2, 2.5, 0.05, '×'),
-    C('screen', 'Screen brightness', 0.4, 1, 0.05, '×'),
+    { ...C('back', 'Drift back speed', 0.005, 0.1, 0.001, '', 'Lower drifts back more slowly'), enabledWhen: (v) => v.leave === 'back' },
+    C('lapTurn', 'Laptop: turn', -180, 180, 0.1, '°'),
+    C('lapTip', 'Laptop: tip toward you', -70, 70, 0.1, '°'),
+    C('lapLean', 'Laptop: lean sideways', -60, 60, 0.1, '°'),
+    C('phoneTurn', 'Phone: turn', -180, 180, 0.1, '°'),
+    C('phoneTip', 'Phone: tip toward you', -70, 70, 0.1, '°'),
+    C('phoneLean', 'Phone: lean sideways', -60, 60, 0.1, '°'),
+    C('camHeight', 'Camera height', 0, 35, 0.1, '°', 'How far above the device we look from'),
+    C('shine', 'Shine on the body', 0, 1, 0.01, '', '0 is fully matte'),
+    C('light', 'Light on the body', 0.2, 2.5, 0.01, '×'),
+    C('screen', 'Screen brightness', 0.4, 1, 0.01, '×'),
   ],
 };
 window.EditPanel ? window.EditPanel.register(group) : (window.EditPanelQueue ||= []).push(group);
