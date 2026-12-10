@@ -10,6 +10,7 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..");
 const gate = process.argv[2];
 const port = 8000 + Math.floor(Math.random() * 900);
+const pagePath = process.env.WG_PAGE || "/dev/work-grid/";
 const widths = gate === "align" ? [390, 768, 1024, 1200, 1440, 1920] : [390, 768, 1024, 1440];
 
 if (gate === "tokens") {
@@ -27,7 +28,7 @@ const fails = [];
 try {
   for (const w of widths) {
     const page = await browser.newPage({ viewport: { width: w, height: 900 } });
-    await page.goto(`http://localhost:${port}/dev/work-grid/`, { waitUntil: "networkidle" });
+    await page.goto(`http://localhost:${port}${pagePath}`, { waitUntil: "networkidle" });
     await page.evaluate(() => document.fonts.ready);
     const r = await page.evaluate(() => {
       const cards = [...document.querySelectorAll(".wg-card")];
