@@ -5,7 +5,7 @@
 .wg-page {
   --wg-paper: var(--neutral-000);
   --wg-ink: var(--neutral-900);
-  --wg-mute: var(--neutral-575);
+  --wg-mute: var(--neutral-650);
   --wg-rule: var(--neutral-300);
   --wg-tick: var(--neutral-500);
   --wg-ph: var(--neutral-200);
@@ -61,17 +61,28 @@ body:has(.wg-page) { background: var(--neutral-000); }
   font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
   color: var(--wg-mute); transition: color 400ms var(--ease-quart-out);
 }
+/* Weight. Dark text on white draws thinner than white on black on macOS (antialiased smoothing, and the
+   eye reads dark on light lighter anyway): the same fix as the footer links (docs/SITE_BUILD_PLAN.md),
+   subpixel smoothing and a 0.05 px stroke at rest, back to antialiased with no stroke once the card is ink. */
+.wg-card, .wg__title {
+  -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;
+  -webkit-text-stroke: 0.05px currentColor;
+}
 .wg-card__media { display: grid; place-items: center; padding-block: 24px; }
 .wg-card__ph {
   display: block; width: 44%; aspect-ratio: 1;
   background: var(--wg-ph);
   transition: background-color 400ms var(--ease-quart-out), transform 900ms var(--ease-expo-out);
 }
-.wg-card__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 16px; }
-.wg-card__list { display: flex; flex-direction: column; font: var(--label-12); letter-spacing: var(--label-12-track); }
-.wg-card__meta {
-  flex: none;
+.wg-card__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.wg-card__desc { max-width: 34ch; min-height: calc(3 * 22px); display: flex; align-items: flex-end; font: var(--body-16); letter-spacing: var(--body-16-track); color: var(--wg-ink); transition: color 400ms var(--ease-quart-out); }
+.wg-card__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; }
+/* A category badge, not a control: nothing happens on it, the whole card is the link. */
+.wg-chip {
+  display: inline-flex; align-items: center; height: 26px; padding-inline: 11px;
+  border: 1px solid currentColor; border-radius: 999px;
   font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
+  white-space: nowrap;
 }
 
 /* The black card in the reference is its hover state (the cursor sits on it), so the card turns to ink on
@@ -79,8 +90,11 @@ body:has(.wg-page) { background: var(--neutral-000); }
 .wg-card:focus-visible { outline: 2px solid var(--neutral-900); outline-offset: -6px; }
 .wg-card:focus-visible,
 .wg-card.is-hover { background: var(--wg-ink); color: var(--neutral-000); }
+.wg-card:focus-visible, .wg-card.is-hover { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
 .wg-card:focus-visible .wg-card__kind,
-.wg-card.is-hover .wg-card__kind { color: var(--neutral-500); }
+.wg-card.is-hover .wg-card__kind { color: var(--neutral-300); }
+.wg-card:focus-visible .wg-card__desc,
+.wg-card.is-hover .wg-card__desc { color: var(--neutral-000); }
 .wg-card:focus-visible .wg-card__ph,
 .wg-card.is-hover .wg-card__ph { background: var(--wg-ph-hover); transform: scale(1.035); }
 .wg-card:focus-visible .wg-card__arrow,
@@ -88,7 +102,9 @@ body:has(.wg-page) { background: var(--neutral-000); }
 .wg-card:focus-visible { outline-color: var(--neutral-000); }
 @media (hover: hover) and (min-width: 1200px) {
   .wg-card:hover { background: var(--wg-ink); color: var(--neutral-000); }
-  .wg-card:hover .wg-card__kind { color: var(--neutral-500); }
+  .wg-card:hover { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
+  .wg-card:hover .wg-card__kind { color: var(--neutral-300); }
+  .wg-card:hover .wg-card__desc { color: var(--neutral-000); }
   .wg-card:hover .wg-card__ph { background: var(--wg-ph-hover); transform: scale(1.035); }
   .wg-card:hover .wg-card__arrow { transform: translate(2px, -2px); }
 }
@@ -98,7 +114,10 @@ body:has(.wg-page) { background: var(--neutral-000); }
   .wg-page { --wg-pad: 16px; padding-block: 96px; }
   .wg-card { aspect-ratio: auto; min-height: 400px; }
   .wg-card__ph { width: 56%; }
+  .wg-card__desc { min-height: calc(4 * 22px); }
+  .wg-card__kind { min-height: calc(2 * 17px); }
   .wg-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .wg-card__chips { justify-content: flex-start; }
 }
 
 /* Phone, under 768: one card per row, square again, hairlines between. */
@@ -110,5 +129,8 @@ body:has(.wg-page) { background: var(--neutral-000); }
   .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
   .wg-card { aspect-ratio: 1; min-height: 0; }
   .wg-card__ph { width: 48%; }
-  .wg-card__foot { flex-direction: row; align-items: flex-end; }
+  .wg-card__desc { min-height: 0; }
+  .wg-card__kind { min-height: 0; }
+  .wg-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .wg-card__chips { justify-content: flex-start; }
 }
