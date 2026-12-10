@@ -1,18 +1,24 @@
 # Device tilt test
 
-A first look at 3D devices on the case study cards: each device turns a few degrees toward the
-cursor and settles back when the pointer leaves. Started 10 Dec 2026. Not on the site; nothing here
-is approved.
+3D devices on the case study cards: each device turns toward the cursor and settles back when the
+pointer leaves. Started 10 Dec 2026. Not on the site; nothing here is approved.
 
-- `index.html`: the test page (open it from this folder). Tilt is a CSS perspective turn of one render,
-  8 degrees side to side, 6 up and down, eased. Off on touch screens and with reduced motion.
-- `laptop.webp`: MacBook Pro 14 inch M5 model from Sketchfab, with the Growth Journey window from
+## Current: live 3D (`index.html`)
+- Both devices are real 3D models drawn with three.js, so they turn and show their sides.
+- Laptop: 16 inch MacBook Pro M3 Pro, space black (Sketchfab), with the Growth Journey window from
   `site/assets/framework/growth-journey@2x.webp` on its screen.
-- `phone.webp`: iPhone 17 Pro Max model from Sketchfab, with `site/haven/assets/chat-screen.webp` on its screen.
-- `render.py`: the Blender render (pip package `bpy`). It swaps the model's screen for an image and renders
-  with a transparent background:
-  `python render.py -- <model> <screen object> <screen image> <out.png> <turn degrees> <height degrees> <width> <samples> [noflip noflip]`.
-  Screen objects: laptop `tfTbkkzhxqpKRgC`, phone `Object_55` (with `noflip noflip`). `LIGHT` and `EMIT`
-  environment variables scale the lights and screen brightness.
-- The 3D models are not kept here (12 MB each). Their Sketchfab licenses still need checking before
-  anything ships.
+- Phone: iPhone 17 Pro Max (Sketchfab), with `site/haven/assets/chat-screen.webp` on its screen.
+- Sliders sit in the shared edit panel (`site/dev/preview/edit-panel.js`, copied beside the page when
+  published): turn range, follow speed, grow on hover, cursor reach, resting angles, camera height,
+  size, glare, body light and screen brightness.
+- Published as the "Device tilt test" artifact. The models are uploaded to it as assets; the page loads
+  `laptop.glb` and `phone.glb` from this folder when served on localhost.
+- `export.py` makes those files (pip package `bpy`): it swaps the model's screen for an image and
+  writes a web 3D file: `python export.py -- <model> <screen object> <screen image> <out.glb>`.
+  Screen objects: space black laptop `eVdSUYIqmtLvNwc`, phone `Object_55`.
+- The 3D models and exported files are not kept here (3 to 13 MB each). Their Sketchfab licenses still
+  need checking before anything ships.
+
+## Earlier: flat picture (`flat/`)
+The first pass tilted one rendered picture with CSS. It read as the picture warping rather than the
+device turning, so the live 3D version replaced it. `render.py` made those pictures in Blender.
