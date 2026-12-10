@@ -18,6 +18,12 @@
       R('phoneSize', 'Phone', 0.4, 2, 2, '×'),
       O('square', 'Grey square behind', [['off', 'Hidden'], ['on', 'Shown']]),
     ] },
+    { title: 'Spacing', note: 'Measuring the gaps…', live: 'gaps', rows: [
+      R('sqSize', 'Square size', 0.5, 1.6, 2, '×', 'The devices scale with it'),
+      R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
+      R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
+      R('room', 'Room above and below', -24, 96, 0, 'px', 'Tablet and phone only: the desktop card stays square'),
+    ] },
     { title: 'Resting pose', note: 'Or drag a device in the preview. Hold Shift while dragging to lean it.', rows: [
       R('lapTurn', 'Laptop turn', -180, 180, 1, '°'),
       R('lapTip', 'Laptop tip', -70, 70, 1, '°', 'Tips it toward you'),
@@ -63,6 +69,10 @@
   addEventListener('message', (e) => {
     if (e.source !== frame.contentWindow || !e.data) return;
     if (e.data.type === 'wg3d:height') { pageH = e.data.h + 120; fit(); }
+    if (e.data.type === 'wg3d:gaps') {
+      const g = e.data.gaps, el = document.getElementById('live-gaps'), say = (n, x) => x ? `${n}: ${x.above} px above, ${x.below} px below` : '';
+      if (el) el.textContent = [say('Laptop', g.laptop), say('Phone', g.phone)].filter(Boolean).join('. ') + ` (${VIEWS[st.get().view] || 'this'} width, at rest)`;
+    }
     if (e.data.type === 'wg3d:pose') for (const [k, v] of Object.entries(e.data.values)) set(k, v);
   });
   function fit() {
@@ -182,7 +192,7 @@
   const shut = st.get().shut || [];
   for (const g of GROUPS) {
     const d = document.createElement('details'); d.className = 'group'; d.open = !shut.includes(g.title);
-    d.innerHTML = `<summary>${g.title} ${chevron}</summary>${g.note ? `<p class="hint note">${g.note}</p>` : ''}<div class="fields"></div>`;
+    d.innerHTML = `<summary>${g.title} ${chevron}</summary>${g.note ? `<p class="hint note"${g.live ? ` id="live-${g.live}" aria-live="polite"` : ''}>${g.note}</p>` : ''}<div class="fields"></div>`;
     const fields = d.querySelector('.fields');
     for (const c of g.rows) fields.append(c.kind === 'range' ? rangeRow(c) : optionsRow(c));
     d.addEventListener('toggle', () => {

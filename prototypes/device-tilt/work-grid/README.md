@@ -27,4 +27,8 @@ locally. The published preview loads them from assets uploaded to the artifact.
 To publish, inline the chrome with the starter's `inline.mjs page/index.html <out>` and send that file as
 `index.html` with the rest of `page/`.
 
-Checks: `GATES.md`, run with `node check-ui.cjs <resize|collapse|sliders|taste|state|gap|toolcheck>`.
+Spacing (his ask, 10 Dec, to play with): square size, square up or down, where a smaller device sits in the square
+(0 on the bottom edge, 50 centred) and extra room above and below on tablet and phone. The panel shows the live gaps
+from the card heading to each device and from each device to the text.
+
+Checks: `GATES.md`, run with `node check-ui.cjs <resize|collapse|sliders|taste|state|gap|spacing|toolcheck>`.

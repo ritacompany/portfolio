@@ -208,6 +208,40 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       }
       for (const w of [390, 1000, 1440]) { const p = await open(w, 900); await p.waitForTimeout(2500); }
     }
+    if (mode === 'spacing') {
+      // in the real tuner: move the square, centre the devices in it, and read the live gaps line
+      const p = await open(1440, 900);
+      await p.waitForTimeout(3000);
+      const fr = () => p.frame({ url: /grid\.html/ });
+      const geo = () => fr().evaluate(() => window.__wg3d.devices.map((d) => {
+        d.renderer.render(d.scene, d.camera);
+        const gl = d.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(W * H * 4);
+        gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        let lo = -1, hi = -1;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 40) { if (lo < 0) lo = y; hi = y; break; }
+        const k = H / d.media.getBoundingClientRect().height, ph = d.media.querySelector('.wg-card__ph');
+        return { kind: d.kind, top: (H - 1 - hi) / k, bottom: (H - lo) / k, phTop: ph.offsetTop, phBottom: ph.offsetTop + ph.offsetHeight, side: ph.offsetWidth };
+      }));
+      const g0 = await geo();
+      await p.evaluate(() => { window.__tuner.set('sqY', 40); window.__tuner.set('sqSize', 1.2); });
+      await p.waitForTimeout(800);
+      const g1 = await geo();
+      for (const [a, b] of g0.map((x, i) => [x, g1[i]])) {
+        ok(Math.abs(b.phTop - a.phTop - (40 - (b.side - a.side) / 2)) <= 2 || Math.abs((b.phTop + b.phBottom) / 2 - (a.phTop + a.phBottom) / 2 - 40) <= 2, `${a.kind}: square did not move down 40 (${a.phTop} to ${b.phTop})`);
+        ok(Math.abs(b.side / a.side - 1.2) <= 0.02, `${a.kind}: square not 1.2 times (${a.side} to ${b.side})`);
+        ok(Math.abs(b.bottom - b.phBottom) <= 1.5, `${a.kind}: device left the square's bottom edge (${b.bottom.toFixed(1)} against ${b.phBottom})`);
+      }
+      await p.evaluate(() => { window.__tuner.set('lapSize', 0.6); window.__tuner.set('phoneSize', 0.6); window.__tuner.set('sit', 50); });
+      await p.waitForTimeout(800);
+      const g2 = await geo();
+      for (const d of g2) {
+        const above = d.top - d.phTop, below = d.phBottom - d.bottom;
+        ok(Math.abs(above - below) <= 2, `${d.kind}: not centred at 50 (above ${above.toFixed(1)}, below ${below.toFixed(1)})`);
+      }
+      const line = await p.evaluate(() => document.getElementById('live-gaps').textContent);
+      ok(/Laptop: -?\d+ px above, -?\d+ px below\. Phone: -?\d+ px above, -?\d+ px below/.test(line), 'live gaps line: ' + line);
+      console.log('moved', JSON.stringify(g1.map((d) => [d.kind, d.phTop, d.side, +d.bottom.toFixed(1)])), '| centred', JSON.stringify(g2.map((d) => [d.kind, +(d.top - d.phTop).toFixed(1), +(d.phBottom - d.bottom).toFixed(1)])), '|', line);
+    }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';
       let out = '';

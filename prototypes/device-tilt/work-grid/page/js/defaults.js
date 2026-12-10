@@ -7,5 +7,6 @@ globalThis.WG3D = {
     lapTurn: 28, lapTip: 40, lapLean: -6, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
     size: 1, lapSize: 1, phoneSize: 1, square: 'off', theme: 'light',
     camHeight: 10, shine: 0.2, light: 0.8, screen: 1,
+    sqSize: 1, sqY: 0, sit: 0, room: 0,
   },
 };

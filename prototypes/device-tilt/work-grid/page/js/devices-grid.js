@@ -26,6 +26,14 @@ css.textContent = `
   .wg-card__media.dev3d.dragging { cursor: grabbing; }
   .dev3d canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; pointer-events: none; }
   html[data-dev-square="off"] .dev3d .wg-card__ph { visibility: hidden; }
+  /* Spacing, from the tuner: square size, square moved up or down, room above and below it */
+  .wg-page .wg-card__ph { width: calc(44% * var(--sq-size, 1)); position: relative; top: var(--sq-y, 0px); }
+  .wg-page .wg-card__media { padding-block: max(0px, calc(24px + var(--sq-room, 0px))); }
+  @media (max-width: 1199.98px) { .wg-page .wg-card__ph { width: calc(56% * var(--sq-size, 1)); } }
+  @media (max-width: 767.98px) {
+    .wg-page .wg-card__ph { width: calc(48% * var(--sq-size, 1)); }
+    .wg-page.wg-c .wg-card__media { padding-block: max(0px, calc(32px + var(--sq-room, 0px))); }
+  }
 `;
 document.head.append(css);
 
@@ -64,7 +72,7 @@ function layout(d) {
   // never taller than the room above the square's bottom, never wider than the card
   d.zoom = Math.min(side * S.size * own / Math.max(wpx, hpx), bottom / hpx, d.w / wpx);
   d.cx = (x.x0 + x.x1) / 2;
-  d.ax = (centre / d.w) * 2 - 1; d.by = 1 - (bottom / d.hgt) * 2; d.occl = 0;
+  d.ax = (centre / d.w) * 2 - 1; d.by = 1 - (bottom / d.hgt) * 2; d.occl = 0; d.sitN = 0;
   // Parts hidden behind the body (the feet, when the laptop tips toward us) count in the vertex measure but are
   // never drawn, so the drawn bottom can sit higher than the measured one. Draw once, read the lowest drawn row
   // and carry the difference, so the visible bottom lands on the square's bottom edge.
@@ -74,12 +82,32 @@ function layout(d) {
   let row = -1;
   for (let r = 0; r < h && row < 0; r++) for (let x = 0, i = r * w * 4 + 3; x < w; x++, i += 4) if (px[i] > 40) { row = r; break; }
   if (row >= 0) d.occl = (row / h) * 2 - 1 - d.by;
+  let top = -1;
+  for (let r = h - 1; r >= 0 && top < 0; r--) for (let x = 0, i = r * w * 4 + 3; x < w; x++, i += 4) if (px[i] > 40) { top = r; break; }
+  // Spacing: a device smaller than the square can rise inside it (0 on the bottom edge, 50 centred, 100 at the
+  // top). One bigger than the square stays on the bottom edge, so it never runs down into the text.
+  const drawnH = row >= 0 && top >= row ? (top - row + 1) * d.hgt / h : 0;
+  const rise = Math.min(1, Math.max(0, S.sit / 100)) * Math.max(0, side - drawnH);
+  d.sitN = rise / d.hgt * 2;
+  // the gaps he sees: card heading to the drawn top, drawn bottom to the first line of text
+  const text = (el) => { if (!el) return null; const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); };
+  const mt = d.media.getBoundingClientRect().top, card = d.card;
+  const head = text(card.querySelector('.wg-card__kind')) || text(card.querySelector('.wg-card__head'));
+  const lines = [card.querySelector('.wg-card__desc'), card.querySelector('.wg-card__tags')].map(text).filter(Boolean);
+  const drawnBottom = mt + bottom - rise, drawnTop = drawnBottom - drawnH;
+  if (head && lines.length) d.gaps = { above: Math.round(drawnTop - head.bottom), below: Math.round(Math.min(...lines.map((r) => r.top)) - drawnBottom) };
+  reportGaps();
+}
+let gapsQueued = 0;
+function reportGaps() {
+  if (gapsQueued || parent === window) return;
+  gapsQueued = setTimeout(() => { gapsQueued = 0; parent.postMessage({ type: 'wg3d:gaps', gaps: Object.fromEntries(devices.filter((d) => d.gaps).map((d) => [d.kind, d.gaps])) }, TO); }, 60);
 }
 function place(d) {
   const cam = d.camera, y0 = extents(d, d.pivot.quaternion, d.pivot.scale.x).y0;
   cam.zoom = d.zoom; cam.updateProjectionMatrix();
   const m = cam.projectionMatrix.elements;
-  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.occl - d.zoom * y0;
+  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.occl - d.zoom * y0 + (d.sitN || 0);
 }
 
 function makeDevice(card, kind) {
@@ -193,6 +221,8 @@ function schedule() { if (!pending) pending = requestAnimationFrame(() => { pend
 function apply() {
   const root = document.documentElement;
   root.dataset.devSquare = S.square;
+  const pg = document.querySelector('.wg-page');
+  pg?.style.setProperty('--sq-size', S.sqSize); pg?.style.setProperty('--sq-y', S.sqY + 'px'); pg?.style.setProperty('--sq-room', S.room + 'px');
   document.querySelector('.wg-page')?.classList.toggle('wg-dark', S.theme === 'dark');
   for (const d of devices) {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
