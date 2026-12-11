@@ -1,8 +1,8 @@
-# CS3 outline, rebuilt (11 Dec, wave 4, round 8)
+# CS3 outline, rebuilt (11 Dec, wave 4, round 9)
 
 ## The outline as he reads it
 
-**The story.** Mondai needed a design system of its own, and I designed and built it. Then I made it AI scalable, so people and AI can build Mondai's screens from it without the quality depending on who drew them. The page sets up the four problems that made that hard, shows my design, then how the system explains itself and the harness that holds my standard, then the system at work, and ends on what's still open. The four problems are placeholders for you to change.
+**The story.** Mondai needed a design system of its own, and I designed and built it. Then I made it AI scalable, so people and AI can build Mondai's screens from it without the quality depending on who drew them. The page sets up four problems: a system of its own, built with what Mondai had; a new kind of reader that can't ask; one person's eye; and a field that keeps moving. These four are placeholders for you to change. Then it shows my design, how the system explains itself, and the harness around it (everything an AI works inside when it builds for Mondai: its brief, its rules, the checks and my review). Then the system at work, and it ends on what's still open.
 
 **Section 1, the hero.**
 - Mondai hasn't launched, and a product like it is expected to have a design system of its own.
@@ -15,9 +15,9 @@
 **Section 2, what to expect.**
 - Where Mondai stands, in two sentences: one feature after another in short sprints with a small team, and the year AI became able to build inside a design file, with room to do the work.
 - Four cards. Each says a problem, how the system answers it and the section that shows it.
-- Card 1: a system of its own, built with what Mondai had. Answer: my own design, used in every real sprint (sections 3 and 7).
+- Card 1: a system of its own, built with what Mondai had. Answer: my own design, used in Mondai's real sprints, the latest built inside the harness (sections 3 and 7).
 - Card 2: a new kind of reader that can't ask what anything is for. Answer: a system that explains itself (section 4).
-- Card 3: one person's eye, when AI makes more screens than one lead can study. Answer: a harness that carries my standard, shown working (sections 5, 6 and 7).
+- Card 3: one person's eye, when AI makes more screens than one lead can study. Answer: a harness, everything an AI works inside when it builds for Mondai, that carries my standard (sections 5, 6 and 7).
 - Card 4: a field that keeps moving. Answer: not finished; getting the system into tools beyond the design file is still open (section 8).
 - Cards 2 and 3 get the longest answers, because the page spends most on them.
 - Why it's here: the reader knows what's coming before any of my work appears, and each section from 3 to 8 opens on the card it answers.
@@ -62,7 +62,7 @@
 
 **Section 8, what's still open and where it goes.**
 - The two biggest gaps get a full sentence each. AI agents given only the library, without the harness, aren't better yet: about 31 mistakes a build in October, 35 in November.
-- My review is still the last step. It hasn't shrunk, and I still repeat comments from earlier rounds.
+- My review is still the last step. My review hasn't shrunk, and I still repeat comments from earlier rounds.
 - Two shorter lines: on 19 October most spacing inside components wasn't tied to the scale yet; getting the system into tools beyond the design file is still being built.
 - Direction: as AI gets better, a small team's design keeps growing with it.
 - Why it's here: honest gaps make the rest believable.
@@ -74,7 +74,7 @@
 
 ## About this file
 
-Round 8 answers the seventh judge (`JUDGE-OUTLINE-r7.md`): every card has its answer and its sections, section 7 included. Round 7 answered the sixth judge (`JUDGE-OUTLINE-r6.md`): a story line and the tactic on every part where he reads, short lines, one unsupported claim about tools dropped, the log and the spacing figure labelled and dated, "the latest sprints" in section 7. Built from scratch on 10 Dec and passed by its fourth judge (`JUDGE-OUTLINE-r4.md`). Round 6 answers the fifth judge (`JUDGE-OUTLINE-r5.md`: one claim past the record cut, sections 2, 5 and 7 split and their terms explained, the replay set and the team worded to the record). Round 5 answered his notes and takes its tactics from the full walk, blind reader included on the review page (`review/NOTES-r1.md`, verbatim): the argument folds into the hero, the way his pages introduce themselves at the top; the problems become a "what to expect" map sorted by what the system solves; section 3 shows only his design; section 4 says plainly how it differs from a tokens tour; the harness is introduced as one concept before its parts; "why it's here" stays on every part. Tactics come from a full walk of both banks (`TACTICS-OUTLINE.md`, `docs/tactics/PROCESS.md`). Authorship per `../ANSWERS.md` item 17: he designed and built the system; AI helped make it AI scalable under his direction. The four problems are his placeholders (F11).
+Round 9 answers the eighth judge (`JUDGE-OUTLINE-r8.md`): the four problems named and the harness defined where he first meets them, card 1 worded to the record. Round 8 answered the seventh judge (`JUDGE-OUTLINE-r7.md`): every card has its answer and its sections, section 7 included. Round 7 answered the sixth judge (`JUDGE-OUTLINE-r6.md`): a story line and the tactic on every part where he reads, short lines, one unsupported claim about tools dropped, the log and the spacing figure labelled and dated, "the latest sprints" in section 7. Built from scratch on 10 Dec and passed by its fourth judge (`JUDGE-OUTLINE-r4.md`). Round 6 answers the fifth judge (`JUDGE-OUTLINE-r5.md`: one claim past the record cut, sections 2, 5 and 7 split and their terms explained, the replay set and the team worded to the record). Round 5 answered his notes and takes its tactics from the full walk, blind reader included on the review page (`review/NOTES-r1.md`, verbatim): the argument folds into the hero, the way his pages introduce themselves at the top; the problems become a "what to expect" map sorted by what the system solves; section 3 shows only his design; section 4 says plainly how it differs from a tokens tour; the harness is introduced as one concept before its parts; "why it's here" stays on every part. Tactics come from a full walk of both banks (`TACTICS-OUTLINE.md`, `docs/tactics/PROCESS.md`). Authorship per `../ANSWERS.md` item 17: he designed and built the system; AI helped make it AI scalable under his direction. The four problems are his placeholders (F11).
 
 ## Working outline, for the writer and the gate script
 
