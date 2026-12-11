@@ -4,7 +4,9 @@ Source: semplice.com/showcase, grid looked at by eye (PLAN.md section 5). The sh
 Each showcase card shows a site's featured image, not its work grid, so a card that showed a 3D object or render got its site opened to see the real work cards.
 Live 3D (canvas) was not found on any opened site; every candidate is rendered.
 
-Grid: 15 screenshots, 230 cards. Stop: not yet.
+Grid: 25 screenshots, 360 cards. Stop: not yet.
+
+Paused after load 24 (360 sites) with the stopping rule unmet: rendered 3D product cards keep turning up about once every two loads, so whether to keep going depends on whether Chadwick counts rendered product stills (Lideborg, Sovatta, Studio Gummi) as matches.
 
 ## Candidates
 
@@ -16,11 +18,16 @@ Grid: 15 screenshots, 230 cards. Stop: not yet.
 | wearewouq.com | semplice/wouq-cards.jpg | 3D renders in big cards, video on hover | pending |
 | stoilovskikh.com | semplice/stoilovskikh-cards.jpg | three rendered phones per project in grey cards | pending |
 | sovatta.com | semplice/sovatta-cards.jpg | rendered 3D products in masonry grid | pending |
+| studiogummi.com | semplice/studiogummi-cards.jpg | grid of rendered 3D objects, some looping on hover | pending |
+| nuriamadrid.com | semplice/nuriamadrid-cards.jpg | rendered phones and objects in work cards | pending |
+| iamrossmason.com | semplice/rossmason-cards.jpg | carousel of rendered products, hovered card grows | pending |
+| versostudio.es | semplice/verso-cards.jpg | rendered objects in tall dark cards, static | pending |
 
 ## Near misses
 
 - visee.design: 3D tablet render in the hero only; work cards flat
 - anson.design: product render in hero slider only
+- neue.jonvio.com: live 3D canvas in the hero only; work is a text list
 
 ## Opened, not a match
 
@@ -45,6 +52,10 @@ Grid: 15 screenshots, 230 cards. Stop: not yet.
 - und.gr: photos
 - remybourcois.fr: CGI art column, not product cards
 - igorbrodecki.com: 3D art pieces, not products
+- rkby.pl: product motion video in a case card; object is not the card subject
+- robinbleschke.com: phone-in-scene photos, flat
+- raoulk.com: UX site, no object cards
+- nordebrink.com: resume list, no card grid
 
 ## Could not open (site refused the headless browser)
 
@@ -55,6 +66,8 @@ Grid: 15 screenshots, 230 cards. Stop: not yet.
 - tomanstudio.com: 502 for headless browser
 - thenerodesign.com: 502 for headless browser
 - ykmotion.com: 403 for headless browser
+- 2dpete.com: 502 for headless browser; showcase card shows 3D renders
+- vicv.co: 502 for headless browser
 
 ## Loads
 
@@ -75,3 +88,13 @@ Grid: 15 screenshots, 230 cards. Stop: not yet.
 | 12 | 202 | none |
 | 13 | 216 | theiaqu.me, und.gr, anson.design |
 | 14 | 230 | remybourcois.fr, sovatta.com, igorbrodecki.com, stoilovskikh.com |
+| 15 | 243 | rkby.pl |
+| 16 | 258 | versostudio.es, robinbleschke.com |
+| 17 | 267 | none |
+| 18 | 282 | 2dpete.com, studiogummi.com |
+| 19 | 296 | nuriamadrid.com |
+| 20 | 307 | none |
+| 21 | 321 | vicv.co, raoulk.com |
+| 22 | 336 | none |
+| 23 | 348 | nordebrink.com, neue.jonvio.com |
+| 24 | 360 | iamrossmason.com |

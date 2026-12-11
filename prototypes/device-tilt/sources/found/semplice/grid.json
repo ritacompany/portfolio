@@ -139,6 +139,84 @@
     "https://igorbrodecki.com/",
     "https://stoilovskikh.com/"
    ]
+  },
+  {
+   "n": 15,
+   "cards": 243,
+   "shot": "grid-15.jpg",
+   "flagged": [
+    "https://rkby.pl/"
+   ]
+  },
+  {
+   "n": 16,
+   "cards": 258,
+   "shot": "grid-16.jpg",
+   "flagged": [
+    "https://versostudio.es/",
+    "https://robinbleschke.com/"
+   ]
+  },
+  {
+   "n": 17,
+   "cards": 267,
+   "shot": "grid-17.jpg",
+   "flagged": []
+  },
+  {
+   "n": 18,
+   "cards": 282,
+   "shot": "grid-18.jpg",
+   "flagged": [
+    "https://www.2dpete.com/",
+    "https://studiogummi.com/"
+   ]
+  },
+  {
+   "n": 19,
+   "cards": 296,
+   "shot": "grid-19.jpg",
+   "flagged": [
+    "https://www.nuriamadrid.com/"
+   ]
+  },
+  {
+   "n": 20,
+   "cards": 307,
+   "shot": "grid-20.jpg",
+   "flagged": []
+  },
+  {
+   "n": 21,
+   "cards": 321,
+   "shot": "grid-21.jpg",
+   "flagged": [
+    "https://vicv.co/",
+    "https://raoulk.com/"
+   ]
+  },
+  {
+   "n": 22,
+   "cards": 336,
+   "shot": "grid-22.jpg",
+   "flagged": []
+  },
+  {
+   "n": 23,
+   "cards": 348,
+   "shot": "grid-23.jpg",
+   "flagged": [
+    "https://nordebrink.com/",
+    "https://neue.jonvio.com/"
+   ]
+  },
+  {
+   "n": 24,
+   "cards": 360,
+   "shot": "grid-24.jpg",
+   "flagged": [
+    "https://iamrossmason.com/"
+   ]
   }
  ],
  "stop": null,
@@ -322,6 +400,61 @@
    "url": "https://stoilovskikh.com/",
    "verdict": "candidate",
    "note": "three rendered phones per project in grey cards"
+  },
+  {
+   "url": "https://rkby.pl/",
+   "verdict": "no",
+   "note": "product motion video in a case card; object is not the card subject"
+  },
+  {
+   "url": "https://versostudio.es/",
+   "verdict": "candidate",
+   "note": "rendered objects in tall dark cards, static"
+  },
+  {
+   "url": "https://robinbleschke.com/",
+   "verdict": "no",
+   "note": "phone-in-scene photos, flat"
+  },
+  {
+   "url": "https://www.2dpete.com/",
+   "verdict": "blocked",
+   "note": "502 for headless browser; showcase card shows 3D renders"
+  },
+  {
+   "url": "https://studiogummi.com/",
+   "verdict": "candidate",
+   "note": "grid of rendered 3D objects, some looping on hover"
+  },
+  {
+   "url": "https://www.nuriamadrid.com/",
+   "verdict": "candidate",
+   "note": "rendered phones and objects in work cards"
+  },
+  {
+   "url": "https://vicv.co/",
+   "verdict": "blocked",
+   "note": "502 for headless browser"
+  },
+  {
+   "url": "https://raoulk.com/",
+   "verdict": "no",
+   "note": "UX site, no object cards"
+  },
+  {
+   "url": "https://nordebrink.com/",
+   "verdict": "no",
+   "note": "resume list, no card grid"
+  },
+  {
+   "url": "https://neue.jonvio.com/",
+   "verdict": "near miss",
+   "note": "live 3D canvas in the hero only; work is a text list"
+  },
+  {
+   "url": "https://iamrossmason.com/",
+   "verdict": "candidate",
+   "note": "carousel of rendered products, hovered card grows"
   }
  ],
  "candidates": [
@@ -360,6 +493,31 @@
    "shot": "sovatta-cards.jpg",
    "sent": true,
    "answer": "pending"
+  },
+  {
+   "url": "https://studiogummi.com/",
+   "shot": "studiogummi-cards.jpg",
+   "sent": true,
+   "answer": "pending"
+  },
+  {
+   "url": "https://www.nuriamadrid.com/",
+   "shot": "nuriamadrid-cards.jpg",
+   "sent": true,
+   "answer": "pending"
+  },
+  {
+   "url": "https://iamrossmason.com/",
+   "shot": "rossmason-cards.jpg",
+   "sent": true,
+   "answer": "pending"
+  },
+  {
+   "url": "https://versostudio.es/",
+   "shot": "verso-cards.jpg",
+   "sent": true,
+   "answer": "pending"
   }
- ]
+ ],
+ "note": "Paused after load 24 (360 sites) with the stopping rule unmet: rendered 3D product cards keep turning up about once every two loads, so whether to keep going depends on whether Chadwick counts rendered product stills (Lideborg, Sovatta, Studio Gummi) as matches."
 }

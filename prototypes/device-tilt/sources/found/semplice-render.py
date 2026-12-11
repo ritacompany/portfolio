@@ -7,7 +7,7 @@ out = ['# Semplice showcase', '',
  'Source: semplice.com/showcase, grid looked at by eye (PLAN.md section 5). The showcase loads 18 sites, then 16 per "Show more" (the plan estimated 36 and 32).',
  'Each showcase card shows a site\'s featured image, not its work grid, so a card that showed a 3D object or render got its site opened to see the real work cards.',
  'Live 3D (canvas) was not found on any opened site; every candidate is rendered.', '',
- f"Grid: {len(g['loads'])} screenshots, {g['loads'][-1]['cards']} cards. Stop: {g['stop'] or 'not yet'}.", '',
+ f"Grid: {len(g['loads'])} screenshots, {g['loads'][-1]['cards']} cards. Stop: {g['stop'] or 'not yet'}.", '', g.get('note', ''), '',
  '## Candidates', '', '| Site | Card shot | What it is | His answer |', '|---|---|---|---|']
 notes = {o['url']: o['note'] for o in g['opened']}
 for c in g['candidates']:
