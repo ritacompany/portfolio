@@ -24,6 +24,7 @@
       R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
     ] },
     { title: 'Resting pose', note: 'Or drag a device in the preview. Hold Shift while dragging to lean it.', rows: [
+      R('lapOpen', 'Laptop lid', 0, 180, 1, '°', '0 is closed, 90 stands straight up, 180 lies flat open'),
       R('lapTurn', 'Laptop turn', -180, 180, 1, '°'),
       R('lapTip', 'Laptop tip', -70, 70, 1, '°', 'Tips it toward you'),
       R('lapLean', 'Laptop lean', -60, 60, 1, '°'),

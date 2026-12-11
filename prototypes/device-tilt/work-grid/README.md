@@ -23,6 +23,9 @@ Responsive (his ask, 11 Dec): every size in `css/d.css` is the frame's 1440 numb
 stacks when a card is too narrow for it (a container query). The tuner's Fit view shows the page at the stage's
 own width, so resizing the window or the panel shows it respond.
 
+Laptop lid (his ask, 11 Dec): the Resting pose group has a Laptop lid slider, 0 closed to 180 lying flat; the lid
+turns on a hinge fitted to the model (see setLid in devices-grid.js).
+
 Placement (his ask, 10 Dec): each device stands where the grey square is. Its drawn bottom sits on the square's
 bottom edge, so the gap to the text below is always the square's gap, at every width and while it turns or grows
 on hover. At size 1 the device's longer side equals the square's side; bigger sizes grow upward and stop at the

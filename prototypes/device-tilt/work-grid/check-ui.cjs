@@ -313,6 +313,28 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       ok(fit2 > fit1.inner + 200, `Fit view did not follow the panel: ${fit1.inner} to ${fit2}`);
       console.log(Object.entries(sizes).map(([w, r]) => `${w}:${r.title}/${r.head}`).join(' '), '| fit', fit1.inner, '->', fit2);
     }
+    if (mode === 'lid') {
+      // the laptop lid from closed to lying flat: the slider reaches the hinge, the lid turns about the hinge line
+      // (closed sits on the keyboard deck, 180 lies level with the base), and the drawn bottom stays on the square
+      const p = await open(1440, 900);
+      await p.waitForTimeout(3000);
+      const fr = () => p.frame({ url: /grid\.html/ });
+      for (const a of [0, 45, 90, 135, 180]) {
+        await p.evaluate((a) => window.__tuner.set('lapOpen', a), a); await p.waitForTimeout(700);
+        const r = await fr().evaluate(() => {
+          const d = window.__wg3d.devices.find((x) => x.kind === 'laptop');
+          d.renderer.render(d.scene, d.camera);
+          const gl = d.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(W * H * 4);
+          gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+          let lo = -1; for (let y = 0; y < H && lo < 0; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 40) { lo = y; break; }
+          const k = H / d.media.getBoundingClientRect().height, ph = d.media.querySelector('.wg-card__ph');
+          return { rot: d.hinge ? d.hinge.rotation.x * 180 / Math.PI : null, bottom: (H - lo) / k, phBottom: ph.offsetTop + ph.offsetHeight };
+        });
+        ok(r.rot !== null && Math.abs(r.rot - (110.4 - a)) < 0.01, `lid ${a}: hinge at ${r.rot}`);
+        ok(Math.abs(r.bottom - r.phBottom) <= 1.5, `lid ${a}: drawn bottom ${r.bottom.toFixed(1)} against square bottom ${r.phBottom}`);
+        console.log(`lid ${a}: hinge ${r.rot.toFixed(1)}, bottom ${r.bottom.toFixed(1)} on ${r.phBottom}`);
+      }
+    }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';
       let out = '';

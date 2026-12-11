@@ -4,7 +4,7 @@ globalThis.WG3D = {
   KEY: 'wg3d-tuner-v2',
   DEFAULTS: {
     side: 21, updown: 10, follow: 0.1, lift: 1.04, leave: 'back', back: 0.02,
-    lapTurn: 28, lapTip: 40, lapLean: -6, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
+    lapTurn: 28, lapTip: 40, lapLean: -6, lapOpen: 110, phoneTurn: -2, phoneTip: -5, phoneLean: 8,
     size: 1, lapSize: 1, phoneSize: 1, square: 'off', theme: 'dark',
     camHeight: 10, shine: 0.2, light: 0.8, screen: 1,
     sqSize: 1, sqY: 0, sit: 0,

@@ -40,6 +40,24 @@ function pose(d) {
   d.pivot.quaternion.copy(qRest).premultiply(qHover);
 }
 
+// the points that measure the device, in the pivot's own space; taken again whenever the lid moves
+function sample(d) {
+  d.pivot.updateMatrixWorld(true);
+  const inv = new THREE.Matrix4().copy(d.pivot.matrixWorld).invert(), pts = [], v = new THREE.Vector3();
+  for (const o of d.sampled) {
+    const a = o.geometry.attributes.position;
+    for (let i = 0; i < a.count; i += d.stride) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld).applyMatrix4(inv); pts.push(v.x, v.y, v.z); }
+  }
+  d.pts = new Float32Array(pts);
+}
+const LID_AS_MODELLED = 110.4;
+function setLid(d) {
+  if (!d.hinge || d.lidAt === S.lapOpen) return;
+  d.lidAt = S.lapOpen;
+  d.hinge.rotation.x = rad(LID_AS_MODELLED - S.lapOpen);
+  sample(d);
+}
+
 const vp = new THREE.Matrix4(), pv = new THREE.Vector3();
 // extents of the device on screen, in clip units at zoom 1, for a given turn and scale
 function extents(d, q, sc) {
@@ -148,15 +166,24 @@ function makeDevice(card, kind) {
         m.transmission = 0; m.transparent = true; m.opacity = 0; m.depthWrite = false;
       } else { m.userData.rough = m.roughness ?? 0.5; d.body.push(m); }
     });
+    if (kind === 'laptop') {
+      // The lid opens on a hinge (his ask, 11 Dec): 0 closed on the keyboard, 180 lying flat behind it. The lid is
+      // its own group in the model; it is hung on a pivot at the hinge line, found by fitting the closed lid onto
+      // the keyboard deck (model units: the hinge runs along x at y -11.88, z -0.25; as modelled it is open 110.4).
+      const lid = model.getObjectByName('ctmNimOYaZdxEUt');
+      if (lid) {
+        const hinge = new THREE.Group(); hinge.position.set(0, -11.88, -0.25);
+        lid.parent.add(hinge); hinge.add(lid); lid.position.set(0, 11.88, 0.25);
+        d.hinge = hinge;
+      }
+      // a bounding box shell in the model draws nothing but would count in the measure; leave it out
+      const shell = model.getObjectByName('hGqoleCIyMRvmMk'); if (shell) shell.visible = false;
+    }
     pivot.updateMatrixWorld(true);
     const meshes = []; let total = 0;
-    model.traverse((o) => { if (o.isMesh && o.material && o.material.opacity !== 0) { meshes.push(o); total += o.geometry.attributes.position.count; } });
-    const stride = Math.max(1, Math.ceil(total / 4000)), pts = [], v = new THREE.Vector3();
-    for (const o of meshes) {
-      const a = o.geometry.attributes.position;
-      for (let i = 0; i < a.count; i += stride) { v.fromBufferAttribute(a, i).applyMatrix4(o.matrixWorld); pts.push(v.x, v.y, v.z); }
-    }
-    d.pts = new Float32Array(pts);
+    model.traverse((o) => { if (o.isMesh && o.visible && o.material && o.material.opacity !== 0) { meshes.push(o); total += o.geometry.attributes.position.count; } });
+    d.sampled = meshes; d.stride = Math.max(1, Math.ceil(total / 4000));
+    sample(d);
     d.ready = true; resize(); schedule();
   });
 
@@ -222,7 +249,7 @@ function apply() {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
     for (const m of d.screens) m.color.setScalar(S.screen);
     for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; }
-    if (d.ready) { d.frame(); pose(d); d.draw(); }
+    if (d.ready) { setLid(d); d.frame(); pose(d); d.draw(); }
   }
 }
 
