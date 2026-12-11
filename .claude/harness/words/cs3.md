@@ -110,3 +110,6 @@ then i added some stuff here too that is related to when we get that process rea
 ## 2026-12-11T20:01Z session cdd54961-04a
 Before I take a look, do you feel like this is an improved version compared to the last?
 
+## 2026-12-11T20:02Z session cdd54961-04a
+Longer, like by how much what do you what do you mean by longer? Because if it's weaker shit, then what do you mean by placeholders? do you think they're still not good problems? Is that your hint
+
