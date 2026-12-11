@@ -1,26 +1,80 @@
-# CS3 outline, rebuilt (11 Dec, wave 4, round 6)
-
-Built from scratch on 10 Dec and passed by its fourth judge (`JUDGE-OUTLINE-r4.md`). Round 6 answers the fifth judge (`JUDGE-OUTLINE-r5.md`: one claim past the record cut, sections 2, 5 and 7 split and their terms explained, the replay set and the team worded to the record). Round 5 answered his notes and takes its tactics from the full walk, blind reader included on the review page (`review/NOTES-r1.md`, verbatim): the argument folds into the hero, the way his pages introduce themselves at the top; the problems become a "what to expect" map sorted by what the system solves; section 3 shows only his design; section 4 says plainly how it differs from a tokens tour; the harness is introduced as one concept before its parts; "why it's here" stays on every part. Tactics come from a full walk of both banks (`TACTICS-OUTLINE.md`, `docs/tactics/PROCESS.md`). Authorship per `../ANSWERS.md` item 17: he designed and built the system; AI helped make it AI scalable under his direction. The four problems are his placeholders (F11).
+# CS3 outline, rebuilt (11 Dec, wave 4, round 7)
 
 ## The outline as he reads it
 
-Section 1, the hero. Says: Mondai is a startup that hasn't launched, and a product like it is expected to have a design system of its own. It started as a button, a palette, four brand images and two typefaces. I designed and built the system from there, and made it AI scalable: people and AI can read it, know what each part is for and build Mondai's screens from it, so Mondai's design can grow as AI gets better without quality depending on who or what drew a screen. The last line says the system is still being built. Why it's here: the top of my pages introduces the whole case study in one place, so the argument lives here instead of in a separate block.
+**The story.** Mondai needed a design system of its own, and I designed and built it. Then I made it AI scalable, so people and AI can build Mondai's screens from it without the quality depending on who drew them. The page sets up the four problems that made that hard, shows my design, then how the system explains itself and the harness that holds my standard, then the system at work, and ends on what's still open. The four problems are placeholders for you to change.
 
-Section 2, what to expect. Says: where Mondai stands, in two short sentences. It designs one feature after another in short sprints with a small team. This was the year AI became able to build inside a design file, and there was room to do the work. Then four cards, one per problem the system solves. Each card says the problem, how the system answers it and which section shows it. Card 1: a system of its own, built with what Mondai had (section 3). Card 2: a new kind of reader that can't ask what anything is for (section 4). Card 3: one person's eye, when AI makes more screens than one lead can study (sections 5 and 6). Card 4: a field that keeps moving (section 5). Cards 2 and 3 get the longest answers, because the page spends most on them. Why it's here: the reader knows what's coming and why before any of my work appears, and every later section opens on its card.
+**Section 1, the hero.**
+- Mondai hasn't launched, and a product like it is expected to have a design system of its own.
+- It started as a button, a palette, four brand images and two typefaces. I designed and built the system from there.
+- I made it AI scalable: people and AI can read it, know what each part is for and build Mondai's screens from it, so Mondai's design can grow as AI gets better.
+- The last line says it's still being built.
+- Why it's here: the top of my pages introduces the whole case study, so the argument lives here.
+- The tactic: answer first, with steal the thunder. The point comes first, and the unfinished part is said early in my own words.
 
-Section 3, the system I designed. Says: the system as a piece of design: colour, type, grid and components, grown from the starting kit into Mondai's own look, shown in one spread with a rule in each caption. Nothing about AI yet. Why it's here: the reader sees my design first, as design, before the page shows how it was made to scale.
+**Section 2, what to expect.**
+- Where Mondai stands, in two sentences: one feature after another in short sprints with a small team, and the year AI became able to build inside a design file, with room to do the work.
+- Four cards. Each says a problem, how the system answers it and the section that shows it.
+- Card 1: a system of its own, built with what Mondai had (section 3).
+- Card 2: a new kind of reader that can't ask what anything is for (section 4).
+- Card 3: one person's eye, when AI makes more screens than one lead can study (sections 5 and 6).
+- Card 4: a field that keeps moving (section 8, still open).
+- Cards 2 and 3 get the longest answers, because the page spends most on them.
+- Why it's here: the reader knows what's coming before any of my work appears, and every later section opens on its card.
+- The tactic: order by cause, with Chekhov's rifle. Each card points to where it pays off.
 
-Section 4, how the system explains itself. Says: it opens on the question a reader will have, isn't this just the tokens? No: tokens are values, and this section is about meaning. A builder that can't ask, a person new to the product or an AI, gets the answer from the system itself: colours named for their job, so the colour picker offers "selected" instead of a shade; spacing on one scale with a guide to which step suits which job; components that say what they're for (4 of 94 did in the 1 October audit, 105 of 106 on 6 November). Colour leads, as the clearest case; the other two follow in a line each. Why it's here: this is the first half of AI scalable, shown on the parts themselves.
+**Section 3, the system I designed.**
+- Colour, type, grid and components, grown from the starting kit into Mondai's own look.
+- One spread, with a rule in each caption. Nothing about AI yet.
+- Why it's here: the reader sees my design first, as design.
+- The tactic: one instance flagged as typical, with constraint as form. One ordinary screen stands for the rest; one rule per caption.
 
-Section 5, the harness around it. Says: a system alone doesn't tell an AI how to build a screen. So I set up a harness around it: everything an AI works inside when it builds for Mondai. One diagram shows the parts and how a screen moves through them. First, the brief every building agent gets. Then the rules for each job, with the reason kept beside each rule. Then the checks that run on the real design file. Then my review. Behind all of it sits a set of my past corrections, replayed against changes to the harness so a fix I made once isn't quietly undone. One example of a rule with its reason: buttons in a dialog or popover usually fill it, and a popover whose content needs something else keeps its own rule. The rules aren't written for one tool, though getting them out of the design file into other tools is still being built. Why it's here: the page has named parts of the harness before but never the harness itself; the reader needs the whole before its parts.
+**Section 4, how the system explains itself.**
+- It opens on the question a reader will have: isn't this just the tokens? No. Tokens are values; this is about meaning.
+- A builder that can't ask, a new person or an AI, gets the answer from the system: colours are named for their job, so the colour picker offers "selected" instead of a shade.
+- Spacing sits on one scale with a guide. Components say what they're for: 4 of 94 did in the 1 October audit, 105 of 106 on 6 November.
+- Why it's here: the first half of AI scalable, shown on the parts themselves.
+- The tactic: inoculate against the interview question, with precision. Name the doubt once, then answer it with counted proof.
 
-Section 6, how the harness holds my standard. Says: the one reason the rest stands on: a check is only trusted once it has caught mistakes planted on purpose. What a script can test runs as a check on the design file. What needs judgment comes to me, and each correction I make goes back into the harness as a new check or rule, so the next screen starts with it. The log of checks proven that way grew from 10 entries on 14 October to 74 on 6 November: 66 a plain pass, 3 failing, 4 mixed and 1 with no verdict yet. Why it's here: this is the second half of AI scalable, quality that doesn't depend on who or what drew the screen.
+**Section 5, the harness around it.**
+- A system alone doesn't tell an AI how to build a screen. So I set up a harness: everything an AI works inside when it builds for Mondai.
+- One diagram shows the path a screen takes: the brief every building agent gets, the rules for each job with the reason beside each rule, the checks on the real design file, then my review.
+- Behind it sits a set of my past corrections, replayed against changes to the harness so a fix isn't quietly undone.
+- One rule with its reason: buttons in a dialog or popover usually fill it, and a popover whose content needs something else keeps its own rule.
+- Why it's here: the page named parts of the harness before, never the harness itself.
+- The tactic: order by cause, with one instance flagged as typical. The parts in the order a screen meets them, one rule shown whole.
 
-Section 7, the system at work. Says: Mondai's real sprints are built inside the harness. Studio, a 42 screen feature handed to developers on 31 October, is the latest. The design check is a script that reads a finished feature for five kinds of break with the system, such as a colour or a spacing value not tied to it. Two earlier features were checked after they were finished: they had reached developers with 596 breaks on 99 screens and 97 on 72 screens. The two features since were built under a rule that a change can only finish when the check is clean. They reached developers with none that the AI agents made. The record reads that as the rule holding. The image is the check's result beside the Studio screens as they were handed over, not polished screens. Sprints are the setting, never a speed story. Why it's here: the whole thing working once, end to end, before the page talks about limits.
+**Section 6, how the harness holds my standard.**
+- The one reason the rest stands on: a check is trusted only once it has caught mistakes planted on purpose.
+- What a script can test is checked on the design file. What needs judgment comes to me, and each correction goes back in as a new check or rule.
+- The log of checks tested on planted mistakes grew from 10 entries on 14 October to 74 on 6 November; 66 of them pass.
+- Why it's here: the second half of AI scalable, quality that doesn't depend on who drew the screen.
+- The tactic: state the warrant, with show the artifact. The one reason, then a real check beside a real note.
 
-Section 8, what's still open and where it goes. Says: the two biggest gaps get a full sentence each. AI agents given only the library, without the harness, aren't better yet (about 31 mistakes a build in October, 35 in November, about 31 once mistakes that weren't theirs are taken out). My review is still the last step: it hasn't shrunk, and I still find myself repeating comments from earlier rounds. Then two shorter lines: most spacing inside components isn't tied to the scale yet, and reaching other tools is still being built. Then the direction: as AI gets better, a small team's design keeps growing with it. Why it's here: honest gaps make the rest believable, and it ends on where the work is going.
+**Section 7, the system at work.**
+- The latest sprints are built inside the harness. Studio, a 42 screen feature handed to developers on 31 October, is the newest.
+- The design check is a script that reads a finished feature for five kinds of break, such as a colour not tied to the system.
+- Two earlier features, checked after they were finished: 596 breaks on 99 screens, and 97 on 72.
+- The two since were built under a rule that a change can only finish when the check is clean. They reached developers with none that the AI agents made.
+- The image is the check's result beside the Studio screens as handed over. Sprints are the setting, never a speed story.
+- Why it's here: the whole thing working once, before the limits.
+- The tactic: precision with its derivation, with qualify the scope. Each number with where it came from; no cause overclaimed.
 
-Section 9, a card to the next case study.
+**Section 8, what's still open and where it goes.**
+- The two biggest gaps get a full sentence each. AI agents given only the library, without the harness, aren't better yet: about 31 mistakes a build in October, 35 in November.
+- My review is still the last step. It hasn't shrunk, and I still repeat comments from earlier rounds.
+- Two shorter lines: on 19 October most spacing inside components wasn't tied to the scale yet; getting the system into tools beyond the design file is still being built.
+- Direction: as AI gets better, a small team's design keeps growing with it.
+- Why it's here: honest gaps make the rest believable.
+- The tactic: the limitations paragraph, with Chekhov's rifle. The section 2 cards come back marked answered or open.
+
+**Section 9, a card to the next case study.**
+- The same card the framework and Haven pages end on.
+- Why it's here: it sends the reader to the next case study, the way the other two pages do.
+
+## About this file
+
+Round 7 answers the sixth judge (`JUDGE-OUTLINE-r6.md`): a story line and the tactic on every part where he reads, short lines, one unsupported claim about tools dropped, the log and the spacing figure labelled and dated, "the latest sprints" in section 7. Built from scratch on 10 Dec and passed by its fourth judge (`JUDGE-OUTLINE-r4.md`). Round 6 answers the fifth judge (`JUDGE-OUTLINE-r5.md`: one claim past the record cut, sections 2, 5 and 7 split and their terms explained, the replay set and the team worded to the record). Round 5 answered his notes and takes its tactics from the full walk, blind reader included on the review page (`review/NOTES-r1.md`, verbatim): the argument folds into the hero, the way his pages introduce themselves at the top; the problems become a "what to expect" map sorted by what the system solves; section 3 shows only his design; section 4 says plainly how it differs from a tokens tour; the harness is introduced as one concept before its parts; "why it's here" stays on every part. Tactics come from a full walk of both banks (`TACTICS-OUTLINE.md`, `docs/tactics/PROCESS.md`). Authorship per `../ANSWERS.md` item 17: he designed and built the system; AI helped make it AI scalable under his direction. The four problems are his placeholders (F11).
 
 ## Working outline, for the writer and the gate script
 
@@ -35,7 +89,7 @@ Tactic: cs-t18 Chekhov's rifle with cs-t06 Answer first.
 2. What to expect. Situation in one line, timing a plain fact; four problem cards, each with its answer and the section that shows it. Image: the four cards. conditions 01, 02, 03 and 04. Tactic: cs-t15 Order by cause, not by deliverable with cs-t18 Chekhov's rifle. Asks: E3, E4, E6, E13, A14, C4, D6, D7, D14, F8, F11. Draws on: HIS-PATTERN numbered cards; NEW-REFERENCES problem shapes (BILL, 1Password, Atlassian, Coinbase); Marques contents rail; CORE-2 the four problems; NOTES-r1 problems.
 3. The system he designed. His design only: colour, type, grid and components from the starting kit, one spread with rule captions. Image: the spread. conditions 01 and 02. Tactic: cs-t33 One instance, flagged as typical with re-t32 Constraint as form. Asks: E7, E10, E18, E19, D2, D18, F7, F9. Draws on: framework "The foundation we built on"; CleverX brand before buttons and rule captions; Wise one screen in several contexts; NOTES-r1 section 3.
 4. How the system explains itself. Meaning, not values: colour by job and roles only in the picker, one spacing scale with a guide, components that say what they are for (N22, 1 Oct audit to 6 Nov). Image: the colour picker showing jobs, beside a component with its description. conditions 02 and 01. Tactic: cs-t26 Inoculate against the interview question with cs-t11 Precision with its derivation. Asks: E7, E10, E11, E17, D15, D16, F7, F10. Draws on: CORE-2 problem 2; Musterhall "colour has to mean something"; framework Action Item section; AUDIENCE "what he rejected" (a tokens section); NUMBERS N22, N30 and N32; NOTES-r1 section 4.
-5. The harness around it. The harness as one concept, then its parts in one diagram: the screen brief (Mondai `mondai/kit/SCREEN-BRIEF.md`), job rules with reasons (`reference/DECISIONS.md`, the 9 Oct dialog and popover entry as the example), checks on the design file, his review, the replay set of his past corrections, run on the cases a change touches and in full at each sprint review (`ops/replay/README.md`, N27). Designed not to be tied to one tool; reach past the design file not yet built. Image: the harness diagram. conditions 03 and 04. Tactic: cs-t15 Order by cause, not by deliverable with cs-t33 One instance, flagged as typical. Asks: E7, E8, E10, E12, E16, E17, L1, L2, L3, L4. Draws on: Vercel's three layers; Salesforce "teach your agents to find the why"; Marques five step diagram; Usborne two readers on one page; NUMBERS N27; NOTES-r1 section 5.
+5. The harness around it. The harness as one concept, then its parts in one diagram: the screen brief (Mondai `mondai/kit/SCREEN-BRIEF.md`), job rules with reasons (`reference/DECISIONS.md`, the 9 Oct dialog and popover entry as the example), checks on the design file, his review, the replay set of his past corrections, run on the cases a change touches and in full at each sprint review (`ops/replay/README.md`, N27). Reach past the design file not yet built (said in section 8, not here). Image: the harness diagram. conditions 03 and 02. Tactic: cs-t15 Order by cause, not by deliverable with cs-t33 One instance, flagged as typical. Asks: E7, E8, E10, E12, E16, E17, L1, L2, L3, L4. Draws on: Vercel's three layers; Salesforce "teach your agents to find the why"; Marques five step diagram; Usborne two readers on one page; NUMBERS N27; NOTES-r1 section 5.
 6. How the harness holds his standard. Checks for what a script can test, his review for judgment, each correction back into the harness; checks proven on planted mistakes, ledger 10 rows (14 Oct) to 74 rows (6 Nov; 66 plain pass). Image: a check on a real screen, and one review note beside the rule it became. conditions 03 and 01. Tactic: cs-t02 State the warrant with re-t37 Show the artifact, skip the adjective. Asks: E8, E11, E16, A8, A9, F3. Draws on: CORE-2 problem 3; FRAMING principle 4; Vercel narrowest place that can enforce a correction; Xinran Ma rule then automated check; NUMBERS N14.
 7. The system at work. Check findings handed off 596 on 99 screens (Journey Advisement), 97 on 72 screens (Student Advisement), then 0 of the agents' own (Mentor events, Studio) under the rule that a change ends only with the check clean, given as the record's reading; Studio 42 screens, handoff 31 Oct; no days or speed. Image: Studio screens on the handoff board with the clean check. conditions 01 and 03. Tactic: cs-t11 Precision with its derivation with cs-t03 Qualify the scope, keep the commitment. Asks: E4, E9, E11, E12, C2, C4, D9, D16. Draws on: NUMBERS N2, N9 and N12; BILL one task end to end before the evaluation; CASSI results with baselines.
 8. What's still open, and where it goes. N17 flat without the harness (three runs 22 Oct, mean about 31; three runs 28 Nov, mean 35, or 31 without counts not the agents' doing); review rounds not shrunk (N12) and repeated comments not falling (N13); component spacing mostly unwired (N25, 19 Oct); reach past the design file unbuilt; the direction as AI improves. Image: the four cards from section 2, each marked answered or open. conditions 03, 04 and 02. Tactic: cs-t28 The limitations paragraph with cs-t18 Chekhov's rifle. Asks: E12, E14, E15, E20, E21, A16, D17. Draws on: NUMBERS N12, N17 and N25; framework "What's still open"; CleverX "what I never measured"; Marques "what this case doesn't cover"; 1Password what we'd do differently.
