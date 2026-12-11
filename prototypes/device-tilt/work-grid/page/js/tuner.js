@@ -13,51 +13,73 @@
   const O = (key, label, options) => ({ key, label, options, kind: 'options' });
   const C = (key, label, hint = '') => ({ key, label, hint, kind: 'colour' });
   const P = (key, label, start) => ({ key, label, start, kind: 'picture' });
-  const GROUPS = [
-    { title: 'Size', note: 'At 1 the longer side of each device matches the grey square. Bigger grows upward; the gap to the tags below stays.', rows: [
-      R('size', 'Both', 0.4, 2, 2, '×'),
-      R('lapSize', 'Laptop', 0.4, 2, 2, '×'),
-      R('phoneSize', 'Phone', 0.4, 2, 2, '×'),
-      O('square', 'Grey square behind', [['off', 'Hidden'], ['on', 'Shown']]),
+  // The panel's tabs (his ask, 11 Dec): the laptop and the phone each have their own tab, what they share (size of
+  // both, the square, spacing, hover, light, and the preview's version and width) is in Shared. No top bar.
+  const HTML = (html) => ({ kind: 'html', html });
+  const TABS = [
+    { tab: 'Laptop', pane: 'paneLaptop', groups: [
+      { title: 'Size and position', rows: [
+        R('lapSize', 'Size', 0.4, 2, 2, '×', 'At 1 its longer side matches the grey square. Bigger grows upward'),
+        R('lapY', 'Height', -60, 120, 0, 'px', 'Moves only the laptop. Plus raises it'),
+      ] },
+      { title: 'Resting pose', note: 'Or drag the laptop in the preview. Hold Shift while dragging to lean it.', rows: [
+        R('lapOpen', 'Lid', 0, 180, 1, '°', '0 is closed, 90 stands straight up, 180 lies flat open'),
+        R('lapTurn', 'Turn', -180, 180, 1, '°'),
+        R('lapTip', 'Tip', -70, 70, 1, '°', 'Tips it toward you'),
+        R('lapLean', 'Lean', -60, 60, 1, '°'),
+      ] },
+      { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
+        C('lapCase', 'Case', 'Starts as the model\'s space black'),
+        P('laptop', 'Screen', 'The Mondai screen'),
+      ] },
     ] },
-    { title: 'Spacing', note: 'Measuring the gaps…', live: 'gaps', rows: [
-      R('sqSize', 'Square size', 0.5, 1.6, 2, '×', 'The devices scale with it'),
-      R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
-      R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
-      R('lapY', 'Laptop height', -60, 120, 0, 'px', 'Moves only the laptop. Plus raises it'),
-      R('phoneY', 'Phone height', -60, 120, 0, 'px', 'Moves only the phone. Plus raises it'),
+    { tab: 'Phone', pane: 'panePhone', groups: [
+      { title: 'Size and position', rows: [
+        R('phoneSize', 'Size', 0.4, 2, 2, '×', 'At 1 its longer side matches the grey square. Bigger grows upward'),
+        R('phoneY', 'Height', -60, 120, 0, 'px', 'Moves only the phone. Plus raises it'),
+      ] },
+      { title: 'Resting pose', note: 'Or drag the phone in the preview. Hold Shift while dragging to lean it.', rows: [
+        R('phoneTurn', 'Turn', -180, 180, 1, '°'),
+        R('phoneTip', 'Tip', -70, 70, 1, '°', 'Tips it toward you'),
+        R('phoneLean', 'Lean', -60, 60, 1, '°'),
+      ] },
+      { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
+        C('phoneCase', 'Case', 'Starts as the model\'s own aluminium; the black bezel stays'),
+        P('phone', 'Screen', 'The Haven welcome screen'),
+      ] },
     ] },
-    { title: 'Cases and screens', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
-      C('lapCase', 'Laptop case', 'Starts as the model\'s space black'),
-      C('phoneCase', 'Phone case', 'Starts as the model\'s own aluminium; the black bezel stays'),
-      P('laptop', 'Laptop screen', 'The Mondai screen'),
-      P('phone', 'Phone screen', 'The Haven welcome screen'),
-    ] },
-    { title: 'Resting pose', note: 'Or drag a device in the preview. Hold Shift while dragging to lean it.', rows: [
-      R('lapOpen', 'Laptop lid', 0, 180, 1, '°', '0 is closed, 90 stands straight up, 180 lies flat open'),
-      R('lapTurn', 'Laptop turn', -180, 180, 1, '°'),
-      R('lapTip', 'Laptop tip', -70, 70, 1, '°', 'Tips it toward you'),
-      R('lapLean', 'Laptop lean', -60, 60, 1, '°'),
-      R('phoneTurn', 'Phone turn', -180, 180, 1, '°'),
-      R('phoneTip', 'Phone tip', -70, 70, 1, '°', 'Tips it toward you'),
-      R('phoneLean', 'Phone lean', -60, 60, 1, '°'),
-    ] },
-    { title: 'Hover', rows: [
-      O('hoverMode', 'On hover', [['pose', 'Turns and grows'], ['follow', 'Follows the pointer']]),
-      R('side', 'Turn sideways', -45, 45, 1, '°', 'How far it turns when the card is hovered'),
-      { ...R('updown', 'Turn up and down', 0, 30, 1, '°'), when: (v) => v.hoverMode === 'follow', off: 'Only used when it follows the pointer' },
-      R('follow', 'Follow speed', 0.02, 0.3, 3, '', 'Lower trails behind the pointer longer'),
-      R('lift', 'Grow on hover', 1, 1.15, 3, '×'),
-      { ...O('leave', 'When the pointer leaves', [['back', 'Drifts back'], ['stay', 'Stays put']]), when: (v) => v.hoverMode === 'follow' },
-      { ...R('back', 'Drift back speed', 0.005, 0.1, 3, '', 'Lower drifts back more slowly'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
-    ] },
-    { title: 'Light and camera', rows: [
-      R('camHeight', 'Camera height', 0, 35, 1, '°', 'How far above the device we look from'),
-      R('shine', 'Shine', 0, 1, 2, '', '0 is fully matte'),
-      R('light', 'Light', 0.2, 2.5, 2, '×'),
-      R('screen', 'Screen', 0.4, 1, 2, '×', 'Screen brightness'),
+    { tab: 'Shared', pane: 'paneShared', groups: [
+      { title: 'Size', note: 'Scales both devices together, on top of each one\'s own size.', rows: [
+        R('size', 'Both devices', 0.4, 2, 2, '×'),
+        O('square', 'Grey square behind', [['off', 'Hidden'], ['on', 'Shown']]),
+      ] },
+      { title: 'Spacing', note: 'Measuring the gaps…', live: 'gaps', rows: [
+        R('sqSize', 'Square size', 0.5, 1.6, 2, '×', 'The devices scale with it'),
+        R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
+        R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
+      ] },
+      { title: 'Hover', rows: [
+        O('hoverMode', 'On hover', [['pose', 'Turns and grows'], ['follow', 'Follows the pointer']]),
+        R('side', 'Turn sideways', -45, 45, 1, '°', 'How far it turns when the card is hovered'),
+        { ...R('updown', 'Turn up and down', 0, 30, 1, '°'), when: (v) => v.hoverMode === 'follow', off: 'Only used when it follows the pointer' },
+        R('follow', 'Follow speed', 0.02, 0.3, 3, '', 'Lower trails behind the pointer longer'),
+        R('lift', 'Grow on hover', 1, 1.15, 3, '×'),
+        { ...O('leave', 'When the pointer leaves', [['back', 'Drifts back'], ['stay', 'Stays put']]), when: (v) => v.hoverMode === 'follow' },
+        { ...R('back', 'Drift back speed', 0.005, 0.1, 3, '', 'Lower drifts back more slowly'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
+      ] },
+      { title: 'Light and camera', rows: [
+        R('camHeight', 'Camera height', 0, 35, 1, '°', 'How far above the device we look from'),
+        R('shine', 'Shine', 0, 1, 2, '', '0 is fully matte'),
+        R('light', 'Light', 0.2, 2.5, 2, '×'),
+        R('screen', 'Screen', 0.4, 1, 2, '×', 'Screen brightness'),
+      ] },
+      { title: 'Preview', shut: true, rows: [
+        HTML(`<div class="ctl wide"><span class="label" style="padding:0;margin:0">Version</span><div class="seg" role="group" aria-label="Version"><button type="button" data-theme="dark" aria-pressed="true">Dark</button><button type="button" data-theme="light" aria-pressed="false">Light</button></div></div>`),
+        HTML(`<div class="ctl wide"><span class="label" style="padding:0;margin:0">Width</span><div class="seg" role="group" aria-label="Preview width"><button type="button" data-view="0" aria-pressed="true" title="The preview takes the room it has">Fit</button><button type="button" data-view="1440" aria-pressed="false">Desktop</button><button type="button" data-view="1000" aria-pressed="false">Tablet</button><button type="button" data-view="390" aria-pressed="false">Phone</button></div><p class="hint" id="what"></p></div>`),
+      ] },
     ] },
   ];
+  const GROUPS = TABS.flatMap((t) => t.groups.map((g) => ({ ...g, tab: t.tab, pane: t.pane })));
   const VIEWS = { 0: 'Fit', 1440: 'Desktop', 1000: 'Tablet', 390: 'Phone' }; // 0: the preview takes the stage's own width, live
   const PANEL_W = 360;
 
@@ -93,17 +115,21 @@
     const v = +st.get().view, w = v === 0 ? Math.max(320, Math.floor(room)) : v, s = Math.min(1, room / w), h = Math.max(pageH, 560);
     frame.style.width = w + 'px'; frame.style.height = h + 'px'; frame.style.transform = `scale(${s})`;
     box.style.width = Math.round(w * s) + 'px'; box.style.height = Math.round(h * s) + 'px';
-    $('#what').textContent = `${VIEWS[v]}, ${w} px wide` + (s < 0.999 ? `, shown at ${Math.round(s * 100)}%` : v === 0 ? ', follows the window' : '');
+    const what = $('#what'); if (what) what.textContent = `${VIEWS[v]}, ${w} px wide` + (s < 0.999 ? `, shown at ${Math.round(s * 100)}%` : v === 0 ? ', follows the window' : '');
   }
   new ResizeObserver(fit).observe(wrap);
 
-  // top bar: Light or Dark, preview width
+  // Preview group: Light or Dark, preview width
   function syncTop() {
     document.querySelectorAll('[data-theme]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.theme === V.theme)));
     document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.view === +st.get().view)));
   }
-  document.querySelectorAll('[data-theme]').forEach((b) => b.addEventListener('click', () => set('theme', b.dataset.theme)));
-  document.querySelectorAll('[data-view]').forEach((b) => b.addEventListener('click', () => { st.set({ view: +b.dataset.view }); syncTop(); fit(); }));
+  // the version and width buttons live in the Shared tab's Preview group, built below: listen on the page
+  document.addEventListener('click', (e) => {
+    const t = e.target.closest('[data-theme]'), w = e.target.closest('[data-view]');
+    if (t) set('theme', t.dataset.theme);
+    if (w) { st.set({ view: +w.dataset.view }); syncTop(); fit(); }
+  });
 
   // controls
   const rows = new Map();
@@ -262,18 +288,19 @@
     return el;
   }
 
-  const pane = $('#paneDevices');
   const chevron = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg>';
-  const shut = st.get().shut || [];
+  const shut = st.get().shut2 || GROUPS.filter((g) => g.shut).map((g) => g.tab + '/' + g.title);
+  const htmlRow = (c) => { const t = document.createElement('template'); t.innerHTML = c.html.trim(); return t.content.firstElementChild; };
   for (const g of GROUPS) {
-    const d = document.createElement('details'); d.className = 'group'; d.open = !shut.includes(g.title);
+    const id = g.tab + '/' + g.title;
+    const d = document.createElement('details'); d.className = 'group'; d.open = !shut.includes(id);
     d.innerHTML = `<summary>${g.title} ${chevron}</summary>${g.note ? `<p class="hint note"${g.live ? ` id="live-${g.live}" aria-live="polite"` : ''}>${g.note}</p>` : ''}<div class="fields"></div>`;
     const fields = d.querySelector('.fields');
-    for (const c of g.rows) fields.append({ range: rangeRow, colour: colourRow, picture: pictureRow, options: optionsRow }[c.kind](c));
+    for (const c of g.rows) fields.append({ range: rangeRow, colour: colourRow, picture: pictureRow, options: optionsRow, html: htmlRow }[c.kind](c));
     d.addEventListener('toggle', () => {
-      const s = new Set(st.get().shut || []); d.open ? s.delete(g.title) : s.add(g.title); st.set({ shut: [...s] });
+      const s = new Set(st.get().shut2 || shut); d.open ? s.delete(id) : s.add(id); st.set({ shut2: [...s] });
     });
-    pane.append(d);
+    $('#' + g.pane).append(d);
   }
   for (const { show } of rows.values()) show();
 
@@ -283,7 +310,7 @@
 
   // Send back: the values moved from the start, in plain words, plus his notes
   $('#sendBtn').addEventListener('click', () => {
-    const all = GROUPS.flatMap((g) => g.rows.map((c) => ({ ...c, group: g.title })));
+    const all = GROUPS.flatMap((g) => g.rows.filter((c) => c.key).map((c) => ({ ...c, group: `${g.tab}, ${g.title}` })));
     const lines = [`Version: ${V.theme === 'dark' ? 'Dark' : 'Light'}`];
     for (const c of all) {
       if (c.kind === 'picture') { if (pics[c.key]) lines.push(`${c.group}, ${c.label}: his own picture (${pics[c.key].name})`); continue; }

@@ -41,6 +41,7 @@
 .sl:focus-visible{outline:0}
 .sl:focus-visible .thumb{outline:1px solid var(--line3);outline-offset:3px}
 .pane .note{margin:-4px 0 12px}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 10px 18px;border-top:1px solid var(--line);background:var(--bg)}
 /* case colour: the starter's colour field, with the reset inside it as in the number fields */
 .ctl .cf{padding-right:4px}
 .ctl .cf .ib.reset{flex:none;width:26px;height:26px}
@@ -53,21 +54,6 @@
 <body>
 <div class="app">
   <main class="centre">
-    <div class="top">
-      <div class="seg" role="group" aria-label="Version">
-        <button type="button" data-theme="light" aria-pressed="true">Light</button>
-        <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
-      </div>
-      <div class="seg" role="group" aria-label="Preview width">
-        <button type="button" data-view="0" aria-pressed="false" title="The preview takes the room it has: resize the window or the panel to see it respond">Fit</button>
-        <button type="button" data-view="1440" aria-pressed="true">Desktop</button>
-        <button type="button" data-view="1000" aria-pressed="false">Tablet</button>
-        <button type="button" data-view="390" aria-pressed="false">Phone</button>
-      </div>
-      <span class="what" id="what"></span>
-      <span class="saved" data-saved>All changes saved</span>
-      <button class="solid" type="button" id="sendBtn">Send back</button>
-    </div>
     <div class="stage" data-scroll-ok><div class="wrap">
       <div class="frame" id="frameBox"><iframe id="frame" src="grid.html" title="Work grid preview"></iframe></div>
     </div></div>
@@ -76,16 +62,22 @@
   <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" title="Drag to resize, double click for the default width" tabindex="0"></div>
   <aside class="panel" data-part="panel" aria-label="Controls">
     <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
-      <button role="tab" id="tabDevices" aria-controls="paneDevices" aria-selected="true">Devices</button>
+      <button role="tab" id="tabLaptop" aria-controls="paneLaptop" aria-selected="true">Laptop</button>
+      <button role="tab" id="tabPhone" aria-controls="panePhone" aria-selected="false">Phone</button>
+      <button role="tab" id="tabShared" aria-controls="paneShared" aria-selected="false">Shared</button>
       <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
       <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
     </div>
-    <div class="pane" id="paneDevices" role="tabpanel" aria-labelledby="tabDevices" data-scroll-ok></div>
+    <div class="pane" id="paneLaptop" role="tabpanel" aria-labelledby="tabLaptop" data-scroll-ok></div>
+    <div class="pane" id="panePhone" role="tabpanel" aria-labelledby="tabPhone" data-scroll-ok hidden></div>
+    <div class="pane" id="paneShared" role="tabpanel" aria-labelledby="tabShared" data-scroll-ok hidden></div>
     <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
       <label class="label" for="notes" style="padding:0;margin-bottom:8px">Notes for the devices</label>
       <textarea id="notes" rows="8" placeholder="What should change, in your words"></textarea>
       <p class="hint" style="margin-top:10px">Notes go back with the values when you press Send back.</p>
     </div>
+    <!-- the top bar is gone (his call, 11 Dec): saving and Send back sit at the foot of the panel -->
+    <div class="pfoot"><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="sendBtn">Send back</button></div>
   </aside>
   <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
 </div>

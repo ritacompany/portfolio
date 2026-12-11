@@ -38,6 +38,21 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     await p.goto(base, { waitUntil: 'networkidle' });
     if (fresh) { await p.evaluate(() => localStorage.clear()); await p.reload({ waitUntil: 'networkidle' }); }
     await p.waitForTimeout(600);
+    // the controls sit in the panel's tabs and groups (Laptop, Phone, Shared): before a check touches one, open its
+    // tab and group the way he would
+    const reveal = (sel) => p.evaluate((s) => {
+      const el = document.querySelector(s); if (!el) return;
+      const pane = el.closest('[role=tabpanel]'); if (pane && pane.hidden) document.querySelector(`[role=tab][aria-controls="${pane.id}"]`).click();
+      const d = el.closest('details'); if (d) d.open = true;
+    }, sel).catch(() => {});
+    const click = p.click.bind(p), fill = p.fill.bind(p), loc = p.locator.bind(p);
+    p.click = async (sel, o) => { await reveal(sel); return click(sel, o); };
+    p.fill = async (sel, v, o) => { await reveal(sel); return fill(sel, v, o); };
+    p.locator = (sel) => new Proxy(loc(sel), { get(t, k) {
+      const v = t[k];
+      if (['click', 'fill', 'boundingBox', 'dblclick'].includes(k)) return async (...a) => { await reveal(sel); return v.apply(t, a); };
+      return typeof v === 'function' ? v.bind(t) : v;
+    } });
     return p;
   };
   try {
@@ -80,7 +95,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     }
     if (mode === 'sliders') {
       const p = await open();
-      const sl = p.locator('[aria-label="Both"][role="slider"]');
+      const sl = p.locator('[aria-label="Both devices"][role="slider"]');
       const bb = await sl.boundingBox(), y = bb.y + bb.height / 2, x0 = bb.x + 40;
       const vals = [];
       await p.mouse.move(x0, y); await p.mouse.down();
@@ -171,7 +186,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // Send back opens the starter's dialog with the moved values in words
       await p.click('#sendBtn'); await p.waitForTimeout(200);
       const sent = await p.evaluate(() => document.querySelector('#sendDialog pre')?.textContent || '');
-      ok(/Laptop turn: 47\.3°/.test(sent) && /Version: Light/.test(sent), 'Send back text wrong: ' + sent);
+      ok(/Laptop, Resting pose, Turn: 47\.3°/.test(sent) && /Version: Light/.test(sent), 'Send back text wrong: ' + sent);
       console.log('after reload', JSON.stringify(back), JSON.stringify(fr), '| send:', sent.replace(/\n/g, ' / '));
     }
     if (mode === 'gap') {
@@ -376,8 +391,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       await p.evaluate(() => window.__tuner.set('phoneY', -20)); await p.waitForTimeout(700);
       const g3 = await get();
       ok(Math.abs(g3.phone.bottom - g0.phone.bottom - 20) <= 1.5, `phone -20 px: bottom ${g0.phone.bottom.toFixed(1)} to ${g3.phone.bottom.toFixed(1)}`);
-      const labels = await p.evaluate(() => [...document.querySelectorAll('[role=slider]')].map((e) => e.getAttribute('aria-label')));
-      ok(labels.includes('Laptop height') && labels.includes('Phone height'), 'height sliders missing');
+      const labels = await p.evaluate(() => [...document.querySelectorAll('#paneLaptop [role=slider], #panePhone [role=slider]')].map((e) => e.closest('[role=tabpanel]').id + ':' + e.getAttribute('aria-label')));
+      ok(labels.includes('paneLaptop:Height') && labels.includes('panePhone:Height'), 'height sliders missing: ' + labels);
       console.log(`laptop ${g0.laptop.bottom.toFixed(1)} -> ${g1.laptop.bottom.toFixed(1)}; phone ${g0.phone.bottom.toFixed(1)} -> ${g2.phone.bottom.toFixed(1)} -> ${g3.phone.bottom.toFixed(1)}; others held`);
     }
     // the colour of the middle of a device's screen as drawn: project the screen mesh's centre and read that pixel
@@ -419,8 +434,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const base = await fr().evaluate(() => window.__wg3d.devices.flatMap((d) => d.cases.map((m) => m.color.getHexString() === m.userData.base.getHexString())));
       ok(base.every(Boolean), 'starting colour changed the model');
       // pick a colour in the real swatch input
-      await p.locator('input[aria-label="Phone case colour"]').evaluate((e) => { e.value = '#7a3cff'; e.dispatchEvent(new Event('input', { bubbles: true })); });
-      await p.locator('input[aria-label="Laptop case hex"]').fill('#a0522d');
+      await p.locator('#panePhone input[aria-label="Case colour"]').evaluate((e) => { e.value = '#7a3cff'; e.dispatchEvent(new Event('input', { bubbles: true })); });
+      await p.locator('#paneLaptop input[aria-label="Case hex"]').fill('#a0522d');
       await p.waitForTimeout(500);
       const m1 = await mats();
       for (const k of ['laptop', 'phone']) m0[k].forEach((a, i) => {
@@ -437,7 +452,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const kept = await p.evaluate(() => [window.__tuner.V.phoneCase, window.__tuner.V.lapCase]);
       const m2 = await mats();
       ok(kept[0] === '#7a3cff' && kept[1] === '#a0522d' && m2.phone.find((m) => m.name === 'Aluminum').hex === '7a3cff', 'colours lost on reload ' + kept);
-      await p.locator('.cf:has(input[aria-label="Phone case colour"]) .reset').click(); await p.waitForTimeout(400);
+      await p.locator('#panePhone .cf .reset').click(); await p.waitForTimeout(400);
       const m3 = await mats();
       ok(m3.phone.find((m) => m.name === 'Aluminum').hex === m0.phone.find((m) => m.name === 'Aluminum').hex, 'reset did not bring the model colour back');
       console.log(`laptop case parts ${m0.laptop.filter((m) => m.isCase).length}, phone ${m0.phone.filter((m) => m.isCase).map((m) => m.name).join('/')}; picked 7a3cff and a0522d; kept on reload; reset ${m3.phone.find((m) => m.name === 'Aluminum').hex}`);
@@ -452,8 +467,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const p = await open(1440, 900); await p.waitForTimeout(3500);
       const fr = () => p.frame({ url: /grid\.html/ });
       const before = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
-      await p.locator('input[type=file][aria-label="Laptop screen picture"]').setInputFiles({ name: 'square.png', mimeType: 'image/png', buffer: await pngOf(900, 900, '#00c040') });
-      await p.locator('input[type=file][aria-label="Phone screen picture"]').setInputFiles({ name: 'wide.png', mimeType: 'image/png', buffer: await pngOf(1600, 600, '#00c040') });
+      await p.locator('#paneLaptop input[type=file][aria-label="Screen picture"]').setInputFiles({ name: 'square.png', mimeType: 'image/png', buffer: await pngOf(900, 900, '#00c040') });
+      await p.locator('#panePhone input[type=file][aria-label="Screen picture"]').setInputFiles({ name: 'wide.png', mimeType: 'image/png', buffer: await pngOf(1600, 600, '#00c040') });
       await p.waitForTimeout(1500);
       const after = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
       for (const k of ['laptop', 'phone']) {
@@ -463,12 +478,12 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // cropped to the screen's shape, not stretched: the picture handed over has the screen's proportion
       const ratio = (x) => x.img[0] / x.img[1];
       ok(Math.abs(ratio(after.laptop) - 3024 / 1964) < 0.01 && Math.abs(ratio(after.phone) - 1320 / 2868) < 0.01, 'picture not cropped to the screen shape ' + JSON.stringify([after.laptop.img, after.phone.img]));
-      const hint = await p.evaluate(() => [...document.querySelectorAll('.ctl.pic .hint')].map((e) => e.textContent));
+      const hint = await p.evaluate(() => ['#paneLaptop', '#panePhone'].map((s) => document.querySelector(s + ' .ctl.pic .hint').textContent));
       ok(/square\.png/.test(hint[0]) && /wide\.png/.test(hint[1]), 'hints: ' + hint);
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(4000);
       const kept = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
       ok(kept.laptop.is === 'upload' && kept.phone.is === 'upload', 'pictures lost on reload ' + JSON.stringify(kept));
-      for (const k of ['laptop', 'phone']) await p.locator(`.ctl.pic:has(input[aria-label="${k === 'laptop' ? 'Laptop' : 'Phone'} screen picture"]) .reset`).click();
+      for (const k of ['laptop', 'phone']) await p.locator(`#pane${k === 'laptop' ? 'Laptop' : 'Phone'} .ctl.pic .reset`).click();
       await p.waitForTimeout(1500);
       const reset = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
       ok(reset.laptop.is === 'model' && reset.phone.is === 'welcome', 'reset did not bring the starting screens back ' + JSON.stringify(reset));
@@ -572,11 +587,40 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const w = await sample();
       ok(w.is === 'welcome' && dark(w.mid) && dark(w.left) && dark(w.lens) && !dark(w.outside), 'welcome island ' + JSON.stringify(w));
       const white = await (await b.newPage()).evaluate(() => { const c = document.createElement('canvas'); c.width = 600; c.height = 1300; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 600, 1300); return c.toDataURL('image/png').split(',')[1]; });
-      await p.locator('input[type=file][aria-label="Phone screen picture"]').setInputFiles({ name: 'white.png', mimeType: 'image/png', buffer: Buffer.from(white, 'base64') });
+      await p.locator('#panePhone input[type=file][aria-label="Screen picture"]').setInputFiles({ name: 'white.png', mimeType: 'image/png', buffer: Buffer.from(white, 'base64') });
       await p.waitForTimeout(1500);
       const u = await sample();
       ok(u.is === 'upload' && dark(u.mid) && dark(u.left) && dark(u.lens) && Math.min(...u.outside) > 240, 'upload island ' + JSON.stringify(u));
       console.log('welcome', JSON.stringify(w), '| white upload', JSON.stringify(u));
+    }
+    if (mode === 'tabs') {
+      const p = await open(1440, 900); await p.waitForTimeout(1500);
+      const r = await p.evaluate(() => {
+        const keys = (id) => [...document.querySelectorAll(`#${id} [role=slider], #${id} input[id^="f-"], #${id} input[type=color], #${id} input[type=file]`)].map((e) => e.id || e.getAttribute('aria-label') + '@' + (e.closest('.ctl')?.querySelector('.label, .nl')?.textContent || ''));
+        const ids = (id) => [...document.querySelectorAll(`#${id} input[id^="f-"]`)].map((e) => e.id.slice(2));
+        const prev = document.querySelector('[data-view]')?.closest('details');
+        return { top: !!document.querySelector('.top'), tabs: [...document.querySelectorAll('[role=tab]')].map((t) => t.textContent.trim()),
+          lap: ids('paneLaptop'), phone: ids('panePhone'), shared: ids('paneShared'),
+          lapPics: document.querySelectorAll('#paneLaptop input[type=file], #paneLaptop input[type=color]').length, phonePics: document.querySelectorAll('#panePhone input[type=file], #panePhone input[type=color]').length,
+          previewIn: prev && prev.closest('[role=tabpanel]').id, previewOpen: prev && prev.open, previewTitle: prev && prev.querySelector('summary').textContent.trim(),
+          foot: !!document.querySelector('.panel .pfoot #sendBtn') && !!document.querySelector('.panel .pfoot [data-saved]'),
+          frameTop: document.querySelector('#frameBox').getBoundingClientRect().top };
+      });
+      ok(!r.top && r.frameTop <= 1, 'top bar still there: ' + JSON.stringify({ top: r.top, frameTop: r.frameTop }));
+      ok(JSON.stringify(r.tabs) === JSON.stringify(['Laptop', 'Phone', 'Shared', 'Notes']), 'tabs: ' + r.tabs);
+      const lapKeys = ['lapSize', 'lapY', 'lapOpen', 'lapTurn', 'lapTip', 'lapLean'], phoneKeys = ['phoneSize', 'phoneY', 'phoneTurn', 'phoneTip', 'phoneLean'];
+      ok(lapKeys.every((k) => r.lap.includes(k)) && r.lap.every((k) => k.startsWith('lap')), 'Laptop tab holds ' + r.lap);
+      ok(phoneKeys.every((k) => r.phone.includes(k)) && r.phone.every((k) => k.startsWith('phone')), 'Phone tab holds ' + r.phone);
+      ok(!r.shared.some((k) => /^(lap|phone)/.test(k)), 'Shared tab holds a device control: ' + r.shared);
+      ok(r.lapPics === 2 && r.phonePics === 2, `case and screen controls: laptop ${r.lapPics}, phone ${r.phonePics}`);
+      ok(r.previewIn === 'paneShared' && r.previewOpen === false && r.previewTitle === 'Preview', 'Preview group: ' + JSON.stringify([r.previewIn, r.previewOpen, r.previewTitle]));
+      ok(r.foot, 'Saved and Send back not at the foot of the panel');
+      await p.click('#tabPhone'); await p.waitForTimeout(200);
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+      ok(await p.evaluate(() => document.querySelector('#tabPhone').getAttribute('aria-selected')) === 'true', 'open tab lost on reload');
+      await p.click('#sendBtn'); await p.waitForTimeout(200);
+      ok(await p.evaluate(() => document.querySelector('#sendDialog')?.open), 'Send back did not open');
+      console.log(JSON.stringify({ tabs: r.tabs, lap: r.lap, phone: r.phone, shared: r.shared, preview: r.previewIn }));
     }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';

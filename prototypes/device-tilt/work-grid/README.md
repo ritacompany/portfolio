@@ -57,3 +57,8 @@ Spacing (his ask, 10 Dec, to play with): square size, square up or down, where a
 from the card heading to each device and from each device to the text.
 
 Checks: `GATES.md`, run with `node check-ui.cjs <resize|collapse|sliders|taste|state|gap|spacing|toolcheck>`.
+
+Panel, later the same day (his call): no top bar. The panel has a Laptop tab and a Phone tab (each device's size,
+height, resting pose, case and screen), a Shared tab (size of both, grey square, spacing, hover, light and camera,
+and a closed Preview group with the Light or Dark version and the preview width) and Notes. Saved and Send back sit
+at the foot of the panel.
