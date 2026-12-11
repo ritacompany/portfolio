@@ -10,6 +10,8 @@
 <style>
 /* The tool's own content; the chrome is the starter's tool.css (tool-defaults), unchanged. */
 .stage>.wrap{display:grid;align-content:start;justify-items:center;gap:12px}
+/* the preview may use the whole stage, so Fit shows the page at the room it really has */
+.stage>.wrap{max-width:none}
 .frame{position:relative;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line)}
 .frame iframe{display:block;border:0;transform-origin:0 0;background:#fff}
 /* a control: the field (type a value or drag its label to scrub) with a reset beside it, the slider under it */
@@ -48,6 +50,7 @@
         <button type="button" data-theme="dark" aria-pressed="false">Dark</button>
       </div>
       <div class="seg" role="group" aria-label="Preview width">
+        <button type="button" data-view="0" aria-pressed="false" title="The preview takes the room it has: resize the window or the panel to see it respond">Fit</button>
         <button type="button" data-view="1440" aria-pressed="true">Desktop</button>
         <button type="button" data-view="1000" aria-pressed="false">Tablet</button>
         <button type="button" data-view="390" aria-pressed="false">Phone</button>

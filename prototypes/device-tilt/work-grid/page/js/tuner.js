@@ -22,7 +22,6 @@
       R('sqSize', 'Square size', 0.5, 1.6, 2, '×', 'The devices scale with it'),
       R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
       R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
-      R('room', 'Room above and below', -24, 96, 0, 'px', 'Tablet only: on desktop and phone the card keeps the Figma proportion'),
     ] },
     { title: 'Resting pose', note: 'Or drag a device in the preview. Hold Shift while dragging to lean it.', rows: [
       R('lapTurn', 'Laptop turn', -180, 180, 1, '°'),
@@ -47,7 +46,7 @@
       R('screen', 'Screen', 0.4, 1, 2, '×', 'Screen brightness'),
     ] },
   ];
-  const VIEWS = { 1440: 'Desktop', 1000: 'Tablet', 390: 'Phone' };
+  const VIEWS = { 0: 'Fit', 1440: 'Desktop', 1000: 'Tablet', 390: 'Phone' }; // 0: the preview takes the stage's own width, live
   const PANEL_W = 360;
 
   // state: Tool.store saves on every change (localStorage, KEY) and shows Saved in the top bar
@@ -76,10 +75,11 @@
     if (e.data.type === 'wg3d:pose') for (const [k, v] of Object.entries(e.data.values)) set(k, v);
   });
   function fit() {
-    const w = +st.get().view, s = Math.min(1, wrap.clientWidth / w), h = Math.max(pageH, 560);
+    const cs = getComputedStyle(wrap), room = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    const v = +st.get().view, w = v === 0 ? Math.max(320, Math.floor(room)) : v, s = Math.min(1, room / w), h = Math.max(pageH, 560);
     frame.style.width = w + 'px'; frame.style.height = h + 'px'; frame.style.transform = `scale(${s})`;
     box.style.width = Math.round(w * s) + 'px'; box.style.height = Math.round(h * s) + 'px';
-    $('#what').textContent = `${VIEWS[w]}, ${w} px wide` + (s < 0.999 ? `, shown at ${Math.round(s * 100)}%` : '');
+    $('#what').textContent = `${VIEWS[v]}, ${w} px wide` + (s < 0.999 ? `, shown at ${Math.round(s * 100)}%` : v === 0 ? ', follows the window' : '');
   }
   new ResizeObserver(fit).observe(wrap);
 

@@ -26,11 +26,8 @@ css.textContent = `
   .wg-card__media.dev3d.dragging { cursor: grabbing; }
   .dev3d canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
   html[data-dev-square="off"] .dev3d .wg-card__ph { visibility: hidden; }
-  /* Spacing, from the tuner: square size, square moved up or down, room above and below it (version D numbers) */
+  /* Spacing, from the tuner: square size and square moved up or down (version D numbers) */
   .wg-page .wg-card__ph { width: calc(46.82% * var(--sq-size, 1)); position: relative; top: var(--sq-y, 0px); }
-  .wg-page .wg-card__media { padding-block: max(0px, var(--sq-room, 0px)); }
-  @media (max-width: 1199.98px) { .wg-page .wg-card__media { padding-block: max(0px, calc(32px + var(--sq-room, 0px))); } }
-  @media (max-width: 767.98px) { .wg-page .wg-card__media { padding-block: max(0px, var(--sq-room, 0px)); } }
 `;
 document.head.append(css);
 
@@ -219,7 +216,7 @@ function apply() {
   const root = document.documentElement;
   root.dataset.devSquare = S.square;
   const pg = document.querySelector('.wg-page');
-  pg?.style.setProperty('--sq-size', S.sqSize); pg?.style.setProperty('--sq-y', S.sqY + 'px'); pg?.style.setProperty('--sq-room', S.room + 'px');
+  pg?.style.setProperty('--sq-size', S.sqSize); pg?.style.setProperty('--sq-y', S.sqY + 'px');
   document.querySelector('.wg-page')?.classList.toggle('wg-dark', S.theme === 'dark');
   for (const d of devices) {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;

@@ -267,6 +267,52 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       });
       console.log(JSON.stringify({ title: g.title, card1: g.cards[0] }));
     }
+    if (mode === 'responsive') {
+      // the grid at every width from a small phone to a wide monitor: nothing spills sideways, everything stays
+      // inside its card in order (heading, square, tags), a tag row never wraps onto a second line, and the
+      // sizes follow the window (bigger at 1920 than at 1440, smaller at 1200)
+      const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
+      p.on('pageerror', (e) => errs.push(e.message));
+      await p.goto(base + 'grid.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+      const sizes = {};
+      for (const w of [2560, 1920, 1680, 1440, 1366, 1280, 1200, 1100, 1024, 1000, 900, 820, 768, 767, 600, 430, 390, 360, 320]) {
+        await p.setViewportSize({ width: w, height: 1000 }); await p.waitForTimeout(250);
+        const r = await p.evaluate(() => {
+          const out = { sx: document.documentElement.scrollWidth, bad: [] };
+          for (const c of document.querySelectorAll('.wg-card')) {
+            const cb = c.getBoundingClientRect(), pad = parseFloat(getComputedStyle(c).paddingLeft);
+            const q = (s) => c.querySelector(s).getBoundingClientRect();
+            const head = q('.wg-card__head'), kind = q('.wg-card__kind'), ph = q('.wg-card__ph'), tagsEl = c.querySelector('.wg-card__tags');
+            const tags = [...tagsEl.children].filter((e) => getComputedStyle(e).display !== 'none').map((e) => e.getBoundingClientRect());
+            const rg = document.createRange(); rg.selectNodeContents(c.querySelector('.wg-card__kind'));
+            const inside = (b) => b.left >= cb.left + pad - 1 && b.right <= cb.right - pad + 1 && b.top >= cb.top - 1 && b.bottom <= cb.bottom + 1;
+            if (![head, ph, ...tags].every(inside) || rg.getBoundingClientRect().right > cb.right - pad + 1) out.bad.push(c.dataset.card + ' spills');
+            if (!(kind.bottom <= ph.top && ph.bottom <= Math.min(...tags.map((t) => t.top)))) out.bad.push(c.dataset.card + ' out of order');
+            const row = getComputedStyle(tagsEl).flexDirection === 'row';
+            if (row && new Set(tags.map((t) => Math.round(t.top / 4))).size > 2) out.bad.push(c.dataset.card + ' tag row wraps');
+          }
+          const c = document.querySelector('.wg-card');
+          out.head = parseFloat(getComputedStyle(c.querySelector('.wg-card__kind')).fontSize);
+          out.title = parseFloat(getComputedStyle(document.querySelector('.wg__title')).fontSize);
+          return out;
+        });
+        sizes[w] = r;
+        ok(r.sx <= w, `${w}: page ${r.sx} wide, spills sideways`);
+        ok(!r.bad.length, `${w}: ${r.bad.join(', ')}`);
+      }
+      ok(sizes[1920].head > sizes[1440].head && sizes[1440].head > sizes[1200].head, 'heading size does not follow the window');
+      ok(sizes[1920].title > sizes[1440].title && sizes[1440].title > sizes[1200].title, 'title size does not follow the window');
+      ok(Math.abs(sizes[1440].head - 24) < 0.1 && Math.abs(sizes[1440].title - 199) < 0.5, 'not the Figma sizes at 1440');
+      // the tuner's Fit view: the preview is the stage's own width, unscaled, and follows a panel resize
+      const t = await open(1440, 900);
+      await t.click('[data-view="0"]'); await t.waitForTimeout(400);
+      const fit1 = await t.evaluate(() => ({ f: document.querySelector('#frame').getBoundingClientRect().width, inner: document.querySelector('#frame').contentWindow.innerWidth, wrap: document.querySelector('.stage > .wrap').clientWidth }));
+      ok(fit1.inner >= fit1.wrap - 80 && fit1.f === fit1.inner, 'Fit view is not the stage width at full size: ' + JSON.stringify(fit1));
+      await t.click('[data-collapse=panel]'); await t.waitForTimeout(500);
+      const fit2 = await t.evaluate(() => document.querySelector('#frame').contentWindow.innerWidth);
+      ok(fit2 > fit1.inner + 200, `Fit view did not follow the panel: ${fit1.inner} to ${fit2}`);
+      console.log(Object.entries(sizes).map(([w, r]) => `${w}:${r.title}/${r.head}`).join(' '), '| fit', fit1.inner, '->', fit2);
+    }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';
       let out = '';

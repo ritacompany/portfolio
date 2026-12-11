@@ -18,6 +18,11 @@ Swipe taste library's product UI defaults. Nothing under `site/` is changed.
 - `page/js/defaults.js`: the starting values, shared by both.
 - Everything saves on its own in localStorage (`wg3d-tuner-v2`).
 
+Responsive (his ask, 11 Dec): every size in `css/d.css` is the frame's 1440 number scaled with the window, up to
+1920 where it stops growing, with a floor for small screens. Three across from 768, one per row below. The tag row
+stacks when a card is too narrow for it (a container query). The tuner's Fit view shows the page at the stage's
+own width, so resizing the window or the panel shows it respond.
+
 Placement (his ask, 10 Dec): each device stands where the grey square is. Its drawn bottom sits on the square's
 bottom edge, so the gap to the text below is always the square's gap, at every width and while it turns or grows
 on hover. At size 1 the device's longer side equals the square's side; bigger sizes grow upward and stop at the
@@ -30,7 +35,7 @@ To publish, inline the chrome with the starter's `inline.mjs page/index.html <ou
 `index.html` with the rest of `page/`.
 
 Spacing (his ask, 10 Dec, to play with): square size, square up or down, where a smaller device sits in the square
-(0 on the bottom edge, 50 centred) and extra room above and below on tablet and phone. The panel shows the live gaps
+(0 on the bottom edge, 50 centred) (the room slider went with version D: every card keeps the Figma proportion now). The panel shows the live gaps
 from the card heading to each device and from each device to the text.
 
 Checks: `GATES.md`, run with `node check-ui.cjs <resize|collapse|sliders|taste|state|gap|spacing|toolcheck>`.

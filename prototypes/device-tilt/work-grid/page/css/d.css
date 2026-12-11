@@ -2,14 +2,23 @@
    (node 6640:27637). Replaces version C here. Big "Work" title, three full bleed cards, each with a two line
    heading (company, then the case study), the art square centred between the heading and a centred row of
    tags split by thin bars. The frame is dark; the dark colours are its own, light is the same layout in the
-   site's light tokens. Layout numbers are from the frame at 1440; colours and type are tokens. */
+   site's light tokens.
+
+   Fully responsive (11 Dec, his ask): every number is the frame's number at 1440 scaled with the window, so
+   at any desktop width it is the frame, larger or smaller. --k is one frame pixel: 1px at 1440, more on wider
+   screens up to 1920, where it stops so type never grows past a third bigger. Below that, each size has a
+   floor so nothing reads too small; the card keeps the frame's 480 by 507 proportion at every width. */
 
 .wg-d {
+  --k: calc(min(100vw, 1920px) / 1440);
   --wg-head: var(--neutral-900);
   --wg-tag: var(--neutral-900);
   --wg-sep: var(--neutral-400);
-  --wg-card-pad: 40px;
-  padding-block: 112px 104px;
+  --wg-card-pad: max(24px, calc(var(--k) * 40));
+  --wg-head-size: max(20px, calc(var(--k) * 24));
+  --wg-tag-size: max(11px, calc(var(--k) * 12));
+  --wg-sep-size: max(14px, calc(var(--k) * 16));
+  padding-block: max(72px, calc(var(--k) * 112)) max(72px, calc(var(--k) * 104));
 }
 .wg-d.wg-dark {
   --wg-head: var(--neutral-100);  /* Figma: portfolio neutral 100 */
@@ -23,8 +32,8 @@
 
 /* Title: Satoshi Medium 199 at 1440, line height 0.98, tracking -0.04em, padded 32 and 40 */
 .wg-d .wg__title {
-  display: block; padding: 32px var(--grid-margin);
-  font: 500 clamp(64px, 13.83vw, 199px)/0.98 var(--font); letter-spacing: -0.04em;
+  display: block; padding: max(24px, calc(var(--k) * 32)) max(16px, calc(var(--k) * 40));
+  font: 500 max(64px, calc(var(--k) * 199))/0.98 var(--font); letter-spacing: -0.04em;
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
 
@@ -34,31 +43,47 @@
   border-block: 1px solid var(--wg-rule); border-right: 1px solid var(--wg-rule);
 }
 
-/* Card: 480 by 507 at 1440, padded 40; heading at the top, tags at the bottom, the square centred between */
+/* Card: 480 by 507 at 1440, padded 40; heading at the top, tags at the bottom, the square centred between.
+   The card is a size container, so the tag row decides for itself when it no longer fits; its font size is the
+   tag size, so the container query below can be written in tag ems. min-width 0: a card with an aspect ratio
+   would otherwise refuse to get narrower than its content height allows, and push the page sideways. */
+.wg-d .wg__grid > li { min-width: 0; }
 .wg-d .wg-card {
+  container-type: inline-size; min-width: 0; min-height: 0; font-size: var(--wg-tag-size);
   aspect-ratio: 480 / 507;
   grid-template-rows: auto auto 1fr auto;
   padding: var(--wg-card-pad);
 }
-.wg-d .wg-card__head { align-items: flex-start; }
+.wg-d .wg-card__head { align-items: flex-start; min-height: 0; }
 .wg-d .wg-card__name,
 .wg-d .wg-card__kind {
-  font: var(--heading-24); letter-spacing: var(--heading-24-track);
+  font: 500 var(--wg-head-size)/1.16 var(--font); letter-spacing: -0.04em;
   text-transform: none; max-width: none; margin: 0;
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
-.wg-d .wg-card__kind { margin-top: 8px; }
-.wg-d .wg-card__arrow { margin: 0 1px 0 0; color: var(--wg-head); }
+.wg-d .wg-card__kind { margin-top: max(6px, calc(var(--k) * 8)); }
+.wg-d .wg-card__arrow {
+  width: max(12px, calc(var(--k) * 14)); height: max(12px, calc(var(--k) * 14));
+  margin: 0 1px 0 0; color: var(--wg-head);
+}
 .wg-d .wg-card__media { padding-block: 0; }
 .wg-d .wg-card__ph { width: 46.82%; } /* 187.28 of the 400 content width */
 
 .wg-d .wg-card__tags {
-  display: flex; justify-content: center; align-items: flex-start; flex-wrap: wrap; gap: 9px;
-  font: var(--label-12-c); font-weight: 500; line-height: 1.4; letter-spacing: 0.1em; text-transform: uppercase;
+  display: flex; justify-content: center; align-items: flex-start; gap: max(7px, calc(var(--k) * 9));
+  font: 500 var(--wg-tag-size)/1.4 var(--font); letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--wg-tag); white-space: nowrap; text-align: center;
 }
 .wg-d .wg-card__tags > span { text-box: trim-both cap alphabetic; transition: color 400ms var(--ease-quart-out); }
-.wg-d .wg-card__tags > .wg-sep { font-size: 16px; font-weight: 400; letter-spacing: 0.1em; color: var(--wg-sep); }
+.wg-d .wg-card__tags > .wg-sep { font-size: var(--wg-sep-size); font-weight: 400; color: var(--wg-sep); }
+
+/* When the card is too narrow for the tag row (a narrow window with three across, or a small phone), the tags
+   stack centred and the bars go, instead of wrapping with a bar left at a line end. The widest row ("AI
+   scaleable | Visual design | Web-first") is about 26.3 tag ems. */
+@container (max-width: 26.6em) {
+  .wg-d .wg-card__tags { flex-direction: column; align-items: center; gap: 8px; }
+  .wg-d .wg-card__tags > .wg-sep { display: none; }
+}
 
 /* hover and focus: the card reverses (dark.css), so the heading and tags follow the card's text colour */
 .wg-d .wg-card:focus-visible :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags),
@@ -67,26 +92,9 @@
   .wg-d .wg-card:hover :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: inherit; }
 }
 
-/* Below 1440 the card keeps its proportion and the padding eases down with the site's grid margin */
-@media (max-width: 1439.98px) { .wg-d { --wg-card-pad: clamp(24px, 2.78vw, 40px); } }
-
-/* Tablet, 768 to 1199: still three across, too narrow for the tag row, so the tags stack centred without bars */
-@media (max-width: 1199.98px) {
-  .wg-d { padding-block: 96px; --wg-card-pad: 24px; }
-  .wg-d .wg-card { aspect-ratio: auto; min-height: 460px; }
-  .wg-d .wg-card__head { min-height: 0; }
-  .wg-d .wg-card__media { padding-block: 32px; }
-  .wg-d .wg-card__tags { flex-direction: column; align-items: center; gap: 8px; }
-  .wg-d .wg-card__tags > .wg-sep { display: none; }
-}
-
-/* Phone, under 768: one card per row in the frame's proportion, the tag row fits again */
+/* Phone, under 768: one card per row in the frame's proportion, with the frame's own type sizes */
 @media (max-width: 767.98px) {
-  .wg-d { padding-block: 72px; }
+  .wg-d { --wg-card-pad: 24px; --wg-head-size: 24px; --wg-tag-size: 12px; --wg-sep-size: 16px; }
   .wg-d .wg__grid { grid-template-columns: 1fr; border-right: 0; }
   .wg-d .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
-  .wg-d .wg-card { aspect-ratio: 480 / 507; min-height: 0; }
-  .wg-d .wg-card__media { padding-block: 0; }
-  .wg-d .wg-card__tags { flex-direction: row; gap: 9px; }
-  .wg-d .wg-card__tags > .wg-sep { display: inline; }
 }
