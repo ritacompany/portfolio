@@ -92,3 +92,6 @@ It shouldn't take this long in this switch back and forth to get an outline done
 ## 2026-12-10T20:28Z session cdd54961-04a
 Can you put this in some kind of review document with like notes where I can customize my response and go through it section by section, please clean it up a little bit so it's not as like wait this format just feels so wordy, it's like hard to kind of cipher through it, so it'd be easier if it was like in a cleaner way /unlazy
 
+## 2026-12-11T03:53Z session cdd54961-04a
+dont make this a convoluted response this is a simple question. did i ask you to use the tactics bank stuff yet for this or no?
+
