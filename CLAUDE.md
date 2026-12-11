@@ -58,6 +58,8 @@ he is. Mondai product mechanics are background for the case studies and nothing 
   deliberately empty until something is reviewed and approved. Never fill them with guesses.
 - `docs/DECISIONS.md` : durable choices and the reasoning.
 - `.claude/motion-rules.md` and `.claude/motion-patterns.md` : motion rules for live page animation and rendered clips, the scroll patterns and the principles behind them. Skill: `code-motion`. A case study's own motion plan wins where the two differ.
+- `docs/tactics/PROCESS.md` : how any case study picks its tactics from both banks, at the concept, section and line
+  levels. Held by `docs/tactics/tactics.mjs`; the CS3 outline check requires its walk.
 - `NEXT.md` : the current short list of what to do next.
 - `LEDGER.md` : build state for `build/`, decisions, what is open.
 - `layout-decision-board/` : small local tool for working through layout choices.

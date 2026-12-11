@@ -45,6 +45,7 @@ const SELF = fileURLToPath(import.meta.url);
 const ASKS_DIR = path.resolve(path.dirname(SELF), '..');
 const CS_DIR = path.resolve(ASKS_DIR, '..');
 const TITLE = 'Design System CS';
+const TACTICS_JS = path.resolve(CS_DIR, '../../docs/tactics/tactics.mjs');
 
 const read = (p) => { try { return fs.readFileSync(p, 'utf8'); } catch { return null; } };
 const linesOf = (t) => t.replace(/\r/g, '').split('\n');
@@ -608,6 +609,12 @@ function selftest() {
 
   // outline
   const cleanO = w('o/clean.md', CLEAN_OUTLINE);
+  const fx = spawnSync('node', [TACTICS_JS, 'fixture', cleanO, path.join(tmp, 'o/TACTICS-clean.md')], { encoding: 'utf8' });
+  if (!/FIXTURE WRITTEN/.test(fx.stdout || '')) { bad++; report.push(`outline: could not write the fixture walk: ${(fx.stdout || fx.stderr || '').trim()}`); }
+  const cleanT = fs.readFileSync(path.join(tmp, 'o/TACTICS-clean.md'), 'utf8');
+  count('outline', expectFail('outline', 'no tactics walk', ['outline', w('o2/clean.md', CLEAN_OUTLINE)], 'no tactics walk'));
+  w('o3/TACTICS-clean.md', cleanT);
+  count('outline', expectFail('outline', 'a section naming a tactic its walk did not pick', ['outline', w('o3/clean.md', plant(CLEAN_OUTLINE, 'cs-t38 The curse of knowledge', 'cs-t36 Headings that argue'))], 'its walk picked'));
   expectPass('outline', 'clean outline', ['outline', cleanO], 'OUTLINE OK');
   const op = {
     'no argument': [plant(CLEAN_OUTLINE, /^Argument: .*\n/m.exec(CLEAN_OUTLINE)[0], ''), 'no "Argument:"'],
@@ -619,7 +626,7 @@ function selftest() {
     'only two problems': [plant(CLEAN_OUTLINE, '; 03 one person\'s eye', ''), 'three or more'],
     'a section with no sources': [plant(CLEAN_OUTLINE, ' Draws on: CORE-2 problem 3; Vercel.', ''), 'no "Draws on:"'],
     'a section drawing only on the core': [plant(CLEAN_OUTLINE, 'Draws on: CORE-2 problem 3; Vercel.', 'Draws on: CORE-2 problem 3; FRAMING.'), 'only on the core'],
-    'a section with no tactic': [plant(CLEAN_OUTLINE, ' Tactic: cs-t40 The inevitable decision.', ''), 'no tactic'],
+    'a section with no tactic': [plant(CLEAN_OUTLINE, ' Tactic: cs-t11 Precision with its derivation.', ''), 'no tactic'],
     'a section with no ask ids': [plant(CLEAN_OUTLINE, ' Asks: E8.', ''), 'no ask ids'],
     'a condition in one slot only': [plant(plant(CLEAN_OUTLINE, '5. Checks and review (condition 03)', '5. Checks and review (condition 02)'), '(conditions 03 and 01)', '(condition 01)'), 'condition 03 appears in'],
     'hero without his authorship': [plant(CLEAN_OUTLINE, 'He designed and built the system (conditions', 'The system exists (conditions'), 'designed and built'],
@@ -680,6 +687,14 @@ function outlineMode(file) {
   for (const c of new Set(probs)) if ((seen[c] || 0) < 2) f.push(`${name}: condition ${c} appears in ${seen[c] || 0} section(s); conditions recur through the page (two or more), never one slot each`);
   if (secs[0] && !/designed and built/i.test(secs[0])) f.push(`${name}: the hero does not say he designed and built the system (ANSWERS.md item 17)`);
   if (/\b(Claude|AI|agents?) (designed|built|created) (the|Mondai's) (design )?system\b/i.test(t)) f.push(`${name}: credits AI with creating the system (ANSWERS.md item 17)`);
+  // Tactics (docs/tactics/PROCESS.md, 11 Dec): every unit screens both banks in full, and each section's Tactic: line
+  // names exactly what its walk picked. The walk sits beside the outline as TACTICS-<outline file>.
+  const walk = path.join(path.dirname(file), `TACTICS-${name}`);
+  if (!fs.existsSync(walk)) f.push(`${name}: no tactics walk beside it (TACTICS-${name}); every unit screens both banks first (docs/tactics/PROCESS.md)`);
+  else {
+    const r = spawnSync('node', [TACTICS_JS, 'check', walk, '--outline', file], { encoding: 'utf8' });
+    if (r.status !== 0) for (const l of (r.stdout || r.stderr || 'tactics check failed').trim().split('\n')) f.push(`TACTICS-${name}: ${l.replace(/^FAIL /, '')}`);
+  }
   return f;
 }
 const CLEAN_OUTLINE = `# Outline
@@ -689,11 +704,12 @@ Repeatable thing: the system carries its own meaning, so anyone can build from i
 Opening: a startup whose product needs its own design system; he designed and built it.
 Problems: 01 a system of its own; 02 a reader that cannot ask; 03 one person's eye.
 Story: from Mondai's situation to the system to it at work to what is open.
+Tactic: cs-t15 Order by cause.
 
 1. Hero. He designed and built the system (conditions 01 and 02). Tactic: cs-t17 The nut graf. Asks: E1, E3. Draws on: HIS-PATTERN hero; CORE-2.
 2. What changed in the field (conditions 02 and 03). Tactic: cs-t15 Order by cause. Asks: E13, D6. Draws on: NEW-REFERENCES problem shapes; HIS-PATTERN context.
 3. The system he designed, shown once (condition 01). Tactic: cs-t38 The curse of knowledge. Asks: E7. Draws on: framework foundation; CleverX brand before buttons.
-4. Meaning carried in the system (condition 02). Tactic: cs-t40 The inevitable decision. Asks: E7, F7. Draws on: CORE-2 problem 2; Musterhall.
+4. Meaning carried in the system (condition 02). Tactic: cs-t11 Precision with its derivation. Asks: E7, F7. Draws on: CORE-2 problem 2; Musterhall.
 5. Checks and review (condition 03). Tactic: cs-t27 Put the agent in the sentence. Asks: E8. Draws on: CORE-2 problem 3; Vercel.
 6. What's still open (conditions 03 and 01). Tactic: cs-t28 The limitations paragraph. Asks: E14. Draws on: framework ending; CleverX.
 7. Next case study card.
