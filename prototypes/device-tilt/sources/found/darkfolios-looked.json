@@ -1,0 +1,331 @@
+{
+ "https://chriskalafatis.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "candidate",
+  "note": "Three project cards with static rendered product shots (standing phone, coffee bag, AC unit); the three.js on the page is a hero grain effect",
+  "sent": true,
+  "answer": "waiting"
+ },
+ "https://uxdeepak.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Full width glow background behind the intro; work cards are flat"
+ },
+ "https://www.sujitpradhan.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D in the hero; media cards are flat photos"
+ },
+ "https://www.kaushikmurali.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Craft cards show front-on phone videos, flat; Spline is in the bundle but no scene on the home page"
+ },
+ "https://uxurvashi.framer.website/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://elliott.mangham.dev/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://www.pixelmatters.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Agency site; canvas is a decorative ring behind a service panel"
+ },
+ "https://www.heatbureau.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Agency site; full width fingerprint background effect"
+ },
+ "https://www.93grados.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "near miss",
+  "note": "Agency site; a 3D thermometer in a content section, not a card"
+ },
+ "https://naya-studio-dubai.webflow.io/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Agency site; flowers 3D background in a services band"
+ },
+ "https://www.dorianlods.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://meet.framer.media/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://cp-agency.eu/en?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://iverson.inc/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D chrome logo in the footer"
+ },
+ "https://www.sunhung.net/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.savoirfaire.nyc/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://williamle.design/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://darshitapatankar.framer.website/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://harindesign.framer.website/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Fireworks canvas in the closing section; project cards are flat videos"
+ },
+ "https://jineshb.me/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://www.venkateshbr.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://nalaprasad.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://johnjattoh.co.uk/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.priyaty.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.osaodiase.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://junji-yamazaki.design/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Liquid metal shader tiles inside the hero type"
+ },
+ "https://www.joseph-san.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.joshw.io/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://arkon.digital/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://www.thomasbarrial.dev/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.thibaut.cool/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://kaveensrikanthan.framer.website/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://caboodle.studio/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://www.logotomia.net/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://shreytrivedi.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://festina.vc/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://noff.me/?ref=darkfolios": {
+  "seen": true,
+  "kind": "near miss",
+  "note": "3D cloth flag in a framed block beside the bio, not a work card"
+ },
+ "https://ayaneshu.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://cameronwarnickdev.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://jonbrito.dev/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://jessemartinezdesign.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Wireframe green 3D shapes as decoration in hero and contact"
+ },
+ "https://thomascorneteau.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://flowen.me/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://junplaylist.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://yinger.dev/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.mikkelkoster.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "candidate",
+  "note": "Live three.js monitor in each of the three Selected work cards, turns from tilted to front-on as you scroll",
+  "sent": true,
+  "answer": "waiting"
+ },
+ "https://www.jackelder.design/?ref=darkfolios": {
+  "seen": true,
+  "kind": "near miss",
+  "note": "Spline scenes in the hero and a 3D hand in the contact section; project cards are flat photos"
+ },
+ "https://evanbacon.dev/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://www.jkane.co/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.andreasantonsson.dev/?ref=darkfolios": {
+  "seen": true,
+  "kind": "near miss",
+  "note": "Full width work slides: a flat project image on a WebGL plane that tilts in perspective; no object"
+ },
+ "https://www.aboutluca.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://portfolio.kakechimaru.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://www.scalzodesign.be/?ref=darkfolios": {
+  "seen": true,
+  "kind": "near miss",
+  "note": "Work cards use a WebGL pixel shader over flat project images; the shapes are images, not objects"
+ },
+ "https://www.lucaslichner.de/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://nicholaslavella.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://yasingenc.net/?ref=darkfolios": {
+  "seen": true,
+  "kind": "near miss",
+  "note": "Draggable 3D skill cubes in a skills section, not work cards"
+ },
+ "https://wesztyweb.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Full screen 3D navigation scene, no work cards"
+ },
+ "https://essams.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Small wireframe gem icon in the hero line"
+ },
+ "https://nhtoby.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ },
+ "https://eliastinchon.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://slrncl.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "near miss",
+  "note": "3D terrain in a framed block beside a list of jobs and writing, not a work card"
+ },
+ "https://www.thecontentnerd.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "Small decorative canvas near the testimonials, no 3D object"
+ },
+ "https://artemiilebedev.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://jessicamillearchitecte.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "No 3D surface on the home page after scrolling (library only in the bundle)"
+ },
+ "https://www.morenodd.com/?ref=darkfolios": {
+  "seen": true,
+  "kind": "no",
+  "note": "3D canvas only in the hero or as a full width background (judged by canvas size and position; mid page ones viewed)"
+ }
+}
