@@ -31,16 +31,16 @@ Result on bad output: FAIL OUTLINE.md: no tactics walk beside it (TACTICS-OUTLIN
 
 ## Change
 Files changed: docs/tactics/PROCESS.md (new), docs/tactics/tactics.mjs (new), docs/tactics/gates.mjs (new), docs/tactics/GATES.md (new), reference/design-system-cs/asks/loop/check.mjs (outline mode requires the walk; selftest clean outline gets a concept tactic and a fixture walk; two new planted faults), CLAUDE.md (one pointer line)
-Instruction lines: +70 / -0
+Instruction lines: +93 / -0 (PROCESS.md, new; CLAUDE.md +2 pointer lines)
 Net growth reason: a new process with no earlier home; PROCESS.md is its one home and every other file points to it. CLAUDE.md gains one pointer line.
 
 ## Verification
-Fresh run: pending. A fresh Sonnet agent given PROCESS.md and the task walks CS3 section 6 and its headline into reference/design-system-cs/asks/wave4/tactics-dryrun/TACTICS-DRYRUN.md; a separate blind reader and a separate scorer follow.
-Before: the OUTLINE.md section 6 line above.
-After: pending.
-Check result after: pending.
-Second case: pending.
+Fresh run: three fresh Sonnet agents given PROCESS.md and the task. Run 1 walked CS3 section 6 and its headline (tactics-dryrun/TACTICS-DRYRUN-r1.md). It exposed a second failure: the headline pick, cs-t36 Headings that argue, breaks his headline rule (reference/cs2/HANDOFF.md) and both earlier walks had ruled it out. Fix at layer 2 and 4: docs/tactics/standing.json, prefilled by the scaffold and enforced by the check. Run 2, fresh, walked the same part (TACTICS-DRYRUN.md). A fourth fresh agent did the blind reader step from BLIND-INPUT files only.
+Before: OUTLINE.md section 6 "Tactic: cs-t27 Put the agent in the sentence with cs-t03 Qualify the scope", nothing weighed. Run 1 headline: "Pick: cs-t36 Headings that argue".
+After: run 2 section 6 "Pick: cs-t02 State the warrant", 93 entries screened, 14 FIT weighed, runner up cs-t26, blind reader agreed. Run 2 headline: cs-t36 ruled RULE from standing.json, "Pick: cs-t27 Put the agent in the sentence", blind reader agreed.
+Check result after: TACTICS OK on TACTICS-DRYRUN.md. Run 1 now fails the same check on the two standing rulings and 24 LEVEL reasons.
+Second case: section 7 and its caption (TACTICS-DRYRUN-s7.md), fresh agent: TACTICS OK; the blind reader chose the runner up on section 7, resolved in the walk.
 Enforcement test: node docs/tactics/gates.mjs enforce printed ENFORCED OK: the outline check fails for want of the walk, and the CS3 stage gate hook, run in a copy of the repo where the outline is marked approved, blocks a write to PAGE.md with exit 2 naming the missing walk.
 
 ## Report
-Unverified: the fresh run and its scores are pending. Not tested in a fresh run: the concept level. Not proven by any script: that a pick is the best one; that rests on the blind reader, the reviewer and his marks.
+Unverified: the independent scorer for O6 (is each pick the best) was held by the repo's cost guard (six agents per turn); its brief is tactics-dryrun/SCORER-BRIEF.md and it runs on the next turn. SCORE.md holds the script and lead scores, marked as not independent. Not run fresh: the concept level and the --outline link (selftest only). No script proves a pick is the best one.
