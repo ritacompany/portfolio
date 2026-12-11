@@ -4,8 +4,15 @@ What we are looking for: portfolio sites (product designers first, others fine) 
 real 3D object, such as a laptop, a phone or another product, standing in the card frame instead of a flat picture.
 Our own version is the work grid in `prototypes/device-tilt/work-grid/` (branch `claude/charming-mendel-t2711x`).
 
-- **Match:** a 3D object inside a work or project card on the home page or the work page. Live 3D (Spline, three.js)
-  and rendered 3D both count.
+- **Match (his ruling, 12 Dec, after 33 candidates):** one object, such as a laptop or a boxed book, standing small
+  and alone on the card's own plain ground with empty space around it, so the card reads as a frame holding an
+  object. The reference is deanira.co, his only yes: `found/wallofportfolios-shots/deanira.co.jpg`. Look at it before
+  starting. Live or rendered both count.
+- **Not a match, never present:** a device mockup or product shot that fills the card, a device inside a staged
+  scene, video clips, product photography, ordinary project pictures, 3D in only one side section. These are what
+  he rejected ("just normal standard pictures").
+- **Before presenting:** put the candidate's screenshot beside the deanira reference. Present it only if the object
+  sits the same way: alone, small, on plain ground. When in doubt, leave it out and list it as a near miss.
 - **Near miss:** 3D only in the hero, on a case study page, or as a background. List these apart, never present them
   as matches.
 
