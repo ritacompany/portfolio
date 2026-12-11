@@ -8,10 +8,10 @@ out = ['# Semplice showcase', '',
  'Each showcase card shows a site\'s featured image, not its work grid, so a card that showed a 3D object or render got its site opened to see the real work cards.',
  'Live 3D (canvas) was not found on any opened site; every candidate is rendered.', '',
  f"Grid: {len(g['loads'])} screenshots, {g['loads'][-1]['cards']} cards. Stop: {g['stop'] or 'not yet'}.", '', g.get('note', ''), '',
- '## Candidates', '', '| Site | Card shot | What it is | His answer |', '|---|---|---|---|']
+ '## Candidates', '', '| Site | Card shot | What it is | Fits the sharpened filter | His answer |', '|---|---|---|---|---|']
 notes = {o['url']: o['note'] for o in g['opened']}
 for c in g['candidates']:
-    out.append(f"| {n(c['url'])} | semplice/{c['shot']} | {notes.get(c['url'], '')} | {c['answer']} |")
+    out.append(f"| {n(c['url'])} | semplice/{c['shot']} | {notes.get(c['url'], '')} | {'yes' if c.get('fits', True) else 'no'} | {c['answer']} |")
 for title, v in [('Near misses', 'near miss'), ('Opened, not a match', 'no'), ('Could not open (site refused the headless browser)', 'blocked')]:
     rows = [o for o in g['opened'] if o['verdict'] == v]
     out += ['', f'## {title}', '']

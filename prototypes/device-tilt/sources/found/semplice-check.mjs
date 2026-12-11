@@ -13,6 +13,8 @@ let g; try { g = JSON.parse(readFileSync(join(here, 'semplice/grid.json'), 'utf8
 const md = existsSync(join(here, 'semplice.md')) ? readFileSync(join(here, 'semplice.md'), 'utf8') : '';
 const norm = (u) => u.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '');
 const candUrls = new Set(g.candidates.map((c) => norm(c.url)));
+// a candidate stops the run only if it fits the sharpened filter and he has not said no
+const liveUrls = new Set(g.candidates.filter((c) => c.fits !== false && c.answer !== 'no').map((c) => norm(c.url)));
 
 if (mode === 'grid') {
   if (!g.loads.length) fail('no loads');
@@ -24,7 +26,7 @@ if (mode === 'grid') {
   // stopping rule: the plan's 5 loads of ~32 sites = 10 real loads of ~16 with no candidate, or Chadwick said stop
   const more = g.loads.slice(1);
   const tail = more.slice(-10);
-  const ruleMet = tail.length === 10 && tail.every((l) => !l.flagged.some((u) => candUrls.has(norm(u))));
+  const ruleMet = tail.length === 10 && tail.every((l) => !l.flagged.some((u) => liveUrls.has(norm(u))));
   if (g.stop === 'chadwick') { console.log('grid check passed (stopped by Chadwick)'); process.exit(0); }
   if (!ruleMet) fail(`stopping rule not met: ${more.length} loads after the first, last 10 not all empty`);
   console.log(`grid check passed (${g.loads.length} screenshots, ${g.loads.at(-1).cards} cards)`);

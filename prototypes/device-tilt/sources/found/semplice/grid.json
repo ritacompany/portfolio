@@ -219,7 +219,7 @@
    ]
   }
  ],
- "stop": null,
+ "stop": "rule",
  "opened": [
   {
    "url": "https://www.dsorder.com/",
@@ -462,62 +462,72 @@
    "url": "https://www.lideb.org/",
    "shot": "lideb-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": false
   },
   {
    "url": "https://marcobach.com/",
    "shot": "marcobach-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": true
   },
   {
    "url": "https://www.fabianreimann.com/",
    "shot": "fabianreimann-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": true
   },
   {
    "url": "https://wearewouq.com/",
    "shot": "wouq-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": false
   },
   {
    "url": "https://stoilovskikh.com/",
    "shot": "stoilovskikh-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": true
   },
   {
    "url": "https://www.sovatta.com/",
    "shot": "sovatta-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": false
   },
   {
    "url": "https://studiogummi.com/",
    "shot": "studiogummi-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": false
   },
   {
    "url": "https://www.nuriamadrid.com/",
    "shot": "nuriamadrid-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": false
   },
   {
    "url": "https://iamrossmason.com/",
    "shot": "rossmason-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": false
   },
   {
    "url": "https://versostudio.es/",
    "shot": "verso-cards.jpg",
    "sent": true,
-   "answer": "pending"
+   "answer": "pending",
+   "fits": false
   }
  ],
- "note": "Paused after load 24 (360 sites) with the stopping rule unmet: rendered 3D product cards keep turning up about once every two loads, so whether to keep going depends on whether Chadwick counts rendered product stills (Lideborg, Sovatta, Studio Gummi) as matches."
+ "note": "Filter sharpened on 11 Dec from his Wall of Portfolios answers (relayed by the parent session): a match is one object standing small and alone on the card's own plain ground, not a device in a staged scene that fills the card, not video, not a reel. Only fabianreimann.com, marcobach.com and stoilovskikh.com fit it; the other seven candidates are kept, marked as not fitting, and wait for his own answer. Under that filter the last fitting candidate is in load 14, so loads 15 to 24 (160 sites) brought none and the stopping rule is met."
 }

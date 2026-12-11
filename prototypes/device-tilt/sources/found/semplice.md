@@ -4,24 +4,24 @@ Source: semplice.com/showcase, grid looked at by eye (PLAN.md section 5). The sh
 Each showcase card shows a site's featured image, not its work grid, so a card that showed a 3D object or render got its site opened to see the real work cards.
 Live 3D (canvas) was not found on any opened site; every candidate is rendered.
 
-Grid: 25 screenshots, 360 cards. Stop: not yet.
+Grid: 25 screenshots, 360 cards. Stop: rule.
 
-Paused after load 24 (360 sites) with the stopping rule unmet: rendered 3D product cards keep turning up about once every two loads, so whether to keep going depends on whether Chadwick counts rendered product stills (Lideborg, Sovatta, Studio Gummi) as matches.
+Filter sharpened on 11 Dec from his Wall of Portfolios answers (relayed by the parent session): a match is one object standing small and alone on the card's own plain ground, not a device in a staged scene that fills the card, not video, not a reel. Only fabianreimann.com, marcobach.com and stoilovskikh.com fit it; the other seven candidates are kept, marked as not fitting, and wait for his own answer. Under that filter the last fitting candidate is in load 14, so loads 15 to 24 (160 sites) brought none and the stopping rule is met.
 
 ## Candidates
 
-| Site | Card shot | What it is | His answer |
-|---|---|---|---|
-| lideb.org | semplice/lideb-cards.jpg | rendered 3D products floating in cards | pending |
-| marcobach.com | semplice/marcobach-cards.jpg | phone, iPad, monitor mockups in black cards | pending |
-| fabianreimann.com | semplice/fabianreimann-cards.jpg | cut-out product renders on grey cards | pending |
-| wearewouq.com | semplice/wouq-cards.jpg | 3D renders in big cards, video on hover | pending |
-| stoilovskikh.com | semplice/stoilovskikh-cards.jpg | three rendered phones per project in grey cards | pending |
-| sovatta.com | semplice/sovatta-cards.jpg | rendered 3D products in masonry grid | pending |
-| studiogummi.com | semplice/studiogummi-cards.jpg | grid of rendered 3D objects, some looping on hover | pending |
-| nuriamadrid.com | semplice/nuriamadrid-cards.jpg | rendered phones and objects in work cards | pending |
-| iamrossmason.com | semplice/rossmason-cards.jpg | carousel of rendered products, hovered card grows | pending |
-| versostudio.es | semplice/verso-cards.jpg | rendered objects in tall dark cards, static | pending |
+| Site | Card shot | What it is | Fits the sharpened filter | His answer |
+|---|---|---|---|---|
+| lideb.org | semplice/lideb-cards.jpg | rendered 3D products floating in cards | no | pending |
+| marcobach.com | semplice/marcobach-cards.jpg | phone, iPad, monitor mockups in black cards | yes | pending |
+| fabianreimann.com | semplice/fabianreimann-cards.jpg | cut-out product renders on grey cards | yes | pending |
+| wearewouq.com | semplice/wouq-cards.jpg | 3D renders in big cards, video on hover | no | pending |
+| stoilovskikh.com | semplice/stoilovskikh-cards.jpg | three rendered phones per project in grey cards | yes | pending |
+| sovatta.com | semplice/sovatta-cards.jpg | rendered 3D products in masonry grid | no | pending |
+| studiogummi.com | semplice/studiogummi-cards.jpg | grid of rendered 3D objects, some looping on hover | no | pending |
+| nuriamadrid.com | semplice/nuriamadrid-cards.jpg | rendered phones and objects in work cards | no | pending |
+| iamrossmason.com | semplice/rossmason-cards.jpg | carousel of rendered products, hovered card grows | no | pending |
+| versostudio.es | semplice/verso-cards.jpg | rendered objects in tall dark cards, static | no | pending |
 
 ## Near misses
 
