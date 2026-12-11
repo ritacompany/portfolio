@@ -23,6 +23,24 @@ Source walked on 11 Dec 2026. Gates: `wallofportfolios-GATES.md`.
 | 4 | hanosdesignarchive.vercel.app | Industrial design products (sharpener, rotomoulder, lamp) on a plain ground in Featured Projects cards | Static images | match (rendered or photo) | waiting |
 | 5 | kartikgoel.com | Side Quests row only: rendered castle, card deck and blob breaking out of the card top; main work cards flat | Static images | match (rendered, side row only) | waiting |
 | 6 | tarangvishwakarma.com | CGI products (mouse, perfume) floating in untitled masonry tiles | Stills in the top row, looping video below | match (rendered; tiles read as a reel) | waiting |
+| 7 | charnphivnil.com | Rendered tablet, open laptop on a striped plinth, game card, VR headset, one per Selected Works card | Not checked (behaviour unknown) | match (rendered) | waiting |
+| 8 | zainabkabira.com | Laptop, two phones and a smartwatch in rendered mockup scenes on a sofa or table | Cards fade in on scroll; devices do not move | match (rendered) | waiting |
+| 9 | dakshdesigns.space | Rendered phone pair and a hand-held tablet breaking out of the case study card edge | Not checked | match (rendered) | waiting |
+| 10 | darshandaiv.framer.ai | 3D renders in work cards: glass block stack, smartwatch, packaging, spaceship hull | Not checked | match (rendered) | waiting |
+| 11 | tanishq3d.framer.website | 3D artist: graphics card standing on white, car interior, speaker in Recent Works cards | Not checked | match (rendered) | waiting |
+| 12 | sydneyhong.com | 3D motion renders of a Hublot watch and a hair ribbon beside each Selected Work row | Not checked | match (rendered) | waiting |
+| 13 | kalashh.framer.website | Rendered package or book box floating on a magenta ground in Selected Work cards | Not checked | match (rendered) | waiting |
+| 14 | linpengwork.com | Visual Design section only: rendered camera set, orange toaster, book mockups; UX cards flat | Not checked | match (rendered, one section) | waiting |
+| 15 | avikshith.in | Untitled tiles on black, each a rendered product (phone back with dot display, mic) | Not checked | match (rendered; reads as a reel) | waiting |
+| 16 | choodiportfolio.framer.website | Small work cards, one industrial design product each (bowl device, lamp, box) | Not checked | match (rendered or photo) | waiting |
+
+## The sweep of the 73 sites the code check called flat
+
+The code check cannot see rendered 3D, and five of the first six candidates were rendered, so all 73 `flat` sites were
+screenshotted at desktop width and looked at by eye (contact sheets, first 6,000 px of each page). Candidates 7 to 16
+came from this sweep. Two pages did not show their work: jayeshseth.com sits behind a "Private content" password
+page, and jiwonyarea.com rendered blank in headless Chrome. The rest show flat cards (screenshots, photos, phone
+mockups drawn flat) or the near misses listed below.
 
 ## Near misses (3D present, but not an object standing in a work card)
 
@@ -36,6 +54,11 @@ Source walked on 11 Dec 2026. Gates: `wallofportfolios-GATES.md`.
 | gobisiva21.framer.website | Spline character in the hero; web work cards are flat browser frames | near miss |
 | shubhjadiya.pages.dev | three.js blueprint drawing in the hero | near miss |
 | harindesign.framer.website | Spline canvases near the footer; work cards are flat logo tiles | near miss |
+| manthanthool.me | "Court Vision 3D" card is a three.js project, but the card shows a flat screenshot of it | near miss |
+| hyunbarng.com | A rendered device in a framed hero panel; Featured Works cards are full bleed photos | near miss |
+| navaminataraj.framer.website | 3D cartoon avatar in the hero | near miss |
+| anupamalhotra.framer.website | Cards are full bleed 3D illustrated posters, not an object in a frame | near miss |
+| devashish.design | Floating 3D cubes in the background between sections | near miss |
 | meghanrose.design | Two of eleven tiles are full bleed 3D art (chrome sculpture, toy still life), not an object in a frame | near miss |
 
 ## Checked, no 3D in cards
