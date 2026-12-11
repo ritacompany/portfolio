@@ -1,5 +1,6 @@
 // Checks for the work grid tuner (GATES.md). Serves page/ on a local port, drives it in Chromium and prints
-// "<mode> check passed" only when every assertion holds. Modes: resize collapse sliders taste state gap toolcheck.
+// "<mode> check passed" only when every assertion holds. Modes: resize collapse sliders taste state gap spacing figma
+// responsive lid defaults heights welcome cases uploads hover toolcheck.
 // The models are not in git (page/dev3d/ is ignored): copy laptop.glb and phone.glb there first; the gap check
 // fails without them.
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -9,7 +10,7 @@ for (const where of [undefined, '/opt/node22/lib/node_modules', '/usr/local/lib/
 }
 const mode = process.argv[2];
 const ROOT = path.join(__dirname, 'page');
-const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary' };
+const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.png': 'image/png' };
 const fails = [];
 const ok = (cond, msg) => { if (!cond) fails.push(msg); };
 
@@ -334,6 +335,174 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
         ok(Math.abs(r.bottom - r.phBottom) <= 1.5, `lid ${a}: drawn bottom ${r.bottom.toFixed(1)} against square bottom ${r.phBottom}`);
         console.log(`lid ${a}: hinge ${r.rot.toFixed(1)}, bottom ${r.bottom.toFixed(1)} on ${r.phBottom}`);
       }
+    }
+    // drawn extents of each device in the preview, read from its canvas pixels (CSS px from the media box top)
+    const drawn = (fr) => fr.evaluate(() => window.__wg3d.devices.map((d) => {
+      d.renderer.render(d.scene, d.camera);
+      const gl = d.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(W * H * 4);
+      gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      let lo = -1, hi = -1;
+      for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 40) { if (lo < 0) lo = y; hi = y; break; }
+      const k = H / d.media.getBoundingClientRect().height;
+      return { kind: d.kind, top: (H - 1 - hi) / k, bottom: (H - lo) / k };
+    }));
+    if (mode === 'defaults') {
+      // his Send back of 11 Dec, typed here from his message, not read from defaults.js
+      const HIS = { theme: 'dark', size: 1.1, lapSize: 1.15, phoneSize: 0.91, sqSize: 1.16, sqY: 23, sit: 16, lapOpen: 90, lapTurn: -32.7, lapTip: 14.7,
+        lapLean: 1.6, phoneTip: -4.9, side: 19.6, follow: 0.23, lift: 1.135, back: 0.057, camHeight: 15.5, shine: 0.25, light: 1.04 };
+      const p = await open(1440, 900); await p.waitForTimeout(1500);
+      const V = await p.evaluate(() => ({ ...window.__tuner.V }));
+      const S = await p.frame({ url: /grid\.html/ }).evaluate(() => ({ ...window.__wg3d.S }));
+      for (const [k, v] of Object.entries(HIS)) { ok(V[k] === v, `tuner ${k} is ${V[k]}, his value ${v}`); ok(S[k] === v, `preview ${k} is ${S[k]}, his value ${v}`); }
+      const pose = await p.frame({ url: /grid\.html/ }).evaluate(() => window.__wg3d.devices.find((d) => d.kind === 'laptop').hinge.rotation.x * 180 / Math.PI);
+      ok(Math.abs(pose - (110.4 - 90)) < 0.01, 'lid not at 90 in the preview: hinge ' + pose);
+      await p.click('#sendBtn'); await p.waitForTimeout(200);
+      const sent = await p.evaluate(() => document.querySelector('#sendDialog pre')?.textContent || '');
+      ok(/Version: Dark/.test(sent) && /Nothing moved/.test(sent), 'Send back on a fresh tuner: ' + sent);
+      console.log(`${Object.keys(HIS).length} values checked in tuner and preview; lid hinge ${pose.toFixed(1)}; send: ${sent.replace(/\n/g, ' / ')}`);
+    }
+    if (mode === 'heights') {
+      const p = await open(1440, 900); await p.waitForTimeout(3000);
+      const fr = () => p.frame({ url: /grid\.html/ }), get = async () => Object.fromEntries((await drawn(fr())).map((d) => [d.kind, d]));
+      const g0 = await get();
+      await p.evaluate(() => window.__tuner.set('lapY', 30)); await p.waitForTimeout(700);
+      const g1 = await get();
+      ok(Math.abs(g0.laptop.bottom - g1.laptop.bottom - 30) <= 1.5, `laptop 30 px: bottom ${g0.laptop.bottom.toFixed(1)} to ${g1.laptop.bottom.toFixed(1)}`);
+      ok(Math.abs(g1.phone.bottom - g0.phone.bottom) <= 0.5 && Math.abs(g1.phone.top - g0.phone.top) <= 0.5, `phone moved with the laptop: ${g0.phone.bottom.toFixed(1)} to ${g1.phone.bottom.toFixed(1)}`);
+      await p.evaluate(() => { window.__tuner.set('lapY', 0); window.__tuner.set('phoneY', 30); }); await p.waitForTimeout(700);
+      const g2 = await get();
+      ok(Math.abs(g0.phone.bottom - g2.phone.bottom - 30) <= 1.5, `phone 30 px: bottom ${g0.phone.bottom.toFixed(1)} to ${g2.phone.bottom.toFixed(1)}`);
+      ok(Math.abs(g2.laptop.bottom - g0.laptop.bottom) <= 0.5, `laptop did not come back or moved with the phone: ${g0.laptop.bottom.toFixed(1)} to ${g2.laptop.bottom.toFixed(1)}`);
+      await p.evaluate(() => window.__tuner.set('phoneY', -20)); await p.waitForTimeout(700);
+      const g3 = await get();
+      ok(Math.abs(g3.phone.bottom - g0.phone.bottom - 20) <= 1.5, `phone -20 px: bottom ${g0.phone.bottom.toFixed(1)} to ${g3.phone.bottom.toFixed(1)}`);
+      const labels = await p.evaluate(() => [...document.querySelectorAll('[role=slider]')].map((e) => e.getAttribute('aria-label')));
+      ok(labels.includes('Laptop height') && labels.includes('Phone height'), 'height sliders missing');
+      console.log(`laptop ${g0.laptop.bottom.toFixed(1)} -> ${g1.laptop.bottom.toFixed(1)}; phone ${g0.phone.bottom.toFixed(1)} -> ${g2.phone.bottom.toFixed(1)} -> ${g3.phone.bottom.toFixed(1)}; others held`);
+    }
+    // the colour of the middle of a device's screen as drawn: project the screen mesh's centre and read that pixel
+    const screenColour = (fr, kind) => fr.evaluate(async (kind) => {
+      const d = window.__wg3d.devices.find((x) => x.kind === kind);
+      const THREEV = d.camera.position.constructor, mesh = []; d.scene.traverse((o) => { if (o.isMesh && o.material && o.material.name === 'screen') mesh.push(o); });
+      const box = new (await import('three')).Box3(); mesh.forEach((m) => box.expandByObject(m));
+      const c = box.getCenter(new THREEV()).project(d.camera);
+      d.renderer.render(d.scene, d.camera);
+      const gl = d.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
+      const x = Math.round((c.x + 1) / 2 * W), y = Math.round((c.y + 1) / 2 * H), px = new Uint8Array(4 * 25), out = [0, 0, 0];
+      gl.readPixels(x - 2, y - 2, 5, 5, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      for (let i = 0; i < 25; i++) for (let j = 0; j < 3; j++) out[j] += px[i * 4 + j] / 25;
+      return { rgb: out.map(Math.round), is: d.screenIs, img: d.screens[0].map.image && [d.screens[0].map.image.width, d.screens[0].map.image.height] };
+    }, kind);
+    if (mode === 'welcome') {
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = p.frame({ url: /grid\.html/ });
+      const ph = await screenColour(fr, 'phone'), lap = await screenColour(fr, 'laptop');
+      const [r, g, bl] = ph.rgb;
+      ok(ph.is === 'welcome' && ph.img && ph.img[0] === 1320 && ph.img[1] === 2868, 'phone screen is not the welcome picture: ' + JSON.stringify(ph));
+      ok(bl > 60 && bl > g * 1.8 && r > g * 1.2, 'phone screen not drawn purple: ' + ph.rgb);
+      ok(lap.is === 'model' && lap.img && lap.img[0] === 3024, 'laptop lost the Mondai screen: ' + JSON.stringify(lap));
+      // the picture itself: wordmark, line and button, from the source page
+      const src = fs.readFileSync(path.join(__dirname, 'screens/haven-welcome.html'), 'utf8');
+      ok(/haven-wordmark\.svg/.test(src) && /You belong here\./.test(src) && /Get started/.test(src), 'welcome source lacks the wordmark, line or button');
+      console.log('phone centre', ph.rgb, ph.img, '| laptop', lap.is, lap.img);
+    }
+    if (mode === 'cases') {
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = () => p.frame({ url: /grid\.html/ });
+      const mats = () => fr().evaluate(() => Object.fromEntries(window.__wg3d.devices.map((d) => {
+        const all = new Map(); d.scene.traverse((o) => { if (o.isMesh) all.set(o.material.uuid, o.material); });
+        return [d.kind, [...all.values()].map((m) => ({ name: m.name, hex: m.color.getHexString(), isCase: d.cases.includes(m) }))];
+      })));
+      const m0 = await mats();
+      ok(m0.laptop.filter((m) => m.isCase).length >= 5 && m0.phone.filter((m) => m.isCase).length === 3, 'case parts not found');
+      // at the start nothing changed from the model (the case parts hold their model colour)
+      const base = await fr().evaluate(() => window.__wg3d.devices.flatMap((d) => d.cases.map((m) => m.color.getHexString() === m.userData.base.getHexString())));
+      ok(base.every(Boolean), 'starting colour changed the model');
+      // pick a colour in the real swatch input
+      await p.locator('input[aria-label="Phone case colour"]').evaluate((e) => { e.value = '#7a3cff'; e.dispatchEvent(new Event('input', { bubbles: true })); });
+      await p.locator('input[aria-label="Laptop case hex"]').fill('#a0522d');
+      await p.waitForTimeout(500);
+      const m1 = await mats();
+      for (const k of ['laptop', 'phone']) m0[k].forEach((a, i) => {
+        const b2 = m1[k][i];
+        if (a.isCase) ok(a.hex !== b2.hex, `${k} case part ${a.name} did not change`);
+        else ok(a.hex === b2.hex, `${k} part ${a.name} changed but is not the case (${a.hex} to ${b2.hex})`);
+      });
+      const al = m1.phone.find((m) => m.name === 'Aluminum').hex;
+      ok(al === '7a3cff', 'phone aluminium is ' + al + ', picked 7a3cff');
+      const lapShell = m1.laptop.filter((m) => m.isCase).map((m) => m.hex);
+      ok(lapShell.every((h) => h === 'a0522d'), 'laptop shell is ' + lapShell.join(','));
+      await p.waitForTimeout(400);
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
+      const kept = await p.evaluate(() => [window.__tuner.V.phoneCase, window.__tuner.V.lapCase]);
+      const m2 = await mats();
+      ok(kept[0] === '#7a3cff' && kept[1] === '#a0522d' && m2.phone.find((m) => m.name === 'Aluminum').hex === '7a3cff', 'colours lost on reload ' + kept);
+      await p.locator('.cf:has(input[aria-label="Phone case colour"]) .reset').click(); await p.waitForTimeout(400);
+      const m3 = await mats();
+      ok(m3.phone.find((m) => m.name === 'Aluminum').hex === m0.phone.find((m) => m.name === 'Aluminum').hex, 'reset did not bring the model colour back');
+      console.log(`laptop case parts ${m0.laptop.filter((m) => m.isCase).length}, phone ${m0.phone.filter((m) => m.isCase).map((m) => m.name).join('/')}; picked 7a3cff and a0522d; kept on reload; reset ${m3.phone.find((m) => m.name === 'Aluminum').hex}`);
+    }
+    if (mode === 'uploads') {
+      // a solid green picture of the wrong shape for each screen, uploaded through the real file inputs
+      const pngOf = async (w, h, col) => Buffer.from((await (await b.newPage()).evaluate(async ([w, h, col]) => {
+        const c = document.createElement('canvas'); c.width = w; c.height = h; const g = c.getContext('2d');
+        g.fillStyle = col; g.fillRect(0, 0, w, h); g.fillStyle = '#ff0000'; g.fillRect(0, 0, w, Math.round(h * 0.08));
+        return c.toDataURL('image/png').split(',')[1];
+      }, [w, h, col])), 'base64');
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = () => p.frame({ url: /grid\.html/ });
+      const before = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
+      await p.locator('input[type=file][aria-label="Laptop screen picture"]').setInputFiles({ name: 'square.png', mimeType: 'image/png', buffer: await pngOf(900, 900, '#00c040') });
+      await p.locator('input[type=file][aria-label="Phone screen picture"]').setInputFiles({ name: 'wide.png', mimeType: 'image/png', buffer: await pngOf(1600, 600, '#00c040') });
+      await p.waitForTimeout(1500);
+      const after = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
+      for (const k of ['laptop', 'phone']) {
+        const [r, g, bl] = after[k].rgb;
+        ok(after[k].is === 'upload' && g > 120 && g > r * 2 && g > bl * 2, `${k} upload not drawn: ${JSON.stringify(after[k])}`);
+      }
+      // cropped to the screen's shape, not stretched: the picture handed over has the screen's proportion
+      const ratio = (x) => x.img[0] / x.img[1];
+      ok(Math.abs(ratio(after.laptop) - 3024 / 1964) < 0.01 && Math.abs(ratio(after.phone) - 1320 / 2868) < 0.01, 'picture not cropped to the screen shape ' + JSON.stringify([after.laptop.img, after.phone.img]));
+      const hint = await p.evaluate(() => [...document.querySelectorAll('.ctl.pic .hint')].map((e) => e.textContent));
+      ok(/square\.png/.test(hint[0]) && /wide\.png/.test(hint[1]), 'hints: ' + hint);
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(4000);
+      const kept = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
+      ok(kept.laptop.is === 'upload' && kept.phone.is === 'upload', 'pictures lost on reload ' + JSON.stringify(kept));
+      for (const k of ['laptop', 'phone']) await p.locator(`.ctl.pic:has(input[aria-label="${k === 'laptop' ? 'Laptop' : 'Phone'} screen picture"]) .reset`).click();
+      await p.waitForTimeout(1500);
+      const reset = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
+      ok(reset.laptop.is === 'model' && reset.phone.is === 'welcome', 'reset did not bring the starting screens back ' + JSON.stringify(reset));
+      ok(reset.phone.rgb.every((v, i) => Math.abs(v - before.phone.rgb[i]) <= 3), 'phone after reset ' + reset.phone.rgb + ' against ' + before.phone.rgb);
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
+      ok((await screenColour(fr(), 'laptop')).is === 'model', 'reset not kept after reload');
+      console.log('upload drawn', after.laptop.rgb, after.phone.rgb, after.laptop.img, after.phone.img, '| kept', kept.laptop.is, kept.phone.is, '| reset', reset.laptop.is, reset.phone.is);
+    }
+    if (mode === 'hover') {
+      // in the tuner at Fit (the preview narrower than 1200, where the site's own hover rule never fires), with a real pointer
+      const p = await open(1440, 900); await p.waitForTimeout(2000);
+      const fr = () => p.frame({ url: /grid\.html/ });
+      const fw = await p.evaluate(() => document.querySelector('#frame').contentWindow.innerWidth);
+      ok(fw < 1200, 'Fit preview is not under 1200 wide: ' + fw);
+      const look = (i) => fr().evaluate((i) => { const c = document.querySelectorAll('.wg-card')[i], cs = (e) => getComputedStyle(e);
+        return { bg: cs(c).backgroundColor, kind: cs(c.querySelector('.wg-card__kind')).color, tags: cs(c.querySelector('.wg-card__tags > span')).color }; }, i);
+      const fb = await p.locator('#frame').boundingBox();
+      for (const theme of ['dark', 'light']) {
+        if (theme === 'light') { await p.click('[data-theme="light"]'); await p.waitForTimeout(400); }
+        for (let i = 0; i < 3; i++) {
+          const cb = await fr().evaluate((i) => { const r = document.querySelectorAll('.wg-card')[i].getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 60 }; }, i);
+          await p.mouse.move(fb.x + cb.x, fb.y + cb.y, { steps: 4 }); await p.waitForTimeout(700);
+          const on = await look(i);
+          const want = theme === 'dark' ? ['rgb(250, 250, 249)', 'rgb(250, 250, 250)', 'rgb(249, 249, 248)'] : null;
+          const lum = (c) => (c.match(/\d+/g) || []).slice(0, 3).map(Number).reduce((a, b) => a + b, 0) / 3;
+          if (theme === 'dark') ok(lum(on.bg) > 235 && lum(on.kind) < 60 && lum(on.tags) < 60, `dark card ${i + 1} on hover ${JSON.stringify(on)}`);
+          else ok(lum(on.bg) < 60 && lum(on.kind) > 200 && lum(on.tags) > 200, `light card ${i + 1} on hover ${JSON.stringify(on)}`);
+          await p.mouse.move(fb.x + 5, fb.y + 20, { steps: 2 }); await p.waitForTimeout(700);
+          const off = await look(i);
+          ok(off.bg !== on.bg, `${theme} card ${i + 1} did not turn back`);
+          if (i === 0) console.log(theme, 'on', JSON.stringify(on), 'off', JSON.stringify(off));
+        }
+      }
+      console.log('preview width', fw);
     }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';

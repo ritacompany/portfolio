@@ -8,6 +8,8 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 const MODELS = { laptop: '/_blob/3b53e39ed7b3e15d4e35937ac5e1c08e', phone: '/_blob/a9be4326d7c3b2379477944d92d8cfe5' };
 const local = location.hostname === 'localhost';
 const { DEFAULTS, KEY } = globalThis.WG3D;
+// the Haven phone's own screen: the welcome screen (his ask, 11 Dec), drawn from screens/haven-welcome.html
+const WELCOME = 'assets/screens/haven-welcome.webp';
 const TO = location.origin === 'null' ? '*' : location.origin;
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').values || {}; } catch { return {}; } })();
 const S = { ...DEFAULTS };
@@ -85,10 +87,12 @@ function layout(d) {
   d.zoom = Math.min(side * S.size * own / Math.max(wpx, hpx), bottom / hpx, d.w / wpx);
   d.cx = (x.x0 + x.x1) / 2;
   d.ax = (centre / d.w) * 2 - 1; d.by = 1 - (bottom / d.hgt) * 2; d.occl = 0; d.sitN = 0;
+  // each device's own height (his ask, 11 Dec): plus raises it, in px, on top of the square and the rise in it
+  const own_y = d.kind === 'laptop' ? S.lapY : S.phoneY; d.ownN = 0; // set after the bottom is measured
   // Parts hidden behind the body (the feet, when the laptop tips toward us) count in the vertex measure but are
   // never drawn, so the drawn bottom can sit higher than the measured one. Draw once, read the lowest drawn row
   // and carry the difference, so the visible bottom lands on the square's bottom edge.
-  place(d); d.renderer.render(d.scene, cam);
+  pose(d); place(d); d.renderer.render(d.scene, cam); // measured in the pose it is drawn in
   const gl = d.renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(w * h * 4);
   gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
   let row = -1;
@@ -101,12 +105,13 @@ function layout(d) {
   const drawnH = row >= 0 && top >= row ? (top - row + 1) * d.hgt / h : 0;
   const rise = Math.min(1, Math.max(0, S.sit / 100)) * Math.max(0, side - drawnH);
   d.sitN = rise / d.hgt * 2;
+  d.ownN = own_y / d.hgt * 2;
   // the gaps he sees: card heading to the drawn top, drawn bottom to the first line of text
   const text = (el) => { if (!el) return null; const rg = document.createRange(); rg.selectNodeContents(el); return rg.getBoundingClientRect(); };
   const mt = d.media.getBoundingClientRect().top, card = d.card;
   const head = text(card.querySelector('.wg-card__kind')) || text(card.querySelector('.wg-card__head'));
   const lines = [card.querySelector('.wg-card__desc'), card.querySelector('.wg-card__tags')].map(text).filter(Boolean);
-  const drawnBottom = mt + bottom - rise, drawnTop = drawnBottom - drawnH;
+  const drawnBottom = mt + bottom - rise - own_y, drawnTop = drawnBottom - drawnH;
   if (head && lines.length) d.gaps = { above: Math.round(drawnTop - head.bottom), below: Math.round(Math.min(...lines.map((r) => r.top)) - drawnBottom) };
   reportGaps();
 }
@@ -119,7 +124,7 @@ function place(d) {
   const cam = d.camera, y0 = extents(d, d.pivot.quaternion, d.pivot.scale.x).y0;
   cam.zoom = d.zoom; cam.updateProjectionMatrix();
   const m = cam.projectionMatrix.elements;
-  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.occl - d.zoom * y0 + (d.sitN || 0);
+  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.occl - d.zoom * y0 + (d.sitN || 0) + (d.ownN || 0);
 }
 
 function makeDevice(card, kind) {
@@ -136,7 +141,7 @@ function makeDevice(card, kind) {
   const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 3, 4); scene.add(key);
   const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 100);
   const pivot = new THREE.Group(); scene.add(pivot);
-  const d = { kind, card, media, renderer, scene, camera, pivot, key, radius: 1, screens: [], body: [],
+  const d = { kind, card, media, renderer, scene, camera, pivot, key, radius: 1, screens: [], body: [], cases: [],
               tx: 0, ty: 0, x: 0, y: 0, hover: 0, h: 0, raf: 0, ready: false, leaving: false, w: 0, hgt: 0 };
   // The device sits where the grey square is: its bottom on the square's bottom edge, so the gap to the text
   // below is always the square's gap, and centred on the square. Size 1 makes its larger side the square's side;
@@ -161,10 +166,18 @@ function makeDevice(card, kind) {
       if (m.name === 'screen') {
         const tex = m.emissiveMap; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
         const flat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: m.side });
-        flat.name = 'screen'; o.material = flat; d.screens.push(flat);
+        flat.name = 'screen'; o.material = flat; d.screens.push(flat); d.modelScreen = tex;
       } else if (m.transmission > 0 || m.name === 'Glass') {
         m.transmission = 0; m.transparent = true; m.opacity = 0; m.depthWrite = false;
-      } else { m.userData.rough = m.roughness ?? 0.5; d.body.push(m); }
+      } else {
+        m.userData.rough = m.roughness ?? 0.5; d.body.push(m);
+        // the case: the laptop's space black aluminium shell (every part in that one colour), the phone's
+        // aluminium sides and back glass. The bezel, keys, ports and lenses keep their own colour.
+        const c = m.color, shell = kind === 'laptop'
+          ? m.metalness === 1 && Math.abs(c.r - 0.048) < 0.002 && Math.abs(c.g - 0.044) < 0.002 && Math.abs(c.b - 0.05) < 0.002
+          : ['Aluminum', 'Tint_back_glass', 'Frosted_glass'].includes(m.name);
+        if (shell && !d.cases.includes(m)) { m.userData.base = c.clone(); d.cases.push(m); }
+      }
     });
     if (kind === 'laptop') {
       // The lid opens on a hinge (his ask, 11 Dec): 0 closed on the keyboard, 180 lying flat behind it. The lid is
@@ -185,6 +198,7 @@ function makeDevice(card, kind) {
     d.sampled = meshes; d.stride = Math.max(1, Math.ceil(total / 4000));
     sample(d);
     d.ready = true; resize(); schedule();
+    showScreen(d);
   });
 
   if (canHover && !still) {
@@ -227,6 +241,30 @@ function makeDevice(card, kind) {
   devices.push(d);
 }
 
+// Screen pictures: his own upload (from the tuner) or the starting one: the Mondai screen on the laptop, the Haven
+// welcome screen on the phone. A picture is drawn the way the model's own is (no flip, sRGB), and the tuner has
+// already cropped it to the screen's shape, so nothing stretches.
+const uploads = {}, welcome = { tex: null, wait: null };
+async function texFrom(blob) {
+  const bmp = await createImageBitmap(blob, { imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+  const t = new THREE.Texture(bmp); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
+}
+async function showScreen(d) {
+  if (!d.ready) return;
+  let tex = d.modelScreen;
+  if (uploads[d.kind]) tex = uploads[d.kind];
+  else if (d.kind === 'phone') {
+    welcome.wait ||= fetch(WELCOME).then((r) => r.blob()).then(texFrom).then((t) => (welcome.tex = t)).catch(() => null);
+    tex = (await welcome.wait) || d.modelScreen;
+    if (uploads[d.kind]) tex = uploads[d.kind];
+  }
+  const o = d.modelScreen;
+  tex.wrapS = o.wrapS; tex.wrapT = o.wrapT; tex.anisotropy = o.anisotropy;
+  for (const m of d.screens) if (m.map !== tex) { m.map = tex; m.needsUpdate = true; }
+  d.screenIs = uploads[d.kind] ? 'upload' : d.kind === 'phone' && tex === welcome.tex ? 'welcome' : 'model';
+  d.draw();
+}
+
 function step(d) {
   const k = d.leaving ? S.back : S.follow;
   d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * S.follow;
@@ -249,11 +287,23 @@ function apply() {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
     for (const m of d.screens) m.color.setScalar(S.screen);
     for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; }
+    // case colour: the picked colour over the model's own (its default), per part, so at the default nothing changes
+    const pick = new THREE.Color(d.kind === 'laptop' ? S.lapCase : S.phoneCase), ref = new THREE.Color(DEFAULTS[d.kind === 'laptop' ? 'lapCase' : 'phoneCase']);
+    for (const m of d.cases) {
+      const b = m.userData.base, k = (p, r) => (r > 1e-4 ? p / r : 1);
+      m.color.setRGB(Math.min(1, b.r * k(pick.r, ref.r)), Math.min(1, b.g * k(pick.g, ref.g)), Math.min(1, b.b * k(pick.b, ref.b)));
+    }
     if (d.ready) { setLid(d); d.frame(); pose(d); d.draw(); }
   }
 }
 
 const cards = document.querySelectorAll('.wg-card');
+// The card hover (his ask, 11 Dec): the site's stylesheet turns a card over only from 1200 up, so in this preview
+// the card takes the same state from the pointer at every width (touch never sets it).
+for (const c of cards) {
+  c.addEventListener('pointerenter', (e) => { if (e.pointerType !== 'touch') c.classList.add('is-hover'); });
+  c.addEventListener('pointerleave', () => c.classList.remove('is-hover'));
+}
 const framework = [...cards].find((c) => c.dataset.card === 'framework');
 const haven = [...cards].find((c) => c.dataset.card === 'haven');
 if (framework) makeDevice(framework, 'laptop');
@@ -266,7 +316,17 @@ addEventListener('message', (e) => {
   for (const [k, v] of Object.entries(e.data.values || {})) if (k in DEFAULTS && typeof v === typeof DEFAULTS[k]) S[k] = v;
   schedule(); devices.forEach(kick);
 });
+// a screen picture from the tuner (a cropped image), or null for the starting one
+addEventListener('message', async (e) => {
+  if ((e.source !== parent && e.source !== window) || !e.data || e.data.type !== 'wg3d:screen') return;
+  const { kind, blob } = e.data;
+  if (!['laptop', 'phone'].includes(kind)) return;
+  const old = uploads[kind];
+  uploads[kind] = blob ? await texFrom(blob) : null;
+  for (const d of devices) if (d.kind === kind) await showScreen(d);
+  old?.dispose();
+});
 // tell the tuner how tall the page is, so the preview frame can show all of it
 const report = () => { if (parent !== window) parent.postMessage({ type: 'wg3d:height', h: Math.ceil(document.querySelector('.wg').getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(document.querySelector('.wg-page')).paddingBottom)) }, TO); };
 new ResizeObserver(report).observe(document.body); report();
-window.__wg3d = { S, devices };
+window.__wg3d = { S, devices, uploads, welcome };

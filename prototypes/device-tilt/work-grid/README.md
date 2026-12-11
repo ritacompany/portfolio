@@ -26,6 +26,16 @@ own width, so resizing the window or the panel shows it respond.
 Laptop lid (his ask, 11 Dec): the Resting pose group has a Laptop lid slider, 0 closed to 180 lying flat; the lid
 turns on a hinge fitted to the model (see setLid in devices-grid.js).
 
+His values, 11 Dec: his Send back of 11 Dec is now the starting values (`js/defaults.js`). The Spacing group adds
+Laptop height and Phone height, each moving only its own device (plus raises it). A Cases and screens group holds a
+case colour per device (it starts as the model's own colour and tints only the case: the laptop's space black
+shell, the phone's aluminium sides and back glass; the bezel, keys and lenses keep theirs) and an upload per
+screen: the picture is cropped to the screen's shape, kept in the browser's IndexedDB and Back to the start
+restores the Mondai screen or the Haven welcome screen. The welcome screen is `screens/haven-welcome.html`, drawn by
+`node screens/render.cjs` at the phone screen's 1320 by 2868 into `page/assets/screens/haven-welcome.webp` from the
+site's Haven wordmark and the hero image's colours. The card hover (Neutral/050 in Dark, ink in Light) runs at
+every preview width from the pointer; the site's own stylesheet keeps it to 1200 and up.
+
 Placement (his ask, 10 Dec): each device stands where the grey square is. Its drawn bottom sits on the square's
 bottom edge, so the gap to the text below is always the square's gap, at every width and while it turns or grows
 on hover. At size 1 the device's longer side equals the square's side; bigger sizes grow upward and stop at the

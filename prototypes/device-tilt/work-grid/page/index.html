@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>Work grid with 3D devices</title>
-<meta name="claude:search" content="Tuner for the work grid version C with the live 3D laptop and phone: size, resting pose, hover and light, Light and Dark versions, desktop, tablet and phone previews. Dark rounded tool with a right control panel that drags wider and hides, continuous sliders, Send back with the values.">
+<meta name="claude:search" content="Tuner for the work grid with the live 3D laptop and phone: size, spacing, each device's height, case colours, your own screen pictures, resting pose, hover and light, Light and Dark versions, desktop, tablet and phone previews. Dark rounded tool with a right control panel that drags wider and hides, continuous sliders, Send back with the values.">
 <link rel="stylesheet" href="tool.css">
 <style>
 /* The tool's own content; the chrome is the starter's tool.css (tool-defaults), unchanged. */
@@ -41,6 +41,13 @@
 .sl:focus-visible{outline:0}
 .sl:focus-visible .thumb{outline:1px solid var(--line3);outline-offset:3px}
 .pane .note{margin:-4px 0 12px}
+/* case colour: the starter's colour field, with the reset inside it as in the number fields */
+.ctl .cf{padding-right:4px}
+.ctl .cf .ib.reset{flex:none;width:26px;height:26px}
+/* screen picture: upload, or go back to the starting screen; drop an image anywhere on the row */
+.ctl.pic .picline{display:flex;gap:8px}
+.ctl.pic .picline .ghost{flex:1}
+.ctl.pic.over{outline:1px dashed var(--line3);outline-offset:4px;border-radius:var(--r-field)}
 </style>
 </head>
 <body>

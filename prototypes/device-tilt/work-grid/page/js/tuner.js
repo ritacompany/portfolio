@@ -3,7 +3,7 @@
 // remembers the open tab, Tool.send hands the values back. The page runs in a frame at a real width (grid.html).
 // Sliders and fields are continuous: a value is wherever the pointer puts it, never snapped to steps.
 (function () {
-  const { DEFAULTS, KEY } = globalThis.WG3D;
+  const { DEFAULTS, KEY, SCREENS } = globalThis.WG3D;
   const $ = (s, r = document) => r.querySelector(s);
   const clamp = (x, a, b) => Math.min(b, Math.max(a, x));
   const round = (v) => Math.round(v * 10000) / 10000;
@@ -11,6 +11,8 @@
   // min, max, decimals shown, unit, plain hint
   const R = (key, label, min, max, dp, unit = '', hint = '') => ({ key, label, min, max, dp, unit, hint, kind: 'range' });
   const O = (key, label, options) => ({ key, label, options, kind: 'options' });
+  const C = (key, label, hint = '') => ({ key, label, hint, kind: 'colour' });
+  const P = (key, label, start) => ({ key, label, start, kind: 'picture' });
   const GROUPS = [
     { title: 'Size', note: 'At 1 the longer side of each device matches the grey square. Bigger grows upward; the gap to the tags below stays.', rows: [
       R('size', 'Both', 0.4, 2, 2, '×'),
@@ -22,6 +24,14 @@
       R('sqSize', 'Square size', 0.5, 1.6, 2, '×', 'The devices scale with it'),
       R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
       R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
+      R('lapY', 'Laptop height', -60, 120, 0, 'px', 'Moves only the laptop. Plus raises it'),
+      R('phoneY', 'Phone height', -60, 120, 0, 'px', 'Moves only the phone. Plus raises it'),
+    ] },
+    { title: 'Cases and screens', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
+      C('lapCase', 'Laptop case', 'Starts as the model\'s space black'),
+      C('phoneCase', 'Phone case', 'Starts as the model\'s own aluminium; the black bezel stays'),
+      P('laptop', 'Laptop screen', 'The Mondai screen'),
+      P('phone', 'Phone screen', 'The Haven welcome screen'),
     ] },
     { title: 'Resting pose', note: 'Or drag a device in the preview. Hold Shift while dragging to lean it.', rows: [
       R('lapOpen', 'Laptop lid', 0, 180, 1, '°', '0 is closed, 90 stands straight up, 180 lies flat open'),
@@ -67,7 +77,7 @@
     q = { ...(q || {}), ...values };
     requestAnimationFrame(() => { if (!q) return; frame.contentWindow?.postMessage({ type: 'wg3d:set', values: q }, TO); q = null; });
   }
-  frame.addEventListener('load', () => send(V));
+  frame.addEventListener('load', () => { send(V); for (const [k, v] of Object.entries(pics)) if (v) sendPic(k, v.blob); });
   addEventListener('message', (e) => {
     if (e.source !== frame.contentWindow || !e.data) return;
     if (e.data.type === 'wg3d:height') { pageH = e.data.h; fit(); }
@@ -180,6 +190,67 @@
     return el;
   }
 
+  // case colour: the starter's colour field (swatch plus hex), with a reset inside it like the number fields
+  const HEX = /^#[0-9a-f]{6}$/i;
+  function colourRow(c) {
+    const el = document.createElement('div'); el.className = 'ctl wide num';
+    el.innerHTML = `<label class="cf"><span class="nl">${c.label}</span><input type="color" aria-label="${c.label} colour"><input type="text" aria-label="${c.label} hex" maxlength="7" spellcheck="false" autocomplete="off"><button class="ib reset" type="button" aria-label="Reset ${c.label}" title="Back to the model's own colour">${resetIcon}</button></label>${c.hint ? `<p class="hint">${c.hint}</p>` : ''}`;
+    const sw = el.querySelector('input[type=color]'), hex = el.querySelector('input[type=text]');
+    const show = () => { sw.value = V[c.key]; if (document.activeElement !== hex) hex.value = V[c.key]; el.classList.toggle('changed', V[c.key].toLowerCase() !== DEFAULTS[c.key]); };
+    sw.addEventListener('input', () => set(c.key, sw.value.toLowerCase()));
+    hex.addEventListener('input', () => { let v = hex.value.trim(); if (!v.startsWith('#')) v = '#' + v; if (HEX.test(v)) set(c.key, v.toLowerCase(), 'typed'); });
+    hex.addEventListener('blur', () => { hex.value = V[c.key]; });
+    el.querySelector('.reset').addEventListener('click', () => set(c.key, DEFAULTS[c.key]));
+    rows.set(c.key, { c, show });
+    return el;
+  }
+
+  // screen pictures: his own image, cropped to the screen's shape (cover, centred) at up to 2048 px on the long
+  // side, kept in IndexedDB (too big for the saved values) and handed to the preview as an image file
+  const SHAPE = { laptop: [3024, 1964], phone: [1320, 2868] };
+  const pics = {};
+  const db = new Promise((res) => {
+    try { const q = indexedDB.open(SCREENS, 1); q.onupgradeneeded = () => q.result.createObjectStore('pics'); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch { res(null); }
+  });
+  const idb = async (mode, fn) => { const d = await db; if (!d) return null; return new Promise((res) => { try { const r = fn(d.transaction('pics', mode).objectStore('pics')); r.onsuccess = () => res(r.result ?? true); r.onerror = () => res(null); } catch { res(null); } }); };
+  function sendPic(kind, blob) { frame.contentWindow?.postMessage({ type: 'wg3d:screen', kind, blob: blob || null }, TO); }
+  async function crop(file, kind) {
+    const bmp = await createImageBitmap(file), [W, H] = SHAPE[kind], k = Math.min(1, 2048 / Math.max(W, H));
+    const w = Math.round(W * k), h = Math.round(H * k), s = Math.max(w / bmp.width, h / bmp.height);
+    const cv = document.createElement('canvas'); cv.width = w; cv.height = h;
+    const g = cv.getContext('2d'); g.imageSmoothingQuality = 'high';
+    g.drawImage(bmp, (w - bmp.width * s) / 2, (h - bmp.height * s) / 2, bmp.width * s, bmp.height * s);
+    return new Promise((res) => cv.toBlob((b) => res(b), 'image/webp', 0.92));
+  }
+  function pictureRow(c) {
+    const el = document.createElement('div'); el.className = 'ctl wide pic';
+    el.innerHTML = `<span class="label" style="padding:0;margin:0">${c.label}</span>
+      <div class="picline"><button class="ghost" type="button">Upload a picture</button><button class="ghost reset" type="button">Back to the start</button></div>
+      <input type="file" accept="image/*" hidden aria-label="${c.label} picture"><p class="hint" aria-live="polite"></p>`;
+    const file = el.querySelector('input[type=file]'), up = el.querySelector('.ghost'), back = el.querySelector('.reset'), hint = el.querySelector('.hint');
+    const show = (msg) => { const p = pics[c.key]; el.classList.toggle('changed', !!p); back.hidden = !p; hint.textContent = msg || (p ? `Your picture: ${p.name}` : `${c.start}. Drop an image here or upload one`); };
+    async function use(f) {
+      if (!f || !/^image\//.test(f.type)) { show('That file is not an image'); return; }
+      show('Cropping…');
+      try {
+        const blob = await crop(f, c.key);
+        pics[c.key] = { name: f.name, blob }; sendPic(c.key, blob);
+        const kept = await idb('readwrite', (s) => s.put({ name: f.name, blob }, c.key));
+        show(kept ? '' : `Your picture: ${f.name}. This browser will not keep it after a reload`);
+      } catch { show('That image could not be read'); }
+    }
+    up.addEventListener('click', () => file.click());
+    file.addEventListener('change', () => { use(file.files[0]); file.value = ''; });
+    el.addEventListener('dragover', (e) => { e.preventDefault(); el.classList.add('over'); });
+    el.addEventListener('dragleave', () => el.classList.remove('over'));
+    el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); use(e.dataTransfer.files[0]); });
+    back.addEventListener('click', async () => { delete pics[c.key]; sendPic(c.key, null); await idb('readwrite', (s) => s.delete(c.key)); show(); });
+    idb('readonly', (s) => s.get(c.key)).then((v) => { if (v && v.blob) { pics[c.key] = v; sendPic(c.key, v.blob); } show(); });
+    rows.set('pic:' + c.key, { c, show: () => show() });
+    show();
+    return el;
+  }
+
   function optionsRow(c) {
     const el = document.createElement('div'); el.className = 'ctl wide';
     el.innerHTML = `<span class="label" style="padding:0;margin:0">${c.label}</span>
@@ -197,7 +268,7 @@
     const d = document.createElement('details'); d.className = 'group'; d.open = !shut.includes(g.title);
     d.innerHTML = `<summary>${g.title} ${chevron}</summary>${g.note ? `<p class="hint note"${g.live ? ` id="live-${g.live}" aria-live="polite"` : ''}>${g.note}</p>` : ''}<div class="fields"></div>`;
     const fields = d.querySelector('.fields');
-    for (const c of g.rows) fields.append(c.kind === 'range' ? rangeRow(c) : optionsRow(c));
+    for (const c of g.rows) fields.append({ range: rangeRow, colour: colourRow, picture: pictureRow, options: optionsRow }[c.kind](c));
     d.addEventListener('toggle', () => {
       const s = new Set(st.get().shut || []); d.open ? s.delete(g.title) : s.add(g.title); st.set({ shut: [...s] });
     });
@@ -214,6 +285,8 @@
     const all = GROUPS.flatMap((g) => g.rows.map((c) => ({ ...c, group: g.title })));
     const lines = [`Version: ${V.theme === 'dark' ? 'Dark' : 'Light'}`];
     for (const c of all) {
+      if (c.kind === 'picture') { if (pics[c.key]) lines.push(`${c.group}, ${c.label}: his own picture (${pics[c.key].name})`); continue; }
+      if (c.kind === 'colour') { if (V[c.key] !== DEFAULTS[c.key]) lines.push(`${c.group}, ${c.label}: ${V[c.key]}`); continue; }
       if (V[c.key] === DEFAULTS[c.key]) continue;
       const v = c.kind === 'range' ? fmt(c, V[c.key]) + (c.unit === '°' ? '°' : c.unit ? ' ' + c.unit : '') : c.options.find((o) => o[0] === V[c.key])[1];
       lines.push(`${c.group}, ${c.label}: ${v}`);
@@ -229,5 +302,5 @@
   grip.addEventListener('dblclick', () => { panel.style.width = PANEL_W + 'px'; st.set({ panelW: PANEL_W }); });
   document.addEventListener('click', (e) => { if (e.target.closest('[data-collapse], [data-open]')) requestAnimationFrame(fit); });
   syncTop(); fit();
-  window.__tuner = { V, st, set };
+  window.__tuner = { V, st, set, pics };
 })();
