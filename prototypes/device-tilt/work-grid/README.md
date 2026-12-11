@@ -36,6 +36,11 @@ restores the Mondai screen or the Haven welcome screen. The welcome screen is `s
 site's Haven wordmark and the hero image's colours. The card hover (Neutral/050 in Dark, ink in Light) runs at
 every preview width from the pointer; the site's own stylesheet keeps it to 1200 and up.
 
+Hover, later the same day (his call): by default a device no longer follows the pointer. When the card is hovered it
+turns by Turn sideways and grows by Grow on hover, then drifts back when the pointer leaves; Follows the pointer is
+kept as an option in the Hover group. The View case study pill is filled white on the hovered card. The phone's
+screen picture gets a black Dynamic Island pill behind the model's sensor ring and lens (ISLAND in devices-grid.js).
+
 Placement (his ask, 10 Dec): each device stands where the grey square is. Its drawn bottom sits on the square's
 bottom edge, so the gap to the text below is always the square's gap, at every width and while it turns or grows
 on hover. At size 1 the device's longer side equals the square's side; bigger sizes grow upward and stop at the

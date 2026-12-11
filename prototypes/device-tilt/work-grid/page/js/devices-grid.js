@@ -202,15 +202,22 @@ function makeDevice(card, kind) {
   });
 
   if (canHover && !still) {
-    card.addEventListener('pointerenter', () => { d.hover = 1; d.leaving = false; kick(d); });
+    // On hover (his call, 11 Dec): by default the device does not follow the pointer; it turns to a set pose
+    // (Turn sideways) and grows, then drifts back when the pointer leaves. Follows the pointer is still an option.
+    card.addEventListener('pointerenter', () => {
+      d.hover = 1; d.leaving = false;
+      if (S.hoverMode === 'pose') { d.tx = 1; d.ty = 0; }
+      kick(d);
+    });
     card.addEventListener('pointermove', (e) => {
+      if (S.hoverMode === 'pose') return;
       const r = media.getBoundingClientRect();
       d.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       d.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
       kick(d);
     });
     card.addEventListener('pointerleave', () => {
-      d.hover = 0; if (S.leave === 'back') { d.tx = 0; d.ty = 0; d.leaving = true; } kick(d);
+      d.hover = 0; if (S.leave === 'back' || S.hoverMode === 'pose') { d.tx = 0; d.ty = 0; d.leaving = true; } kick(d);
     });
   }
   // drag the device to twist its resting pose; Shift leans it. A drag never opens the card's link.
@@ -245,16 +252,31 @@ function makeDevice(card, kind) {
 // welcome screen on the phone. A picture is drawn the way the model's own is (no flip, sRGB), and the tuner has
 // already cropped it to the screen's shape, so nothing stretches.
 const uploads = {}, welcome = { tex: null, wait: null };
-async function texFrom(blob) {
+// The phone's Dynamic Island: the model has only the sensor ring and the camera lens over the screen, so on a light
+// or coloured picture they showed as an outline and a dot (his catch, 11 Dec). Like the real phone, the picture
+// gets a black pill behind them: placed from the lens position on the screen (u 0.609, v 0.039) and the ring's span
+// as drawn, in screen UV (0 at the top left).
+const ISLAND = { u0: 0.338, u1: 0.662, v0: 0.015, v1: 0.063 };
+async function texFrom(blob, kind) {
   const bmp = await createImageBitmap(blob, { imageOrientation: 'none', premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
-  const t = new THREE.Texture(bmp); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
+  let src = bmp;
+  if (kind === 'phone') {
+    const cv = document.createElement('canvas'); cv.width = bmp.width; cv.height = bmp.height;
+    const g = cv.getContext('2d'), W = cv.width, H = cv.height;
+    g.drawImage(bmp, 0, 0);
+    const x = ISLAND.u0 * W, y = ISLAND.v0 * H, w = (ISLAND.u1 - ISLAND.u0) * W, h = (ISLAND.v1 - ISLAND.v0) * H;
+    g.fillStyle = '#000'; g.beginPath(); g.roundRect(x, y, w, h, h / 2); g.fill();
+    src = cv;
+  }
+  const t = src === bmp ? new THREE.Texture(bmp) : new THREE.CanvasTexture(src);
+  t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
 }
 async function showScreen(d) {
   if (!d.ready) return;
   let tex = d.modelScreen;
   if (uploads[d.kind]) tex = uploads[d.kind];
   else if (d.kind === 'phone') {
-    welcome.wait ||= fetch(WELCOME).then((r) => r.blob()).then(texFrom).then((t) => (welcome.tex = t)).catch(() => null);
+    welcome.wait ||= fetch(WELCOME).then((r) => r.blob()).then((b) => texFrom(b, 'phone')).then((t) => (welcome.tex = t)).catch(() => null);
     tex = (await welcome.wait) || d.modelScreen;
     if (uploads[d.kind]) tex = uploads[d.kind];
   }
@@ -322,7 +344,7 @@ addEventListener('message', async (e) => {
   const { kind, blob } = e.data;
   if (!['laptop', 'phone'].includes(kind)) return;
   const old = uploads[kind];
-  uploads[kind] = blob ? await texFrom(blob) : null;
+  uploads[kind] = blob ? await texFrom(blob, kind) : null;
   for (const d of devices) if (d.kind === kind) await showScreen(d);
   old?.dispose();
 });

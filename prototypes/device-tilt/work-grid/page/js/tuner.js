@@ -43,12 +43,13 @@
       R('phoneLean', 'Phone lean', -60, 60, 1, '°'),
     ] },
     { title: 'Hover', rows: [
-      R('side', 'Turn sideways', 0, 45, 1, '°', 'How far it turns toward the pointer'),
-      R('updown', 'Turn up and down', 0, 30, 1, '°'),
+      O('hoverMode', 'On hover', [['pose', 'Turns and grows'], ['follow', 'Follows the pointer']]),
+      R('side', 'Turn sideways', -45, 45, 1, '°', 'How far it turns when the card is hovered'),
+      { ...R('updown', 'Turn up and down', 0, 30, 1, '°'), when: (v) => v.hoverMode === 'follow', off: 'Only used when it follows the pointer' },
       R('follow', 'Follow speed', 0.02, 0.3, 3, '', 'Lower trails behind the pointer longer'),
       R('lift', 'Grow on hover', 1, 1.15, 3, '×'),
-      O('leave', 'When the pointer leaves', [['back', 'Drifts back'], ['stay', 'Stays put']]),
-      { ...R('back', 'Drift back speed', 0.005, 0.1, 3, '', 'Lower drifts back more slowly'), when: (v) => v.leave === 'back', off: 'Only used when it drifts back' },
+      { ...O('leave', 'When the pointer leaves', [['back', 'Drifts back'], ['stay', 'Stays put']]), when: (v) => v.hoverMode === 'follow' },
+      { ...R('back', 'Drift back speed', 0.005, 0.1, 3, '', 'Lower drifts back more slowly'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
     ] },
     { title: 'Light and camera', rows: [
       R('camHeight', 'Camera height', 0, 35, 1, '°', 'How far above the device we look from'),
@@ -113,7 +114,7 @@
     if (V[key] === value) return;
     V[key] = value;
     rows.get(key)?.show(from);
-    if (key === 'leave') rows.get('back')?.show();
+    if (key === 'leave' || key === 'hoverMode') for (const k of ['back', 'updown', 'leave']) rows.get(k)?.show();
     if (key === 'theme') syncTop();
     send({ [key]: value }); save();
   }
@@ -257,7 +258,7 @@
       <div class="seg" role="group" aria-label="${c.label}">${c.options.map(([v, t]) => `<button type="button" data-v="${v}">${t}</button>`).join('')}</div>`;
     const bs = [...el.querySelectorAll('button')];
     bs.forEach((b) => b.addEventListener('click', () => set(c.key, b.dataset.v)));
-    rows.set(c.key, { c, show: () => bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === V[c.key]))) });
+    rows.set(c.key, { c, show: () => { bs.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === V[c.key]))); if (c.when) el.classList.toggle('off', !c.when(V)); } });
     return el;
   }
 

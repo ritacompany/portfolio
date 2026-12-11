@@ -504,6 +504,80 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       }
       console.log('preview width', fw);
     }
+    if (mode === 'hoverpose') {
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = () => p.frame({ url: /grid\.html/ }), fb = await p.locator('#frame').boundingBox();
+      const state = () => fr().evaluate(() => window.__wg3d.devices.map((d) => ({ kind: d.kind, q: d.pivot.quaternion.toArray().map((v) => +v.toFixed(4)), s: +d.pivot.scale.x.toFixed(4) })));
+      const card = (name) => fr().evaluate((n) => { const r = document.querySelector(`[data-card=${n}]`).getBoundingClientRect(); return { l: r.left, r: r.right, t: r.top, b: r.bottom }; }, name);
+      const rest = await state();
+      ok(await p.evaluate(() => window.__tuner.V.hoverMode) === 'pose', 'hover does not start as Turns and grows');
+      const c = await card('framework');
+      await p.mouse.move(fb.x + c.l + 40, fb.y + c.t + 120, { steps: 3 }); await p.waitForTimeout(2500);
+      const left = await state();
+      await p.mouse.move(fb.x + c.r - 40, fb.y + c.b - 80, { steps: 6 }); await p.waitForTimeout(2500);
+      const right = await state();
+      const lap = (x) => x.find((d) => d.kind === 'laptop');
+      const dq = (a, b) => Math.max(...a.q.map((v, i) => Math.abs(v - b.q[i])));
+      ok(dq(lap(left), lap(right)) < 0.002, `laptop followed the pointer: ${lap(left).q} vs ${lap(right).q}`);
+      ok(dq(lap(left), lap(rest)) > 0.05, 'laptop did not turn on hover');
+      ok(Math.abs(lap(left).s - 1.135) < 0.01, 'laptop did not grow to 1.135: ' + lap(left).s);
+      // the turn on hover is Turn sideways about the upright axis on top of the rest pose: angle between rest and hover
+      const ang = await fr().evaluate(([a, b]) => { const qa = new (window.__wg3d.devices[0].pivot.quaternion.constructor)(...a), qb = new qa.constructor(...b); return qa.angleTo(qb) * 180 / Math.PI; }, [lap(rest).q, lap(left).q]);
+      ok(Math.abs(ang - 19.6) < 0.6, 'hover turn ' + ang.toFixed(2) + ' against Turn sideways 19.6');
+      await p.mouse.move(fb.x + 5, fb.y + 20, { steps: 2 }); await p.waitForTimeout(4000);
+      const back = await state();
+      ok(dq(lap(back), lap(rest)) < 0.01 && Math.abs(lap(back).s - 1) < 0.01, 'laptop did not drift back');
+      // the option: follows the pointer
+      await p.locator('.seg [data-v="follow"]').click(); await p.waitForTimeout(300);
+      await p.mouse.move(fb.x + c.l + 40, fb.y + c.t + 120, { steps: 3 }); await p.waitForTimeout(2000);
+      const f1 = await state();
+      await p.mouse.move(fb.x + c.r - 40, fb.y + c.b - 80, { steps: 6 }); await p.waitForTimeout(2000);
+      const f2 = await state();
+      ok(dq(lap(f1), lap(f2)) > 0.05, 'Follows the pointer no longer follows');
+      console.log(`pose mode: same pose left and right (${dq(lap(left), lap(right)).toFixed(4)}), turn ${ang.toFixed(2)} deg, scale ${lap(left).s}; drift back ${dq(lap(back), lap(rest)).toFixed(4)}; follow mode moves ${dq(lap(f1), lap(f2)).toFixed(3)}`);
+    }
+    if (mode === 'pill') {
+      const p = await open(1440, 900); await p.waitForTimeout(2500);
+      const fr = () => p.frame({ url: /grid\.html/ }), fb = await p.locator('#frame').boundingBox();
+      const c = await fr().evaluate(() => { const m = document.querySelector('[data-card=framework] .wg-card__media').getBoundingClientRect(); return { x: m.left + m.width / 2, y: m.top + m.height / 2 }; });
+      await p.mouse.move(fb.x + c.x, fb.y + c.y, { steps: 5 }); await p.waitForTimeout(1500);
+      const r = await fr().evaluate(() => { const cur = document.querySelector('.site-cursor'), sh = cur && cur.querySelector('.site-cursor__shape');
+        return cur && { state: cur.dataset.state, shadow: getComputedStyle(sh).boxShadow, label: getComputedStyle(cur.querySelector('.site-cursor__label')).color, text: cur.textContent.trim() }; });
+      ok(r && r.state === 'pill', 'no pill over the card: ' + JSON.stringify(r));
+      ok(r && /rgb\(255, 255, 255\) 0px 0px 0px 100px inset/.test(r.shadow), 'pill not filled white: ' + (r && r.shadow));
+      ok(r && /rgb\(4, 4, 5\) 0px 0px 0px 3px inset|rgb\(\d+, \d+, \d+\) 0px 0px 0px 3px inset/.test(r.shadow), 'pill lost its outline');
+      const lum = (c) => (c.match(/\d+/g) || []).slice(0, 3).map(Number).reduce((a, b) => a + b, 0) / 3;
+      ok(r && lum(r.label) < 60, 'pill label not dark: ' + (r && r.label));
+      // and in the pixels: inside the pill's outline the ground is white (the label aside) even over the laptop
+      const pr = await fr().evaluate(() => { const b = document.querySelector('.site-cursor__shape').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
+      const shot = await p.screenshot({ clip: { x: fb.x + pr.x + 8, y: fb.y + pr.y + 6, width: pr.w - 16, height: pr.h - 12 } });
+      await p.screenshot({ path: path.join(require('os').tmpdir(), 'wg3d-pill.png'), clip: { x: fb.x + pr.x - 30, y: fb.y + pr.y - 30, width: pr.w + 60, height: pr.h + 60 } });
+      const px = await (await b.newPage()).evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d'); g.drawImage(im, 0, 0);
+        const d = g.getImageData(0, 0, im.width, im.height).data; let white = 0, n = 0; for (let i = 0; i < d.length; i += 4) { n++; if (d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240) white++; } return [white / n]; }, shot.toString('base64'));
+      ok(px[0] > 0.6, 'pill inside is only ' + (px[0] * 100).toFixed(0) + '% white');
+      console.log(JSON.stringify(r), 'white inside', (px[0] * 100).toFixed(0) + '%');
+    }
+    if (mode === 'island') {
+      // the island area of the phone's screen picture, as it is drawn: black on the welcome screen and on a white upload
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = () => p.frame({ url: /grid\.html/ });
+      const sample = () => fr().evaluate(() => {
+        const d = window.__wg3d.devices.find((x) => x.kind === 'phone'), img = d.screens[0].map.image;
+        const cv = document.createElement('canvas'); cv.width = img.width; cv.height = img.height; const g = cv.getContext('2d'); g.drawImage(img, 0, 0);
+        const at = (u, v) => [...g.getImageData(Math.round(u * img.width), Math.round(v * img.height), 1, 1).data].slice(0, 3);
+        // the island's middle, its ends by the ring and the lens, and a point just outside it
+        return { mid: at(0.5, 0.039), left: at(0.35, 0.039), lens: at(0.609, 0.039), outside: at(0.5, 0.09), is: d.screenIs };
+      });
+      const dark = (c) => Math.max(...c) < 12;
+      const w = await sample();
+      ok(w.is === 'welcome' && dark(w.mid) && dark(w.left) && dark(w.lens) && !dark(w.outside), 'welcome island ' + JSON.stringify(w));
+      const white = await (await b.newPage()).evaluate(() => { const c = document.createElement('canvas'); c.width = 600; c.height = 1300; const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, 600, 1300); return c.toDataURL('image/png').split(',')[1]; });
+      await p.locator('input[type=file][aria-label="Phone screen picture"]').setInputFiles({ name: 'white.png', mimeType: 'image/png', buffer: Buffer.from(white, 'base64') });
+      await p.waitForTimeout(1500);
+      const u = await sample();
+      ok(u.is === 'upload' && dark(u.mid) && dark(u.left) && dark(u.lens) && Math.min(...u.outside) > 240, 'upload island ' + JSON.stringify(u));
+      console.log('welcome', JSON.stringify(w), '| white upload', JSON.stringify(u));
+    }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';
       let out = '';

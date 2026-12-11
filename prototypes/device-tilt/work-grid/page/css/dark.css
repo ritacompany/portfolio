@@ -33,7 +33,9 @@ body:has(.wg-dark) { background: var(--neutral-900); }
 
 /* The cursor chip is drawn in Neutral/100 for dark pages; over a light card it would vanish, so while a card
    is hovered it takes the dark outline and its press fill turns dark. */
-body:has(.wg-dark .wg-card:hover) .site-cursor[data-state="pill"] .site-cursor__shape {
-  box-shadow: inset 0 0 0 3px var(--neutral-900), var(--cur-drop); color: var(--neutral-900);
+/* The pill is filled white (his ask, 11 Dec), so whatever sits under it on the card, the laptop or the phone, the
+   label reads on a white ground. */
+body:has(.wg-dark .wg-card:is(:hover, .is-hover)) .site-cursor[data-state="pill"] .site-cursor__shape {
+  box-shadow: inset 0 0 0 3px var(--neutral-900), inset 0 0 0 100px var(--neutral-000), var(--cur-drop); color: var(--neutral-900);
 }
-body:has(.wg-dark .wg-card:hover) .site-cursor__ink { background: var(--neutral-900); color: var(--neutral-050); }
+body:has(.wg-dark .wg-card:is(:hover, .is-hover)) .site-cursor__ink { background: var(--neutral-900); color: var(--neutral-050); }
