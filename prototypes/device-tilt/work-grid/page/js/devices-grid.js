@@ -7,7 +7,7 @@ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 
 const MODELS = { laptop: '/_blob/3b53e39ed7b3e15d4e35937ac5e1c08e', phone: '/_blob/a9be4326d7c3b2379477944d92d8cfe5' };
 const local = location.hostname === 'localhost';
-const { DEFAULTS, KEY } = globalThis.WG3D;
+const { DEFAULTS, KEY, MODEL_CASE } = globalThis.WG3D;
 // the Haven phone's own screen: the welcome screen (his ask, 11 Dec), drawn from screens/haven-welcome.html
 const WELCOME = 'assets/screens/haven-welcome.webp';
 const TO = location.origin === 'null' ? '*' : location.origin;
@@ -309,8 +309,8 @@ function apply() {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
     for (const m of d.screens) m.color.setScalar(S.screen);
     for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; }
-    // case colour: the picked colour over the model's own (its default), per part, so at the default nothing changes
-    const pick = new THREE.Color(d.kind === 'laptop' ? S.lapCase : S.phoneCase), ref = new THREE.Color(DEFAULTS[d.kind === 'laptop' ? 'lapCase' : 'phoneCase']);
+    // case colour: the picked colour over the model's own, per part, so the model's own colour leaves it as modelled
+    const pick = new THREE.Color(d.kind === 'laptop' ? S.lapCase : S.phoneCase), ref = new THREE.Color(MODEL_CASE[d.kind]);
     for (const m of d.cases) {
       const b = m.userData.base, k = (p, r) => (r > 1e-4 ? p / r : 1);
       m.color.setRGB(Math.min(1, b.r * k(pick.r, ref.r)), Math.min(1, b.g * k(pick.g, ref.g)), Math.min(1, b.b * k(pick.b, ref.b)));

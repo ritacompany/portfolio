@@ -62,3 +62,7 @@ Panel, later the same day (his call): no top bar. The panel has a Laptop tab and
 height, resting pose, case and screen), a Shared tab (size of both, grey square, spacing, hover, light and camera,
 and a closed Preview group with the Light or Dark version and the preview width) and Notes. Saved and Send back sit
 at the foot of the panel.
+
+His second Send back (11 Dec) is now the starting values, case colours included; the case colour is measured
+against each model's own colour (MODEL_CASE in `js/defaults.js`). The welcome screen dropped its Get started button
+and the wordmark grew to most of the screen's width (his call). A screen picture he uploads lives in his browser only.

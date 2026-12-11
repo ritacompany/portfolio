@@ -196,7 +196,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
         const ctx = await b.newContext({ viewport: { width: view, height: 1000 } });
         const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
         await p.goto(base + 'grid.html', { waitUntil: 'networkidle' });
-        await p.evaluate(([t]) => window.postMessage({ type: 'wg3d:set', values: { theme: t, square: 'off' } }, location.origin), [theme]);
+        await p.evaluate(([t]) => window.postMessage({ type: 'wg3d:set', values: { theme: t, square: 'off', lapY: 0, phoneY: 0, sit: 0 } }, location.origin), [theme]);
         await p.waitForTimeout(3500);
         const geo = await p.evaluate(() => [...document.querySelectorAll('.wg-card')].filter((c) => c.dataset.card !== 'design-system').map((c) => {
           const ph = c.querySelector('.wg-card__ph').getBoundingClientRect(), m = c.querySelector('.wg-card__media').getBoundingClientRect();
@@ -226,8 +226,9 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       for (const w of [390, 1000, 1440]) { const p = await open(w, 900); await p.waitForTimeout(2500); }
     }
     if (mode === 'spacing') {
-      // in the real tuner: move the square, centre the devices in it, and read the live gaps line
+      // in the real tuner: move the square, centre the devices in it, and read the live gaps line (own heights at 0)
       const p = await open(1440, 900);
+      await p.evaluate(() => { window.__tuner.set('lapY', 0); window.__tuner.set('phoneY', 0); });
       await p.waitForTimeout(3000);
       const fr = () => p.frame({ url: /grid\.html/ });
       const geo = () => fr().evaluate(() => window.__wg3d.devices.map((d) => {
@@ -333,6 +334,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // the laptop lid from closed to lying flat: the slider reaches the hinge, the lid turns about the hinge line
       // (closed sits on the keyboard deck, 180 lies level with the base), and the drawn bottom stays on the square
       const p = await open(1440, 900);
+      await p.evaluate(() => { window.__tuner.set('lapY', 0); window.__tuner.set('sit', 0); });
       await p.waitForTimeout(3000);
       const fr = () => p.frame({ url: /grid\.html/ });
       for (const a of [0, 45, 90, 135, 180]) {
@@ -363,14 +365,16 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     }));
     if (mode === 'defaults') {
       // his Send back of 11 Dec, typed here from his message, not read from defaults.js
-      const HIS = { theme: 'dark', size: 1.1, lapSize: 1.15, phoneSize: 0.91, sqSize: 1.16, sqY: 23, sit: 16, lapOpen: 90, lapTurn: -32.7, lapTip: 14.7,
-        lapLean: 1.6, phoneTip: -4.9, side: 19.6, follow: 0.23, lift: 1.135, back: 0.057, camHeight: 15.5, shine: 0.25, light: 1.04 };
+      // his second Send back of 11 Dec, typed here from his message, not read from defaults.js
+      const HIS = { theme: 'dark', lapSize: 1.07, lapY: 27, lapOpen: 103.2, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapCase: '#39363a',
+        phoneSize: 0.86, phoneY: 21, phoneTurn: -28.2, phoneTip: -17, phoneLean: -10.6, phoneCase: '#5d4fc4', size: 1.1, sqSize: 1.16, sqY: 23, sit: 16,
+        side: 9.4, updown: 15, follow: 0.219, lift: 1.135, back: 0.056, camHeight: 17.7, shine: 0.32, light: 0.9 };
       const p = await open(1440, 900); await p.waitForTimeout(1500);
       const V = await p.evaluate(() => ({ ...window.__tuner.V }));
       const S = await p.frame({ url: /grid\.html/ }).evaluate(() => ({ ...window.__wg3d.S }));
       for (const [k, v] of Object.entries(HIS)) { ok(V[k] === v, `tuner ${k} is ${V[k]}, his value ${v}`); ok(S[k] === v, `preview ${k} is ${S[k]}, his value ${v}`); }
       const pose = await p.frame({ url: /grid\.html/ }).evaluate(() => window.__wg3d.devices.find((d) => d.kind === 'laptop').hinge.rotation.x * 180 / Math.PI);
-      ok(Math.abs(pose - (110.4 - 90)) < 0.01, 'lid not at 90 in the preview: hinge ' + pose);
+      ok(Math.abs(pose - (110.4 - 103.2)) < 0.01, 'lid not at 103.2 in the preview: hinge ' + pose);
       await p.click('#sendBtn'); await p.waitForTimeout(200);
       const sent = await p.evaluate(() => document.querySelector('#sendDialog pre')?.textContent || '');
       ok(/Version: Dark/.test(sent) && /Nothing moved/.test(sent), 'Send back on a fresh tuner: ' + sent);
@@ -380,15 +384,15 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const p = await open(1440, 900); await p.waitForTimeout(3000);
       const fr = () => p.frame({ url: /grid\.html/ }), get = async () => Object.fromEntries((await drawn(fr())).map((d) => [d.kind, d]));
       const g0 = await get();
-      await p.evaluate(() => window.__tuner.set('lapY', 30)); await p.waitForTimeout(700);
+      await p.evaluate(() => window.__tuner.set('lapY', window.__tuner.V.lapY + 30)); await p.waitForTimeout(700);
       const g1 = await get();
       ok(Math.abs(g0.laptop.bottom - g1.laptop.bottom - 30) <= 1.5, `laptop 30 px: bottom ${g0.laptop.bottom.toFixed(1)} to ${g1.laptop.bottom.toFixed(1)}`);
       ok(Math.abs(g1.phone.bottom - g0.phone.bottom) <= 0.5 && Math.abs(g1.phone.top - g0.phone.top) <= 0.5, `phone moved with the laptop: ${g0.phone.bottom.toFixed(1)} to ${g1.phone.bottom.toFixed(1)}`);
-      await p.evaluate(() => { window.__tuner.set('lapY', 0); window.__tuner.set('phoneY', 30); }); await p.waitForTimeout(700);
+      await p.evaluate(() => { const D = globalThis.WG3D.DEFAULTS; window.__tuner.set('lapY', D.lapY); window.__tuner.set('phoneY', D.phoneY + 30); }); await p.waitForTimeout(700);
       const g2 = await get();
       ok(Math.abs(g0.phone.bottom - g2.phone.bottom - 30) <= 1.5, `phone 30 px: bottom ${g0.phone.bottom.toFixed(1)} to ${g2.phone.bottom.toFixed(1)}`);
       ok(Math.abs(g2.laptop.bottom - g0.laptop.bottom) <= 0.5, `laptop did not come back or moved with the phone: ${g0.laptop.bottom.toFixed(1)} to ${g2.laptop.bottom.toFixed(1)}`);
-      await p.evaluate(() => window.__tuner.set('phoneY', -20)); await p.waitForTimeout(700);
+      await p.evaluate(() => window.__tuner.set('phoneY', globalThis.WG3D.DEFAULTS.phoneY - 20)); await p.waitForTimeout(700);
       const g3 = await get();
       ok(Math.abs(g3.phone.bottom - g0.phone.bottom - 20) <= 1.5, `phone -20 px: bottom ${g0.phone.bottom.toFixed(1)} to ${g3.phone.bottom.toFixed(1)}`);
       const labels = await p.evaluate(() => [...document.querySelectorAll('#paneLaptop [role=slider], #panePhone [role=slider]')].map((e) => e.closest('[role=tabpanel]').id + ':' + e.getAttribute('aria-label')));
@@ -418,7 +422,11 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       ok(lap.is === 'model' && lap.img && lap.img[0] === 3024, 'laptop lost the Mondai screen: ' + JSON.stringify(lap));
       // the picture itself: wordmark, line and button, from the source page
       const src = fs.readFileSync(path.join(__dirname, 'screens/haven-welcome.html'), 'utf8');
-      ok(/haven-wordmark\.svg/.test(src) && /You belong here\./.test(src) && /Get started/.test(src), 'welcome source lacks the wordmark, line or button');
+      // the picture itself (his call, later on 11 Dec): the wordmark large, the line under it, no Get started button
+      const wm = +(src.match(/\.mid img\{width:(\d+)px/) || [])[1], sw = +(src.match(/\.s\{[^}]*width:(\d+)px/) || [])[1];
+      ok(/haven-wordmark\.svg/.test(src) && /You belong here\./.test(src), 'welcome source lacks the wordmark or the line');
+      ok(!/Get started|class="go"/.test(src), 'the Get started button is still on the welcome screen');
+      ok(wm / sw >= 0.6, `wordmark only ${wm} of ${sw} px wide`);
       console.log('phone centre', ph.rgb, ph.img, '| laptop', lap.is, lap.img);
     }
     if (mode === 'cases') {
@@ -431,8 +439,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const m0 = await mats();
       ok(m0.laptop.filter((m) => m.isCase).length >= 5 && m0.phone.filter((m) => m.isCase).length === 3, 'case parts not found');
       // at the start nothing changed from the model (the case parts hold their model colour)
-      const base = await fr().evaluate(() => window.__wg3d.devices.flatMap((d) => d.cases.map((m) => m.color.getHexString() === m.userData.base.getHexString())));
-      ok(base.every(Boolean), 'starting colour changed the model');
+      const startHex = await fr().evaluate(() => window.__wg3d.devices.map((d) => [d.kind, d.cases.find((m) => m.name === 'Aluminum' || d.kind === 'laptop').color.getHexString()]));
+      ok(JSON.stringify(startHex) === JSON.stringify([['laptop', '39363a'], ['phone', '5d4fc4']]), 'starting case colours are not his: ' + JSON.stringify(startHex));
       // pick a colour in the real swatch input
       await p.locator('#panePhone input[aria-label="Case colour"]').evaluate((e) => { e.value = '#7a3cff'; e.dispatchEvent(new Event('input', { bubbles: true })); });
       await p.locator('#paneLaptop input[aria-label="Case hex"]').fill('#a0522d');
@@ -454,7 +462,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       ok(kept[0] === '#7a3cff' && kept[1] === '#a0522d' && m2.phone.find((m) => m.name === 'Aluminum').hex === '7a3cff', 'colours lost on reload ' + kept);
       await p.locator('#panePhone .cf .reset').click(); await p.waitForTimeout(400);
       const m3 = await mats();
-      ok(m3.phone.find((m) => m.name === 'Aluminum').hex === m0.phone.find((m) => m.name === 'Aluminum').hex, 'reset did not bring the model colour back');
+      ok(m3.phone.find((m) => m.name === 'Aluminum').hex === m0.phone.find((m) => m.name === 'Aluminum').hex, 'reset did not bring the starting colour back');
       console.log(`laptop case parts ${m0.laptop.filter((m) => m.isCase).length}, phone ${m0.phone.filter((m) => m.isCase).map((m) => m.name).join('/')}; picked 7a3cff and a0522d; kept on reload; reset ${m3.phone.find((m) => m.name === 'Aluminum').hex}`);
     }
     if (mode === 'uploads') {
@@ -538,7 +546,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       ok(Math.abs(lap(left).s - 1.135) < 0.01, 'laptop did not grow to 1.135: ' + lap(left).s);
       // the turn on hover is Turn sideways about the upright axis on top of the rest pose: angle between rest and hover
       const ang = await fr().evaluate(([a, b]) => { const qa = new (window.__wg3d.devices[0].pivot.quaternion.constructor)(...a), qb = new qa.constructor(...b); return qa.angleTo(qb) * 180 / Math.PI; }, [lap(rest).q, lap(left).q]);
-      ok(Math.abs(ang - 19.6) < 0.6, 'hover turn ' + ang.toFixed(2) + ' against Turn sideways 19.6');
+      const side = await p.evaluate(() => window.__tuner.V.side);
+      ok(Math.abs(ang - Math.abs(side)) < 0.6, 'hover turn ' + ang.toFixed(2) + ' against Turn sideways ' + side);
       await p.mouse.move(fb.x + 5, fb.y + 20, { steps: 2 }); await p.waitForTimeout(4000);
       const back = await state();
       ok(dq(lap(back), lap(rest)) < 0.01 && Math.abs(lap(back).s - 1) < 0.01, 'laptop did not drift back');

@@ -29,7 +29,7 @@
         R('lapLean', 'Lean', -60, 60, 1, '°'),
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
-        C('lapCase', 'Case', 'Starts as the model\'s space black'),
+        C('lapCase', 'Case', 'The model\'s own space black is #3e3b3f'),
         P('laptop', 'Screen', 'The Mondai screen'),
       ] },
     ] },
@@ -44,7 +44,7 @@
         R('phoneLean', 'Lean', -60, 60, 1, '°'),
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
-        C('phoneCase', 'Case', 'Starts as the model\'s own aluminium; the black bezel stays'),
+        C('phoneCase', 'Case', 'Tints the sides and back; the black bezel stays. The model\'s own aluminium is #cdcdcd'),
         P('phone', 'Screen', 'The Haven welcome screen'),
       ] },
     ] },
@@ -221,7 +221,7 @@
   const HEX = /^#[0-9a-f]{6}$/i;
   function colourRow(c) {
     const el = document.createElement('div'); el.className = 'ctl wide num';
-    el.innerHTML = `<label class="cf"><span class="nl">${c.label}</span><input type="color" aria-label="${c.label} colour"><input type="text" aria-label="${c.label} hex" maxlength="7" spellcheck="false" autocomplete="off"><button class="ib reset" type="button" aria-label="Reset ${c.label}" title="Back to the model's own colour">${resetIcon}</button></label>${c.hint ? `<p class="hint">${c.hint}</p>` : ''}`;
+    el.innerHTML = `<label class="cf"><span class="nl">${c.label}</span><input type="color" aria-label="${c.label} colour"><input type="text" aria-label="${c.label} hex" maxlength="7" spellcheck="false" autocomplete="off"><button class="ib reset" type="button" aria-label="Reset ${c.label}" title="Back to the starting colour">${resetIcon}</button></label>${c.hint ? `<p class="hint">${c.hint}</p>` : ''}`;
     const sw = el.querySelector('input[type=color]'), hex = el.querySelector('input[type=text]');
     const show = () => { sw.value = V[c.key]; if (document.activeElement !== hex) hex.value = V[c.key]; el.classList.toggle('changed', V[c.key].toLowerCase() !== DEFAULTS[c.key]); };
     sw.addEventListener('input', () => set(c.key, sw.value.toLowerCase()));

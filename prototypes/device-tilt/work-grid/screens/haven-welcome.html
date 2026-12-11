@@ -1,7 +1,7 @@
 <!doctype html>
 <!-- The Haven welcome screen for the phone in the work grid (his ask, 11 Dec): the purple screen with the Haven
      wordmark, rebuilt from the site's hero image (site/haven/assets/hero-media.webp) and wordmark
-     (site/haven/assets/haven-wordmark.svg). render.mjs draws it at 1320 x 2868, the phone screen's texture size. -->
+     (site/haven/assets/haven-wordmark.svg). Later the same day the button went and the wordmark grew (his call). render.cjs draws it at 1320 x 2868, the phone screen's texture size. -->
 <html><head><meta charset="utf-8"><style>
 @font-face{font-family:Satoshi;src:url(../page/assets/fonts/satoshi-500.woff2) format("woff2");font-weight:500}
 @font-face{font-family:Satoshi;src:url(../page/assets/fonts/satoshi-700.woff2) format("woff2");font-weight:700}
@@ -17,15 +17,13 @@ html,body{margin:0}
     linear-gradient(180deg, #7a2cfb 0%, #4f1df0 16%, #36199f 32%, #261475 46%, #0f0937 60%, #050214 76%, #000 92%, #01010a 100%)}
 .bar{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:0 30px 0 38px;font-weight:600;font-size:17px}
 .bar svg{display:block}
-.mid{position:absolute;left:0;right:0;top:368px;text-align:center}
-.mid img{width:152px;display:block;margin:0 auto}
-.mid p{margin:22px 0 0;font-size:18px;font-weight:500;letter-spacing:.01em;color:#d9d4f0}
-.go{position:absolute;left:62px;right:62px;top:604px;height:62px;border-radius:31px;background:#ecebf4;display:flex;align-items:center;justify-content:space-between;padding:0 6px 0 28px;color:#16151c;font-weight:700;font-size:17px;box-shadow:0 10px 40px rgba(130,60,255,.35)}
-.go i{width:50px;height:50px;border-radius:50%;background:#c037f6;display:grid;place-items:center}
+/* the wordmark carries the screen (his call, 11 Dec): wide and a little above the middle, no button */
+.mid{position:absolute;left:0;right:0;top:50%;transform:translateY(-62%);text-align:center}
+.mid img{width:300px;display:block;margin:0 auto}
+.mid p{margin:30px 0 0;font-size:24px;font-weight:500;letter-spacing:.01em;color:#d9d4f0}
 .home{position:absolute;bottom:9px;left:50%;width:140px;height:5px;margin-left:-70px;border-radius:3px;background:#E9E9F3;opacity:.9}
 </style></head><body><div class="s" id="s">
 <div class="bar"><span>9:41</span><svg width="74" height="13" viewBox="0 0 74 13" fill="#E9E9F3"><rect x="0" y="8" width="3" height="5" rx="1"/><rect x="5" y="6" width="3" height="7" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" y="0" width="3" height="13" rx="1"/><path d="M33 3.5a10 10 0 0 1 13 0l-1.6 1.7a7.6 7.6 0 0 0-9.8 0zM35.6 6.4a6.2 6.2 0 0 1 7.8 0l-1.6 1.7a3.8 3.8 0 0 0-4.6 0zM39.5 9.4l2 2.1-2 2-2-2z"/><rect x="50.5" y=".5" width="21" height="12" rx="3.5" fill="none" stroke="#E9E9F3" opacity=".5"/><rect x="52.5" y="2.5" width="17" height="8" rx="2"/><rect x="72.6" y="4.5" width="1.4" height="4" rx=".7" opacity=".5"/></svg></div>
 <div class="mid"><img src="haven-wordmark.svg" alt="Haven"><p>You belong here.</p></div>
-<div class="go"><span>Get started</span><i><svg width="26" height="26" viewBox="0 0 26 26" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="13" cy="13" r="10.5"/><path d="M8 13h10M14 9l4 4-4 4"/></svg></i></div>
 <div class="home"></div>
 </div></body></html>
