@@ -16,6 +16,19 @@ The 28 readable flat sites were not opened, per the plan.
 | https://www.flammini.design/ | candidate | Featured projects as panels in a live 3D carousel (Spline) that swings on scroll; each panel is a laptop render of the project. Shot: `flammini.png` | waiting |
 | https://www.verse.sh/ | candidate | Project grid where cells hold live three.js objects (skull, cube, wireframe grid) turning in place. Not a device or product. Shot: `verse.png` | waiting |
 
+### Read against his Wall of Portfolios pattern (12 Dec, relayed; his answers here still win)
+
+His one yes there, deanira.co, set the pattern: one object (a laptop, a boxed book) standing small and alone on the
+card's own plain ground. Not a device in a staged scene that fills the card, not video, not a reel. Rendered or live
+both fine. Against that:
+
+- coronel.design: likely no. The laptop and phone cards are staged scenes that fill the card, and all cards are
+  video. The earbuds card is the closest (one object alone on black) but it is still a video.
+- flammini.design: likely no. Each panel is a laptop in a staged scene filling the panel; the 3D is the carousel,
+  not the object.
+- verse.sh: closest in composition (one live object alone on the card's plain black ground) but the objects are a
+  skull and a cube, not a device or product. Turns on whether the object has to be a product.
+
 ## Near misses and rejects (flagged or unreadable sites, looked at)
 
 | Site | Check | What is there |
