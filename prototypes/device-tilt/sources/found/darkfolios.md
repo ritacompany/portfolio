@@ -16,6 +16,20 @@ found only because its page also loaded three.js for an unrelated effect.
 | https://www.mikkelkoster.com/ | Live three.js monitor showing the product UI, one per Selected work card (3 cards) | Swings from a close tilt to front-on with its stand as you scroll | `darkfolios-mikkelkoster.jpg` | waiting |
 | https://chriskalafatis.com/ | Rendered product shots: a standing phone, a coffee bag, a window AC unit (3 project cards) | Static images | `darkfolios-chriskalafatis.jpg` | waiting |
 
+
+## Against the pattern he picked
+
+Relayed from his Wall of Portfolios verdicts (only deanira.co was a yes): one object, such as a laptop or a boxed
+book, standing small and alone on the card's own plain ground. Not a device in a staged scene that fills the card,
+not video, not a reel. Rendered or live both fine. His own answers in this chat win over this reading.
+
+- mikkelkoster.com: likely no. The monitor fills the card, cropped close for most of the scroll; it only shows whole
+  with its stand at one point, and even then it nearly fills the frame.
+- chriskalafatis.com: likely no. The coffee bag and AC unit sit in staged scenes that fill the card. The phone card
+  is the closest: one phone on a dark ground, but it fills most of the card height.
+- The 7 near misses rechecked: none fits. None has an object standing alone on a card; they are image planes, shader
+  effects, decorations or 3D outside the work cards.
+
 ## Near misses
 
 - https://www.93grados.com/ : Agency site; a 3D thermometer in a content section, not a card
