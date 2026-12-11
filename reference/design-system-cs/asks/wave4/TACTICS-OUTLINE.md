@@ -1,4 +1,4 @@
-# Tactics walk: CS3, outline stage (wave 4 round 5)
+# Tactics walk: CS3, outline stage (wave 4 round 11)
 
 Reader: reference/design-system-cs/restart/AUDIENCE.md
 Asks: reference/design-system-cs/asks/ASKS.md; reference/design-system-cs/asks/STANDING-1DEC.md; reference/design-system-cs/asks/STANDING-CP1.md; reference/design-system-cs/asks/STANDING-LATER.md; reference/design-system-cs/asks/STANDING-4DEC.md; reference/design-system-cs/asks/ELEMENTS.md
@@ -244,161 +244,162 @@ Blind reader: A cs-t06, B cs-t17; chose cs-t06. A hiring manager deciding in a s
 ## Unit: section 2
 Level: section
 Section: 2
-Job: Tell the reader where Mondai stands in one plain line (features in short sprints, a small part time team, the year AI could build inside a design file, with room to do the work), then map four conditions to how the system answers each and the section that shows it, so the reader knows what is coming and why before any of his work appears. Ask ids carried: E3, E4, E6, E13, A14, C4, D6, D7, D14, F8, F11.
+Job: Tell the reader where Mondai stands in two plain sentences, then lay out four problems as cards, each with its answer and the sections that show it (the fourth a field already ahead, a July 2026 outside count marked ESTIMATE, answered half), so the reader knows what is coming before any of his work appears and each later section opens on a card already met. Ask ids carried: E3, E4, E6, E13, A14, C4, D6, D7, D14, F8, F11.
 
 ### Screen
-- cs-t01 The deep issue: NO The cards are conditions and not decisions forced by a question, so four syllogisms would each have one sane answer.
-- cs-t02 State the warrant: NO A warrant under every card would be the rationale recital, and the reasons sit in sections 3 to 6.
-- cs-t03 Qualify the scope, keep the commitment: NO The situation facts are stated flat as setting, and hedging them would read as a team that was too slow or unsure (C4).
+- cs-t01 The deep issue: NO The cards state conditions that stay true and not decisions that forced a question, so four syllogisms would each have one sane answer.
+- cs-t02 State the warrant: NO A warrant under each card would front load reasons that sections 3 to 8 carry and slide into the rationale recital.
+- cs-t03 Qualify the scope, keep the commitment: NO The two situation sentences are plain facts of setting, and hedging them would read as a team unsure of its own timing (C4).
 - cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is an account of what was known on the day, which is that timeline.
-- cs-t05 Name the standard of review: NO The cards ask the reader to grade nothing, so no standard of review is needed.
-- cs-t06 Answer first: LEVEL concept: Answer first opens the page in the hero, and this section follows with the map.
-- cs-t07 Greever's third question: NO Three audit questions under four cards would be a twelve part recital, and why it beats the alternative weighs options (E17).
-- cs-t08 Cite the record: NO The pointer on each card is navigation to a section, not a citation of a record; the evidence sits in sections 4, 6 and 7.
-- cs-t09 Date and author on every artifact: LEVEL line: A date and maker belong under the image of the four cards, walked as a caption.
-- cs-t10 Only evidence that tells the options apart: NO This section holds a situation and a map, not evidence to filter.
-- cs-t11 Precision with its derivation: NO The situation line holds no counts, and the figures print in sections 4, 6 and 7 with their starting points.
-- cs-t12 Before and after asserts a cause: NO There is no pair of states to set side by side.
-- cs-t13 Concrete wording is not proof: NO It corrects another tactic and gives the map nothing to do.
-- cs-t14 Clues before the reveal: NO Each card already states its answer beside its problem, so there is no reveal to hold back.
-- cs-t15 Order by cause, not by deliverable: FIT The four cards can be sorted by the condition each answers, with the section that shows it, so the page is ordered by cause and not by deliverable.
-- cs-t16 Put the decision in the stress position: LEVEL line: Where each card's point lands is a sentence rule set in copy.
-- cs-t17 The nut graf: NO The hero already carries the contract, and a second nut graf here would become the table of contents its own failure line names.
-- cs-t18 Chekhov's rifle: FIT The four cards are the constraints planted early, each naming the section where it pays off, with the moving field staying open to the end.
-- cs-t19 The howcatchem: LEVEL concept: Stating the outcome first is the page opening, weighed in the concept walk.
-- cs-t20 Complication, then resolution by your own hand: NO The cards name standing conditions that stay true after the answer (E13), so a complication resolved by his hand would turn them into faults fixed.
-- cs-t21 Name what it cost: NO No cost of a choice is in the record, and a cost on a card would borrow section 8.
-- cs-t22 The call you lost: NO No lost call exists, and one would be a verdict record (E17).
-- cs-t23 Scene at the hardest moment: NO A map has no hardest moment to dramatise.
+- cs-t05 Name the standard of review: NO The cards ask the reader to grade no call, so a standard of review would defend something nobody is attacking.
+- cs-t06 Answer first: LEVEL concept: The conclusion leads the page in the hero, and a second lead conclusion here would repeat it; each card carrying its own answer is the map, not a new opening.
+- cs-t07 Greever's third question: NO Three audit questions under four cards make a twelve part recital, and asking why it beats the alternative weighs options (E17).
+- cs-t08 Cite the record: LEVEL line: Whether the July 2026 count and the variable counts on card 4 carry a pointer to their record is decided figure by figure in copy.
+- cs-t09 Date and author on every artifact: LEVEL line: A date and maker belong in the caption under the image of the four cards, which is walked as its own line.
+- cs-t10 Only evidence that tells the options apart: NO The section holds a setting and a map, so there is no evidence set to filter against an alternative.
+- cs-t11 Precision with its derivation: LEVEL line: How the card 4 figures print with their month and their denominator is a number by number copy rule.
+- cs-t12 Before and after asserts a cause: NO Card 4 holds a from none of 235 to 425 of 431 pair, but it sits inside one sentence and the pair is shown in section 4.
+- cs-t13 Concrete wording is not proof: NO It corrects a belief about concrete wording and gives a section map no move to make.
+- cs-t14 Clues before the reveal: NO Each card states its answer beside its problem, so no reveal is held back for the reader to derive.
+- cs-t15 Order by cause, not by deliverable: FIT The four cards can be ordered by the problem each answers with the sections that show it, not by colour, type or components, so the page reads as causes with answers.
+- cs-t16 Put the decision in the stress position: LEVEL line: Where each card's point lands inside its sentence is a stress position rule set when copy is written.
+- cs-t17 The nut graf: NO The hero holds the contract with the reader, and a second nut graf here becomes the table of contents its own failure line warns of.
+- cs-t18 Chekhov's rifle: FIT Each card plants a problem and names the section where it pays off, and card 4 carries an open half that returns unresolved in section 8.
+- cs-t19 The howcatchem: LEVEL concept: Stating the outcome first is how the page opens, set in the concept walk and the hero and not by this map.
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: problems are standing conditions and never a fault being fixed; this entry's mechanic is a complication resolved by his own hand.
+- cs-t21 Name what it cost: NO No cost of a choice is in the record for a card to name, and one would borrow section 8's ground.
+- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic shows a call he lost, which is a verdict told as a trade.
+- cs-t23 Scene at the hardest moment: NO A map of four problems has no hardest moment, and a scene told over it would be invented.
 - cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed; this entry's mechanic shows a rejected option and refutes it.
-- cs-t25 Steal the thunder: NO The damaging facts are told in the hero and section 8, and repeating them in the map would spend the same disclosure twice.
-- cs-t26 Inoculate against the interview question: NO The cards are conditions and not objections, so inoculating against an interview question has nothing to attach to.
-- cs-t27 Put the agent in the sentence: LEVEL line: Who the sentence's subject is on each card is set in copy.
-- cs-t28 The limitations paragraph: NO The limits are section 8's, and a limit per card would repeat section 8 before any work is shown.
-- cs-t29 The wrong turn and the signal you missed: NO No mistake of his or missed signal is in the record, and a card built on one is the fault then fix shape.
-- cs-t30 Cut between decisions, never inside one: NO The map tells no decisions through time, so there is nothing to cut between.
-- cs-t31 Scene for minutes, summary for months: NO A map is neither a scene nor a summary of months.
-- cs-t32 Cut for the emotion: NO No moment of doubt is in the record for a card to hold.
-- cs-t33 One instance, flagged as typical: NO One condition standing for the rest would drop the three others the page needs (D6).
-- cs-t34 Fewer, stronger: FIT The four cards are four items judged as one package, and a middling card could lower the rest, so cutting to the strongest three is a real choice.
-- cs-t35 Two readers, two budgets: LEVEL concept: The skim and read paths are built across the page, and the card headings are on the skim path.
+- cs-t25 Steal the thunder: FIT Card 4 now says its open half in section 2 in his own frame, before section 8 shows the same gap, which is early disclosure of a fact that will come out.
+- cs-t26 Inoculate against the interview question: NO The cards are problems and not objections, and the one live objection near them (is this just tokens) is opened and answered in section 4.
+- cs-t27 Put the agent in the sentence: LEVEL line: Who is the subject of each card's sentences, him, the system or the harness, is set in copy.
+- cs-t28 The limitations paragraph: NO The limits are section 8's, and a limit on every card would repeat it before any work is shown; card 4's open half only points there.
+- cs-t29 The wrong turn and the signal you missed: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic is his own mistake and the signal he missed, which turns a card into fault then fix.
+- cs-t30 Cut between decisions, never inside one: NO The map tells no decisions through time, so there is no run of them to cut between.
+- cs-t31 Scene for minutes, summary for months: NO A map is neither a scene nor a summary of months, so the allocation rule has nothing to allocate.
+- cs-t32 Cut for the emotion: NO No moment of doubt is in the record for a card to hold, and manufactured stakes would show on a plain map.
+- cs-t33 One instance, flagged as typical: NO One problem standing for the rest would drop the three others the page maps (D6), so the section needs all four shown.
+- cs-t34 Fewer, stronger: FIT Four cards are judged as one package and a middling card could lower the strong ones, so cutting to the three best evidenced is a real choice now that card 4 is half held.
+- cs-t35 Two readers, two budgets: LEVEL concept: The skim and read paths are built across the whole page, with the card problems on the skim path; this section supplies one layer of it.
 - cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
-- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and offers this section no move.
-- cs-t38 The curse of knowledge: LEVEL line: Glossing harness, AI scalable and design file on the cards is decided word by word in copy.
-- cs-t39 Announce the count: FIT The section can announce that four conditions shape the page, so the reader budgets attention and sees when each is answered.
-- cs-t40 The inevitable decision: CHECK read in the anti pass below
-- cs-t41 The seductive artifact: CHECK read in the anti pass below
-- cs-t42 The truthiness screenshot: CHECK read in the anti pass below
-- cs-t43 The humblebrag: CHECK read in the anti pass below
-- cs-t44 Metric theatre: CHECK read in the anti pass below
-- cs-t45 Erudite vernacular: CHECK read in the anti pass below
-- cs-t46 The textbook process diagram: CHECK read in the anti pass below
-- cs-t47 The villain stakeholder: CHECK read in the anti pass below
-- cs-t48 The rationale recital: CHECK read in the anti pass below
-- cs-t49 The frankenbite: CHECK read in the anti pass below
-- re-t01 Name the unnamed feeling: NO No unnamed feeling is at issue in a situation line and a map.
-- re-t02 The specificity paradox: NO It builds recognition and the map is for orientation.
-- re-t03 The competence-adjacent admission: NO A competence admission fits the About page, not a map.
-- re-t03b The false-consensus trap: NO There is no confession on the cards to warn about.
-- re-t03c The false-uniqueness trap: NO The cards state conditions, not good traits.
-- re-t03d Trust their read, not yours: NO No personal vulnerability is disclosed in this section.
-- re-t04 The private ritual: NO A ritual has no place in the cards.
-- re-t05 The thing you assumed was just you: NO No private assumption of the reader is stated here.
-- re-t06 Rule of three, broken: NO A broken list of three would be a gag in a map of four conditions.
-- re-t07 Misdirection / the turn: RULE .claude/skills/about-page/SKILL.md: reversal sentences are on his rejected list and AUDIENCE.md applies it to CS3 copy; this entry's mechanic is a clause that turns the one before.
-- re-t08 Bathos, deliberate anticlimax: NO Deflating the cards would undercut the map.
+- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and gives this section no move.
+- cs-t38 The curse of knowledge: LEVEL line: Glossing harness, AI scalable, design file and direct connection on the cards is decided word by word in copy.
+- cs-t39 Announce the count: FIT The section can say that four problems shape the page, so the reader budgets attention and notices when each card is answered or left open.
+- cs-t40 The inevitable decision: CHECK read against the card answers in the anti pass below
+- cs-t41 The seductive artifact: CHECK read against the image of the four cards in the anti pass below
+- cs-t42 The truthiness screenshot: CHECK read against the image beside the card claims in the anti pass below
+- cs-t43 The humblebrag: CHECK read against the situation and card 1 in the anti pass below
+- cs-t44 Metric theatre: CHECK read against the card 4 counts in the anti pass below
+- cs-t45 Erudite vernacular: CHECK read against the card terms in the anti pass below
+- cs-t46 The textbook process diagram: CHECK read against the map image in the anti pass below
+- cs-t47 The villain stakeholder: CHECK read against card 4 and the situation in the anti pass below
+- cs-t48 The rationale recital: CHECK read against the four card answers in the anti pass below
+- cs-t49 The frankenbite: CHECK read against the dated counts on card 4 in the anti pass below
+- re-t01 Name the unnamed feeling: NO No unnamed feeling is at issue in a situation line and a map of problems.
+- re-t02 The specificity paradox: NO It builds recognition through a narrow personal detail, and the cards are for orientation and not recognition.
+- re-t03 The competence-adjacent admission: NO An admission about competence belongs to the About page and to section 8, not to an orienting map.
+- re-t03b The false-consensus trap: NO No confession of a common habit sits on the cards for the trap to apply to.
+- re-t03c The false-uniqueness trap: NO The cards state problems and answers, not good traits the reader would claim for himself.
+- re-t03d Trust their read, not yours: NO No personal vulnerability is disclosed in this section, so the dial has nothing to calibrate.
+- re-t04 The private ritual: NO A private ritual has no place in a map of problems.
+- re-t05 The thing you assumed was just you: NO No private assumption of the reader is stated here, and a flat confession would orient nobody.
+- re-t06 Rule of three, broken: NO A broken list of three would be a gag inside a map of four problems.
+- re-t07 Misdirection / the turn: RULE .claude/skills/about-page/SKILL.md: reversal sentences are on his rejected list; this entry's mechanic is a clause that turns the one before it.
+- re-t08 Bathos, deliberate anticlimax: NO Deflating the cards would undercut a map that exists to orient.
 - re-t09 Literalise the figurative: NO No dead metaphor sits in the cards to take literally.
-- re-t10 Interrupt your own sentence: NO An aside inside a card would break a one line point.
-- re-t11 Register clash: NO A register clash would make the card terms read as posturing.
-- re-t12 Metanoia, correct yourself in-line: NO Self correction on a card would read as indecision.
-- re-t13 Pratfall effect: NO No blunder follows competence in a map.
-- re-t14 The costly admission: NO The costly admissions are section 8's.
-- re-t15 Preempt the objection: NO The cards name conditions and not doubts, and a doubt invented per card would plant it.
+- re-t10 Interrupt your own sentence: NO An aside inside a card would break its one line point.
+- re-t11 Register clash: NO A register clash on the cards would make the terms read as posturing.
+- re-t12 Metanoia, correct yourself in-line: NO Correcting himself inside a card reads as indecision beside a plain map.
+- re-t13 Pratfall effect: NO No blunder follows an established competence in a map, so the order this move needs is absent.
+- re-t14 The costly admission: NO The costly admissions are section 8's, and card 4's open half only points there.
+- re-t15 Preempt the objection: NO The cards name problems and not the reader's doubts, and a doubt invented per card would plant it.
 - re-t16 Refuse a claim you could make: NO Refusing a claim would read as coy beside a plain situation line.
-- re-t17 Isolation effect: LEVEL concept: A single anomaly is a page level choice.
-- re-t18 Zeigarnik effect: NO Each card states its answer beside its problem, so no thread stays open for effect; the open threads are section 8's.
-- re-t19 Peak-end rule: LEVEL concept: The peak and the last line are shaped across the whole page.
-- re-t20 The portable phrase: NO A coinage on a card would compete with AI scalable.
-- re-t21 Break the container: NO Breaking the container is an About page move, and layout is for later.
-- re-t22 Reward the second look: NO Hiding the map behind an interaction would bury the orientation it exists to give.
-- re-t23 The overheard register: NO An overheard note would read staged in a map.
-- re-t30 Scene, not summary: NO A scene would delay a map that exists to orient the reader.
-- re-t31 The deliberate snapshot: NO Choosing four conditions from many is the cut cs-t34 tests with a failure line about range, so this adds no separate move.
-- re-t32 Constraint as form: NO A visible three part card form is layout, set later, and a rule shown for its own sake would be form for form.
+- re-t17 Isolation effect: LEVEL concept: A single anomaly that stands out is a page level choice and not one for a map.
+- re-t18 Zeigarnik effect: NO The open half on card 4 is a stated fact with a named section, not a thread left hanging for effect.
+- re-t19 Peak-end rule: LEVEL concept: The peak and the last line are shaped across the whole page and not inside the map.
+- re-t20 The portable phrase: NO A coinage on a card would compete with AI scalable and the harness, the two terms the page needs remembered.
+- re-t21 Break the container: NO Breaking the container is an About page move, and the cards must read as a case study section.
+- re-t22 Reward the second look: NO Hiding any card behind an interaction would bury the orientation the map exists to give.
+- re-t23 The overheard register: NO An overheard note would read as staged in a map the reader uses to navigate.
+- re-t30 Scene, not summary: NO A scene would delay a map whose job is orientation.
+- re-t31 The deliberate snapshot: NO Choosing four problems from many is the cut cs-t34 already tests, so this adds no separate move.
+- re-t32 Constraint as form: NO One card form repeated four times is layout set later, and a shown rule for its own sake would be form for form.
 - re-t33 The wrong document type: NO A what to expect map dressed as another genre would be a costume, and the page must read as a case study.
-- re-t34 Two lengths, both live: NO The situation line and the cards are already one short and one long layer with nothing to add.
+- re-t34 Two lengths, both live: NO The two sentence situation and the cards already give one short and one long layer, so the move adds nothing.
 - re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
-- re-t36 The self-interview: FIT Each card can be a question a hiring manager would ask, answered in his own words with the section that shows it, so the map reads as his page and not a table of contents.
-- re-t37 Show the artifact, skip the adjective: NO The image of four cards is a map, not an artifact that proves anything; artifacts sit in sections 3 to 7.
-- re-t38 The oddly precise number: LEVEL line: How a figure is printed is a copy decision, and this section holds almost none.
-- re-t39 Name the actual thing: LEVEL line: Using the real names (sprints, design file) is a wording choice made in copy.
-- re-t40 The one-line paragraph: LEVEL line: The situation line alone above the cards is a copy device.
+- re-t36 The self-interview: FIT Each card can be the question a hiring manager would ask, answered in his own words with the sections that show it, so the map reads in his voice.
+- re-t37 Show the artifact, skip the adjective: NO The image of four cards is a map and not an artifact that proves anything, and the artifacts sit in sections 3 to 7.
+- re-t38 The oddly precise number: LEVEL line: How a figure like 425 of 431 is printed is a copy decision made number by number.
+- re-t39 Name the actual thing: LEVEL line: Naming the real things (sprints, the design file, the harness) is a wording choice made in copy.
+- re-t40 The one-line paragraph: LEVEL line: The two situation sentences standing alone above the cards are a copy device set at the line.
 - re-t41 Vary sentence length hard: LEVEL line: Varying sentence length across four cards is a copy pass.
-- re-t42 It is a website, not a page: NO Responsive web tricks are layout, and layout is for later.
-- re-t43 The unexplained reference: NO The map must explain each condition, so an unexplained reference would leave the reader lost.
-- re-t44 Omit the expected thing: NO A loud absence of speed would draw the eye to it.
-- re-t45 Serious content, casual delivery: LEVEL line: Flat delivery is a register choice made in the sentences.
-- re-t46 Be useful, not impressive: NO A takeaway in the map would turn it into a lesson.
-- re-t24 Say the quiet part about the format: NO The section title already tells the reader what the page is, so a second line naming the format would be a second meta moment.
+- re-t42 It is a website, not a page: NO Responsive page tricks are layout, which is for later, and a map has no need of them.
+- re-t43 The unexplained reference: NO The map must explain each problem, and an unexplained reference would leave the cold reader lost.
+- re-t44 Omit the expected thing: NO A loud absence of speed would draw the eye to the thing C4 says must never read as slow.
+- re-t45 Serious content, casual delivery: LEVEL line: Flat delivery of a weighty fact like the 20 of 21 count is a register choice made in the sentences.
+- re-t46 Be useful, not impressive: NO A takeaway in the map would turn an orienting section into a lesson.
+- re-t24 Say the quiet part about the format: NO The section's own name already tells the reader what it is, so naming the format would be a second meta moment beyond the hero.
 
 ### Weigh
-- cs-t15 Order by cause, not by deliverable: Would sort the cards by the condition each answers and the section that shows it, so the page reads as answers to problems and not as an inventory of parts. Fails here if: it becomes one card per section (E13 says never) or a diary with no because or four problem then fix pairs.
-- cs-t18 Chekhov's rifle: Would make each card a constraint planted early with the section where it goes off, and keep the moving field open to the end. Fails here if: only the conditions that flatter what he did are planted, so the map reads as reverse engineered.
-- cs-t34 Fewer, stronger: Would test whether a middling fourth card lowers the three strong ones and cut to the strongest three. Fails here if: the cut drops the card that carries the open ending (the moving field), takes the count under the three problems asked for (D6) or settles placeholders he has not (F11).
-- cs-t39 Announce the count: Would say four conditions shape the page so the reader budgets attention and notices when each is answered. Fails here if: the count does not match the final set (F11 says the four are placeholders) or is inflated to look thorough.
-- re-t36 The self-interview: Would phrase each card as the question a hiring manager would ask, answered in his own words with the section that shows it. Fails here if: the questions are soft ones he wrote to flatter, or Q and A reads as a different format from the rest of the page.
+- cs-t15 Order by cause, not by deliverable: Would sort the cards by the problem each answers and point each to the sections that show it, so the reader sees why a part exists before the work and not an inventory of colour, type and components. Fails here if: it becomes one card per section (E13 says never) or a diary with no because, or four problem then fix pairs.
+- cs-t18 Chekhov's rifle: Would make each card a condition planted early with the section where it goes off, and keep card 4's open half returning in section 8 so the map pays off. Fails here if: only the conditions that flatter his work are planted so the map reads as reverse engineered, with no problem left unresolved.
+- cs-t25 Steal the thunder: Would let card 4 say its open half in section 2 in his own frame, before section 8 shows the gap, so the disclosure arrives as his and not as a find. Fails here if: the gap is one the reader would never have found, or it spends the disclosure the hero already made with its still being built line.
+- cs-t34 Fewer, stronger: Would test whether card 4, the least evidenced and answered only half, lowers the three stronger cards and cut the map to three. Fails here if: the cut drops the card that carries the open ending and his field ahead type (D7), or settles placeholders he has not (F11).
+- cs-t39 Announce the count: Would say four problems shape the page so the reader budgets attention and sees when each is answered or left open. Fails here if: the count does not match the final set of cards (F11 says the four are placeholders) or is inflated to look thorough.
+- re-t36 The self-interview: Would phrase each card as the question a hiring manager would ask, answered in his own words with the sections that show it, so the map reads in his voice. Fails here if: the questions are soft ones he wrote to flatter, or the question and answer form reads as a different format from the rest of the page.
 
 ### Pick
 Pick: cs-t15 Order by cause, not by deliverable
 Support: cs-t18 Chekhov's rifle
-Why it's here: The reader sees four conditions Mondai stands in, each with how the system answers it and the section that shows it, so every later part opens on a card they have already met. The cards run by what Mondai needs, not by colour, type or components.
-Reader: A cold hiring manager sees, before any work appears, what the page covers, why each part exists and where to look, so the rest reads as answers to problems and not as an inventory. It survives a skim because each card is a problem and a pointer. The stop signals are a basic explanation, if a card defines terms they know, and a structure he cannot follow, if the map reads as a menu of deliverables.
+Why it's here: The reader meets the four problems the page answers, each with how the system answers it and the sections that show it, before any work appears. Sections 3 to 8 open on a card already met, and card 4 names its open half now so section 8 pays it off.
+Reader: A cold hiring manager learns what the page covers and why each part exists before any work shows, so sections 3 to 8 read as answers and not as an inventory. It survives a skim because each card is a problem plus a pointer, and it reads senior because card 4 gives an outside count with its limit. A stop signal would hit if a card defines terms he knows (basic explanation), if the map reads as a menu of parts (structure he cannot follow) or if the card 4 wording reads as machine writing.
 Asks: E3, E4, E6, E13, A14, C4, D6, D7, D14, F8, F11
-Plain: Written plainly, the section would be a short situation paragraph and a list of what the page covers, which reads as a table of contents. The pick orders the cards by the condition each part answers, so the reader learns why a part exists and where it goes.
-Risk: The order turns into one card per section or a diary with no because, or four problem then fix pairs, which is the loop he refused. Guard: the cards map many to many (the one person's eye card to sections 5 and 6, the moving field to section 5 and the open ending), each card keeps its because and a condition still true afterward (E13), and the count follows the final set since the four are placeholders (F11).
-Runner up: re-t36 The self-interview. A question on each card would make the map read in his own voice, but the questions would be written by him for himself, which is the entry's soft question risk, and Q and A would read as a different format from the rest of the page; the pick fixes the map's order, which a question form does not.
-Blind reader: A cs-t15, B re-t36; chose cs-t15. Ordering by cause ties each condition to how the system answers it and the section that proves it.
+Plain: Written plainly, the section is a short situation paragraph and a list of what the page covers, which reads as a table of contents. Ordering by the problem each part answers tells the reader why a part exists and where to look, and the planted open half gives the ending something to pay off.
+Risk: The order turns into one card per section or a diary with no because, which is the problem then fix loop he refused, or the planted conditions flatter only what he did. Guard: the cards map many to many (card 3 to sections 5, 6 and 7, card 4 to sections 4 and 8), each keeps its because and stays true at the end of its part (E13), card 4 keeps its unresolved half, and the count follows the final set since the four are placeholders (F11).
+Runner up: re-t36 The self-interview. Cards as questions would put the map in his voice, but the questions would be written by him for himself, which is the entry's soft question risk, and card 2 is already a question about a reader that cannot ask; ordering by cause fixes the map's logic where a question form does not.
+Blind reader: A cs-t15, B re-t36; chose cs-t15. Ordering the four problems by cause gives a story the cold reader follows without rebuilding it.
 
 ## Unit: section 3
 Level: section
 Section: 3
-Job: Show the system as his own design, grown from a CTA button, a palette, four brand images and two typefaces into Mondai's look, in one spread of colour, type, grid and components with one rule in each caption and nothing yet about AI, so a cold reader sees a coherent design someone made before the page shows how it scales. Ask ids carried: E7, E10, E18, E19, D2, D18, F7, F9.
+Job: Open on problem 1, that Mondai needed a design system of its own and had only a kit to build it from, then show the system as his own design in one spread of colour, type, grid and components with one rule in each caption and a one clause reason behind it, so a cold reader sees a coherent design someone made before the page shows how it scales. Ask ids carried: E7, E10, E13, E18, E19, D2, D18, F7, F9.
 
 ### Screen
-- cs-t01 The deep issue: NO The question it would pose, whether one person's design can hold a product together, has one sane answer once the spread is seen, so it would be a description with a question mark.
-- cs-t02 State the warrant: LEVEL line: The warrant is the reason in each caption beside its rule; it is spent where a smart outsider would get the inference wrong, which is a caption decision walked as its own line.
-- cs-t03 Qualify the scope, keep the commitment: NO This section makes no claim with edges to narrow; it shows his design, and the scope of what the system does belongs to sections 7 and 8.
-- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is an account of what was known on the day a design choice was made.
-- cs-t05 Name the standard of review: NO No design choice is up for judgment in a spread of the finished look, so naming a standard of review would defend nothing.
-- cs-t06 Answer first: LEVEL concept: Leading with the conclusion is how the page opens in section 1; a spread of colour, type, grid and components has no conclusion to lead with.
-- cs-t07 Greever's third question: NO It audits decisions behind a page and this section shows a design, not decisions; its source passage is also unconfirmed.
-- cs-t08 Cite the record: LEVEL line: A pointer to the screen or library page each part comes from belongs in the caption, which is walked as its own line unit.
-- cs-t09 Date and author on every artifact: LEVEL line: A date and maker on the spread's caption turn the picture into a record, and the caption is its own line unit.
-- cs-t10 Only evidence that tells the options apart: NO It tests evidence against a rejected alternative, and this section presents a design with no alternative on the page; choosing what the spread shows is cs-t34's job.
-- cs-t11 Precision with its derivation: NO The section carries almost no counts to derive; the starting kit is a plain list, and the derived numbers belong to sections 4, 6 and 7.
-- cs-t12 Before and after asserts a cause: FIT The starting kit (a button, a palette, four brand images, two typefaces) beside the Mondai look is a pair the reader reads as his change.
+- cs-t01 The deep issue: FIT The goal of a system of Mondai's own, the complication of a kit of one button, a palette, four brand images and two typefaces, and the question that forced can open the section on problem 1.
+- cs-t02 State the warrant: FIT The thinking behind the spread is a warrant: parts made from Mondai's own brand carry that brand into every screen, so one set of parts and rules serves the team and the AI.
+- cs-t03 Qualify the scope, keep the commitment: NO This section shows a design and makes no claim with edges to narrow; the limits of what the system does belong to sections 7 and 8.
+- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic grades a choice by what was known on the day it was made.
+- cs-t05 Name the standard of review: NO No design choice is up for judgment in a spread of the finished look, so a standard of review would defend nothing.
+- cs-t06 Answer first: LEVEL concept: Leading with the conclusion is how the hero opens the page; a spread of the system has no conclusion of its own to lead with.
+- cs-t07 Greever's third question: NO It audits the decisions behind a page and this section shows a design, not decisions; its source passage is also unconfirmed.
+- cs-t08 Cite the record: LEVEL line: A pointer to the screen or library page each part comes from belongs in the caption, which is its own line unit.
+- cs-t09 Date and author on every artifact: LEVEL line: A date and a maker on the spread's caption turn the picture into a record, and the caption is its own line unit.
+- cs-t10 Only evidence that tells the options apart: NO It tests evidence against a rejected option and this section shows a design with no option on the page; choosing what the spread holds is cs-t34's job.
+- cs-t11 Precision with its derivation: NO The section carries almost no counts to derive; the starting kit is a plain list and the derived numbers belong to sections 4, 6 and 7.
+- cs-t12 Before and after asserts a cause: FIT The starting kit beside Mondai's look today is a pair the reader reads as his change, and it states the problem as a lack and not a fault.
 - cs-t13 Concrete wording is not proof: NO It corrects another tactic and offers no move; nothing in a design spread depends on concrete wording being believed.
 - cs-t14 Clues before the reveal: NO The spread has no reveal to build toward; the kit and the look as a pair is cs-t12's move, weighed there.
 - cs-t15 Order by cause, not by deliverable: NO The four parts sit side by side in one picture and the record holds no cause chain among colour, type and grid, so a because between them would be invented.
-- cs-t16 Put the decision in the stress position: LEVEL line: The stress position is a rule for where a finding lands in a sentence, and the spread's captions are sentences.
-- cs-t17 The nut graf: NO A nut graf follows an opening scene or image, and the page's contract with the reader is made in sections 1 and 2.
-- cs-t18 Chekhov's rifle: LEVEL concept: Planting a constraint early and paying it off later is a design of the whole page, and section 2 already plants the starting state.
-- cs-t19 The howcatchem: LEVEL concept: Stating the outcome first is how the page opens, and this section is where the reader first sees that outcome.
-- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic outlines each decision as a complication then his own resolution, which is the problem then fix shape.
-- cs-t21 Name what it cost: NO The record read here holds no cost of his design choices, and a cost written as devotion would be the humblebrag in the anti list.
-- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic shows a call he lost, which is a verdict told as a trade.
+- cs-t16 Put the decision in the stress position: LEVEL line: Where a finding lands in a sentence is a rule for the captions, written when they are drafted.
+- cs-t17 The nut graf: NO A nut graf follows an opening scene and this section opens on its problem in one sentence, so the contract it would state is already made.
+- cs-t18 Chekhov's rifle: LEVEL concept: Planting a condition early and paying it off later is a design of the whole page, and section 2 already plants problem 1.
+- cs-t19 The howcatchem: LEVEL concept: Stating the outcome first is how the page opens, and this section is where the reader first sees that outcome as design.
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic outlines the section as a complication then his own resolution.
+- cs-t21 Name what it cost: NO The record holds no cost of his design choices here, and a cost written as devotion would be the humblebrag in the anti list.
+- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic shows a call he lost, a verdict told as a trade.
 - cs-t23 Scene at the hardest moment: NO A spread has no hardest moment, and a scene told over it would have to be invented.
 - cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed; this entry's mechanic shows a rejected version and refutes it.
 - cs-t25 Steal the thunder: NO No damaging fact belongs to this section; the unfinished state is said at the end of section 1 and again in section 8.
 - cs-t26 Inoculate against the interview question: NO The one objection live near this section, whether it is a style guide with extra steps, is section 4's and is answered there.
-- cs-t27 Put the agent in the sentence: LEVEL line: Who is the subject of a sentence is a sentence rule applied when the captions are written, with him as the subject for his decisions.
+- cs-t27 Put the agent in the sentence: LEVEL line: Who is the subject of a sentence is applied when the captions are written, with him as the subject for his decisions.
 - cs-t28 The limitations paragraph: LEVEL concept: The limitations paragraph is one short paragraph near the end of the page, which is section 8.
 - cs-t29 The wrong turn and the signal you missed: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic is his own mistake and the signal he missed.
-- cs-t30 Cut between decisions, never inside one: NO There are no decisions to cut between; the section is one picture, not a sequence.
+- cs-t30 Cut between decisions, never inside one: NO There are no decisions to cut between; the section is one picture and not a sequence.
 - cs-t31 Scene for minutes, summary for months: NO A scene has to contain a decision, and the record for this spread holds no decision a scene could carry.
 - cs-t32 Cut for the emotion: NO No moment of doubt about the design is in the record, so a felt moment would be manufactured stakes.
-- cs-t33 One instance, flagged as typical: FIT One real screen taken apart into colour, type, grid and components, told fully and flagged as typical, is one instance standing for the whole system.
-- cs-t34 Fewer, stronger: FIT Holding the spread to the few rules that hold up keeps four foundations from reading as an inventory.
+- cs-t33 One instance, flagged as typical: FIT One real screen taken apart into colour, type, grid and components, told fully and flagged as typical, stands for the whole system.
+- cs-t34 Fewer, stronger: FIT Holding the spread to the few rules that hold up, one per part, keeps four foundations from reading as an inventory.
 - cs-t35 Two readers, two budgets: LEVEL concept: A skim path and a read path are built across the whole page, and this section supplies only a caption to it.
 - cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
 - cs-t37 The six-second number is folklore: NO It corrects a claim about portfolio review times and offers no move for a design spread.
@@ -415,7 +416,7 @@ Job: Show the system as his own design, grown from a CTA button, a palette, four
 - cs-t48 The rationale recital: CHECK read in the anti pass
 - cs-t49 The frankenbite: CHECK read in the anti pass
 - re-t01 Name the unnamed feeling: NO The section is a made object, with no private feeling in it left unnamed.
-- re-t02 The specificity paradox: NO It builds recognition from a relatable detail; the spread earns trust by showing the design, not by a detail the reader maps onto their own life.
+- re-t02 The specificity paradox: NO It builds recognition from a relatable detail; the spread earns trust by showing the design, not a detail the reader maps onto their own life.
 - re-t03 The competence-adjacent admission: NO An admission about competence would undercut the point that he designed the whole system, which the section exists to show.
 - re-t03b The false-consensus trap: NO It warns against confessing common habits, and the spread has no confession in it to warn about.
 - re-t03c The false-uniqueness trap: NO It warns that a plainly stated good trait gives the reader nothing; the section states no trait and shows a made thing, so the warning already holds.
@@ -431,7 +432,7 @@ Job: Show the system as his own design, grown from a CTA button, a palette, four
 - re-t12 Metanoia, correct yourself in-line: NO Correcting himself mid sentence would read as indecision in captions that state rules.
 - re-t13 Pratfall effect: NO The pratfall needs competence shown first and a small flaw after; the flaws belong to section 8.
 - re-t14 The costly admission: NO A costly admission is the open ground of section 8 and would be borrowed here.
-- re-t15 Preempt the objection: NO The doubt the reader forms about being shown a tokens style tour is section 4's, answered there.
+- re-t15 Preempt the objection: NO The doubt a reader forms about a tokens style tour is section 4's, answered there.
 - re-t16 Refuse a claim you could make: NO Declining to state something he could state would make a spread meant to show the design look coy.
 - re-t17 Isolation effect: NO One deliberate anomaly needs a documented place where the system breaks its own rule, and the record read here holds none.
 - re-t18 Zeigarnik effect: NO An unresolved thread is the open ending of section 8, and a gap here would withhold the design the section is for.
@@ -446,8 +447,8 @@ Job: Show the system as his own design, grown from a CTA button, a palette, four
 - re-t33 The wrong document type: NO A different genre as the container would make the spread a costume around a design that is already shown as a design.
 - re-t34 Two lengths, both live: LEVEL concept: Two lengths of the same content, a short and a long, are built across the whole page.
 - re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
-- re-t36 The self-interview: NO Questions asked of himself would put a Q and A inside a section that is written as the idea it carries (E18).
-- re-t37 Show the artifact, skip the adjective: FIT The real screens and real library parts shown with no adjective let the reader reach the word coherent on their own.
+- re-t36 The self-interview: NO Questions asked of himself would put a Q and A inside a section written as the idea it carries (E18).
+- re-t37 Show the artifact, skip the adjective: FIT The real screens and library parts shown with no adjective let the reader reach the word coherent on their own.
 - re-t38 The oddly precise number: LEVEL line: Exact figures such as four brand images and two typefaces are a printing choice inside a caption.
 - re-t39 Name the actual thing: LEVEL line: Naming Heebo and IBM Plex Sans and the real parts is a wording choice applied in each caption.
 - re-t40 The one-line paragraph: LEVEL line: A sentence alone between two blocks is an emphasis device for one caption line.
@@ -460,69 +461,72 @@ Job: Show the system as his own design, grown from a CTA button, a palette, four
 - re-t24 Say the quiet part about the format: NO Naming the frame once is the page's one meta move and it belongs where the doubt forms, which is section 4.
 
 ### Weigh
-- cs-t12 Before and after asserts a cause: Would set the starting kit (a CTA button, the palette, four brand images, Heebo and IBM Plex Sans) beside Mondai's own look so the reader infers that he designed the distance between them. Fails here if: the after is credited to him alone when some parts were refined with AI help under his direction (ANSWERS.md item 17), or the pair only repeats the hero's image.
-- cs-t33 One instance, flagged as typical: Would take one real Mondai screen apart into colour, type, grid and components, each with its rule, and say that every screen is built from the same parts, so the four foundations read as one design. Fails here if: the screen is the showpiece and not a typical one, or the caption claims typical with nothing to back it.
+- cs-t01 The deep issue: Would state the goal (a system of Mondai's own), the complication (a kit of one button, a palette, four brand images and two typefaces) and the question that forced, in under 75 words, so the section opens on problem 1 in the shape the writer held it. Fails here if: the question has one sane answer once the spread is seen, so the opening reads as a description with a question mark, and section 4 opens on a question as well.
+- cs-t02 State the warrant: Would give the one reason a smart outsider would not supply: parts made from Mondai's own brand carry that brand into every screen, so the same parts and rules serve the team and the AI that builds with them. Fails here if: the reason is obvious and reads as padding, or it grows past one clause and drags AI into a section meant to be about the design.
+- cs-t12 Before and after asserts a cause: Would set the starting kit beside Mondai's look today so the reader infers he designed the distance, and it frames problem 1 as a lack and not a fault. Fails here if: the pair only repeats the hero's image, or the after is credited to him alone when parts were refined with AI help under his direction (ANSWERS.md item 17).
+- cs-t33 One instance, flagged as typical: Would take one real Mondai screen apart into colour, type, grid and components, each with its rule, and say the screens are built from the same parts, so four foundations read as one design. Fails here if: the screen is the showpiece and not a typical one, or the caption claims typical with nothing to back it.
 - cs-t34 Fewer, stronger: Would hold the spread to the few rules that hold up, one per part, so it cannot read as an inventory of the library. Fails here if: the cut drops range a design systems reader scans for and the spread looks thin beside a full foundations tour.
-- re-t31 The deliberate snapshot: Would frame the spread as a composed snapshot of three or four chosen things whose omissions are intended. Fails here if: the omissions look accidental, so it reads as a partial tour; it also repeats cs-t34 with no study behind it.
-- re-t32 Constraint as form: Would make one rule per caption a visible constraint the reader sees repeat, so the form itself says the system is governed by rules. Fails here if: a rule needs a second clause to be true, so the one line cap forces out the consequence E10 asks for.
-- re-t37 Show the artifact, skip the adjective: Would show the real screens and library parts with no adjective, so the reader reaches words like coherent without being told. Fails here if: the spread needs a paragraph of setup to read, or captions bring adjectives back.
+- re-t31 The deliberate snapshot: Would frame the spread as a composed snapshot of three or four chosen things whose omissions are intended. Fails here if: the omissions look accidental so it reads as a partial tour, and it repeats cs-t34 with no study behind it.
+- re-t32 Constraint as form: Would make one rule per caption a visible constraint the reader sees repeat, so the form itself says the system is rule governed. Fails here if: a rule needs a second clause to be true, so the one line cap forces out the consequence E10 asks for.
+- re-t37 Show the artifact, skip the adjective: Would show the real screens and library parts with no adjective so the reader reaches words like coherent without being told. Fails here if: the spread needs a paragraph of setup to read, or captions bring adjectives back.
 
 ### Pick
 Pick: cs-t33 One instance, flagged as typical
 Support: re-t32 Constraint as form
-Why it's here: One real Mondai screen is taken apart into its colour, type, grid and components, each with the one rule that governs it, and the page says plainly that the screens are built from the same parts. The reader sees his design as one coherent thing, not four foundations in a row.
-Reader: A cold design lead reading only the image and its captions sees a real screen, four rules and a statement that it is typical, which reads as a designed system and not an inventory. It survives a skim because each caption is one rule. It reads senior because each rule states its consequence. No stop signal fires: nothing is explained that a design lead knows, the structure is one spread, and no problem is fixed.
-Asks: E7, E10, E18, E19, D2, D18, F7, F9
-Plain: Plain writing would walk colour, then type, then grid, then components, which is the foundations inventory he rejected and the cause of the two jobs feeling in this section. One taken apart screen anchors all four to something real and lets the reader judge the design as a whole.
-Risk: The instance is the showpiece and not the typical screen, so an interviewer asks for a second and the claim of typical collapses. Guard: pick an ordinary screen from a real sprint and not the hero's screen, print how many screens were built from the same parts with its source (Studio's 42 screens, N2), say nothing about it the other screens do not share, and keep the starting kit in a separate sentence from what was built; and where a rule needs its consequence to be true, the caption takes a second short clause, so the one rule per caption form never cuts what E10 asks for.
+Why it's here: The section opens on problem 1: Mondai needed a design system of its own and had a kit of one button, a palette, four brand images and two typefaces to build it from. One real Mondai screen is then taken apart into colour, type, grid and components, each caption holding one rule, and the page says the screens are built from the same parts. The thinking sits in one clause: a system made from Mondai's own brand carries that brand into every part, so the same parts and rules serve the team and the AI that builds with them.
+Reader: A cold design lead reading only the image and its captions sees a real screen, four rules and a statement that it is typical, which reads as a designed system and not an inventory. It survives a skim because each caption is one rule, and it reads senior because the two captions that matter carry their reason. No stop signal fires: nothing is explained that a design lead knows, the structure is one spread, and no fault is being fixed.
+Asks: E7, E10, E13, E18, E19, D2, D18, F7, F9
+Plain: Plain writing would walk colour, then type, then grid, then components, which is the foundations inventory he rejected, and it would leave the reader no screen to judge the whole by. One taken apart screen anchors all four to something real and lets the reader judge the design as one thing.
+Risk: The instance is the showpiece and not the typical screen, so an interviewer asks for a second and the claim of typical collapses, or the one line cap cuts a rule's consequence. Guard: pick an ordinary screen from a real sprint and not the hero's screen, print how many screens were built from the same parts with its source (Studio's 42 screens, N2), keep the starting kit in a sentence apart from what was built, let a caption take a second short clause where the rule needs its consequence to be true, and keep the AI clause to one line with the spread itself silent on AI.
 Runner up: cs-t12 Before and after asserts a cause. Its pair of the kit and the look is already the hero's image, so a second pair repeats it, and it asks the reader to credit him for the whole distance while some refinement was AI help under his direction.
-Blind reader: A cs-t33, B cs-t12; chose cs-t33. One instance flagged as typical shows a coherent design without implying a repair story.
+Blind reader: A cs-t12, B cs-t33; chose cs-t12. A before and after beside his spread shows a coherent made thing, and one typical instance runs into his rule that one instance does not make him that thing.
+Resolved: the pick stands. The hero's image is already the starting kit beside Mondai's look today, so a before and after here would repeat the opening pair. His rule about one instance is about claims on who he is, not about choosing a screen to show; the guard answers the worry anyway by flagging the screen as typical with the count it stands for (Studio's 42 screens built from the same parts).
 
 ## Unit: section 4
 Level: section
 Section: 4
-Job: Show in three parts that the system explains itself to a builder that cannot ask, a new person or an AI: colours named for their job and offered in the picker as roles, spacing on one scale with a guide to which step suits which job, and components that say what they are for (4 of 94 on 1 October, 105 of 106 on 6 November), so the section reads as a judgment about meaning and never as a tokens tour. Ask ids carried: E7, E10, E11, E17, D15, D16, F7, F10.
+Job: Open on problem 2, a new kind of reader that cannot ask what anything is for, name the doubt that this is just the tokens and answer it with the parts themselves: colours named for their job and offered in the picker as that job, one spacing scale with a guide, components that say what they are for (4 of 94 on 1 October, 105 of 106 on 6 November) and code names on 425 of 431 variables, with the thinking that a reader that cannot ask needs the meaning inside the file. Ask ids carried: E7, E10, E11, E13, E17, D15, D16, F7, F10.
 
 ### Screen
-- cs-t01 The deep issue: NO The question it would pose, whether a system can tell a builder that cannot ask what a part is for, has one sane answer once the picker is shown, so it would be a description with a question mark.
-- cs-t02 State the warrant: FIT The inference a smart outsider gets wrong is why a role name helps a builder that cannot ask, and that reason is the answer to the section's doubt.
-- cs-t03 Qualify the scope, keep the commitment: LEVEL line: A qualifier such as 105 of 106 having a description, which is not the same as the descriptions being good, is a clause inside one sentence.
-- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is an account of what was known on the day a naming choice was made.
-- cs-t05 Name the standard of review: NO No standard of review is needed; the section reports what the parts do for a reader, not whether a decision deserves deference.
-- cs-t06 Answer first: LEVEL concept: Leading with the conclusion is how the page opens in section 1, and this section opens on its standing condition from section 2.
-- cs-t07 Greever's third question: NO It audits decisions behind a page, and its three questions as structure would make a twelve part recital; its source passage is also unconfirmed.
-- cs-t08 Cite the record: LEVEL line: A pointer to the audit file or the Figma read belongs in the caption under the count, which is its own line unit.
-- cs-t09 Date and author on every artifact: LEVEL line: The 1 October audit and the 6 November read are dates that belong in the captions of the counts.
-- cs-t10 Only evidence that tells the options apart: FIT The record holds many token counts (variables, bindings, paints) that would look the same whether or not the system carries meaning, and cutting to those that differ is what stops a tour.
-- cs-t11 Precision with its derivation: FIT The component count is the section's strongest figure, and an expert reads 4 of 94 to 105 of 106 as senior only with how it was counted.
-- cs-t12 Before and after asserts a cause: FIT Components with a description, 4 of 94 on 1 October against 105 of 106 on 6 November, is a before and after pair the reader will read as cause.
-- cs-t13 Concrete wording is not proof: NO It corrects another tactic and offers no move; the counts here earn belief through baselines, not concrete wording.
-- cs-t14 Clues before the reveal: NO Holding back the point that colours are named for their job until the end would make a reader sit through a tokens section first, the exact read this section must prevent.
-- cs-t15 Order by cause, not by deliverable: NO Colour, spacing and components answer one condition in parallel with no cause running from one to the next, so a because between them would be forced.
-- cs-t16 Put the decision in the stress position: LEVEL line: The stress position is a rule for where a finding lands in a sentence, applied when the paragraphs are written.
-- cs-t17 The nut graf: NO A nut graf follows an opening scene or image, and this section opens on a doubt, not a scene.
-- cs-t18 Chekhov's rifle: LEVEL concept: Planting the reader that cannot ask in section 2 and paying it off here is a page design the outline already fixes.
-- cs-t19 The howcatchem: LEVEL concept: Stating the outcome first is how the page opens, and in this section the outcome is the content.
-- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic outlines each decision as a complication then his own resolution.
-- cs-t21 Name what it cost: NO The record holds no cost of naming colours for their job, and the unwired component spacing is section 8's ground.
-- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic shows a call he lost.
-- cs-t23 Scene at the hardest moment: NO The record for these parts is audit counts and a picker read, with no hardest moment a scene could tell.
-- cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed; this entry's mechanic shows a rejected option and refutes it.
-- cs-t25 Steal the thunder: NO No fact here is damaging in a way the reader would find out; the open items are named in section 8 where they belong.
-- cs-t26 Inoculate against the interview question: FIT The strongest objection a hiring manager will raise, that this is only semantic tokens, is the one his own review note raised and is answerable with counts.
-- cs-t27 Put the agent in the sentence: LEVEL line: Who is the subject of each sentence is a copy rule applied in the paragraphs.
-- cs-t28 The limitations paragraph: LEVEL concept: The limitations paragraph is one short paragraph near the end of the page, which is section 8.
-- cs-t29 The wrong turn and the signal you missed: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic is his own mistake and a signal he missed, which would turn the picker into a repair story.
-- cs-t30 Cut between decisions, never inside one: NO No decisions sit between these parts to cut around; the section states three things the system does.
-- cs-t31 Scene for minutes, summary for months: NO A scene has to contain a decision, and none of the three parts has one recorded.
-- cs-t32 Cut for the emotion: NO No moment of doubt about these parts is in the record, so a felt moment would be manufactured.
-- cs-t33 One instance, flagged as typical: FIT The colour picker is the best evidenced of the three parts and could be told fully with the other two said to follow the same idea.
-- cs-t34 Fewer, stronger: NO The section already holds three parts that each carry the idea, so cutting any would weaken the reading and cs-t10 handles which numbers stay.
-- cs-t35 Two readers, two budgets: LEVEL concept: A skim path and a read path are built across the whole page, and this section supplies one caption to it.
+- cs-t01 The deep issue: NO The reader's question here, is this just the tokens, is a doubt to answer and not a design decision posed as a question, and cs-t26 handles it with its refutation.
+- cs-t02 State the warrant: FIT The thinking is a warrant: a reader that cannot ask picks by what a name says, so a job name settles what a shade name leaves to guesswork.
+- cs-t03 Qualify the scope, keep the commitment: LEVEL line: A qualifier such as 105 of 106 components having a description, which is not the same as the descriptions being good, is a clause inside one sentence.
+- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no record of how his naming thinking moved; this entry's mechanic reports what was known on the day a naming choice was made.
+- cs-t05 Name the standard of review: NO Naming a bar for the naming scheme to clear would turn the section into a defence, and the counts already show where it stands.
+- cs-t06 Answer first: LEVEL concept: Leading with the governing answer is the hero's move; this section leads with the doubt, which cs-t26 treats at section scale.
+- cs-t07 Greever's third question: NO Its three questions would turn the section into a rationale recital, and its source is unconfirmed in the bank.
+- cs-t08 Cite the record: LEVEL line: Pointing each count to the audit or read it came from is a caption and sentence act at the copy stage.
+- cs-t09 Date and author on every artifact: NO Each count already carries its date under E11 in reference/design-system-cs/asks/ELEMENTS.md, so dating the artifacts adds no move the section does not make anyway.
+- cs-t10 Only evidence that tells the options apart: FIT Cutting the section to the counts that would look different if names carried no meaning stops it filling with variable, binding and paint figures that would look the same.
+- cs-t11 Precision with its derivation: FIT Printing 4 of 94 on 1 October, 105 of 106 on 6 November and 425 of 431 from none of 235 with what was read gives an expert counts that read as counted.
+- cs-t12 Before and after asserts a cause: FIT Pairing the 1 October audit with the 6 November read lets the reader infer the work caused the change in what the components say.
+- cs-t13 Concrete wording is not proof: NO It corrects a belief about wording and offers no move for a section about meaning in the file.
+- cs-t14 Clues before the reveal: NO The doubt and its answer come in the first lines, so there is no reveal for clues to lead to.
+- cs-t15 Order by cause, not by deliverable: NO The three parts sit side by side and share one cause, which the opening doubt already gives, so ordering them by cause would add nothing.
+- cs-t16 Put the decision in the stress position: LEVEL line: Putting 105 of 106 at the end of its sentence is a sentence rule applied when the counts are written.
+- cs-t17 The nut graf: NO The doubt and its answer in the first lines already do what a nut graf does, and the page contract was made in sections 1 and 2.
+- cs-t18 Chekhov's rifle: LEVEL concept: Planting problem 2 in section 2 and returning to it in section 8 is the page's design, not this section's.
+- cs-t19 The howcatchem: LEVEL concept: Showing the ending first is the page's shape, and section 1 already states where it lands.
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic turns the opening doubt into a complication then his own fix.
+- cs-t21 Name what it cost: NO The record names no cost the meaning in the file imposed on the product, and a cost of effort would read as the humblebrag.
+- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed or rejected; this entry's mechanic tells a naming call that went against him.
+- cs-t23 Scene at the hardest moment: NO No hard moment is recorded for the naming scheme, and a scene would need invented stakes.
+- cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no rejected option on the page; this entry's mechanic refutes a competing naming scheme.
+- cs-t25 Steal the thunder: NO The count of 425 of 431 already shows the six that are not named, so a separate disclosure adds nothing to steal.
+- cs-t26 Inoculate against the interview question: FIT Naming the objection that this is the usual tokens tour at full strength and answering it with what a reader that cannot ask needs resists the doubt the interview will raise.
+- cs-t27 Put the agent in the sentence: LEVEL line: Putting me as the subject for the naming is a sentence rule applied when the paragraph is drafted.
+- cs-t28 The limitations paragraph: LEVEL concept: What the meaning scheme does not cover is said once near the end, in section 8, not in the section that shows it.
+- cs-t29 The wrong turn and the signal you missed: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic is a naming mistake and the signal he missed.
+- cs-t30 Cut between decisions, never inside one: NO Three parts shown side by side are not a sequence of decisions, so there is nothing to cut between.
+- cs-t31 Scene for minutes, summary for months: NO No scene with a decision in it is recorded for the naming work, and the section is one idea in short paragraphs.
+- cs-t32 Cut for the emotion: NO No moment of pressure over the naming is recorded, so a felt cut would be manufactured.
+- cs-t33 One instance, flagged as typical: FIT Telling the colour picker fully and saying spacing and components follow the same idea would give one real instance standing for the section.
+- cs-t34 Fewer, stronger: NO The record supports all three parts and the code names, and cs-t10 already does the cutting here on a sharper test.
+- cs-t35 Two readers, two budgets: LEVEL concept: Building a skim path and a read path is a design of the whole page, set at the concept walk.
 - cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
-- cs-t37 The six-second number is folklore: NO It corrects a claim about portfolio review times and offers no move for this section.
-- cs-t38 The curse of knowledge: LEVEL line: Roles and the picker are the terms the argument rests on, and a few words of gloss each is a sentence level act.
-- cs-t39 Announce the count: LEVEL line: Announcing the three parts is one sentence in the lead, not the shape of the section.
+- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and gives a section about meaning no move.
+- cs-t38 The curse of knowledge: NO Role and picker are the section's own terms, defined by showing them, and a gloss would set off the basic explanation stop signal.
+- cs-t39 Announce the count: NO Announcing three parts would turn a section built on one doubt into a template, and section 5 uses the count where it helps the diagram.
 - cs-t40 The inevitable decision: CHECK read in the anti pass
 - cs-t41 The seductive artifact: CHECK read in the anti pass
 - cs-t42 The truthiness screenshot: CHECK read in the anti pass
@@ -533,120 +537,119 @@ Job: Show in three parts that the system explains itself to a builder that canno
 - cs-t47 The villain stakeholder: CHECK read in the anti pass
 - cs-t48 The rationale recital: CHECK read in the anti pass
 - cs-t49 The frankenbite: CHECK read in the anti pass
-- re-t01 Name the unnamed feeling: NO There is no unnamed private feeling in a section of counts and a picker.
-- re-t02 The specificity paradox: NO It builds recognition from a relatable detail; this section earns trust through counted parts and a real picker.
-- re-t03 The competence-adjacent admission: NO An admission about competence is not the job here, and the gaps in the wiring are section 8's.
-- re-t03b The false-consensus trap: NO It warns against confessing common habits, and the section has no confession in it.
-- re-t03c The false-uniqueness trap: NO It warns that a plainly stated good trait gives nothing; a line such as I design for meaning would be exactly that, so the section shows the picker instead.
-- re-t03d Trust their read, not yours: NO It calibrates how much vulnerability to show, and this section shows none.
-- re-t04 The private ritual: NO No private ritual is in the record for these parts, and an invented one reads as invented.
-- re-t05 The thing you assumed was just you: NO There is no assumed private experience here to state flatly.
-- re-t06 Rule of three, broken: NO A comic rule of three would turn colour, spacing and components into a joke at the section's expense.
-- re-t07 Misdirection / the turn: LEVEL line: A turn at sentence scale, tokens are values and this is about meaning, is a clause device inside the opening.
-- re-t08 Bathos, deliberate anticlimax: NO A deliberate anticlimax needs a sincere build to drop from, and a section about meaning has none.
-- re-t09 Literalise the figurative: NO Role is not a worn metaphor in need of reviving here.
-- re-t10 Interrupt your own sentence: NO Interrupting a list of credentials has no credentials list to interrupt.
-- re-t11 Register clash: LEVEL line: A technical term beside a casual one in the same clause is a device applied when the lines are written.
-- re-t12 Metanoia, correct yourself in-line: NO Correcting himself mid sentence would read as indecision in a section that states a claim.
-- re-t13 Pratfall effect: NO The pratfall needs competence shown first and a small flaw after, and the flaws are section 8's.
-- re-t14 The costly admission: NO A costly admission is the open ground of section 8.
-- re-t15 Preempt the objection: FIT His own question, so this is just the tokens section, is the doubt a reader forms, and naming it first is disarming.
-- re-t16 Refuse a claim you could make: NO Saying that the tokens are not listed reads as paralipsis, coy about a list nobody asked to see.
-- re-t17 Isolation effect: NO One deliberate anomaly needs a documented place where the system breaks its own rule, and the record holds none for these parts.
-- re-t18 Zeigarnik effect: NO An unresolved thread is the open ending of section 8, and a gap here would withhold the point of the section.
-- re-t19 Peak-end rule: LEVEL concept: Engineering one peak and an ending is a design of the whole page, set by the concept walk.
-- re-t20 The portable phrase: NO A coined phrase for the idea would read as a brand tagline, and the section needs plain words.
-- re-t21 Break the container: NO Breaking the container is a layout choice, and layout is held back until the information is settled (D2).
-- re-t22 Reward the second look: NO It hides content behind attention, and the picker image is evidence the reader needs at once.
-- re-t23 The overheard register: NO Found text staged around counts would read as machine writing, a stop signal.
-- re-t30 Scene, not summary: NO A scene of an agent opening the picker would be an illustration, not a recorded moment, so it would be invented.
-- re-t31 The deliberate snapshot: NO The selection of three parts is already made and is cs-t10's work; a snapshot frame would add nothing new.
-- re-t32 Constraint as form: NO A visible constraint on form would fight content that needs a count, a name and a reason in one place.
-- re-t33 The wrong document type: NO Another genre as the container would be a costume over a section whose point is meaning.
-- re-t34 Two lengths, both live: LEVEL concept: Two lengths of the same content are built across the whole page.
+- re-t01 Name the unnamed feeling: NO The doubt about tokens is a professional objection and not an unnamed private feeling.
+- re-t02 The specificity paradox: LEVEL line: Choosing the specific detail that the picker offers selected instead of a shade is a wording choice inside one paragraph.
+- re-t03 The competence-adjacent admission: NO Admitting doubt about his own scheme would undercut a section that answers the tokens doubt with counts.
+- re-t03b The false-consensus trap: NO The section holds no confession of a common habit for the trap to apply to.
+- re-t03c The false-uniqueness trap: NO It warns against stating a good trait plainly; the section states none and shows counted parts.
+- re-t03d Trust their read, not yours: NO It sets the dial on vulnerability, and the section holds no disclosure to calibrate.
+- re-t04 The private ritual: NO No private ritual about naming is recorded, so one would be invented.
+- re-t05 The thing you assumed was just you: NO No assumed private experience sits in a section about names carrying meaning.
+- re-t06 Rule of three, broken: NO A comic rule of three over colours, spacing and components would break the plain register the section needs.
+- re-t07 Misdirection / the turn: LEVEL line: The turn from tokens are values to this is about meaning is one sentence inside the opening, a copy device.
+- re-t08 Bathos, deliberate anticlimax: NO Deflating the tokens doubt after building it up would read as dismissive of a fair question.
+- re-t09 Literalise the figurative: NO No dead metaphor is in the section for a literal reading to revive.
+- re-t10 Interrupt your own sentence: NO There is no list of credentials in the section to break in on.
+- re-t11 Register clash: LEVEL line: Setting a technical term beside a plain one in a sentence is a wording device applied in the copy.
+- re-t12 Metanoia, correct yourself in-line: NO A mid sentence correction would read as indecision in a section that states what a part is for.
+- re-t13 Pratfall effect: NO A small flaw after shown competence is section 8's move, and the 6 uncovered variables already show in the count.
+- re-t14 The costly admission: NO The costly admission is what section 8 holds, and borrowing it here would spend it early.
+- re-t15 Preempt the objection: FIT Naming the doubt the reader is forming, is this just the tokens, before they finish forming it, disarms the objection and is recorded in his own review note.
+- re-t16 Refuse a claim you could make: NO Refusing to claim that the scheme beats tokens would read as coy next to the counted proof.
+- re-t17 Isolation effect: NO An anomaly needs a documented exception, and the record names none among the parts shown here.
+- re-t18 Zeigarnik effect: NO An open thread here would withhold the answer to the doubt the section raises.
+- re-t19 Peak-end rule: LEVEL concept: Placing the page's one peak and its ending is set once for the whole page.
+- re-t20 The portable phrase: NO A coined name for the scheme would read as a brand tagline on a section meant to be plain.
+- re-t21 Break the container: NO Changing the container is a layout choice, held back until the information is settled (D2).
+- re-t22 Reward the second look: NO It hides a payoff behind attention, and the answer to the doubt must be read at once.
+- re-t23 The overheard register: NO Found text for the answer would be staged, and staged copy sets off the machine writing stop signal.
+- re-t30 Scene, not summary: NO A scene needs a moment of use, and the section is built on counted parts.
+- re-t31 The deliberate snapshot: NO The snapshot would show some parts of the scheme and omit others, and the section is meant to show the whole idea across all three.
+- re-t32 Constraint as form: NO A visible one line constraint would force out the counts' starting points that E11 requires.
+- re-t33 The wrong document type: NO A different genre around the answer would be a costume on a section about meaning.
+- re-t34 Two lengths, both live: LEVEL concept: Two lengths of the same material are built across the page and not inside one section.
 - re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
-- re-t36 The self-interview: FIT Asking himself the awkward question, is this just semantic tokens, and answering it bluntly is a way to raise the doubt the reader holds.
-- re-t37 Show the artifact, skip the adjective: FIT The real colour picker offering the role selected, beside a component carrying its description, lets the reader reach the word explains itself unprompted.
-- re-t38 The oddly precise number: LEVEL line: Printing 4 of 94 and 105 of 106 as exact counts is a wording choice inside a caption.
-- re-t39 Name the actual thing: LEVEL line: Naming the real roles, such as selected, and the real picker instead of calling them semantic tokens is applied in each line.
-- re-t40 The one-line paragraph: LEVEL line: A sentence alone between two blocks is an emphasis device for one line.
-- re-t41 Vary sentence length hard: LEVEL line: Varying sentence length is a copy rule applied once paragraphs are drafted.
-- re-t42 It is a website, not a page: LEVEL concept: How the page uses the web as a medium is a page design, and layout is held back for now (D2).
+- re-t36 The self-interview: FIT Putting the awkward question to himself in the first lines, is this just the tokens, and answering it bluntly gives the doubt permission to be answered flat.
+- re-t37 Show the artifact, skip the adjective: FIT Showing the real picker offering selected beside a component with its description lets the reader reach the word meaning without being told.
+- re-t38 The oddly precise number: LEVEL line: Printing 94 and 106 as exact counts is a figure choice inside a sentence, covered by E11.
+- re-t39 Name the actual thing: LEVEL line: Naming the real parts, the colour picker and the component description field, is a wording choice applied in the copy.
+- re-t40 The one-line paragraph: LEVEL line: Setting the answer to the doubt as one sentence alone is an emphasis device for the copy stage.
+- re-t41 Vary sentence length hard: LEVEL line: Varying sentence length is a copy rule applied once the paragraphs exist.
+- re-t42 It is a website, not a page: LEVEL concept: Using the web as a medium is a page design, and D2 holds layout back for now.
 - re-t43 The unexplained reference: NO Refusing to gloss role and picker would leave the reader without the terms the argument rests on.
-- re-t44 Omit the expected thing: NO Leaving out the token inventory is the point of the section, but an omission is only loud if the reader expects it, and cs-t26 states it instead.
-- re-t45 Serious content, casual delivery: LEVEL line: Flat delivery of weighty content is a tone choice made when the lines are written.
-- re-t46 Be useful, not impressive: NO A takeaway lesson for the reader would turn the section into teaching.
+- re-t44 Omit the expected thing: NO Leaving out the token inventory is the point, but an omission is loud only when expected, and cs-t26 states it instead.
+- re-t45 Serious content, casual delivery: LEVEL line: Flat delivery of a weighty claim is a tone choice made when the lines are written.
+- re-t46 Be useful, not impressive: NO A takeaway lesson about naming would turn the section into teaching.
 - re-t24 Say the quiet part about the format: FIT Saying once that this is not the expected tour of foundations names the frame and buys permission for what follows.
 
 ### Weigh
-- cs-t02 State the warrant: Would give the one reason a reader could not supply: a builder that cannot ask picks by what a name says, so a shade name leaves it guessing and a job name settles it. Fails here if: every part gets its own warrant and the section becomes three rationales, or the warrant is stated as proven when the record only counts what the picker offered.
-- cs-t10 Only evidence that tells the options apart: Would cut the section to the counts that would look different if names carried no meaning (descriptions on components, roles in the picker) and drop the variable, binding and paint counts that would look the same. Fails here if: the cut removes the context needed to read a count, such as how many components were read.
-- cs-t11 Precision with its derivation: Would print 4 of 94 on 1 October and 105 of 106 on 6 November with what was read and where it came from, so an expert reads the figure as counted. Fails here if: the count is printed alone, or the derivation is a long method note that slows the skim.
-- cs-t12 Before and after asserts a cause: Would pair the 1 October audit with the 6 November read so the reader infers the work caused the change. Fails here if: the after is better for reasons that are not his, such as AI help under his direction (ANSWERS.md item 17), or the pair reads as an old fault being repaired, the shape he rejected.
-- cs-t26 Inoculate against the interview question: Would raise the strongest objection, that this is semantic tokens which most systems have, at full strength and answer it with what a builder that cannot ask needs and the counts. Fails here if: the objection is weakened into a straw man, or the answer repeats the tokens vocabulary it set out to leave.
-- cs-t33 One instance, flagged as typical: Would tell the colour picker fully and say that spacing and components follow the same idea. Fails here if: the picker is the strongest of the three and the other two read as thin, or the instance is not typical and an interviewer asks for a second.
-- re-t15 Preempt the objection: Would name the doubt the reader forms, so is this just a tokens section, before they finish forming it. Fails here if: the section names a doubt nobody had, though here the doubt is his own and is recorded in his review note.
-- re-t24 Say the quiet part about the format: Would say once that this is not the usual tour of colours, type and spacing, naming the frame to break it. Fails here if: a second meta moment sits anywhere else on the page, so the page is about itself, and it adds nothing beyond cs-t26's answer.
-- re-t36 The self-interview: Would put the awkward question to himself in the section's first lines and answer it bluntly. Fails here if: the question is a softball he wrote to be answered, or the Q and A container changes the section from the idea it carries to a different genre.
-- re-t37 Show the artifact, skip the adjective: Would show the real colour picker offering selected beside a component with its description, so the reader reaches the word without a claim. Fails here if: the picker needs a paragraph of setup to be read, or a polished screenshot sits beside a claim it does not support.
+- cs-t02 State the warrant: Would give the one reason a reader could not supply: a builder that cannot ask picks by what a name says, so a shade name leaves it guessing and a job name settles it, and that is the thinking of the section. Fails here if: every part gets its own warrant so the section becomes three rationales, or the warrant is stated as proven when the record only counts what the picker offered.
+- cs-t10 Only evidence that tells the options apart: Would cut the section to counts that would look different if names carried no meaning (descriptions on components, roles in the picker, code names on variables) and drop counts that would look the same, so the proof is few and sharp. Fails here if: the cut removes context needed to read a count, such as how many components were read.
+- cs-t11 Precision with its derivation: Would print 4 of 94 on 1 October, 105 of 106 on 6 November and 425 of 431 from none of 235 with what was read and where it came from, so an expert reads the figure as counted. Fails here if: the count is printed alone, or the derivation becomes a method note that slows the skim, or it repeats section 7's count from a baseline beat.
+- cs-t12 Before and after asserts a cause: Would pair the 1 October audit with the 6 November read so the reader infers the work caused the change. Fails here if: the pair reads as an old fault being repaired, the shape E13 bars, or the after is better for reasons not his, such as AI help under his direction (ANSWERS.md item 17).
+- cs-t26 Inoculate against the interview question: Would raise the strongest objection, that this is semantic tokens which most systems have, at full strength and answer it with what a reader that cannot ask needs plus the counts. Fails here if: the objection is weakened into a straw man, or the answer repeats the tokens vocabulary it set out to leave.
+- cs-t33 One instance, flagged as typical: Would tell the colour picker fully and say spacing and components follow the same idea, so one real thing carries the section. Fails here if: the picker is the strongest of the three and the other two read as thin, or the instance is not typical and an interviewer asks for a second.
+- re-t15 Preempt the objection: Would name the doubt the reader forms, so is this just a tokens section, before they finish forming it. Fails here if: the section names a doubt nobody had, though here the doubt is his own and recorded in his review note, and it only names the doubt without refuting it.
+- re-t24 Say the quiet part about the format: Would say once that this is not the usual tour of colours, type and spacing, naming the frame to break it. Fails here if: a second meta moment sits elsewhere on the page so the page is about itself, and it adds nothing past what cs-t26's answer already says.
+- re-t36 The self-interview: Would put the awkward question to himself in the first lines and answer it bluntly. Fails here if: the question is a softball he wrote to be answered, or the Q and A container changes the section from the idea it carries into a different genre.
+- re-t37 Show the artifact, skip the adjective: Would show the real colour picker offering selected beside a component with its description so the reader reaches the word without a claim. Fails here if: the picker needs a paragraph of setup, or a polished screenshot sits beside a claim it does not support.
 
 ### Pick
 Pick: cs-t26 Inoculate against the interview question
-Support: cs-t11 Precision with its derivation
-Why it's here: The section opens on the doubt a cold reader forms, that this is the usual tokens tour, and answers it: tokens are values, and a builder that cannot ask, a new person or an AI, needs the meaning. So colours are named for their job, spacing has a guide and components say what they are for, each shown on the real parts with its count.
-Reader: A hiring manager who has read a hundred token sections gets the difference in the first lines, so it survives a skim, and reads a judgment with counts, which reads senior. No stop signal fires: tokens are never explained, only named as what this is not; the structure is one doubt, its answer and three proofs; and no fault is being fixed, so the plot is not the problem then fix loop.
-Asks: E7, E10, E11, E17, D15, D16, F7, F10
-Plain: Plain writing would start on the three parts, and the reader would file the section as a tokens tour by the first picker screenshot, which is the stop signal he hit himself and the reason his review note asked what the section was. Raising the doubt first and answering it makes the section's difference the first thing read.
-Risk: The objection is weakened into a straw man, so experts see it, and the answer then repeats the tokens vocabulary it set out to leave. Guard: state the objection at full strength as the reader would, answer with the reader that cannot ask and the counts, print each count with its starting point and source (4 of 94 on 1 October, 105 of 106 on 6 November), keep the variable, binding and paint counts out, give the picker the longest paragraph and the other two a line each, and open on the standing condition, never on the old picker falling short.
-Runner up: re-t37 Show the artifact, skip the adjective. The picker beside a described component is required by the outline whichever move is picked, but a picker shown with no named doubt is read as one more token screenshot, which is what he rejected.
-Blind reader: A cs-t26, B re-t37; chose re-t37. Showing one real artifact lets the reader judge the meaning directly, and an objection could make the section read as defence.
-Resolved: the pick stands. He asked this exact question of the outline himself (is this just the tokens section), so a cold design lead will too, and answering it once in the opening line is the section's job; the artifact the blind reader preferred is required content under any pick (the picker beside a described component), and the guard keeps the doubt to one line so the section never turns into defence.
+Support: cs-t10 Only evidence that tells the options apart
+Why it's here: The section opens on problem 2, a reader that cannot ask what anything is for, and on the doubt a cold reader forms, that this is the usual tokens tour. It answers once: tokens are values and this is about meaning, so a colour is named for its job and offered in the picker as that job, spacing sits on one scale with a guide, and components say what they are for. Only the counts that would look different if names carried no meaning stay: 4 of 94 on 1 October, 105 of 106 on 6 November and 425 of 431 variables with a code name. Where a fixed rule would misfire, the choice is left to the reader's judgment.
+Reader: A hiring manager who has read a hundred token sections gets the difference in the first lines, so it survives a skim, and reads a judgment with a few counted proofs, which reads senior. No stop signal fires: tokens are never explained, only named as what this is not; the structure is one doubt, its answer and three proofs; and the plot is a standing condition and not an old fault repaired.
+Asks: E7, E10, E11, E13, E17, D15, D16, F7, F10
+Plain: Plain writing would start on the three parts and the reader would file the section as a tokens tour by the first picker screenshot, which is the stop signal he hit himself and the reason his review note asked what the section was. Raising the doubt first and answering it makes the difference the first thing read, and the cut keeps the proof short.
+Risk: The objection is weakened into a straw man, so experts see it and the answer repeats the tokens vocabulary it set out to leave, or the cut strips a count of the context needed to read it. Guard: state the doubt at full strength in the reader's words, answer with the reader that cannot ask, keep only counts with their starting point and what was read, give the picker the longest paragraph and spacing and components a line each, and open on the standing condition and never on the old picker falling short.
+Runner up: re-t37 Show the artifact, skip the adjective. The picker beside a described component is required content whichever move leads, but shown with no named doubt it reads as one more token screenshot, which is what he rejected.
+Blind reader: A cs-t26, B re-t37; chose cs-t26. His own stop signal is talk of semantic tokens, so naming that doubt and answering it with counted parts is what this reader needs.
 
 ## Unit: section 5
 Level: section
 Section: 5
-Job: Introduce the harness as one concept before its parts, everything an AI works inside when it builds for Mondai, in one diagram of the screen brief, the job rules with their reasons, the checks on the design file, his review and the replay set of his past corrections, with one rule and its reason (buttons in a dialog or popover usually fill) and the unbuilt reach past the design file stated, so the reader holds the whole before any part. Ask ids carried: E7, E8, E10, E12, E16, E17, L1, L2, L3, L4.
+Job: Open on problem 3, one person's eye when AI makes more screens than one lead can study, define the harness once as everything an AI works inside when it builds for Mondai, draw the path one screen takes through it (the brief, the rules with their reasons, the checks on the design file and his review, with the replay set behind it) and show one rule with its reason, with the thinking that each correction lands where it can hold. Ask ids carried: E7, E8, E10, E13, E16, E17, L1, L2, L3, L4.
 
 ### Screen
-- cs-t01 The deep issue: NO The question it would pose, whether a library alone is enough for an AI to build from, is the old library falling short that L1 bars as an opening, and section 8 holds its answer.
-- cs-t02 State the warrant: FIT The inference an outsider gets wrong is why a rule keeps its reason beside it: a rule alone cannot be applied to a case it did not foresee.
-- cs-t03 Qualify the scope, keep the commitment: FIT The claim that the rules are written for whatever tool comes next needs its edge: the rules are written that way, and only the design file is reached so far.
-- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is an account of what was known on the day a rule was written.
-- cs-t05 Name the standard of review: NO No standard of review is needed; the section describes what the harness is and does, not whether a call deserves deference.
-- cs-t06 Answer first: FIT His note asks for the whole before its parts, and a first sentence that states the harness with its parts grouped beneath it is the answer first shape.
-- cs-t07 Greever's third question: NO Its three questions as structure would make a rationale recital across five parts, and its source passage is unconfirmed.
-- cs-t08 Cite the record: LEVEL line: A pointer to the rule file and its entry belongs in the caption under the example rule, which is its own line unit.
-- cs-t09 Date and author on every artifact: LEVEL line: The date and maker on the example rule go in its caption, and the caption is its own line unit.
-- cs-t10 Only evidence that tells the options apart: NO The section reports a structure, not evidence between options, and the counts that tell options apart belong to sections 6 and 7.
-- cs-t11 Precision with its derivation: LEVEL line: Any count that appears, such as the size of the replay set, is printed with its source inside one sentence.
-- cs-t12 Before and after asserts a cause: NO The section has no before and after pair; the counted pairs belong to sections 6 and 7.
-- cs-t13 Concrete wording is not proof: NO It corrects another tactic and offers no move; nothing in the harness depends on concrete wording being believed.
-- cs-t14 Clues before the reveal: NO His note asks for the harness to be named as a whole first, so holding the name back for a reveal is the structure he just rejected.
-- cs-t15 Order by cause, not by deliverable: FIT The harness drawn as the path one screen takes through it, with corrections returning to the rules, is a story order and not a list of five artifacts.
-- cs-t16 Put the decision in the stress position: LEVEL line: The stress position is a rule for where a finding lands in a sentence, applied when the lines are written.
-- cs-t17 The nut graf: NO A nut graf follows an opening scene or image, and this section opens on a definition.
-- cs-t18 Chekhov's rifle: LEVEL concept: Planting the reader that cannot ask in section 2 and paying it off here is a page design the outline already fixes.
-- cs-t19 The howcatchem: LEVEL concept: Stating the outcome first is how the page opens, and this section's outcome is the content of the section.
-- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic frames the harness as the resolution of a complication, which is the problem then fix shape.
-- cs-t21 Name what it cost: NO The cost of the harness, his review not shrinking, is section 8's ground, and naming it here would borrow it.
-- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic shows a call he lost.
-- cs-t23 Scene at the hardest moment: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; the only scene in the record for the example rule is his reply in the 9 Oct review deck, which is the decided record.
-- cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed; this entry's mechanic shows a rejected option and refutes it.
-- cs-t25 Steal the thunder: NO The reader would not find the unbuilt reach as a hidden fact, because the section states it in the same paragraph as the claim, which cs-t03 handles.
-- cs-t26 Inoculate against the interview question: NO The page's one inoculation is spent in section 4, and a second here would plant a doubt no record answers.
-- cs-t27 Put the agent in the sentence: LEVEL line: Who is the subject of each sentence is a copy rule, with the harness or him as the subject as the facts require.
-- cs-t28 The limitations paragraph: LEVEL concept: The limitations paragraph is one short paragraph near the end of the page, which is section 8.
-- cs-t29 The wrong turn and the signal you missed: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is his own mistake and the signal he missed, such as the 9 Oct rewrite that dropped a rule.
-- cs-t30 Cut between decisions, never inside one: NO No decisions sit between the five parts to cut around; they are parts of one thing, not stages of his thinking.
-- cs-t31 Scene for minutes, summary for months: NO A scene has to contain a decision, and the only decision in the record here is the barred one, so a scene would fail by its own failure line.
-- cs-t32 Cut for the emotion: NO No moment of doubt is in the record for the harness, so a felt moment would be manufactured.
-- cs-t33 One instance, flagged as typical: FIT The one rule with its reason, buttons in a dialog or popover usually fill, could be told fully and flagged as one of many entries that each keep a why.
-- cs-t34 Fewer, stronger: NO The five parts together are the concept, and cutting any would break the whole the section exists to introduce.
-- cs-t35 Two readers, two budgets: LEVEL concept: A skim path and a read path are built across the whole page, and this section supplies a diagram and its caption to it.
+- cs-t01 The deep issue: FIT The goal of one standard on every screen, the complication of more screens than one lead can study and the question of how a standard holds can open the section on problem 3.
+- cs-t02 State the warrant: FIT The thinking is a warrant: a correction held only in his head is lost on the next screen, so each one lands where it can hold.
+- cs-t03 Qualify the scope, keep the commitment: NO The one edge to narrow, that only the design file is reached so far, is said in section 8 and not here, so no claim in this section needs scoping.
+- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic dates the harness choices by what was known then.
+- cs-t05 Name the standard of review: NO The harness is described as a path a screen takes, not offered as a decision to be graded, so no bar needs naming.
+- cs-t06 Answer first: FIT Stating in the first lines what the harness is, then grouping its parts under that, would give the reader the whole before any part.
+- cs-t07 Greever's third question: NO Its three questions per decision would turn five harness parts into fifteen headings of rationale.
+- cs-t08 Cite the record: LEVEL line: Pointing the example rule to its entry in the decisions file is a caption on the excerpt, written at the copy stage.
+- cs-t09 Date and author on every artifact: LEVEL line: A date on the rule excerpt and on the replay results is a caption detail, and the excerpt's Decided by line risks the verdict record.
+- cs-t10 Only evidence that tells the options apart: NO The section carries almost no counts, so there is no pile of evidence to cut to the diagnostic few.
+- cs-t11 Precision with its derivation: NO The only figure here is the number of parts, which is a count of boxes and needs no derivation; the derived counts sit in sections 4, 6 and 7.
+- cs-t12 Before and after asserts a cause: NO There is no before and after in this section; the replay set is a test harness and not a pair of states to set side by side.
+- cs-t13 Concrete wording is not proof: NO It corrects a belief about concrete wording and offers the harness section nothing to do.
+- cs-t14 Clues before the reveal: NO The harness is defined in the first lines, so the reader would have nothing left to derive from planted clues.
+- cs-t15 Order by cause, not by deliverable: FIT Drawing the harness as the path one screen takes, with a because on each step and the loop back from correction to rules, gives the parts an order and a reason to exist.
+- cs-t16 Put the decision in the stress position: LEVEL line: Ending each box label on its job, not its process, is a sentence rule applied at the copy stage.
+- cs-t17 The nut graf: NO The opening problem plus the one definition of the harness states what the section is about, so a nut graf would repeat it.
+- cs-t18 Chekhov's rifle: LEVEL concept: Planting my review as the last step here and paying it off in section 8 is the page's through line, set at the concept walk.
+- cs-t19 The howcatchem: LEVEL concept: Stating the outcome before the how is the hero's shape; this section's whole is the harness and not the page's outcome.
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic casts problem 3 as a complication and the harness as his resolution.
+- cs-t21 Name what it cost: NO What the harness costs him is his review still being the last step, which is section 8's open ground.
+- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no verdict spine; this entry's mechanic tells a harness call he lost.
+- cs-t23 Scene at the hardest moment: NO The record holds no single hard moment in building the harness that a scene could carry.
+- cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic refutes a rejected harness design.
+- cs-t25 Steal the thunder: NO The damaging facts about the harness, that it is flat without the library alone and still ends on his review, are section 8's.
+- cs-t26 Inoculate against the interview question: NO The doubt a reader holds about the harness, whether it works without the library, has no refutation in the record and section 8 states the flat result.
+- cs-t27 Put the agent in the sentence: LEVEL line: Putting me as the subject for the corrections and the review is a sentence rule applied at the copy stage.
+- cs-t28 The limitations paragraph: LEVEL concept: What the harness does not do yet is one short paragraph at the end of the page, which is section 8.
+- cs-t29 The wrong turn and the signal you missed: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic is a harness mistake and the signal he missed.
+- cs-t30 Cut between decisions, never inside one: NO The path of a screen is a sequence of steps and not of decisions, so a cutting rule has no decisions to cut between.
+- cs-t31 Scene for minutes, summary for months: NO A scene would have to hold a decision, and the harness section is a whole described, not a moment lived.
+- cs-t32 Cut for the emotion: NO The record holds no emotional turn in building the harness, so a cut for emotion would be staged.
+- cs-t33 One instance, flagged as typical: FIT Telling the dialog and popover rule fully, with the popover that keeps its own rule, and flagging it as one of many entries that each keep a why would show a part.
+- cs-t34 Fewer, stronger: NO Dropping a part of the harness to look strong would misdescribe it, since all five are in the path.
+- cs-t35 Two readers, two budgets: LEVEL concept: Two readers and two budgets are served by the page as a whole, with this section supplying one diagram.
 - cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
-- cs-t37 The six-second number is folklore: NO It corrects a claim about portfolio review times and offers no move for this section.
-- cs-t38 The curse of knowledge: FIT Harness and replay set are shorthand the reader has not met, and glossing the terms the argument depends on is exactly the job.
-- cs-t39 Announce the count: FIT Setting out the five parts before showing the diagram lets the reader budget attention and know when the section is done.
+- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and gives the harness section no move to make.
+- cs-t38 The curse of knowledge: FIT Glossing harness and replay set in a few words, since the replay set is first met here, would hold the two terms the argument depends on.
+- cs-t39 Announce the count: FIT Saying the harness has five parts before the diagram shows them lets the reader budget attention and check the picture against the number.
 - cs-t40 The inevitable decision: CHECK read in the anti pass
 - cs-t41 The seductive artifact: CHECK read in the anti pass
 - cs-t42 The truthiness screenshot: CHECK read in the anti pass
@@ -657,117 +660,117 @@ Job: Introduce the harness as one concept before its parts, everything an AI wor
 - cs-t47 The villain stakeholder: CHECK read in the anti pass
 - cs-t48 The rationale recital: CHECK read in the anti pass
 - cs-t49 The frankenbite: CHECK read in the anti pass
-- re-t01 Name the unnamed feeling: NO There is no unnamed private feeling in a description of a working harness.
-- re-t02 The specificity paradox: NO It builds recognition from a relatable detail, and the section introduces a concept the reader has not met.
-- re-t03 The competence-adjacent admission: NO An admission about competence is not the job here, and the open reach is stated as a scope edge by cs-t03.
-- re-t03b The false-consensus trap: NO It warns against confessing common habits, and the section has no confession in it.
-- re-t03c The false-uniqueness trap: NO It warns that a plainly stated good trait gives nothing; calling the harness careful or rigorous would be exactly that, so the parts are shown.
-- re-t03d Trust their read, not yours: NO It calibrates how much vulnerability to show, and this section shows none.
-- re-t04 The private ritual: NO No private ritual belongs in this section; his review is a stated step of the harness, not a quirk.
-- re-t05 The thing you assumed was just you: NO There is no assumed private experience here to state flatly.
-- re-t06 Rule of three, broken: NO A comic rule of three would make five parts of a working process a joke.
-- re-t07 Misdirection / the turn: LEVEL line: A turn at sentence scale is a clause device for one sentence in the definition.
-- re-t08 Bathos, deliberate anticlimax: NO A deliberate anticlimax needs a sincere build to drop from, and a definition has none.
-- re-t09 Literalise the figurative: NO Harness is not a dead metaphor, and literalising it would be a joke in a section that must define it plainly.
-- re-t10 Interrupt your own sentence: NO Interrupting a list of credentials has no credentials list to interrupt.
-- re-t11 Register clash: LEVEL line: A technical term beside a casual one in the same clause is a device applied when the lines are written.
-- re-t12 Metanoia, correct yourself in-line: NO Correcting himself mid sentence would read as indecision in a definition.
-- re-t13 Pratfall effect: NO The pratfall needs competence shown first and a small flaw after, and the flaws are section 8's.
-- re-t14 The costly admission: NO A costly admission is the open ground of section 8.
-- re-t15 Preempt the objection: NO The doubt a reader forms about a harness, whether it is only a long prompt, is not in the record, so naming it would invent a doubt.
-- re-t16 Refuse a claim you could make: NO Declining to list the parts would defeat the section, whose job is to name them.
-- re-t17 Isolation effect: NO The diagram may be the page's one diagram, but the mechanic needs a deliberate anomaly in a series of similar items, and there is no series.
-- re-t18 Zeigarnik effect: NO An unresolved thread is the open ending of section 8, and a gap here would withhold the concept this section must supply.
-- re-t19 Peak-end rule: LEVEL concept: Engineering one peak and an ending is a design of the whole page, set by the concept walk.
-- re-t20 The portable phrase: NO Harness is already the word, and a coined phrase on top would read as a personal brand tagline.
-- re-t21 Break the container: NO The diagram is the break from prose the outline already sets, so this entry would add nothing beyond what is planned.
-- re-t22 Reward the second look: NO It hides content behind attention, and the whole concept is what the reader needs at once.
-- re-t23 The overheard register: NO Found text staged around a definition would read as machine writing, a stop signal.
-- re-t30 Scene, not summary: NO A scene needs a moment, and a definition of a working harness has none.
-- re-t31 The deliberate snapshot: NO The five parts are all load bearing, so a chosen few would drop part of the concept.
-- re-t32 Constraint as form: LEVEL line: A one line label on each box of the diagram is a constraint on labels, not a move for a section.
-- re-t33 The wrong document type: NO A different genre as the container would be a costume, and the diagram is already the section's real form.
-- re-t34 Two lengths, both live: LEVEL concept: Two lengths of the same content are built across the whole page.
+- re-t01 Name the unnamed feeling: NO The strain of one lead reviewing more screens than he can study already has a plain name.
+- re-t02 The specificity paradox: LEVEL line: Choosing the specific rule that buttons in a dialog usually fill is a detail choice made inside the example.
+- re-t03 The competence-adjacent admission: NO A competence admission here would blur the standard the harness exists to hold.
+- re-t03b The false-consensus trap: NO No confessed habit appears in the harness section, so the trap has nothing to catch.
+- re-t03c The false-uniqueness trap: NO The section claims no trait such as rigour, and shows the path and one rule instead.
+- re-t03d Trust their read, not yours: NO There is no disclosure in the harness section for the dial to apply to; the open ground is section 8.
+- re-t04 The private ritual: NO His review habits are not recorded as a private ritual, so naming one would be invented.
+- re-t05 The thing you assumed was just you: NO No experience he assumed was only his is in the record for the harness.
+- re-t06 Rule of three, broken: NO Breaking a list of three among the parts of the harness would make the diagram a gag.
+- re-t07 Misdirection / the turn: LEVEL line: A turn inside one sentence is a copy device applied when the harness paragraph is drafted.
+- re-t08 Bathos, deliberate anticlimax: NO A sincere build then a drop would puncture a section whose job is to hold a standard.
+- re-t09 Literalise the figurative: NO The word harness is a working term and not a dead metaphor to take literally.
+- re-t10 Interrupt your own sentence: NO No credentials are listed in the harness section for an aside to interrupt.
+- re-t11 Register clash: LEVEL line: A technical term beside a casual one is a clause level device for the harness paragraph.
+- re-t12 Metanoia, correct yourself in-line: NO Revising a claim in line would read as indecision in the account of what holds his standard.
+- re-t13 Pratfall effect: NO The flaw that would follow shown competence is the open ground of section 8.
+- re-t14 The costly admission: NO The admission that his review has not shrunk is section 8's and would be borrowed here.
+- re-t15 Preempt the objection: NO No recorded doubt about the harness is open at this point to name before the reader forms it.
+- re-t16 Refuse a claim you could make: NO Refusing to claim the harness fixes review would read as coy when section 8 states the gap plainly.
+- re-t17 Isolation effect: NO The popover that keeps its own rule is the one exception here, and it is part of the example, not a planted anomaly.
+- re-t18 Zeigarnik effect: NO Leaving the harness open would withhold the whole before its parts, and the open ending is section 8's.
+- re-t19 Peak-end rule: LEVEL concept: A peak and an end are chosen once across the page and not inside a middle section.
+- re-t20 The portable phrase: NO A coined phrase for the harness would read as a tagline, and the page uses the plain word.
+- re-t21 Break the container: NO Choosing a different container for the harness is layout, which D2 holds back for now.
+- re-t22 Reward the second look: NO It hides content behind a second look, and the path is what the reader needs first.
+- re-t23 The overheard register: NO Found text around the harness would be staged and read as machine writing.
+- re-t30 Scene, not summary: NO A scene needs a single moment, and the harness is a standing path and not an event.
+- re-t31 The deliberate snapshot: NO A framed snapshot of some harness parts would hide the whole, which the section exists to give.
+- re-t32 Constraint as form: NO A fixed form would cap the path, whose steps need different amounts of explanation.
+- re-t33 The wrong document type: NO Writing the harness as a changelog or spec sheet would be a costume around a path that needs a diagram.
+- re-t34 Two lengths, both live: LEVEL concept: Offering a short and a long version is a page design, set at the concept walk.
 - re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
-- re-t36 The self-interview: NO A question asked of himself would suit an objection and this section states a concept, not an objection.
-- re-t37 Show the artifact, skip the adjective: FIT The real rule file excerpt with its reason shown cropped lets the reader see that reasons are kept without being told.
-- re-t38 The oddly precise number: LEVEL line: Exact figures such as five parts are a printing choice inside a sentence.
-- re-t39 Name the actual thing: LEVEL line: Naming the real parts, the screen brief and the replay set, is a wording choice applied in each label.
-- re-t40 The one-line paragraph: LEVEL line: A sentence alone between two blocks is an emphasis device for one line.
-- re-t41 Vary sentence length hard: LEVEL line: Varying sentence length is a copy rule applied once paragraphs are drafted.
-- re-t42 It is a website, not a page: LEVEL concept: How the page uses the web as a medium is a page design, and layout is held back for now (D2).
+- re-t36 The self-interview: NO A Q and A would turn the harness section into a different genre from the idea it carries (E18).
+- re-t37 Show the artifact, skip the adjective: FIT Showing one real excerpt of the rule and its reason lets the reader see that reasons are kept beside rules without an adjective.
+- re-t38 The oddly precise number: LEVEL line: Printing the exact number of parts is a figure choice inside one sentence.
+- re-t39 Name the actual thing: LEVEL line: Naming the screen brief, the decisions file and the replay set by name is a label choice applied in the diagram.
+- re-t40 The one-line paragraph: LEVEL line: A one sentence paragraph defining the harness is an emphasis device for the copy stage.
+- re-t41 Vary sentence length hard: LEVEL line: Varying sentence length is applied when the harness paragraph is drafted.
+- re-t42 It is a website, not a page: LEVEL concept: Whether the diagram moves is a medium choice for the whole page, held back by D2.
 - re-t43 The unexplained reference: NO Refusing to gloss the harness would leave the reader without the one term the section exists to define.
-- re-t44 Omit the expected thing: NO Leaving out an expected element needs a convention strong enough that absence is loud, and a harness section has none.
-- re-t45 Serious content, casual delivery: LEVEL line: Flat delivery of weighty content is a tone choice made when the lines are written.
-- re-t46 Be useful, not impressive: NO The example rule is already cs-t33's instance, so calling it a gift adds nothing and invites a lesson tone.
-- re-t24 Say the quiet part about the format: NO The page's one meta move is walked in section 4, and this section raises no doubt about its own format.
+- re-t44 Omit the expected thing: NO Leaving out an expected element needs a strong convention, and a harness section has none.
+- re-t45 Serious content, casual delivery: LEVEL line: Flat delivery of a weighty claim about his standard is a tone choice made at the copy stage.
+- re-t46 Be useful, not impressive: NO Calling the example rule a gift adds nothing and invites a lesson tone.
+- re-t24 Say the quiet part about the format: NO The page's one meta move is spent in section 4, and this section raises no doubt about its own format.
 
 ### Weigh
-- cs-t02 State the warrant: Would give the reason a rule carries its reason: without it an agent cannot tell when a rule stops applying, which is why a popover whose content needs something else keeps its own rule. Fails here if: every part gets a warrant, so the diagram becomes five rationales.
-- cs-t03 Qualify the scope, keep the commitment: Would commit to the rules being written for whatever tool comes next while qualifying that only the design file is reached so far. Fails here if: the hedge spreads over the whole concept, so the harness reads as unproven.
-- cs-t06 Answer first: Would state what the harness is in the first sentence and group the five parts under it, so the whole arrives before any part. Fails here if: the lead sentence is a deliverable such as I set up a harness, which a reader cannot disagree with, so it is a label and not an answer.
-- cs-t15 Order by cause, not by deliverable: Would draw the harness as the path of one screen, from the brief through the rules, the checks and his review, with each correction returning to the rules and the replay set testing every change. Fails here if: story order turns into a diary of dates, or each step lacks a because linking it to the last.
-- cs-t33 One instance, flagged as typical: Would tell one rule fully, buttons in a dialog or popover usually fill with the popover that keeps its own rule, and say it is one of many entries in the decisions file that each keep a why. Fails here if: the rule is chosen because it is the best and not typical, or it slides into the decided and rejected record E17 bars.
-- cs-t38 The curse of knowledge: Would gloss harness and replay set in a few words so the reader holds the terms the argument depends on. Fails here if: every term is glossed, which slows the skim and talks down to a design lead.
-- cs-t39 Announce the count: Would announce that the harness has five parts before the diagram shows them, so the reader budgets attention. Fails here if: the count does not match the diagram, or it reads as a template.
-- re-t37 Show the artifact, skip the adjective: Would show one real artifact, a cropped excerpt of the rule and its reason, so the reader reaches the idea that reasons are kept from the object. Fails here if: the excerpt needs a paragraph of setup, or it is a decisions log entry whose Decided by line reads as a verdict record.
+- cs-t01 The deep issue: Would state the goal (one standard on every screen), the complication (AI makes more screens than one lead can study) and the question of how a standard holds, so the section opens on problem 3. Fails here if: it opens on a question right after section 4 does, so two sections in a row open the same way, or the question reads as the old library falling short, which L1 bars.
+- cs-t02 State the warrant: Would give the reason behind the harness, that a correction held only in his head is lost on the next screen so each lands as a check, a rule with its reason or his review, and the same reason sits beside each rule. Fails here if: every part gets a warrant so the diagram becomes five rationales, or it spends the warrant that section 6 builds on.
+- cs-t06 Answer first: Would state what the harness is in the first sentence and group the five parts under it, so the whole arrives before any part. Fails here if: the lead sentence is a deliverable such as I set up a harness, which a reader cannot disagree with, so it is a label and not an answer, and section 1 already holds the page's answer first move.
+- cs-t15 Order by cause, not by deliverable: Would draw the harness as the path of one screen, from the brief through the rules, the checks and his review, with each correction returning to the rules and the replay set testing every change. Fails here if: story order turns into a diary of dates, or a step lacks a because linking it to the last.
+- cs-t33 One instance, flagged as typical: Would tell one rule fully, buttons in a dialog or popover usually fill with the popover that keeps its own rule, and say it is one of many entries that each keep a why. Fails here if: the rule is chosen because it is the best and not typical, or it repeats section 3's one instance move so the page does the same thing twice.
+- cs-t38 The curse of knowledge: Would gloss harness and replay set in a few words so the reader holds the two terms the argument depends on. Fails here if: every term is glossed, which slows the skim and talks down to a design lead, or the gloss repeats what section 2 already defined.
+- cs-t39 Announce the count: Would say the harness has five parts before the diagram shows them, so the reader budgets attention and checks the picture against the number. Fails here if: the count does not match the diagram, or it reads as a template count used on every page.
+- re-t37 Show the artifact, skip the adjective: Would show one real artifact, a cropped excerpt of the rule and its reason, so the reader sees that reasons are kept without an adjective. Fails here if: the excerpt needs a paragraph of setup, or it is a decisions log entry whose Decided by line reads as a verdict record.
 
 ### Pick
 Pick: cs-t15 Order by cause, not by deliverable
-Support: cs-t33 One instance, flagged as typical
-Why it's here: The harness is named once as everything an AI works inside when it builds for Mondai, then drawn as the path one screen takes through it: the brief, the rules with their reasons, the checks on the design file and my review, with each correction going back into the rules and a replay set of my past corrections testing every change. One rule and its reason shows what a part looks like.
-Reader: A hiring manager gets the whole in one sentence and one diagram, so it survives a skim, and reads a designer who built the system that holds his standard, which reads senior. The stop signals to watch are a structure he cannot follow and the wrong plot: the path answers the first, and the section opens on what the AI works inside, never on the library falling short.
-Asks: E7, E8, E10, E12, E16, E17, L1, L2, L3, L4
-Plain: Plain writing would list the five parts as artifacts, which is the order that made his note say parts appear with no whole. The path of a screen gives the parts their order and shows why each exists, which a list cannot.
-Risk: Story order turns into a diary or a textbook process diagram: a dated sequence of his thinking, or boxes any team could draw. Guard: the order is the path of one screen and never dates, each arrow carries a because (a script can test it, so it goes to the checks; it needs judgment, so it comes to me), every box is a real Mondai part by name, the loop back from correction to rules is drawn, and the unbuilt reach past the design file is stated in the same paragraph as the tool free claim.
-Runner up: cs-t39 Announce the count. It tells the reader there are five parts but leaves the connections to be rebuilt, and five named parts in a row is the order by artifact that the pick replaces.
-Blind reader: A cs-t39, B cs-t15; chose cs-t39. Announcing the count lets a cold reader hold the whole harness before any part appears.
-Resolved: the pick stands. His note asked for the harness introduced as a concept as a whole, and a count gives a number of parts, not a whole; the path one screen takes through the harness is the whole, drawn once, and the guard already names every part by name so the reader can count them. The number of parts can be said in passing in the copy; it is not a second move.
+Support: cs-t39 Announce the count
+Why it's here: The section opens on problem 3, one person's eye, and says once what the harness is: everything an AI works inside when it builds for Mondai. One diagram then draws the path a screen takes through its five parts, from the brief through the rules with their reasons and the checks on the design file to my review, with each correction going back into the rules and the replay set of my past corrections testing every change. One rule with its reason shows what a part looks like: buttons in a dialog or popover usually fill, a default and not a law.
+Reader: A hiring manager gets the whole in one sentence and one diagram, so it survives a skim, and reads a designer who built something that holds his standard when he is not looking, which reads senior. The stop signal to watch is a structure he cannot follow; the path and the count answer it, and opening on a standing condition keeps the plot off the old library falling short.
+Asks: E7, E8, E10, E13, E16, E17, L1, L2, L3, L4
+Plain: Plain writing would list the parts as artifacts, which is the order that left parts with no whole in his note. The path gives the parts an order and a because each, which a list cannot, and the count tells him how many parts to look for.
+Risk: Order by cause slides into a diary of dates or a textbook process diagram of boxes any team could draw, and the count does not match the drawing. Guard: the order is the path of one screen with no dates, each arrow carries a because (a script can test it so it goes to the checks; it needs judgment so it comes to me), every box is a real Mondai part by name, the loop from correction back to the rules is drawn, and the count in the copy is checked against the diagram.
+Runner up: cs-t02 State the warrant. The thinking, that a correction held only in his head is lost on the next screen, is carried as plain reasoning whichever move leads, and spending a deliberate warrant here would make section 6's warrant the second of two and tip both toward a rationale recital.
+Blind reader: A cs-t02, B cs-t15; chose cs-t02. The unit's job is a rule with its reason, and the warrant is that reason.
+Resolved: the pick stands. His note asks for the harness introduced as a whole before its parts, and the path a screen takes through it is that whole; the rule with its reason is one example inside the section, carried by the support. Section 6 leads with the warrant, so leading section 5 with it too would give two sections the same move in a row.
 
 ## Unit: section 6
 Level: section
 Section: 6
-Job: Show that his standard does not depend on who or what drew a screen: what a script can test runs as a check on the design file, what needs judgment comes to him and each correction he makes goes back into the harness as a new check or rule, with the log of checks proven on planted mistakes growing from 10 rows on 14 Oct to 74 on 6 Nov. The condition it answers is one person's eye. Ask ids carried: E8, E11, E16, A8, A9, F3.
+Job: Open on one person's eye, the standing condition that more screens than one lead can study make worse, and show why his standard still holds: what a script can test runs as a check on the design file; what needs judgment comes to him; each correction goes back in as a new check or rule; a check counts only once it has caught mistakes planted on purpose, with the log growing from 10 rows on 14 Oct to 74 on 6 Nov. Ask ids carried: E8, E11, E13, E16, A8, A9, F3.
 
 ### Screen
-- cs-t01 The deep issue: NO Section 2's third card already poses the question this section opens on, whether one person's standard can be held once AI makes more screens than he can study, so a syllogism would restate the card before the section starts.
-- cs-t02 State the warrant: FIT The inference an outsider gets wrong is why a check counts: one never shown a planted mistake can pass everything, so a pass means something only after it has caught planted ones.
-- cs-t03 Qualify the scope, keep the commitment: FIT The claim has edges worth stating: a script tests only what a script can test; the ledger counts checks proven and not screens passed; 8 of its 74 rows are not a plain pass.
+- cs-t01 The deep issue: NO Section 2's third card and this section's own opening already pose the problem, whether one person's standard holds once AI makes more screens than he can study, so a syllogism would say it a third time.
+- cs-t02 State the warrant: FIT The inference an outsider gets wrong is why a check counts: one never shown a planted mistake can pass everything, so a pass means something only after it has caught planted ones, and the thinking beside it leans on that reason.
+- cs-t03 Qualify the scope, keep the commitment: FIT The claim has edges worth stating: a script tests only what a script can test; the log counts checks proven and not screens passed; 8 of its 74 rows are not a plain pass.
 - cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is an account of what was known on the day a call was made, which is that timeline.
-- cs-t05 Name the standard of review: NO The section describes how a standard is held and does not grade a decision, so naming a bar of review for his calls would pull it toward the verdict spine.
-- cs-t06 Answer first: LEVEL concept: leading with the conclusion is the hero's job; this section comes after section 5 has set out the whole harness and enters on its own condition.
-- cs-t07 Greever's third question: NO It audits a design decision against three questions and this section has no decision, only a mechanism of checks and review; the bank also says its book passage is unconfirmed.
-- cs-t08 Cite the record: LEVEL line: a pointer to the ledger row or to the check shown belongs in the image caption, where the reader can see what it cites.
-- cs-t09 Date and author on every artifact: LEVEL line: a date and a maker on the check and review note image go in its caption, which is walked as its own line unit.
-- cs-t10 Only evidence that tells the options apart: FIT The record offers the planted mistake ledger, the hook log of blocked turns, the replay set and the screen critic scores; keeping the one that would look different if checks had never been proven is a real cut.
-- cs-t11 Precision with its derivation: FIT The ledger count needs its starting point to read as counted: 10 rows at the end of 14 Oct, 74 read on 6 Nov, of which 66 plain pass, 3 fail, 4 mixed and 1 has no verdict.
-- cs-t12 Before and after asserts a cause: NO Setting 10 rows beside 74 counts checks proven and asserts no cause of better screens; that cause is section 7's pair, and here the pairing would add a claim the number does not make.
-- cs-t13 Concrete wording is not proof: NO It corrects another tactic and is not a move; the counts here rest on the ledger and not on how concrete the wording is.
-- cs-t14 Clues before the reveal: NO There is no reveal to build toward because the mechanism is the claim, and holding it behind clues would delay what the reader needs to follow the section.
-- cs-t15 Order by cause, not by deliverable: NO The section already runs in the order of the mechanism, script check then review then the correction going back, so reordering by cause moves nothing and a diary of checks would be its failure.
-- cs-t16 Put the decision in the stress position: LEVEL line: where a finding lands inside a sentence is a copy pass applied as each sentence is written.
-- cs-t17 The nut graf: NO The section does not open on an image or a moment, so there is no scene for a nut graf to follow.
-- cs-t18 Chekhov's rifle: LEVEL concept: planting one person's eye in section 2 and paying it off here is a page design set in the concept walk, and this section only receives it.
-- cs-t19 The howcatchem: LEVEL concept: stating the outcome early is how the hero opens the page; in this section the outcome is the content.
-- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: one person's eye is a standing condition that stays true, and his review rounds have not shrunk (N12), so a complication resolved by his hand would make it a fault fixed.
-- cs-t21 Name what it cost: NO The record holds no cost of the checks; the review still coming to him is section 8's ground and naming it here would borrow it.
+- cs-t05 Name the standard of review: NO The section explains how a standard is held and grades no decision of his, so naming a bar of review would turn it into a verdict on his calls.
+- cs-t06 Answer first: LEVEL concept: leading with the conclusion is the hero's job, and this section enters on its own problem after section 5 has set out the harness.
+- cs-t07 Greever's third question: NO It audits a design decision against three questions, and this section holds a mechanism of checks and review, not a decision; the bank also says its book passage is unconfirmed.
+- cs-t08 Cite the record: LEVEL line: a pointer to the log row or to the check shown belongs in the image caption, where the reader can see what it cites.
+- cs-t09 Date and author on every artifact: LEVEL line: a date and a maker for the check and the review note go in the image caption, which is walked as its own line.
+- cs-t10 Only evidence that tells the options apart: FIT The record holds the planted mistake log, the hook log of blocked turns, the replay set and the screen critic scores; keeping only the one that would look different if checks had never been proven is a real cut.
+- cs-t11 Precision with its derivation: FIT The log count needs its starting point to read as counted: 10 rows at the end of 14 Oct, 74 read on 6 Nov, of which 66 are a plain pass, 3 a fail, 4 mixed and 1 with no verdict.
+- cs-t12 Before and after asserts a cause: NO Setting 10 rows beside 74 counts checks proven and asserts no cause of better screens; the causal pair belongs to section 7, and here it would add a claim the number does not make.
+- cs-t13 Concrete wording is not proof: NO It corrects another tactic and offers no move; the counts here rest on the log and not on how concrete the wording is.
+- cs-t14 Clues before the reveal: NO The mechanism is the claim, so holding it behind clues would delay what the reader needs in order to follow the section.
+- cs-t15 Order by cause, not by deliverable: NO Section 5 already ran the path in the order a screen meets it; here the order is the mechanism itself, and a rebuild by cause would repeat section 5 or become a diary of checks.
+- cs-t16 Put the decision in the stress position: LEVEL line: where a finding lands inside a sentence is settled as each sentence is written.
+- cs-t17 The nut graf: NO The section opens on a problem and not on an image or a moment, so there is no scene for a nut graf to follow.
+- cs-t18 Chekhov's rifle: LEVEL concept: planting one person's eye in section 2 and paying it off across sections 5 to 8 is set in the concept walk, and this section only receives it.
+- cs-t19 The howcatchem: LEVEL concept: stating the outcome early is how the hero opens the page; in this section the mechanism is the content.
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: problems stay standing conditions and never a fault being fixed; one person's eye is still true at the end (N12 shows his review rounds have not shrunk), and a complication resolved by his hand would make it a fault fixed.
+- cs-t21 Name what it cost: NO The record holds no cost of the checks; the review still coming to him is section 8's ground, and naming it here would borrow it.
 - cs-t22 The call you lost: NO No call he lost appears anywhere in this section's record.
-- cs-t23 Scene at the hardest moment: NO The record is a ledger of counted checks with no hardest moment kept as a scene, so one would have to be invented.
+- cs-t23 Scene at the hardest moment: NO The record is a log of counted checks with no hardest moment kept as a scene, so one would have to be invented.
 - cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed; this entry's mechanic shows a rejected option and refutes it.
-- cs-t25 Steal the thunder: NO The one damaging fact here, 8 of 74 rows not a plain pass, is printed in the count itself, and the larger gaps are section 8's, so no fact is left to disclose first.
-- cs-t26 Inoculate against the interview question: FIT The doubt a design lead will hold about an AI harness is who checks the checks, and the planted mistake ledger is the real answer to it.
-- cs-t27 Put the agent in the sentence: LEVEL line: who is the subject of a sentence, the check, the agent or him, is settled as each sentence is written, with I for his corrections.
+- cs-t25 Steal the thunder: NO The one damaging fact here, 8 of 74 rows not a plain pass, is printed in the count itself and the larger gaps are section 8's, so nothing is left to disclose first.
+- cs-t26 Inoculate against the interview question: FIT The doubt a design lead holds about any AI harness is who checks the checks, and the planted mistake log is the real answer to it.
+- cs-t27 Put the agent in the sentence: LEVEL line: who is the subject of each sentence, the check, the agent or him, is settled as it is written, with I for his corrections.
 - cs-t28 The limitations paragraph: LEVEL concept: the limitations paragraph sits near the end of the page as section 8, so this section carries only a clause of scope.
-- cs-t29 The wrong turn and the signal you missed: NO The record shows no mistake of his in this section and no missed signal, and the 14 Oct count told as a miss would be the problem then fix concept he refused.
-- cs-t30 Cut between decisions, never inside one: NO No decision sits between steps to cut around, because the section describes a mechanism and not a run of decisions.
-- cs-t31 Scene for minutes, summary for months: NO A scene must contain a decision and the record gives none for a check or review note here, so a scene would be invented.
-- cs-t32 Cut for the emotion: NO No moment of doubt is in this section's record, and a felt moment would be manufactured stakes.
-- cs-t33 One instance, flagged as typical: NO The image is already one check, but calling it typical of the 74 rows needs a record that they share a shape, and the ledger holds failing and mixed rows, so typical cannot be backed.
-- cs-t34 Fewer, stronger: NO The section holds one claim in three parts that lean on each other, so cutting a part weakens the rest and does not lift it.
+- cs-t29 The wrong turn and the signal you missed: NO The record shows no mistake of his here and no missed signal, and the 14 Oct count told as a miss would be the problem then fix plot he refused.
+- cs-t30 Cut between decisions, never inside one: NO There is no run of decisions with dull bits between them to cut around, because the section describes a mechanism.
+- cs-t31 Scene for minutes, summary for months: NO A scene must contain a decision, and the record gives none for a check or a review note, so a scene would be invented.
+- cs-t32 Cut for the emotion: NO No moment of doubt sits in this section's record, and a felt moment would be manufactured stakes.
+- cs-t33 One instance, flagged as typical: NO Calling the one check shown typical of the 74 rows needs a record that they share a shape, and the log holds failing and mixed rows.
+- cs-t34 Fewer, stronger: NO The section holds one claim in three parts that lean on each other, so cutting a part weakens the rest.
 - cs-t35 Two readers, two budgets: LEVEL concept: a skim path and a read path are built across the whole page; this section only supplies its caption and first line.
 - cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
 - cs-t37 The six-second number is folklore: NO It corrects a claim about review times and offers this section no move.
-- cs-t38 The curse of knowledge: LEVEL line: glossing check, planted mistake and ledger for a cold reader is done as the copy is written, and only for the terms the argument leans on.
+- cs-t38 The curse of knowledge: LEVEL line: glossing check, planted mistake and log for a cold reader is done as the copy is written, and only for the terms the argument leans on.
 - cs-t39 Announce the count: LEVEL line: announcing the three parts would be one opening sentence at most, and section 5 has already named them.
 - cs-t40 The inevitable decision: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t41 The seductive artifact: CHECK read in the anti pass against the picks of sections 6 to 8
@@ -779,116 +782,117 @@ Job: Show that his standard does not depend on who or what drew a screen: what a
 - cs-t47 The villain stakeholder: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t48 The rationale recital: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t49 The frankenbite: CHECK read in the anti pass against the picks of sections 6 to 8
-- re-t01 Name the unnamed feeling: NO There is no unnamed feeling in a section about checks and review, and a named feeling would explain how he thinks, which STANDING-LATER L4 keeps off the page.
-- re-t02 The specificity paradox: LEVEL line: which planted mistake to name, a real one from the ledger such as a gap not tied to a spacing variable, is a detail picked when the copy is written.
-- re-t03 The competence-adjacent admission: NO It is an admission about his own competence, and this section is about what holds without it, so the admission would pull attention off the mechanism.
+- re-t01 Name the unnamed feeling: NO There is no unnamed feeling in a section about checks and review, and naming one would explain how he thinks, which reference/design-system-cs/asks/STANDING-LATER.md L4 keeps off the page.
+- re-t02 The specificity paradox: LEVEL line: which planted mistake to name, a real one from the log such as a gap not tied to a spacing variable, is a detail picked when the copy is written.
+- re-t03 The competence-adjacent admission: NO It is an admission about his own competence, and this section is about what holds without relying on it, so the admission would pull attention off the mechanism.
 - re-t03b The false-consensus trap: NO It warns against confessing common habits, and this section confesses nothing.
-- re-t03c The false-uniqueness trap: NO It warns that a plainly stated good trait gives the reader nothing, which the section already respects by showing checks and a note and never asserting that his standard is high.
+- re-t03c The false-uniqueness trap: NO It warns that a plainly stated good trait gives the reader nothing, which the section already respects by showing a check and a note rather than asserting that his standard is high.
 - re-t03d Trust their read, not yours: NO It calibrates how much vulnerability to disclose, and the section discloses none beyond its scope edges.
-- re-t04 The private ritual: NO A private ritual would describe how he works day to day, and STANDING-LATER L4 says no stage sets out to explain how he works.
+- re-t04 The private ritual: RULE reference/design-system-cs/asks/STANDING-LATER.md L4: no stage file or page sets out to explain how he thinks or works; this entry's mechanic is a private ritual, which would describe how he works day to day.
 - re-t05 The thing you assumed was just you: NO It states a flat shared assumption, and nothing in a harness mechanism is a thing the reader assumed was only theirs.
-- re-t06 Rule of three, broken: NO The three parts are a real sequence and breaking its pattern for a joke would clash with an evidence section.
-- re-t07 Misdirection / the turn: NO A sentence turn is a voice flourish and the record holds no reversal to set up.
-- re-t08 Bathos, deliberate anticlimax: NO It needs sincere altitude to drop from, and a deflating line would undercut the counts the section rests on.
-- re-t09 Literalise the figurative: NO No worn metaphor sits in the section to take literally, and planted mistake is already literal testing vocabulary.
-- re-t10 Interrupt your own sentence: NO An aside in another register is About page personality and would break the section's flat record voice.
-- re-t11 Register clash: NO Pairing a technical term with a casual one is a voice device, and the terms here, check and ledger, must stay exact.
-- re-t12 Metanoia, correct yourself in-line: NO Correcting himself mid sentence would read as indecision about counts that must read as settled.
-- re-t13 Pratfall effect: NO It needs a small blunder after competence and the record gives none here; the weak spots belong to section 8.
-- re-t14 The costly admission: NO The admission that his review remains the last step is section 8's job, and spending it here would pre-empt the section that must carry it.
-- re-t15 Preempt the objection: LEVEL line: naming the doubt as the reader forms it is a sentence level voice move, and at section scale the same job is cs-t26, which carries the answer too.
-- re-t16 Refuse a claim you could make: NO The claim he could make, that checks hold quality completely, is untrue, so stating the limit outright is the point and a coy refusal adds nothing.
-- re-t17 Isolation effect: LEVEL concept: one deliberate anomaly is chosen across the page and not for a single section.
-- re-t18 Zeigarnik effect: NO Open threads are section 8's job, and a thread left open here would blur the answer this section gives.
-- re-t19 Peak-end rule: LEVEL concept: one peak and a last line are shaped across the whole page.
-- re-t20 The portable phrase: NO A new coinage would compete with the page's own phrase AI scalable, and planted mistake is already a plain term in testing.
-- re-t21 Break the container: NO Breaking the container is an About page move, and layout is left for later by STANDING-1DEC D2.
-- re-t22 Reward the second look: NO Hiding the counts or the note behind an interaction would put load bearing evidence where a skimmer may never look.
-- re-t23 The overheard register: NO An overheard register would read as staged beside a ledger of counted checks.
-- re-t30 Scene, not summary: NO Profile scene writing needs a specific moment, and the record gives none for this mechanism.
-- re-t31 The deliberate snapshot: NO The composed omissions it asks for are what cs-t10 does with a stricter test, so it adds no separate move.
-- re-t32 Constraint as form: NO A visible length rule could force out the scope edges, 8 non plain rows and judgment staying with him, that the section must keep.
-- re-t33 The wrong document type: NO A different genre would be decoration, and the ledger the section cites is already the real document.
-- re-t34 Two lengths, both live: LEVEL line: a short and a long version live as the caption and the section body, so it works only as a caption and body pairing.
+- re-t06 Rule of three, broken: NO The three parts are a real sequence, and breaking its pattern for a joke would clash with an evidence section.
+- re-t07 Misdirection / the turn: NO A turn at sentence scale would make a count read as a punchline, and this section needs its numbers believed.
+- re-t08 Bathos, deliberate anticlimax: NO A deliberate anticlimax would puncture a section whose weight is that the checks were proven, and there is no sincere build to drop from.
+- re-t09 Literalise the figurative: NO No dead metaphor sits among this section's terms to take literally.
+- re-t10 Interrupt your own sentence: NO An aside that interrupts a sentence of counts would read as placed, and the section carries no list of credentials to break into.
+- re-t11 Register clash: NO A technical term beside a casual one is voice, and this section's terms, check and planted mistake, are meant to be read plainly.
+- re-t12 Metanoia, correct yourself in-line: NO A mid sentence correction shows thinking in real time, and this section states a settled mechanism.
+- re-t13 Pratfall effect: NO It needs a small blunder after established competence, and the 8 of 74 rows that are not a plain pass are counts and not a failing of his.
+- re-t14 The costly admission: NO The costly admission lives in section 8 where the unshrunk review sits, and here it would borrow that ground and echo the scope clause.
+- re-t15 Preempt the objection: NO Naming the doubt alone adds nothing; the doubt of who checks the checks is only worth raising with the log as its answer, which is cs-t26's move.
+- re-t16 Refuse a claim you could make: NO There is no claim he is entitled to and declines to state, and a refusal would read as coy beside a log that prints its own failing rows.
+- re-t17 Isolation effect: NO One deliberate anomaly needs an otherwise uniform page to stand out against, and an evidence section is not where to place it.
+- re-t18 Zeigarnik effect: NO An unresolved thread would hang on the checks, and section 8 owns what is left open, so a hook here would read as manufactured.
+- re-t19 Peak-end rule: LEVEL concept: the page's one peak and its last line are set across the whole page, and a middle evidence section is not where it should peak.
+- re-t20 The portable phrase: LEVEL concept: a coined phrase for his own thing belongs to how the page names its parts, set in the concept walk, and a tagline here would read as a personal brand line.
+- re-t21 Break the container: NO The section shows the log and the review note as real objects, and a costume genre around them would add nothing the objects do not already say.
+- re-t22 Reward the second look: NO The log count and the scope clause are load bearing, and hiding anything behind a hover would put the reason the numbers rest on outside the skim.
+- re-t23 The overheard register: NO The review note is real found text already and is shown under re-t37; writing the section itself as an overheard note would put a stage voice on an evidence section.
+- re-t30 Scene, not summary: NO A scene needs a moment with a point, and the record gives none for a check, so the section would need an invented one.
+- re-t31 The deliberate snapshot: NO Cropping the log to a snapshot would hide the starting count the numbers need in order to read as counted.
+- re-t32 Constraint as form: NO A visible rule on the section's form would fight the content, which needs a reason, a count and a scope clause of different lengths.
+- re-t33 The wrong document type: NO The log and the note are shown as artifacts in the image already, and making the section itself a ledger genre would be a costume and drift toward the bullet form his rules refuse.
+- re-t34 Two lengths, both live: LEVEL concept: two lengths of the same idea are built across the page as hero and body, and this section supplies only its own first line.
 - re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
-- re-t36 The self-interview: NO Self written questions risk softness and a Q and A block is a different format from the page, while cs-t26 raises the one real question in plain prose.
-- re-t37 Show the artifact, skip the adjective: FIT The image can be a real artifact, one check running on a real screen and one review note beside the rule it became, so the reader reaches the idea that his corrections become rules from the objects themselves.
-- re-t38 The oddly precise number: LEVEL line: how a figure is printed is a copy decision, and the ledger already gives exact counts.
-- re-t39 Name the actual thing: LEVEL line: naming the real check, file and screen is a wording choice made when the copy is written.
-- re-t40 The one-line paragraph: LEVEL line: a sentence alone between two blocks is a copy device used only if the page needs a full stop there.
-- re-t41 Vary sentence length hard: LEVEL line: varying sentence length is a copy pass and not a move for a section.
-- re-t42 It is a website, not a page: NO Responsive web behaviour is layout, and layout is left for later by STANDING-1DEC D2.
-- re-t43 The unexplained reference: NO Refusing to gloss planted mistake would leave the section's key term unexplained to a cold reader.
-- re-t44 Omit the expected thing: NO The one expected thing a skimmer might look for, a coverage percentage, is absent because the record holds none, and a loud omission would invite the question.
-- re-t45 Serious content, casual delivery: LEVEL line: flat delivery of a serious fact is a register choice made when the copy is written.
-- re-t46 Be useful, not impressive: FIT The one thing a design lead can use directly is the practice itself, that a check counts only once it has caught mistakes planted on purpose, offered flat as a craft note.
-- re-t24 Say the quiet part about the format: NO Naming the format once is a page level meta move for the hero or the About page, and spending it in a mechanism section would make the page about itself.
+- re-t36 The self-interview: NO A question and answer block would break the prose of a case study section, and the one question worth asking, who checks the checks, is already carried by the opening.
+- re-t37 Show the artifact, skip the adjective: FIT A real check on a real screen beside one review note and the rule it became lets the reader reach the idea that his corrections become checks from the objects themselves.
+- re-t38 The oddly precise number: LEVEL line: the figures here are exact counts, and writing them as exact numbers is a copy rule applied as each figure is set.
+- re-t39 Name the actual thing: LEVEL line: which real check and which real rule to name is chosen when the copy is written.
+- re-t40 The one-line paragraph: LEVEL line: which sentence earns its own line is a copy pass.
+- re-t41 Vary sentence length hard: LEVEL line: sentence length is varied as the copy is written.
+- re-t42 It is a website, not a page: NO No interaction would mean anything on an evidence section, so a medium trick would read as showing off.
+- re-t43 The unexplained reference: NO The reader cannot follow the checks without the terms explained, so withholding a gloss would break the section.
+- re-t44 Omit the expected thing: NO No expected element of an evidence section is worth leaving out, and an absence would pass unnoticed.
+- re-t45 Serious content, casual delivery: LEVEL line: the flat register for weighty content is set sentence by sentence in the copy pass.
+- re-t46 Be useful, not impressive: FIT One usable practice for a design lead, count a check only after it has caught mistakes planted on purpose, said flat and without a lesson around it.
+- re-t24 Say the quiet part about the format: NO A line acknowledging the format is a one time spend, and the top of the page is where it would go, not an evidence section.
 
 ### Weigh
-- cs-t02 State the warrant: Would state the warrant the numbers lean on: a check never shown a planted mistake can pass everything, so a pass counts only after it caught planted ones, and a correction turned into a check no longer needs making by him. Fails here if: every link gets a warrant, or the section states as proven what the ledger shows only for 66 of 74 rows.
-- cs-t03 Qualify the scope, keep the commitment: Would set the edges of the claim: checks cover only what a script can test; the ledger counts checks proven and not screens passed; 8 of 74 rows are not a plain pass. It would keep the commitment that the harness holds the standard for what a script can test. Fails here if: the hedge spreads to every sentence so the section reads as not believing its own ledger.
-- cs-t10 Only evidence that tells the options apart: Would cut the section's evidence to the planted mistake ledger; the hook log, the replay set and the critic scores describe other jobs of the harness and would go. Fails here if: the cut removes context the reader needs, such as what a plain pass means, or leaves a count that no screen on the page shows.
-- cs-t11 Precision with its derivation: Would print the ledger with its starting point and source, 10 rows on 14 Oct and 74 on 6 Nov with 66 a plain pass, 3 a fail, 4 mixed and 1 with no verdict, so an expert reads it as counted. Fails here if: the count is precision about trivia or is printed without saying it counts checks proven and not coverage of screens.
-- cs-t26 Inoculate against the interview question: Would raise the doubt a design lead will hold, who checks the checks, then answer it with the planted mistake ledger before the reader meets it in an interview. Fails here if: the doubt is a straw man, or the answer overreaches, since the ledger shows checks caught planted mistakes and not that every real mistake is caught.
-- re-t37 Show the artifact, skip the adjective: Would show one real check on a real screen and one real review note beside the rule it became, so the reader reaches the idea that his corrections become rules from the objects. Fails here if: the artifact needs a paragraph of setup, or the note and rule are too small to read, so it proves nothing in three seconds.
+- cs-t02 State the warrant: Would state the warrant the numbers lean on: a check never shown a planted mistake can pass everything, so a pass counts only after it has caught planted ones, and a correction turned into a check no longer needs making by him. Fails here if: every link gets a warrant, or the section states as proven what the log shows only for 66 of its 74 rows.
+- cs-t03 Qualify the scope, keep the commitment: Would set the edges of the claim: checks cover only what a script can test; the log counts checks proven and not screens passed; 8 of 74 rows are not a plain pass. It would keep the commitment that the harness holds the standard for what a script can test. Fails here if: the hedge spreads to every sentence so the section reads as not believing its own log.
+- cs-t10 Only evidence that tells the options apart: Would cut the section's evidence to the planted mistake log; the hook log, the replay set and the critic scores describe other jobs of the harness and would go. Fails here if: the cut removes context the reader needs, such as what a plain pass means, or leaves a count that no image on the page shows.
+- cs-t11 Precision with its derivation: Would print the log with its starting point and source, 10 rows on 14 Oct and 74 on 6 Nov with 66 a plain pass, so an expert reads it as counted. Fails here if: the count is precision about trivia or is printed without saying it counts checks proven and not coverage of screens; it is also the second count at a baseline after section 4, so a third in section 7 would repeat the beat.
+- cs-t26 Inoculate against the interview question: Would raise the doubt a design lead will hold, who checks the checks, then answer it with the planted mistake log before the reader meets it in an interview. Fails here if: the doubt is a straw man, or the answer overreaches, since the log shows checks caught planted mistakes and not that every real mistake is caught.
+- re-t37 Show the artifact, skip the adjective: Would show one real check on a real screen and one real review note beside the rule it became, so the reader reaches the idea that his corrections become checks from the objects. Fails here if: the artifact needs a paragraph of setup, or the note and the rule are too small to read in three seconds.
 - re-t46 Be useful, not impressive: Would hand a design lead one usable practice, count a check only once it has caught planted mistakes, stated flat. Fails here if: it turns into a lesson about testing, which reads as a basic explanation to this reader and as a blog post.
 
 ### Pick
 Pick: cs-t02 State the warrant
 Support: re-t37 Show the artifact, skip the adjective
-Why it's here: A script can test some of what has to hold on every screen, and that runs as a check on the design file. What needs judgment comes to me, and each correction I make goes back into the harness as a new check or rule, so the next screen starts with it. A check only counts once it has caught mistakes planted on purpose: the log of those grew from 10 entries on 14 October to 74 on 6 November, 66 of them a plain pass.
-Reader: A cold design lead meets the doubt he would raise himself about any AI harness, who checks the checks, then gets the answer with counts and their starting point, which reads senior. It survives a skim because the image shows a real check and a real note beside the rule it became. The stop signals to watch are a basic explanation of testing and the wrong plot: if the 14 Oct count reads as a failure then fixed, it echoes the problem then fix concept he rejected.
-Asks: E8, E11, E16, A8, A9, F3
+Why it's here: A script can test some of what has to hold on every screen, and that runs as a check on the design file. What needs judgment comes to me, and each correction I make goes back in as a new check or rule, so my attention stays on what only judgment can settle. A check only counts once it has caught mistakes planted on purpose: the log of those grew from 10 entries on 14 October to 74 on 6 November, 66 of them a plain pass.
+Reader: A cold design lead meets the one reason the numbers rest on, that a pass counts only after the check caught planted mistakes, then the counts with their starting point, which reads senior. It survives a skim because the image shows a real check and a real note beside the rule it became. Stop signals watched: a basic explanation of testing, and the wrong plot, since the 14 Oct count read as a failure then fixed would echo the problem then fix plot he refused.
+Asks: E8, E11, E13, E16, A8, A9, F3
 Plain: Plain writing would say the harness has checks and print 74, and the reader would not know why a check should be trusted or why a correction stays fixed; the warrant gives the one reason the numbers rest on, which a plain account leaves out.
-Risk: Every link gets a warrant, or the section states as proven what the ledger shows only for 66 of 74 rows. Guard: one warrant only, the planted mistake rule, said once; print 10 and 74 as checks proven with their dates and the 66 plain pass; say in one clause that a check covers only what a script can test; give 14 Oct as a starting count and never as a failure then fixed.
+Risk: Every link gets a warrant, or the section states as proven what the log shows only for 66 of its 74 rows. Guard: one warrant only, the planted mistake rule, said once; print 10 and 74 as checks proven with their dates and the 66 plain pass; say in one clause that a check covers only what a script can test; give 14 Oct as a starting count and never as a failure then fixed; the image caption carries the review note's rule in one line with its reason.
 Runner up: cs-t26 Inoculate against the interview question. It names the doubt who checks the checks and answers it, but section 4 already opens on a named doubt, and two sections built as objection and answer read as a defensive page; the warrant answers the same doubt without staging it.
-Blind reader: A cs-t02, B cs-t26; chose cs-t02. Stating why a correction becomes a check is the senior judgment sentence and keeps the section about his eye.
+Blind reader: A cs-t02, B cs-t26; chose cs-t26. Raising whether one person's eye holds at scale and answering it with the planted mistake test lands harder.
+Resolved: the pick stands. Section 4 already opens on a named doubt answered with proof; a second objection and answer two sections later would make the page read defensive, which the earlier blind reader of this unit warned against. The warrant answers the same doubt without staging it, and the planted mistake log is printed under it either way.
 
 ## Unit: section 7
 Level: section
 Section: 7
-Job: Show the harness working once in Mondai's real sprints: the design check's five kinds of break reached developers 596 times on 99 screens in Journey Advisement and 97 times on 72 in Student Advisement, and none that the AI agents made in the two sprints since, Mentor events and Studio (42 screens, handoff 31 Oct), under the rule that a change ends only with the check clean, given as the record's reading and never as a speed story. Ask ids carried: E4, E9, E11, E12, C2, C4, D9, D16.
+Job: Open on problems 1 and 3 as they stand in real sprints, then show the system working once: the design check reads a finished feature for five kinds of break, two earlier features had 596 on 99 screens and 97 on 72 when checked after they were finished, and the two built since under the rule that a change ends only with the check clean reached developers with none that the AI agents made, Studio (42 screens, handed over 31 Oct) the newest, with sprints as setting and never a speed story. Ask ids carried: E4, E9, E11, E12, E13, C2, C4, D9, D16.
 
 ### Screen
-- cs-t01 The deep issue: NO The question would be whether a rule that ends a change only when the check is clean keeps breaks out of handoffs, which has one sane answer once the counts are shown, so it would be a description with a question mark.
-- cs-t02 State the warrant: FIT One inference is easy to get wrong: a change that cannot end until the check is clean keeps the five kinds of break from reaching developers, so the zero is the gate holding and not the agents drawing better.
-- cs-t03 Qualify the scope, keep the commitment: FIT The claim needs its edges: it holds for the two sprints built under the clean check rule, the early two counts were taken after the fact on 16 Oct and Studio has no baseline file.
-- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is an account of what was known on the day a call was made, which is that timeline.
-- cs-t05 Name the standard of review: NO The section judges by counts of breaks per feature and not by how fairly a decision should be graded, so naming a standard of review adds nothing.
-- cs-t06 Answer first: LEVEL concept: leading with the conclusion is how the page opens in section 1, and this section enters on conditions 01 and 03, so the answer cannot lead it.
-- cs-t07 Greever's third question: NO It audits design decisions and this section reports results from four sprints, not a decision; the bank also says its source passage is unconfirmed.
-- cs-t08 Cite the record: NO It wants each claim to point at an artifact on the page, but the page's one image shows Studio alone, so three of the four counts would cite a private repo file that no reader can open.
-- cs-t09 Date and author on every artifact: LEVEL line: a date and a maker belong in the caption under the Studio image, which is walked as its own line unit.
-- cs-t10 Only evidence that tells the options apart: FIT Most of the record on these sprints, active days, screens a day and working hours, would look the same with or without the rule and pulls toward the speed story that C4 and D16 bar, so keeping only what differs between the options is a real cut.
-- cs-t11 Precision with its derivation: FIT The counts need their screens and source to survive an expert reader: 596 on 99 screens, about 6.0 a screen, and 97 on 72, 1.3 a screen.
-- cs-t12 Before and after asserts a cause: FIT The content is two early sprints set against two later ones, and the reader will infer a cause; the entry says to back it or say plainly where it cannot be backed.
-- cs-t13 Concrete wording is not proof: NO It corrects another tactic and is not a move; these counts earn belief through screens and baselines and not through wording.
-- cs-t14 Clues before the reveal: FIT The counts and the five kinds of break could arrive before the rule is named, so the reader half derives that a change ending only with a clean check keeps the breaks out.
-- cs-t15 Order by cause, not by deliverable: NO The four sprints already sit in cause order with the rule between them, so the entry would move nothing, and its own failure is a diary.
-- cs-t16 Put the decision in the stress position: LEVEL line: the stress position is a sentence rule for where a finding lands, not a move for a whole section.
-- cs-t17 The nut graf: NO The section does not open on an image or a moment, and the nut graf belongs to the hero in section 1.
-- cs-t18 Chekhov's rifle: LEVEL concept: planting conditions 01 and 03 in section 2 and paying them off later is a page design, and this section receives it by opening on them.
-- cs-t19 The howcatchem: LEVEL concept: stating the outcome early is how the page opens; here the outcome is the section's content and not its frame.
-- cs-t20 Complication, then resolution by your own hand: NO The resolution here is a rule doing its work and not his hand, so the own effort test cannot be met without claiming the agents' zero as his effort, which E4 and F9 do not allow.
-- cs-t21 Name what it cost: NO The record holds no cost of the clean check rule; review rounds not shrinking is section 8's ground and naming it here would borrow it.
+- cs-t01 The deep issue: NO The section opens on the two standing conditions it answers, and a syllogism ahead of the counts would restate a problem the reader has met in section 2 and in this opening.
+- cs-t02 State the warrant: NO The warrant here is one clause, a change cannot end until the check is clean, which a smart reader supplies himself, so it would read as padding by its own failure line; section 6 has already spent the warrant.
+- cs-t03 Qualify the scope, keep the commitment: FIT The claim has real edges: the later two sprints were built under the clean check rule and reached developers with none the agents made, while the early two were counted after the fact, and the record reads the zero as the rule holding.
+- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic grades a decision by what was known when it was made, which would turn the sprints into that timeline.
+- cs-t05 Name the standard of review: NO Naming a bar of review would make the section a verdict on whether the sprints were good enough, when its job is to report what the check found.
+- cs-t06 Answer first: LEVEL concept: answer first is the hero's move for the whole page, and this section's answer is the count itself, which comes with its own opening on the conditions.
+- cs-t07 Greever's third question: NO It audits a design decision against three questions, and this section reports what a check found on four sprints, not a decision.
+- cs-t08 Cite the record: NO Three of the four counts cite files in a Mondai repo that no reader can open, so a pointer to them would cite nothing the reader can check on the page.
+- cs-t09 Date and author on every artifact: LEVEL line: dates on the counts, 16 Oct for the early two and 31 Oct for Studio's handoff, go in the sentences and the image caption that carry them.
+- cs-t10 Only evidence that tells the options apart: FIT The record offers the five kinds of break with their counts and also days, screens a day and hours; keeping what would look different without the rule and cutting what looks the same either way also keeps the section off a speed story.
+- cs-t11 Precision with its derivation: FIT Each count needs its screens and its source to read as counted, 596 on 99 screens and 97 on 72, with the later two given as none that the agents made.
+- cs-t12 Before and after asserts a cause: FIT Setting the early two sprints beside the later two invites the reader to infer that the clean check rule made the gap, which is the section's point if the cause can be backed.
+- cs-t13 Concrete wording is not proof: NO It corrects another tactic and offers no move; the counts rest on the check's output and not on how concrete the wording is.
+- cs-t14 Clues before the reveal: FIT Putting the early counts and the five kinds of break on the page before the rule is named lets the reader half derive the rule and believe it.
+- cs-t15 Order by cause, not by deliverable: NO Four sprints sit in this section and are not a chain of causes to reorder; sorting them by cause would arrange them as a story of faults fixed.
+- cs-t16 Put the decision in the stress position: LEVEL line: whether each sentence ends on the finding or on the process is settled as the sentence is written.
+- cs-t17 The nut graf: NO The section opens on two conditions and not on a scene or an image, so there is nothing for a nut graf to follow.
+- cs-t18 Chekhov's rifle: LEVEL concept: planting the conditions in section 2 and paying them off is set in the concept walk and in section 8's image, and this section only receives them.
+- cs-t19 The howcatchem: LEVEL concept: the outcome is stated early by the hero, and in this section the counts are the content and not a spoiler.
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: its mechanic is a complication resolved by his own hand, which here would be 596 breaks mended by his rule, and problems stay standing conditions and never a fault being fixed.
+- cs-t21 Name what it cost: NO The record holds no cost of the clean check rule to the sprints, and a cost named without a record would be invented.
 - cs-t22 The call you lost: NO No call he lost appears in this section's record.
-- cs-t23 Scene at the hardest moment: NO The record for these sprints is counts with no hardest moment kept as a scene, so a scene would be invented.
+- cs-t23 Scene at the hardest moment: NO The record holds no hardest moment of the Studio handoff kept as a scene, so one would have to be invented.
 - cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed; this entry's mechanic shows a rejected option and refutes it.
-- cs-t25 Steal the thunder: FIT Two damaging facts will come out for anyone who checks: the early counts were taken after the fact, and Studio has no baseline file.
-- cs-t26 Inoculate against the interview question: NO The objection that the later sprints were simply easier cannot be answered from the record, so raising it would plant a doubt with no refutation.
-- cs-t27 Put the agent in the sentence: LEVEL line: who is the subject of a sentence, the check, the agents or him, is a sentence rule applied when copy is written.
-- cs-t28 The limitations paragraph: LEVEL concept: the limitations paragraph is one short paragraph near the end of the page, which is section 8.
-- cs-t29 The wrong turn and the signal you missed: NO There is no mistake of his or missed signal in this record, and a break then fix shape would drift toward the concept he rejected.
-- cs-t30 Cut between decisions, never inside one: NO No decision sits between the sprints to cut around, because the section reports counts and not decisions.
-- cs-t31 Scene for minutes, summary for months: NO A scene has to contain a decision and none is in this section's record, so a scene on Studio would fail by its own failure line.
-- cs-t32 Cut for the emotion: NO No moment of doubt is in the record here, and a felt moment would be manufactured stakes.
-- cs-t33 One instance, flagged as typical: NO Studio is the cleanest of the four, with no baseline file, so telling it as the typical sprint fails by this entry's own failure line.
-- cs-t34 Fewer, stronger: NO The four counts are one comparison that needs two early and two later sprints, so cutting any of them weakens the reading and does not lift the rest.
-- cs-t35 Two readers, two budgets: LEVEL concept: a skim path and a read path are built across the whole page; this section supplies its caption, walked as its own unit.
+- cs-t25 Steal the thunder: FIT Two facts a design lead would find in the record, that the early counts were taken after the fact and that Studio has no baseline file, can be said first in his own frame so the reader weighs them less.
+- cs-t26 Inoculate against the interview question: NO The doubt that the later sprints were simply easier is answered by the scope clause, and a staged doubt and answer would be a third objection beat after sections 4 and 6.
+- cs-t27 Put the agent in the sentence: LEVEL line: who acts in each sentence, the check, the agents or him, is settled as it is written, with the agents named plainly as builders.
+- cs-t28 The limitations paragraph: LEVEL concept: the limitations paragraph is section 8's, and this section carries only the scope of its own claim.
+- cs-t29 The wrong turn and the signal you missed: NO The early counts told as a wrong turn he missed would be the problem then fix plot he refused, and the record shows no missed signal.
+- cs-t30 Cut between decisions, never inside one: NO The section is counts across four sprints and not a run of decisions with transit between them to cut.
+- cs-t31 Scene for minutes, summary for months: NO A scene must contain a decision, and the record holds counts and not a moment, so a scene would be invented.
+- cs-t32 Cut for the emotion: NO No moment of pressure or doubt is in this section's record, and a felt moment would be manufactured stakes.
+- cs-t33 One instance, flagged as typical: NO Studio is the cleanest sprint, so presenting it as typical of the later work would show the exception as the rule.
+- cs-t34 Fewer, stronger: NO Dropping Mentor events would leave one later sprint that could not be told from luck, and the range it removes is what shows the rule held twice.
+- cs-t35 Two readers, two budgets: LEVEL concept: a skim path and a read path are built across the whole page; this section supplies its first line and its caption.
 - cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
-- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and offers this section no move.
-- cs-t38 The curse of knowledge: NO The check and the handoff are introduced in sections 1 and 5, so glossing them again here would slow the read; the caption walks its own gloss.
-- cs-t39 Announce the count: LEVEL line: announcing five kinds of break is a count inside one sentence and not the shape of the section.
+- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and gives this section no move.
+- cs-t38 The curse of knowledge: LEVEL line: glossing Mondai's own sprint and feature names and the five kinds of break for a cold reader is done as the copy is written.
+- cs-t39 Announce the count: LEVEL line: announcing four sprints or five kinds of break is one clause at most, and it must match what the page shows.
 - cs-t40 The inevitable decision: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t41 The seductive artifact: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t42 The truthiness screenshot: CHECK read in the anti pass against the picks of sections 6 to 8
@@ -899,117 +903,116 @@ Job: Show the harness working once in Mondai's real sprints: the design check's 
 - cs-t47 The villain stakeholder: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t48 The rationale recital: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t49 The frankenbite: CHECK read in the anti pass against the picks of sections 6 to 8
-- re-t01 Name the unnamed feeling: NO This is evidence work, and the record holds no private feeling that a sentence could name for the reader.
-- re-t02 The specificity paradox: NO It builds recognition from a narrow personal detail, and this section earns trust through counts and not through a relatable one.
-- re-t03 The competence-adjacent admission: NO It is an admission about his own competence; the honest gaps belong to section 8, and here it would read as fishing for warmth.
-- re-t03b The false-consensus trap: NO It warns about confessing common habits and the section holds no confession to warn about.
-- re-t03c The false-uniqueness trap: NO It warns that plainly stated good traits give nothing, and the section states counts and not traits.
+- re-t01 Name the unnamed feeling: NO There is no unnamed feeling in a section of counts, and naming one would explain how he thinks, which reference/design-system-cs/asks/STANDING-LATER.md L4 keeps off the page.
+- re-t02 The specificity paradox: LEVEL line: which of the five kinds of break to name as the example, such as a colour not tied to the system, is a detail picked when the copy is written.
+- re-t03 The competence-adjacent admission: NO An admission about his own competence would pull attention off the check's findings, and the record holds none for these sprints.
+- re-t03b The false-consensus trap: NO It warns against confessing common habits, and this section confesses none.
+- re-t03c The false-uniqueness trap: NO It warns that a plainly stated good trait gives the reader nothing, which the section respects by showing counts and never asserting that the system is good.
 - re-t03d Trust their read, not yours: NO It calibrates how much vulnerability to disclose, and this section discloses none.
-- re-t04 The private ritual: NO A private ritual has no place in a section of counted sprints, and STANDING-LATER L4 keeps how he works off the page.
-- re-t05 The thing you assumed was just you: NO It is a flat statement of something the reader assumed was only theirs, and nothing in four sprints is that.
-- re-t06 Rule of three, broken: NO The counts fall in order and break no pattern a joke could use, and comic structure would clash with an evidence section.
-- re-t07 Misdirection / the turn: NO A sentence turn is a voice flourish that would cut against the record voice, and the sprints hold no reversal to set up.
-- re-t08 Bathos, deliberate anticlimax: NO It needs sincere altitude to drop from, and puncturing himself here would undercut the counts.
-- re-t09 Literalise the figurative: NO No worn metaphor sits in this section to take literally.
-- re-t10 Interrupt your own sentence: NO An aside in another register is About page personality and would break a section built on counts.
-- re-t11 Register clash: NO Pairing a technical term with a casual one is a voice device, and the terms here, design check and handoff, must stay exact.
-- re-t12 Metanoia, correct yourself in-line: NO Correcting himself mid sentence would read as indecision about numbers that must read as settled.
-- re-t13 Pratfall effect: NO It needs a small blunder after competence, and the early fault counts are measured baselines and not an admitted blunder.
-- re-t14 The costly admission: NO The costly admission is section 8's job; here the section only has to keep its claim inside the record.
-- re-t15 Preempt the objection: NO The doubt to name is the mismatch between sprints, and cs-t25 handles it with the actual facts, while this entry is a voice line.
-- re-t16 Refuse a claim you could make: NO The claims he could make, faster drawing and fewer review rounds, are not held by the record under E12, so refusing them is no choice and a pointed refusal would read coy.
-- re-t17 Isolation effect: LEVEL concept: one deliberate anomaly on a disciplined page is a page level choice.
-- re-t18 Zeigarnik effect: NO Open threads are section 8's job, and leaving one here would pre-empt it.
-- re-t19 Peak-end rule: LEVEL concept: one peak and a last line are shaped across the whole page.
-- re-t20 The portable phrase: NO A new coinage here would compete with the page's own phrase AI scalable and could read as a tagline.
-- re-t21 Break the container: NO Breaking the container is an About page move, and layout is for later by STANDING-1DEC D2.
-- re-t22 Reward the second look: NO Hiding the counts behind an interaction would put load bearing content where a skimmer may never find it.
-- re-t23 The overheard register: NO An overheard register would read as staged beside counted sprints.
-- re-t30 Scene, not summary: NO Profile scene writing needs a specific moment, and the record has none to drop the reader into.
-- re-t31 The deliberate snapshot: NO The composed omissions it asks for are what cs-t10 does with a stricter test.
-- re-t32 Constraint as form: NO A visible length constraint would fight the baselines and screen counts the section must carry.
-- re-t33 The wrong document type: NO A wrong genre is a costume device, and four counted sprints are a plain account.
-- re-t34 Two lengths, both live: LEVEL line: a short and a long version live together as the caption and the section body.
+- re-t04 The private ritual: RULE reference/design-system-cs/asks/STANDING-LATER.md L4: no stage file or page sets out to explain how he thinks or works; this entry's mechanic is a private ritual, which would describe how he works.
+- re-t05 The thing you assumed was just you: NO It states a flat shared assumption, and a count of breaks in handoffs is not a thing the reader assumed was only theirs.
+- re-t06 Rule of three, broken: NO The sprints are a real sequence of four, and breaking the pattern for effect would read as a joke on an evidence section.
+- re-t07 Misdirection / the turn: NO A turn at sentence scale would make 596 and 0 read as a punchline instead of a record.
+- re-t08 Bathos, deliberate anticlimax: NO An anticlimax would deflate a section whose point is that the count held, and there is no sincere altitude to drop from.
+- re-t09 Literalise the figurative: NO No dead metaphor among this section's terms is worth taking literally.
+- re-t10 Interrupt your own sentence: NO An aside in a different register would break a section that has to read as counted and flat.
+- re-t11 Register clash: NO A register clash is voice, and the section's terms are meant to be read plainly as counts.
+- re-t12 Metanoia, correct yourself in-line: NO A mid sentence correction would shake counts that must read as settled.
+- re-t13 Pratfall effect: NO It needs a small blunder after established competence, and the 596 and 97 are findings of a check and not a blunder of his.
+- re-t14 The costly admission: NO The costly admission belongs to section 8; here the scope facts are stated as the edges of a claim, not as an admission against his interest.
+- re-t15 Preempt the objection: NO Naming the doubt alone adds nothing, and the doubt a reader holds here, were these sprints comparable, is answered by the scope clause.
+- re-t16 Refuse a claim you could make: NO Declining to state days or screens a day would point at the speed story the standing rules keep off the page, and a refusal that signals the number is coy.
+- re-t17 Isolation effect: NO One deliberate anomaly needs a uniform page to stand out against, and the image of the check result already carries the one visual difference.
+- re-t18 Zeigarnik effect: NO An unresolved thread here would hang on the counts, and section 8 owns what is left open.
+- re-t19 Peak-end rule: LEVEL concept: the page's peak and last line are set across the whole page, and section 7 is the proof beat before the limits, not the ending.
+- re-t20 The portable phrase: LEVEL concept: a coined phrase for his own thing belongs to how the page names its parts, set in the concept walk.
+- re-t21 Break the container: NO The check result and the handoff board are shown as real objects in the image, and a costume genre around the section would add nothing.
+- re-t22 Reward the second look: NO The counts carry the section, and anything hidden behind a hover would take load bearing evidence off the skim path.
+- re-t23 The overheard register: NO A check result is real found output already, and writing the section as an overheard note would stage an evidence section.
+- re-t30 Scene, not summary: NO A scene needs a moment with a point, and the record gives counts and no moment of the handoff.
+- re-t31 The deliberate snapshot: NO A cropped snapshot of Studio alone would drop the early counts that give its zero a baseline.
+- re-t32 Constraint as form: NO A visible rule on the form of the section would fight the content, which needs counts, sources and a scope line of different lengths.
+- re-t33 The wrong document type: NO A handoff board genre is the image's job, and writing the section as a board would be a costume with counts inside.
+- re-t34 Two lengths, both live: LEVEL concept: two lengths of the same idea are built across the page as hero and body, and this section supplies only its own first line.
 - re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
-- re-t36 The self-interview: NO Questions he writes himself risk softness, and a Q and A block would read as a different format from the page.
-- re-t37 Show the artifact, skip the adjective: FIT One real artifact, the design check's clean result on Studio at the handoff board, would let the reader reach the verdict without an adjective.
-- re-t38 The oddly precise number: LEVEL line: how each figure is printed is a copy decision, and the record already gives exact counts.
-- re-t39 Name the actual thing: LEVEL line: using the real feature names is a wording choice made when the copy is written.
-- re-t40 The one-line paragraph: LEVEL line: a sentence alone between two blocks is a copy device.
-- re-t41 Vary sentence length hard: LEVEL line: varying sentence length is a copy pass and not a move for a section.
-- re-t42 It is a website, not a page: NO Responsive web tricks are layout, and layout is for later.
-- re-t43 The unexplained reference: NO Refusing to gloss a reference would leave the reader unable to follow the check and the handoff.
-- re-t44 Omit the expected thing: NO Omitting speed is already a rule here, and a loud absence would draw the eye to the one story this section must not tell.
-- re-t45 Serious content, casual delivery: LEVEL line: flat delivery of a serious result is a register choice made when the copy is written.
-- re-t46 Be useful, not impressive: NO A takeaway would turn a section of results into a lesson about gating changes.
-- re-t24 Say the quiet part about the format: NO Naming the format in a results section would be meta chatter and a spend the hero or About page can use better.
+- re-t36 The self-interview: NO A question and answer block would break the prose of the section, and the one fair question, were the sprints comparable, is answered by the scope clause.
+- re-t37 Show the artifact, skip the adjective: FIT The check's clean result beside Studio's 42 screens as handed over is the one real artifact, so the reader reaches the verdict without a claim about it.
+- re-t38 The oddly precise number: LEVEL line: 596 on 99 screens and 97 on 72 are exact counts, and writing them as exact numbers is applied as each figure is set; the derivation is the copy rule E11.
+- re-t39 Name the actual thing: LEVEL line: naming the four real sprints and glossing each for a cold reader is decided when the copy is written.
+- re-t40 The one-line paragraph: LEVEL line: which sentence earns its own line is a copy pass.
+- re-t41 Vary sentence length hard: LEVEL line: sentence length is varied as the copy is written.
+- re-t42 It is a website, not a page: NO No interaction means anything on a result section, so a medium trick would read as showing off.
+- re-t43 The unexplained reference: NO The reader cannot read the counts without knowing what the check looks for, so a withheld gloss would break the section.
+- re-t44 Omit the expected thing: NO Leaving out days and speed is already done as a cut under cs-t10, and a loud absence would draw the eye to the number it removes.
+- re-t45 Serious content, casual delivery: LEVEL line: the flat register for a weighty result is set sentence by sentence in the copy pass.
+- re-t46 Be useful, not impressive: NO Handing the reader a practice would turn a record of four sprints into a lesson, and the reader has no use for it here.
+- re-t24 Say the quiet part about the format: NO A line about the format is a one time spend better placed at the top of the page than in a results section.
 
 ### Weigh
-- cs-t02 State the warrant: Would give the one reason the reader could not supply: a change cannot end until the check is clean, so the five kinds of break cannot reach the handoff, and the zero is the gate holding. Fails here if: every link gets a warrant, or the warrant is stated as proven when the record only reads the zero as the rule holding.
-- cs-t03 Qualify the scope, keep the commitment: Would set where the claim holds: the later two sprints, built under the clean check rule, reached developers with none that the agents made, while the early two were counted after the fact. It would keep the commitment that the record reads it as the rule holding. Fails here if: the hedge spreads to every sentence so the section reads as not believing its own counts.
-- cs-t10 Only evidence that tells the options apart: Would cut the section to what would look different without the rule, the five kinds of break and their counts; days, screens a day and hours look the same either way and pull toward a speed story, so they would go. Fails here if: the cut removes context needed to read the counts, such as how many screens each count covers, so 596 and 0 cannot be compared.
-- cs-t11 Precision with its derivation: Would print each count with its screens and source, 596 on 99 screens and 97 on 72, so an expert reads it as counted and defensible. Fails here if: a number is not his, or the early counts, taken after the fact, are printed as if counted at the time.
-- cs-t12 Before and after asserts a cause: Would set the early two sprints beside the later two so the reader infers that the clean check rule made the gap, and say where that is backed and where it is not. Fails here if: the later sprints are better for reasons that are not the rule, since they differ in feature and size and in how their zero was counted (Mentor events kept 22 on his own cloned home screen and Studio has no baseline file), and the pair is left to make the cause alone.
-- cs-t14 Clues before the reveal: Would put the early counts and the five kinds of break on the page before the rule is named, so the reader half derives the rule and believes it. Fails here if: a decisive input arrives only after the reveal, such as the differences between sprints appearing after the 0 and 0, or the clues lead so far that the reveal is redundant.
-- cs-t25 Steal the thunder: Would say first, in his frame, that the early two counts were taken after the fact and that Studio has no baseline file, so the reader weighs those facts less. Fails here if: nobody would have found the fact; these two sit in the record and are findable, but a weakness invented for effect would plant a doubt for free.
-- re-t37 Show the artifact, skip the adjective: Would show the check's clean result on Studio's 42 screens at the handoff board as the one real artifact, so the reader reaches the verdict without a claim about it. Fails here if: the artifact needs a paragraph of setup, since a result not readable in three seconds proves nothing, or a wall of 42 screens stands in for the result, or the image is read as proof of the earlier sprints it does not show.
+- cs-t03 Qualify the scope, keep the commitment: Would set where the claim holds: the later two sprints, built under the clean check rule, reached developers with none that the agents made, while the early two were counted after the fact; it keeps the commitment that the record reads this as the rule holding. Fails here if: the hedge spreads to every sentence so the section reads as not believing its own counts.
+- cs-t10 Only evidence that tells the options apart: Would cut the section to what would look different without the rule, the five kinds of break and their counts, so days, screens a day and hours go and no speed story forms. Fails here if: the cut removes context needed to read the counts, such as how many screens each count covers, so 596 and 0 cannot be compared.
+- cs-t11 Precision with its derivation: Would print each count with its screens and source, 596 on 99 screens and 97 on 72, so an expert reads it as counted and defensible. Fails here if: a number is not his, or the early counts, taken after the fact, are printed as if counted at the time; it is also the same move section 4 uses, so here it would be the third count at a baseline in a row.
+- cs-t12 Before and after asserts a cause: Would set the early two sprints beside the later two so the reader infers the clean check rule made the gap, and say where that is backed and where it is not. Fails here if: the later sprints are better for reasons that are not the rule, since they differ in feature and size and in how their zero was counted, and the pair is left to make the cause alone.
+- cs-t14 Clues before the reveal: Would put the early counts and the five kinds of break on the page before the rule is named, so the reader half derives the rule and believes it. Fails here if: a decisive input arrives only after the reveal, such as the differences between sprints appearing after the 0 and 0, or the early counts read as a break the system then mended.
+- cs-t25 Steal the thunder: Would say first, in his own frame, that the early two counts were taken after the fact and that Studio has no baseline file, so the reader weighs those facts less. Fails here if: the reader would never have found the fact; these two sit in the record and are findable, but a weakness invented for effect plants a doubt for free.
+- re-t37 Show the artifact, skip the adjective: Would show the check's clean result beside Studio's 42 screens as handed over, the one real artifact, so the reader reaches the verdict without a claim about it. Fails here if: the artifact needs a paragraph of setup, since a result not readable in three seconds proves nothing, or a wall of 42 screens stands in for the result.
 
 ### Pick
 Pick: cs-t11 Precision with its derivation
-Support: cs-t03 Qualify the scope, keep the commitment
-Why it's here: Two sprints reached developers with 596 and 97 of the five kinds of break the design check looks for. The two built since, when a change could only end with the check clean, reached them with none that the AI agents made. The record reads that gap as the rule holding, so the section says that much, and says how each count was taken and what differs between the sprints.
-Reader: A cold hiring manager sees the system working in four real sprints with each count's screens printed, and the scope line reads as someone who will not claim more than the record holds, which reads senior. It survives a skim because the pair is the claim. The stop signal to watch is the wrong plot: if the early counts read as a break the system then mended, the section echoes the problem then fix concept he rejected, so it opens on the standing conditions and shows the early sprints as starting counts.
-Asks: E4, E9, E11, E12, C2, C4, D9, D16
-Plain: Plain writing would give the counts as bare figures, 596, 97, 0, which a design lead reads as unexplained or invented; printing each with its screens, its source and how it was taken lets the reader trust it and draw the inference without the page asserting a cause.
-Risk: A number is not his, or the early counts, taken after the fact, are printed as if counted at the time. Guard: every count with its screens and source (596 on 99 screens, 97 on 72); say the early two were counted after the fact; give the later zeros as none that the agents made, with the record's reading that the rule held stated as its reading; no days or speed; open the section on its two standing conditions.
-Runner up: cs-t12 Before and after asserts a cause. It would make the gap between early and later sprints the claim, but the later sprints differ in feature, size and how their zero was counted, and two blind readers in separate runs read the pair as overreach and a speed story; precise counts with their derivation let the reader see the gap without the page asserting the cause.
-Blind reader: A cs-t12, B cs-t11; chose cs-t11. A count with where it came from is what a design manager trusts, and before and after would invite a speed or cause story.
+Support: cs-t10 Only evidence that tells the options apart
+Why it's here: Two sprints reached developers with 596 and 97 of the five kinds of break the design check looks for, counted after they were finished. The two built since, when a change could only end with the check clean, reached developers with none that the AI agents made. The record reads that as the rule holding, so the section says that much and no more, and leaves days and speed out because they would look the same either way.
+Reader: A cold hiring manager sees the system working in four real sprints, and the scope line reads as someone who will not claim more than the record holds, which reads senior; the left out speed keeps sprints as setting. It survives a skim because the pair of counts and the check result image carry the claim. Stop signals watched: the wrong plot, since the early counts read as a break the system then mended would echo the problem then fix plot he refused, so the section opens on the two conditions and shows the early sprints as starting counts.
+Asks: E4, E9, E11, E12, E13, C2, C4, D9, D16
+Plain: Plain writing would give 596, 97 and none as bare figures, which a design lead reads as unexplained; printing each with its screens, how and when it was counted and its source lets the reader trust it and draw the inference without the page asserting a cause.
+Risk: A number is not his, or the early counts, taken after the fact, are printed as if counted at the time. Guard: every count with its screens and source (596 on 99 screens, 97 on 72); say the early two were checked after they were finished; give the later zeros as none that the agents made, with the record's reading that the rule held stated as its reading; no days or speed; open on the two standing conditions.
+Runner up: cs-t03 Qualify the scope, keep the commitment. It sets how far the claim reaches, which the guard keeps as one line, but it gives the section no shape of its own, and three blind readers across runs chose the counts with their derivation for this unit.
+Blind reader: A cs-t11, B cs-t03; chose cs-t11. Counts like 596 on 99 screens need their derivation, and this reader distrusts numbers with no baseline.
 
 ## Unit: section 8
 Level: section
 Section: 8
-Job: Say what is still open so the rest of the page is believable, then where the work goes: agents given only the library are no better yet (about 31 mistakes a build in October, 35 in November, about 31 once counts that were not theirs are taken out), his review is still the last step and has not shrunk, most spacing inside components is not tied to the scale and reaching other tools is unbuilt, ending on how a small team's design keeps growing as AI improves. Ask ids carried: E12, E14, E15, E20, E21, A16, D17.
+Job: Open on problems 3 and 4 as they still stand, then say what is still open so the rest of the page is believable: AI agents given only the library are no better yet (about 31 mistakes a build in October, 35 in November); his review is still the last step and has not shrunk; most spacing inside components was not tied to the scale on 19 Oct; the direct connection for AI tools beyond the design file, the open half of problem 4, is still being built; then where the work goes as AI gets better. Ask ids carried: E12, E13, E14, E15, E20, E21, A16, D17.
 
 ### Screen
-- cs-t01 The deep issue: NO The question, whether the system is finished, has one honest answer the hero already gives by saying it is still being built, so a syllogism would be a description with a question mark.
-- cs-t02 State the warrant: NO The gaps need stating and counting and not inferring, and a warrant for each would slide into the rationale recital.
-- cs-t03 Qualify the scope, keep the commitment: FIT The gaps need their scope to be read right: the agent test used the library alone, three runs each time, and the spacing read is as of 19 Oct.
-- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is an account of what was known on the day a call was made, which is that timeline.
-- cs-t05 Name the standard of review: NO The gaps are measured against his own claims and not against a bar of review, and choosing a bar would let the section lower it until nothing could fail.
-- cs-t06 Answer first: LEVEL concept: leading with the conclusion is how the page opens in section 1, and this section is the ending.
-- cs-t07 Greever's third question: NO It audits design decisions, and this section lists what is unfinished and not a decision; the bank also marks its source passage unconfirmed.
-- cs-t08 Cite the record: NO The page holds no artifact for the agent test or the review rounds, so a pointer for each gap would cite private repo files that no reader can open.
-- cs-t09 Date and author on every artifact: LEVEL line: dates such as 22 Oct, 28 Nov and 19 Oct belong on each card or caption as an as of mark, which is a line unit.
-- cs-t10 Only evidence that tells the options apart: NO The four gaps are fixed by E12 and each differs from what a success story would say, so there is no neutral evidence in the section to cut.
-- cs-t11 Precision with its derivation: FIT The agent test counts could read as round or invented: about 31 a build from runs of 25, 29 and 38, then 35 from 36, 32 and 38, and about 31 once two counts that were not the agents' doing are taken out.
-- cs-t12 Before and after asserts a cause: NO The agent test is a before and after pair that came back flat, so there is no cause for the pair to assert, and setting 31 beside 35 would invite a cause the record shows did not happen.
-- cs-t13 Concrete wording is not proof: NO It corrects another tactic and is not a move, and these gaps rest on counts and dates and not on wording.
-- cs-t14 Clues before the reveal: NO There is nothing to reveal because the gaps are stated plainly, and clues before them would read as staging a confession.
-- cs-t15 Order by cause, not by deliverable: NO The four gaps are not a causal chain, so ordering them by cause would invent links between them.
-- cs-t16 Put the decision in the stress position: LEVEL line: where a finding lands in a sentence is a copy pass done as each sentence is written.
-- cs-t17 The nut graf: NO The section does not open on an image or a moment, and the nut graf belongs to the hero.
-- cs-t18 Chekhov's rifle: FIT The four conditions planted as cards in section 2 return here marked answered or open, and one left open is what the entry says a payoff needs.
-- cs-t19 The howcatchem: LEVEL concept: stating the outcome early is how the page opens, and this section is the ending.
-- cs-t20 Complication, then resolution by your own hand: NO The point of the section is that part of the story is not resolved, so there is no resolution by his hand to claim.
-- cs-t21 Name what it cost: NO The gaps are unmet claims and not what a choice gave up, and review not shrinking would be misread as a price paid for the harness.
+- cs-t01 The deep issue: NO The section opens on problems 3 and 4 as they still stand, and its question, is the work finished, has one plain answer, so a syllogism would be a description with a question mark.
+- cs-t02 State the warrant: NO The section reports gaps and holds no inference an outsider would get wrong; a warrant on each gap is its own failure line, the rationale recital.
+- cs-t03 Qualify the scope, keep the commitment: FIT Each gap needs its scope: the agent test is the library alone with three runs each time, the spacing read was taken 19 Oct, and the direction stays a commitment the gaps do not undo.
+- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no timeline of his thinking; this entry's mechanic is what was known on the day a call was made, and section 8 states what is open now.
+- cs-t05 Name the standard of review: NO Naming a bar of review would invite the reader to grade the work as passed or failed, and the section only states what is still unfinished.
+- cs-t06 Answer first: LEVEL concept: leading with the conclusion is the hero's job, and this section's gaps are stated flat at its start without a separate answer.
+- cs-t07 Greever's third question: NO It audits a design decision against three questions, and this section lists what is not yet answered rather than a decision.
+- cs-t08 Cite the record: LEVEL line: the pointer for each gap, the test or the read it came from, goes in the sentence or caption that carries the number.
+- cs-t09 Date and author on every artifact: LEVEL line: the dates, 19 Oct for the spacing read, 22 Oct and 28 Nov for the agent runs, go in the sentences that carry each gap.
+- cs-t10 Only evidence that tells the options apart: NO The section holds only the gaps the record names, so there is no surplus evidence to cut, and cutting a gap would flatter the page.
+- cs-t11 Precision with its derivation: FIT Each gap printed with its starting point and source reads as counted: about 31 mistakes a build from three October runs, 35 from three November runs and about 31 once two counts that were not the agents' are taken out.
+- cs-t12 Before and after asserts a cause: NO A before and after pair would assert a cause for the flat agent result, and the record says only that the library alone did not improve the builds.
+- cs-t13 Concrete wording is not proof: NO It corrects another tactic and offers no move; the gaps rest on counts and not on concrete wording.
+- cs-t14 Clues before the reveal: NO There is no reveal to build toward, since the gaps are stated flat and early in the section.
+- cs-t15 Order by cause, not by deliverable: NO The four gaps are separate and unequal and are not a chain of causes, so ordering them by cause would invent a link.
+- cs-t16 Put the decision in the stress position: LEVEL line: where each finding lands inside its sentence is settled as the sentence is written.
+- cs-t17 The nut graf: NO The section opens on two problems and not on an image or a moment, so a nut graf has no scene to follow.
+- cs-t18 Chekhov's rifle: FIT The four problem cards from section 2 come back in the image marked answered, partly or open, so the page pays off the conditions it planted and closes on the ones still true, with the open half of problem 4 among them.
+- cs-t19 The howcatchem: LEVEL concept: the outcome is stated early by the hero, and this section is the part of the page that says what is not yet an outcome.
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: the gaps are conditions still true at the end, and a resolution by his own hand would turn them into faults fixed.
+- cs-t21 Name what it cost: NO The gaps are unmet claims and not the cost of a choice, and a cost named here would turn into a disguised virtue, the humblebrag.
 - cs-t22 The call you lost: NO No call he lost appears in this section's record.
-- cs-t23 Scene at the hardest moment: NO The record is counts and dates with no hardest moment kept as a scene, so a scene would be invented.
+- cs-t23 Scene at the hardest moment: NO The record holds no hardest moment kept as a scene, and a closing scene would be invented stakes.
 - cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no options weighed; this entry's mechanic shows a rejected option and refutes it.
-- cs-t25 Steal the thunder: NO Nobody could find the flat agent test or the unwired spacing in any public source, so disclosing them is an honesty duty under E12 and not thunder stolen, which is this entry's own failure line.
-- cs-t26 Inoculate against the interview question: FIT The sharpest question a design lead will ask here is what the system does if agents given only the library are no better, and it can be raised and answered from the record.
-- cs-t27 Put the agent in the sentence: LEVEL line: who is the subject of a sentence, the agents, the check or him, is settled as each sentence is written.
-- cs-t28 The limitations paragraph: FIT The section is the page's limitations paragraph: what the work cannot show and why, in specific gaps, so every earlier claim can stand at full strength.
-- cs-t29 The wrong turn and the signal you missed: NO The record shows no mistake of his or missed signal in these gaps, since the flat test is a measured result, and a break then fix reading would drift toward the rejected concept.
-- cs-t30 Cut between decisions, never inside one: NO No decision sits between steps to cut around, because the section lists gaps and not a run of decisions.
-- cs-t31 Scene for minutes, summary for months: NO A scene must contain a decision and none is in this section's record.
-- cs-t32 Cut for the emotion: NO No moment of doubt is in the record here, and a felt one would be manufactured stakes.
-- cs-t33 One instance, flagged as typical: NO One instance flagged as typical does not fit four different gaps that are each singular.
-- cs-t34 Fewer, stronger: NO The mechanic is about adding mildly positive items to strong ones, which gaps are not, and E12 requires all four to be printed.
-- cs-t35 Two readers, two budgets: LEVEL concept: a skim path and a read path are built across the whole page; this section supplies its cards and first line.
+- cs-t25 Steal the thunder: NO Section 1 already says early that the case study is still being built, so the thunder was stolen there; here the gaps are the section's content and not a first disclosure.
+- cs-t26 Inoculate against the interview question: FIT The sharpest question, if agents given only the library are no better then what is the system for, can be raised and answered from the record: the flat result is why the harness exists.
+- cs-t27 Put the agent in the sentence: LEVEL line: who acts in each gap sentence, the agents, the review or him, is settled as it is written, with I for his review.
+- cs-t28 The limitations paragraph: FIT One short specific stretch sets what the work cannot yet show and why each gap matters, near the end where scope reads as honesty and not as defence.
+- cs-t29 The wrong turn and the signal you missed: NO The gaps are not mistakes of his with a missed signal, and the record shows none, so the format would invent one.
+- cs-t30 Cut between decisions, never inside one: NO The section is four gaps and a direction, not a run of decisions with transit to cut.
+- cs-t31 Scene for minutes, summary for months: NO A scene must contain a decision, and the record holds no moment of these gaps, so a scene would be invented.
+- cs-t32 Cut for the emotion: NO No moment of doubt is kept in the record, and a felt moment would be manufactured stakes.
+- cs-t33 One instance, flagged as typical: NO One gap made to stand for the rest would hide the others, since the four are different and none is typical of the rest.
+- cs-t34 Fewer, stronger: NO Cutting a gap would remove range the page needs to be believable, so the weighting is done by length and not by cutting.
+- cs-t35 Two readers, two budgets: LEVEL concept: a skim path and a read path are built across the whole page; this section supplies its first line and the marked cards.
 - cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
-- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and offers this section no move.
-- cs-t38 The curse of knowledge: LEVEL line: glossing tied to the scale, wired and reach past the design file is done as the copy is written, and only for terms the argument needs.
-- cs-t39 Announce the count: LEVEL line: announcing that four things are open is one sentence and the four cards already carry the count.
+- cs-t37 The six-second number is folklore: NO It corrects a claim about review times and gives this section no move.
+- cs-t38 The curse of knowledge: LEVEL line: terms such as library, harness and direct connection are glossed for a cold reader as the copy is written.
+- cs-t39 Announce the count: LEVEL line: announcing four gaps is one clause at most, and the count must match what the page shows.
 - cs-t40 The inevitable decision: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t41 The seductive artifact: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t42 The truthiness screenshot: CHECK read in the anti pass against the picks of sections 6 to 8
@@ -1020,80 +1023,79 @@ Job: Say what is still open so the rest of the page is believable, then where th
 - cs-t47 The villain stakeholder: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t48 The rationale recital: CHECK read in the anti pass against the picks of sections 6 to 8
 - cs-t49 The frankenbite: CHECK read in the anti pass against the picks of sections 6 to 8
-- re-t01 Name the unnamed feeling: NO This is a section of measured gaps with no unnamed feeling in it to name.
-- re-t02 The specificity paradox: NO It builds recognition from a narrow personal detail, and the gaps earn trust through numbers and dates.
-- re-t03 The competence-adjacent admission: NO The gaps are about the system and the process and not an internal state about his competence, so the seam this entry works on is absent.
-- re-t03b The false-consensus trap: NO It warns about confessing common habits, and the section confesses a measured result and not a habit.
-- re-t03c The false-uniqueness trap: NO It warns that plainly stated good traits give nothing, and the section states gaps and not traits.
-- re-t03d Trust their read, not yours: NO It calibrates how much vulnerability to disclose, and a measured gap is not a vulnerability to dial.
-- re-t04 The private ritual: NO A private ritual would describe how he works, which STANDING-LATER L4 keeps off the page.
-- re-t05 The thing you assumed was just you: NO It states a flat shared assumption, and no gap in the record is something the reader assumed was only theirs.
-- re-t06 Rule of three, broken: NO The four gaps are real items and a broken third item would read as a joke on an honest section.
-- re-t07 Misdirection / the turn: NO A sentence turn would make the gaps sound like a reveal and cut against the flat voice they need.
-- re-t08 Bathos, deliberate anticlimax: NO It needs sincere altitude to drop from, and the section's direction must stay sincere.
-- re-t09 Literalise the figurative: NO No worn metaphor sits in the section to take literally.
-- re-t10 Interrupt your own sentence: NO An aside in another register would break the flat voice of an honest account.
-- re-t11 Register clash: NO Pairing a technical term with a casual one is a voice device, and the terms here must stay exact.
-- re-t12 Metanoia, correct yourself in-line: NO Correcting himself mid sentence would read as indecision about gaps that must read as settled.
-- re-t13 Pratfall effect: NO It needs a small blunder after competence and these gaps are measured results and not a blunder, and fake humble is its failure line.
-- re-t14 The costly admission: FIT The flat agent test and the unshrunk review work against his interest, and saying them plain is what reads as honest.
-- re-t15 Preempt the objection: LEVEL line: naming the doubt as the reader forms it is a sentence voice move, and at section scale the same job is cs-t26, which carries the answer too.
-- re-t16 Refuse a claim you could make: NO He cannot make the claims the gaps contradict, fewer review rounds or better agents, so there is no entitled claim to refuse.
-- re-t17 Isolation effect: LEVEL concept: one deliberate anomaly on a disciplined page is a page level choice.
-- re-t18 Zeigarnik effect: FIT The question of whether agents given the library alone can build to standard is real and unresolved, and leaving it live is what keeps working on the reader.
-- re-t19 Peak-end rule: LEVEL concept: one peak and a last line are shaped across the whole page.
-- re-t20 The portable phrase: NO A coinage here would compete with the page's own phrase AI scalable and could read as a tagline.
-- re-t21 Break the container: NO Breaking the container is an About page move, and layout is for later by STANDING-1DEC D2.
-- re-t22 Reward the second look: NO Hiding a gap behind an interaction would bury exactly the honesty the section exists for.
-- re-t23 The overheard register: NO An overheard register would look staged beside measured gaps.
-- re-t30 Scene, not summary: NO Profile scene writing needs a specific moment, and the record has none for these gaps.
-- re-t31 The deliberate snapshot: NO The composed omissions it asks for are what cs-t10 does with a stricter test, and here E12 forbids omitting any of the four.
-- re-t32 Constraint as form: NO A visible length constraint could force out a gap that E12 requires.
-- re-t33 The wrong document type: NO A wrong genre would be a costume over honest gaps.
-- re-t34 Two lengths, both live: LEVEL line: a short and a long version live together as the card marks and the section body.
+- re-t01 Name the unnamed feeling: NO There is no unnamed feeling in a section of open gaps, and naming one would explain how he thinks, which reference/design-system-cs/asks/STANDING-LATER.md L4 keeps off the page.
+- re-t02 The specificity paradox: LEVEL line: which repeated review comment to name as the example is a detail picked when the copy is written.
+- re-t03 The competence-adjacent admission: NO The gaps are facts about the work and not an internal state about his competence, so this move would misname them.
+- re-t03b The false-consensus trap: NO It warns against confessing common habits, and the section confesses facts of the work, not habits.
+- re-t03c The false-uniqueness trap: NO It warns that a plainly stated good trait gives the reader nothing, and this section states no trait.
+- re-t03d Trust their read, not yours: NO It calibrates how much vulnerability to disclose, and the gaps are facts of the record and not vulnerability.
+- re-t04 The private ritual: RULE reference/design-system-cs/asks/STANDING-LATER.md L4: no stage file or page sets out to explain how he thinks or works; this entry's mechanic is a private ritual, which would describe how he works.
+- re-t05 The thing you assumed was just you: NO It states a flat shared assumption, and no gap in this section is a thing the reader assumed was only theirs.
+- re-t06 Rule of three, broken: NO The gaps are four real items of unequal weight, and a broken third would read as a joke at the page's close.
+- re-t07 Misdirection / the turn: NO A turn at sentence scale would read as spin on a section that has to read as honest.
+- re-t08 Bathos, deliberate anticlimax: NO A deliberate anticlimax would read as a shrug after the gaps and soften them.
+- re-t09 Literalise the figurative: NO No dead metaphor among this section's terms is worth taking literally.
+- re-t10 Interrupt your own sentence: NO An aside in another register would break a section that must stay flat.
+- re-t11 Register clash: NO A register clash is voice, and the closing gaps are meant to read plainly.
+- re-t12 Metanoia, correct yourself in-line: NO A mid sentence correction would read as indecision on the gaps.
+- re-t13 Pratfall effect: NO It needs a small likeable blunder, and the gaps are the main honest content and not a small failing, so the move would shrink them.
+- re-t14 The costly admission: FIT Saying the flat agent result and the unshrunk review as facts against his own interest, with no recovery clause, reads as honest because it is costly.
+- re-t15 Preempt the objection: NO Naming the doubt alone adds nothing, and the doubt a reader holds here is answered by cs-t26 with the record.
+- re-t16 Refuse a claim you could make: NO He is not entitled to a claim that agents will improve alone, and declining a claim the record cannot support is plain honesty and not a move.
+- re-t17 Isolation effect: NO The cards in the image already differ from each other by their marks, and a second deliberate anomaly would cancel the effect.
+- re-t18 Zeigarnik effect: FIT The question whether agents given the library alone can build to standard stays live after the page ends as a real open thread and not a hook.
+- re-t19 Peak-end rule: LEVEL concept: the page's one peak and its last line are set across the whole page, and the direction line is part of that ending.
+- re-t20 The portable phrase: LEVEL concept: a coined phrase for his own thing belongs to how the page names its parts, set in the concept walk.
+- re-t21 Break the container: NO The marked cards are the image, and a costume genre for the closing section would add nothing the cards do not say.
+- re-t22 Reward the second look: NO The gaps are the load bearing content of the section, and hiding any behind a hover would take them off the skim path.
+- re-t23 The overheard register: NO Writing the closing gaps as an overheard note would stage a section that has to read as honest.
+- re-t30 Scene, not summary: NO A scene needs a moment with a point, and the record gives none for these gaps.
+- re-t31 The deliberate snapshot: NO Cropping the gaps to a snapshot would drop the ones that matter least, and the page needs all four to be believable.
+- re-t32 Constraint as form: NO A visible rule on the section's form would fight the content, which has gaps of unequal weight.
+- re-t33 The wrong document type: RULE reference/design-system-cs/asks/STANDING-1DEC.md D20: no bullet points and no bare outline; this entry's mechanic is a known issues list or changelog, which is a list.
+- re-t34 Two lengths, both live: LEVEL concept: two lengths of the same idea are built across the page as hero and body, and this section supplies only its own first line.
 - re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
-- re-t36 The self-interview: NO Self written questions risk softness, and a Q and A block would read as a different format from the page, while cs-t26 raises the one real question in prose.
-- re-t37 Show the artifact, skip the adjective: NO The cards are a status marking and not an artifact the reader weighs for themselves, and the agent test table would need a paragraph of setup before it read in three seconds.
-- re-t38 The oddly precise number: LEVEL line: how each figure is printed is a copy decision, and cs-t11 holds the derivation.
-- re-t39 Name the actual thing: LEVEL line: using the real names of the checks and tests is a wording choice made when the copy is written.
-- re-t40 The one-line paragraph: LEVEL line: a sentence alone between two blocks is a copy device, and the closing line may use it once.
-- re-t41 Vary sentence length hard: LEVEL line: varying sentence length is a copy pass and not a move for a section.
-- re-t42 It is a website, not a page: NO Responsive web behaviour is layout, and layout is for later.
-- re-t43 The unexplained reference: NO Refusing to gloss a reference would leave the reader unable to follow the gaps.
-- re-t44 Omit the expected thing: NO The expected element of a final section, a confident summary of results, is omitted anyway because the record narrows them, and a loud absence would add nothing.
-- re-t45 Serious content, casual delivery: LEVEL line: flat delivery of a serious fact is a register choice made when the copy is written.
-- re-t46 Be useful, not impressive: NO A takeaway would turn the ending into a lesson, and the section ends on direction.
-- re-t24 Say the quiet part about the format: NO Naming the format would be a page level meta move for the hero, and the ending should not spend it.
+- re-t36 The self-interview: NO A question and answer block would break the prose of the section and share cs-t26's problem, the record cannot answer the question fully.
+- re-t37 Show the artifact, skip the adjective: NO The image is the four cards marked, which cs-t18 owns, and a second artifact would crowd a short closing section.
+- re-t38 The oddly precise number: LEVEL line: figures stay exact and the estimate stays marked as one, set as each sentence is written.
+- re-t39 Name the actual thing: LEVEL line: naming the real tools and the real library the gaps concern is decided when the copy is written.
+- re-t40 The one-line paragraph: LEVEL line: which sentence earns its own line is a copy pass.
+- re-t41 Vary sentence length hard: LEVEL line: sentence length is varied as the copy is written.
+- re-t42 It is a website, not a page: NO No interaction means anything on a closing section of gaps, so a medium trick would read as showing off.
+- re-t43 The unexplained reference: NO The reader cannot read the gaps without knowing what each is, so a withheld gloss would break the section.
+- re-t44 Omit the expected thing: NO Leaving out an expected element would pass unnoticed here, and the one expected element of a close, a confident ending, is not wanted.
+- re-t45 Serious content, casual delivery: LEVEL line: the flat register for weighty content is set sentence by sentence in the copy pass.
+- re-t46 Be useful, not impressive: NO Handing the reader a recommendation would turn a section about gaps into a lesson, and the direction is a claim about where the work goes, not advice.
+- re-t24 Say the quiet part about the format: NO A line about the format is a one time spend better placed at the top of the page than in the closing section.
 
 ### Weigh
 - cs-t03 Qualify the scope, keep the commitment: Would scope each gap so the reader knows how far it reaches: the agent test is the library alone and three runs each time, the spacing read was taken 19 Oct, and the direction stays a commitment. Fails here if: the qualifiers become blanket softening over a section that is already about gaps, so the direction reads as not believed.
-- cs-t11 Precision with its derivation: Would print each gap with its starting point and source so an expert reads it as counted: about 31 mistakes a build from three October runs, 35 from three November runs and about 31 with two counts that were not the agents' taken out. Fails here if: the 31 without those counts, which is an estimate of what the agents caused, is printed as counted, or the spacing figures are given as current when they are as of 19 Oct.
-- cs-t18 Chekhov's rifle: Would pay off the four conditions from section 2 in the image, each card marked answered, partly or open, with one left open, so the page closes on the problems it opened with. Fails here if: only the constraints that flatter him get paid off and all four cards read answered, or the open marks sit on token gaps.
+- cs-t11 Precision with its derivation: Would print each gap with its starting point and source so an expert reads it as counted: about 31 mistakes a build from three October runs, 35 from three November runs and about 31 with two counts that were not the agents' taken out. Fails here if: the 31 without those counts, an estimate of what the agents caused, is printed as counted, or the spacing figures are given as current when they are as of 19 Oct.
+- cs-t18 Chekhov's rifle: Would pay off the four problem cards from section 2 in the image, each marked answered, partly or open, with problems 3 and 4 left open in part, so the page closes on the problems it opened with. Fails here if: only the constraints that flatter him get paid off and all four cards read answered, or the open marks sit on token gaps.
 - cs-t26 Inoculate against the interview question: Would raise the sharpest question, if agents given only the library are no better then what is the system for, and answer it from the record: the library alone is why the harness exists. Fails here if: the question is a straw man, or the answer claims the harness fixes it, which the record cannot show since the agent test ran on the library alone.
-- cs-t28 The limitations paragraph: Would set the gaps in one short specific stretch, each with why it matters: what the agent test did not show, that review rounds have not shrunk, that most spacing inside components is not on the scale and that reach past the design file is unbuilt. Fails here if: it reads as a disclaimer that disowns the page, or it sits first where scope reads as defensive.
+- cs-t28 The limitations paragraph: Would set the gaps in one short specific stretch, each with why it matters: what the agent test did not show, that review rounds have not shrunk, that most spacing inside components was not on the scale and that the direct connection for tools beyond the design file is unbuilt. Fails here if: it reads as a disclaimer that disowns the page, or it sits first where scope reads as defensive.
 - re-t14 The costly admission: Would say the flat agent result and the unshrunk review as facts against his own interest with no recovery clause, so the page reads as honest because it is costly. Fails here if: the direction line right after becomes the recovery clause that spins the admissions back into marketing.
 - re-t18 Zeigarnik effect: Would leave the question of whether agents given the library alone can build to standard as a live thread after the page ends. Fails here if: it reads as a hook and not a real question, or leaves the reader without the direction the section owes.
 
 ### Pick
-Pick: cs-t28 The limitations paragraph
+Pick: re-t14 The costly admission
 Support: cs-t18 Chekhov's rifle
-Why it's here: Honest gaps make the rest of the page believable. Agents given only the library are not better yet, my review is still the last step and has not shrunk, most spacing inside components is not tied to the scale and reaching other tools is still being built. Each gap comes back to the problem it leaves open, and the section ends on where the work goes: as AI gets better, a small team's design keeps growing with it.
-Reader: A cold hiring manager reads a short, specific account of what the work does not show, which is the clearest positive signal the research found for senior roles, and the page ends knowing it is still being built. It survives a skim through the four cards marked answered or open. The stop signals to watch are generic disclaimers and the direction line turning into marketing: either would read as machine writing or as spin.
-Asks: E12, E14, E15, E20, E21, A16, D17
-Plain: Plain writing would list the gaps and then close on hope, and the reader would meet that as a confession followed by a pitch; the pick fixes each gap to a specific scope and ties it back to the condition it leaves open, which a plain list does not.
-Risk: It reads as a disclaimer that disowns everything, or the four gaps are evenly weighted and become a rationale recital, or the direction line works as a recovery clause. Guard: name each gap with its number, date and why it matters; give the agent test and the review rounds a full sentence and the other two one line each; keep the direction as its own claim that does not say the gaps are solved; put the section last, never first.
-Runner up: re-t14 The costly admission. It sets the stance, saying what works against him with no recovery clause, but it gives no structure for four different gaps and no link back to the cards, so the section would depend on voice alone.
-Blind reader: A re-t14, B cs-t28; chose re-t14. Saying the costly things plainly reads as honest and makes the rest believable; a limitations paragraph sounds like a paper.
-Resolved: the pick stands. Four gaps of different weight need the structure the limitations paragraph gives and the link back to the section 2 cards, which a stance alone does not; the blind reader's point is taken into the guard: each gap is said flat with no recovery clause, in his voice, never in a paper's register.
+Why it's here: Honest gaps make the rest of the page believable. Agents given only the library are not better yet. My review is still the last step and has not shrunk. Most spacing inside components was not tied to the scale on 19 October. The direct connection for AI tools beyond the design file, the open half of the field problem, is still being built. Each gap comes back to the problem card it leaves open, and the section ends on where the work goes: as AI gets better, a small team's design keeps growing with it.
+Reader: A cold hiring manager reads a short, specific account of what the work does not show, the clearest positive signal the research found for senior roles, and leaves knowing it is still being built. It survives a skim through the four cards marked answered or open. Stop signals watched: a generic disclaimer, and a direction line that turns into marketing; either would read as machine writing or as spin.
+Asks: E12, E13, E14, E15, E20, E21, A16, D17
+Plain: Plain writing would list the gaps and close on hope, which reads as a confession followed by a pitch; the costly admission says each gap flat, with no recovery clause, and the returning cards give the gaps their structure, which a plain list does not.
+Risk: The direction line right after becomes the recovery clause that spins the admissions back into marketing, or four gaps of different weight run together. Guard: each gap said flat with its number and date, the agent test and the review rounds a full sentence each and the other two a line each; the direction kept as its own claim that never says the gaps are solved; the four section 2 cards return marked answered, half answered or open.
+Runner up: cs-t28 The limitations paragraph. It gives the gaps a structure, which the returning cards already give, and two blind readers in separate runs read it as softening what should be said plainly.
+Blind reader: A cs-t28, B re-t14; chose re-t14. Stating the open items plainly with dates reads as the honest, specific account senior readers trust; a limitations paragraph would soften them.
 
 ## Anti pass
-- cs-t40 The inevitable decision: CLEAR The hero states the claim as his own and the open ending keeps the uncertainty, and the cards state conditions with no line saying the answer was obvious.
+- cs-t40 The inevitable decision: HIT card 4. "Mondai's system had to be readable the same way" narrates the choice as the only route. Fix: word it as a choice, the field read this way so the system was built to match, and name what else it could have been. section 3, the thinking line. Fix: write it as a present tense reason the design holds, such as a system made from the brand kit carries that brand into every part, and never as the system having had to be Mondai's own. Sections 4 and 5 are CLEAR because the judgment clause in 4 and the default not a law rule in 5 keep the uncertainty in. unit 7. Section 7's thinking line says the rules were settled on real screens, which narrates a finished process as the obvious route and sits close to a record of what was decided. Fix: write it in the present tense as a reason about the design, the rules are tested on real screens inside the live work, so the system is tested by the sprints it serves; sections 6 and 8 keep their uncertainty on the page (8 of 74 rows not a plain pass, the gaps) and are clear.
 - cs-t41 The seductive artifact: CLEAR The hero image is a real Mondai screen beside the starting kit and the section 2 image is the card map, so no process photo or sticky note wall is planned.
-- cs-t42 The truthiness screenshot: HIT section 1 image: a polished Mondai screen beside the claim AI scalable makes the claim feel truer without supporting it, since a screen does not show that quality is independent of who drew it. Fix: caption the image as what it shows, the starting kit grown into Mondai's look; let the AI scalable claim point to sections 4 to 6 where the evidence sits. Section 3, the spread and its caption: one polished screen beside the claim that the screens are built from the same parts supports only that one screen. Fix: print in the caption how many screens were built from the same parts with its source (Studio's 42 screens, N2), or drop the typical claim. section 7: the image is Studio screens beside the claim of a clean check, and polished screens make none that the agents made feel truer without supporting it; sections 6 and 8 are clear because their images hold the check itself and the marks. Fix: make the check's clean result the readable part of the image, show the screens small on the board and have the caption say what the result covers.
-- cs-t43 The humblebrag: HIT section 1 statement: built from a button, a palette, four brand images and two typefaces braids the small starting kit with the achievement in one sentence, which is the entry's pattern. Fix: state the starting kit as one flat sentence and what he designed and built as the next, and let the reader do the arithmetic. Section 3, the starting kit: a CTA button, a palette, four brand images and two typefaces braided with what he built into one sentence is the constraint plus achievement shape. Fix: state the kit flat in one sentence and what was built flat in the next, with no with only or from just.
-- cs-t44 Metric theatre: HIT section 6: 10 rows to 74 is a real count with no denominator for how many checks should exist, so it can read as a bigger number meaning more rigor. Fix: say what a row is, a check proven on planted mistakes, and print the 14 Oct starting point of 7 of 45 check scripts proven, or say the ledger holds no coverage figure. Sections 7 and 8 print each count with its screens or runs and are clear.
+- cs-t42 The truthiness screenshot: HIT section 1 image: a polished Mondai screen beside the claim AI scalable makes the claim feel truer without supporting it, since a screen does not show that quality is independent of who drew it. Fix: caption the image as what it shows, the starting kit grown into Mondai's look; let the AI scalable claim point to sections 4 to 6 where the evidence sits. section 3, the spread beside the flag typical. A polished screen beside the word typical makes the claim feel true with nothing behind it. Fix: print the number of screens built from the same parts and its source (Studio's 42 screens, N2) in the caption beside the image. unit 7. Studio's 42 polished screens beside none that the agents made would make the claim feel truer without supporting it. Fix: the check's result is the evidence and sits beside the claim; the screens are labelled in the caption as what the check ran on; the image never stands as proof of the early sprints it does not show.
+- cs-t43 The humblebrag: HIT section 1 statement: built from a button, a palette, four brand images and two typefaces braids the small starting kit with the achievement in one sentence, which is the entry's pattern. Fix: state the starting kit as one flat sentence and what he designed and built as the next, and let the reader do the arithmetic.
+- cs-t44 Metric theatre: HIT unit 8. The outline gives about 31 and 35 mistakes a build with no run count, and the 31 without two counts is an estimate. Fix: say three runs each time and name the library alone as the setup; print the 31 as an estimate of what the agents caused, never as counted; sections 6 and 7 print every count with its denominator and are clear.
 - cs-t45 Erudite vernacular: CLEAR The planned words are plain (design system, AI scalable, sprints, design file), and harness is glossed on first use in section 2, so there is no inflated vocabulary.
-- cs-t46 The textbook process diagram: CLEAR No method diagram is planned in these units; the image is a real screen beside the kit and a card map of this page's own conditions.
+- cs-t46 The textbook process diagram: HIT section 5, the harness diagram. Four generic boxes in a row would be a textbook process diagram. Fix: label each box as the real part it is (the screen brief, the decisions file, the design check, my review, the replay set) and draw the loop from correction back to the rules.
 - cs-t47 The villain stakeholder: CLEAR The small part time team and short sprints are stated as setting and nobody is cast as an obstacle, with the wording of the situation line kept free of blame.
-- cs-t48 The rationale recital: HIT section 2 cards: four cards of the same form and weight read as evenly justified claims, which flattens the two that carry the AI scalable argument. Fix: give the reader that cannot ask and one person's eye cards the two sentence answer and keep the system of its own and the moving field cards to one line each. Section 4, the three parts: colour, spacing and components each given the same length of reason would read as an evenly justified recital. Fix: give the colour picker the image and the longest paragraph and give spacing and components one line each. section 8: four gaps with a reason each can read as evenly weighted claims. Fix: give the agent test and the review rounds a full sentence each and the spacing and reach gaps one line each. Sections 6 and 7 are clear because each carries one claim.
-- cs-t49 The frankenbite: HIT section 7: the pair implies the rule came after the two early sprints and before the two later ones; the ledger dates the clean check hook at 16 Oct and the early counts were taken on 16 Oct, but the files read here do not give the handoff dates of the early two. Fix: print the rule's date and each sprint's handoff date from the Mondai record, or word the section without a before and after order the record cannot date.
+- cs-t48 The rationale recital: HIT section 2 cards: four cards of the same form and weight read as evenly justified claims, which flattens the two that carry the AI scalable argument. Fix: give the reader that cannot ask and one person's eye cards the two sentence answer and keep the system of its own and the moving field cards to one line each. section 3, the four captions. Four rules each with a reason at equal weight read as a rationale recital. Fix: give the reason to the two captions that matter most, colour and components, and let type and grid state the rule alone. Section 4 is protected by the picker getting the longest paragraph and section 5 by one rule shown whole. units 6 and 7 across the page. Every problem section from 3 to 8 carries a thinking line of the same weight, six reasons of equal length, which reads as competent and lands flat. Fix: section 6's thinking is the warrant and takes the most room, section 7 carries its thinking in one sentence, section 8 carries none and gives its two main gaps a full sentence and the other two a line.
+- cs-t49 The frankenbite: HIT unit 7. The outline sets two early counts and two later zeros side by side without saying when each was taken or when the rule began, which compresses sprints into one story. Fix: date each count in the sentence: the early two counted on 16 Oct after they were finished and Studio handed over on 31 Oct; say which sprints were built under the rule.
