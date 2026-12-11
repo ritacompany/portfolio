@@ -27,6 +27,10 @@ const decode = (s) => s.replace(/<[^>]+>/g, '').replace(/&rsquo;|&lsquo;/g, "'")
   .replace(/&amp;/g, '&').replace(/&mdash;|&ndash;/g, ' ').replace(/&nbsp;/g, ' ').replace(/&[a-z]+;/g, '').trim();
 const norm = (s) => decode(s).toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
 
+export function loadStanding(root = ROOT) {
+  try { return JSON.parse(fs.readFileSync(path.join(root, 'docs/tactics/standing.json'), 'utf8')).rulings || []; } catch { return []; }
+}
+
 export function loadBanks(root = ROOT) {
   const out = [];
   for (const [p, f] of BANKS) {
@@ -76,6 +80,7 @@ export function checkWalk(file, { outline = null, root = ROOT } = {}) {
   let text; try { text = fs.readFileSync(file, 'utf8'); } catch { return [`${name}: could not be read`]; }
   const bank = loadBanks(root);
   const byId = new Map(bank.map((b) => [b.id, b]));
+  const standing = new Map(loadStanding(root).map((r) => [r.id, r]));
   if (bank.length < 90) f.push(`banks read ${bank.length} entries; expected both banks in full`);
   if (FIXTURE.test(text) && !path.resolve(file).startsWith(fs.realpathSync(os.tmpdir())) && !path.resolve(file).startsWith(os.tmpdir())) f.push(`${name}: holds fixture reasons; a fixture walk is for selftests only`);
   if (DASH.test(text)) f.push(`${name}: has an em or en dash, or a double hyphen used as a dash`);
@@ -83,6 +88,7 @@ export function checkWalk(file, { outline = null, root = ROOT } = {}) {
   if (!head.Reader) f.push(`${name}: no "Reader:" line naming the reader file`);
   else if (!fs.existsSync(path.resolve(root, head.Reader.split(/[ ;,]/)[0]))) f.push(`${name}: the reader file ${head.Reader} does not exist`);
   if (!head.Asks) f.push(`${name}: no "Asks:" line naming his asks`);
+  const askDirs = [...new Set([...(head.Asks || '').matchAll(/[\w./-]+\/[\w.-]+\.\w+/g)].map((m) => path.resolve(root, path.dirname(m[0]))))];
   if (!units.length) f.push(`${name}: no "## Unit:" sections`);
   const keys = new Map();
   for (const u of units) {
@@ -113,13 +119,15 @@ export function checkWalk(file, { outline = null, root = ROOT } = {}) {
       if (s.verdict === 'CHECK' && b.cat !== 'anti') f.push(`${U}: ${s.id} is not an anti entry; CHECK is for anti entries only`);
       if (s.verdict === 'CARRY') {
         if (lvl !== 'line' || !parent) f.push(`${U}: ${s.id} CARRY is for line units only`);
-        else { const pv = parent.screen.find((x) => x.id === s.id); if (!pv || !['NO', 'RULE', 'CHECK', 'CARRY'].includes(pv.verdict)) f.push(`${U}: ${s.id} CARRY, but ${parent.key} ruled it ${pv ? pv.verdict : 'nothing'}; weigh it fresh here`); }
+        else { const pv = parent.screen.find((x) => x.id === s.id); if (!pv || !(['NO', 'RULE', 'CHECK', 'CARRY'].includes(pv.verdict) || (pv.verdict === 'LEVEL' && /^(concept|section)\b/i.test(pv.reason)))) f.push(`${U}: ${s.id} CARRY, but ${parent.key} ruled it ${pv ? pv.verdict : 'nothing'}; weigh it fresh here`); }
         continue;
       }
       const need = s.verdict === 'CHECK' ? 2 : 4;
       if (words(s.reason) < need) f.push(`${U}: ${s.id} ${s.verdict} has no reason (${need} words or more)`);
-      if (s.verdict === 'RULE' && !/\S+\.(?:md|mjs|html|json)\b/.test(s.reason)) f.push(`${U}: ${s.id} RULE names no file the rule lives in`);
-      if (s.verdict === 'LEVEL') { const ln = (s.reason.match(/\b(concept|section|line)\b/i) || [])[1]; if (!ln) f.push(`${U}: ${s.id} LEVEL names no level`); else if (ln.toLowerCase() === lvl) f.push(`${U}: ${s.id} LEVEL names this unit's own level`); }
+      if (s.verdict === 'RULE') { const rf = (s.reason.match(/[\w./-]+\.(?:md|mjs|html|json)\b/) || [])[0]; if (!rf) f.push(`${U}: ${s.id} RULE names no file the rule lives in`); else if (![root, path.dirname(file), ...askDirs].some((d) => fs.existsSync(path.resolve(d, rf)))) f.push(`${U}: ${s.id} RULE cites ${rf}, which does not exist (give its path from the repo root)`); }
+      const st = standing.get(s.id);
+      if (st && s.verdict !== 'RULE' && !(/\boverrides standing ruling\b/i.test(s.reason) && words(s.reason.split(/overrides standing ruling/i)[1]) >= 8)) f.push(`${U}: ${s.id} has a standing ruling (${st.file}: ${st.rule}); rule it RULE, or write "overrides standing ruling" and what changed`);
+      if (s.verdict === 'LEVEL') { const ln = (s.reason.match(/^(concept|section|line)\b/i) || [])[1]; if (!ln) f.push(`${U}: ${s.id} LEVEL names no level (start the reason with concept, section or line)`); else if (ln.toLowerCase() === lvl) f.push(`${U}: ${s.id} LEVEL names this unit's own level`); }
       if (['NO', 'RULE', 'LEVEL'].includes(s.verdict)) { const k = norm(s.reason); reasons.set(k, (reasons.get(k) || 0) + 1); }
     }
     for (const [r, n] of reasons) if (n > 3) f.push(`${U}: one reason is pasted across ${n} entries ("${r.slice(0, 50)}"); give each entry its own`);
@@ -152,6 +160,7 @@ export function checkWalk(file, { outline = null, root = ROOT } = {}) {
     }
     const ru = idOf(p['Runner up']);
     if (p['Runner up'] && (!ru || !fits.includes(ru) || ru === pick)) f.push(`${U}: the runner up must be another FIT entry`);
+    if (ru && sup && ru === sup) f.push(`${U}: the runner up is also the support; the runner up is the move that lost`);
     if (!none) {
       const br = (p['Blind reader'] || '').match(/A ((?:cs|re)-t\d+\w?),? B ((?:cs|re)-t\d+\w?);? chose ((?:cs|re)-t\d+\w?)\.?\s*(.*)$/);
       if (!br) f.push(`${U}: no "Blind reader: A <id>, B <id>; chose <id>. <reason>"`);
@@ -216,7 +225,7 @@ function scaffold(out, specs) {
     L.push(`## Unit: ${key}`, `Level: ${lvl}`);
     if (lvl === 'section') L.push(`Section: ${a}`);
     if (lvl === 'line') L.push(`Within: ${b && /^\d+$/.test(b) ? 'section ' + b : b}`);
-    L.push('Job: ', '', '### Screen', ...bank.map((e) => `- ${e.id} ${e.name}: ${e.cat === 'anti' ? 'CHECK ' : ''}`), '', '### Weigh', '', '### Pick',
+    L.push('Job: ', '', '### Screen', ...bank.map((e) => { const st = loadStanding().find((r) => r.id === e.id); return `- ${e.id} ${e.name}: ${e.cat === 'anti' ? 'CHECK ' : st ? `RULE ${st.file}: ${st.rule}` : ''}`; }), '', '### Weigh', '', '### Pick',
       'Pick: ', 'Support: ', "Why it's here: ", 'Reader: ', 'Asks: ', 'Plain: ', 'Risk: ', 'Runner up: ', 'Blind reader: ', '');
   }
   L.push('## Anti pass', ...bank.filter((e) => e.cat === 'anti').map((e) => `- ${e.id} ${e.name}: `), '');
@@ -241,7 +250,8 @@ function fixtureWalk(outlineText) {
     const ru = bank.find((e) => e.cat !== 'anti' && !ids.includes(e.id)).id;
     const fit = new Set([pick, sup, ru].filter(Boolean));
     L.push(`## Unit: ${key}`, `Level: ${lvl}`, ...(sec ? [`Section: ${sec}`] : []), `Job: fixture reason, the job of ${key} for the reader.`, '', '### Screen');
-    for (const e of bank) L.push(`- ${e.id} ${e.name}: ${e.cat === 'anti' ? `CHECK fixture reason ${e.id}` : fit.has(e.id) ? `FIT fixture reason ${e.id} for ${key}` : `NO fixture reason ${e.id} for ${key}`}`);
+    const stand = new Map(loadStanding().map((r) => [r.id, r]));
+    for (const e of bank) L.push(`- ${e.id} ${e.name}: ${e.cat === 'anti' ? `CHECK fixture reason ${e.id}` : fit.has(e.id) ? `FIT fixture reason ${e.id} for ${key}` : stand.has(e.id) ? `RULE ${stand.get(e.id).file} fixture reason ${e.id}` : `NO fixture reason ${e.id} for ${key}`}`);
     L.push('', '### Weigh', ...[...fit].map((id) => `- ${id}: fixture reason, what ${id} does in ${key}. Fails here if: fixture reason for ${id} here.`), '', '### Pick',
       `Pick: ${pick}`, `Support: ${sup || 'none'}`, `Why it's here: fixture reason why ${pick} sits here.`, 'Reader: fixture reason, what the reader gets.',
       'Asks: E1', 'Plain: fixture reason it beats plain writing.', 'Risk: fixture reason how it fails here. Guard: fixture reason the guard.',
@@ -261,7 +271,7 @@ function selftest() {
   const bank = loadBanks();
   const s1 = clean.split('## Unit: section 1')[1].split('## Unit:')[0];
   const lineUnit = ['## Unit: hero statement', 'Level: line', 'Within: section 1', 'Job: fixture reason, the statement a skimmer reads first.', '', '### Screen',
-    ...bank.map((e) => { const m = s1.match(new RegExp(`^- ${e.id} [^:]+: (FIT|NO|CHECK)`, 'm')); return `- ${e.id} ${e.name}: ${m[1] !== 'FIT' ? 'CARRY' : ['cs-t17', 'cs-t25'].includes(e.id) ? `FIT fixture reason ${e.id} line` : `NO fixture reason ${e.id} in the line`}`; }),
+    ...bank.map((e) => { const m = s1.match(new RegExp(`^- ${e.id} [^:]+: (FIT|NO|CHECK|RULE)`, 'm')); return `- ${e.id} ${e.name}: ${m[1] !== 'FIT' ? 'CARRY' : ['cs-t17', 'cs-t25'].includes(e.id) ? `FIT fixture reason ${e.id} line` : `NO fixture reason ${e.id} in the line`}`; }),
     '', '### Weigh', '- cs-t17: fixture reason, what it does in the line. Fails here if: fixture reason line failure.',
     '- cs-t25: fixture reason, what it does in the line. Fails here if: fixture reason line failure.', '', '### Pick',
     'Pick: cs-t17', 'Support: none', "Why it's here: fixture reason why it sits in the line.", 'Reader: fixture reason, what the reader gets.', 'Asks: E1',
@@ -285,7 +295,11 @@ function selftest() {
     'a reason pasted across entries': [clean.replace(/^(- (?:cs-t0[5-9]) [^:]+: NO) [^\n]*/gm, '$1 does not fit this unit at all'), 'pasted across'],
     'RULE with no file': [plant(clean, /^(- cs-t07 [^:]+: )NO [^\n]*/m, '$1RULE his rules forbid this move here'), 'names no file'],
     'LEVEL with no level': [plant(clean, /^(- cs-t08 [^:]+: )NO [^\n]*/m, '$1LEVEL works better somewhere else entirely'), 'names no level'],
-    'LEVEL naming its own level': [plant(clean, /^(- cs-t08 [^:]+: )NO [^\n]*/m, '$1LEVEL works only at concept level here'), "own level"],
+    'LEVEL naming its own level': [plant(clean, /^(- cs-t08 [^:]+: )NO [^\n]*/m, '$1LEVEL concept, the move shapes the whole page'), "own level"],
+    'LEVEL not starting with its level': [plant(clean, /^(- cs-t08 [^:]+: )NO [^\n]*/m, '$1LEVEL it belongs at the line level instead'), 'start the reason'],
+    'RULE citing a file that does not exist': [plant(clean, /^(- cs-t07 [^:]+: )NO [^\n]*/m, '$1RULE docs/nowhere/RULES.md forbids this move here'), 'does not exist'],
+    'a standing ruling ignored': [plant(clean, /^(- cs-t36 [^:]+: )RULE [^\n]*/m, '$1NO it does not suit this section at all'), 'standing ruling'],
+    'runner up equal to the support': [plant(clean, /(## Unit: section 1[\s\S]*?^Runner up: )cs-t01 /m, '$1cs-t25 '), 'also the support'],
     'a FIT not weighed': [plant(clean, /^(- cs-t09 [^:]+: )NO/m, '$1FIT'), 'not weighed'],
     'a weigh with no failure applied': [plant(clean, 'Fails here if: fixture reason for cs-t17 here.', 'Nothing.'), 'Fails here if'],
     'a pick not screened FIT': [plant(clean, 'Pick: cs-t15', 'Pick: cs-t02'), 'not screened FIT'],

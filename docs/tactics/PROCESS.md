@@ -30,12 +30,16 @@ read live from the bank files, under each unit, so none can be forgotten. Then f
 
 1. **Job.** One sentence: what this unit must do for the reader, and the ask ids it carries.
 2. **Screen.** Read every entry in full (mechanic, example, how it fails) and give it one verdict with its reason:
-   - `FIT` it could do this unit's job. Goes on to the weigh.
+   - `FIT` it could be this unit's one deliberate move. A device that would only polish a sentence is not a FIT
+     at the concept or section level; give it `LEVEL line`. Goes on to the weigh.
    - `NO` it does not fit here, or it would fail here by its own failure line. Say which.
-   - `RULE` one of his rules forbids it. Name the rule and the file it lives in.
-   - `LEVEL` it works, but at another level. Name the level (concept, section or line).
+   - `RULE` one of his rules forbids it. Name the rule and its file, by its path from the repo root. Entries in
+     `docs/tactics/standing.json` come prefilled as RULE: his rules forbid them and earlier walks ruled them so.
+     Overriding one needs the words "overrides standing ruling" and what changed.
+   - `LEVEL` it works, but at another level. Start the reason with that level: `LEVEL line: ...`.
    - `CHECK` an anti entry (cs-t40 to cs-t49). Never picked; read in the anti pass.
-   - `CARRY` line units only: the section already ruled this entry NO, RULE or CHECK for the same reason.
+   - `CARRY` line units only: the section already ruled this entry NO, RULE, CHECK or LEVEL concept or section, and
+     the reason holds for the line. Anything the section ruled FIT or `LEVEL line` is weighed fresh.
 3. **Weigh.** For every FIT entry: what it would do here for his reader, and its failure line applied to this unit
    (`Fails here if:`). At least two FIT entries are weighed; if only one fits, say why the rest could not.
 4. **Pick.** One move, and at most one supporting move. Record:
@@ -47,7 +51,8 @@ read live from the bank files, under each unit, so none can be forgotten. Then f
    - `Asks:` the ask ids it serves.
    - `Plain:` why the pick beats writing this unit plainly with no tactic. If it does not, pick nothing and say so.
    - `Risk:` the bank's failure line, applied to this unit, then `Guard:` what stops it.
-   - `Runner up:` the next best FIT entry and why it lost.
+   - `Runner up:` the next best FIT entry and why it lost. Never the support.
+   - A pick bends no entry: if the move only works by reading the mechanic as something else, it is not a FIT.
 5. **Blind reader.** A separate agent that has not seen the walk gets the reader file, the unit's job and the two
    finalists as A and B in random order, and picks one with a reason. Record it. If it picks the runner up, reopen
    the pick: keep it with the reason the blind reader missed, or switch.
@@ -66,7 +71,8 @@ read live from the bank files, under each unit, so none can be forgotten. Then f
 
 | Must happen | Held by |
 |---|---|
-| Every entry of both banks screened for every unit, with a reason | `tactics.mjs check` (reads the banks live; a missing, doubled or unreasoned entry fails; one reason pasted across many entries fails) |
+| Every entry of both banks screened for every unit, with a reason | `tactics.mjs check` (reads the banks live; a missing, doubled or unreasoned entry fails; one reason pasted across many entries fails; a RULE must cite a file that exists) |
+| Standing rulings not lost between walks | `tactics.mjs check` against `standing.json` |
 | Pick weighed against other fits and against plain | `tactics.mjs check` (pick and runner up must be FIT and weighed; `Plain:` required) |
 | Reason, reader, asks, risk and guard recorded | `tactics.mjs check` (every field present and non empty) |
 | Anti entries used as checks, never as picks | `tactics.mjs check` |

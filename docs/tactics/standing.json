@@ -1,0 +1,17 @@
+{
+  "about": "Standing rulings: bank entries his rules forbid, ruled the same way in more than one earlier walk. A walk gives these RULE, or overrides with a reason naming what changed. Add one only when his rule, not a session's judgment, forbids the entry. docs/tactics/PROCESS.md",
+  "rulings": [
+    {
+      "id": "cs-t36",
+      "rule": "a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision",
+      "file": "reference/cs2/HANDOFF.md",
+      "seen": ["reference/haven/tactics/bank-walk.md", "reference/cs2/review-2026-11-07/tactics/bank-walk.md"]
+    },
+    {
+      "id": "re-t35",
+      "rule": "no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote",
+      "file": "reference/design-system-cs/ANSWERS.md",
+      "seen": ["reference/haven/tactics/bank-walk.md", "reference/cs2/review-2026-11-07/tactics/bank-walk.md"]
+    }
+  ]
+}
