@@ -129,7 +129,7 @@ Asks: E8, E11, E16, E12, F3, A8, A9
 Plain: Plain writing would list what the checks test, which is the list of rules followed by a free for all that F3 rejects, and it would leave the reader with no reason to trust a pass. The warrant says why a check counts, which a list cannot.
 Risk: Fails when the warrant is obvious and the part turns into a recital of reasons (cs-t48), and a reader who knows testing a test may find the one sentence basic. Guard: state the warrant once in one sentence tied to the planted mistake rule, print the counts with the baseline, and cut every other justification.
 Runner up: cs-t26 Inoculate against the interview question. It lost because it answers a doubt the reader may not have formed, its answer rests on the same warrant that cs-t02 states, and cs-t03 already scopes what a pass means.
-Blind reader: 
+Blind reader: A cs-t26, B cs-t02; chose cs-t02. The warrant is the sentence only a design lead would write; an inoculation beat risks reading as defensive or a straw man to a senior reader.
 
 ## Unit: headline 6
 Level: line
@@ -248,7 +248,7 @@ Asks: E13, D3, F10, F7, E16
 Plain: The plain default is the card name or a label such as Review, which carries nothing to a skimmer. A claim sentence beats it because it holds the problem; it does so only by being plain, so the gain is small and the guard is that it stays one flat sentence.
 Risk: Fails when the heading gets clever or states the solution, and when the word eye lets the line read as calls made by eye (F7). Guard: one flat sentence about screens made and screens studied, no solution, no word eye, and no number from the ledger.
 Runner up: cs-t18 Chekhov's rifle. It lost because echoing card 03 repeats the card's wording and risks the by eye reading, while cs-t36 gives the same payoff by stating the same problem in new words.
-Blind reader: 
+Blind reader: A cs-t36, B cs-t18; chose cs-t36. A descriptive heading names the problem for a skimmer; the rifle shapes the body, not a headline.
 
 ## Anti pass
 - cs-t40 The inevitable decision: HIT The outline says AI can make more screens than he can study "so my standard is written into the system in two ways", which narrates the two ways as the obvious result. Fix: state in one clause what each way cannot do, a script cannot judge and review cannot cover the volume, so the split reads as a judgment and not a consequence. E17 bars weighing options, so the fix is limits, not alternatives.

@@ -128,7 +128,7 @@ Asks: E8, E11, E13, E16, A8, A9, F3
 Plain: Plain writing would say the checks were tried on planted mistakes and give the count, and leave the reader to guess why that matters. The warrant adds the one reason a smart outsider would get wrong, and that reasoning is where his judgment shows, so it beats the plain version.
 Risk: The bank says it fails when every link gets a warrant and obvious ones read as padding or slide into the rationale recital. Here that means only the planted mistake step gets a warrant while the split between checks and review and the loop back into the system are said plainly. Guard: one warrant sentence in the section and the cs-t48 anti read rerun on the draft.
 Runner up: cs-t26 Inoculate against the interview question lost because the warrant gives the same answer as a reason, without staging an objection first. A staged doubt puts a defensive turn ahead of the evidence, and an expert who sees a straw man stops trusting it. It becomes the pick if the blind reader finds the doubt is the one thing this reader holds.
-Blind reader: 
+Blind reader: A cs-t26, B cs-t02; chose cs-t02. A skimming hiring manager needs the reason a planted mistake test makes a check trustworthy, which reads as judgment; raising an objection up front adds a defensive beat.
 
 ## Unit: headline-6
 Level: line
@@ -247,7 +247,7 @@ Asks: D3, E13, E16, E18, F7, F10
 Plain: Plain writing gives a topic label such as Reviewing AI made screens, or the card label One person's eye. A label is not a sentence a stranger follows, and his headline rule asks for a sentence that introduces the problem. The tactic keeps the grammar from hiding that AI makes the screens and he studies them, which a plain label leaves out.
 Risk: The bank says it fails as a credit grab when I is used for work that was not his. Here I is the limit of his own study and not credit for anything, and AI is named as the maker. Guard: the sentence claims no work done and reads only as AI makes and I study.
 Runner up: cs-t18 Chekhov's rifle lost because reusing the card wording ties the headline to a coined label that a stranger cannot follow and that leans on the eye framing, and the callback is already done by the section opening on problem 03.
-Blind reader: 
+Blind reader: A cs-t18, B cs-t27; chose cs-t27. A headline with a clear subject is a plain sentence a stranger follows; the rifle does not shape a headline at all.
 
 ## Anti pass
 - cs-t40 The inevitable decision: CLEAR neither unit narrates the checks as the obvious result of research, since the headline states a limit and the section gives a reason and not a claim that it was clear.

@@ -124,7 +124,8 @@ Asks: E4, E9, E11, E12, C2, C4, D9, D16
 Plain: Plain writing would list four counts and the rule, and the reader would infer a cause anyway with nothing saying how far it holds, or the writer would state the cause as fact. The pair makes the inference on purpose and the scope line limits it, which plain writing does not do.
 Risk: The after is better for reasons that are not the rule: the later sprints differ in feature, size and how their zero was counted, and the early two were counted after the fact, so the pair makes a causal claim the record only partly backs. Guard: state the cause as the record's reading, name in one line what differs between the sprints, keep every count with its screens and baseline, give no days or speed, and open the section on the two standing conditions so the pair reads as evidence and not a repair story.
 Runner up: cs-t11 Precision with its derivation. It sets how each number is printed, which the section needs under any pick, but it gives the section no shape: four correct counts in a list leave the reader to infer a cause or to doubt it.
-Blind reader: 
+Blind reader: A cs-t11, B cs-t12; chose cs-t11. Real counts with their source are trusted more, and a before and after pair would imply his change caused the gap, which overreaches and invites a speed reading.
+Resolved: the pick stands, by the lead of the dry run. The blind reader's two worries are cs-t12's own failure line and a speed reading; the walk's guard already answers both (the cause stated as the record's reading, what differs between the sprints named, no days or speed). cs-t11 cannot shape the section: it is how each number is printed and applies under any pick, so it moves into the guard rather than replacing the pick.
 
 ## Unit: caption-7
 Level: line
@@ -244,7 +245,7 @@ Asks: E9, E11, E12, C4, F10
 Plain: A plain caption such as "Studio screens at handoff" leaves a polished image beside a claim and says nothing of when or by what; the pick adds the date, the maker and the check result, which turns the picture into evidence.
 Risk: The dates tell a story not planned: a 31 Oct date read beside the 14, 17 and 23 Oct handoffs looks like a speed gap, which the section must never tell. Guard: one date only, the handoff date from the close out audit, no start date and no span of days, no people named, and the maker given as the agents building from the library with the check as the verifier.
 Runner up: cs-t08 Cite the record. It points to the artifact but gives the picture no date or maker, so the image would still read as a polished screen set beside a claim.
-Blind reader: 
+Blind reader: A cs-t08, B cs-t09; chose cs-t09. A skimmer needs what the image is and when it was handed off, which a date gives in one line; citing the record clutters a one line caption.
 
 ## Anti pass
 - cs-t40 The inevitable decision: CLEAR. Neither unit narrates the zero as obvious: the section says the record reads it as the rule holding and names what else differs, and the caption states a result with no story.
