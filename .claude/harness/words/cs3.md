@@ -95,3 +95,15 @@ Can you put this in some kind of review document with like notes where I can cus
 ## 2026-12-11T03:53Z session cdd54961-04a
 dont make this a convoluted response this is a simple question. did i ask you to use the tactics bank stuff yet for this or no?
 
+## 2026-12-11T03:53Z session cdd54961-04a
+okay how does it choose WHICH tactics to use? does it use the tactics bank and case study tactics bank both?
+
+## 2026-12-11T03:54Z session cdd54961-04a
+okay how does it choose WHICH tactics to use? does it use the tactics bank and case study tactics bank both? again simple response please.
+
+## 2026-12-11T03:55Z session cdd54961-04a
+well it also may be about how youre thinking about using it like it could be used at a per section per case study or simple concept levels and beyond u know? i want to make sure w are being really smart with those. we need to build a process separately if u can please make a new session create something for us that we can use to make sure our approach is really strong for using that. /unlazy
+
+## 2026-12-11T03:56Z session cdd54961-04a
+then i added some stuff here too that is related to when we get that process ready to use how we should be using it but dont do that work yet obvi.
+
