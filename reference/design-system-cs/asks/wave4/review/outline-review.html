@@ -416,60 +416,55 @@ textarea#note:focus{border-color:var(--line3);outline:0}
 <script>
 {
 const P = [
- {id:'argument', short:'The argument', kicker:'What the page argues', title:'An AI scalable design system',
-  lead:'I designed Mondai\'s design system so people and AI can read it, know what each part is for and build screens from it.',
-  says:['Mondai\'s design can grow as AI gets better.','Quality doesn\'t depend on who or what drew a screen.'],
-  extra:['What a reader should retell','The system is made to explain itself and carry my standard, so a person or an AI can build a Mondai screen without asking me, and it still looks like Mondai.'],
-  take:'Keep. It\'s the core idea you approved on 2 Dec, in plain words.'},
- {id:'opening', short:'How it opens', kicker:'The first thing a reader learns', title:'A startup that needed its own system',
-  lead:'Mondai hasn\'t launched, and a product like it is expected to have a design system of its own. I designed and built it.',
-  says:['The stake: AI can now build screens in a design file, but it\'s only as good as what the system tells it.','A system written for people who already know the product leaves an AI guessing.'],
-  take:'Keep. It opens on Mondai\'s situation, not on a library that fell short.'},
- {id:'problems', short:'The problems', kicker:'Four conditions, all still true at the end', title:'What the system works under',
-  lead:'None of these is something broken. Each later part opens on one of them.',
-  says:['A system of its own, built with what Mondai had: me as lead, a small part time team and AI.','A new kind of reader: an AI that builds from the system and can\'t ask what anything is for.','One person\'s eye: AI can make more screens than one lead can look at closely.','A field that keeps moving: the tools for handing a system to AI changed more than once this year.'],
-  take:'Keep for now. These are still your placeholders from 4 Dec. "One person\'s eye" may want a plainer name.'},
- {id:'story', short:'The story', kicker:'How the page moves', title:'From where Mondai stands to what\'s still open',
-  chain:['Where Mondai stands','The four problems','The system in one view','Built for a reader that can\'t ask','Reasons kept with the rules','My standard, checks and review','The system at work','What\'s still open'],
-  says:['Timing is a plain fact: there was room to do the work, the year AI could build in a design file.','Each part opens on the problem it answers.'],
-  take:'Keep. One thread, in the order things cause each other.'},
+ {id:'story', short:'The whole page', kicker:'How the page moves', title:'From where Mondai stands to what\'s still open',
+  chain:['1 Hero','2 What to expect','3 The system I designed','4 How it explains itself','5 The harness','6 How it holds my standard','7 At work','8 Still open'],
+  says:['The argument now lives in the hero, the way the top of my pages introduces them.','Section 2 sets up the four problems; each later section opens on one and pays it off.'],
+  move:'Chekhov\'s rifle, with answer first: every problem planted in section 2 goes off later, and the point is stated up top.',
+  take:'Keep. It answers your note to merge the argument with the opening.'},
  {id:'s1', short:'1 Hero', kicker:'Section 1', title:'The hero',
-  says:['What Mondai is, and that it needed its own design system.','I designed and built it from a button, a palette, four brand images and two typefaces.','I made it so AI can build from it too, and it\'s still being built.'],
-  why:'A hiring manager decides in seconds, so the top carries the situation, the stake and my role, like my framework and Haven pages.',
-  take:'Keep. Same shape as your two shipped pages.'},
- {id:'s2', short:'2 Where Mondai stands', kicker:'Section 2', title:'Where Mondai stands',
-  says:['Mondai designs one feature after another in short sprints.','This year AI could build in a design file, and there was room to do the work.','Four numbered cards, one per problem, two sentences each.'],
-  why:'The reader meets the problems once, before any of my work. It does what "The data" does on Haven.',
-  take:'Keep. This is where the problems you asked to see on 4 Dec now live.'},
- {id:'s3', short:'3 The system in one view', kicker:'Section 3', title:'The system I designed, in one view',
-  says:['Colour, type, grid and components, grown from the starting kit.','Made for people and AI to build from the same source.','One diagram: pick a part, read what it\'s for, use its named values, hand off with the same names.'],
-  why:'The reader sees it as my design before seeing how it works, like the framework page\'s foundation section.',
-  take:'Keep. It shows the system as your design, not as fixes.'},
- {id:'s4', short:'4 Built for a reader', kicker:'Section 4, answers problem 2', title:'Built for a reader that can\'t ask',
-  says:['Colours are named for their job, and the colour picker offers only those jobs.','Spacing sits on one scale with a guide.','Components say what they\'re for: 4 of 94 on 1 Oct, 105 of 106 on 6 Nov.'],
-  why:'This is what AI scalable means in practice, shown on the parts themselves.',
-  take:'Keep, and keep it from turning into a tour of colour, spacing and components.'},
- {id:'s5', short:'5 Reasons with rules', kicker:'Section 5, answers problems 2 and 4', title:'Reasons kept with the rules',
-  says:['Each rule carries its reason, so a builder can tell a default from a law.','Example: buttons in a dialog or popover usually fill it; a popover that needs otherwise keeps its own rule.','Designed not to be tied to one tool; getting it beyond the design file is still being built.'],
-  why:'Judgment shown as a rule with its reason, not as a list of calls.',
-  take:'Keep. The example is your own 9 Oct decision.'},
- {id:'s6', short:'6 Checks and review', kicker:'Section 6, answers problem 3', title:'My standard, held by checks and by my review',
-  says:['What a script can test is checked on the real design file.','What needs judgment comes to me, and each correction becomes a new check or rule.','A check only counts once it catches mistakes planted on purpose. The log of those grew from 10 entries on 14 Oct to 74 on 6 Nov.'],
-  why:'This is how quality stops depending on who drew a screen.',
+  says:['Mondai hasn\'t launched, and a product like it is expected to have its own design system.','It started as a button, a palette, four brand images and two typefaces. I designed and built the system from there.','I made it AI scalable: people and AI can read it, know what each part is for and build Mondai\'s screens from it.','The last line says it\'s still being built.'],
+  why:'The top of my pages introduces the whole case study, so the argument lives here.',
+  move:'Answer first, with steal the thunder: the point up front, and the unfinished part said early in my own words.',
   take:'Keep.'},
- {id:'s7', short:'7 At work', kicker:'Section 7, answers problems 1 and 3', title:'The system at work',
-  says:['Real sprints are built from it; Studio, 42 screens, is the latest.','The design check looks for five kinds of break, like a value not tied to the system.','Two earlier features reached developers with 596 and 97 of those. The two since: none from the agents.'],
-  why:'The whole thing working once, before the limits. Sprints are the setting, never a speed story.',
-  take:'Keep. Every number is checked against the record.'},
- {id:'s8', short:'8 Still open', kicker:'Section 8', title:'What\'s still open, and where it goes',
-  says:['AI agents given only the library aren\'t better yet: about 31 mistakes a build in October, 35 in November (about 31 once mistakes that weren\'t theirs are taken out).','My review is still the last step and hasn\'t shrunk.','Spacing inside components is mostly not tied to the scale yet, and reaching other tools is still being built.','Direction: as AI gets better, a small team\'s design keeps growing with it.'],
-  why:'Honest gaps make the rest believable, and it ends on where it\'s going, like the framework page.',
+ {id:'s2', short:'2 What to expect', kicker:'Section 2, all four problems', title:'What to expect',
+  says:['Two sentences on where Mondai stands: features in short sprints, a small team, the year AI could build in a design file.','Four cards, each a problem, how the system answers it and the section that shows it.','A system of its own (3). A reader that can\'t ask (4). One person\'s eye (5 and 6). A field that keeps moving (5).','Cards 2 and 3 get the longest answers.'],
+  why:'The reader knows what\'s coming before any of my work appears.',
+  move:'Order by cause, with Chekhov\'s rifle: each card points to where it pays off.',
+  take:'Keep. This is your "what to expect" framing.'},
+ {id:'s3', short:'3 The system I designed', kicker:'Section 3, problem 1', title:'The system I designed',
+  says:['Colour, type, grid and components, grown from the starting kit into Mondai\'s own look.','One spread, a rule in each caption.','Nothing about AI yet.'],
+  why:'The reader sees my design first, as design.',
+  move:'One instance flagged as typical, with constraint as form: one ordinary screen stands for the rest, one rule per caption.',
+  take:'Keep. The "made for people and AI" line you called fluff is gone.'},
+ {id:'s4', short:'4 How it explains itself', kicker:'Section 4, problem 2', title:'How the system explains itself',
+  says:['Opens on the question you asked: isn\'t this just the tokens? No: tokens are values, this is meaning.','A builder that can\'t ask gets the answer from the system: colours named for their job, so the picker offers "selected" instead of a shade.','Spacing on one scale with a guide; components that say what they\'re for (4 of 94 on 1 Oct, 105 of 106 on 6 Nov).'],
+  why:'The first half of AI scalable, shown on the parts themselves.',
+  move:'Inoculate against the interview question, with precision: name the doubt once, answer it with counted proof.',
+  take:'Keep. Your "is this the tokens section?" is now its first line.'},
+ {id:'s5', short:'5 The harness', kicker:'Section 5, problems 3 and 4', title:'The harness around it',
+  says:['A system alone doesn\'t tell an AI how to build a screen, so I set up a harness: everything an AI works inside when it builds for Mondai.','One diagram, the path a screen takes: the brief every agent gets, the rules for each job with their reasons, the checks on the design file, my review.','Behind it, my past corrections, replayed against changes so a fix isn\'t quietly undone.','Example rule: dialog buttons usually fill; a popover that needs otherwise keeps its own rule.'],
+  why:'The page named parts of the harness before, never the harness itself.',
+  move:'Order by cause, with one instance flagged as typical: the parts in the order a screen meets them, one rule shown whole.',
+  take:'Keep. This is the harness introduced as a whole, as you asked.'},
+ {id:'s6', short:'6 Holds my standard', kicker:'Section 6, problem 3', title:'How the harness holds my standard',
+  says:['The one reason the rest stands on: a check is trusted only once it has caught mistakes planted on purpose.','What a script can test is checked on the design file; what needs judgment comes to me.','Each correction goes back in as a new check or rule. The log of proven checks: 10 on 14 Oct, 74 on 6 Nov.'],
+  why:'The second half of AI scalable: quality that doesn\'t depend on who drew the screen.',
+  move:'State the warrant, with show the artifact: the one reason, then a real check beside a real note.',
+  take:'Keep.'},
+ {id:'s7', short:'7 At work', kicker:'Section 7, problems 1 and 3', title:'The system at work',
+  says:['Real sprints are built inside the harness; Studio, 42 screens, handed off 31 Oct, is the latest.','The design check reads each finished feature for five kinds of break, like a colour not tied to the system.','Two earlier features, checked after the fact: 596 breaks on 99 screens and 97 on 72. The two since: none from the agents.'],
+  why:'The whole thing working once, before the limits.',
+  move:'Precision with its derivation, with qualify the scope: each number with where it came from, no cause overclaimed.',
+  take:'Keep. Two blind readers turned down a before and after here.'},
+ {id:'s8', short:'8 Still open', kicker:'Section 8, problems 3 and 4', title:'What\'s still open, and where it goes',
+  says:['Agents given only the library, without the harness, aren\'t better yet (about 31 mistakes a build, then 35).','My review is still the last step, hasn\'t shrunk, and I still repeat comments.','Shorter: most spacing inside components isn\'t on the scale yet; reaching other tools is still being built.','Direction: as AI gets better, a small team\'s design keeps growing with it.'],
+  why:'Honest gaps make the rest believable.',
+  move:'The limitations paragraph, with Chekhov\'s rifle: the section 2 cards come back marked answered or open.',
   take:'Keep.'},
  {id:'s9', short:'9 Next case study', kicker:'Section 9', title:'A card to the next case study',
-  says:['The same card your framework and Haven pages end on.'],
-  take:'Keep.'}
+  says:['The same card your framework and Haven pages end on.'], take:'Keep.'}
 ];
-const st = Tool.store('cs3-outline-review-v1', { i:0, a:{} });
+const st = Tool.store('cs3-outline-review-r6', { i:0, a:{} });
 let db = null, live = {};
 const ans = id => ({ ...(st.get().a[id]||{}), ...(live[id]||{}) });
 const $ = s => document.querySelector(s);
@@ -498,9 +493,10 @@ function drawPart(){
   let h = '<span class="kicker">'+esc(p.kicker)+'</span><h1>'+esc(p.title)+'</h1>';
   if (p.lead) h += '<p class="lead">'+esc(p.lead)+'</p>';
   if (p.chain) h += '<div class="blk"><h2>The order</h2><div class="chain">'+p.chain.map(esc).map(c=>'<span>'+c+'</span>').join('<b>then</b>')+'</div></div>';
-  h += '<div class="blk"><h2>'+(p.id.startsWith('s')&&p.id!=='story'?'What it says':'In short')+'</h2><ul>'+p.says.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
+  h += '<div class="blk"><h2>'+(p.id!=='story'?'What it says':'In short')+'</h2><ul>'+p.says.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul></div>';
   if (p.extra) h += '<div class="blk"><h2>'+esc(p.extra[0])+'</h2><p>'+esc(p.extra[1])+'</p></div>';
   if (p.why) h += '<div class="blk"><h2>Why it\'s here</h2><p>'+esc(p.why)+'</p></div>';
+  if (p.move) h += '<div class="blk"><h2>The tactic</h2><p>'+esc(p.move)+'</p></div>';
   $('#part').innerHTML = h;
   $('#what').textContent = (st.get().i+1)+' of '+P.length+': '+p.short;
   $('#take').innerHTML = '<b>My take.</b> '; $('#take').append(p.take);
@@ -517,7 +513,7 @@ function save(id, patch){
   st.set({ a: { ...st.get().a, [id]: a } }); live[id] = a; drawList(); drawStrip();
   if (!db) return;
   clearTimeout(tmr); tmr = setTimeout(() => {
-    db.doc('outline-review/'+id).set(a).then(() => { $('[data-saved]').textContent = 'Saved for Claude'; })
+    db.doc('outline-review-r6/'+id).set(a).then(() => { $('[data-saved]').textContent = 'Saved for Claude'; })
       .catch(() => { $('[data-saved]').textContent = 'Saved on this device only'; });
   }, 500);
 }
@@ -534,7 +530,7 @@ $('#finish').onclick = async () => {
   const open = P.filter(p => !ans(p.id).v).map(p => p.short);
   const d = $('#done'); d.hidden = false;
   if (db) {
-    try { await db.doc('outline-review/_finish').set({ at: Date.now(), open }); d.textContent = 'Sent. Claude reads your answers from here; go back to the chat when you like.' + (open.length ? ' Still unanswered: ' + open.join(', ') + '.' : ''); return; }
+    try { await db.doc('outline-review-r6/_finish').set({ at: Date.now(), open }); d.textContent = 'Sent. Claude reads your answers from here; go back to the chat when you like.' + (open.length ? ' Still unanswered: ' + open.join(', ') + '.' : ''); return; }
     catch (e) {}
   }
   d.textContent = 'This view can\'t reach Claude directly, so copy your answers into the chat.';
@@ -549,7 +545,7 @@ Tool.shell(st); Tool.tabs(st); drawAll();
     if (!db) return;
     $('#where').textContent = 'Saved as you type. Claude reads these when you press Send to Claude.';
     const t = setTimeout(() => {}, 10000);
-    db.collection('outline-review').onSnapshot(snap => {
+    db.collection('outline-review-r6').onSnapshot(snap => {
       clearTimeout(t);
       for (const d of snap.docs) if (d.id !== '_finish') live[d.id] = d.data();
       drawAll();
