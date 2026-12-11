@@ -12,6 +12,7 @@ Method: PLAN.md section 1. Search runs, live site links and 3D check results are
 - Screenshot: framer/shots/creativeapes.jpg
 - Sent: yes
 - Answer: waiting
+- Against his pattern (relayed 11 Dec): fails. The phone is film footage filling the card, the kind he said no to.
 
 ### polishchukdsgn.com
 - Link: https://polishchukdsgn.com/
@@ -20,6 +21,7 @@ Method: PLAN.md section 1. Search runs, live site links and 3D check results are
 - Screenshot: framer/shots/polishchukdsgn.jpg
 - Sent: yes
 - Answer: waiting
+- Against his pattern (relayed 11 Dec): partly fits. One object on the card's own plain ground, but large and cropped by the frame rather than small and alone.
 
 ## Flagged sites looked at, not candidates
 
@@ -73,6 +75,13 @@ order), 187 new live sites, 18 flagged `3d`.
 | przemekkowal.com | Flat project cards | not a match |
 | zizouinvoid.me | ASCII shader on work thumbnails, no object | not a match |
 | dnb-design.de | Web agency; flat project card | not a match |
+
+## His pattern, relayed 11 Dec
+
+From his answers in the Wall of Portfolios session (only deanira.co a yes): one object, such as a laptop or a
+boxed book, standing small and alone on the card's own plain ground. Not a device in a staged scene that fills
+the card, not video, not a reel. Rendered or live both fine. Rechecked against everything flagged here: no
+near miss or rejected site fits it either. His own answers in this chat win over this note.
 
 ## Stop
 
