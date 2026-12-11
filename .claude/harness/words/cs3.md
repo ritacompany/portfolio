@@ -107,3 +107,6 @@ well it also may be about how youre thinking about using it like it could be use
 ## 2026-12-11T03:56Z session cdd54961-04a
 then i added some stuff here too that is related to when we get that process ready to use how we should be using it but dont do that work yet obvi.
 
+## 2026-12-11T20:01Z session cdd54961-04a
+Before I take a look, do you feel like this is an improved version compared to the last?
+
