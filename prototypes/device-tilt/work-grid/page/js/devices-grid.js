@@ -240,6 +240,6 @@ addEventListener('message', (e) => {
   schedule(); devices.forEach(kick);
 });
 // tell the tuner how tall the page is, so the preview frame can show all of it
-const report = () => { if (parent !== window) parent.postMessage({ type: 'wg3d:height', h: Math.ceil(document.querySelector('.wg').getBoundingClientRect().bottom + scrollY) }, TO); };
+const report = () => { if (parent !== window) parent.postMessage({ type: 'wg3d:height', h: Math.ceil(document.querySelector('.wg').getBoundingClientRect().bottom + scrollY + parseFloat(getComputedStyle(document.querySelector('.wg-page')).paddingBottom)) }, TO); };
 new ResizeObserver(report).observe(document.body); report();
 window.__wg3d = { S, devices };

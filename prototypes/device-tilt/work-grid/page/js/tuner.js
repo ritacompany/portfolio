@@ -50,7 +50,9 @@
   const PANEL_W = 360;
 
   // state: Tool.store saves on every change (localStorage, KEY) and shows Saved in the top bar
-  const st = Tool.store(KEY, { values: {}, view: innerWidth <= 900 ? 390 : 1440, notes: '' });
+  const st = Tool.store(KEY, { values: {}, view: 0, notes: '' });
+  // the preview opens on Fit, the real page at the room it has (his call, 11 Dec); once for anyone saved on a width
+  if (st.get().viewV !== 2) st.set({ view: 0, viewV: 2 });
   const V = { ...DEFAULTS };
   for (const k in st.get().values) if (k in DEFAULTS && typeof st.get().values[k] === typeof DEFAULTS[k]) V[k] = st.get().values[k];
   let saveT = 0;
@@ -67,7 +69,7 @@
   frame.addEventListener('load', () => send(V));
   addEventListener('message', (e) => {
     if (e.source !== frame.contentWindow || !e.data) return;
-    if (e.data.type === 'wg3d:height') { pageH = e.data.h + 120; fit(); }
+    if (e.data.type === 'wg3d:height') { pageH = e.data.h; fit(); }
     if (e.data.type === 'wg3d:gaps') {
       const g = e.data.gaps, el = document.getElementById('live-gaps'), say = (n, x) => x ? `${n}: ${x.above} px above, ${x.below} px below` : '';
       if (el) el.textContent = [say('Laptop', g.laptop), say('Phone', g.phone)].filter(Boolean).join('. ') + ` (${VIEWS[st.get().view] || 'this'} width, at rest)`;
@@ -75,7 +77,7 @@
     if (e.data.type === 'wg3d:pose') for (const [k, v] of Object.entries(e.data.values)) set(k, v);
   });
   function fit() {
-    const cs = getComputedStyle(wrap), room = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 2;
+    const cs = getComputedStyle(wrap), room = wrap.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
     const v = +st.get().view, w = v === 0 ? Math.max(320, Math.floor(room)) : v, s = Math.min(1, room / w), h = Math.max(pageH, 560);
     frame.style.width = w + 'px'; frame.style.height = h + 'px'; frame.style.transform = `scale(${s})`;
     box.style.width = Math.round(w * s) + 'px'; box.style.height = Math.round(h * s) + 'px';

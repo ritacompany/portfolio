@@ -11,8 +11,10 @@
 /* The tool's own content; the chrome is the starter's tool.css (tool-defaults), unchanged. */
 .stage>.wrap{display:grid;align-content:start;justify-items:center;gap:12px}
 /* the preview may use the whole stage, so Fit shows the page at the room it really has */
-.stage>.wrap{max-width:none}
-.frame{position:relative;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line)}
+/* the page fills the stage edge to edge, no casing (his call, 11 Dec): no stage padding, no border, no corners */
+.stage{padding:0}
+.stage>.wrap{max-width:none;gap:0}
+.frame{position:relative;overflow:hidden}
 .frame iframe{display:block;border:0;transform-origin:0 0;background:#fff}
 /* a control: the field (type a value or drag its label to scrub) with a reset beside it, the slider under it */
 .ctl{display:grid;gap:8px}
