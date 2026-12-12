@@ -6,8 +6,7 @@ Build a personal portfolio that presents work with an editorial, art-directed an
 
 ## Current visual source of truth
 
-- Figma file: https://www.figma.com/design/IarvWaqjIwrZ2afQmMxKm6/Portfolio-Design?node-id=2672-35
-- Figma page: `VC`
+- Figma file: the home file of the account the Figma connector is signed in as, in `.claude/figma-home.json`.
 - Existing Haven and Mondai WIP frames must not be overwritten.
 
 ## Current work
