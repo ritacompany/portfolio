@@ -41,10 +41,10 @@ Running list (his words, 10 Dec): drag and resize the right side panel; sliders 
   EXPECT: toolcheck check passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=c1ce0069dd0d/16 entries; EXPECT=matched; output-sha256=6eb4fb352374281919d5f8a411bf2bf85fecdc98226038cdb3d276af1f729154; output-bytes=74
 
-- [ ] G9: a Spacing group changes the square's size and moves it up or down with the device staying on its bottom edge, a device smaller than the square centres in it at 50, and the panel shows the live gaps above and below each device
+- [x] G9: a Spacing group changes the square's size and moves it up or down with the device staying on its bottom edge, a device smaller than the square centres in it at 50, and the panel shows the live gaps above and below each device
   CHECK: node check-ui.cjs spacing
   EXPECT: spacing check passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=c1ce0069dd0d/16 entries; EXPECT=matched; output-sha256=abb8a1f06435a57845c36ae02604086d63deace1122a67f6abbddddac4743b4d; output-bytes=220
 
 - [x] G10: the preview is the "new work section" frame (Desktop 1 MVP file, CS page, node 6640:27637, as updated 12 Dec: "WRK" title band 177 tall with a hairline above, 20 px headings) at 1440: title, card, heading, square (at his square size and offset reset) and tag row within 2 px of the frame's positions, opening in Dark
   CHECK: node check-ui.cjs figma
