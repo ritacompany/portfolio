@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Work grid with 3D devices</title>
+<meta name="claude:search" content="Tuner for the work grid with the live 3D laptop and phone: size, spacing, each device's height, case colours, your own screen pictures, resting pose, hover and light, Light and Dark versions, desktop, tablet and phone previews. Dark rounded tool with a right control panel that drags wider and hides, continuous sliders, Send back with the values.">
+<link rel="stylesheet" href="tool.css">
+<style>
+/* The tool's own content; the chrome is the starter's tool.css (tool-defaults), unchanged. */
+.stage>.wrap{display:grid;align-content:start;justify-items:center;gap:12px}
+/* the preview may use the whole stage, so Fit shows the page at the room it really has */
+/* the page fills the stage edge to edge, no casing (his call, 11 Dec): no stage padding, no border, no corners */
+.stage{padding:0}
+.stage>.wrap{max-width:none;gap:0}
+.frame{position:relative;overflow:hidden}
+.frame iframe{display:block;border:0;transform-origin:0 0;background:#fff}
+/* a control: the field (type a value or drag its label to scrub) with a reset beside it, the slider under it */
+.ctl{display:grid;gap:8px}
+.fields:has(.ctl){row-gap:18px}
+/* a number control is one block: the reset lives inside the field so field, slider and options share one right edge */
+.ctl.num{row-gap:6px}
+.ctl.num .line{display:block}
+.ctl.num .nf .ib.reset{flex:none;width:26px;height:26px;margin-right:4px}
+.ctl.num>.hint{margin-top:-4px}
+.ctl .nf{flex:1}
+.ctl .nf .u{flex:none;padding-right:10px;font-size:var(--fs-s);color:var(--dim)}
+.ctl .nf input{text-align:right;padding-right:2px}
+.ctl .ib.reset{visibility:hidden}
+.ctl.changed .ib.reset{visibility:visible}
+.ctl.off{opacity:.45}
+.ctl .seg{display:flex}
+.ctl .seg button{flex:1}
+/* slider: continuous, no steps; the tick marks the starting value */
+.sl{position:relative;height:24px;cursor:pointer;touch-action:none;margin:0 7px}
+.sl::before{content:"";position:absolute;left:0;right:0;top:10px;height:4px;border-radius:var(--r-pill);background:var(--fill2)}
+.sl .fill{position:absolute;left:0;top:10px;height:4px;border-radius:var(--r-pill);background:var(--line3)}
+.sl .tick{position:absolute;top:6px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:var(--line2)}
+.sl .thumb{position:absolute;top:5px;width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--text)}
+.sl:focus-visible{outline:0}
+.sl:focus-visible .thumb{outline:1px solid var(--line3);outline-offset:3px}
+.pane .note{margin:-4px 0 12px}
+.pfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px 10px 18px;border-top:1px solid var(--line);background:var(--bg)}
+/* case colour: the starter's colour field, with the reset inside it as in the number fields */
+.ctl .cf{padding-right:4px}
+.ctl .cf .ib.reset{flex:none;width:26px;height:26px}
+/* screen picture: upload, or go back to the starting screen; drop an image anywhere on the row */
+.ctl.pic .picline{display:flex;gap:8px}
+.ctl.pic .picline .ghost{flex:1}
+.ctl.pic.over{outline:1px dashed var(--line3);outline-offset:4px;border-radius:var(--r-field)}
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="centre">
+    <div class="stage" data-scroll-ok><div class="wrap">
+      <div class="frame" id="frameBox"><iframe id="frame" src="grid.html" title="Work grid preview"></iframe></div>
+    </div></div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" title="Drag to resize, double click for the default width" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
+      <button role="tab" id="tabLaptop" aria-controls="paneLaptop" aria-selected="true">Laptop</button>
+      <button role="tab" id="tabPhone" aria-controls="panePhone" aria-selected="false">Phone</button>
+      <button role="tab" id="tabShared" aria-controls="paneShared" aria-selected="false">Shared</button>
+      <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="paneLaptop" role="tabpanel" aria-labelledby="tabLaptop" data-scroll-ok></div>
+    <div class="pane" id="panePhone" role="tabpanel" aria-labelledby="tabPhone" data-scroll-ok hidden></div>
+    <div class="pane" id="paneShared" role="tabpanel" aria-labelledby="tabShared" data-scroll-ok hidden></div>
+    <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
+      <label class="label" for="notes" style="padding:0;margin-bottom:8px">Notes for the devices</label>
+      <textarea id="notes" rows="8" placeholder="What should change, in your words"></textarea>
+      <p class="hint" style="margin-top:10px">Notes go back with the values when you press Send back.</p>
+    </div>
+    <!-- the top bar is gone (his call, 11 Dec): saving and Send back sit at the foot of the panel -->
+    <div class="pfoot"><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="sendBtn">Send back</button></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<script src="tool.js"></script>
+<script src="js/defaults.js"></script>
+<script src="js/tuner.js"></script>
+</body>
+</html>

@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device tilt test</title>
+<meta name="claude:search" content="A dark test page with two portfolio case study cards, a black laptop and a phone shown as live 3D models with real product screens. Moving the pointer over a device turns it toward the cursor, and a side panel of sliders tunes how far and how fast it turns. A hover tilt or 3D product viewer test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=IBM+Plex+Sans+Mono:wght@400&display=swap" rel="stylesheet">
+<script src="edit-panel.js" data-fluid defer></script>
+<style>
+  :root { --bg:#040405; --surface:#040405; --line:#1c1c1f; --text:#ececee; --muted:#a3a3aa; }
+  * { box-sizing:border-box; margin:0; min-width:0; }
+  html, body { background:var(--bg); color:var(--text); font-family:Heebo, system-ui, sans-serif; }
+  body { min-height:100vh; display:flex; flex-direction:column; container-type:inline-size; overflow-x:clip; }
+  header { max-width:1440px; width:100%; margin:0 auto; padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) 0; }
+  h1 { font-size:clamp(20px,2vw,26px); font-weight:500; }
+  .hint { margin-top:8px; color:var(--muted); font-size:16px; line-height:1.5; max-width:70ch; }
+  main { flex:1; max-width:1440px; width:100%; margin:0 auto; padding:clamp(16px,3vw,40px);
+         display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(12px,2vw,24px); }
+  .card { background:var(--surface); display:flex; flex-direction:column; }
+  .stage { position:relative; flex:1; min-height:clamp(320px,56vh,680px); }
+  .stage canvas { position:absolute; inset:0; width:100%; height:100%; display:block; }
+  .stage { cursor:grab; touch-action:pan-y; } .stage.dragging { cursor:grabbing; }
+  .loading { position:absolute; inset:0; display:grid; place-items:center; color:var(--muted);
+             font-family:"IBM Plex Sans Mono", monospace; font-size:13px; pointer-events:none; }
+  .meta { padding:14px 0; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .meta b { font-weight:500; font-size:16px; }
+  .meta span { font-family:"IBM Plex Sans Mono", monospace; font-size:13px; color:var(--muted); align-self:center; }
+  @container (max-width: 900px) {
+    main { grid-template-columns:1fr; }
+    .stage { min-height:clamp(300px,60vh,520px); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Device tilt test</h1>
+  <p class="hint">Both devices are live 3D models, so they really turn and show their sides. Move your pointer over one and it turns toward you; when you leave, it drifts slowly back to its resting pose. Drag a device to twist it into a new resting pose, and hold Shift while dragging to lean it sideways. The sliders are in the panel on the right edge (press E to open it); every change saves on its own, and Copy values gives you a list to send back.</p>
+</header>
+<main>
+  <section class="card" aria-label="Framework case study card">
+    <div class="stage" data-device="laptop"><div class="loading">Loading the laptop</div></div>
+    <div class="meta"><b>Framework case study</b><span>16 inch MacBook Pro, space black, Growth Journey screen</span></div>
+  </section>
+  <section class="card" aria-label="Haven case study card">
+    <div class="stage" data-device="phone"><div class="loading">Loading the phone</div></div>
+    <div class="meta"><b>Haven</b><span>iPhone 17 Pro Max, introduction chat screen</span></div>
+  </section>
+</main>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+} }
+</script>
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const S = {
+  side: 21, updown: 10, follow: 0.1, lift: 1.04, reach: 'card',
+  size: 1, glare: 0, shine: 0.2, leave: 'back', back: 0.02,
+  lapTurn: -30, lapTip: 20, lapLean: -6, phoneTurn: -24, phoneTip: 12, phoneLean: 8, camHeight: 10, light: 0.8, screen: 1.0, idle: true,
+};
+const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rad = THREE.MathUtils.degToRad;
+const devices = [];
+const qHover = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qa = new THREE.Quaternion(), eu = new THREE.Euler();
+const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
+const poseKeys = (kind) => kind === 'laptop' ? ['lapTurn', 'lapTip', 'lapLean'] : ['phoneTurn', 'phoneTip', 'phoneLean'];
+// resting pose: turn around the upright axis, then tip toward the viewer, then lean sideways, all as seen from the camera
+function pose(d) {
+  const [t, p, l] = poseKeys(d.kind).map((k) => S[k]);
+  qRest.setFromAxisAngle(AY, rad(t));
+  qa.setFromAxisAngle(AX, rad(p)); qRest.premultiply(qa);
+  qa.setFromAxisAngle(AZ, rad(l)); qRest.premultiply(qa);
+  qHover.setFromEuler(eu.set(rad(d.y * S.updown), rad(d.x * S.side), 0));
+  d.pivot.quaternion.copy(qRest).premultiply(qHover);
+}
+
+function makeDevice(stage) {
+  const kind = stage.dataset.device;
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.NeutralToneMapping;
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
+  stage.prepend(renderer.domElement);
+  const scene = new THREE.Scene();
+  const pmrem = new THREE.PMREMGenerator(renderer);
+  scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+  const key = new THREE.DirectionalLight(0xffffff, 1.2); key.position.set(-2, 3, 4); scene.add(key);
+  const camera = new THREE.PerspectiveCamera(24, 1, 0.01, 50);
+  const pivot = new THREE.Group(); scene.add(pivot);
+  const d = { kind, stage, renderer, scene, camera, pivot, key, radius: 1, screens: [], glass: [], body: [], leaving: false,
+              tx: 0, ty: 0, x: 0, y: 0, hover: 0, h: 0, raf: 0, ready: false };
+
+  const fit = () => {
+    const r = stage.getBoundingClientRect();
+    renderer.setSize(r.width, r.height, false);
+    camera.aspect = r.width / Math.max(1, r.height);
+    // keep the whole model in frame at the widest turn
+    const fov = rad(camera.fov), fit = d.radius / Math.sin(Math.min(fov, fov * camera.aspect) / 2);
+    const dist = fit * 0.95 / S.size, e = rad(S.camHeight);
+    camera.position.set(0, Math.sin(e) * dist, Math.cos(e) * dist);
+    camera.lookAt(0, 0, 0); camera.updateProjectionMatrix();
+    draw();
+  };
+  const draw = () => { if (d.ready) renderer.render(scene, camera); };
+  d.fit = fit; d.draw = draw;
+  new ResizeObserver(fit).observe(stage);
+
+  const loading = stage.querySelector('.loading');
+  const MODELS = { laptop: '/_blob/301586fc54afa4b578b7f281b9dc60bb', phone: '/_blob/c5fb2d82a8a001b35fb1c154376a6201' };
+  const src = location.hostname === 'localhost' ? kind + '.glb' : MODELS[kind];
+  new GLTFLoader().load(src, (gltf) => {
+    const model = gltf.scene;
+    const box = new THREE.Box3().setFromObject(model);
+    const c = box.getCenter(new THREE.Vector3());
+    model.position.sub(c);
+    pivot.add(model);
+    d.radius = box.getSize(new THREE.Vector3()).length() / 2;
+    model.traverse((o) => {
+      if (!o.isMesh || !o.material) return;
+      const m = o.material;
+      if (m.name === 'screen') {
+        // the screen is drawn exactly as the image: no lights, reflections or sheen on it
+        const tex = m.emissiveMap; tex.anisotropy = renderer.capabilities.getMaxAnisotropy();
+        const flat = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false, side: m.side });
+        flat.name = 'screen'; o.material = flat; d.screens.push(flat);
+      } else if (!(m.transmission > 0 || m.name === 'Glass')) {
+        m.userData.rough = m.roughness ?? 0.5; d.body.push(m);
+      }
+      if (m.name !== 'screen' && (m.transmission > 0 || m.name === 'Glass')) {
+        // the cover glass over the screen: it only shows as a faint reflection, set by the glare slider
+        m.transmission = 0; m.transparent = true; m.depthWrite = false; m.color.set(0xffffff);
+        m.roughness = 0.05; m.metalness = 0;
+        d.glass.push(m);
+      }
+    });
+    d.ready = true; loading.remove(); apply(); fit(); kick(d);
+  }, (e) => {
+    if (e.total) loading.textContent = `Loading the ${kind}: ${Math.round(e.loaded / e.total * 100)}%`;
+  }, () => { loading.textContent = `The ${kind} did not load`; });
+
+  if (canHover && !still) {
+    const target = (e) => {
+      const r = stage.getBoundingClientRect();
+      let nx, ny;
+      if (S.reach === 'page') {
+        nx = (e.clientX - (r.left + r.width / 2)) / (innerWidth / 2);
+        ny = (e.clientY - (r.top + r.height / 2)) / (innerHeight / 2);
+      } else {
+        nx = ((e.clientX - r.left) / r.width) * 2 - 1;
+        ny = ((e.clientY - r.top) / r.height) * 2 - 1;
+      }
+      d.tx = Math.max(-1, Math.min(1, nx)); d.ty = Math.max(-1, Math.min(1, ny));
+    };
+    stage.addEventListener('pointerenter', () => { d.hover = 1; kick(d); });
+    stage.addEventListener('pointermove', (e) => { if (S.reach === 'card') { target(e); kick(d); } });
+    stage.addEventListener('pointerenter', () => { d.leaving = false; });
+    stage.addEventListener('pointerleave', () => {
+      d.hover = 0;
+      if (S.reach === 'card' && S.leave === 'back') { d.tx = 0; d.ty = 0; d.leaving = true; }
+      kick(d);
+    });
+    addEventListener('pointermove', (e) => { if (S.reach === 'page') { target(e); kick(d); } });
+  }
+  // drag a device to twist it into its resting pose; Shift while dragging leans it sideways
+  let drag = null;
+  stage.addEventListener('pointerdown', (e) => {
+    if (!d.ready || e.button !== 0) return;
+    const [t, p, l] = poseKeys(kind);
+    drag = { x: e.clientX, y: e.clientY, t: S[t], p: S[p], l: S[l] };
+    stage.setPointerCapture(e.pointerId); stage.classList.add('dragging'); e.preventDefault();
+  });
+  stage.addEventListener('pointermove', (e) => {
+    if (!drag) return;
+    const [t, p, l] = poseKeys(kind), dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+    const clamp = (v, m) => Math.max(-m, Math.min(m, Math.round(v)));
+    if (e.shiftKey) S[l] = clamp(drag.l + dx * 0.3, 60);
+    else { S[t] = clamp(drag.t + dx * 0.4, 180); S[p] = clamp(drag.p + dy * 0.3, 70); }
+    pose(d); d.draw();
+  });
+  const endDrag = () => {
+    if (!drag) return; drag = null; stage.classList.remove('dragging');
+    const [t, p, l] = poseKeys(kind), g = window.EditPanel && window.EditPanel.group('device-tilt');
+    if (g) g.set({ [t]: S[t], [p]: S[p], [l]: S[l] });
+  };
+  stage.addEventListener('pointerup', endDrag); stage.addEventListener('pointercancel', endDrag);
+  devices.push(d);
+  return d;
+}
+
+function step(d) {
+  const k = d.leaving ? S.back : S.follow;
+  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * S.follow;
+  pose(d);
+  const s = 1 + (S.lift - 1) * d.h; d.pivot.scale.setScalar(s);
+  d.draw();
+  const moving = Math.abs(d.tx - d.x) > 0.0005 || Math.abs(d.ty - d.y) > 0.0005 || Math.abs(d.hover - d.h) > 0.0005;
+  d.raf = moving ? requestAnimationFrame(() => step(d)) : 0;
+}
+function kick(d) { if (d.ready && !d.raf) d.raf = requestAnimationFrame(() => step(d)); }
+function apply() {
+  for (const d of devices) {
+    d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
+    for (const m of d.screens) m.color.setScalar(S.screen);
+    for (const m of d.body) { m.roughness = 1 - (1 - m.userData.rough) * S.shine; m.envMapIntensity = 0.35 + 0.65 * S.shine; m.needsUpdate = true; }
+    for (const m of d.glass) { m.opacity = 0.12 * S.glare; m.envMapIntensity = S.glare; }
+    if (d.ready) { d.fit(); pose(d); d.draw(); }
+  }
+}
+
+document.querySelectorAll('.stage').forEach(makeDevice);
+
+const on = (key) => (v) => { S[key] = v; apply(); devices.forEach(kick); };
+const group = {
+  id: 'device-tilt', title: 'Device tilt', tab: 'Motion',
+  note: 'How far and how fast the devices turn toward the cursor',
+  controls: [
+    { key: 'side', label: 'Turn left and right', min: 0, max: 45, step: 1, unit: '°', value: S.side, onInput: on('side') },
+    { key: 'updown', label: 'Turn up and down', min: 0, max: 30, step: 1, unit: '°', value: S.updown, onInput: on('updown') },
+    { key: 'follow', label: 'Follow speed', min: 0.02, max: 0.3, step: 0.01, unit: '', value: S.follow, hint: 'Lower trails behind the cursor longer', onInput: on('follow') },
+    { key: 'lift', label: 'Grow on hover', min: 1, max: 1.15, step: 0.01, unit: '×', value: S.lift, onInput: on('lift') },
+    { key: 'leave', label: 'When the pointer leaves', type: 'select', options: [['back', 'Drifts back to its pose'], ['stay', 'Stays where it is']], value: S.leave, onInput: on('leave') },
+    { key: 'back', label: 'Drift back speed', min: 0.005, max: 0.1, step: 0.005, unit: '', value: S.back, hint: 'Lower drifts back more slowly', enabledWhen: (v) => v.leave === 'back', onInput: on('back') },
+    { key: 'reach', label: 'Follows the cursor', type: 'select', options: [['card', 'Only over its card'], ['page', 'Anywhere on the page']], value: S.reach, onInput: on('reach') },
+    { key: 'lapTurn', label: 'Laptop: turn', min: -180, max: 180, step: 1, unit: '°', value: S.lapTurn, hint: 'Resting pose. Or drag the laptop to set it', onInput: on('lapTurn') },
+    { key: 'lapTip', label: 'Laptop: tip toward you', min: -70, max: 70, step: 1, unit: '°', value: S.lapTip, onInput: on('lapTip') },
+    { key: 'lapLean', label: 'Laptop: lean sideways', min: -60, max: 60, step: 1, unit: '°', value: S.lapLean, onInput: on('lapLean') },
+    { key: 'phoneTurn', label: 'Phone: turn', min: -180, max: 180, step: 1, unit: '°', value: S.phoneTurn, hint: 'Resting pose. Or drag the phone to set it', onInput: on('phoneTurn') },
+    { key: 'phoneTip', label: 'Phone: tip toward you', min: -70, max: 70, step: 1, unit: '°', value: S.phoneTip, onInput: on('phoneTip') },
+    { key: 'phoneLean', label: 'Phone: lean sideways', min: -60, max: 60, step: 1, unit: '°', value: S.phoneLean, onInput: on('phoneLean') },
+    { key: 'camHeight', label: 'Camera height', min: 0, max: 35, step: 1, unit: '°', value: S.camHeight, hint: 'How far above the device we look from', onInput: on('camHeight') },
+    { key: 'size', label: 'Device size in the card', min: 0.6, max: 1.4, step: 0.01, unit: '×', value: S.size, onInput: on('size') },
+    { key: 'shine', label: 'Shine on the body', min: 0, max: 1, step: 0.05, unit: '', value: S.shine, hint: '0 is fully matte', onInput: on('shine') },
+    { key: 'glare', label: 'Glare on the glass', min: 0, max: 1, step: 0.05, unit: '', value: S.glare, onInput: on('glare') },
+    { key: 'light', label: 'Light on the body', min: 0.2, max: 2.5, step: 0.05, unit: '×', value: S.light, onInput: on('light') },
+    { key: 'screen', label: 'Screen brightness', min: 0.4, max: 1, step: 0.05, unit: '×', value: S.screen, onInput: on('screen') },
+  ],
+};
+window.EditPanel ? window.EditPanel.register(group) : (window.EditPanelQueue ||= []).push(group);
+</script>
+</body>
+</html>
