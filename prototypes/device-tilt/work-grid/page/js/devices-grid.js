@@ -23,6 +23,9 @@ const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new
 const hv = (d, k) => S[(d.kind === 'laptop' ? 'lap' : 'phone') + k];
 const keys = (kind) => kind === 'laptop' ? ['lapTurn', 'lapTip', 'lapLean'] : ['phoneTurn', 'phoneTip', 'phoneLean'];
 const devices = [];
+const LAY = { cardH: '--lay-card-h', padX: '--lay-pad-x', padY: '--lay-pad-y', kindGap: '--lay-kind-gap', arrow: '--lay-arrow',
+  tagGap: '--lay-tag-gap', tagsUp: '--lay-tags-up', sqRound: '--lay-sq-r', titleY: '--lay-title-y', titleX: '--lay-title-x',
+  secTop: '--lay-top', secBottom: '--lay-bottom', rule: '--lay-rule', fade: '--lay-fade' };
 
 const css = document.createElement('style');
 css.textContent = `
@@ -40,7 +43,8 @@ function pose(d) {
   qRest.setFromAxisAngle(AY, rad(t));
   qa.setFromAxisAngle(AX, rad(p)); qRest.premultiply(qa);
   qa.setFromAxisAngle(AZ, rad(l)); qRest.premultiply(qa);
-  qHover.setFromEuler(eu.set(rad(d.y * hv(d, 'Updown')), rad(d.x * hv(d, 'Side')), 0));
+  // hovered: the turn toward the pointer or the set pose, plus his extra tip and lean while hovered (d.h is 0 to 1)
+  qHover.setFromEuler(eu.set(rad(d.y * hv(d, 'Updown') + d.h * hv(d, 'HoverTip')), rad(d.x * hv(d, 'Side')), rad(d.h * hv(d, 'HoverLean'))));
   d.pivot.quaternion.copy(qRest).premultiply(qHover);
 }
 
@@ -56,9 +60,11 @@ function sample(d) {
 }
 const LID_AS_MODELLED = 110.4;
 function setLid(d) {
-  if (!d.hinge || d.lidAt === S.lapOpen) return;
-  d.lidAt = S.lapOpen;
-  d.hinge.rotation.x = rad(LID_AS_MODELLED - S.lapOpen);
+  // the lid at rest, opened or closed further while hovered (Lid on hover)
+  const open = Math.max(0, Math.min(180, S.lapOpen + (d.h || 0) * S.lapHoverLid));
+  if (!d.hinge || d.lidAt === open) return;
+  d.lidAt = open;
+  d.hinge.rotation.x = rad(LID_AS_MODELLED - open);
   sample(d);
 }
 
@@ -83,7 +89,10 @@ function layout(d) {
   qRest.setFromAxisAngle(AY, rad(t)); qa.setFromAxisAngle(AX, rad(p)); qRest.premultiply(qa); qa.setFromAxisAngle(AZ, rad(l)); qRest.premultiply(qa);
   const x = extents(d, qRest, 1);
   const wpx = (x.x1 - x.x0) / 2 * d.w, hpx = (x.y1 - x.y0) / 2 * d.hgt;
-  const side = ph.offsetWidth, bottom = ph.offsetTop + ph.offsetHeight, centre = ph.offsetLeft + side / 2;
+  // the square's exact place in the media, not offsetTop's whole pixels (a 0.1 px change in the headings tipped the
+  // rounding); taken from its centre, which the hover's scale leaves where it is, and its unscaled width
+  const pr = ph.getBoundingClientRect(), mr = d.media.getBoundingClientRect(), side = parseFloat(getComputedStyle(ph).width) || ph.offsetWidth;
+  const bottom = (pr.top + pr.bottom) / 2 - mr.top + side / 2, centre = (pr.left + pr.right) / 2 - mr.left;
   const own = d.kind === 'laptop' ? S.lapSize : S.phoneSize;
   // never taller than the room above the square's bottom, never wider than the card
   d.zoom = Math.min(side * S.size * own / Math.max(wpx, hpx), bottom / hpx, d.w / wpx);
@@ -94,7 +103,7 @@ function layout(d) {
   // Parts hidden behind the body (the feet, when the laptop tips toward us) count in the vertex measure but are
   // never drawn, so the drawn bottom can sit higher than the measured one. Draw once, read the lowest drawn row
   // and carry the difference, so the visible bottom lands on the square's bottom edge.
-  pose(d); place(d); d.renderer.render(d.scene, cam); // measured in the pose it is drawn in
+  d.measuring = true; pose(d); place(d); d.renderer.render(d.scene, cam); d.measuring = false; // measured in the pose it is drawn in, without the hover's rise, shift and grow
   const gl = d.renderer.getContext(), w = gl.drawingBufferWidth, h = gl.drawingBufferHeight, px = new Uint8Array(w * h * 4);
   gl.readPixels(0, 0, w, h, gl.RGBA, gl.UNSIGNED_BYTE, px);
   let row = -1;
@@ -123,10 +132,16 @@ function reportGaps() {
   gapsQueued = setTimeout(() => { gapsQueued = 0; parent.postMessage({ type: 'wg3d:gaps', gaps: Object.fromEntries(devices.filter((d) => d.gaps).map((d) => [d.kind, d.gaps])) }, TO); }, 60);
 }
 function place(d) {
-  const cam = d.camera, y0 = extents(d, d.pivot.quaternion, d.pivot.scale.x).y0;
+  const cam = d.camera, sc = d.pivot.scale.x, e = extents(d, d.pivot.quaternion, sc), y0 = e.y0;
+  // Grow from (his ask, 12 Dec): by default the bottom holds while it zooms, so it grows upward; 50 grows from the
+  // middle, 100 holds the top and grows down. Rise and Move sideways shift it while hovered, in px.
+  let grow = 0;
+  if (sc !== 1 && hv(d, 'Grow') && !d.measuring) { const e1 = extents(d, d.pivot.quaternion, 1); grow = ((e.y1 - e.y0) - (e1.y1 - e1.y0)) * hv(d, 'Grow') / 100; }
+  const h = d.measuring ? 0 : d.h || 0, riseN = h * hv(d, 'Rise') / d.hgt * 2, shiftN = h * hv(d, 'Shift') / d.w * 2;
   cam.zoom = d.zoom; cam.updateProjectionMatrix();
   const m = cam.projectionMatrix.elements;
-  m[8] -= d.ax - d.zoom * d.cx; m[9] -= d.by - d.occl - d.zoom * y0 + (d.sitN || 0) + (d.ownN || 0);
+  m[8] -= d.ax - d.zoom * d.cx + shiftN;
+  m[9] -= d.by - d.occl - d.zoom * y0 + (d.sitN || 0) + (d.ownN || 0) + riseN - d.zoom * grow;
 }
 
 function makeDevice(card, kind) {
@@ -291,7 +306,9 @@ async function showScreen(d) {
 
 function step(d) {
   const k = d.leaving ? hv(d, 'Back') : hv(d, 'Follow');
-  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * hv(d, 'Follow');
+  // the zoom and every hover extra run on the same speed as the turn: in on Speed in, out on Speed back
+  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * k;
+  if (d.kind === 'laptop') setLid(d);
   pose(d); d.pivot.scale.setScalar(1 + (hv(d, 'Lift') - 1) * d.h); d.draw();
   const moving = Math.abs(d.tx - d.x) > 0.0005 || Math.abs(d.ty - d.y) > 0.0005 || Math.abs(d.hover - d.h) > 0.0005;
   d.raf = moving ? requestAnimationFrame(() => step(d)) : 0;
@@ -306,6 +323,8 @@ function apply() {
   root.dataset.devSquare = S.square;
   const pg = document.querySelector('.wg-page');
   pg?.style.setProperty('--sq-size', S.sqSize); pg?.style.setProperty('--sq-y', S.sqY);
+  // the Layout tab: each number to its --lay-* variable in css/d.css
+  for (const [k, v] of Object.entries(LAY)) pg?.style.setProperty(v, S[k]);
   document.querySelector('.wg-page')?.classList.toggle('wg-dark', S.theme === 'dark');
   for (const d of devices) {
     d.scene.environmentIntensity = S.light; d.key.intensity = 1.2 * S.light;
@@ -333,6 +352,9 @@ const haven = [...cards].find((c) => c.dataset.card === 'haven');
 if (framework) makeDevice(framework, 'laptop');
 if (haven) makeDevice(haven, 'phone');
 apply();
+// a face that loads late (the bold headings) moves the square by a pixel without resizing the media, which the
+// resize observer does not see: lay the devices out again whenever fonts finish loading
+document.fonts?.ready.then(schedule); document.fonts?.addEventListener('loadingdone', schedule);
 
 // values from the tuner, drawn once per frame however fast they arrive
 addEventListener('message', (e) => {

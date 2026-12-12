@@ -15,5 +15,12 @@ globalThis.WG3D = {
     camHeight: 17.7, shine: 0.32, light: 0.9, screen: 1,
     sqSize: 1.16, sqY: 23, sit: 16, lapY: 27, phoneY: 21,
     lapCase: '#39363a', phoneCase: '#5d4fc4',
+    // more hover (his ask, 12 Dec): rise and sideways move in px, which edge holds while it grows (0 bottom, 100 top),
+    // extra tip, lean and lid while hovered; all at rest by default, so the hover is as he left it
+    lapRise: 0, lapGrow: 0, lapShift: 0, lapHoverTip: 0, lapHoverLean: 0, lapHoverLid: 0,
+    phoneRise: 0, phoneGrow: 0, phoneShift: 0, phoneHoverTip: 0, phoneHoverLean: 0,
+    // the Layout tab (his ask, 12 Dec): every element dimension in frame px at 1440; these are the Figma frame's
+    cardH: 507, padX: 40, padY: 40, kindGap: 8, arrow: 14, tagGap: 9, tagsUp: 0, sqRound: 0,
+    titleY: 28, titleX: 40, secTop: 112, secBottom: 104, rule: 1, fade: 400,
   },
 };

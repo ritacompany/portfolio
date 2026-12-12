@@ -1,6 +1,7 @@
 // Checks for the work grid tuner (GATES.md). Serves page/ on a local port, drives it in Chromium and prints
 // "<mode> check passed" only when every assertion holds. Modes: resize collapse sliders taste state gap spacing figma
-// responsive lid defaults heights welcome cases uploads hover toolcheck.
+// responsive lid defaults heights welcome cases uploads hover pill island tabs perhover fadesync cursorlabel bold hoverplus
+// layout toolcheck.
 // The models are not in git (page/dev3d/ is ignored): copy laptop.glb and phone.glb there first; the gap check
 // fails without them.
 const http = require('http'), fs = require('fs'), path = require('path'), { execFileSync } = require('child_process');
@@ -414,9 +415,13 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const c = box.getCenter(new THREEV()).project(d.camera);
       d.renderer.render(d.scene, d.camera);
       const gl = d.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight;
-      const x = Math.round((c.x + 1) / 2 * W), y = Math.round((c.y + 1) / 2 * H), px = new Uint8Array(4 * 25), out = [0, 0, 0];
-      gl.readPixels(x - 2, y - 2, 5, 5, gl.RGBA, gl.UNSIGNED_BYTE, px);
-      for (let i = 0; i < 25; i++) for (let j = 0; j < 3; j++) out[j] += px[i * 4 + j] / 25;
+      // the median of an 11 by 11 block: the screen's own ground, even where the middle lands on the edge of a letter
+      // (the Haven wordmark sits there, and a 5 by 5 average swung with sub-pixel shifts of the drawing)
+      const x = Math.round((c.x + 1) / 2 * W), y = Math.round((c.y + 1) / 2 * H), N = 11, px = new Uint8Array(4 * N * N);
+      gl.readPixels(x - 5, y - 5, N, N, gl.RGBA, gl.UNSIGNED_BYTE, px);
+      const all = []; for (let i = 0; i < N * N; i++) all.push([px[i * 4], px[i * 4 + 1], px[i * 4 + 2]]);
+      all.sort((a, b) => (a[0] + a[1] + a[2]) - (b[0] + b[1] + b[2]));
+      const out = all[(N * N) >> 1];
       return { rgb: out.map(Math.round), is: d.screenIs, img: d.screens[0].map.image && [d.screens[0].map.image.width, d.screens[0].map.image.height] };
     }, kind);
     if (mode === 'welcome') {
@@ -425,7 +430,9 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const ph = await screenColour(fr, 'phone'), lap = await screenColour(fr, 'laptop');
       const [r, g, bl] = ph.rgb;
       ok(ph.is === 'welcome' && ph.img && ph.img[0] === 1320 && ph.img[1] === 2868, 'phone screen is not the welcome picture: ' + JSON.stringify(ph));
-      ok(bl > 60 && bl > g * 1.8 && r > g * 1.2, 'phone screen not drawn purple: ' + ph.rgb);
+      // purple by hue: the Haven purples sit near 247 to 251 degrees (blue violet); pure blue (240) or a grey screen fails
+      const mx = Math.max(r, g, bl), mn = Math.min(r, g, bl), hue = mx === mn ? -1 : mx === bl ? 60 * ((r - g) / (mx - mn)) + 240 : mx === r ? (60 * ((g - bl) / (mx - mn)) + 360) % 360 : 60 * ((bl - r) / (mx - mn)) + 120;
+      ok(bl > 60 && (mx - mn) / mx > 0.35 && hue >= 243 && hue <= 300, `phone screen not drawn purple: ${ph.rgb}, hue ${hue.toFixed(0)}`);
       ok(lap.is === 'model' && lap.img && lap.img[0] === 3024, 'laptop lost the Mondai screen: ' + JSON.stringify(lap));
       // the picture itself: wordmark, line and button, from the source page
       const src = fs.readFileSync(path.join(__dirname, 'screens/haven-welcome.html'), 'utf8');
@@ -624,7 +631,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
           frameTop: document.querySelector('#frameBox').getBoundingClientRect().top };
       });
       ok(!r.top && r.frameTop <= 1, 'top bar still there: ' + JSON.stringify({ top: r.top, frameTop: r.frameTop }));
-      ok(JSON.stringify(r.tabs) === JSON.stringify(['Laptop', 'Phone', 'Shared', 'Notes']), 'tabs: ' + r.tabs);
+      ok(JSON.stringify(r.tabs) === JSON.stringify(['Laptop', 'Phone', 'Layout', 'Shared', 'Notes']), 'tabs: ' + r.tabs);
       const lapKeys = ['lapSize', 'lapY', 'lapOpen', 'lapTurn', 'lapTip', 'lapLean'], phoneKeys = ['phoneSize', 'phoneY', 'phoneTurn', 'phoneTip', 'phoneLean'];
       ok(lapKeys.every((k) => r.lap.includes(k)) && r.lap.every((k) => k.startsWith('lap')), 'Laptop tab holds ' + r.lap);
       ok(phoneKeys.every((k) => r.phone.includes(k)) && r.phone.every((k) => k.startsWith('phone')), 'Phone tab holds ' + r.phone);
@@ -664,6 +671,176 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const m = await p.evaluate(() => { const V = window.__tuner.V; return [V.lapSide, V.phoneSide, V.lapLift, V.phoneLift, V.lapFollow, V.phoneBack, V.phoneUpdown]; });
       ok(JSON.stringify(m) === JSON.stringify([21, 21, 1.2, 1.2, 0.15, 0.03, 7]), 'old saved hover not carried over: ' + m);
       console.log('rows', JSON.stringify(tabRows), '| laptop hover', JSON.stringify(s1), '| phone hover', JSON.stringify(s2), '| carried', m);
+    }
+    // the page on its own at 1440, with the site cursor and the 3D devices, for the hover and layout checks
+    const grid = async (w = 1440) => {
+      const p = await b.newPage({ viewport: { width: w, height: 1000 } });
+      p.on('pageerror', (e) => errs.push(e.message));
+      await p.goto(base + 'grid.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+      p.setVals = (v) => p.evaluate((v) => window.postMessage({ type: 'wg3d:set', values: v }, location.origin), v).then(() => p.waitForTimeout(250));
+      return p;
+    };
+    if (mode === 'fadesync') {
+      // the Design system card (its square shows): every coloured part, as a share of its own fade from rest to turned
+      const p = await grid();
+      const PARTS = { ground: ['.wg-card', 'backgroundColor'], name: ['.wg-card__name', 'color'], kind: ['.wg-card__kind', 'color'], arrow: ['.wg-card__arrow', 'color'], tags: ['.wg-card__tags > span', 'color'], square: ['.wg-card__ph', 'backgroundColor'] };
+      const read = () => p.evaluate((P) => { const c = document.querySelector('[data-card=design-system]'); const o = {};
+        for (const [k, [sel, prop]] of Object.entries(P)) { const el = sel === '.wg-card' ? c : c.querySelector(sel); o[k] = (getComputedStyle(el)[prop].match(/[\d.]+/g) || []).slice(0, 3).map(Number).reduce((a, b) => a + b, 0); }
+        return o; }, PARTS);
+      const at = (n) => p.evaluate((n) => { const r = document.querySelector(`[data-card=${n}]`).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 60 }; }, n);
+      const ds = await at('design-system'), out = { x: 700, y: 40 };
+      await p.mouse.move(out.x, out.y); await p.waitForTimeout(1500);
+      const rest = await read();
+      await p.mouse.move(ds.x, ds.y); await p.waitForTimeout(1500);
+      const turned = await read();
+      const frac = (v) => Object.fromEntries(Object.keys(PARTS).map((k) => [k, Math.abs(turned[k] - rest[k]) < 6 ? null : (v[k] - rest[k]) / (turned[k] - rest[k])]));
+      for (const k of Object.keys(PARTS)) ok(Math.abs(turned[k] - rest[k]) >= 6, `${k} does not change on hover`);
+      const spreads = [];
+      for (const [dir, to] of [['in', ds], ['out', out]]) {
+        if (dir === 'in') { await p.mouse.move(out.x, out.y); await p.waitForTimeout(1500); }
+        await p.mouse.move(to.x, to.y);
+        for (const t of [70, 90, 110]) {
+          await p.waitForTimeout(t);
+          const f = Object.values(frac(await read())).filter((x) => x !== null), sp = Math.max(...f) - Math.min(...f);
+          spreads.push([dir, +sp.toFixed(3), +Math.min(...f).toFixed(2), +Math.max(...f).toFixed(2)]);
+          ok(sp <= 0.12, `${dir}: parts ${(sp * 100).toFixed(0)}% apart on the fade (${f.map((x) => x.toFixed(2))})`);
+        }
+      }
+      ok(spreads.some(([, , lo, hi]) => lo > 0.05 && hi < 0.95), 'never caught a fade in the middle: ' + JSON.stringify(spreads));
+      // Colour fade 0: turned at once
+      await p.setVals({ fade: 0 });
+      await p.mouse.move(out.x, out.y); await p.waitForTimeout(300); await p.mouse.move(ds.x, ds.y); await p.waitForTimeout(40);
+      const f0 = Object.values(frac(await read())).filter((x) => x !== null);
+      ok(f0.every((x) => x > 0.95), 'Colour fade 0 still fades: ' + f0.map((x) => x.toFixed(2)));
+      console.log('spreads', JSON.stringify(spreads), '| fade 0', f0.map((x) => +x.toFixed(2)));
+    }
+    if (mode === 'cursorlabel') {
+      const p = await grid();
+      const at = (n) => p.evaluate((n) => { const r = document.querySelector(`[data-card=${n}]`).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; }, n);
+      const want = { framework: 'View case study', 'design-system': 'Coming soon', haven: 'View case study' }, seen = [];
+      await p.mouse.move(700, 40);
+      for (const n of ['framework', 'design-system', 'haven', 'design-system', 'framework', 'haven', 'framework']) {
+        const c = await at(n); await p.mouse.move(c.x, c.y, { steps: 12 }); await p.waitForTimeout(120);
+        const r = await p.evaluate(() => { const c = document.querySelector('.site-cursor'); return c && { state: c.dataset.state, label: c.querySelector('.site-cursor__label').textContent.trim() }; });
+        seen.push([n, r && r.label]);
+        ok(r && r.state === 'pill' && r.label === want[n], `${n}: cursor ${JSON.stringify(r)}`);
+      }
+      console.log(JSON.stringify(seen));
+    }
+    if (mode === 'bold') {
+      const p = await grid(); await p.evaluate(() => document.fonts.ready);
+      const r = await p.evaluate(() => ({ heads: [...document.querySelectorAll('.wg-card__name, .wg-card__kind')].map((e) => getComputedStyle(e).fontWeight),
+        title: getComputedStyle(document.querySelector('.wg__title')).fontWeight,
+        loaded: [...document.fonts].filter((f) => f.status === 'loaded').map((f) => f.family.replace(/"/g, '') + ' ' + f.weight) }));
+      ok(r.heads.length === 6 && r.heads.every((w) => w === '700'), 'headings not bold: ' + r.heads);
+      ok(r.title === '500', 'WRK weight ' + r.title);
+      ok(r.loaded.includes('Satoshi 700'), 'Satoshi Bold not loaded: ' + r.loaded);
+      console.log(JSON.stringify(r));
+    }
+    if (mode === 'hoverplus') {
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = () => p.frame({ url: /grid\.html/ });
+      const rows = await p.evaluate(() => ['paneLaptop', 'panePhone'].map((id) => [...document.querySelectorAll(`#${id} input[id^="f-"]`)].map((e) => e.id.slice(2))));
+      const need = (d) => ['Rise', 'Grow', 'Shift', 'HoverTip', 'HoverLean'].map((k) => d + k);
+      ok(need('lap').concat('lapHoverLid').every((k) => rows[0].includes(k)), 'Laptop hover rows: ' + rows[0]);
+      ok(need('phone').every((k) => rows[1].includes(k)) && !rows[1].includes('phoneHoverLid'), 'Phone hover rows: ' + rows[1]);
+      const zmax = await p.evaluate(() => [...document.querySelectorAll('[role=slider]')].filter((e) => /Zoom on hover/.test(e.closest('.ctl')?.textContent || '')).map((e) => [e.getAttribute('aria-valuemin'), e.getAttribute('aria-valuemax')]));
+      ok(zmax.length === 2 && zmax.every(([a, z]) => +a === 0.8 && +z === 1.8), 'Zoom on hover range ' + JSON.stringify(zmax));
+      const set = async (v) => { await p.evaluate((v) => { for (const [k, x] of Object.entries(v)) window.__tuner.set(k, x); }, v); await p.waitForTimeout(400); };
+      // the drawn device, in the frame's px: top, bottom, left, right
+      const geo = () => fr().evaluate(() => Object.fromEntries(window.__wg3d.devices.map((d) => {
+        d.renderer.render(d.scene, d.camera);
+        const gl = d.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(W * H * 4);
+        gl.readPixels(0, 0, W, H, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        let lo = H, hi = -1, l = W, r = -1;
+        for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 40) { if (y < lo) lo = y; if (y > hi) hi = y; if (x < l) l = x; if (x > r) r = x; }
+        const k = H / d.media.getBoundingClientRect().height;
+        return [d.kind, { top: (H - 1 - hi) / k, bottom: (H - lo) / k, left: l / k, right: (r + 1) / k, lid: d.lidAt }];
+      })));
+      const hover = (n, on) => fr().evaluate(([n, on]) => document.querySelector(`[data-card=${n}]`).dispatchEvent(new PointerEvent(on ? 'pointerenter' : 'pointerleave', { pointerType: 'mouse' })), [n, on]);
+      const settle = () => p.waitForTimeout(2500);
+      // a hover that only zooms, so the drawn edges can be compared with rest
+      await set({ phoneSide: 0, phoneUpdown: 0, lapSide: 0, lapUpdown: 0, phoneLift: 1.3, lapLift: 1.2, phoneFollow: 0.2, phoneBack: 0.1, lapFollow: 0.2, lapBack: 0.1 });
+      await hover('haven', false); await hover('framework', false); await settle();
+      const rest = await geo();
+      await hover('haven', true); await settle();
+      const g0 = await geo(), log = { rest, g0 };
+      ok(Math.abs(g0.phone.bottom - rest.phone.bottom) <= 2, `Grow from 0: bottom moved ${rest.phone.bottom.toFixed(1)} to ${g0.phone.bottom.toFixed(1)}`);
+      ok(g0.phone.top < rest.phone.top - 10, 'zoom did not grow the phone');
+      await set({ phoneGrow: 100 }); await settle();
+      const g1 = await geo(); log.g1 = g1;
+      ok(Math.abs(g1.phone.top - rest.phone.top) <= 2.5, `Grow from 100: top moved ${rest.phone.top.toFixed(1)} to ${g1.phone.top.toFixed(1)}`);
+      ok(g1.phone.bottom > rest.phone.bottom + 10, 'Grow from 100 did not grow down');
+      await set({ phoneGrow: 0, phoneRise: 30 }); await settle();
+      const g2 = await geo(); log.g2 = g2;
+      ok(Math.abs(rest.phone.bottom - g2.phone.bottom - 30) <= 2, `Rise 30: bottom ${rest.phone.bottom.toFixed(1)} to ${g2.phone.bottom.toFixed(1)}`);
+      ok(Math.abs(g2.laptop.bottom - rest.laptop.bottom) <= 1 && Math.abs(g2.laptop.top - rest.laptop.top) <= 1, 'the laptop moved with the phone');
+      await set({ phoneRise: 0, phoneShift: 30 }); await settle();
+      const g3 = await geo(); log.g3 = g3;
+      const cx = (g) => (g.left + g.right) / 2;
+      ok(Math.abs(cx(g3.phone) - cx(g0.phone) - 30) <= 2, `Move sideways 30: centre ${cx(g0.phone).toFixed(1)} to ${cx(g3.phone).toFixed(1)}`);
+      await set({ phoneShift: 0, phoneHoverTip: 25 }); await settle();
+      const g4 = await geo(); log.g4 = g4;
+      const diff = (a, b) => Math.max(...['top', 'bottom', 'left', 'right'].map((e) => Math.abs(a[e] - b[e])));
+      ok(diff(g4.phone, g0.phone) > 3, 'Tip on hover changed nothing');
+      await set({ phoneHoverTip: 0, phoneHoverLean: 25 }); await settle();
+      const g5 = await geo(); log.g5 = g5;
+      ok(diff(g5.phone, g0.phone) > 3, 'Lean on hover changed nothing');
+      await hover('haven', false); await set({ phoneHoverLean: 0, lapHoverLid: -60 });
+      await hover('framework', true); await settle();
+      const g6 = await geo(); log.g6 = g6;
+      const open0 = await fr().evaluate(() => window.__wg3d.S.lapOpen);
+      ok(Math.abs(g6.laptop.lid - (open0 - 60)) < 0.5, `Lid on hover: lid at ${g6.laptop.lid}, rest ${open0}`);
+      ok(diff(g6.laptop, rest.laptop) > 10, 'Lid on hover changed nothing in the drawing');
+      await hover('framework', false); await settle();
+      const g7 = await geo();
+      ok(Math.abs(g7.laptop.lid - open0) < 0.5 && diff(g7.laptop, rest.laptop) <= 1.5, 'laptop did not come back after hover: ' + JSON.stringify(g7.laptop));
+      console.log(JSON.stringify(Object.fromEntries(Object.entries(log).map(([k, v]) => [k, Object.fromEntries(Object.entries(v).map(([d, g]) => [d, [g.top, g.bottom, g.left, g.right].map((x) => +x.toFixed(1))]))]))));
+    }
+    if (mode === 'layout') {
+      // the Layout tab holds every element dimension
+      const t = await open(1440, 900);
+      const KEYS = ['cardH', 'padX', 'padY', 'kindGap', 'arrow', 'tagGap', 'tagsUp', 'sqRound', 'titleY', 'titleX', 'secTop', 'secBottom', 'rule', 'fade'];
+      const rows = await t.evaluate(() => [...document.querySelectorAll('#paneLayout input[id^="f-"]')].map((e) => e.id.slice(2)));
+      ok(KEYS.every((k) => rows.includes(k)), 'Layout tab rows: ' + rows);
+      ok(await t.evaluate(() => document.querySelector('#tabLayout')?.textContent.trim()) === 'Layout', 'no Layout tab');
+      // each one moves its own box by the set amount, on the page at 1440 (one frame px is one px there)
+      const p = await grid();
+      const m = () => p.evaluate(() => {
+        const R = (e) => e.getBoundingClientRect(), c = document.querySelector('[data-card=design-system]'), cs = getComputedStyle(c);
+        const sp = [...c.querySelectorAll('.wg-card__tags > span')], title = document.querySelector('.wg__title'), pg = document.querySelector('.wg-page'), gridEl = document.querySelector('.wg__grid');
+        return { cardH: R(c).height, cardW: R(c).width, padX: parseFloat(cs.paddingLeft), padY: parseFloat(cs.paddingTop),
+          kindGap: R(c.querySelector('.wg-card__kind')).top - R(c.querySelector('.wg-card__head')).bottom, arrow: R(c.querySelector('.wg-card__arrow')).width,
+          tagGap: R(sp[1]).left - R(sp[0]).right, tagsBottom: R(c.querySelector('.wg-card__tags')).bottom, sqRound: parseFloat(getComputedStyle(c.querySelector('.wg-card__ph')).borderTopLeftRadius),
+          titleH: R(title).height, titleX: parseFloat(getComputedStyle(title).paddingLeft), secTop: R(title).top - R(pg).top, secBottom: parseFloat(getComputedStyle(pg).paddingBottom), /* the page is at least a window tall, so the padding, not the gap to its end */
+          rule: parseFloat(getComputedStyle(gridEl).borderTopWidth), ruleTitle: parseFloat(getComputedStyle(title).borderTopWidth),
+          fade: getComputedStyle(c).transitionDuration };
+      });
+      const d0 = await m(), out = {};
+      const near = (a, b, what) => ok(Math.abs(a - b) <= 1, `${what}: ${(+a).toFixed(1)}, wanted ${(+b).toFixed(1)}`);
+      const tries = [
+        [{ cardH: 600 }, (d) => near(d.cardH, d.cardW * 600 / 480, 'Card height 600')],
+        [{ padX: 64 }, (d) => near(d.padX, 64, 'Padding sides 64')],
+        [{ padY: 20 }, (d) => near(d.padY, 20, 'Padding top and bottom 20')],
+        [{ kindGap: 22 }, (d) => near(d.kindGap, 22, 'Gap between heading lines 22')],
+        [{ arrow: 28 }, (d) => near(d.arrow, 28, 'Arrow size 28')],
+        [{ tagGap: 24 }, (d) => near(d.tagGap, 24, 'Gap between tags 24')],
+        [{ tagsUp: 40 }, (d) => near(d0.tagsBottom - d.tagsBottom, 40, 'Tags up 40')],
+        [{ sqRound: 24 }, (d) => near(d.sqRound, 24, 'Square corners 24')],
+        [{ titleY: 50 }, (d) => near(d.titleH - d0.titleH, 44, 'Title padding 50 (2 x 22 more)')],
+        [{ titleX: 90 }, (d) => near(d.titleX, 90, 'Title padding sides 90')],
+        [{ secTop: 200 }, (d) => near(d.secTop, 200, 'Space above 200')],
+        [{ secBottom: 180 }, (d) => near(d.secBottom, 180, 'Space below 180')],
+        [{ rule: 3 }, (d) => { near(d.rule, 3, 'Hairlines 3 (cards)'); near(d.ruleTitle, 3, 'Hairlines 3 (title)'); }],
+        [{ rule: 0 }, (d) => near(d.rule + d.ruleTitle, 0, 'Hairlines 0')],
+        [{ fade: 800 }, (d) => ok(/^0\.8s/.test(d.fade), 'Colour fade 800: ' + d.fade)],
+      ];
+      const DEF = await p.evaluate((K) => Object.fromEntries(K.map((k) => [k, globalThis.WG3D.DEFAULTS[k]])), KEYS);
+      ok(d0.padX === 40 && d0.padY === 40 && Math.abs(d0.cardH - d0.cardW * 507 / 480) <= 1 && d0.secTop === 112 && d0.secBottom === 104 && d0.rule === 1, 'starting values are not the frame: ' + JSON.stringify(d0));
+      for (const [v, test] of tries) { await p.setVals(v); const d = await m(); test(d); out[Object.keys(v)[0]] = Object.values(v)[0]; await p.setVals(DEF); }
+      const back = await m();
+      ok(JSON.stringify(back) === JSON.stringify(d0), 'starting values do not bring the frame back');
+      console.log('start', JSON.stringify(d0), '| tried', JSON.stringify(out));
     }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';

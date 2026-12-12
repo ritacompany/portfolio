@@ -76,3 +76,18 @@ saved values from the old shared hover carry into both devices once.
 He updated the frame on the CS page (node 6640:27637). The grid follows it: the title reads "WRK" (screen readers still hear "Work") at 165.83 with tracking -0.96 px, padded 28 and 40, with a hairline above it, so the title band is 177 tall; the card headings are 20 on 1.32 at -0.4 px; cards, square and tags are unchanged. Two things in the frame were left as they are on the other cards, because they look like slips: the first card's second line uses neutral 050 where the other two use neutral 100, and "iOS app" is Regular where every other tag is Medium.
 
 His square offset ("Square up or down") is now in frame pixels scaled with the window, like every other size, instead of fixed pixels: at 768 to 820 wide the fixed 23 px pushed the square into the second heading line.
+
+## 12 Dec: hover on one clock, cursor label, more zoom controls, Layout tab, bold headings
+
+- The card turned in pieces: the headings and the arrow took their colour from the card while it was still fading,
+  which restarted their fade every frame, and on leaving they snapped back at once. Every coloured part now names
+  its own colour at rest and turned and fades on one clock (Layout, Colour fade, 400 ms).
+- The cursor pill kept the first card's label when the pointer went straight from one card to the next (pill to pill
+  never redrew). It now redraws whenever the card under it changes. The site's own `site/js/site-cursor.js` has the
+  same early return and is not changed here.
+- Each device's Hover group adds Grow from (0 holds the bottom, 100 the top), Rise on hover, Move sideways on hover,
+  Tip and Lean on hover, and Lid on hover for the laptop; Zoom on hover now runs 0.8 to 1.8. The zoom and the extras
+  come back on Speed back, like the turn.
+- A Layout tab sets every element dimension in Figma pixels at 1440: card height, padding, the gap between heading
+  lines, arrow, tag gaps, tags up from the bottom, square corners, title padding, space above and below, hairlines.
+- The card headings are Satoshi Bold; WRK stays Medium.

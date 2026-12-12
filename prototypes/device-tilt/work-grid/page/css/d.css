@@ -10,18 +10,27 @@
    floor so nothing reads too small; the card keeps the frame's 480 by 507 proportion at every width.
 
    Frame update (12 Dec, his ask): the title is now "WRK" at 165.83 with tracking -0.96 px, padded 28 and 40,
-   with a hairline above it, so the title band is 177 tall; card headings are 20 on 1.32 at -0.4 px. */
+   with a hairline above it, so the title band is 177 tall; card headings are 20 on 1.32 at -0.4 px.
+
+   Layout controls (12 Dec, his ask): every dimension of the elements is a --lay-* number in frame pixels at
+   1440, set from the tuner's Layout tab; the defaults below are the frame. A size is the number times one
+   frame pixel (--k), never less than the number times its floor ratio (the floors the page had before). */
 
 .wg-d {
   --k: calc(min(100vw, 1920px) / 1440);
   --wg-head: var(--neutral-900);
   --wg-tag: var(--neutral-900);
   --wg-sep: var(--neutral-400);
-  --wg-card-pad: max(24px, calc(var(--k) * 40));
+  --wg-pad-x: calc(var(--lay-pad-x, 40) * max(var(--k), 0.6px));
+  --wg-pad-y: calc(var(--lay-pad-y, 40) * max(var(--k), 0.6px));
+  --wg-rule-w: calc(var(--lay-rule, 1) * 1px);
+  --wg-fade: calc(var(--lay-fade, 400) * 1ms);
+  /* the turned card: in Dark it goes light with dark type, in Light the other way */
+  --wg-hover-bg: var(--wg-ink); --wg-hover-ink: var(--neutral-000);
   --wg-head-size: max(17px, calc(var(--k) * 20));
   --wg-tag-size: max(11px, calc(var(--k) * 12));
   --wg-sep-size: max(14px, calc(var(--k) * 16));
-  padding-block: max(72px, calc(var(--k) * 112)) max(72px, calc(var(--k) * 104));
+  padding-block: calc(var(--lay-top, 112) * max(var(--k), calc(72px / 112))) calc(var(--lay-bottom, 104) * max(var(--k), calc(72px / 104)));
 }
 .wg-d.wg-dark {
   --wg-head: var(--neutral-100);  /* Figma: portfolio neutral 100 */
@@ -29,14 +38,16 @@
   --wg-sep: var(--neutral-590);
   --wg-rule: var(--neutral-700);  /* the frame's hairlines and the square share neutral 700 */
   --wg-ph: var(--neutral-700);
+  --wg-hover-bg: var(--neutral-050); --wg-hover-ink: var(--neutral-900);
 }
 
 .wg-d .wg { max-width: none; }
 
 /* Title: Satoshi Medium 165.83 at 1440, line height 0.98, tracking -0.96 px, padded 28 and 40, hairline above */
 .wg-d .wg__title {
-  display: block; padding: max(20px, calc(var(--k) * 28)) max(16px, calc(var(--k) * 40));
-  border-top: 1px solid var(--wg-rule);
+  display: block;
+  padding: calc(var(--lay-title-y, 28) * max(var(--k), calc(20px / 28))) calc(var(--lay-title-x, 40) * max(var(--k), 0.4px));
+  border-top: var(--wg-rule-w) solid var(--wg-rule);
   font: 500 max(56px, calc(var(--k) * 165.832))/0.98 var(--font); letter-spacing: -0.0058em;
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
@@ -44,8 +55,9 @@
 /* Grid: full bleed, three cells of a third each, hairlines top and bottom and between, and down the right */
 .wg-d .wg__grid {
   margin: 0; grid-template-columns: repeat(3, 1fr);
-  border-block: 1px solid var(--wg-rule); border-right: 1px solid var(--wg-rule);
+  border-block: var(--wg-rule-w) solid var(--wg-rule); border-right: var(--wg-rule-w) solid var(--wg-rule);
 }
+.wg-d .wg__grid > li + li { border-left-width: var(--wg-rule-w); }
 
 /* Card: 480 by 507 at 1440, padded 40; heading at the top, tags at the bottom, the square centred between.
    The card is a size container, so the tag row decides for itself when it no longer fits; its font size is the
@@ -54,31 +66,32 @@
 .wg-d .wg__grid > li { min-width: 0; }
 .wg-d .wg-card {
   container-type: inline-size; min-width: 0; min-height: 0; font-size: var(--wg-tag-size);
-  aspect-ratio: 480 / 507;
+  aspect-ratio: 480 / var(--lay-card-h, 507);
   grid-template-rows: auto auto 1fr auto;
-  padding: var(--wg-card-pad);
+  padding: var(--wg-pad-y) var(--wg-pad-x);
 }
 .wg-d .wg-card__head { align-items: flex-start; min-height: 0; height: max(16px, calc(var(--k) * 18)); }
 .wg-d .wg-card__name,
 .wg-d .wg-card__kind {
-  font: 500 var(--wg-head-size)/1.32 var(--font); letter-spacing: -0.02em;
+  font: 700 var(--wg-head-size)/1.32 var(--font); letter-spacing: -0.02em; /* bold, his ask 12 Dec; WRK stays Medium */
   text-transform: none; max-width: none; margin: 0;
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
-.wg-d .wg-card__kind { margin-top: max(6px, calc(var(--k) * 8)); }
+.wg-d .wg-card__kind { margin-top: calc(var(--lay-kind-gap, 8) * max(var(--k), 0.75px)); }
 .wg-d .wg-card__arrow {
-  width: max(12px, calc(var(--k) * 14)); height: max(12px, calc(var(--k) * 14));
+  width: calc(var(--lay-arrow, 14) * max(var(--k), calc(12px / 14))); height: calc(var(--lay-arrow, 14) * max(var(--k), calc(12px / 14)));
   margin: 0 1px 0 0; color: var(--wg-head);
 }
 .wg-d .wg-card__media { padding-block: 0; }
-.wg-d .wg-card__ph { width: 46.82%; } /* 187.28 of the 400 content width */
+.wg-d .wg-card__ph { width: 46.82%; border-radius: calc(var(--lay-sq-r, 0) * var(--k)); } /* 187.28 of the 400 content width */
 
 .wg-d .wg-card__tags {
-  display: flex; justify-content: center; align-items: flex-start; gap: max(7px, calc(var(--k) * 9));
+  display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--lay-tag-gap, 9) * max(var(--k), calc(7px / 9)));
+  margin-bottom: calc(var(--lay-tags-up, 0) * max(var(--k), 0.6px));
   font: 500 var(--wg-tag-size)/1.4 var(--font); letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--wg-tag); white-space: nowrap; text-align: center;
 }
-.wg-d .wg-card__tags > span { text-box: trim-both cap alphabetic; transition: color 400ms var(--ease-quart-out); }
+.wg-d .wg-card__tags > span { text-box: trim-both cap alphabetic; transition: none; } /* they take the row's colour as it fades */
 .wg-d .wg-card__tags > .wg-sep { font-size: var(--wg-sep-size); font-weight: 400; color: var(--wg-sep); }
 
 /* When the card is too narrow for the tag row (a narrow window with three across, or a small phone), the tags
@@ -89,16 +102,27 @@
   .wg-d .wg-card__tags > .wg-sep { display: none; }
 }
 
-/* hover and focus: the card reverses (dark.css), so the heading and tags follow the card's text colour */
+/* Hover and focus: the card reverses on one clock (his catch, 12 Dec: the parts turned at different rates). Every
+   part that changes colour names its own colour at rest and turned, and fades it with the same duration and
+   easing as the card ground; nothing inherits a colour that is itself still fading (that restarts its fade every
+   frame and lags). The tags inside a row take the row's colour without a fade of their own. */
+.wg-d .wg-card,
+.wg-d .wg-card :is(.wg-card__name, .wg-card__kind, .wg-card__tags) {
+  transition: background-color var(--wg-fade) var(--ease-quart-out), color var(--wg-fade) var(--ease-quart-out);
+}
+.wg-d .wg-card__arrow { transition: color var(--wg-fade) var(--ease-quart-out), transform var(--wg-fade) var(--ease-expo-out); }
+.wg-d .wg-card__ph { transition: background-color var(--wg-fade) var(--ease-quart-out), transform 900ms var(--ease-expo-out); }
+.wg-d .wg-card:focus-visible, .wg-d .wg-card.is-hover { background: var(--wg-hover-bg); color: var(--wg-hover-ink); }
 .wg-d .wg-card:focus-visible :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags),
-.wg-d .wg-card.is-hover :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: inherit; }
+.wg-d .wg-card.is-hover :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: var(--wg-hover-ink); }
 @media (hover: hover) and (min-width: 1200px) {
-  .wg-d .wg-card:hover :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: inherit; }
+  .wg-d .wg-card:hover { background: var(--wg-hover-bg); color: var(--wg-hover-ink); }
+  .wg-d .wg-card:hover :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: var(--wg-hover-ink); }
 }
 
 /* Phone, under 768: one card per row in the frame's proportion, with the frame's own type sizes */
 @media (max-width: 767.98px) {
-  .wg-d { --wg-card-pad: 24px; --wg-head-size: 20px; --wg-tag-size: 12px; --wg-sep-size: 16px; }
+  .wg-d { --wg-pad-x: calc(var(--lay-pad-x, 40) * 0.6px); --wg-pad-y: calc(var(--lay-pad-y, 40) * 0.6px); --wg-head-size: 20px; --wg-tag-size: 12px; --wg-sep-size: 16px; }
   .wg-d .wg__grid { grid-template-columns: 1fr; border-right: 0; }
-  .wg-d .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
+  .wg-d .wg__grid > li + li { border-left: 0; border-top: var(--wg-rule-w) solid var(--wg-rule); }
 }

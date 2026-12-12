@@ -64,9 +64,13 @@
     if (Math.abs(tx - x) < 0.1 && Math.abs(ty - y) < 0.1) { x = tx; y = ty; raf = 0; last = 0; paint(); return; }
     paint(); raf = requestAnimationFrame(tick);
   };
+  // The pill is redrawn whenever the element under it changes, not only when the state does: going straight from
+  // one card to the next is pill to pill, and the label used to stay the first card's (his catch, 12 Dec: Coming
+  // soon over Mondai Framework). The site's own copy (site/js/site-cursor.js) has the same early return.
+  let stateEl = null;
   const setState = (next, el) => {
-    if (next === state) return;
-    state = next;
+    if (next === state && (next !== "pill" || el === stateEl)) return;
+    state = next; stateEl = next === "pill" ? el : null;
     if (next === "pill") {
       const text = el.getAttribute("data-cursor-label") || "Learn more";
       // An optional icon after the label (data-cursor-icon: arrow), and a solid page colour inside the

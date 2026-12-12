@@ -64,12 +64,14 @@
     <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
       <button role="tab" id="tabLaptop" aria-controls="paneLaptop" aria-selected="true">Laptop</button>
       <button role="tab" id="tabPhone" aria-controls="panePhone" aria-selected="false">Phone</button>
+      <button role="tab" id="tabLayout" aria-controls="paneLayout" aria-selected="false">Layout</button>
       <button role="tab" id="tabShared" aria-controls="paneShared" aria-selected="false">Shared</button>
       <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
       <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
     </div>
     <div class="pane" id="paneLaptop" role="tabpanel" aria-labelledby="tabLaptop" data-scroll-ok></div>
     <div class="pane" id="panePhone" role="tabpanel" aria-labelledby="tabPhone" data-scroll-ok hidden></div>
+    <div class="pane" id="paneLayout" role="tabpanel" aria-labelledby="tabLayout" data-scroll-ok hidden></div>
     <div class="pane" id="paneShared" role="tabpanel" aria-labelledby="tabShared" data-scroll-ok hidden></div>
     <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
       <label class="label" for="notes" style="padding:0;margin-bottom:8px">Notes for the devices</label>
