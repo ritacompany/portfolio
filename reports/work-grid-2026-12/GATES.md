@@ -105,3 +105,7 @@ Source: Desktop 1 (MVP), page CS, frame 6640:27637. Page: `site/dev/work-grid/d/
     CHECK: node check-d.mjs tokens
     EXPECT: tokens PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=30e2e7ccad5e/16 entries; EXPECT=matched; output-sha256=7f46bbc440aabd4f2129b722a0522ae3d91ce86f58cc10c8c802722aba2c4977; output-bytes=12
+
+- [x] G21: The version D review preview is published and its link is in the reply.
+    MANUAL: published artifact URL recorded here.
+    EVIDENCE: https://claude.ai/artifact/Fhk7cXuAi91FQBSZZf28rJ, version 1797104406-3e5d, 12 Dec.
