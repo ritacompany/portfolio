@@ -8,8 +8,9 @@ globalThis.WG3D = {
   DEFAULTS: {
     // hover: the mode and what happens on leaving are shared; each device has its own zoom, turn and speeds (his ask, 12 Dec)
     hoverMode: 'pose', leave: 'back',
-    lapSide: 9.4, lapUpdown: 15, lapFollow: 0.219, lapLift: 1.135, lapBack: 0.056,
-    phoneSide: 9.4, phoneUpdown: 15, phoneFollow: 0.219, phoneLift: 1.135, phoneBack: 0.056,
+    // the speeds went on 12 Dec (his call): the devices move on the card's own clock, Hover timing (fade)
+    lapSide: 9.4, lapUpdown: 15, lapLift: 1.135,
+    phoneSide: 9.4, phoneUpdown: 15, phoneLift: 1.135,
     lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapOpen: 103.2, phoneTurn: -28.2, phoneTip: -17, phoneLean: -10.6,
     size: 1.1, lapSize: 1.07, phoneSize: 0.86, square: 'off', theme: 'dark',
     camHeight: 17.7, shine: 0.32, light: 0.9, screen: 1,

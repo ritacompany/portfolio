@@ -28,7 +28,7 @@
         R('lapTip', 'Tip', -70, 70, 1, '°', 'Tips it toward you'),
         R('lapLean', 'Lean', -60, 60, 1, '°'),
       ] },
-      { title: 'Hover', note: 'What the laptop does when its card is hovered. Turns and grows or follows the pointer is set in Shared.', rows: [
+      { title: 'Hover', note: 'What the laptop does when its card is hovered. Turns and grows or follows the pointer, and the timing, are set in Shared.', rows: [
         R('lapLift', 'Zoom on hover', 0.8, 1.8, 3, '×', 'How much it grows when the card is hovered. Under 1 it shrinks'),
         R('lapGrow', 'Grow from', 0, 100, 0, '%', '0 keeps the bottom where it is and grows upward, 50 grows from the middle, 100 keeps the top and grows down'),
         R('lapRise', 'Rise on hover', -120, 120, 0, 'px', 'Moves it up while hovered. Minus moves it down'),
@@ -38,8 +38,6 @@
         R('lapHoverTip', 'Tip on hover', -40, 40, 1, '°', 'Extra tip toward you while hovered'),
         R('lapHoverLean', 'Lean on hover', -40, 40, 1, '°', 'Extra lean while hovered'),
         R('lapHoverLid', 'Lid on hover', -90, 90, 1, '°', 'Opens the lid further while hovered. Minus closes it'),
-        R('lapFollow', 'Speed in', 0.02, 0.3, 3, '', 'How fast it zooms and turns. Lower is slower'),
-        { ...R('lapBack', 'Speed back', 0.005, 0.1, 3, '', 'How fast it drifts back when the pointer leaves. Lower is slower'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
         C('lapCase', 'Case', 'The model\'s own space black is #3e3b3f'),
@@ -56,7 +54,7 @@
         R('phoneTip', 'Tip', -70, 70, 1, '°', 'Tips it toward you'),
         R('phoneLean', 'Lean', -60, 60, 1, '°'),
       ] },
-      { title: 'Hover', note: 'What the phone does when its card is hovered. Turns and grows or follows the pointer is set in Shared.', rows: [
+      { title: 'Hover', note: 'What the phone does when its card is hovered. Turns and grows or follows the pointer, and the timing, are set in Shared.', rows: [
         R('phoneLift', 'Zoom on hover', 0.8, 1.8, 3, '×', 'How much it grows when the card is hovered. Under 1 it shrinks'),
         R('phoneGrow', 'Grow from', 0, 100, 0, '%', '0 keeps the bottom where it is and grows upward, 50 grows from the middle, 100 keeps the top and grows down'),
         R('phoneRise', 'Rise on hover', -120, 120, 0, 'px', 'Moves it up while hovered. Minus moves it down'),
@@ -65,8 +63,6 @@
         { ...R('phoneUpdown', 'Turn up and down', 0, 30, 1, '°'), when: (v) => v.hoverMode === 'follow', off: 'Only used when it follows the pointer' },
         R('phoneHoverTip', 'Tip on hover', -40, 40, 1, '°', 'Extra tip toward you while hovered'),
         R('phoneHoverLean', 'Lean on hover', -40, 40, 1, '°', 'Extra lean while hovered'),
-        R('phoneFollow', 'Speed in', 0.02, 0.3, 3, '', 'How fast it zooms and turns. Lower is slower'),
-        { ...R('phoneBack', 'Speed back', 0.005, 0.1, 3, '', 'How fast it drifts back when the pointer leaves. Lower is slower'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
         C('phoneCase', 'Case', 'Tints the sides and back; the black bezel stays. The model\'s own aluminium is #cdcdcd'),
@@ -91,9 +87,6 @@
         R('secBottom', 'Space below', 0, 320, 0, 'px', 'Under the cards'),
         R('rule', 'Hairlines', 0, 4, 1, 'px', '0 hides them'),
       ] },
-      { title: 'Card hover', rows: [
-        R('fade', 'Colour fade', 0, 1200, 0, 'ms', 'How long a card takes to turn. Every part of the card turns on this one clock'),
-      ] },
     ] },
     { tab: 'Shared', pane: 'paneShared', groups: [
       { title: 'Size', note: 'Scales both devices together, on top of each one\'s own size.', rows: [
@@ -105,7 +98,8 @@
         R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
         R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
       ] },
-      { title: 'Hover', note: 'Zoom, turn and speeds are set for each device in its own tab.', rows: [
+      { title: 'Hover', note: 'Zoom and turn are set for each device in its own tab. The timing is one for everything.', rows: [
+        R('fade', 'Hover timing', 0, 1500, 0, 'ms', 'How long the card takes to turn and the devices take to move, in and out'),
         O('hoverMode', 'On hover', [['pose', 'Turns and grows'], ['follow', 'Follows the pointer']]),
         { ...O('leave', 'When the pointer leaves', [['back', 'Drifts back'], ['stay', 'Stays put']]), when: (v) => v.hoverMode === 'follow' },
       ] },

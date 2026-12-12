@@ -21,6 +21,14 @@ const qHover = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qa = new 
 const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
 // a device's own hover setting: hv(d, 'Lift') is lapLift or phoneLift
 const hv = (d, k) => S[(d.kind === 'laptop' ? 'lap' : 'phone') + k];
+// The card's easing (--ease-quart-out, cubic-bezier(0.25, 1, 0.5, 1)) as a function, so the devices move on the same
+// curve and the same duration (Hover timing) as the card's colour (his call, 12 Dec: one timing, in and out).
+const bezier = (x1, y1, x2, y2) => {
+  const f = (a, b, t) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t;
+  return (x) => { if (x <= 0) return 0; if (x >= 1) return 1; let lo = 0, hi = 1, t = x;
+    for (let i = 0; i < 30; i++) { t = (lo + hi) / 2; if (f(x1, x2, t) < x) lo = t; else hi = t; } return f(y1, y2, t); };
+};
+const EASE = bezier(0.25, 1, 0.5, 1);
 const keys = (kind) => kind === 'laptop' ? ['lapTurn', 'lapTip', 'lapLean'] : ['phoneTurn', 'phoneTip', 'phoneLean'];
 const devices = [];
 const LAY = { cardH: '--lay-card-h', padX: '--lay-pad-x', padY: '--lay-pad-y', kindGap: '--lay-kind-gap', arrow: '--lay-arrow',
@@ -224,17 +232,17 @@ function makeDevice(card, kind) {
     card.addEventListener('pointerenter', () => {
       d.hover = 1; d.leaving = false;
       if (S.hoverMode === 'pose') { d.tx = 1; d.ty = 0; }
-      kick(d);
+      retarget(d, true);
     });
     card.addEventListener('pointermove', (e) => {
       if (S.hoverMode === 'pose') return;
       const r = media.getBoundingClientRect();
       d.tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
       d.ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
-      kick(d);
+      retarget(d);
     });
     card.addEventListener('pointerleave', () => {
-      d.hover = 0; if (S.leave === 'back' || S.hoverMode === 'pose') { d.tx = 0; d.ty = 0; d.leaving = true; } kick(d);
+      d.hover = 0; if (S.leave === 'back' || S.hoverMode === 'pose') { d.tx = 0; d.ty = 0; d.leaving = true; } retarget(d, true);
     });
   }
   // drag the device to twist its resting pose; Shift leans it. A drag never opens the card's link.
@@ -304,14 +312,35 @@ async function showScreen(d) {
   d.draw();
 }
 
+// One clock with the card (his call, 12 Dec): entering or leaving a card, the device's move is driven by the card's
+// own colour transition as it plays, its eased progress, so they start, run, reverse and end together at any Hover
+// timing. The card's hover class is set before this runs (its listener comes first), so the transition exists.
+// Without one (timing 0, or a pointer move in Follows the pointer) the move runs Hover timing on the card's curve.
+function cardFade(d) {
+  return d.card.getAnimations().find((a) => a.transitionProperty === 'background-color' && a.playState === 'running') || null;
+}
+function retarget(d, withCard = false) {
+  d.move = { t0: performance.now(), from: { x: d.x, y: d.y, h: d.h }, to: { x: d.tx, y: d.ty, h: d.hover }, anim: withCard ? cardFade(d) : null };
+  kick(d);
+}
+function progress(m) {
+  if (m.anim) {
+    // the eased progress; none yet means the transition has not started its first frame, so the device has not either
+    if (m.anim.playState === 'running') return m.anim.effect.getComputedTiming().progress ?? 0;
+    return 1; // finished, or replaced by the reverse transition (which arrives with its own retarget)
+  }
+  const dur = S.fade; return dur > 0 ? EASE(Math.min(1, (performance.now() - m.t0) / dur)) : 1;
+}
 function step(d) {
-  const k = d.leaving ? hv(d, 'Back') : hv(d, 'Follow');
-  // the zoom and every hover extra run on the same speed as the turn: in on Speed in, out on Speed back
-  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * k;
+  const m = d.move; let done = true;
+  if (m) {
+    const e = progress(m); done = e >= 1 && (!m.anim || m.anim.playState !== 'running');
+    d.x = m.from.x + (m.to.x - m.from.x) * e; d.y = m.from.y + (m.to.y - m.from.y) * e; d.h = m.from.h + (m.to.h - m.from.h) * e;
+    if (done) { d.x = m.to.x; d.y = m.to.y; d.h = m.to.h; }
+  }
   if (d.kind === 'laptop') setLid(d);
   pose(d); d.pivot.scale.setScalar(1 + (hv(d, 'Lift') - 1) * d.h); d.draw();
-  const moving = Math.abs(d.tx - d.x) > 0.0005 || Math.abs(d.ty - d.y) > 0.0005 || Math.abs(d.hover - d.h) > 0.0005;
-  d.raf = moving ? requestAnimationFrame(() => step(d)) : 0;
+  d.raf = done ? 0 : requestAnimationFrame(() => step(d));
 }
 function kick(d) { if (d.ready && !d.raf) d.raf = requestAnimationFrame(() => step(d)); }
 

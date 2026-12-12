@@ -91,3 +91,13 @@ His square offset ("Square up or down") is now in frame pixels scaled with the w
 - A Layout tab sets every element dimension in Figma pixels at 1440: card height, padding, the gap between heading
   lines, arrow, tag gaps, tags up from the bottom, square corners, title padding, space above and below, hairlines.
 - The card headings are Satoshi Bold; WRK stays Medium.
+
+## 12 Dec, later: one hover timing, black pill
+
+- The devices now move on the card's own clock: entering or leaving a card, each device reads the card's colour
+  transition as it plays, so the zoom, turn, rise and every other hover move start, run, reverse and stop with the
+  colour. Speed in and Speed back are gone; one Hover timing in Shared, Hover sets it all (400 ms).
+- The cursor pill over a hovered card is black with a white outline and white label; its press keeps the site's
+  white flood.
+- Mobile and tablet have no hover; his note is that the cards will get a learn more button there instead. Nothing
+  built for it yet.

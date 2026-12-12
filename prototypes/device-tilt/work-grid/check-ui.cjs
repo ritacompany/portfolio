@@ -375,7 +375,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // his second Send back of 11 Dec, typed here from his message, not read from defaults.js
       const HIS = { theme: 'dark', lapSize: 1.07, lapY: 27, lapOpen: 103.2, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapCase: '#39363a',
         phoneSize: 0.86, phoneY: 21, phoneTurn: -28.2, phoneTip: -17, phoneLean: -10.6, phoneCase: '#5d4fc4', size: 1.1, sqSize: 1.16, sqY: 23, sit: 16,
-        lapSide: 9.4, lapUpdown: 15, lapFollow: 0.219, lapLift: 1.135, lapBack: 0.056, phoneSide: 9.4, phoneUpdown: 15, phoneFollow: 0.219, phoneLift: 1.135, phoneBack: 0.056,
+        lapSide: 9.4, lapUpdown: 15, lapLift: 1.135, phoneSide: 9.4, phoneUpdown: 15, phoneLift: 1.135, /* his speeds went 12 Dec: the card's timing */
         camHeight: 17.7, shine: 0.32, light: 0.9 };
       const p = await open(1440, 900); await p.waitForTimeout(1500);
       const V = await p.evaluate(() => ({ ...window.__tuner.V }));
@@ -583,18 +583,18 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const r = await fr().evaluate(() => { const cur = document.querySelector('.site-cursor'), sh = cur && cur.querySelector('.site-cursor__shape');
         return cur && { state: cur.dataset.state, shadow: getComputedStyle(sh).boxShadow, label: getComputedStyle(cur.querySelector('.site-cursor__label')).color, text: cur.textContent.trim() }; });
       ok(r && r.state === 'pill', 'no pill over the card: ' + JSON.stringify(r));
-      ok(r && /rgb\(255, 255, 255\) 0px 0px 0px 100px inset/.test(r.shadow), 'pill not filled white: ' + (r && r.shadow));
-      ok(r && /rgb\(4, 4, 5\) 0px 0px 0px 3px inset|rgb\(\d+, \d+, \d+\) 0px 0px 0px 3px inset/.test(r.shadow), 'pill lost its outline');
+      ok(r && /rgb\(4, 4, 5\) 0px 0px 0px 100px inset/.test(r.shadow), 'pill not filled black: ' + (r && r.shadow));
+      ok(r && /rgb\(255, 255, 255\) 0px 0px 0px 3px inset/.test(r.shadow), 'pill outline not white: ' + (r && r.shadow));
       const lum = (c) => (c.match(/\d+/g) || []).slice(0, 3).map(Number).reduce((a, b) => a + b, 0) / 3;
-      ok(r && lum(r.label) < 60, 'pill label not dark: ' + (r && r.label));
-      // and in the pixels: inside the pill's outline the ground is white (the label aside) even over the laptop
+      ok(r && lum(r.label) > 240, 'pill label not white: ' + (r && r.label));
+      // and in the pixels: inside the pill's outline the ground is black (the label aside) even over the laptop
       const pr = await fr().evaluate(() => { const b = document.querySelector('.site-cursor__shape').getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
       const shot = await p.screenshot({ clip: { x: fb.x + pr.x + 8, y: fb.y + pr.y + 6, width: pr.w - 16, height: pr.h - 12 } });
       await p.screenshot({ path: path.join(require('os').tmpdir(), 'wg3d-pill.png'), clip: { x: fb.x + pr.x - 30, y: fb.y + pr.y - 30, width: pr.w + 60, height: pr.h + 60 } });
       const px = await (await b.newPage()).evaluate(async (b64) => { const im = new Image(); im.src = 'data:image/png;base64,' + b64; await im.decode(); const cv = document.createElement('canvas'); cv.width = im.width; cv.height = im.height; const g = cv.getContext('2d'); g.drawImage(im, 0, 0);
-        const d = g.getImageData(0, 0, im.width, im.height).data; let white = 0, n = 0; for (let i = 0; i < d.length; i += 4) { n++; if (d[i] > 240 && d[i + 1] > 240 && d[i + 2] > 240) white++; } return [white / n]; }, shot.toString('base64'));
-      ok(px[0] > 0.6, 'pill inside is only ' + (px[0] * 100).toFixed(0) + '% white');
-      console.log(JSON.stringify(r), 'white inside', (px[0] * 100).toFixed(0) + '%');
+        const d = g.getImageData(0, 0, im.width, im.height).data; let black = 0, n = 0; for (let i = 0; i < d.length; i += 4) { n++; if (d[i] < 16 && d[i + 1] < 16 && d[i + 2] < 16) black++; } return [black / n]; }, shot.toString('base64'));
+      ok(px[0] > 0.6, 'pill inside is only ' + (px[0] * 100).toFixed(0) + '% black');
+      console.log(JSON.stringify(r), 'black inside', (px[0] * 100).toFixed(0) + '%');
     }
     if (mode === 'island') {
       // the island area of the phone's screen picture, as it is drawn: black on the welcome screen and on a white upload
@@ -651,8 +651,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const p = await open(1440, 900); await p.waitForTimeout(3500);
       const fr = () => p.frame({ url: /grid\.html/ }), fb = await p.locator('#frame').boundingBox();
       const tabRows = await p.evaluate(() => ['paneLaptop', 'panePhone', 'paneShared'].map((id) => [...document.querySelectorAll(`#${id} input[id^="f-"]`)].map((e) => e.id.slice(2)).filter((k) => /Side|Updown|Follow|Lift|Back/.test(k))));
-      ok(JSON.stringify(tabRows[0]) === JSON.stringify(['lapLift', 'lapSide', 'lapUpdown', 'lapFollow', 'lapBack']), 'Laptop hover rows ' + tabRows[0]);
-      ok(JSON.stringify(tabRows[1]) === JSON.stringify(['phoneLift', 'phoneSide', 'phoneUpdown', 'phoneFollow', 'phoneBack']), 'Phone hover rows ' + tabRows[1]);
+      ok(JSON.stringify(tabRows[0]) === JSON.stringify(['lapLift', 'lapSide', 'lapUpdown']), 'Laptop hover rows ' + tabRows[0]);
+      ok(JSON.stringify(tabRows[1]) === JSON.stringify(['phoneLift', 'phoneSide', 'phoneUpdown']), 'Phone hover rows ' + tabRows[1]);
       ok(!tabRows[2].length, 'Shared still holds per device hover rows ' + tabRows[2]);
       // set them through the real fields
       for (const [id, v] of [['#f-lapLift', '1.3'], ['#f-phoneLift', '1.05'], ['#f-lapSide', '30'], ['#f-phoneSide', '-5']]) { await p.click(id); await p.fill(id, v); await p.keyboard.press('Enter'); }
@@ -668,8 +668,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // his old saved values (one hover set for both) carry into each device on the next load
       await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v2');
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
-      const m = await p.evaluate(() => { const V = window.__tuner.V; return [V.lapSide, V.phoneSide, V.lapLift, V.phoneLift, V.lapFollow, V.phoneBack, V.phoneUpdown]; });
-      ok(JSON.stringify(m) === JSON.stringify([21, 21, 1.2, 1.2, 0.15, 0.03, 7]), 'old saved hover not carried over: ' + m);
+      const m = await p.evaluate(() => { const V = window.__tuner.V; return [V.lapSide, V.phoneSide, V.lapLift, V.phoneLift, V.phoneUpdown]; });
+      ok(JSON.stringify(m) === JSON.stringify([21, 21, 1.2, 1.2, 7]), 'old saved hover not carried over: ' + m);
       console.log('rows', JSON.stringify(tabRows), '| laptop hover', JSON.stringify(s1), '| phone hover', JSON.stringify(s2), '| carried', m);
     }
     // the page on its own at 1440, with the site cursor and the 3D devices, for the hover and layout checks
@@ -760,7 +760,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const hover = (n, on) => fr().evaluate(([n, on]) => document.querySelector(`[data-card=${n}]`).dispatchEvent(new PointerEvent(on ? 'pointerenter' : 'pointerleave', { pointerType: 'mouse' })), [n, on]);
       const settle = () => p.waitForTimeout(2500);
       // a hover that only zooms, so the drawn edges can be compared with rest
-      await set({ phoneSide: 0, phoneUpdown: 0, lapSide: 0, lapUpdown: 0, phoneLift: 1.3, lapLift: 1.2, phoneFollow: 0.2, phoneBack: 0.1, lapFollow: 0.2, lapBack: 0.1 });
+      await set({ phoneSide: 0, phoneUpdown: 0, lapSide: 0, lapUpdown: 0, phoneLift: 1.3, lapLift: 1.2 });
       await hover('haven', false); await hover('framework', false); await settle();
       const rest = await geo();
       await hover('haven', true); await settle();
@@ -800,7 +800,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     if (mode === 'layout') {
       // the Layout tab holds every element dimension
       const t = await open(1440, 900);
-      const KEYS = ['cardH', 'padX', 'padY', 'kindGap', 'arrow', 'tagGap', 'tagsUp', 'sqRound', 'titleY', 'titleX', 'secTop', 'secBottom', 'rule', 'fade'];
+      const KEYS = ['cardH', 'padX', 'padY', 'kindGap', 'arrow', 'tagGap', 'tagsUp', 'sqRound', 'titleY', 'titleX', 'secTop', 'secBottom', 'rule'];
       const rows = await t.evaluate(() => [...document.querySelectorAll('#paneLayout input[id^="f-"]')].map((e) => e.id.slice(2)));
       ok(KEYS.every((k) => rows.includes(k)), 'Layout tab rows: ' + rows);
       ok(await t.evaluate(() => document.querySelector('#tabLayout')?.textContent.trim()) === 'Layout', 'no Layout tab');
@@ -833,7 +833,6 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
         [{ secBottom: 180 }, (d) => near(d.secBottom, 180, 'Space below 180')],
         [{ rule: 3 }, (d) => { near(d.rule, 3, 'Hairlines 3 (cards)'); near(d.ruleTitle, 3, 'Hairlines 3 (title)'); }],
         [{ rule: 0 }, (d) => near(d.rule + d.ruleTitle, 0, 'Hairlines 0')],
-        [{ fade: 800 }, (d) => ok(/^0\.8s/.test(d.fade), 'Colour fade 800: ' + d.fade)],
       ];
       const DEF = await p.evaluate((K) => Object.fromEntries(K.map((k) => [k, globalThis.WG3D.DEFAULTS[k]])), KEYS);
       ok(d0.padX === 40 && d0.padY === 40 && Math.abs(d0.cardH - d0.cardW * 507 / 480) <= 1 && d0.secTop === 112 && d0.secBottom === 104 && d0.rule === 1, 'starting values are not the frame: ' + JSON.stringify(d0));
@@ -841,6 +840,41 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const back = await m();
       ok(JSON.stringify(back) === JSON.stringify(d0), 'starting values do not bring the frame back');
       console.log('start', JSON.stringify(d0), '| tried', JSON.stringify(out));
+    }
+    if (mode === 'motionsync') {
+      // the tuner: one Hover timing in Shared, Hover; no speeds and no fade anywhere else
+      const t = await open(1440, 900);
+      const where = await t.evaluate(() => [...document.querySelectorAll('input[id^="f-"]')].filter((e) => /^f-(fade|\w+(Follow|Back))$/.test(e.id)).map((e) => [e.id.slice(2), e.closest('[role=tabpanel]').id, e.closest('details')?.querySelector('summary')?.textContent.trim()]));
+      ok(JSON.stringify(where) === JSON.stringify([['fade', 'paneShared', 'Hover']]), 'timing controls: ' + JSON.stringify(where));
+      // the page: the card's colour and the devices' hover progress at the same moments, in and out
+      const p = await grid(); await p.waitForTimeout(2500);
+      const read = (n) => p.evaluate((n) => { const c = document.querySelector(`[data-card=${n}]`), d = window.__wg3d.devices.find((x) => x.card === c);
+        return { bg: (getComputedStyle(c).backgroundColor.match(/[\d.]+/g) || []).slice(0, 3).map(Number).reduce((a, b) => a + b, 0), h: d.h }; }, n);
+      const at = (n) => p.evaluate((n) => { const r = document.querySelector(`[data-card=${n}]`).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 60 }; }, n);
+      const out = { x: 700, y: 40 }, log = [];
+      for (const [n, ms] of [['haven', 400], ['framework', 400], ['haven', 900]]) {
+        await p.setVals({ fade: ms });
+        const c = await at(n); await p.mouse.move(out.x, out.y); await p.waitForTimeout(ms + 600);
+        const rest = await read(n); await p.mouse.move(c.x, c.y); await p.waitForTimeout(ms + 600);
+        const full = await read(n);
+        ok(full.h > 0.999 && rest.h < 0.001, `${n}: hover progress did not run 0 to 1 (${rest.h}, ${full.h})`);
+        for (const [dir, to] of [['in', c], ['out', out]]) {
+          if (dir === 'in') { await p.mouse.move(out.x, out.y); await p.waitForTimeout(ms + 600); }
+          await p.mouse.move(to.x, to.y);
+          for (const w of [ms * 0.15, ms * 0.25, ms * 0.3]) {
+            await p.waitForTimeout(w);
+            const v = await read(n), colour = (v.bg - rest.bg) / (full.bg - rest.bg), diff = Math.abs(colour - v.h);
+            log.push([n, ms, dir, +colour.toFixed(3), +v.h.toFixed(3)]);
+            ok(diff <= 0.08, `${n} ${ms} ms ${dir}: card colour at ${(colour * 100).toFixed(0)}%, device at ${(v.h * 100).toFixed(0)}%`);
+          }
+        }
+      }
+      ok(log.some(([, , , c]) => c > 0.1 && c < 0.9), 'never caught the move in the middle: ' + JSON.stringify(log));
+      // timing 0: both at once
+      await p.setVals({ fade: 0 }); const c = await at('haven');
+      await p.mouse.move(out.x, out.y); await p.waitForTimeout(300); await p.mouse.move(c.x, c.y); await p.waitForTimeout(50);
+      const z = await read('haven'); ok(z.h > 0.999, 'timing 0: device at ' + z.h);
+      console.log(JSON.stringify(log));
     }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';
