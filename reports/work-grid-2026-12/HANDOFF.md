@@ -1,5 +1,41 @@
 # Work grid: build handoff
 
+## Current version: D, from his Figma frame (12 Dec)
+
+Version D replaces C. It is built from his frame "new work section" in the Figma file Desktop 1 (MVP), page CS,
+node 6640:27637 (https://www.figma.com/design/5RO0m4bYYrTvbiaOgaU3tI/?node-id=6640-27637). Code:
+`site/dev/work-grid/d/index.html` and `d.css`. Checks: G16 to G20 in `GATES.md`, script `check-d.mjs`.
+
+What the frame sets, and the code matches at 1440:
+
+- Dark page (Neutral/900). Title "WRK" in Satoshi Medium at 165.8px (11.5vw, never under 56px), Neutral/050, a
+  Neutral/700 rule above it, 28px above and below the cap height. W and R carry -0.96px tracking, K -0.04em, as in the frame.
+- Three cards edge to edge, each cell 480 by 507 with its strokes, ruled in Neutral/700, padded 40.
+- Head: two lines in Heading/20 (Satoshi Medium 20, -0.02em), Neutral/100, the 14px arrow from the frame at the right.
+- A 187px Neutral/700 square, centred.
+- Tags: one centred row, Satoshi Medium 12 caps at 0.1em, white, split by "|" in Neutral/590 with 9px gaps.
+
+| Card | Line 1 | Line 2 | Tags | Cursor chip |
+| --- | --- | --- | --- | --- |
+| Left | Mondai | Framework | Visual design, AI product, Web-first | View case study |
+| Middle | Mondai | Design system | AI scalable, Visual design, Web-first | Coming soon |
+| Right | Haven | LGBTQIA + teen app | Visual design, UX research, iOS app | View case study |
+
+Three small calls made where the frame disagreed with itself, all easy to reverse:
+- "ai scaleable" in the frame is set as "AI scalable", the spelling used everywhere else.
+- "IOS APP" is the only tag in Regular in the frame; it is set in Medium like the others.
+- "Framework" is Neutral/050 in the frame while the other head lines are Neutral/100; all are Neutral/100.
+
+Hover (devices that hover, 1200 and up) and focus: the card turns Neutral/050 with Neutral/900 type, the square
+turns Neutral/300 and grows to 103.5%, the arrow steps 2px up and right, and the site cursor becomes the pill chip
+with a Neutral/900 outline. Same timings as before (400ms quart out for colour, 900ms expo out for the square).
+
+Below 1200 the three cards are too narrow for a row of tags, so they stack one per row, padded to the grid margin,
+the square kept at 187 (160 on phone). The frame only shows desktop; this is the one layout call not in it.
+
+## Earlier versions (superseded)
+
+
 The work section from 10 Dec, version C. Chadwick wants his other account to build the light version from
 this file. Everything needed is here; the code reference is in `site/dev/work-grid/`.
 

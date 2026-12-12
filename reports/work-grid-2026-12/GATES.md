@@ -76,3 +76,32 @@ no footer. Page: `site/dev/work-grid/`.
 - [x] G11: The dark review preview is published and its link is in the reply.
     MANUAL: published artifact URL recorded here.
     EVIDENCE: https://claude.ai/artifact/Mhh3wxMaUqCsm4P3s2L7YQ, version 1796871607-2fc1, 10 Dec.
+
+## Version D: his Figma frame "new work section" (12 Dec)
+
+Source: Desktop 1 (MVP), page CS, frame 6640:27637. Page: `site/dev/work-grid/d/`.
+
+- [x] G16: At 1440 the page matches the frame: three cards 480 by 507, a 187 square placeholder centred in each, title cap 166 px, borders in Neutral/700.
+    CHECK: node check-d.mjs match
+    EXPECT: match PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=30e2e7ccad5e/16 entries; EXPECT=matched; output-sha256=26b719c21213603c6b642311b866b636ddf653d38eeddf5eed969cca0fc3bd88; output-bytes=11
+
+- [x] G17: The copy is the frame's copy: WRK, the three head lines and the three tag rows with separators.
+    CHECK: node check-d.mjs copy
+    EXPECT: copy PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=30e2e7ccad5e/16 entries; EXPECT=matched; output-sha256=60a60b6deda6d139cc729365a115466e6beaa4f1287676d86ee9aa4d3b48d7fd; output-bytes=10
+
+- [x] G18: Hover reverses the card: light ground, dark type, placeholder lightens; at rest dark ground and light type.
+    CHECK: node check-d.mjs hover
+    EXPECT: hover PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=30e2e7ccad5e/16 entries; EXPECT=matched; output-sha256=421f70d71e8977231be2e6cffcee63264bf956343c8141e2557f87f6a5ef7fce; output-bytes=11
+
+- [x] G19: Nothing clips or scrolls sideways at 390, 768, 1024, 1200, 1440 and 1920; tags stay on one row.
+    CHECK: node check-d.mjs fit
+    EXPECT: fit PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=30e2e7ccad5e/16 entries; EXPECT=matched; output-sha256=9739a0765a6b4c06a390d401940ec0e25ff71ae698c7736172fcbbd05e884937; output-bytes=9
+
+- [x] G20: The stylesheet uses tokens only: no hex values, no raw font shorthand.
+    CHECK: node check-d.mjs tokens
+    EXPECT: tokens PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/work-grid-2026-12; path=30e2e7ccad5e/16 entries; EXPECT=matched; output-sha256=7f46bbc440aabd4f2129b722a0522ae3d91ce86f58cc10c8c802722aba2c4977; output-bytes=12
