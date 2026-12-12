@@ -12,8 +12,11 @@ if (mode === 'captured') {
   const ps = sections(/^### P\d+\./); const bad = ps.filter(s => !/https:\/\/\S+/.test(s));
   console.log('patterns', ps.length, 'without url', bad.length); if (ps.length >= 8 && bad.length === 0) console.log('PATTERNS_OK');
 } else if (mode === 'directions') {
-  const ds = sections(/^### D\d+\./); const bad = ds.filter(s => !/Columns: .+·/.test(s) || !/(psychology|room|Mondai|mentor|verbal processor)/i.test(s));
+  const ds = sections(/^### D\d+\./); const bad = ds.filter(s => !/Columns: /.test(s) || !/Fills: /.test(s));
   console.log('directions', ds.length, 'malformed', bad.length); if (ds.length >= 6 && bad.length === 0) console.log('DIRECTIONS_OK');
+} else if (mode === 'clean') {
+  const hits = doc.match(/psycholog|Mondai|mentor|verbal processor|bootcamp|New York|Chicago|attribution line|locked|superpower|cause and effect/gi) || [];
+  console.log('own-copy hits', hits.length, hits.join(',')); if (hits.length === 0) console.log('CLEAN_OK');
 } else if (mode === 'dashes') {
   const hits = (doc.match(/[–—]| -- /g) || []).length; console.log('dash hits', hits); if (hits === 0) console.log('DASHES_OK');
 }
