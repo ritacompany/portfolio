@@ -28,6 +28,13 @@
         R('lapTip', 'Tip', -70, 70, 1, '°', 'Tips it toward you'),
         R('lapLean', 'Lean', -60, 60, 1, '°'),
       ] },
+      { title: 'Hover', note: 'What the laptop does when its card is hovered. Turns and grows or follows the pointer is set in Shared.', rows: [
+        R('lapLift', 'Zoom on hover', 1, 1.4, 3, '×', 'How much it grows when the card is hovered'),
+        R('lapSide', 'Turn sideways', -45, 45, 1, '°', 'How far it turns when the card is hovered'),
+        { ...R('lapUpdown', 'Turn up and down', 0, 30, 1, '°'), when: (v) => v.hoverMode === 'follow', off: 'Only used when it follows the pointer' },
+        R('lapFollow', 'Speed in', 0.02, 0.3, 3, '', 'How fast it zooms and turns. Lower is slower'),
+        { ...R('lapBack', 'Speed back', 0.005, 0.1, 3, '', 'How fast it drifts back when the pointer leaves. Lower is slower'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
+      ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
         C('lapCase', 'Case', 'The model\'s own space black is #3e3b3f'),
         P('laptop', 'Screen', 'The Mondai screen'),
@@ -42,6 +49,13 @@
         R('phoneTurn', 'Turn', -180, 180, 1, '°'),
         R('phoneTip', 'Tip', -70, 70, 1, '°', 'Tips it toward you'),
         R('phoneLean', 'Lean', -60, 60, 1, '°'),
+      ] },
+      { title: 'Hover', note: 'What the phone does when its card is hovered. Turns and grows or follows the pointer is set in Shared.', rows: [
+        R('phoneLift', 'Zoom on hover', 1, 1.4, 3, '×', 'How much it grows when the card is hovered'),
+        R('phoneSide', 'Turn sideways', -45, 45, 1, '°', 'How far it turns when the card is hovered'),
+        { ...R('phoneUpdown', 'Turn up and down', 0, 30, 1, '°'), when: (v) => v.hoverMode === 'follow', off: 'Only used when it follows the pointer' },
+        R('phoneFollow', 'Speed in', 0.02, 0.3, 3, '', 'How fast it zooms and turns. Lower is slower'),
+        { ...R('phoneBack', 'Speed back', 0.005, 0.1, 3, '', 'How fast it drifts back when the pointer leaves. Lower is slower'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
         C('phoneCase', 'Case', 'Tints the sides and back; the black bezel stays. The model\'s own aluminium is #cdcdcd'),
@@ -58,14 +72,9 @@
         R('sqY', 'Square up or down', -80, 80, 0, 'px', 'Plus moves it down: more space above, less below'),
         R('sit', 'Device in square', 0, 100, 0, '%', '0 sits on the bottom edge, 50 is centred. A device bigger than the square stays on the bottom edge'),
       ] },
-      { title: 'Hover', rows: [
+      { title: 'Hover', note: 'Zoom, turn and speeds are set for each device in its own tab.', rows: [
         O('hoverMode', 'On hover', [['pose', 'Turns and grows'], ['follow', 'Follows the pointer']]),
-        R('side', 'Turn sideways', -45, 45, 1, '°', 'How far it turns when the card is hovered'),
-        { ...R('updown', 'Turn up and down', 0, 30, 1, '°'), when: (v) => v.hoverMode === 'follow', off: 'Only used when it follows the pointer' },
-        R('follow', 'Follow speed', 0.02, 0.3, 3, '', 'Lower trails behind the pointer longer'),
-        R('lift', 'Grow on hover', 1, 1.15, 3, '×'),
         { ...O('leave', 'When the pointer leaves', [['back', 'Drifts back'], ['stay', 'Stays put']]), when: (v) => v.hoverMode === 'follow' },
-        { ...R('back', 'Drift back speed', 0.005, 0.1, 3, '', 'Lower drifts back more slowly'), when: (v) => v.leave === 'back' || v.hoverMode === 'pose', off: 'Only used when it drifts back' },
       ] },
       { title: 'Light and camera', rows: [
         R('camHeight', 'Camera height', 0, 35, 1, '°', 'How far above the device we look from'),
@@ -87,6 +96,9 @@
   const st = Tool.store(KEY, { values: {}, view: 0, notes: '' });
   // the preview opens on Fit, the real page at the room it has (his call, 11 Dec); once for anyone saved on a width
   if (st.get().viewV !== 2) st.set({ view: 0, viewV: 2 });
+  // hover used to be one set for both devices: carry his saved values into each device's own, once
+  { const old = st.get().values || {}, cap = { side: 'Side', updown: 'Updown', follow: 'Follow', lift: 'Lift', back: 'Back' };
+    if ('side' in old && !('lapSide' in old)) { const v = { ...old }; for (const [k, K] of Object.entries(cap)) if (k in old) { v['lap' + K] = old[k]; v['phone' + K] = old[k]; delete v[k]; } st.set({ values: v }); } }
   const V = { ...DEFAULTS };
   for (const k in st.get().values) if (k in DEFAULTS && typeof st.get().values[k] === typeof DEFAULTS[k]) V[k] = st.get().values[k];
   let saveT = 0;
@@ -140,7 +152,7 @@
     if (V[key] === value) return;
     V[key] = value;
     rows.get(key)?.show(from);
-    if (key === 'leave' || key === 'hoverMode') for (const k of ['back', 'updown', 'leave']) rows.get(k)?.show();
+    if (key === 'leave' || key === 'hoverMode') for (const r of rows.values()) if (r.c.when) r.show();
     if (key === 'theme') syncTop();
     send({ [key]: value }); save();
   }

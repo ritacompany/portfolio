@@ -66,3 +66,7 @@ at the foot of the panel.
 His second Send back (11 Dec) is now the starting values, case colours included; the case colour is measured
 against each model's own colour (MODEL_CASE in `js/defaults.js`). The welcome screen dropped its Get started button
 and the wordmark grew to most of the screen's width (his call). A screen picture he uploads lives in his browser only.
+
+Hover per device (his ask, 12 Dec): the Laptop and Phone tabs each have a Hover group (Zoom on hover, Turn sideways,
+Turn up and down, Speed in, Speed back). Shared keeps the hover mode and what happens when the pointer leaves. His
+saved values from the old shared hover carry into both devices once.

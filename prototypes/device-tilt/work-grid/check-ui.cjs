@@ -368,7 +368,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // his second Send back of 11 Dec, typed here from his message, not read from defaults.js
       const HIS = { theme: 'dark', lapSize: 1.07, lapY: 27, lapOpen: 103.2, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapCase: '#39363a',
         phoneSize: 0.86, phoneY: 21, phoneTurn: -28.2, phoneTip: -17, phoneLean: -10.6, phoneCase: '#5d4fc4', size: 1.1, sqSize: 1.16, sqY: 23, sit: 16,
-        side: 9.4, updown: 15, follow: 0.219, lift: 1.135, back: 0.056, camHeight: 17.7, shine: 0.32, light: 0.9 };
+        lapSide: 9.4, lapUpdown: 15, lapFollow: 0.219, lapLift: 1.135, lapBack: 0.056, phoneSide: 9.4, phoneUpdown: 15, phoneFollow: 0.219, phoneLift: 1.135, phoneBack: 0.056,
+        camHeight: 17.7, shine: 0.32, light: 0.9 };
       const p = await open(1440, 900); await p.waitForTimeout(1500);
       const V = await p.evaluate(() => ({ ...window.__tuner.V }));
       const S = await p.frame({ url: /grid\.html/ }).evaluate(() => ({ ...window.__wg3d.S }));
@@ -543,10 +544,11 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const dq = (a, b) => Math.max(...a.q.map((v, i) => Math.abs(v - b.q[i])));
       ok(dq(lap(left), lap(right)) < 0.002, `laptop followed the pointer: ${lap(left).q} vs ${lap(right).q}`);
       ok(dq(lap(left), lap(rest)) > 0.05, 'laptop did not turn on hover');
-      ok(Math.abs(lap(left).s - 1.135) < 0.01, 'laptop did not grow to 1.135: ' + lap(left).s);
+      const lift = await p.evaluate(() => window.__tuner.V.lapLift);
+      ok(Math.abs(lap(left).s - lift) < 0.01, `laptop did not grow to ${lift}: ` + lap(left).s);
       // the turn on hover is Turn sideways about the upright axis on top of the rest pose: angle between rest and hover
       const ang = await fr().evaluate(([a, b]) => { const qa = new (window.__wg3d.devices[0].pivot.quaternion.constructor)(...a), qb = new qa.constructor(...b); return qa.angleTo(qb) * 180 / Math.PI; }, [lap(rest).q, lap(left).q]);
-      const side = await p.evaluate(() => window.__tuner.V.side);
+      const side = await p.evaluate(() => window.__tuner.V.lapSide);
       ok(Math.abs(ang - Math.abs(side)) < 0.6, 'hover turn ' + ang.toFixed(2) + ' against Turn sideways ' + side);
       await p.mouse.move(fb.x + 5, fb.y + 20, { steps: 2 }); await p.waitForTimeout(4000);
       const back = await state();
@@ -630,6 +632,32 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       await p.click('#sendBtn'); await p.waitForTimeout(200);
       ok(await p.evaluate(() => document.querySelector('#sendDialog')?.open), 'Send back did not open');
       console.log(JSON.stringify({ tabs: r.tabs, lap: r.lap, phone: r.phone, shared: r.shared, preview: r.previewIn }));
+    }
+    if (mode === 'perhover') {
+      // each device has its own hover: zoom, turn and speeds in its own tab
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = () => p.frame({ url: /grid\.html/ }), fb = await p.locator('#frame').boundingBox();
+      const tabRows = await p.evaluate(() => ['paneLaptop', 'panePhone', 'paneShared'].map((id) => [...document.querySelectorAll(`#${id} input[id^="f-"]`)].map((e) => e.id.slice(2)).filter((k) => /Side|Updown|Follow|Lift|Back/.test(k))));
+      ok(JSON.stringify(tabRows[0]) === JSON.stringify(['lapLift', 'lapSide', 'lapUpdown', 'lapFollow', 'lapBack']), 'Laptop hover rows ' + tabRows[0]);
+      ok(JSON.stringify(tabRows[1]) === JSON.stringify(['phoneLift', 'phoneSide', 'phoneUpdown', 'phoneFollow', 'phoneBack']), 'Phone hover rows ' + tabRows[1]);
+      ok(!tabRows[2].length, 'Shared still holds per device hover rows ' + tabRows[2]);
+      // set them through the real fields
+      for (const [id, v] of [['#f-lapLift', '1.3'], ['#f-phoneLift', '1.05'], ['#f-lapSide', '30'], ['#f-phoneSide', '-5']]) { await p.click(id); await p.fill(id, v); await p.keyboard.press('Enter'); }
+      await p.waitForTimeout(300);
+      const scales = () => fr().evaluate(() => Object.fromEntries(window.__wg3d.devices.map((d) => [d.kind, +d.pivot.scale.x.toFixed(3)])));
+      const at = (n) => fr().evaluate((n) => { const r = document.querySelector(`[data-card=${n}]`).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + 80 }; }, n);
+      let c = await at('framework'); await p.mouse.move(fb.x + c.x, fb.y + c.y, { steps: 4 }); await p.waitForTimeout(2500);
+      const s1 = await scales();
+      ok(Math.abs(s1.laptop - 1.3) < 0.01 && Math.abs(s1.phone - 1) < 0.002, 'laptop hover: ' + JSON.stringify(s1));
+      c = await at('haven'); await p.mouse.move(fb.x + c.x, fb.y + c.y, { steps: 4 }); await p.waitForTimeout(4000);
+      const s2 = await scales();
+      ok(Math.abs(s2.phone - 1.05) < 0.01 && Math.abs(s2.laptop - 1) < 0.01, 'phone hover: ' + JSON.stringify(s2));
+      // his old saved values (one hover set for both) carry into each device on the next load
+      await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v2');
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
+      const m = await p.evaluate(() => { const V = window.__tuner.V; return [V.lapSide, V.phoneSide, V.lapLift, V.phoneLift, V.lapFollow, V.phoneBack, V.phoneUpdown]; });
+      ok(JSON.stringify(m) === JSON.stringify([21, 21, 1.2, 1.2, 0.15, 0.03, 7]), 'old saved hover not carried over: ' + m);
+      console.log('rows', JSON.stringify(tabRows), '| laptop hover', JSON.stringify(s1), '| phone hover', JSON.stringify(s2), '| carried', m);
     }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';

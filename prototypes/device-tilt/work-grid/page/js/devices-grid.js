@@ -19,6 +19,8 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const rad = THREE.MathUtils.degToRad;
 const qHover = new THREE.Quaternion(), qRest = new THREE.Quaternion(), qa = new THREE.Quaternion(), eu = new THREE.Euler();
 const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
+// a device's own hover setting: hv(d, 'Lift') is lapLift or phoneLift
+const hv = (d, k) => S[(d.kind === 'laptop' ? 'lap' : 'phone') + k];
 const keys = (kind) => kind === 'laptop' ? ['lapTurn', 'lapTip', 'lapLean'] : ['phoneTurn', 'phoneTip', 'phoneLean'];
 const devices = [];
 
@@ -38,7 +40,7 @@ function pose(d) {
   qRest.setFromAxisAngle(AY, rad(t));
   qa.setFromAxisAngle(AX, rad(p)); qRest.premultiply(qa);
   qa.setFromAxisAngle(AZ, rad(l)); qRest.premultiply(qa);
-  qHover.setFromEuler(eu.set(rad(d.y * S.updown), rad(d.x * S.side), 0));
+  qHover.setFromEuler(eu.set(rad(d.y * hv(d, 'Updown')), rad(d.x * hv(d, 'Side')), 0));
   d.pivot.quaternion.copy(qRest).premultiply(qHover);
 }
 
@@ -288,9 +290,9 @@ async function showScreen(d) {
 }
 
 function step(d) {
-  const k = d.leaving ? S.back : S.follow;
-  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * S.follow;
-  pose(d); d.pivot.scale.setScalar(1 + (S.lift - 1) * d.h); d.draw();
+  const k = d.leaving ? hv(d, 'Back') : hv(d, 'Follow');
+  d.x += (d.tx - d.x) * k; d.y += (d.ty - d.y) * k; d.h += (d.hover - d.h) * hv(d, 'Follow');
+  pose(d); d.pivot.scale.setScalar(1 + (hv(d, 'Lift') - 1) * d.h); d.draw();
   const moving = Math.abs(d.tx - d.x) > 0.0005 || Math.abs(d.ty - d.y) > 0.0005 || Math.abs(d.hover - d.h) > 0.0005;
   d.raf = moving ? requestAnimationFrame(() => step(d)) : 0;
 }
