@@ -7,7 +7,10 @@
    Fully responsive (11 Dec, his ask): every number is the frame's number at 1440 scaled with the window, so
    at any desktop width it is the frame, larger or smaller. --k is one frame pixel: 1px at 1440, more on wider
    screens up to 1920, where it stops so type never grows past a third bigger. Below that, each size has a
-   floor so nothing reads too small; the card keeps the frame's 480 by 507 proportion at every width. */
+   floor so nothing reads too small; the card keeps the frame's 480 by 507 proportion at every width.
+
+   Frame update (12 Dec, his ask): the title is now "WRK" at 165.83 with tracking -0.96 px, padded 28 and 40,
+   with a hairline above it, so the title band is 177 tall; card headings are 20 on 1.32 at -0.4 px. */
 
 .wg-d {
   --k: calc(min(100vw, 1920px) / 1440);
@@ -15,7 +18,7 @@
   --wg-tag: var(--neutral-900);
   --wg-sep: var(--neutral-400);
   --wg-card-pad: max(24px, calc(var(--k) * 40));
-  --wg-head-size: max(20px, calc(var(--k) * 24));
+  --wg-head-size: max(17px, calc(var(--k) * 20));
   --wg-tag-size: max(11px, calc(var(--k) * 12));
   --wg-sep-size: max(14px, calc(var(--k) * 16));
   padding-block: max(72px, calc(var(--k) * 112)) max(72px, calc(var(--k) * 104));
@@ -30,10 +33,11 @@
 
 .wg-d .wg { max-width: none; }
 
-/* Title: Satoshi Medium 199 at 1440, line height 0.98, tracking -0.04em, padded 32 and 40 */
+/* Title: Satoshi Medium 165.83 at 1440, line height 0.98, tracking -0.96 px, padded 28 and 40, hairline above */
 .wg-d .wg__title {
-  display: block; padding: max(24px, calc(var(--k) * 32)) max(16px, calc(var(--k) * 40));
-  font: 500 max(64px, calc(var(--k) * 199))/0.98 var(--font); letter-spacing: -0.04em;
+  display: block; padding: max(20px, calc(var(--k) * 28)) max(16px, calc(var(--k) * 40));
+  border-top: 1px solid var(--wg-rule);
+  font: 500 max(56px, calc(var(--k) * 165.832))/0.98 var(--font); letter-spacing: -0.0058em;
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
 
@@ -54,10 +58,10 @@
   grid-template-rows: auto auto 1fr auto;
   padding: var(--wg-card-pad);
 }
-.wg-d .wg-card__head { align-items: flex-start; min-height: 0; }
+.wg-d .wg-card__head { align-items: flex-start; min-height: 0; height: max(16px, calc(var(--k) * 18)); }
 .wg-d .wg-card__name,
 .wg-d .wg-card__kind {
-  font: 500 var(--wg-head-size)/1.16 var(--font); letter-spacing: -0.04em;
+  font: 500 var(--wg-head-size)/1.32 var(--font); letter-spacing: -0.02em;
   text-transform: none; max-width: none; margin: 0;
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
@@ -94,7 +98,7 @@
 
 /* Phone, under 768: one card per row in the frame's proportion, with the frame's own type sizes */
 @media (max-width: 767.98px) {
-  .wg-d { --wg-card-pad: 24px; --wg-head-size: 24px; --wg-tag-size: 12px; --wg-sep-size: 16px; }
+  .wg-d { --wg-card-pad: 24px; --wg-head-size: 20px; --wg-tag-size: 12px; --wg-sep-size: 16px; }
   .wg-d .wg__grid { grid-template-columns: 1fr; border-right: 0; }
   .wg-d .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
 }

@@ -70,3 +70,9 @@ and the wordmark grew to most of the screen's width (his call). A screen picture
 Hover per device (his ask, 12 Dec): the Laptop and Phone tabs each have a Hover group (Zoom on hover, Turn sideways,
 Turn up and down, Speed in, Speed back). Shared keeps the hover mode and what happens when the pointer leaves. His
 saved values from the old shared hover carry into both devices once.
+
+## 12 Dec: the updated "new work section" frame
+
+He updated the frame on the CS page (node 6640:27637). The grid follows it: the title reads "WRK" (screen readers still hear "Work") at 165.83 with tracking -0.96 px, padded 28 and 40, with a hairline above it, so the title band is 177 tall; the card headings are 20 on 1.32 at -0.4 px; cards, square and tags are unchanged. Two things in the frame were left as they are on the other cards, because they look like slips: the first card's second line uses neutral 050 where the other two use neutral 100, and "iOS app" is Regular where every other tag is Medium.
+
+His square offset ("Square up or down") is now in frame pixels scaled with the window, like every other size, instead of fixed pixels: at 768 to 820 wide the fixed 23 px pushed the square into the second heading line.

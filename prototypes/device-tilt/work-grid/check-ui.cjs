@@ -228,9 +228,12 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
     if (mode === 'spacing') {
       // in the real tuner: move the square, centre the devices in it, and read the live gaps line (own heights at 0)
       const p = await open(1440, 900);
-      await p.evaluate(() => { window.__tuner.set('lapY', 0); window.__tuner.set('phoneY', 0); });
+      // start from the frame's own square (his tuned size and offset are 1.16 and 23)
+      await p.evaluate(() => { for (const [k, v] of [['lapY', 0], ['phoneY', 0], ['sqSize', 1], ['sqY', 0]]) window.__tuner.set(k, v); });
       await p.waitForTimeout(3000);
       const fr = () => p.frame({ url: /grid\.html/ });
+      // the offset is in frame pixels, scaled with the page like every other size (one frame pixel is --k)
+      const kf = await fr().evaluate(() => Math.min(innerWidth, 1920) / 1440), mv = 40 * kf;
       const geo = () => fr().evaluate(() => window.__wg3d.devices.map((d) => {
         d.renderer.render(d.scene, d.camera);
         const gl = d.renderer.getContext(), W = gl.drawingBufferWidth, H = gl.drawingBufferHeight, px = new Uint8Array(W * H * 4);
@@ -245,9 +248,9 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       await p.waitForTimeout(800);
       const g1 = await geo();
       for (const [a, b] of g0.map((x, i) => [x, g1[i]])) {
-        ok(Math.abs(b.phTop - a.phTop - (40 - (b.side - a.side) / 2)) <= 2 || Math.abs((b.phTop + b.phBottom) / 2 - (a.phTop + a.phBottom) / 2 - 40) <= 2, `${a.kind}: square did not move down 40 (${a.phTop} to ${b.phTop})`);
+        ok(Math.abs(b.phTop - a.phTop - (mv - (b.side - a.side) / 2)) <= 2 || Math.abs((b.phTop + b.phBottom) / 2 - (a.phTop + a.phBottom) / 2 - mv) <= 2, `${a.kind}: square did not move down 40 frame px, ${mv.toFixed(1)} here (${a.phTop} to ${b.phTop})`);
         ok(Math.abs(b.side / a.side - 1.2) <= 0.02, `${a.kind}: square not 1.2 times (${a.side} to ${b.side})`);
-        ok(Math.abs(b.bottom - b.phBottom) <= 1.5, `${a.kind}: device left the square's bottom edge (${b.bottom.toFixed(1)} against ${b.phBottom})`);
+        ok(Math.abs(b.bottom - b.phBottom) <= 2, /* one drawn pixel of antialiasing plus the half pixel the square's rounded box can add */ `${a.kind}: device left the square's bottom edge (${b.bottom.toFixed(1)} against ${b.phBottom})`);
       }
       await p.evaluate(() => { window.__tuner.set('lapSize', 0.6); window.__tuner.set('phoneSize', 0.6); window.__tuner.set('sit', 50); });
       await p.waitForTimeout(800);
@@ -265,23 +268,26 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
       p.on('pageerror', (e) => errs.push(e.message));
       await p.goto(base + 'grid.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
+      // his tuned square (sqSize, sqY) moves it off the frame on purpose; measure the frame's own square
+      await p.evaluate(() => window.postMessage({ type: 'wg3d:set', values: { sqSize: 1, sqY: 0 } }, location.origin)); await p.waitForTimeout(300);
       const g = await p.evaluate(() => {
         const r = (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top + scrollY, w: b.width, h: b.height }; };
-        return { dark: document.querySelector('.wg-page').classList.contains('wg-dark'), title: r(document.querySelector('.wg__title')),
+        return { dark: document.querySelector('.wg-page').classList.contains('wg-dark'), title: r(document.querySelector('.wg__title')), word: document.querySelector('.wg__title').textContent,
           cards: [...document.querySelectorAll('.wg-card')].map((c) => ({ card: r(c), name: r(c.querySelector('.wg-card__name')), kind: r(c.querySelector('.wg-card__kind')), ph: r(c.querySelector('.wg-card__ph')), tags: r(c.querySelector('.wg-card__tags > span')), tagsBox: r(c.querySelector('.wg-card__tags')), text: c.querySelector('.wg-card__kind').textContent })) };
       });
       const near = (a, b, what) => ok(Math.abs(a - b) <= 2, `${what}: ${a.toFixed(1)} against Figma ${b}`);
       ok(g.dark, 'not opening in Dark');
-      near(g.title.y, 111.5, 'title top'); near(g.title.h, 208, 'title band height');
-      const T = 111.5 + 208, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
+      near(g.title.y, 111.5, 'title top'); near(g.title.h, 177, 'title band height');
+      const T = 111.5 + 177, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
       g.cards.forEach((c, i) => {
         near(c.card.x, 480 * i + (i ? 0 : 0), `card ${i + 1} left`); near(c.card.w, 480, `card ${i + 1} width`); near(c.card.h, 507, `card ${i + 1} height`);
         near(c.name.y, T + 41, `card ${i + 1} name top`); near(c.kind.y, T + 41 + 26, `card ${i + 1} second line top`);
-        near(c.ph.y, T + 41 + 134.86, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`);
+        near(c.ph.y, T + 41 + 133.36, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`);
         near(c.ph.x + c.ph.w / 2, 480 * i + 240, `card ${i + 1} square centre`);
         near(c.tags.y, T + 41 + 414, `card ${i + 1} tags top`); near(c.tagsBox.x + c.tagsBox.w / 2, 480 * i + 240, `card ${i + 1} tags centre`);
         ok(c.text === kinds[i], `card ${i + 1} second line "${c.text}"`);
       });
+      ok(g.word === 'WRK', `title reads "${g.word}"`);
       console.log(JSON.stringify({ title: g.title, card1: g.cards[0] }));
     }
     if (mode === 'responsive') {
@@ -319,7 +325,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       }
       ok(sizes[1920].head > sizes[1440].head && sizes[1440].head > sizes[1200].head, 'heading size does not follow the window');
       ok(sizes[1920].title > sizes[1440].title && sizes[1440].title > sizes[1200].title, 'title size does not follow the window');
-      ok(Math.abs(sizes[1440].head - 24) < 0.1 && Math.abs(sizes[1440].title - 199) < 0.5, 'not the Figma sizes at 1440');
+      ok(Math.abs(sizes[1440].head - 20) < 0.1 && Math.abs(sizes[1440].title - 165.832) < 0.5, 'not the Figma sizes at 1440');
       // the tuner's Fit view: the preview is the stage's own width, unscaled, and follows a panel resize
       const t = await open(1440, 900);
       await t.click('[data-view="0"]'); await t.waitForTimeout(400);
