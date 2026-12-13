@@ -1,0 +1,11 @@
+/* Version B (10 Dec, his ask): the case study name as the title, in capitals (Mondai framework CS, Mondai
+   design system CS, Haven CS); what the product is goes underneath; the overview at the bottom left is
+   capped at 30 percent of the card. Everything else is version A (../work-grid.css). */
+.wg-b .wg-card__name { text-transform: uppercase; }
+.wg-b .wg-card__desc { max-width: 30%; min-height: calc(6 * 22px); }
+@media (max-width: 1199.98px) {
+  .wg-b .wg-card__desc { max-width: none; min-height: calc(4 * 22px); }
+}
+@media (max-width: 767.98px) {
+  .wg-b .wg-card__desc { max-width: none; min-height: 0; }
+}
