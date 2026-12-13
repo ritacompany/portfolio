@@ -39,6 +39,7 @@ Only he changes any of this.
 - "I'm the guy that keeps that all together": "It stays where it is." "it's a transition"
 - Last paragraph: "It should be about the same size as the other paragraphs. No longer"
 - On things that wait: "maybe what a team is leading you or directing you on", or "a decision through analysis that is prioritizing something else. So the idea is that you still need to know what's going on with all the different aspects."
+- What the last paragraph is about, 13 Dec: "this is just about system thinking, right? It's just about understanding how things connect, understanding things like zoomed out". His example: "maybe there's something that's going to be affected that most people haven't thought about" or "most people haven't established a relationship between two things but they didn't understand this other component and how that affects those".
 
 ### He reversed these
 
