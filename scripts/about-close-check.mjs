@@ -35,13 +35,8 @@ const rejectedHit = (s) => REJECTED.find((p) => s.toLowerCase().includes(p));
 const check = process.argv[2];
 if (check === 'fixed') {
   if (FIXED !== PASTED_FIXED) fail('FIXED line differs from his pasted text');
-  // B is labelled in the doc as the one that shortens his first sentence; it must still keep his guy line verbatim.
-  const KEEPS_BOTH = ['A', 'C'];
-  for (const o of options) {
-    if (KEEPS_BOTH.includes(o.id) && !o.text.startsWith(PASTED_FIXED + ' ')) fail(`option ${o.id} does not open with his two sentences`);
-    if (!o.text.includes(line('GUY'))) fail(`option ${o.id} lacks his guy line`);
-  }
-  if (!line('B').startsWith('However, design work moves fast')) fail('option B no longer opens from his first sentence');
+  // Round three: the lead in is his to drop. Every option must keep his guy line; "it" replaces "that" once the sentence "that" pointed to is gone.
+  for (const o of options) if (!o.text.includes(line('GUY'))) fail(`option ${o.id} lacks his guy line`);
   console.log('FIXED OK');
 } else if (check === 'length') {
   const limit = Math.max(words(P1), words(P2));

@@ -10,7 +10,7 @@ P2: My approach stresses the importance of understanding that cause and an effec
 
 FIXED: However, design work moves fast and not every problem is solved before the next one appears. I'm the guy that keeps that all together.
 
-GUY: I'm the guy that keeps that all together.
+GUY: I'm the guy that keeps it all together.
 
 ## What the paragraph is about, in his words
 
@@ -26,37 +26,37 @@ Pattern recognition is the seeing-how-things-connect half. Quietly moving the ne
 
 ## Options
 
-A: However, design work moves fast and not every problem is solved before the next one appears. I'm the guy that keeps that all together. I see the pattern, and the small thing quietly moving the needle.
+Round three. He said the lead in is not what he came for, so it no longer takes two thirds of the 36 words. A and C drop his "design work moves fast" sentence and say "it" for "that", since "that" pointed back to it. B keeps a short lead in.
 
-B: However, design work moves fast and problems overlap. I'm the guy that keeps that all together. I see the pattern, and the piece nobody has noticed quietly moving the needle.
+A: I'm the guy that keeps it all together. I see the pattern in how the pieces connect, including the one nobody has thought about, and which piece is quietly moving the needle.
 
-C: However, design work moves fast and not every problem is solved before the next one appears. I'm the guy that keeps that all together. The needle usually moves somewhere quiet, and the pattern shows me where.
+B: Design work moves fast. I'm the guy that keeps it all together. When something changes, I see the pattern it fits and the quiet piece moving the needle.
 
-B shortens his first sentence to make room. A and C keep both of his sentences word for word.
+C: I'm the guy that keeps it all together. Most people connect the two things in front of them. I look for the pattern and the third piece quietly moving the needle.
 
 ## Which idea each option carries
 
 | His idea | A | B | C |
 | --- | --- | --- | --- |
-| Pattern recognition | yes, "I see the pattern" | yes, "I see the pattern" | yes, "the pattern shows me where" |
-| Quietly moving the needle | yes, "quietly moving the needle" | yes, "quietly moving the needle" | yes, "The needle usually moves somewhere quiet" |
-| The piece most people have not connected | implied by "the small thing" | yes, "the piece nobody has noticed" | implied by "somewhere quiet" |
-| Design work moves fast and problems pile up | yes, his sentence | yes, shortened to "problems overlap" | yes, his sentence |
+| Pattern recognition | yes, "I see the pattern in how the pieces connect" | yes, "I see the pattern it fits" | yes, "I look for the pattern" |
+| Quietly moving the needle | yes, "quietly moving the needle" | yes, "the quiet piece moving the needle" | yes, "quietly moving the needle" |
+| The piece most people have not connected | yes, "the one nobody has thought about" | implied by "the quiet piece" | yes, "Most people connect the two things in front of them" and "the third piece" |
+| Design work moves fast | no | yes, "Design work moves fast" | no |
 
 ## Humanizer pass
 
-Draft A: I recognize patterns fast, and I can usually spot the small thing quietly moving the needle.
-Audit: "recognize patterns" reads like a skills list; "can usually" hedges twice; 16 words where 12 fit.
-Final A: as in Options, 12 words added.
+Draft A: I'm the guy that keeps it all together. I spot the pattern between things, find the piece nobody has thought about yet and see what's quietly moving the needle.
+Audit: three verbs in a row is the rule of three tell; "between things" is vague.
+Final A: as in Options.
 
-Draft B: However, design work moves fast and problems overlap. I'm the guy that keeps that all together. I see the patterns between them, including the piece nobody has noticed, and what it's quietly doing to the needle.
-Audit: "doing to the needle" breaks the phrase he uses; three clauses stacked in one sentence.
+Draft B: Design work moves fast. I'm the guy that keeps it all together. When something changes, I see the pattern it fits and the quiet piece actually moving the needle.
+Audit: "actually" is filler.
 Final B: as in Options.
 
-Draft C: What moves the needle is usually something quiet, and the pattern tells me where to look.
-Audit: 16 words where 12 fit; "What moves the needle is" is a wind up before the point.
-Final C: as in Options, 12 words added. It leans toward a saying; it earns that only because "quiet" answers "quietly stop mattering" in paragraph two.
+Draft C: I'm the guy that keeps it all together. Most people see the two things in front of them and how they connect. I look for the pattern, and the third piece that's quietly moving the needle.
+Audit: the second sentence runs long; "that's" is a wind up.
+Final C: as in Options. It contrasts with other people without negating anything, so it is not the reversal sentence he rejected.
 
-Final audit, all three: nothing reads as generated. A is the plainest; C is the most memorable and the most at risk of sounding clever.
+Final audit, all three: nothing reads as generated. C is closest to his own example and has the line a reader keeps, "the third piece". A is the fullest and the least memorable.
 
 Facts check: no option adds a fact about him. Pattern recognition and quietly moving the needle are his own superpower lines, already on the site build.
