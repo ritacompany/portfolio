@@ -103,9 +103,10 @@ system. Material belonging to another case study gets noted and left alone, neve
 
 ## Finding his Figma
 
-Designs move between his two accounts, so no list of Figma locations is kept (his call, 27 Nov, closing PR #27).
-Every task names the Figma link it works from. If a session cannot open it, it says which file and frame it
-tried and asks him for the current link, and does not report Figma as blocked before trying the link it was given.
+On each Figma account he keeps his current design in one home file and moves it there every time (his words,
+12 Dec). `.claude/figma-home.json` maps the handle the Figma connector is signed in as to that file, and
+`.claude/hooks/figma-home.mjs` has every session call whoami first and sends it to its own account's home. A design
+he names without a link is in that file: look there before asking him. Edit only your own account's row.
 
 ## Who approves
 

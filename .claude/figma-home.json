@@ -1,0 +1,22 @@
+{
+  "_what": "Where Chadwick works in Figma, keyed by the handle the Figma connector is signed in as (the Figma whoami tool returns it). Each account has one home file he moves his current design into. A session opens its own account's home for any design he names without a link. Read by .claude/hooks/figma-home.mjs.",
+  "_editing": "Change only the row for the account your connector is signed in as. Never change another account's row from your session: that is what kept flipping sessions between the two files from 3 Nov to 12 Dec.",
+  "accounts": {
+    "Rita Dev": {
+      "file": "5RO0m4bYYrTvbiaOgaU3tI",
+      "fileName": "Desktop 1 (MVP)",
+      "names": ["desktop 1", "mvp file"],
+      "page": "5658:1061",
+      "pageName": "CS",
+      "said": "12 Dec: from this account he always moves the design to the exact same spot, Desktop 1 (MVP), CS page."
+    }
+  },
+  "anyOtherAccount": {
+    "file": "IarvWaqjIwrZ2afQmMxKm6",
+    "fileName": "Portfolio Design",
+    "names": ["portfolio design"],
+    "page": null,
+    "pageName": "VC",
+    "said": "12 Dec: on his other account Portfolio Design is the main workspace."
+  }
+}
