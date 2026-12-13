@@ -35,7 +35,13 @@ const rejectedHit = (s) => REJECTED.find((p) => s.toLowerCase().includes(p));
 const check = process.argv[2];
 if (check === 'fixed') {
   if (FIXED !== PASTED_FIXED) fail('FIXED line differs from his pasted text');
-  for (const o of options) if (!o.text.startsWith(PASTED_FIXED + ' ')) fail(`option ${o.id} does not open with his two sentences`);
+  // B is labelled in the doc as the one that shortens his first sentence; it must still keep his guy line verbatim.
+  const KEEPS_BOTH = ['A', 'C'];
+  for (const o of options) {
+    if (KEEPS_BOTH.includes(o.id) && !o.text.startsWith(PASTED_FIXED + ' ')) fail(`option ${o.id} does not open with his two sentences`);
+    if (!o.text.includes(line('GUY'))) fail(`option ${o.id} lacks his guy line`);
+  }
+  if (!line('B').startsWith('However, design work moves fast')) fail('option B no longer opens from his first sentence');
   console.log('FIXED OK');
 } else if (check === 'length') {
   const limit = Math.max(words(P1), words(P2));
@@ -56,13 +62,24 @@ if (check === 'fixed') {
   if (!rejectedHit('It shows the shape underneath it.')) fail('detector missed a planted rejected phrase');
   for (const o of options) { const hit = rejectedHit(o.text); if (hit) fail(`option ${o.id} uses rejected copy: ${hit}`); }
   console.log('REJECTED OK');
+} else if (check === 'superpowers') {
+  const hasPattern = (t) => /\bpattern/i.test(t);
+  const hasNeedle = (t) => /\bneedle\b/i.test(t) && /\bquiet/i.test(t);
+  // Control: round one's option A carried neither superpower, so both detectors must reject it.
+  const roundOneA = 'I know how the pieces affect each other and see trouble coming.';
+  if (hasPattern(roundOneA) || hasNeedle(roundOneA)) fail('detector accepted a line with neither superpower');
+  for (const o of options) {
+    if (!hasPattern(o.text)) fail(`option ${o.id} drops pattern recognition`);
+    if (!hasNeedle(o.text)) fail(`option ${o.id} drops quietly moving the needle`);
+  }
+  console.log('SUPERPOWERS OK');
 } else if (check === 'rulings') {
   const skill = readFileSync(new URL('.claude/skills/about-page/SKILL.md', ROOT), 'utf8');
   const partOne = skill.split('## PART TWO')[0];
-  for (const quote of ['"It stays where it is."', 'No longer"', "the first two paragraphs are fine", 'you still need to know what\'s going on with all the different aspects']) {
+  for (const quote of ['"It stays where it is."', 'No longer"', "the first two paragraphs are fine", 'you still need to know what\'s going on with all the different aspects', 'cut the super hours power for the initial launch', 'the proclivity for pattern recognition']) {
     if (!partOne.includes(quote)) fail(`part one lacks: ${quote}`);
   }
   console.log('RULINGS OK');
 } else {
-  fail('usage: about-close-check.mjs fixed|length|punctuation|rejected|rulings');
+  fail('usage: about-close-check.mjs fixed|length|punctuation|rejected|superpowers|rulings');
 }
