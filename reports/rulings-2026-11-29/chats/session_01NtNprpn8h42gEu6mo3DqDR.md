@@ -1,0 +1,13 @@
+# Portfolio: framework round 2 fixes, Rescheduling and Target and pace image
+Session: session_01NtNprpn8h42gEu6mo3DqDR · created 2026-11-21
+
+## Rulings and asks
+- 2026-11-21 19:07 UTC · images · "Yes, make both fixes (Recommended)" · [CARD] Question: "[site change] Framework page, two small fixes from your 21 Nov notes. (1) Target and pace: the tablet image is loaded from a path that only works when the site sits at the domain root ... Fix: make both paths relative ... (2) Rescheduling: ... rename the image file so every browser fetches the new one. Go ahead?"
+- 2026-11-21 19:31 UTC · framework · "Oh, I'm not drawing a towel. What do you mean? Show it. That's what it would look like on a tablet. It's overstepping. I don't know why I would do that." · Sent with a screenshot. Reaction to something Claude proposed; the exact target is not clear from the stream.
+- 2026-11-21 19:31 UTC · framework · "One thing I'm noticing is there needs to be some kind of max width because I want it, I don't want it to ever wrap so there's like two words underneath like a bottom row. And right now, 768, like it's doing that for the tablet. I'll show you over here as an example. I'm like specifically talking about this section kind of, but like anything like this, you know, I don't want it to like fill the whole frame, so I think it should start wrapping like kind of like at the end of the word between. Like that sh should be like the max width" · Tablet text widths: never leave a last line of two words; add a max width, with the Schedule view intro breaking after "between".
+- 2026-11-21 19:40 UTC · framework · "Yes, apply to tablet (Recommended)" · [CARD] Question: "[site change] Tablet text widths (768 to 1159), from your note. The Schedule view intro gets a max width so it breaks after "between" into two even lines. Every headline balances its lines, and body text stops ending on a last line of one or two words ... Start of week stays as it is because another session owns it. Desktop and phone don't change. Make it?" Other option was "Yes, Schedule view intro only".
+
+## Other things he said that matter
+- First message of the session is a brief from the lead chat (RELAYED). It paraphrases his notes: Rescheduling an Action Item "I'm seeing the issue here still, at least on desktop... it's not updating the tablet one either... we did some work on this within the schedule view section, so that's off."; he cannot see the image in the Target and pace section; list anything else in Schedule view that does not match his frames.
+
+Coverage: pages read 8, events read 132 (user-kind events returned across 8 pages of limit 100), reached the start: yes
