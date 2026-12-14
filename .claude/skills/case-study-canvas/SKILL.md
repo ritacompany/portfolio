@@ -1,0 +1,46 @@
+---
+name: case-study-canvas
+description: How every portfolio case study block is written on the canvas, for CS2, CS3, Haven and any case study after them. Load before drafting, placing or revising any case study block, hero or ending, before building or changing a case study canvas, and whenever he says pick up, carry on or start a block on a case study. Holds the method that worked on CS2 (a master page that fills in, one block at a time, points first, versions A, B and C beside the block) and his block anatomy.
+---
+
+# Case study blocks on the canvas
+
+The one home for how a case study gets written. It is the CS2 loop of 26 Oct to 9 Nov, the method he called the best he has worked with, made general. A case study's own WORKING_LOOP and HANDOFF say where that case study stands and add its specifics (its canvas link, its Figma frame); where they disagree with this file on method, this file wins. `.claude/hooks/case-study-canvas-guard.mjs` refuses a canvas publish that breaks the mechanical parts.
+
+## The canvas
+
+- A Claude Design canvas (the Design artifact type), one per case study, one link for its whole life. Never a plain page.
+- **Master**: one artboard titled `Master`, 1440 wide, the case study page in reading order. It holds only blocks he approved, so it fills in as the work goes. His Figma portfolio frame, where one exists, is the source the master is drawn from.
+- **The block in work**: its versions sit to the left of the master at the height of the block's place on the page, titled `<Block> · A`, `<Block> · B`, `<Block> · C`. One block at a time: never versions of two blocks on the canvas together, never a skeleton of every block.
+- Approved: the chosen version moves into the master and the versions come off the canvas.
+
+## One block at a time
+
+1. **He names the block and says what it needs.** Draft nothing he did not ask for. Start from the top of the page unless he names another.
+2. **Read first**: his notes on the canvas, the master text above the block (the block must read as the next sentence after it), the case study's handoff and context file, and his own words on the topic. Look up product facts in the Mondai repo; never from memory.
+3. **Points**: list what the block must say, A, B, C, each a decision: what was decided, what else was weighed and why it won, with its source. Save them in `reference/<case study>/versions/<block>.md` before any version is drafted.
+4. **Versions A, B and C.** Every version carries every point. They differ in structure, layout, order and emphasis, never by dropping points. Each version's label has a Covers line naming its points. Count the images the points need (an interaction that is talked about gets shown) and pick a layout from his pool with that many image frames; no two versions in a round share a layout.
+5. **Checks before he sees it**, in this order: humanizer run as the skill on every line; the copy guards (they run on publish); the reader check, three Sonnet runs on all versions together (`reference/cs2/reader-check/README.md`). Say which ran.
+6. **Show him**: the chat message names the block, what to look at first and the link. One question at most.
+7. **His comments**: he talks through each version. Read his notes back as a numbered list before changing anything. The next round changes only what he talked about; versions he drops are deleted. Narrowing is the method working.
+8. **Save every round**: the full text of every version into the versions file, then commit and push, so the other account can run the next round from GitHub.
+
+## Block anatomy
+
+Taken from his built pages (`site/mondai/framework/index.html`, `site/haven/index.html`, tokens in `site/css/tokens.css`). Satoshi throughout, black page, text at 40px margins, only images touch the frame edge.
+
+- **Hero**: the title in display 212 (`<Name> CS`, as he names it); Role, Affiliate and Focus as label 12 in neutral 525 over body 16 values; a rule under them; the mark; a heading 24 statement on the left (about 440 wide); body 16 paragraphs on the right (about 473 wide), the second in neutral 525.
+- **Eyebrow**: the block's topic in plain words, heading 20 (500, 20/26), grey (neutral 525 or 500), sentence case. Never capitals, never the headline's words.
+- **Headline**: heading 40 (500, 40/46), neutral 050, 720 to 840 wide. It runs three lines at its width and never more, so its message is sized to that. It introduces the screen or the problem in plain words; no solution in a problem headline; never signposts the transition.
+- **Body**: body 16 (400, 16/22), neutral 300. His reasoning first, from the record; research only where it backs a decision he made. Short, beside the image it explains, broken up rather than one long column. I for his decisions, we only for team facts.
+- **Sub points**: a label 14 in capitals with a number (`01. Progress`), a heading 20 title, body 16 under it.
+- **Sources**: one line at the bottom of the block, never cited inline.
+- **Image slot**: a dashed grey frame with a note inside saying what the image is. He makes the images.
+
+## Copy
+
+No quotes from anyone, no colleague names, no dashes, no Oxford commas, no process story (who asked whom, asking an AI). Plain spoken, for a stranger who has never seen the product. Every claim traces to `reference/`; mark what is asserted.
+
+## What this replaces
+
+The general method in `reference/cs2/WORKING_LOOP.md` (roles, before drafting, what a block needs, where versions go, checks) and the "How a round is shown" section of `reference/design-system-cs/WORKING_LOOP.md`. Those files now keep only their case study's specifics.

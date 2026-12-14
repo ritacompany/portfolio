@@ -1,0 +1,96 @@
+#!/usr/bin/env node
+// PreToolUse guard for case study canvases (his ask, 1 Dec: "do it properly with the proper harness and checks so we
+// have this problem not happening again"). A publish to a Claude Design canvas whose title names a case study is
+// refused (exit 2, reasons on stderr) unless:
+//   1. the case-study-canvas skill was loaded (or its SKILL.md read in full) in this session since it started or last compacted;
+//   2. the canvas holds only the Master artboard and the versions of one block ("<Block> · A" to "· C");
+//   3. every artboard sent keeps his block anatomy: no capitals except numbered sub point labels ("01. Progress"),
+//      headlines (40px) at three lines or fewer at their width;
+//   4. its copy passes reference/cs2/check-copy.mjs (dashes, Oxford commas, quotes, AI vocabulary, colleague names).
+// Headline lines are estimated at 0.42em a character, calibrated on his built framework headlines (121 characters at 719px
+// and 135 at 842px are three lines each). The method itself lives in .claude/skills/case-study-canvas/SKILL.md. Tests: .claude/hooks/tests/case-study-canvas-guard-cases.mjs
+import { spawnSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+
+let p; try { p = JSON.parse(fs.readFileSync(0, 'utf8')); } catch { process.exit(0); }
+const input = p.tool_input || {};
+if (p.tool_name !== 'Artifact' || input.asset || (input.action && input.action !== 'publish') || input.type_url) process.exit(0);
+const root = input.root;
+const sent = [];
+if (input.file_path) sent.push(input.file_path);
+if (input.files && typeof input.files === 'object' && !Array.isArray(input.files)) {
+  for (const [k, v] of Object.entries(input.files)) {
+    if (v === null) continue;
+    const src = typeof v === 'string' ? v : v && v.from;
+    if (src) sent.push(path.isAbsolute(src) ? src : path.join(root || '', src));
+    else if (root) sent.push(path.join(root, k));
+  }
+}
+const indexPath = [root && path.join(root, 'project', 'canvas.json'), ...sent.filter(f => /canvas\.json$/.test(f))].find(f => f && fs.existsSync(f));
+if (!indexPath) process.exit(0);
+let index; try { index = JSON.parse(fs.readFileSync(indexPath, 'utf8')); } catch { process.exit(0); }
+if (!/\bcs\s?\d|case stud/i.test(index.title || '')) process.exit(0);
+
+const problems = [];
+
+// 1. The skill was loaded this session
+const tp = p.transcript_path;
+if (tp && fs.existsSync(tp)) {
+  const rows = fs.readFileSync(tp, 'utf8').trim().split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean);
+  let since = 0;
+  for (let i = rows.length - 1; i >= 0; i--) { const e = rows[i]; if ((e.type === 'system' && e.subtype === 'compact_boundary') || e.isCompactSummary) { since = i; break; } }
+  const loaded = rows.slice(since).some(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.type === 'tool_use' && ((x.name === 'Skill' && /(^|:)case-study-canvas$/.test((x.input && x.input.skill) || '')) || (x.name === 'Read' && /case-study-canvas\/SKILL\.md$/.test((x.input && x.input.file_path) || '')))));
+  if (!loaded) problems.push('The case-study-canvas skill is not loaded in this session. Load it (Skill case-study-canvas) and follow it before publishing to a case study canvas.');
+}
+
+// 2. Master plus the versions of one block
+const boards = Object.entries(index.boards || {});
+const blocks = new Set(), stray = [];
+let master = false;
+for (const [file, b] of boards) {
+  const t = ((b && b.title) || '').trim();
+  if (/^master$/i.test(t)) { master = true; continue; }
+  const m = t.match(/^(.+?)\s+·\s+[ABC]$/);
+  if (m) blocks.add(m[1].toLowerCase()); else stray.push(t || file);
+}
+if (!master) problems.push('No artboard titled Master. The master is the case study page that fills in as blocks are approved.');
+if (stray.length) problems.push(`Artboards that are neither the Master nor a version: ${stray.join(', ')}. Approved blocks go into the Master; only the block in work has versions, titled "<Block> · A" to "· C".`);
+if (blocks.size > 1) problems.push(`Versions of ${blocks.size} blocks are on the canvas (${[...blocks].join(', ')}). Work one block at a time.`);
+
+// 3 and 4. Anatomy and copy on every artboard sent
+const pieces = [];
+const unesc = s => s.replace(/<[^>]+>/g, ' ').replace(/&#x27;|&#39;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/\s+/g, ' ').trim();
+for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
+  const name = path.basename(f);
+  const html = fs.readFileSync(f, 'utf8').replace(/<(script|helmet)[\s\S]*?<\/\1>/gi, '');
+  for (const m of html.matchAll(/<(p|h[1-6]|span|li|div)\b([^>]*)>([^<]*(?:<(?!\/?(?:p|h[1-6]|div)\b)[^<]*)*)<\/\1>/gi)) {
+    const style = (m[2].match(/style="([^"]*)"/) || [])[1] || '';
+    const text = unesc(m[3]);
+    if (!text) continue;
+    if (/text-transform:\s*uppercase/i.test(style) && !/^\d{2}\.\s/.test(text)) problems.push(`${name}: "${text.slice(0, 50)}" is set in capitals. Eyebrows are the topic in sentence case; only numbered sub point labels ("01. Progress") are capitals.`);
+    const fs40 = /font-size:\s*40px/i.test(style);
+    if (fs40) {
+      const w = Number((style.match(/(?:^|;)\s*(?:max-)?width:\s*(\d+)px/) || [])[1]) || 800;
+      const lines = Math.ceil((text.length * 40 * 0.42) / w);
+      if (lines > 3) problems.push(`${name}: the headline "${text.slice(0, 50)}" runs about ${lines} lines at ${w}px. Three lines at most.`);
+    }
+    if (/^(p|h[1-6]|li)$/i.test(m[1])) pieces.push(text);
+  }
+}
+if (pieces.length) {
+  const projectDir = process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd();
+  const checker = path.join(projectDir, 'reference/cs2/check-copy.mjs');
+  if (fs.existsSync(checker)) {
+    const tmp = path.join(os.tmpdir(), `cs-canvas-${process.pid}.txt`);
+    fs.writeFileSync(tmp, pieces.filter(t => !/^Sources?:/.test(t)).join('\n') + '\n');
+    const r = spawnSync('node', [checker, tmp, '--fragments'], { encoding: 'utf8' });
+    fs.rmSync(tmp, { force: true });
+    if (r.status !== 0) problems.push('Copy check: ' + ((r.stdout || '') + (r.stderr || '')).trim().split('\n').slice(0, 8).join('; '));
+  }
+}
+
+if (!problems.length) process.exit(0);
+console.error('Case study canvas publish refused (.claude/skills/case-study-canvas/SKILL.md):\n- ' + problems.join('\n- '));
+process.exit(2);

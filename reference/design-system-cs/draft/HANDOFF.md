@@ -6,7 +6,26 @@ left off then?"). CS3 is now written by `reference/design-system-cs/WORKING_LOOP
 `claude/busy-hawking-pf14c4`, draft PR #47 into `claude/design-system-cs-draft` (not merged). Read this
 first. Nothing here quotes Mondai sources.
 
-## Where it stands (10 Dec, newest first; read this before anything older below)
+## Where it stands (14 Dec, newest first; read this before anything older below)
+
+- 14 Dec: **outline approved** (`asks/APPROVED.md` A4): `asks/wave4/OUTLINE.md` round 14, judge ready. He may change it
+  block by block as copy goes; each change is written into A4.
+- Next: copy, one block at a time on the Claude Design canvas, by the case-study-canvas skill (now on this branch at
+  `.claude/skills/case-study-canvas/SKILL.md`, with its guard hook `.claude/hooks/case-study-canvas-guard.mjs`).
+  Canvas: https://claude.ai/artifact/11rgFSRLntxeGJRgSxspHL. It still holds three old whole page structures beside a
+  title only Master; clear them so the Master is the empty black page on the right and only one block's versions
+  sit on its left.
+- Block order: page order, top to bottom, hero first and section 8 (what's still open) last. Why: the outline already
+  fixes what every section says, so the hero has its context; the skill writes each block as the next sentence after
+  the approved blocks above it; and the ending comes last, after everything it refers back to.
+- Hero: his Haven and framework hero anatomy (skill "Block anatomy", `synthesis/HIS-PATTERN.md` Haven item 1): the
+  title "Design System CS" in display; the meta row above the rule (Role, Affiliate, Focus); one statement on the left
+  in the way Haven's "Designed as a way for LGBTQIA+ youth to gain access to affirming environments" works; two
+  paragraphs on the right, then the page steps into the case. Outline section 1 holds what it says.
+- Figma: when he asks to edit a layout himself (for instance a flipped section), put the approved Master or that block
+  into his portfolio Figma file (`docs/PROJECT_CONTEXT.md`: Portfolio Design) for him to edit, then read his edits back before the next block.
+
+## Where it stood (10 Dec)
 
 - 8 Dec: on his yes in his status chat, the old lead was archived and a fresh lead started to rebuild the outline on the
   harness kit (`.claude/harness/`), instead of patching `asks/wave3/OUTLINE-CONNECTED.md` (version 3, which failed its
