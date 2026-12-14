@@ -1,6 +1,12 @@
 // Merge the sorted bookmarks, his notes, element tags, capture facts and site breakdowns into
 // inspiration/data.js, which the database page reads (window.INSPO).
 // Usage: node build-data.mjs [captureDir]
+// Text copied from a site (its title and description) keeps its words; only dash and Oxford comma
+// punctuation is changed so the library holds his copy rules everywhere it shows text.
+function tidyQuote(t) {
+  if (!t) return t;
+  return t.replace(/\s*[\u2014\u2013]\s*/g, ', ').replace(/\s+-\s+/g, ', ').replace(/\s*--\s*/g, ', ').replace(/,(\s+(?:and|or)\s)/g, '$1').replace(/,\s*,/g, ',').replace(/^,\s*|,\s*$/g, '').trim();
+}
 import { readFileSync, writeFileSync, existsSync, readdirSync } from 'node:fs';
 const root = new URL('../../', import.meta.url).pathname;
 const capDir = process.argv[2] || `${root}inspiration/data/capture`;
@@ -68,7 +74,7 @@ const items = cand.map((c) => {
   if (existsSync(fp)) {
     const f = JSON.parse(readFileSync(fp, 'utf8'));
     it.captured = !f.error; if (f.error) it.unreachable = /TUNNEL|NAME_NOT_RESOLVED|CONNECTION/.test(f.error) ? 'the address no longer answers' : /Timeout|timed out/i.test(f.error) ? 'it took too long to load' : 'it failed to load';
-    if (f.facts) { it.pageTitle = f.facts.title; it.description = f.facts.description; }
+    if (f.facts) { it.pageTitle = tidyQuote(f.facts.title); it.description = tidyQuote(f.facts.description); }
     // a page that answered with an error or a bot wall has no screen worth showing
     if ((f.status && f.status >= 400) || /you have been blocked|just a moment|attention required|access denied|page not found|security checkpoint|verify you are human|upstream request failed|proxy only accepts/i.test(`${f.facts?.title || ''} ${f.facts?.h1 || ''}`)) { it.captured = false; it.unreachable = it.unreachable || `the site answered with ${f.status >= 400 ? 'error ' + f.status : 'a bot check'}`; it.noShots = true; }
     if (f.facts && c.cls === 'site') it.facts = f.facts;
@@ -77,7 +83,7 @@ const items = cand.map((c) => {
   it.shots = it.noShots ? [] : ['top', 's1', 's2', 'end', 'm'].filter((s) => shotFiles.has(`${c.id}-${s}.webp`));
   if (it.noShots) { it.hovers = []; delete it.noShots; }
   const bp = `${root}inspiration/data/breakdowns/${c.id}.json`;
-  if (existsSync(bp)) { const b = JSON.parse(readFileSync(bp, 'utf8')); it.summary = b.summary; it.elements = b.elements || []; if (b.blocked) { it.blocked = b.blocked; it.shots = []; it.hovers = []; } }
+  if (existsSync(bp)) { const b = JSON.parse(readFileSync(bp, 'utf8')); it.summary = b.summary; it.elements = b.elements || []; if (b.blocked) { it.blocked = b.blocked; it.shots = []; it.hovers = []; it.unreachable = it.unreachable || 'the page loaded but showed nothing to pick apart'; } }
   if (c.cls === 'element') it.tags = tagsFor(c);
   if (c.cls === 'site') it.tags = [...new Set((it.elements || []).map((e) => e.type))];
   return it;

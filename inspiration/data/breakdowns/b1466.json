@@ -1,0 +1,61 @@
+{
+ "summary": "A black and white product page for hardware teams, with a full-screen video hero, a mono type nav and a ruled column grid.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Sticky mono nav with a filled call to action",
+   "what": "A sticky 80px bar holds the logo at the left, mono caps links (PLATFORM, CUSTOMERS, SECURITY, RESOURCES, COMPANY) in the middle, and 'SIGN IN' with a white 'TRY NOMINAL' button at the right. The bar is clear over the video, turns white after scrolling and the button turns dark grey with a light sheen. On a phone it reduces to the logo, an outlined button and a menu icon.",
+   "how": "Keep one filled button in the header and let the rest be thin mono links.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "hover",
+   "name": "Soft grey box behind the hovered link",
+   "what": "On hover the CUSTOMERS link gets a pale grey box behind it (the fill changes from clear to white at 7.5% opacity), with a small radius and no change of text colour.",
+   "how": "Highlight a nav link with a faint box on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Square mono buttons",
+   "what": "'TRY NOMINAL' is a square white button with black 11px mono caps and a 1px border, no rounding. The cookie 'REJECT' is plain text that dims on hover, and 'CONTINUE' is the white filled one. The page code sets colour, background and border transitions on all of them.",
+   "how": "Make every button a sharp rectangle in mono caps, with one filled and one plain.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "background",
+   "name": "Full-screen dark video behind the headline",
+   "what": "The first screen is a dimmed video of a person at a racing simulator, with the headline 'Build better machines, fast' (Muoto, 40px, white) and a short paragraph at the bottom left over it. On a phone a small pause button sits at the bottom right. The page loads video and Next.js.",
+   "how": "Open with a dark looping video, with a short headline at the bottom left.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Ruled column grid with small dots at the crossings",
+   "what": "After the hero the page sits in a 1200px box with thin grey vertical and horizontal rules, three columns wide, with a tiny dot where the rules cross. Small mono labels (CUSTOMERS, THE HARDWARE INTELLIGENCE PLATFORM) sit above 24 to 28px headings, and the paragraphs go in the right column.",
+   "how": "Draw the page grid itself as thin ruled lines with dots at the crossings.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "image",
+   "name": "Logo strip and a grayscale photo slider",
+   "what": "A strip of customer logos (Lockheed Martin, AV, Lux Aeterna, Antares and more) in small light grey tiles, some with a 'CASE STUDY' tab under them. Below it a row of tall grayscale photos, with the centre one wide and the side ones narrow. It probably scrolls sideways, but the capture shows only one position.",
+   "how": "Show customers as a strip of tiles and their work as a row of tall photos.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Dark footer with a large embossed wordmark",
+   "what": "A near black footer with five link columns in small mono (Platform, Solutions, Case studies, Resources, Company), a 'STATUS: HIRING' white tag next to Careers, and a huge logo and wordmark pressed into the background in a barely visible shade. A green dot with 'ALL SYSTEMS NOMINAL', a barcode and 'SINCE 2022' close the page.",
+   "how": "End with a large embossed wordmark and small system-style details.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

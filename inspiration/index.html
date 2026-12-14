@@ -23,6 +23,7 @@
 .tile[aria-current=true]{border-color:var(--line3);background:var(--raise)}
 .thumb{aspect-ratio:16/10;background:var(--stage);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
 .thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.thumb img.crop{object-fit:contain;object-position:center;padding:12px}
 .thumb .ph{font-size:var(--fs-s);color:var(--dim);padding:16px;text-align:center}
 .thumb .star{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:var(--r-pill);background:rgba(10,10,10,.72);font-size:var(--fs-s);color:var(--text)}
 .body{display:grid;gap:6px;padding:12px 14px 14px}
@@ -70,8 +71,8 @@
 @media (max-width:900px){
   .app .panel{position:fixed;inset:0;z-index:30;width:auto!important;border:0;display:none!important}
   .app .panel.open{display:flex!important}
-  .panel .pane{overflow:auto}
-  .sheet-close{display:inline-flex}
+  .app .panel .pane{overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+  .tabs .ib.sheet-close{display:inline-flex}
   .dfilter{display:none}
   .mfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
   .side .nav#views .row{min-height:40px}
@@ -202,7 +203,7 @@ function tile(r, i) {
   const from = s.view === 'elements' && it.cls === 'site' ? `<span>from ${esc(it.name)}</span>` : `<span>${esc(it.host)}</span>`;
   const ph = it.blocked || it.unreachable ? 'No preview: the site would not load for the capture' : esc(it.host);
   return `<button type="button" class="tile" data-key="${r.key}" aria-current="${s.sel === r.key}">
-    <div class="thumb">${src ? `<img src="${src}" alt="${esc(r.name)} on ${esc(it.host)}" loading="${i < 12 ? 'eager' : 'lazy'}" width="1440" height="900">` : `<span class="ph">${ph}</span>`}${s.stars[r.key] ? '<span class="star">Starred</span>' : ''}</div>
+    <div class="thumb">${src ? `<img src="${src}"${/-hov-/.test(src) ? ' class="crop"' : ''} alt="${esc(r.name)} on ${esc(it.host)}" loading="${i < 12 ? 'eager' : 'lazy'}" width="1440" height="900">` : `<span class="ph">${ph}</span>`}${s.stars[r.key] ? '<span class="star">Starred</span>' : ''}</div>
     <div class="body"><div class="kicker">${types}${from}</div><h3>${esc(r.name)}</h3>${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}${r.what ? `<p class="what">${esc(r.what)}</p>` : ''}</div></button>`;
 }
 function drawMain() {
@@ -217,7 +218,7 @@ function drawMain() {
   }
   const rows = current(), total = s.view === 'sites' ? sites.length : ROWS.length;
   const h = s.view === 'sites'
-    ? ['Websites picked apart', 'Every site you saved for its look or feel, with its navigation, buttons, hovers, type, layout and framing broken out. Pick one to see the screens and the breakdown.']
+    ? ['Websites picked apart', 'Every site you saved for how it looks or feels, taken apart into navigation, buttons, hovers, type, layout and framing. Pick one to see its screens and breakdown.']
     : ['Elements', 'Every detail in one list: the pieces taken out of the sites you saved and the single components you bookmarked. Narrow it by element type.'];
   m.innerHTML = `<div class="head"><h1>${s.type !== 'all' ? esc(TYPE[s.type]) : h[0]}</h1><p>${h[1]}</p></div>` + (rows.length ? `<div class="grid">${rows.map(tile).join('')}</div>` : empty());
   $('#tally').textContent = `${rows.length} of ${total}`;
@@ -242,7 +243,7 @@ function drawDetail() {
   if ((it.hovers || []).length) {
     h += `<div class="d-sec"><span class="label">Hover tests, before and after</span>` + it.hovers.map((v) => `<div style="margin-bottom:12px"><p style="font-size:13px;margin-bottom:6px">${HOVER[v.kind]}${v.label ? `: ${esc(v.label)}` : ''}</p>
       <div class="pair"><figure><img src="${img(it.id, 'hov-' + v.kind + '-a')}" alt="${HOVER[v.kind]} at rest"><figcaption>At rest</figcaption></figure><figure><img src="${img(it.id, 'hov-' + v.kind + '-b')}" alt="${HOVER[v.kind]} on hover"><figcaption>On hover</figcaption></figure></div>
-      ${v.changes.length ? `<div class="changes">${esc(v.changes.join('\n'))}</div>` : '<p class="hint" style="margin-top:6px">No style change read from the element itself; any change is drawn by script or canvas.</p>'}</div>`).join('') + `</div>`;
+      ${v.changes.length ? `<div class="changes">${esc(v.changes.join('\n'))}</div>` : '<p class="hint" style="margin-top:6px">Its own styles did not change on hover, so any effect is probably drawn by a script or a canvas.</p>'}</div>`).join('') + `</div>`;
   }
   if (it.cls === 'site' && (it.elements || []).length) {
     h += `<div class="d-sec"><span class="label">Picked apart</span>` + it.elements.map((e) => `<div class="el"><span class="kicker"><span class="chip">${esc(TYPE[e.type])}</span><span>seen in ${esc(e.seen)}</span></span><h4>${esc(e.name)}</h4><p>${esc(e.what)}</p><p><b>Use it: </b>${esc(e.how)}</p></div>`).join('') + `</div>`;

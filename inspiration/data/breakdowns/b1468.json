@@ -1,0 +1,53 @@
+{
+ "summary": "A light personal portfolio with a pastel and 3D-object look, a cartoon avatar, round-cornered sections and a pink contact end.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Project card fades to white",
+   "what": "The hover capture shows the 'The One Stop Shop' card (with a box illustration) change from light grey to near white while the box, title and tags stay where they are. The page check records only a tiny tilt on a child element (about 0.03 degrees), so the live hover may include a movement that needs a look in the browser.",
+   "how": "Lighten the card fill on hover and keep the content still.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Two outlined pills around an avatar",
+   "what": "The top of the page has no header bar. Two white pills with a black outline and a soft shadow (WORK and MEET ME) sit either side of a small cartoon head at the top centre. A round yellow up arrow stays fixed at the bottom right, and on a phone a menu icon appears in the top right corner.",
+   "how": "Put short pill links on either side of his avatar instead of a header.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Wide heavy headline with a green last word",
+   "what": "The h1 reads 'Hi I am Dean, I design experience.' in Clash Display, 70px, bold, dark grey, centred on two lines, and the last word is in a muted green. On the phone the last word reads 'motion', so it probably cycles through words. Section headings further down switch to Albert Sans at 36px, centred.",
+   "how": "Set the opening line big and bold, with one coloured word that changes.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "background",
+   "name": "Soft 3D objects floating around the text",
+   "what": "The first screen carries grainy 3D shapes (a grey green CTRL key, a coral squiggle, glass blobs and a yellow gem) cut off at the edges of the screen, with the empty centre below the headline. The page loads Spline 3D, Lenis and Framer, which probably draw and move them.",
+   "how": "Scatter matte 3D objects around the edges, cropped by the screen.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Rounded sections that slide over each other",
+   "what": "The philosophy section is a beige panel with large rounded top and bottom corners (about 40 to 50px) over the white page, with a laptop picture and handwritten captions ('Actual my desktop', 'Tools'). The selected work cards below are pale grey rounded boxes with 46px corners, a 3D product picture and outlined tag pills.",
+   "how": "Use big rounded panels in different pastel fills to split the page.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Pink thank you panel with tilted social icons",
+   "what": "The end is a pink panel, with a different cartoon face at the left, a white 'Hey, thanks for stopping by.' heading, a short paragraph, a green 'BOOK A CALL' pill and four big white tilted icons (LinkedIn, YouTube, Instagram, Threads) in a row.",
+   "how": "Finish on a bright block with one call button and large tilted social icons.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

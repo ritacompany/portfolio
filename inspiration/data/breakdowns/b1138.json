@@ -1,0 +1,61 @@
+{
+ "summary": "A warm cream case study in a serif and a plain sans, with a facts table, a boxed flow diagram and a pixel-edged red closing band.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Open to work tag, centred links, small right links",
+   "what": "The header is three groups on one line: a red star with 'OPEN TO WORK' in small caps at the left, Home, Projects (with a chevron and a black underline for the current page), About and Contact in the middle, and LinkedIn and a CV link with a download arrow at the right. On a phone it shrinks to the tag and a menu icon.",
+   "how": "Put an availability tag at the left of the header and keep the links quiet and thin.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Red underline on the availability tag",
+   "what": "On hover the 'OPEN TO WORK' tag gets a red underline under its text. The page check recorded no style change, so the live hover needs a look in the browser to see how fast the line appears.",
+   "how": "Give the availability tag a plain red underline on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Big serif title with a small sans intro",
+   "what": "The h1 is EB Garamond at 56px, centred on cream, 'A design system AI can build from'. Above it a centred line of labels (Agentic framework, Design systems, 2026) separated by dots, and below it a centred sans paragraph in Instrument Sans at 14px in grey. Section titles further down stay in the serif.",
+   "how": "Pair a large serif title with a small neutral sans for everything else.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Facts table with tag chips",
+   "what": "A tan box about 745px wide holds Role, For, What I did, Public kit and Featured in as small spaced caps labels over short values. 'What I did' is a row of white chips (Tokens, Components, Templates and so on), and links end in a small arrow. On a phone the box stacks into one column.",
+   "how": "Open the case study with one facts box: role, audience, what he did and where it was covered.",
+   "seen": "phone",
+   "shot": "m"
+  },
+  {
+   "type": "image",
+   "name": "Flow diagram drawn in thin outlines",
+   "what": "Below the facts box, a diagram of outlined boxes with small icons and grey placeholder lines is joined by thin black connector lines (Tokens, Components, Templates, Contracts and rules, AI builds, Checks, Triage). A progress rule with a '5 / 5' step counter sits under it. The diagram is probably tied to scroll, though the capture only shows its end state.",
+   "how": "Draw his framework as plain outlined boxes joined by thin lines, with a step counter under it.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Sticky contents list beside a reading column",
+   "what": "The text sits in two columns: a 'Contents' list at the left, numbered 01 to 11, with the current section in bold black and the others grey, and the article in a column at the right with a small number over each serif heading. The list stays in view while the text scrolls. Code samples sit in tan boxes with a monospace face.",
+   "how": "Give long case studies a sticky numbered contents list beside the text.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Red pixel-edged closing band",
+   "what": "After the next case link, the page turns to a full-width red band whose top edge is ragged with small square pixels, dotted with a faint grid and small white sparkles. A white four-point star, a serif line ('Products are now used by people and built by agents. I design for both.'), a short open-to-work paragraph, a 'More about me' link and a handwritten signature are centred inside it. The page also loads Three.js or WebGL, so the band is probably drawn live.",
+   "how": "Close with a bold red band that carries one line about what he does and where he is open to work.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

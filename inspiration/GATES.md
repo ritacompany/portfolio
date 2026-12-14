@@ -20,33 +20,33 @@ database, with each saved website picked apart into its elements and his own not
   EXPECT: ELEMENTS OK
   EVIDENCE: 215 elements tagged, ELEMENTS OK, 14 Dec.
 
-- [ ] G4: Every saved website was captured (screens plus hover tests) or is marked unreachable with the reason.
+- [x] G4: Every saved website was captured (screens plus hover tests) or is marked unreachable with the reason.
   CHECK: node scripts/inspiration/check-data.mjs capture
   EXPECT: CAPTURE OK
-  EVIDENCE: pending
+  EVIDENCE: 115 sites: 91 captured with screens and hover tests, 24 marked unreachable with the reason (dead address, error page, bot check or a page with nothing on it). CAPTURE OK, 14 Dec.
 
-- [ ] G5: Every captured website has a breakdown of at least four elements, each with a type, what it does, how to use it and where it was seen.
+- [x] G5: Every captured website has a breakdown of at least four elements, each with a type, what it does, how to use it and where it was seen.
   CHECK: node scripts/inspiration/check-data.mjs breakdowns
   EXPECT: BREAKDOWNS OK
-  EVIDENCE: pending
+  EVIDENCE: 91 breakdowns of 4 to 8 elements, 9 sites the page itself blocked. BREAKDOWNS OK, 14 Dec.
 
-- [ ] G6: No dash or Oxford comma in any visible copy of the data or the page.
+- [x] G6: No dash or Oxford comma in any visible copy of the data or the page.
   CHECK: node scripts/inspiration/check-data.mjs copy
   EXPECT: COPY OK
-  EVIDENCE: pending
+  EVIDENCE: 4210 strings clean, including site titles and descriptions. COPY OK, 14 Dec.
 
-- [ ] G7: The page passes his tool checker at five widths.
+- [x] G7: The page passes his tool checker at five widths.
   CHECK: node scripts/inspiration/run-toolcheck.mjs inspiration/index.html
   EXPECT: tool-check passed
-  EVIDENCE: pending
+  EVIDENCE: tool-check passed on the inlined page, 14 Dec.
 
-- [ ] G8: Every view, filter, search, detail panel and collapse works at desktop and phone width with no script errors.
+- [x] G8: Every view, filter, search, detail panel and collapse works at desktop and phone width with no script errors.
   CHECK: node scripts/inspiration/check-ui.mjs inspiration/index.html
   EXPECT: UI OK
-  EVIDENCE: pending
+  EVIDENCE: UI OK at 1440 and 390 after fixing the phone sheet scroll and its hidden close button, 14 Dec.
 
-- [ ] G9: Screenshots of the page at phone and desktop width reviewed by eye against his tool look.
-  EVIDENCE: pending
+- [x] G9: Screenshots of the page at phone and desktop width reviewed by eye against his tool look.
+  EVIDENCE: Reviewed elements grid and site detail at 1440, list and detail sheet at 390. Fixed hover crops filling tiles as zoomed text; they now sit whole in the tile. 14 Dec.
 
 - [ ] G10: The work is committed and pushed to claude/vibrant-darwin-s0l7ip.
   CHECK: node scripts/inspiration/check-pushed.mjs

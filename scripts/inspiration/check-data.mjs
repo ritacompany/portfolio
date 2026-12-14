@@ -38,11 +38,12 @@ if (what === 'notes') {
 } else if (what === 'copy') {
   // his verbatim notes are quotes and stay as he wrote them; everything written for the page is checked
   const texts = [];
-  for (const i of D.items) { texts.push([i.id, i.name], [i.id, i.summary]); for (const e of i.elements || []) texts.push([i.id, e.name], [i.id, e.what], [i.id, e.how], [i.id, e.seen]); }
+  for (const i of D.items) { texts.push([i.id, i.name], [i.id, i.summary], [i.id, i.description], [i.id, i.pageTitle]); for (const e of i.elements || []) texts.push([i.id, e.name], [i.id, e.what], [i.id, e.how], [i.id, e.seen]); }
   const html = readFileSync(`${root}inspiration/index.html`, 'utf8').replace(/<script[\s\S]*?<\/script>|<style[\s\S]*?<\/style>|<[^>]+>/g, ' ');
   const js = [...readFileSync(`${root}inspiration/index.html`, 'utf8').matchAll(/[`'](?:[^`'\\]|\\.)*[`']/g)].map((m) => m[0]).filter((s) => /[a-z]{3} [a-z]{3}/i.test(s));
   texts.push(['page', html], ...js.map((s) => ['page script', s]));
-  const dash = /[–—]| -- | - /, oxford = /, [a-z]+ ?[a-z]*, (and|or) /i;
+  const W = "(?!(?:and|or)\\b)[\\w'-]+";
+  const dash = /[–—]| -- | - /, oxford = new RegExp('\\b' + W + '(?: ' + W + ')?, ' + W + '(?: ' + W + ')?, (?:and|or) [\\w\'-]', 'i');
   const bad = texts.filter(([, t]) => t && (dash.test(t) || oxford.test(t)));
   // positive control: the same patterns must catch a planted dash and Oxford comma
   if (!dash.test('a — b') || !oxford.test('nav, type, and layout')) fail('copy check cannot fail');

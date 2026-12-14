@@ -44,7 +44,7 @@
   {
    "type": "type",
    "name": "Numbered section labels with light headings",
-   "what": "Each section opens with a small blue caps label ('02 - PROBLEM', letter spaced), then a 35px light heading, then 16px grey body with generous line height. Problems are listed as numbered rows with a small blue circle and bold title, with hairlines between.",
+   "what": "Each section opens with a small blue caps label ('02 PROBLEM', letter spaced), then a 35px light heading, then 16px grey body with generous line height. Problems are listed as numbered rows with a small blue circle and bold title, with hairlines between.",
    "how": "Number his case study sections with a small accent label, then a light heading, so the reader can place themselves.",
    "seen": "further down",
    "shot": "s2"

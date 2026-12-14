@@ -44,7 +44,7 @@
   {
    "type": "colour",
    "name": "Purple band above a cream page",
-   "what": "A full-width purple band (about 155px tall) sits right under the nav with a big white serif line, 'What's new', and a short underlined link. Below, the page is cream (rgb 249,247,244) and later sections change to beige, a muted dark panel with a peach surround and a lighter beige footer.",
+   "what": "A full-width purple band (about 155px tall) sits right under the nav with the big white serif line 'What's new' and a short underlined link. Below, the page is cream (rgb 249,247,244) and later sections change to beige, a muted dark panel with a peach surround and a lighter beige footer.",
    "how": "Use one saturated band for a single announcement, such as 'Available for work', over a neutral cream page.",
    "seen": "first screen",
    "shot": "top"
