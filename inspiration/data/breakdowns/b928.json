@@ -1,0 +1,53 @@
+{
+ "summary": "A loud mint and yellow page for parents where a fat display face, handwritten notes and pastel pills with hard offset shadows set a warm, jokey tone.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Fat display capitals with script notes",
+   "what": "His note is tone. The hero is a four line statement in BN Dime Display capitals at 120px, deep green on mint, centred, with a small handwritten meet maggie above and a handwritten You're welcome! further down. Copy talks like a friend (tupperware drawer, turn chaos into chuckles).",
+   "how": "Pair one fat display face with a small handwritten aside to give the copy a spoken voice.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Colour coded pills split to both sides",
+   "what": "The header has no bar. Pink FAQs and About pills sit at the left, a small logo mark in the centre, and mint Contact and cyan Add venue pills at the right, all in tiny bold capitals with dark outlines. On phone only the logo, the mark and a menu pill remain.",
+   "how": "Split the header into coloured pills either side of a centred mark and give each link its own colour.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Pill presses into its shadow",
+   "what": "The pills have a hard offset shadow of 3px down and left. On hover the offset shrinks to 2px, so the pill moves toward its shadow like a button being pressed. The cursor also turns into a small green arrow shape over the pills.",
+   "how": "Give buttons a hard offset shadow and shrink it on hover so they feel pressed.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Store badges with a tilted tag",
+   "what": "App Store and Google Play badges are white and yellow pills with a dark green outline and a hard shadow, and a small tilted REQUEST sticker overlaps the corner of the Google Play one.",
+   "how": "Add a small tilted sticker to the corner of a button to mark a state such as coming soon.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Big rounded colour blocks",
+   "what": "Yellow sections have very large rounded corners (about 60px) and the closing yellow shape is a huge half circle that rises from the bottom with a face made of two dots and a smile above the last headline.",
+   "how": "Cut the page into big rounded colour blocks, with one oversize shape to close it.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "image",
+   "name": "Photos inline inside the headline",
+   "what": "Small rounded photos sit inside the headline lines between the words, for example next to FIND and ACTIVITIES, at the same height as the capitals. Phone mockups tilt and overlap the section edge above.",
+   "how": "Put small rounded photos inside a headline between words to add people without a separate image block.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  }
+ ]
+}

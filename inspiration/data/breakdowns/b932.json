@@ -1,0 +1,53 @@
+{
+ "summary": "A soft sky gradient page with a serif headline, a frosted pill nav and a white Join beta pill that barely changes, which matches his note on minimal animation.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Button goes from grey white to white",
+   "what": "His note is minimal animation. On hover the Join beta pill moves from off white (rgb 247) to pure white and gains a soft shadow, with nothing else moving. The nav pill showed no change.",
+   "how": "Limit hover to a one step colour shift and a soft shadow on the main button.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "nav",
+   "name": "Logo left, three links right with a pill",
+   "what": "The 80px bar has the logo and name at the left and three links (Product, Blog, Contact) at the right in white. The active page, Product, sits in a faint blue pill. On phone only the logo and a menu icon show.",
+   "how": "Use a faint pill for the current page and keep the other links as plain text.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Serif headline over soft sans",
+   "what": "The hero is Perfectly Nineties, a light serif, at about 36px to 48px with tight spacing and centred in white, with small 16px Inter body lines under it. Further down the black serif headlines are left aligned in a narrow column.",
+   "how": "Use a light serif for headlines and a small neutral sans for support text.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "background",
+   "name": "Dawn sky gradient with a still scene",
+   "what": "The hero is a blue to lilac gradient with small star dots, and the product mock shows a pink dusk landscape with a small orange robot. The rest of the page is off white, and the footer ends with a coloured hill illustration.",
+   "how": "Give the hero one soft gradient and keep the rest plain, then end with one illustration.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Rounded device frame for the product",
+   "what": "The product view sits in a white rounded frame like a tablet with a thick pale border and the top cut off by the hero, with a soft blur at its edges.",
+   "how": "Put case study screens inside one rounded frame with a thick light border.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Narrow text column with an icon list",
+   "what": "The long text sits in a column about 600px wide. Under it is a two column list of coloured round icons with short labels, such as Send proposals and Receive payments. Cards in the next block lean slightly like pinned notes.",
+   "how": "Keep long copy to a 600px column and use small coloured icons for the feature list.",
+   "seen": "further down",
+   "shot": "s2"
+  }
+ ]
+}
