@@ -36,7 +36,7 @@
   {
    "type": "layout",
    "name": "Phone keeps the gate",
-   "what": "On phone the gate keeps the same boxed choice with the wordmark split above and below it.",
+   "what": "On phone the wordmark stays on one line and the boxed choice sits right under it.",
    "how": "Keep the gate as one box on mobile.",
    "seen": "phone",
    "shot": "m"

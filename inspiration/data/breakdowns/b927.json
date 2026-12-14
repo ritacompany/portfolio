@@ -1,0 +1,53 @@
+{
+ "summary": "A black enterprise page with a heavy condensed capital headline, a yellow pill with an arrow that turns white on hover and a live demo that steps through a task.",
+ "elements": [
+  {
+   "type": "scroll",
+   "name": "Live demo that steps through a task",
+   "what": "His note lists animations. Next to the headline a framed demo shows a request, then a row of steps (Request, Understand, Execute, Validate, Awaiting approval) with a PAUSE control and 1.5x playback. The top and end screenshots show different steps lit up, so it plays on its own.",
+   "how": "Show a case study process as a row of steps that lights up one by one, with a pause button.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Condensed capitals in two greys",
+   "what": "The headline BORN FROM THE AI ERA. NOT BOLTED ONTO IT. is set in SuisseIntl Condensed at 65px, bold, uppercase, with tight tracking and line height under 1. The first two lines are white and the last two grey. Body text is 19px medium in a lighter grey.",
+   "how": "Use one condensed capital headline and set the second half in grey for contrast.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Floating pill menu with a yellow button",
+   "what": "The fixed header has the logo at the left, a dark rounded capsule in the middle holding six links, and a yellow Schedule a Demo button at the right. On phone it shows a menu icon, the logo and the yellow button.",
+   "how": "Put the links inside a floating capsule and keep one bright button outside it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Yellow pill turns white with arrow nudge",
+   "what": "Calculate your savings is a yellow pill (rgb 255 241 0) with an arrow. On hover it turns white and the arrow moves 4px to the right. The page styles give a 0.15s transition.",
+   "how": "Use a bright pill whose arrow nudges forward and fill flips to white on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "frame",
+   "name": "Hairline tabs under the demo",
+   "what": "Below the demo three tabs (Implementation, Managed services, Custom agent) sit in mono capitals with the example count under each, split by hairlines, and the active one has a yellow line on top.",
+   "how": "Use mono capital tabs with a count under each and a coloured line on the active tab.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Light card on the dark page",
+   "what": "Further down a light grey card with a 3D pie chart object shows a condensed capital heading, small body text and a black More details button. The test recorded no hover change on it.",
+   "how": "Drop one light card into a dark page to mark a different kind of content.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  }
+ ]
+}
