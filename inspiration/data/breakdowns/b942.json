@@ -1,0 +1,61 @@
+{
+ "summary": "A technical white page with mono caps nav, orange pill buttons and dotted frames drawn like a grid sheet.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Mono caps nav with two pills",
+   "what": "A sticky white bar sets PLATFORM, SOLUTIONS and the rest in small mono caps, with LOG IN and CONTACT SALES as text and GET STARTED as a solid orange pill next to an outlined ASK AGENT pill.",
+   "how": "Use small mono caps for nav and let one orange pill stand out.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Outline pill that inverts on hover",
+   "what": "PREFERENCES is a pill with a 1px black border and mono caps at 13px. On hover it fills black and the text turns white, with no size change.",
+   "how": "Invert an outline pill on hover for secondary actions.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "button",
+   "name": "Orange and black buttons with dotted corners",
+   "what": "Start building (orange) and Watch demo (black) are wide rectangles with large text and small dotted squares at the corners, as if selected in a design tool.",
+   "how": "Mark the main buttons with dotted corner handles.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Grid sheet with dashed lines",
+   "what": "The hero sits on faint grid lines, with dashed boxes around the tagline, the code line and the logo row, so the whole first screen looks like a layout sheet.",
+   "how": "Use dashed boxes and faint grid lines to frame text blocks.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Three feature cells with pixel art",
+   "what": "'The AI Content Operating System' sits over three bordered cells, each with a pixel pattern at the top, a title with a small tick and two grey lines.",
+   "how": "Give each feature cell a small pixel pattern as its image.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Light sans with mono tags",
+   "what": "Titles are set in a light grotesk (Waldenburg) at large size and tags and links are in IBM Plex Mono caps at 13px, always in black.",
+   "how": "Pair a light display sans with a mono caps for every label.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "footer",
+   "name": "Black footer with a big logo",
+   "what": "The page ends on black with the logo and name in large white type, link lists above, local times for two cities and a green 'All systems operational' pill with a theme switch.",
+   "how": "Use a large logo on black with a status pill and local times.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

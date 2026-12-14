@@ -149,6 +149,8 @@ for (const it of D.items) {
   if (it.cls === 'site') (it.elements || []).forEach((e, n) => ROWS.push({ key: `${it.id}:${n}`, item: it, types: [e.type], name: e.name, what: e.what, how: e.how, seen: e.seen, shot: e.shot }));
   if (it.cls === 'element') ROWS.push({ key: it.id, item: it, types: it.tags, name: it.name, what: it.note ? '' : (it.description || ''), shot: 'top' });
 }
+// your noted saves first, then pieces taken from sites, then single components
+ROWS.sort((a, b) => (!!b.item.note - !!a.item.note) || ((a.item.cls === 'site') ? 0 : 1) - ((b.item.cls === 'site') ? 0 : 1));
 const rowByKey = Object.fromEntries(ROWS.map((r) => [r.key, r]));
 const sites = D.items.filter((i) => i.cls === 'site'), sources = D.items.filter((i) => i.cls === 'source');
 const projects = [...new Set(D.items.filter((i) => i.cls !== 'source').map((i) => i.project))].sort();
@@ -198,7 +200,7 @@ function tile(r, i) {
   const s = st.get(), it = r.item, src = thumbFor(r);
   const types = (r.types || []).slice(0, 3).map((t) => `<span class="chip">${esc(TYPE[t])}</span>`).join('');
   const from = s.view === 'elements' && it.cls === 'site' ? `<span>from ${esc(it.name)}</span>` : `<span>${esc(it.host)}</span>`;
-  const ph = it.unreachable ? 'This site no longer loads' : it.cls === 'site' ? 'Screens come with the capture run' : esc(it.host);
+  const ph = it.blocked || it.unreachable ? 'No preview: the site would not load for the capture' : esc(it.host);
   return `<button type="button" class="tile" data-key="${r.key}" aria-current="${s.sel === r.key}">
     <div class="thumb">${src ? `<img src="${src}" alt="${esc(r.name)} on ${esc(it.host)}" loading="${i < 12 ? 'eager' : 'lazy'}" width="1440" height="900">` : `<span class="ph">${ph}</span>`}${s.stars[r.key] ? '<span class="star">Starred</span>' : ''}</div>
     <div class="body"><div class="kicker">${types}${from}</div><h3>${esc(r.name)}</h3>${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}${r.what ? `<p class="what">${esc(r.what)}</p>` : ''}</div></button>`;
@@ -229,7 +231,7 @@ function drawDetail() {
   let h = `<h2 class="d-title">${esc(r.name)}</h2><a class="d-link" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.host)}</a>`;
   if (it.note) h += `<div class="d-sec"><span class="label">Your note when you saved it</span><p>${esc(it.note)}</p></div>`;
   if (it.cls === 'site' && r.key.includes(':')) h += `<div class="d-sec"><span class="label">Taken from</span><p>${esc(it.name)}. Its full breakdown is below.</p></div>`;
-  if (it.unreachable) h += `<div class="d-sec warn">This site no longer loads (${esc(it.unreachable)}), so there is nothing to pick apart.</div>`;
+  if (it.blocked || it.unreachable) h += `<div class="d-sec warn">The capture could not load this one (${esc(it.blocked || it.unreachable)}). Open it in your browser to see it.</div>`;
   const shots = it.shots || [];
   if (shots.length) {
     const want = s.shot[it.id] && shots.includes(s.shot[it.id]) ? s.shot[it.id] : (r.shot && shots.includes(r.shot) ? r.shot : shots[0]);

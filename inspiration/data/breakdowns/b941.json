@@ -1,0 +1,61 @@
+{
+ "summary": "A dark, calm product page with pill buttons, soft nav hovers and cards that name the idea in bold then continue in grey.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Bold start, grey continuation",
+   "what": "Statements like 'Build on a shared foundation. Structured context for your software factory.' set the first sentence in white and the second in grey, in Inter Variable at 590 weight. The hero 'Where your teams plan, build, and review software' is 44px.",
+   "how": "Write section lines as one white sentence then one grey sentence.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "nav",
+   "name": "Rounded pill highlight on nav hover",
+   "what": "On hover Customers gets a rounded pill in white at 8% opacity and the text goes from grey to near white. The bar sits in a dark rounded frame under a thin white announcement strip.",
+   "how": "Use a soft pill behind a hovered link, with the text brightening.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Pill buttons, light and dark pair",
+   "what": "Get started is a light pill (full radius, 15px) and Request a demo is a dark translucent pill at 5% white. Sign up in the bar is a small light pill at 13px.",
+   "how": "Use full radius pills, one light and one dark, for the main pair.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Three feature cards with arrow button",
+   "what": "Cards for Signals, Documents and Issues sit in a bordered row, each with a small illustration, a bold name followed by grey text, and a round arrow button at the lower right. On hover the arrow button fills grey and the tile icons shift.",
+   "how": "Put a round arrow button in each card and fill it on hover.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "frame",
+   "name": "Product window half cut off",
+   "what": "The product UI appears in a rounded dark frame that is cut by the bottom of the first screen, so people see it continues, with a floating panel overlapping.",
+   "how": "Let the product image run off the bottom edge of the first screen.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Wide logo row with tiny caps label",
+   "what": "A row of customer logos in white sits under a small caps mono label 'Powering more than 50,000 companies', evenly spread across the width.",
+   "how": "Introduce logos with a tiny mono caps label above.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Closing line, then five column links",
+   "what": "The page closes on 'Available today.' in large white with two pills, then five narrow link columns and a small legal row.",
+   "how": "Close with one big line and two pills before the link columns.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A warm off white page with a pill header, a text roll button hover, a yellow highlighted headline phrase and a huge black wordmark that closes the page.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Button text rolls up on hover",
+   "what": "His note lists navigation and animation. On hover the Get Started button's label moves: one copy slides up 10px and another comes in from 10px below, with a third copy scaling to 110 percent in the capture. The label is stacked three times in the markup, so it is probably a roll over where the old text leaves and the new one arrives.",
+   "how": "Use a text roll on the main header button: duplicate the label and slide it up on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "nav",
+   "name": "Sticky pill header with two buttons",
+   "what": "A 67px sticky header has the logo at the left and the links Product, Solutions, Resources, Enterprise, Pricing in 16px dark text. At the right sit a black Get Started pill and a beige Book a Demo pill with a 1000px radius and 15px by 24px padding. On phone only the logo and a menu icon remain.",
+   "how": "Keep text links in one line and finish the header with one black and one beige pill.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Link goes from grey to black",
+   "what": "Product changes from warm grey (rgb 106 101 89) to black on hover, and its border colour follows. There is no box or movement.",
+   "how": "Use warm grey links that darken to black on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Yellow highlight on the key phrase",
+   "what": "The hero headline is a light 60px line centred over three lines, and the last phrase one source of truth is bold on a yellow block. A grey 26px light line and a black Get a Demo pill with an arrow sit under it.",
+   "how": "Put one highlighter block behind the single phrase you want remembered in the hero.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Stacked logo block as the mark",
+   "what": "The logo is a large black and white block of stacked half circles that spells DITTO in the top left corner and runs over the headline. At the page end the wordmark returns as a huge cut off black on white line.",
+   "how": "Let the logo or name be oversize at the page edge and repeat it huge in the footer.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "scroll",
+   "name": "Logo strip and word marquee",
+   "what": "A strip of customer logos runs across with a small pill saying 8,000+ teams trust Ditto on top of it, and a second black band repeats Everywhere Integrates Everywhere in huge type with app icons between the words. The page loads GSAP and Lottie, and the strips are cut at the edges, so they probably scroll.",
+   "how": "Use one slow band of large type with small icons as a divider between sections.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Black footer with link columns",
+   "what": "The footer is black with four columns of grey headings and white links separated by hairlines, a rounded email field with a Submit label inside and a giant DITTO below.",
+   "how": "Close on a black footer with thin column dividers and your name huge below.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

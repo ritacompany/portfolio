@@ -1,0 +1,61 @@
+{
+ "summary": "A near black page with a faint field of code characters, a pixel display face for numbers and soft rounded nav hovers.",
+ "elements": [
+  {
+   "type": "background",
+   "name": "Faint field of 0, 1 and symbols",
+   "what": "Behind the hero and the footer sits a dim grid of tiny characters (0, 1, slashes, plus signs) in dark grey on near black. It is only just visible and keeps the page from reading as flat black. His note says 'checkers'. This is the closest thing the captures show, so check the live page for the exact detail.",
+   "how": "Add a very low contrast field of characters behind a dark hero for texture. Confirm in the browser which detail he meant.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Pixel face for one number",
+   "what": "The '30hrs' stat and the words 'customer' in the headline are set in a pixel face (PP Mondwest) while the rest is Inter at 600 weight. The mix puts one machine made accent inside a plain headline.",
+   "how": "Set one key number or word in a pixel face and keep everything else in one sans.",
+   "seen": "further down",
+   "shot": "s1"
+  },
+  {
+   "type": "nav",
+   "name": "Rounded highlight on nav hover",
+   "what": "On hover the nav word (Enterprise, Product) gets a soft 8px rounded box in white at 8% opacity behind it. Text stays 14px and 600 weight, with a gap between the logo, the links and the Log in and Book a demo pair at the right.",
+   "how": "Use a faint rounded box behind the hovered link instead of an underline.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Huge tight headline with an object",
+   "what": "'Feed the facts machine' is Inter at 160px, weight 600, -2.3px tracking and a 140px line height, with a small photo of a printer sitting between the words. A short intro in a serif sits above it with the key words in light grey.",
+   "how": "Drop a small object image inside a giant headline line, and use a serif for the intro.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Blue quote card next to a dark stat",
+   "what": "A quote card in solid blue with a headshot and role sits beside a dark outlined card with the pixel stat '30hrs' and a short caption. Both have 8px corners and sit in a two column row.",
+   "how": "Pair one colour filled quote with a dark stat tile in the same row.",
+   "seen": "further down",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Six column link index",
+   "what": "The footer lists links in six columns (Platform, Roles, Resources, Comparisons, Customers, Contact) under tiny mono caps headings, with a thin legal row and social icons below.",
+   "how": "Use tiny mono caps headings over plain link columns for a large footer.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Menu button on phone",
+   "what": "On phone the links collapse into a white rounded Menu button at the top right, a banner line sits above, and the headline wraps on three lines under the intro and two buttons.",
+   "how": "Use a single white Menu pill at the top right on mobile.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

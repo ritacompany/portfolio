@@ -1,0 +1,61 @@
+{
+ "summary": "A pale toolkit page with tilted cards fanning in an arc, a dark pill bar and an oversized cropped wordmark.",
+ "elements": [
+  {
+   "type": "scroll",
+   "name": "Tilted cards fanned along an arc",
+   "what": "On the first screen four resource cards sit at different tilts along a curve under the headline, each with a small label turned with it. Further down, more tilted cards sit at the page edges. The page loads GSAP, Lenis and Locomotive, so the fan probably moves on scroll, but the stills only show it at rest.",
+   "how": "Place work cards on a curve at different angles to show a flow. Look at the live page for the motion.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Dark pill bar with a green Join",
+   "what": "A fixed dark rounded bar holds a Menu button, the logo in the centre (it becomes an asterisk mark after scrolling) and a grey Login pill next to a lime green Join block. The hover on Login recorded no visible change.",
+   "how": "Use a dark floating bar that shrinks its logo to a mark on scroll, with one lime action.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Large headline with a coloured asterisk",
+   "what": "'Dev Toolkit * Built to Flex' is set at 112px in Haffer with -6.7px tracking, with a purple asterisk between the phrases. Below it, words such as Webflow and HTML sit in light grey boxes inside the sentence.",
+   "how": "Use a coloured symbol as the separator in a headline and box key words inside a line.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Tags inline in body text",
+   "what": "In the intro sentence the words 'Webflow', 'HTML', 'icons' and 'easings' sit in small rounded grey chips, at the same size as the text around them.",
+   "how": "Highlight key nouns in a sentence with small grey chips.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Script notes in red and green",
+   "what": "Hand drawn notes such as 'See what it can do!' and 'New stuff is added every week!' sit next to elements in a red or green script face with a small arrow.",
+   "how": "Add one small handwritten note with an arrow beside an element.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Oversized cropped wordmark",
+   "what": "The page ends with the OSMO wordmark so large it runs off both edges in near black, under a newsletter form and link columns, with a login and a red Join pill.",
+   "how": "End on a wordmark that is bigger than the screen and cropped by the edges.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "cursor",
+   "name": "Custom cursor on the page",
+   "what": "The page code reports a custom cursor and the 'Play Reel' area carries a round dotted ring. The cursor itself did not show in the captures, and the card hover recorded no change.",
+   "how": "Look at the live page before copying the cursor.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  }
+ ]
+}

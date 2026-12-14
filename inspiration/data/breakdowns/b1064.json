@@ -1,0 +1,60 @@
+{
+ "summary": "A black case study page with a huge light serif title, a floating glass nav pill, a grey hover to colour card zoom and an underline-link footer menu.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Nav that turns into a floating glass pill",
+   "what": "At the top the bar is flat: a grey 'Menu' pill at the left, the Metalab wordmark centred, and a local time ('LDN 5:50 AM') with a moon and a mail icon at the right. After scrolling it becomes a frosted rounded pill about 645px wide, centred, with the same items inside and the page blurring through it.",
+   "how": "Let his header start flat and then shrink into a centred frosted pill with menu, name and a contact icon.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "hover",
+   "name": "Contact icon opens into a label",
+   "what": "The hover test read the 'Get in Touch' link growing from 24px to 99px wide and its border going from transparent to white, so the round mail icon widens into a pill with the label. The capture also shows a blue ring cursor over the icon.",
+   "how": "Show only an icon for contact and widen it into a pill with the words 'Get in touch' on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "card",
+   "name": "Cover that settles from zoomed to still",
+   "what": "Each client cover in the work list is a tall rounded photo with the client name below in 16px. On hover, the inner image scale goes from 1.15 to 1.0, so it settles back as the pointer arrives. The hovered frame shows the phone sharper and shifted. A blue ring cursor with a dot sits over it.",
+   "how": "Use a slight zoomed-in cover that eases to normal size when hovered, with the project name under it.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "type",
+   "name": "Huge light serif title",
+   "what": "The h1 is PP Eiko at 140px, weight 300, with -2.1px tracking, white on black, left aligned and touching the left margin. Below, three columns of small grey labels and white values (Project Type, Stage, Deliverables) sit at 16px.",
+   "how": "Set each case study title in a very large light serif and put the project facts in three plain columns under it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Big intro text and an inset section",
+   "what": "The intro is one paragraph at 56px with -1.12px tracking, width about 1130px, left aligned. Later sections shift inward: 'The vision' starts at 260px from the left with a narrower 48px paragraph, and the orange image under it also starts at the same inset.",
+   "how": "Open the case study with a giant paragraph at the margin, then indent each later section so the page steps inward.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  },
+  {
+   "type": "button",
+   "name": "Pill list of other work",
+   "what": "The page lists other projects as 50px radius pills in 20% grey with a transparent border, 16px light text and the padding-right easing over 0.2s. The hover test caught no style change for the pill it tried.",
+   "how": "Link his next projects as small grey pills, and check the live hover for the padding shift.",
+   "seen": "page code"
+  },
+  {
+   "type": "footer",
+   "name": "Large serif question and ruled links",
+   "what": "The page ends on 'How can we help?' in the same light serif, with three ruled rows at the right ('Work together', 'Join our team', 'Just say hello') each with a diagonal arrow. Under it, social and company links sit in three plain columns, and two small icons sit in the lower right corner.",
+   "how": "Close his case studies with a serif question and three ruled link rows with arrows.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

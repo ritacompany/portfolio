@@ -67,14 +67,17 @@ const items = cand.map((c) => {
   const fp = `${capDir}/facts/${c.id}.json`;
   if (existsSync(fp)) {
     const f = JSON.parse(readFileSync(fp, 'utf8'));
-    it.captured = !f.error; if (f.error) it.unreachable = f.error.replace(/^page\.goto: /, '').replace(/ at https?:\S+/, '');
-    if (f.facts) { it.pageTitle = f.facts.title; it.description = f.facts.description; if (it.note && f.facts.title) it.name = cleanName(f.facts.title) || it.host; }
+    it.captured = !f.error; if (f.error) it.unreachable = /TUNNEL|NAME_NOT_RESOLVED|CONNECTION/.test(f.error) ? 'the address no longer answers' : /Timeout|timed out/i.test(f.error) ? 'it took too long to load' : 'it failed to load';
+    if (f.facts) { it.pageTitle = f.facts.title; it.description = f.facts.description; }
+    // a page that answered with an error or a bot wall has no screen worth showing
+    if ((f.status && f.status >= 400) || /you have been blocked|just a moment|attention required|access denied|page not found|security checkpoint|verify you are human|upstream request failed|proxy only accepts/i.test(`${f.facts?.title || ''} ${f.facts?.h1 || ''}`)) { it.captured = false; it.unreachable = it.unreachable || `the site answered with ${f.status >= 400 ? 'error ' + f.status : 'a bot check'}`; it.noShots = true; }
     if (f.facts && c.cls === 'site') it.facts = f.facts;
     it.hovers = (f.hovers || []).filter((h) => !h.error && shotFiles.has(`${c.id}-hov-${h.kind}-a.webp`));
   }
-  it.shots = ['top', 's1', 's2', 'end', 'm'].filter((s) => shotFiles.has(`${c.id}-${s}.webp`));
+  it.shots = it.noShots ? [] : ['top', 's1', 's2', 'end', 'm'].filter((s) => shotFiles.has(`${c.id}-${s}.webp`));
+  if (it.noShots) { it.hovers = []; delete it.noShots; }
   const bp = `${root}inspiration/data/breakdowns/${c.id}.json`;
-  if (existsSync(bp)) { const b = JSON.parse(readFileSync(bp, 'utf8')); it.summary = b.summary; it.elements = b.elements || []; if (b.blocked) it.blocked = b.blocked; }
+  if (existsSync(bp)) { const b = JSON.parse(readFileSync(bp, 'utf8')); it.summary = b.summary; it.elements = b.elements || []; if (b.blocked) { it.blocked = b.blocked; it.shots = []; it.hovers = []; } }
   if (c.cls === 'element') it.tags = tagsFor(c);
   if (c.cls === 'site') it.tags = [...new Set((it.elements || []).map((e) => e.type))];
   return it;

@@ -1,0 +1,61 @@
+{
+ "summary": "A white grid page where thin guide lines run behind the content, with metrics in boxes, a dark pill that goes orange on hover and cards that gain a shadow on hover.",
+ "elements": [
+  {
+   "type": "layout",
+   "name": "Hairline column guides behind content",
+   "what": "His note says balanced structure. Faint vertical lines run through the hero and sections like a column guide, and the headline sits at the left over about 40 percent of the width with the short paragraph and two buttons on the right. Sections below use the same left edge.",
+   "how": "Draw faint column guide lines behind the page so every block clearly hangs on one grid.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Dark pill turns orange",
+   "what": "Get Started is a dark pill (rgb 28 26 23) beside a white outlined Explore Marketplace pill. On hover the dark one fills orange (rgb 255 96 32).",
+   "how": "Use a near black button that turns the accent colour on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "hover",
+   "name": "Card border darkens with a soft shadow",
+   "what": "The reddit.com listing card has a very light border at rest. On hover the border goes darker grey and a soft shadow (about 6 percent black, 8px blur) appears, and the card looks slightly raised.",
+   "how": "Make project cards lift with a darker border and a soft shadow on hover.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Event strip above a two level header",
+   "what": "A thin black strip with an event line and an orange link sits above a white header. The header holds the logo, links including a small Early Access tag above one link, then a grey Sign in pill and a dark Get Started pill.",
+   "how": "Use a thin top strip for one announcement and keep the main header white and plain.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Metric boxes with one dark box",
+   "what": "Four equal grey boxes show Paid to Publishers, AI Reach and Active Publishers with large 40px figures, and the first box is dark with a white statement instead of a number.",
+   "how": "Show results as a row of equal boxes where the first one carries the statement.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Statement that fades to grey",
+   "what": "A long statement in about 24px black text ends with its last two lines in pale grey, which shows where the reading stops. Headings use Mona Sans at 40px, weight 500, with slightly tight tracking.",
+   "how": "Fade the last lines of a long intro to grey to guide the eye to the next section.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "colour",
+   "name": "Pastel gradient panels",
+   "what": "The demo panel and a closing panel use soft peach to lilac and pale green fills with rounded corners, against an off white page.",
+   "how": "Use one soft gradient block per section to hold a demo, with the rest of the page neutral.",
+   "seen": "first screen",
+   "shot": "top"
+  }
+ ]
+}
