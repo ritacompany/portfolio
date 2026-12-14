@@ -8,6 +8,17 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 14 Dec, later: **hero round 1 is on the canvas** (https://claude.ai/artifact/11rgFSRLntxeGJRgSxspHL). The three old
+  structures are gone; the Master is the empty black page; Hero · A, B and C sit to its left. Points, full version
+  text and checks: `versions/hero.md`; gates: `versions/GATES-hero.md` (`node versions/check-hero.mjs`).
+  Reader check: the first draft failed 3 of 3 ("AI scalable" used before it was defined; the launch line not joined
+  to the line before it). Both fixed and published, but the fixed text is NOT rechecked yet (six sub agent turn
+  limit). Next action: rerun the reader check on `reader-check/hero-r1/copy_num.txt` (three Sonnet runs, OUT
+  run1 to run3, then `aggregate.py` into `result.txt`); fix anything flagged and republish; then read his notes on
+  the hero back as a numbered list before changing anything.
+- 14 Dec: `asks/APPROVED.md` A4 heading set to `## A4 Outline: wave4/OUTLINE.md (14 Dec)`, the form the CS3 stage
+  gate reads; it was written without the file name, so the gate held all copy. His words in A4 are unchanged.
+
 - 14 Dec: **outline approved** (`asks/APPROVED.md` A4): `asks/wave4/OUTLINE.md` round 14, judge ready. He may change it
   block by block as copy goes; each change is written into A4.
 - Next: copy, one block at a time on the Claude Design canvas, by the case-study-canvas skill (now on this branch at

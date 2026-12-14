@@ -1,0 +1,8 @@
+V1 FAIL
+  V1.S2 Q5 (3/3) launch status and the expectation of a design system do not follow from S1 and the link to the AI point is not made yet; launch status and the expectation of a design system do not follow from S1 and the reader does not yet see why it matters; launch status does not follow from the opening line and its link to the design system is not yet clear
+  V1.S5 Q2 (2/3) AI scalable; AI scalable (defined after the colon in the same sentence, but used before it is defined)
+V2 FAIL
+  V2.S3 Q2 (2/3) AI scalable; AI scalable (defined after the colon in the same sentence, but used before it is defined)
+  V2.S4 Q5 (3/3) launch status appears abruptly after the AI scalable claim and does not follow from it; launch status comes straight after the AI scalable sentence with no link to it; the launch status and the expected design system do not follow from S3 and the reader does not see why it matters yet
+V3 FAIL
+  V3.S5 Q2 (3/3) AI scalable; AI scalable (never defined in this version)

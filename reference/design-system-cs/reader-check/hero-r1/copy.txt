@@ -1,0 +1,15 @@
+=== Hero A
+[eyebrow or sub-heading] Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+Designed as a system that people and AI can both build Mondai's screens from.
+Mondai is a startup that hasn't launched yet, and like any product of its kind it's expected to have a design system of its own. That system now has two kinds of reader: AI can build screens inside a design file, and what it builds is only as good as what the system tells it.
+When I started, Mondai had a button, a colour palette, four brand images and two typefaces. I designed and built the system from there. Then I made every part say what it's for, so people and AI can build from it and the quality doesn't depend on who or what drew a screen. That's what I mean by AI scalable: Mondai's design can grow as AI gets better. It's still being built, so this page shows what it does today and what it doesn't do yet.
+=== Hero B
+[eyebrow or sub-heading] Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+Designed as a system that keeps a Mondai screen looking like Mondai, whether a person or an AI built it.
+I designed and built Mondai's design system, starting from a button, a colour palette, four brand images and two typefaces. Then I made it readable by AI as well as people: each part says what it's for, so either can build Mondai's screens from it. I call that AI scalable.
+That choice comes from where Mondai stands. It's a startup that hasn't launched, and a product like it is expected to have a system of its own. AI can now build inside a design file, but only as well as the system explains itself. Built this way, Mondai's design can grow as AI gets better, and the quality doesn't depend on who or what drew a screen. The system is still being built, and the page ends on what it doesn't do yet.
+=== Hero C
+[eyebrow or sub-heading] Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+Designed as a system a person or an AI can build Mondai's screens from without asking me what anything means.
+AI can now build screens inside a design file, but it can't ask a designer what a colour or a component is for. That matters for Mondai, a startup that hasn't launched: a product like it is expected to have a design system of its own, so Mondai's had to answer those questions itself.
+It started as a button, a colour palette, four brand images and two typefaces, and I designed and built the system from there. Because every part carries its own meaning, Mondai's design can grow as AI gets better without the quality depending on who or what drew a screen. I call that AI scalable. It's still being built.

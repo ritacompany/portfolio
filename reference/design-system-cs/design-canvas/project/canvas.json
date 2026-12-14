@@ -6,29 +6,29 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 900,
+   "h": 1800,
    "title": "Master"
   },
-  "structure-a.dc.html": {
-   "x": -1940,
+  "hero-a.dc.html": {
+   "x": -1520,
    "y": 0,
    "w": 1440,
-   "h": 6560,
-   "title": "Structure · A"
+   "h": 1800,
+   "title": "Hero \u00b7 A"
   },
-  "structure-b.dc.html": {
-   "x": -3480,
+  "hero-b.dc.html": {
+   "x": -3040,
    "y": 0,
    "w": 1440,
-   "h": 6560,
-   "title": "Structure · B"
+   "h": 1700,
+   "title": "Hero \u00b7 B"
   },
-  "structure-c.dc.html": {
-   "x": -5020,
+  "hero-c.dc.html": {
+   "x": -4560,
    "y": 0,
    "w": 1440,
-   "h": 5780,
-   "title": "Structure · C"
+   "h": 1500,
+   "title": "Hero \u00b7 C"
   }
  },
  "createdOnFiles": {
@@ -47,39 +47,39 @@
  ],
  "notes": {
   "label-A": {
-   "x": -1940,
-   "y": -160,
+   "x": -1520,
+   "y": -300,
    "w": 1440,
-   "fill": "orange",
-   "text": "A · where his calls live, and how a correction reaches the next screen. The page follows the places Mondai's design system keeps what a designer would see by eye, so an agent that can't ask still finds it: a name, a written rule with its reason, a script that checks the file and his own review. Each section is one real moment from the build, told with its numbers, and the eyebrows name the thing (button widths, a colour name, a spacing rule, the check, a hand edit) rather than a category. The hand edit shows how one correction becomes a rule every later agent gets, and the page ends on two sprints built from the system and a repeat test that came back no better. Cold readers: did not pass (best round 1 of 3)."
+   "fill": "gray",
+   "text": "A \u00b7 Haven order. The stake first (Mondai is a startup with a system that now has two kinds of reader), then where I came in and what I made, with AI scalable named last and still being built as the final line. One image edge to edge: the kit grown into today's look. Covers: A situation and stake, B where I started and what I made, C AI scalable in plain words, D still being built, E meta row and statement."
   },
   "label-B": {
-   "x": -3480,
-   "y": -160,
+   "x": -3040,
+   "y": -300,
    "w": 1440,
    "fill": "gray",
-   "text": "B · the system told like his framework case study, zooming in from a feature to a single rule. The page is told the way his framework case study tells a product: the hero gives Mondai's situation and the stake, one section shows where the values came from, and then the page zooms in from a feature to a screen to a part to one rule. Each step opens on a real moment or count from the records (Studio's 42 screens, a panel that missed its column, Text/Meta, the 51 parts agents flagged on one redesign) and shows what changes when an agent is the one building. After the rule comes review, where scripts and his eye meet what agents built, and the page ends where his pages end, on what is still open. Cold readers: did not pass (1 of 3 in most rounds)."
+   "text": "B \u00b7 Answer first. What I designed and built and why it is AI scalable lead the right column; Mondai's situation comes second as the reason for the choice. Two frames side by side: the kit narrow, Mondai today wide. Covers: A situation and stake, B where I started and what I made, C AI scalable in plain words, D still being built, E meta row and statement."
   },
   "label-C": {
-   "x": -5020,
-   "y": -160,
+   "x": -4560,
+   "y": -300,
    "w": 1440,
    "fill": "gray",
-   "text": "C · one screen followed from the library to developer handoff. The page follows one real screen, the shelf in Mondai's Studio, along the path every Mondai screen takes: the library, a script that checks the file, a second agent, his review and the handoff to developers. Each stop gives the reader one thing to hold, a finding on the shelf, a moment from the review or a number with its starting point. It suits the core because the system exists so agents can build Mondai's screens and have each one still look like Mondai, and the path is where an agent's guesses get caught. It ends on what agents still get wrong with the library alone, and on the shelf's cards asked for again. Cold readers: passed, 2 of 3."
+   "text": "C \u00b7 The reader that can't ask. Opens on what AI can't do (ask what a colour or component is for), so the statement and the stake carry one idea. The kit sits under the statement and Mondai today under the paragraphs, so the image is read inside the hero, not after it. Covers: A situation and stake, B where I started and what I made, C AI scalable in plain words, D still being built, E meta row and statement."
   },
   "s-master": {
    "x": 1520,
    "y": 0,
    "w": 460,
    "fill": "gray",
-   "text": "Master holds only what you approve. Three whole page structures sit to the left, rewritten section by section for a hiring manager reading cold. Pick one, or name what to take from each."
+   "text": "Master holds only blocks you approve, so it is empty until the hero is picked. The hero is the first block; section 8, what's still open, comes last."
   }
  },
  "order": [
   "Main.dc.html",
-  "structure-a.dc.html",
-  "structure-b.dc.html",
-  "structure-c.dc.html"
+  "hero-a.dc.html",
+  "hero-b.dc.html",
+  "hero-c.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"

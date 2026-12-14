@@ -19,5 +19,5 @@ His "Yes" covered the core and framing freezing and wave 2 starting. `wave1/FRAM
 
 Reopened by him, 10 Dec, when an outline that failed two judges came to him for a yes to a third: "It shouldn't take this long in this switch back and forth to get an outline done, so I don't know why you're asking me to do this. Like, if something's not working right, fix it". From then: a judge that fails sends the file back to the lead, who fixes and re-judges until it passes. It goes to him only when the fix needs something only he holds (a fact about his work, his taste, a ruling), as one question. A failing judge is never a reason on its own to ask him. This matches his 3 Dec ask (STANDING-4DEC F5).
 
-## A4 Outline (14 Dec)
+## A4 Outline: wave4/OUTLINE.md (14 Dec)
 `wave4/OUTLINE.md` round 14 (judge `wave4/JUDGE-OUTLINE.md`, ready), shown to him on the review page https://claude.ai/artifact/4Cq7SS8abxVa2TKpbU6ZvD. His words, 14 Dec: "Yes, this is good. Confirm the outline. If I decide we want to change it, we can make those changes as we go, but I want to start moving forward on this and get this done." Copy starts from it, block by block on the canvas (case-study-canvas skill). A change he makes while writing a block is written here as he makes it; it does not reopen the outline as a whole.

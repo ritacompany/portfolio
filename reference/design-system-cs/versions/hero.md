@@ -1,0 +1,91 @@
+# Hero, round 1 (14 Dec)
+
+The first block of the page, on the approved outline (`../asks/APPROVED.md` A4, `../asks/wave4/OUTLINE.md` section 1).
+Anatomy is his Haven and framework hero (`.claude/skills/case-study-canvas/SKILL.md` Block anatomy,
+`../synthesis/HIS-PATTERN.md` "The hero"): title, meta row above the rule, the mark, one statement on the left, two
+paragraphs on the right (the second in neutral 525), then the image as the page steps into the case. Nothing sits
+above the hero, so the reader knows nothing yet (`reference/cs2/reader-check/known-hero.md`).
+
+Tactic (outline section 1): cs-t06 Answer first with cs-t25 Steal the thunder. The bank's warning on Answer first
+(`docs/about-source/case_study_tactics.html` t06): it fails when the answer is a deliverable ("I built a design
+system"); the answer has to be a decision someone could disagree with. So every version's answer is the AI scalable
+decision (meaning kept in the file, so quality doesn't rest on who drew a screen), and "I designed and built it" is
+the fact under it, never the answer itself. Steal the thunder (t25): the unfinished part is one the reader will
+certainly meet in section 8, so it is said here first, in his frame.
+
+## Points
+
+Images the points need: one, the starting kit beside Mondai's look today (outline section 1 image line). A pair of
+frames counts as one image told two ways; no version adds a screen the points do not talk about.
+
+- **A. The situation and the stake.** Decided: Mondai hasn't launched, a product like it is expected to have a design
+  system of its own, and AI can now build screens inside a design file, so what it builds is only as good as what the
+  system tells it. Weighed: leading on a small team or a tight timeline. Both lost on his 2 Dec notes: the reason was
+  using what Mondai had as a startup, not a lack of people, and the timeline is not the main point. CONFIRMED:
+  `../asks/APPROVED.md` A2 (core idea, frozen); `../asks/source/2026-12-02-checkpoint1-notes.md`; outline section 1
+  and Opening line.
+- **B. Where he came in and what he made.** Decided: it started as a button, a colour palette, four brand images and
+  two typefaces, and he designed and built the system from there. Weighed: telling it as AI building the system with
+  him reviewing; rejected 4 Dec, he designed and built it and AI helped make it AI scalable under his direction.
+  CONFIRMED: `../ANSWERS.md` items 4 and 17.
+- **C. AI scalable, in plain words.** Decided: people and AI can read the system, know what each part is for and build
+  Mondai's screens from it, so Mondai's design can grow as AI gets better without the quality depending on who or what
+  drew a screen. Weighed: a tokens or library tour framing (rejected 21 Nov as reading junior; `../restart/AUDIENCE.md`
+  what he rejected). CONFIRMED: A2; outline section 1.
+- **D. Still being built, said early.** Decided: the hero's last line says it is still being built, in his own words,
+  so the gaps in section 8 read as known rather than found. Weighed: holding the unfinished part to the end only; the
+  outline's tactic puts it in the hero. CONFIRMED: outline section 1 tactic; `../restart/AUDIENCE.md` item 4 and
+  "Honest, dated imperfection".
+- **E. Meta row and statement.** Decided: Role Founding designer, Affiliate Mondai, Focus in a few plain words, and one
+  statement on the left that starts "Designed as" and says what the system is for, never a method name or "master".
+  Weighed: Role "Lead designer" (the CS3 record's word); Founding designer won so this page and the framework page read
+  as one person at one company. INFERENCE for the Role pick, flagged for his eye. CONFIRMED for the form:
+  `../synthesis/HIS-PATTERN.md` lines 52 to 59 and 184; `../restart/AUDIENCE.md` implication 1.
+
+Left out on purpose: Mondai's own mission or audience (CLAUDE.md, never his positioning), the four problems (section 2
+maps them), numbers (sections 4 to 8), speed or days.
+
+## Versions (round 1, as published 14 Dec)
+
+Meta row on all three: Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+
+### Hero · A
+
+Layout: Haven order: stake first, then where I came in and what I made. One image edge to edge, the kit grown into today's look.
+Covers: A, B, C, D, E.
+
+Statement: Designed as a system that people and AI can both build Mondai's screens from.
+
+Right, paragraph one: Mondai is a startup that hasn't launched yet, and like any product of its kind it's expected to have a design system of its own. That system now has two kinds of reader: AI can build screens inside a design file, and what it builds is only as good as what the system tells it.
+
+Right, paragraph two (neutral 525): When I started, Mondai had a button, a colour palette, four brand images and two typefaces. I designed and built the system from there. Then I made every part say what it's for, so people and AI can build from it and the quality doesn't depend on who or what drew a screen. That's what I mean by AI scalable: Mondai's design can grow as AI gets better. It's still being built, so this page shows what it does today and what it doesn't do yet.
+
+### Hero · B
+
+Layout: Answer first: what I made and why it is AI scalable lead; Mondai's situation follows as the reason. Two frames side by side, kit narrow and today wide.
+Covers: A, B, C, D, E.
+
+Statement: Designed as a system that keeps a Mondai screen looking like Mondai, whether a person or an AI built it.
+
+Right, paragraph one: I designed and built Mondai's design system, starting from a button, a colour palette, four brand images and two typefaces. Then I made it readable by AI as well as people: each part says what it's for, so either can build Mondai's screens from it. I call that AI scalable.
+
+Right, paragraph two (neutral 525): That choice comes from where Mondai stands. It's a startup that hasn't launched, and a product like it is expected to have a system of its own. AI can now build inside a design file, but only as well as the system explains itself. Built this way, Mondai's design can grow as AI gets better, and the quality doesn't depend on who or what drew a screen. The system is still being built, and the page ends on what it doesn't do yet.
+
+### Hero · C
+
+Layout: The reader that can't ask: opens on what AI can't do, so statement and stake are one idea. Kit under the statement, Mondai today under the paragraphs.
+Covers: A, B, C, D, E.
+
+Statement: Designed as a system a person or an AI can build Mondai's screens from without asking me what anything means.
+
+Right, paragraph one: AI can now build screens inside a design file, but it can't ask a designer what a colour or a component is for. That matters for Mondai, a startup that hasn't launched: a product like it is expected to have a design system of its own, so Mondai's had to answer those questions itself.
+
+Right, paragraph two (neutral 525): It started as a button, a colour palette, four brand images and two typefaces, and I designed and built the system from there. Because every part carries its own meaning, Mondai's design can grow as AI gets better without the quality depending on who or what drew a screen. I call that AI scalable. It's still being built.
+
+## Checks run on this round
+
+- Humanizer, run as the skill (draft, audit, final) on every line; voice matched to his shipped Haven and framework heroes.
+- Copy guard (`reference/cs2/check-copy.mjs --fragments`): CS2COPY_PASS on the final text; the canvas guard passed on publish.
+- Reader check, three Sonnet runs on all versions together (`../reader-check/hero-r1/r1/`): all three FAILED on the first draft. Flags, each from at least two runs: "AI scalable" used before it was defined (A, B, C) and the launch line not following from the line before it (A, B). Both fixed in the text above: the term is now named after its meaning, and the launch line is joined to what comes before it.
+- Reader check on the fixed text: NOT RUN yet. The session limit of six sub agents a turn was reached; it runs first thing next turn on `../reader-check/hero-r1/copy_num.txt`.
+

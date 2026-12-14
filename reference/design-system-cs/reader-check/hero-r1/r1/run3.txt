@@ -1,0 +1,79 @@
+V1 Q1 yes | V1.S5
+V2 Q1 yes | V2.S3, V2.S6
+V3 Q1 yes | V3.S2, V3.S3, V3.S5
+V1.S1 Q2 no
+V1.S1 Q3 no
+V1.S1 Q4 no
+V1.S1 Q5 no | opens the block
+V1.S2 Q2 no
+V1.S2 Q3 no
+V1.S2 Q4 no
+V1.S2 Q5 yes | launch status does not follow from the opening line and its link to the design system is not yet clear
+V1.S3 Q2 no
+V1.S3 Q3 no
+V1.S3 Q4 no
+V1.S3 Q5 no | explains why the system matters
+V1.S4 Q2 no
+V1.S4 Q3 no
+V1.S4 Q4 no
+V1.S4 Q5 no | gives the starting point
+V1.S5 Q2 no
+V1.S5 Q3 no
+V1.S5 Q4 no
+V1.S5 Q5 no | AI scalable is defined after the colon
+V1.S6 Q2 no
+V1.S6 Q3 no
+V1.S6 Q4 no
+V1.S6 Q5 no | sets expectation for the page
+V2.S1 Q2 no
+V2.S1 Q3 no
+V2.S1 Q4 no
+V2.S1 Q5 no | opens the block
+V2.S2 Q2 no
+V2.S2 Q3 no
+V2.S2 Q4 no
+V2.S2 Q5 no | follows from the opening
+V2.S3 Q2 no
+V2.S3 Q3 no
+V2.S3 Q4 no
+V2.S3 Q5 no | AI scalable is defined after the colon
+V2.S4 Q2 no
+V2.S4 Q3 no
+V2.S4 Q4 no
+V2.S4 Q5 yes | launch status comes straight after the AI scalable sentence with no link to it
+V2.S5 Q2 no
+V2.S5 Q3 no
+V2.S5 Q4 no
+V2.S5 Q5 no | gives the reason AI needs the system
+V2.S6 Q2 no
+V2.S6 Q3 no
+V2.S6 Q4 no
+V2.S6 Q5 no | follows from the AI reason
+V2.S7 Q2 no
+V2.S7 Q3 no
+V2.S7 Q4 no
+V2.S7 Q5 no | sets expectation for the page
+V3.S1 Q2 no
+V3.S1 Q3 no
+V3.S1 Q4 no
+V3.S1 Q5 no | opens the block
+V3.S2 Q2 no
+V3.S2 Q3 no
+V3.S2 Q4 no
+V3.S2 Q5 no | gives the reason behind the opening
+V3.S3 Q2 no
+V3.S3 Q3 no
+V3.S3 Q4 no
+V3.S3 Q5 no | ties launch status to the need for a self-explaining system
+V3.S4 Q2 no
+V3.S4 Q3 no
+V3.S4 Q4 no
+V3.S4 Q5 no | gives the starting point
+V3.S5 Q2 yes | AI scalable
+V3.S5 Q3 no
+V3.S5 Q4 no
+V3.S5 Q5 yes | AI scalable is not explained, so the reader does not know what was done
+V3.S6 Q2 no
+V3.S6 Q3 no
+V3.S6 Q4 no
+V3.S6 Q5 no | short status line
