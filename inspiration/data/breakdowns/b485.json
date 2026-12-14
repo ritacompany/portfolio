@@ -1,0 +1,61 @@
+{
+ "summary": "A white grid portfolio with giant name caps, small bold labels over grey sublabels and project covers that react to the pointer with a small label.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Cover lifts and shows a label",
+   "what": "On a project cover the image moves up 1.5px and dims slightly (opacity 0.97 in the page styles), and a small black M.S. label appears over the logo in the middle of the cover, probably following the pointer.",
+   "how": "Use a barely moving cover with a small black label near the pointer, not a big overlay.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Giant name with a four column nav row",
+   "what": "The name MIKE SIMMONS sits at the top in 102px Inter capitals with tight tracking, split across two columns. A hairline sits under it, then a row of four columns: Projects, About, Start a project with an arrow, and three small links with arrows. A moon icon at the far right switches dark mode.",
+   "how": "Make the name the header, with one hairline and a row of labels on the same four column grid.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Bold label over grey sublabel",
+   "what": "Small labels use 14px Inter at weight 600 with slightly negative tracking, and a grey line under each, such as Projects over More than 50, or Summa over Brand design. A 48px statement in weight 500 sits large beside them.",
+   "how": "Use the same pair for project captions: title in black, type of work in grey below.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Strict four column grid",
+   "what": "Text blocks start at the same four x positions across the page. The statement takes the right two columns, labels sit at columns one and two, and the project grid is two covers wide with about 24px gutters and 36px page margins.",
+   "how": "Pick four columns and hang every label, caption and image edge on them.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Covers with caption above and year",
+   "what": "Each project has its name and kind in black and grey on the left, and the year in grey in the next column, placed above the cover. Covers have small rounded corners and sit edge to edge in two columns.",
+   "how": "Put the project title, type and year above each cover on a shared baseline.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Numbered list with hairlines",
+   "what": "What I do is a list of four rows numbered 01 to 04 in grey, titles in black at 20px, divided by hairlines and placed in the right two columns.",
+   "how": "List services or skills as numbered rows divided by hairlines.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Giant initials as a footer",
+   "what": "The footer repeats the nav in small capitals and ends on two huge initials, M. and S., each with a small plus mark, above a hairline with the copyright and legal links.",
+   "how": "End with your initials set huge in two columns above the legal line.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

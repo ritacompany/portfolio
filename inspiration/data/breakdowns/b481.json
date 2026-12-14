@@ -1,0 +1,69 @@
+{
+ "summary": "A black page drawn on a visible grid with dashed lines and square corner handles, mono section labels with a slashes prefix, and a header link that turns into a white pill on hover.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Header link becomes a white pill",
+   "what": "Docs is grey text at rest. On hover it gets a white pill behind it and the text flips to black. The page styles show a 0.3s transition on colour and background.",
+   "how": "Use the same flip for header links: no box at rest, a solid light pill with dark text on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "nav",
+   "name": "Wide header with one white pill",
+   "what": "A fixed 85px black bar has the pixel wordmark on the left and six links then a white Sign Up pill on the right. Links are 16px in soft grey and the bar has a hairline under it.",
+   "how": "Keep the portfolio header to a wordmark, a few grey links and one white pill.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Visible grid with square handles",
+   "what": "The content sits in a column outlined by dashed and solid hairlines, with small black squares at the corners where lines cross, like selection handles in a design tool. Behind the hero, blocks of blue noise fill some grid cells.",
+   "how": "Draw the portfolio sections as boxes with dashed hairlines and small square corner marks, since he is a designer.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Mono labels with a slashes prefix",
+   "what": "Section titles are in a monospace font with a grey double slash before them, for example best coding agent for open models, at 24px. The big headline is Geist at 52px, weight 600, with tight tracking and one phrase in blue.",
+   "how": "Label sections with a mono title and a double slash, and keep the big headline in a clean sans.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Numbered rows in a split table",
+   "what": "A list of features sits on the left in rows with a small number (01 to 04) and one line each, separated by hairlines. The active row gets a lighter fill, and the matching text and a terminal screenshot appear on the right.",
+   "how": "List case studies as numbered rows on the left and show the preview on the right.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Numbered video strip with arrows",
+   "what": "Four video thumbnails sit in a row inside a dashed frame, each with a small number and a title below. Left and right arrow buttons sit bottom right, and a line says 39 demo videos with a link.",
+   "how": "Use a numbered row of covers with small arrow buttons for a featured work carousel.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "button",
+   "name": "Install command as a button",
+   "what": "The hero has a blue pill holding a Download label with system icons, and a mono line with the install command and a copy icon. Beside it is a dark outlined pill with a dot and the label cmd.mp4. The closing section repeats the command as a blue pill with a copy icon.",
+   "how": "Make the email a copy button with a small copy icon so one click puts it on the clipboard.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Phone stacks the same frame",
+   "what": "At 390 wide the grid lines stay, the hero text centres, the download box becomes one tall rounded block and the buttons go full width one under the other.",
+   "how": "Keep the frame lines on phone and stack buttons full width.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

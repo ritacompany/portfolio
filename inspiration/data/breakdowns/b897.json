@@ -1,0 +1,61 @@
+{
+ "summary": "A warm cream page with a book style serif, a bold purple announcement band and a nav that turns into a floating white bar when you scroll.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Nav that turns into a floating bar",
+   "what": "At the top the header sits flat on the cream page with the logo left and links (Use cases, Pricing, Memos, Updates, Community) plus a moon button and a dark 'Download' button at the right. After scrolling it becomes a white rounded bar about 1200px wide with a soft shadow, inset from the screen edges, and stays at the top. The same links stay in the bar, so it seems to be the same header restyled.",
+   "how": "Keep his nav flat on first load and let it turn into a floating rounded bar once the visitor scrolls.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "button",
+   "name": "Moon button that turns purple",
+   "what": "The theme button is a small dark rounded square (6px radius) with a moon icon. On hover the fill goes from near-black to purple (rgb 128,62,222) over 0.5s and the icon tilts about 20 degrees.",
+   "how": "Give his theme or small icon buttons a colour change to his accent plus a slight tilt of the icon.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "hover",
+   "name": "Nav logo link that darkens",
+   "what": "The logo link text goes from 70% black to full black on hover, and its border colour does the same. That is the only change; there is no underline or movement.",
+   "how": "Use a quiet fade from 70% to full strength for plain links, like the logo and footer links.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "layout",
+   "name": "Centred text beside a tilted screenshot",
+   "what": "Feature rows alternate: a small purple label ('Nested boards'), a bold heading and a centred paragraph on one side, a slightly rotated product screenshot with a rounded corner and soft shadow on the other. A thin hand drawn arrow points from text to image. Rows flip sides each time.",
+   "how": "Lay out his case study sections as alternating text and tilted screenshot rows with a hand drawn arrow between.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Warm serif headline with a rounded sans body",
+   "what": "The h1 is Marat, a bookish serif at about 78px, weight 500, centred ('Think deeper than one page'). Feature headings switch to a bold sans (Marat Sans) and body is 19 to 29px. Labels above headings are purple.",
+   "how": "Use a warm serif for his page title and a rounded sans for everything below it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "colour",
+   "name": "Purple band above a cream page",
+   "what": "A full-width purple band (about 155px tall) sits right under the nav with a big white serif line, 'What's new', and a short underlined link. Below, the page is cream (rgb 249,247,244) and later sections change to beige, a muted dark panel with a peach surround and a lighter beige footer.",
+   "how": "Use one saturated band for a single announcement, such as 'Available for work', over a neutral cream page.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "footer",
+   "name": "Newsletter band and five link columns",
+   "what": "The page ends with a beige strip: 'Allume builds in public.' left, an email field and orange Subscribe button right. Under it, five columns (Get Allume, Compare, Connect, Resources, Company) with a small logo to the left, bold column heads and grey links.",
+   "how": "Close his page with a one line sign-up strip and a compact link grid.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

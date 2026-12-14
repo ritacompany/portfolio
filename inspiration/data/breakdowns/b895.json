@@ -1,0 +1,5 @@
+{
+ "blocked": "The capture shows a proxy error message about a plain HTTP request, not the site.",
+ "summary": "Could not be picked apart: the capture returned a proxy error (405) and loaded no design.",
+ "elements": []
+}

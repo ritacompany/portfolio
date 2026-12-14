@@ -1,0 +1,53 @@
+{
+ "summary": "A black index of project covers with small grey captions that turn white and a cover that zooms slightly on hover.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Animated logo not captured",
+   "what": "His note points at animated logo projects. The test caught only the zoom and caption change on the Huddly card, so any logo animation inside the covers needs a look in the live browser.",
+   "how": "Check the live page for the logo animation, then copy the cover frame and caption rule.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "card",
+   "name": "Cover zooms slightly with caption brightening",
+   "what": "On hover the screen mockup scales up by about 10% inside its frame and the two caption lines (project and client) change from grey to white. The frame stays still.",
+   "how": "Zoom the cover a little inside a fixed frame and brighten the caption, instead of moving the card.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "layout",
+   "name": "Three column grid with captions below",
+   "what": "Covers sit in three equal columns with narrow gutters, in one aspect, each with a two line caption below: the project name in white and the client in grey, 18px in light weight.",
+   "how": "Use a plain three column grid with a two line caption under each image.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Category list with hairlines",
+   "what": "At the top left the wordmark 'visuelle.' sits beside a text list of categories (All, Digital, Graphic Design, Illustration, Motion and more), each on a row split by hairlines, with Search and About below.",
+   "how": "Use a stacked text list of filters with hairlines as the index nav.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "One light face in grey and white",
+   "what": "Everything is Helvetica Now Display in light weight at 18px, in grey for secondary text and white for the main caption.",
+   "how": "Use one light face and only two greys for all the text.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Mockups on a grey desk",
+   "what": "Many covers use the same monitor mockup on a pale grey desk, mixed with full bleed photos and big logos.",
+   "how": "Photograph your work on one repeated mockup to give an index a steady rhythm.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A soft gradient page with huge lowercase type, round pill buttons that fill white on hover and project tiles that rise in.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Huge lowercase headline",
+   "what": "'rebel against boring' is set at about 150px in a wide geometric sans with tight line height and a staggered indent, with a small round photo replacing the letter o.",
+   "how": "Use one oversize lowercase line, stagger the lines, and put a small image inside a letter.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Pill buttons that fill white",
+   "what": "Accept, Reject and Hire us are pills with a 2px white outline on black and a 33px radius. On hover Accept fills white with black text. Hire us is a filled black pill with an arrow that turns white on the dark footer.",
+   "how": "Make outline pills that fill on hover, and use a filled pill for the main action.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "nav",
+   "name": "Logo, pill and round menu",
+   "what": "A fixed 112px bar holds a square logo box at the left, a 'Hire us' pill with arrow and a round button with two lines at the right. The first screen also shows 'Made by humans. Talk to one' as an underlined line.",
+   "how": "Combine a boxed logo with one pill and one round menu button on the right.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Tile rises and fades in on hover",
+   "what": "The project tile moves up about 22px and goes from nearly invisible to full opacity, and its text and two small tags appear over a dark cinematic image.",
+   "how": "Let a work tile slide up into place with its tags when it is hovered or reached.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "card",
+   "name": "Three numbered rounded cards",
+   "what": "Cards numbered 01, 02 and 03 have a very round top right corner, a title in 28px and a short description, with a large multiplication sign between them.",
+   "how": "Number your services and join them with a plain multiplication sign.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "background",
+   "name": "Colour gradient over pale grey",
+   "what": "A blurred magenta, blue and orange gradient glows across the pale first screen and again across the black footer, with grain.",
+   "how": "Use one blurred gradient as the only colour in an otherwise plain page.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "footer",
+   "name": "Email as the largest text",
+   "what": "The footer is black with a boxed logo, 'hello@kota.co.uk' in very large white type, social links with diagonal arrows, award logos and a row of outlined sector tags.",
+   "how": "Make your email the biggest thing in the footer.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

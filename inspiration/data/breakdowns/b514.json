@@ -1,0 +1,61 @@
+{
+ "summary": "A black page with a light serif statement, a dot cursor that turns into a 'Visit website' label and a mono bar with local time.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Avatar, name, local time",
+   "what": "A bar 68px tall: a round photo and the name in a mono font at the left, 'Selected work' and the Hamburg time at the middle, then a day and night toggle and a 'Book a call' pill at the right.",
+   "how": "Show your photo, your city time and one call to action in the bar.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Dot cursor becomes 'Visit website'",
+   "what": "On hover over a project cover the white dot cursor grows and a 'Visit website' label appears next to it. The caption under the image stays and shifts about 3px.",
+   "how": "Turn the cursor into a labelled dot on cover hover, so the click is clear.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "type",
+   "name": "Light serif mixed with bold sans",
+   "what": "The intro is a 54 to 72px light serif (Feature Display) with key phrases in a heavier sans, such as 'designer & developer'. Everything is in a warm light grey (rgb 194, 190, 186) on black.",
+   "how": "Put a few words of a statement in a bolder face to mark what matters.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Scroll pill as a round badge",
+   "what": "A large oval light grey badge reading 'Scroll' sits at the bottom right of the first screen, with dark serif text, and 'Selected work:' below at the left.",
+   "how": "Use a big round badge as the scroll prompt in place of an arrow.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Cover with a mono caption and pager",
+   "what": "Each project is a large cover at nearly full width, with a mono caption underneath naming the client and the scope, and a row of dots at the right showing the slide count.",
+   "how": "Give covers a mono caption and a dot pager.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Hairline ticks along the bottom",
+   "what": "Thin tick marks run along the bottom edge of the page in the long empty screens, like a ruler.",
+   "how": "Use thin tick marks as a quiet detail on empty areas.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Photo disc with a big contact line",
+   "what": "The end has two big words, Startups and Agencies, then a round photo with text around its edge, a list of links in light serif and 'Get in touch! ©2026' at the right in large type.",
+   "how": "Use a round photo with circling text above the footer links.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

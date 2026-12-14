@@ -1,0 +1,52 @@
+{
+ "summary": "A dark grid page with a floating menu bar, a handwritten line drawn over stacked photos and a headline that fills in word by word.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Floating bottom menu bar",
+   "what": "A rounded dark bar sits at the bottom centre of the screen with a Menu button, then About, Artists, Releases and Contact in small grey text, and a tiny video thumbnail with a play button at the right. It stays while scrolling. The header at the top holds only the logo.",
+   "how": "Dock the nav as a small rounded bar at the bottom centre of the screen.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "cursor",
+   "name": "Custom cursor on the page",
+   "what": "The page code reports a custom cursor, and a small arc mark sits in the top left corner of the screen. The cursor itself did not show in the captures.",
+   "how": "Look at the live page to see what the cursor does before copying it.",
+   "seen": "page code"
+  },
+  {
+   "type": "type",
+   "name": "Headline text that fades in by word",
+   "what": "The About statement is centred at about 40px, a line that begins 'Empowering artists' and ends 'as a dynamic record label', with a round image inside the line and an underlined word. Some letters are dim, probably a reveal that fills in on scroll.",
+   "how": "Put a small image inside a headline line, and let words light up as you scroll.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  },
+  {
+   "type": "frame",
+   "name": "Faint grid lines behind everything",
+   "what": "The black ground has thin grey grid lines in squares, and photos are stacked at an angle with a handwritten white line drawn across them. A circular 'scroll to explore' label turns around a photo at the first screen.",
+   "how": "Add a very faint grid behind the content so photos and type seem to be placed on it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Scattered captions beside photos",
+   "what": "On the first screen photos sit at different sizes, each with a tiny caption: a vertical one at the left, one at the right and one above the stack.",
+   "how": "Hang tiny captions off photos at different edges to make the layout feel placed by hand.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Phone keeps the scattered layout",
+   "what": "On phone the photos stack down the page, the wordmark sits in the middle, and the floating menu bar overlaps the lower photo with the circular label behind it.",
+   "how": "Keep the floating bar on mobile and let it overlap the content.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

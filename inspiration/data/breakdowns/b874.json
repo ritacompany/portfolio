@@ -1,0 +1,61 @@
+{
+ "summary": "A loud, comic-book style studio site: a white top bar with a black rule, a heavy-outlined tile mosaic and a boxed Filter button with a hard offset shadow.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "White bar with a black rule and icon block",
+   "what": "A fixed 87px white bar holds the bold 'Studio Job' wordmark and five main links (Gallery, Shop, Work, News, About) in Graphik 18px regular. A thick black vertical rule splits off the search and bag icons at the right. The page has 14 links in all, and on phone it collapses to a menu icon, centred wordmark and the two icons. The hover test caught no style change on the links, so how they react needs a look in the browser.",
+   "how": "Use a plain white bar with a thick rule before the utility icons, and collapse to icon, name, icons on phone.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Thick black outlines around every tile",
+   "what": "Image tiles sit edge to edge, separated only by thick black rules, so the whole page reads as a comic page grid. Tiles vary in width and height, with the hero strip across the top and a dark rule under the nav.",
+   "how": "Frame his project grid with heavy black rules and no gaps, so it reads as a printed page.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Boxed Filter button with an offset shadow",
+   "what": "A white 'Filter' button with a list icon sits at the bottom of the screen with a thick black border and a hard black offset shadow under it. It stays in the same spot while the page scrolls past in all three scroll screens. The hover test found no change on the nav button it tried.",
+   "how": "Use a fixed bottom button with a hard shadow for his work filter, so it is always in reach.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "hover",
+   "name": "Corner flag and caption on each tile",
+   "what": "Each product tile carries a small yellow corner flag with the section name ('Gallery') cut at an angle, plus a bold title and a light year at the bottom left. The hover test found no style change, so what happens on hover is unknown.",
+   "how": "Mark each project with a small corner flag for its type and a two line caption in the same corner every time.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Mixed display faces on pattern backgrounds",
+   "what": "The hero wordmark is oversized white geometric type, cropped at both edges, over a yellow insect pattern. Stickers and banners switch between a pink slanted comic face, a black italic slab and a yellow outlined block face over blue waves. A rotated vertical line of caps runs down the right edge of the page.",
+   "how": "Keep one clean sans for UI and let one or two loud display faces carry the personality in banners.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "scroll",
+   "name": "Banner strips that cut across the grid",
+   "what": "Full-width strips, like the wave banner with huge yellow outlined words and a black and white checkerboard band, interrupt the tile grid between rows. The words are cropped at the edges, which suggests they move sideways, though the screenshots only show still frames.",
+   "how": "Break his work grid with a full-width strip carrying one phrase, so a long list gets rhythm.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Closing tiles instead of a footer",
+   "what": "The page end is still the tile grid: a 'Visit the gallery' tile, a product with a cartoon bullet sticker and an Instagram tile with the logo at the top left. There is no separate footer block.",
+   "how": "End his page with tiles pointing to Instagram and contact rather than a plain list of links.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A text only page in one grotesk, with outlined pill links, hairline black borders and a tiny burger that fades on hover.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Wordmark and a thin burger",
+   "what": "The only chrome is 'jun.works' with a small tm at the top left and a three line burger icon at the top right, both on plain white.",
+   "how": "Keep the bar to a name and one icon, with nothing else on the page.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Large black sans paragraph",
+   "what": "The intro is a single paragraph in Standard at about 26px, set tight, left aligned, with small superscript numbers and a tiny return arrow and circled question mark inline. The h1 style is 64.8px with -2.9px tracking.",
+   "how": "Write the bio as one big paragraph with small inline symbols and footnote numbers.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Outlined pill links",
+   "what": "LinkedIn, Instagram, Soot and Behance are pills with a 4px black border and a fully round radius, in black text on white, with a 54px type size in the code and about 18px side padding.",
+   "how": "Use outlined pills for social links and tags in the same size as the body text.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Pill text turns white on hover",
+   "what": "On hover the LinkedIn pill text goes from black to white, and in the capture the label seems to disappear because the black fill was not caught. The burger fades from black to light grey at 30% opacity.",
+   "how": "Fade the burger to light grey on hover. The pill fill needs a look in the live page.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "layout",
+   "name": "Lists with dash prefixes under black tags",
+   "what": "Services and Clients are filled black pills with white text, and the items below each start with a long dash. Two columns sit side by side.",
+   "how": "Use filled black pills as list headings over plain lists.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Tag cloud in outlined pills",
+   "what": "Hashtags such as #creative, #branding and #type_design sit as wrapped outlined pills, and a down arrow or up arrow sits in the lower right corner as a fixed jump control.",
+   "how": "Show categories as a wrapped cloud of outlined pills.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "layout",
+   "name": "Phone keeps big text",
+   "what": "On phone the paragraph runs the full width with large type and the burger stays top right, so the page remains a single column of text.",
+   "how": "Keep the big type on mobile and let it run to many lines.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

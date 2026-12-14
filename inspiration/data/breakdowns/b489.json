@@ -1,0 +1,36 @@
+{
+ "summary": "Only the first screen was captured: two cut out hands reaching toward a rotating Keep scrolling badge on charcoal, which is a simple way to open a page.",
+ "elements": [
+  {
+   "type": "image",
+   "name": "Cut out hands with white outline",
+   "what": "Two pasted hand cut outs with a thick white outline reach in from opposite corners, one top right and one bottom left, on flat charcoal. Nothing else is on the first screen.",
+   "how": "Open the portfolio with two or three cut out objects entering from the corners on a flat colour.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "scroll",
+   "name": "Round Keep scrolling badge",
+   "what": "A round off white sticker at the bottom centre has Keep scrolling written twice around its edge and a pointing hand in the middle. The text sits at a different angle in the top and end screenshots, so it probably rotates.",
+   "how": "Use a small round badge with circular text as the scroll cue on the first screen.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "background",
+   "name": "Flat charcoal with no chrome",
+   "what": "The first screen has no header, no logo and no text, only the dark grey fill (about rgb 32) behind the hands. The phone screenshot is a blank pale cream page, so it did not load there.",
+   "how": "Hold the first screen back to one flat colour and two objects, and test it on a phone.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Very large light type in the page code",
+   "what": "The page styles list a 250px custom font at weight 300 with the same line height, left aligned, so the later text is probably huge and light. That text is not in the screenshots.",
+   "how": "Look at the live page below the hands for the large type before copying it.",
+   "seen": "page code"
+  }
+ ]
+}

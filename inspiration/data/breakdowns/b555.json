@@ -1,0 +1,61 @@
+{
+ "summary": "A white, technical-drawing page: monospace caps labels with leader lines, thin grid crosses and huge grotesk sentences with small inline pictures.",
+ "elements": [
+  {
+   "type": "background",
+   "name": "White page with a faint grid and crosses",
+   "what": "The page is plain white with very light vertical and horizontal grid lines and small plus marks where they cross. A cut-out rock with a flower sits in the middle and everything else is laid out around it.",
+   "how": "Put a faint grid with plus marks behind his hero so the layout reads as drawn on a technical sheet.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Callouts with leader lines",
+   "what": "Short monospace caps captions ('FROM DEEP ROOTS, CREATIVITY DRAWS ITS STRENGTH') sit at the end of a thin line that bends at an angle to a small black square on the image. The name card on the right has clipped angled corners and a grey title bar with '/25'.",
+   "how": "Use leader lines to label parts of one hero image, or to link a short note to a point on a project cover.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Three-part top bar with a boxed centre label",
+   "what": "A fixed 47px header holds the name 'SUTERA' at the left, a boxed 'CHANGE REALITY' tag in the centre and a grey 'LOCAL TIME ZUR 06 41 AM' clock at the right, all in monospace caps. There are no link texts in the bar. On phone the tag moves to the right with a box around it.",
+   "how": "Replace a link menu with name left, one boxed tag centre and a live local time right.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Small outlined pill links",
+   "what": "Social links (LINKEDIN, MEDIUM, INSTAGRAM) are tiny monospace caps in pills with a 1px black border, 10px radius and about 2px by 7px padding, at 11.7px. In the footer, external links carry a small green arrow after the label. The hover test found no hover states, so how they react is unknown.",
+   "how": "Use the same pill for his contact links at the page corner and a coloured arrow for links that leave the site.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Huge grotesk sentences with inline pictures",
+   "what": "The about statement is set in NeueHaas at roughly 66px with tight tracking, with small pictures, a sparkle, a chain and a coral set in the text line. One phrase ('humans and machines') sits in a thin rounded outline box. Small text uses PP Neue Montreal in 10px uppercase.",
+   "how": "Write his about statement as one big sentence, drop small images between words and box the key phrase with a thin outline.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Lists with hairline rules and grey subtitles",
+   "what": "The talks section pairs a big heading with two narrow columns. Each row is a black label with a green arrow, a grey subtitle underneath and a thin black rule between rows.",
+   "how": "Use it for his talks or press list: label, grey one-line detail and a hairline between.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "footer",
+   "name": "Wordmark, back-to-top and a reaction clip",
+   "what": "The footer has a script style wordmark, a boxed up arrow labelled 'TOP' in the centre, 'REACH OUT TO ME OVER HERE AT:' with two pill links on the right and a small video of a person waving at the bottom left. The page loads Lenis smooth scroll and a WebGL canvas.",
+   "how": "End his page with a small personal clip and a boxed back-to-top button.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

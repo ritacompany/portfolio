@@ -1,0 +1,61 @@
+{
+ "summary": "A giant chrome script word as the hero, tiny condensed type around it and a caps menu with city clocks.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Huge chrome script as the hero",
+   "what": "The word 'Studio' is a glossy chrome lettered script that runs the full width of the first screen, with small decorative objects stuck on the last letters. A tiny caps line above it mixes a sans and an italic serif: 'We're your friendly design studio'.",
+   "how": "Make one oversize display word the hero and keep every other line on the screen tiny.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Split bar: logo, three links, two clocks",
+   "what": "A fixed bar 57px tall with the logo and a descriptor at left, PROJECTS, ABOUT and CONTACT in small caps in the middle, and two city times (NY and LA) at the right.",
+   "how": "Put your city and the local time in the right of the bar next to three plain caps links.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Narrow caps with italic serif words",
+   "what": "Body copy is Arial Narrow at 16px, justified in three columns, and key words switch to a small italic serif. Section titles are 52px uppercase narrow with -2.6px tracking.",
+   "how": "Use a narrow sans for text and a single italic serif word as the accent inside a line.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Outlined pill ticker for services",
+   "what": "A row of services (web design, art direction, paid ads, strategy) sits as outlined rounded pills in caps, with a globe icon and italic serif phrases between them, and it runs off the right edge.",
+   "how": "Show your services as a row of outlined pills with a scribbled phrase between them.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Cover with a caption line above",
+   "what": "Each project cover is a tall portrait image with the name in white caps over it, and a thin caption above the image: 'Playful luxury for' plus the client in italic serif at the left and the project number and services at the right.",
+   "how": "Put a one line caption above each cover, with the number and scope on the right.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Index footer with a second giant word",
+   "what": "The page ends with three small columns (About, Projects, Services) in tiny text under a hairline, then the word 'Studio' in a huge black serif script and a row of caps links at the bottom.",
+   "how": "End with an index of all projects in small text, then a large closing word.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "hover",
+   "name": "Hover test showed no change",
+   "what": "The card hover recorded no style change on the Apparis cover and the nav hover could not run (the target was outside the view), so the live hover needs a look in the browser. The page code points to Barba or Swup page transitions and a WebGL canvas.",
+   "how": "Look at the live page to see the cover and page transition before copying them.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  }
+ ]
+}
