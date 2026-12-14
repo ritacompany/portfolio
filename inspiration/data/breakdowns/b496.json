@@ -1,0 +1,61 @@
+{
+ "summary": "A grid of bordered project tiles where the device mock shrinks and lifts on hover to reveal a mono caption, under a one line centred intro and tiny right aligned links.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Device shrinks and lifts, caption slides up",
+   "what": "On hover the device mock in the tile scales to 90 percent and moves up 20px, while a caption bar rises from below the tile: TICKET MOTION / FOR SOCRATICA on the left and NEXT.JS on the right in grey mono capitals, divided from the tile by a hairline. At rest the tile shows only the device.",
+   "how": "Use it on the work grid: the cover shrinks slightly and a one line caption with the client and the tech slides in from the bottom edge.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Three tiny links at the top right",
+   "what": "The only navigation is Writing, Twitter and Resume at the top right in small grey type, plus a small rounded logo square at the left. On hover Writing changes from grey (rgb 100) to a bright blue (rgb 28 104 255), the same blue as the word New York in the headline.",
+   "how": "Keep the header to a logo and three small grey links that turn the accent colour on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Serif and italic accent headline",
+   "what": "The centred line Hi, I'm Josh. Now in New York. is set in a serif at about 40px with the place in blue italic, and the sub line below is grey sans at about 18px. Both are centred over the grid.",
+   "how": "Open with one centred sentence where a single word is italic and in the accent colour.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Square tiles with hairline borders",
+   "what": "Projects sit in a three column grid of white tiles with a 1px light grey outline on a pale grey page, about 450px square with about 12px gaps. Each tile holds one centred device frame, either a monitor or a phone, and no text at rest.",
+   "how": "Put each project cover in a white outlined square on a grey page, with the same device frame in every tile.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Mixed devices keep the rhythm",
+   "what": "Phones and monitors alternate through the grid so the tiles vary without changing size. The covers are screens of real sites and apps rather than flat images.",
+   "how": "Mix phone and desktop mocks in one fixed size tile grid to get variety without a masonry layout.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "button",
+   "name": "Floating Featured on pill",
+   "what": "A white pill with a soft shadow floats near the bottom of the viewport on the first screen and on phone, holding Featured on and a row of publication logos in grey.",
+   "how": "Use a floating bottom pill for press or client names so it stays visible without taking a section.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Phone shows the caption at rest",
+   "what": "On a 390 wide screen the tiles stack one per row and the caption bar (TICKET MOTION / FOR SOCRATICA, NEXT.JS) is always visible under each device, since there is no hover.",
+   "how": "On touch screens show the hover caption at rest, as a fixed strip under the cover.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}
