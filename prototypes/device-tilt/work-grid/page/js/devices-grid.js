@@ -10,6 +10,10 @@ const local = location.hostname === 'localhost';
 const { DEFAULTS, KEY, MODEL_CASE } = globalThis.WG3D;
 // the Haven phone's own screen: the welcome screen (his ask, 11 Dec), drawn from screens/haven-welcome.html
 const WELCOME = 'assets/screens/haven-welcome.webp';
+// his own screen pictures from his final Send back (14 Dec): MKDAF.png on the laptop, hvn.png on the phone, cropped to
+// each screen's shape. They are the starting screens when present; without them the earlier ones show.
+const HIS_SCREEN = { laptop: 'assets/screens/laptop-screen.webp', phone: 'assets/screens/phone-screen.webp' };
+const his = {};
 const TO = location.origin === 'null' ? '*' : location.origin;
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').values || {}; } catch { return {}; } })();
 const S = { ...DEFAULTS };
@@ -298,8 +302,13 @@ async function texFrom(blob, kind) {
 }
 async function showScreen(d) {
   if (!d.ready) return;
-  let tex = d.modelScreen;
+  let tex = d.modelScreen, mine = null;
+  if (!uploads[d.kind]) {
+    his[d.kind] ||= fetch(HIS_SCREEN[d.kind]).then((r) => (r.ok ? r.blob() : null)).then((b) => b && texFrom(b, d.kind)).catch(() => null);
+    mine = await his[d.kind];
+  }
   if (uploads[d.kind]) tex = uploads[d.kind];
+  else if (mine) tex = mine;
   else if (d.kind === 'phone') {
     welcome.wait ||= fetch(WELCOME).then((r) => r.blob()).then((b) => texFrom(b, 'phone')).then((t) => (welcome.tex = t)).catch(() => null);
     tex = (await welcome.wait) || d.modelScreen;
@@ -308,7 +317,7 @@ async function showScreen(d) {
   const o = d.modelScreen;
   tex.wrapS = o.wrapS; tex.wrapT = o.wrapT; tex.anisotropy = o.anisotropy;
   for (const m of d.screens) if (m.map !== tex) { m.map = tex; m.needsUpdate = true; }
-  d.screenIs = uploads[d.kind] ? 'upload' : d.kind === 'phone' && tex === welcome.tex ? 'welcome' : 'model';
+  d.screenIs = uploads[d.kind] ? 'upload' : mine && tex === mine ? 'his' : d.kind === 'phone' && tex === welcome.tex ? 'welcome' : 'model';
   d.draw();
 }
 

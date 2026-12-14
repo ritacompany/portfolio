@@ -1,27 +1,25 @@
-// Starting values for the 3D devices in the work grid (his second Send back of 11 Dec), shared by the preview
-// (devices-grid.js) and the tuner (tuner.js). KEY is where the tuner saves. MODEL_CASE is each model's own case colour,
-// which the case colour is measured against. Screen pictures he uploads are kept apart (IndexedDB, SCREENS).
+// Starting values for the 3D devices in the work grid: his final Send back of 14 Dec ("This is final, so you can like
+// lock these in"), shared by the preview (devices-grid.js) and the tuner (tuner.js). KEY is where the tuner saves; it
+// moved to v3 with these values, so every browser starts from them rather than an older saved copy. MODEL_CASE is each
+// model's own case colour, which the case colour is measured against. Screen pictures he uploads are kept apart
+// (IndexedDB, SCREENS).
 globalThis.WG3D = {
-  KEY: 'wg3d-tuner-v2',
+  KEY: 'wg3d-tuner-v3',
   SCREENS: 'wg3d-screens',
   MODEL_CASE: { laptop: '#3e3b3f', phone: '#cdcdcd' },
   DEFAULTS: {
-    // hover: the mode and what happens on leaving are shared; each device has its own zoom, turn and speeds (his ask, 12 Dec)
-    hoverMode: 'pose', leave: 'back',
-    // the speeds went on 12 Dec (his call): the devices move on the card's own clock, Hover timing (fade)
-    lapSide: 9.4, lapUpdown: 15, lapLift: 1.135,
-    phoneSide: 9.4, phoneUpdown: 15, phoneLift: 1.135,
-    lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapOpen: 103.2, phoneTurn: -28.2, phoneTip: -17, phoneLean: -10.6,
-    size: 1.1, lapSize: 1.07, phoneSize: 0.86, square: 'off', theme: 'dark',
-    camHeight: 17.7, shine: 0.32, light: 0.9, screen: 1,
-    sqSize: 1.16, sqY: 23, sit: 16, lapY: 27, phoneY: 21,
-    lapCase: '#39363a', phoneCase: '#5d4fc4',
-    // more hover (his ask, 12 Dec): rise and sideways move in px, which edge holds while it grows (0 bottom, 100 top),
-    // extra tip, lean and lid while hovered; all at rest by default, so the hover is as he left it
-    lapRise: 0, lapGrow: 0, lapShift: 0, lapHoverTip: 0, lapHoverLean: 0, lapHoverLid: 0,
-    phoneRise: 0, phoneGrow: 0, phoneShift: 0, phoneHoverTip: 0, phoneHoverLean: 0,
-    // the Layout tab (his ask, 12 Dec): every element dimension in frame px at 1440; these are the Figma frame's
+    theme: 'dark', hoverMode: 'pose', leave: 'back', square: 'off', screen: 1,
+    // Laptop
+    lapSize: 1.14, lapY: 12, lapOpen: 103.2, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapCase: '#39363a',
+    lapLift: 1.135, lapGrow: 14, lapSide: 9.4, lapUpdown: 15, lapRise: 0, lapShift: 0, lapHoverTip: 0, lapHoverLean: 0, lapHoverLid: 0,
+    // Phone
+    phoneSize: 0.95, phoneY: 12, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneCase: '#5d4fc4',
+    phoneLift: 1.233, phoneGrow: 0, phoneSide: 0, phoneUpdown: 13.1, phoneRise: -19, phoneShift: 0, phoneHoverTip: -14.4, phoneHoverLean: 0,
+    // Shared
+    size: 1.1, sqSize: 1.16, sqY: 23, sit: 16, fade: 668, camHeight: 17.7, shine: 0.33, light: 0.9,
+    // Layout, in frame px at 1440. Heading gap 4 and arrow 12 are his 14 Dec Figma frame: the 8 and 14 in the Send back
+    // were the tuner's older starting values kept in his browser's saved copy, not values he set.
     cardH: 507, padX: 40, padY: 40, kindGap: 4, arrow: 12, tagGap: 9, tagsUp: 0, sqRound: 0,
-    titleY: 28, titleX: 40, secTop: 112, secBottom: 104, rule: 1, fade: 400,
+    titleY: 28, titleX: 40, secTop: 108, secBottom: 108, rule: 1,
   },
 };

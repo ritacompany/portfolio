@@ -11,7 +11,7 @@ for (const where of [undefined, '/opt/node22/lib/node_modules', '/usr/local/lib/
 }
 const mode = process.argv[2];
 // a check that does not exist must fail, never print "passed" for doing nothing
-const MODES = ['bold', 'cases', 'collapse', 'cursorlabel', 'defaults', 'fadesync', 'figma', 'gap', 'heights', 'hover', 'hoverplus', 'hoverpose', 'island', 'layout', 'lid', 'motionsync', 'perhover', 'pill', 'resize', 'responsive', 'sliders', 'spacing', 'state', 'tabs', 'taste', 'toolcheck', 'uploads', 'welcome'];
+const MODES = ['bold', 'cases', 'collapse', 'cursorlabel', 'defaults', 'fadesync', 'figma', 'final', 'gap', 'heights', 'hover', 'hoverplus', 'hoverpose', 'island', 'layout', 'lid', 'motionsync', 'perhover', 'pill', 'resize', 'responsive', 'sliders', 'spacing', 'state', 'tabs', 'taste', 'toolcheck', 'uploads', 'welcome'];
 if (!MODES.includes(mode)) { console.log(`FAILED\n- no check called ${mode}`); process.exit(1); }
 const ROOT = path.join(__dirname, 'page');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.png': 'image/png' };
@@ -281,8 +281,10 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       });
       const near = (a, b, what) => ok(Math.abs(a - b) <= 2, `${what}: ${a.toFixed(1)} against Figma ${b}`);
       ok(g.dark, 'not opening in Dark');
-      near(g.title.y, 111.5, 'title top'); near(g.title.h, 176, 'title band height');
-      const T = 111.5 + 176, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
+      // the frame puts the section 111.5 down; his final Send back set Space above to 108 (14 Dec), so the section starts
+      // there and everything inside it is measured from it against the frame
+      near(g.title.y, 108, 'title top (his Space above, 108)'); near(g.title.h, 176, 'title band height');
+      const T = 108 + 176, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
       g.cards.forEach((c, i) => {
         near(c.card.x, 480 * i + (i ? 0 : 0), `card ${i + 1} left`); near(c.card.w, 480, `card ${i + 1} width`); near(c.card.h, 507, `card ${i + 1} height`);
         near(c.name.y, T + 41, `card ${i + 1} name top`); near(c.kind.y, T + 41 + 22, `card ${i + 1} second line top`);
@@ -375,12 +377,13 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       return { kind: d.kind, top: (H - 1 - hi) / k, bottom: (H - lo) / k };
     }));
     if (mode === 'defaults') {
-      // his Send back of 11 Dec, typed here from his message, not read from defaults.js
-      // his second Send back of 11 Dec, typed here from his message, not read from defaults.js
-      const HIS = { theme: 'dark', lapSize: 1.07, lapY: 27, lapOpen: 103.2, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapCase: '#39363a',
-        phoneSize: 0.86, phoneY: 21, phoneTurn: -28.2, phoneTip: -17, phoneLean: -10.6, phoneCase: '#5d4fc4', size: 1.1, sqSize: 1.16, sqY: 23, sit: 16,
-        lapSide: 9.4, lapUpdown: 15, lapLift: 1.135, phoneSide: 9.4, phoneUpdown: 15, phoneLift: 1.135, /* his speeds went 12 Dec: the card's timing */
-        camHeight: 17.7, shine: 0.32, light: 0.9 };
+      // his final Send back of 14 Dec, typed here from his message, not read from defaults.js; the heading gap 4 and arrow
+      // 12 are his 14 Dec Figma frame (the 8 and 14 in the Send back were an older saved copy of the starting values)
+      const HIS = { theme: 'dark', lapSize: 1.14, lapY: 12, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapLift: 1.135, lapGrow: 14, lapUpdown: 15,
+        phoneSize: 0.95, phoneY: 12, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneLift: 1.233, phoneRise: -19, phoneSide: 0, phoneUpdown: 13.1, phoneHoverTip: -14.4,
+        secTop: 108, secBottom: 108, size: 1.1, sqSize: 1.16, sqY: 23, sit: 16, fade: 668, camHeight: 17.7, shine: 0.33, light: 0.9,
+        kindGap: 4, arrow: 12,
+        /* unchanged in it, so as before */ lapOpen: 103.2, lapCase: '#39363a', phoneCase: '#5d4fc4', lapSide: 9.4 };
       const p = await open(1440, 900); await p.waitForTimeout(1500);
       const V = await p.evaluate(() => ({ ...window.__tuner.V }));
       const S = await p.frame({ url: /grid\.html/ }).evaluate(() => ({ ...window.__wg3d.S }));
@@ -670,7 +673,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const s2 = await scales();
       ok(Math.abs(s2.phone - 1.05) < 0.01 && Math.abs(s2.laptop - 1) < 0.01, 'phone hover: ' + JSON.stringify(s2));
       // his old saved values (one hover set for both) carry into each device on the next load
-      await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v2');
+      await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v3');
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
       const m = await p.evaluate(() => { const V = window.__tuner.V; return [V.lapSide, V.phoneSide, V.lapLift, V.phoneLift, V.phoneUpdown]; });
       ok(JSON.stringify(m) === JSON.stringify([21, 21, 1.2, 1.2, 7]), 'old saved hover not carried over: ' + m);
@@ -764,7 +767,8 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const hover = (n, on) => fr().evaluate(([n, on]) => document.querySelector(`[data-card=${n}]`).dispatchEvent(new PointerEvent(on ? 'pointerenter' : 'pointerleave', { pointerType: 'mouse' })), [n, on]);
       const settle = () => p.waitForTimeout(2500);
       // a hover that only zooms, so the drawn edges can be compared with rest
-      await set({ phoneSide: 0, phoneUpdown: 0, lapSide: 0, lapUpdown: 0, phoneLift: 1.3, lapLift: 1.2 });
+      // his final values set Rise, Tip, Grow on hover: clear them so each one is tried from a plain zoom
+      await set({ phoneSide: 0, phoneUpdown: 0, lapSide: 0, lapUpdown: 0, phoneLift: 1.3, lapLift: 1.2, phoneRise: 0, phoneGrow: 0, phoneShift: 0, phoneHoverTip: 0, phoneHoverLean: 0, lapRise: 0, lapGrow: 0, lapShift: 0, lapHoverTip: 0, lapHoverLean: 0, lapHoverLid: 0 });
       await hover('haven', false); await hover('framework', false); await settle();
       const rest = await geo();
       await hover('haven', true); await settle();
@@ -839,7 +843,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
         [{ rule: 0 }, (d) => near(d.rule + d.ruleTitle, 0, 'Hairlines 0')],
       ];
       const DEF = await p.evaluate((K) => Object.fromEntries(K.map((k) => [k, globalThis.WG3D.DEFAULTS[k]])), KEYS);
-      ok(d0.padX === 40 && d0.padY === 40 && Math.abs(d0.cardH - d0.cardW * 507 / 480) <= 1 && d0.secTop === 112 && d0.secBottom === 104 && d0.rule === 1, 'starting values are not the frame: ' + JSON.stringify(d0));
+      ok(d0.padX === 40 && d0.padY === 40 && Math.abs(d0.cardH - d0.cardW * 507 / 480) <= 1 && d0.secTop === 108 && d0.secBottom === 108 && d0.rule === 1, 'starting values are not the frame: ' + JSON.stringify(d0));
       for (const [v, test] of tries) { await p.setVals(v); const d = await m(); test(d); out[Object.keys(v)[0]] = Object.values(v)[0]; await p.setVals(DEF); }
       const back = await m();
       ok(JSON.stringify(back) === JSON.stringify(d0), 'starting values do not bring the frame back');
@@ -879,6 +883,20 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       await p.mouse.move(out.x, out.y); await p.waitForTimeout(300); await p.mouse.move(c.x, c.y); await p.waitForTimeout(50);
       const z = await read('haven'); ok(z.h > 0.999, 'timing 0: device at ' + z.h);
       console.log(JSON.stringify(log));
+    }
+    if (mode === 'final') {
+      // his two screen pictures (MKDAF.png on the laptop, hvn.png on the phone) are the starting screens, kept in the
+      // page's own files so the site gets them too, and drawn on each device with no upload in the browser
+      const files = { laptop: path.join(ROOT, 'assets/screens/laptop-screen.webp'), phone: path.join(ROOT, 'assets/screens/phone-screen.webp') };
+      for (const [k, f] of Object.entries(files)) ok(fs.existsSync(f) && fs.statSync(f).size > 10000, `${k} screen picture missing: ${f}`);
+      const p = await open(1440, 900); await p.waitForTimeout(3500);
+      const fr = p.frame({ url: /grid\.html/ });
+      for (const kind of ['laptop', 'phone']) {
+        const c = await screenColour(fr, kind);
+        ok(c.is === 'his', `${kind} screen is ${c.is}, not his picture`);
+        ok(c.img && (kind === 'laptop' ? c.img[0] / c.img[1] > 1.4 && c.img[0] / c.img[1] < 1.7 : c.img[1] / c.img[0] > 2 && c.img[1] / c.img[0] < 2.3), `${kind} picture shape ${c.img}`);
+        console.log(kind, JSON.stringify(c));
+      }
     }
     if (mode === 'toolcheck') {
       const tc = '/home/user/ritacompany/claude-harness/skills/tool-defaults/scripts/tool-check.mjs';

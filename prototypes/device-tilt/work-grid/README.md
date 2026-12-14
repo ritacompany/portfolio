@@ -109,3 +109,11 @@ R -9.84); the band is 176; the card headings are bold white, 4 apart; arrows are
 are Neutral/050; the bars between tags are Neutral/675; tags centre on their row. Left as the other cards: the first
 card's tags are Neutral/200 in the frame where the other two are white, and "iOS app" is Regular. The check runner
 now fails on a check name it does not know, instead of passing it.
+
+## 14 Dec: his final values, locked in
+His final Send back is now the starting state (`js/defaults.js`, saved under a new key so every browser starts
+from it). Two values in it were left out on purpose: the heading gap 8 and arrow 14 were an older saved copy in his
+browser, so the 14 Dec frame's 4 and 12 stand. His Space above and below of 108 differ from the frame's 111.5 and
+stand, because he set them. His two screen pictures (MKDAF.png, hvn.png) start the screens once they are saved as
+`page/assets/screens/laptop-screen.webp` and `phone-screen.webp`; until then each device shows its built in screen.
+Before the grid goes on the site the Sketchfab licences of both models still need checking (see `../README.md`).
