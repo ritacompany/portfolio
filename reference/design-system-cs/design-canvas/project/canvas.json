@@ -40,39 +40,60 @@
   "view": "canvas"
  },
  "noteOrder": [
-  "label-A",
-  "label-B",
+  "title",
   "label-C",
-  "s-master"
+  "label-B",
+  "label-A",
+  "s-master",
+  "question"
  ],
  "notes": {
-  "label-A": {
-   "x": -1520,
-   "y": -300,
-   "w": 1440,
-   "fill": "gray",
-   "text": "A \u00b7 Haven order. The stake first (Mondai is a startup with a system that now has two kinds of reader), then where I came in and what I made, with AI scalable named last and still being built as the final line. One image edge to edge: the kit grown into today's look. Covers: A situation and stake, B where I started and what I made, C AI scalable in plain words, D still being built, E meta row and statement."
-  },
-  "label-B": {
-   "x": -3040,
-   "y": -300,
-   "w": 1440,
-   "fill": "gray",
-   "text": "B \u00b7 Answer first. What I designed and built and why it is AI scalable lead the right column; Mondai's situation comes second as the reason for the choice. Two frames side by side: the kit narrow, Mondai today wide. Covers: A situation and stake, B where I started and what I made, C AI scalable in plain words, D still being built, E meta row and statement."
+  "title": {
+   "x": -4560,
+   "y": -640,
+   "kind": "title1",
+   "text": "Hero, round 1",
+   "maxW": 6000
   },
   "label-C": {
    "x": -4560,
    "y": -300,
-   "w": 1440,
+   "w": 640,
+   "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 The reader that can't ask. Opens on what AI can't do (ask what a colour or component is for), so the statement and the stake carry one idea. The kit sits under the statement and Mondai today under the paragraphs, so the image is read inside the hero, not after it. Covers: A situation and stake, B where I started and what I made, C AI scalable in plain words, D still being built, E meta row and statement."
+   "text": "C \u00b7 The reader that can't ask\nOpens on what AI can't do. Images sit inside the hero, under each column.\nLook at: does the image there help or crowd the text?"
+  },
+  "label-B": {
+   "x": -3040,
+   "y": -300,
+   "w": 640,
+   "size": "l",
+   "fill": "gray",
+   "text": "B \u00b7 Answer first\nWhat I made and why leads. Mondai's situation comes second. Two images side by side.\nLook at: does leading with the work feel confident or abrupt?"
+  },
+  "label-A": {
+   "x": -1520,
+   "y": -300,
+   "w": 640,
+   "size": "l",
+   "fill": "gray",
+   "text": "A \u00b7 Haven order\nMondai's situation first, then what I made. One image, edge to edge.\nLook at: does the opening earn its place before your work shows up?"
   },
   "s-master": {
-   "x": 1520,
-   "y": 0,
-   "w": 460,
+   "x": 0,
+   "y": -300,
+   "w": 640,
+   "size": "l",
    "fill": "gray",
-   "text": "Master holds only blocks you approve, so it is empty until the hero is picked. The hero is the first block; section 8, what's still open, comes last."
+   "text": "Master\nEmpty until you pick a hero. Approved blocks land here, top to bottom.\nMy pick: A. It opens the way Haven does."
+  },
+  "question": {
+   "x": 720,
+   "y": -300,
+   "w": 640,
+   "size": "l",
+   "fill": "teal",
+   "text": "Your call\nRole says Founding designer, to match the framework page. Your CS3 notes say lead designer. Keep Founding designer?"
   }
  },
  "order": [

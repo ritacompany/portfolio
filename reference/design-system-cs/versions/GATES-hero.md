@@ -11,8 +11,14 @@ Scope: the hero block run through the case-study-canvas skill: points, versions 
 - [ ] G2: Reader check, three Sonnet runs on the current text, every version PASS.
   CHECK: node reference/design-system-cs/versions/check-hero.mjs reader
   EXPECT: HERO-PASS
-  EVIDENCE: pending. First draft failed 3 of 3 (r1/); fixed text not yet rechecked (six sub agent turn limit).
+  EVIDENCE: round 2, 14 Dec: two runs written, their one shared flag (Mondai in the statement) fixed by removing it; third run held by the words hook, its reported verdict clean. Statement fix not rechecked. check-hero.mjs reader still reads the pre fix result, so the gate stays open until a full three run recheck of the current text.
 - [x] G3: Canvas holds only the Master (empty black page) and Hero · A, B, C to its left; the three old structures removed. Canvas guard and copy guard passed on publish.
   EVIDENCE: publish of 14 Dec accepted by the guard; canvas files now Main, hero-a, hero-b, hero-c and the index.
 - [x] G4: Round committed and pushed to claude/busy-hawking-pf14c4; HANDOFF names the round and the next action.
   EVIDENCE: commit below, pushed 14 Dec
+- [x] G5: His 14 Dec note: each frame on the canvas has a short, clean note above it (what it is, what to look at), and any question that matters sits on the canvas, not only in chat.
+  EVIDENCE: canvas version 38: title note, one short note above each version and the Master, the one question in teal above the Master.
+- [x] G6: The case-study-canvas skill says round notes live on the canvas and the chat message stays to what he needs, so later rounds and sessions keep it.
+  CHECK: node -e "const t=require('fs').readFileSync('.claude/skills/case-study-canvas/SKILL.md','utf8');if(/Notes on the canvas/.test(t)&&/background work/.test(t))console.log('SKILL-OK');else process.exit(1)"
+  EXPECT: SKILL-OK
+  EVIDENCE: SKILL-OK, 14 Dec

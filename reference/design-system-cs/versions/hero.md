@@ -54,7 +54,7 @@ Meta row on all three: Design System CS. Role: Founding designer. Affiliate: Mon
 Layout: Haven order: stake first, then where I came in and what I made. One image edge to edge, the kit grown into today's look.
 Covers: A, B, C, D, E.
 
-Statement: Designed as a system that people and AI can both build Mondai's screens from.
+Statement: Designed as a design system that people and AI can both build screens from.
 
 Right, paragraph one: Mondai is a startup that hasn't launched yet, and like any product of its kind it's expected to have a design system of its own. That system now has two kinds of reader: AI can build screens inside a design file, and what it builds is only as good as what the system tells it.
 
@@ -65,18 +65,18 @@ Right, paragraph two (neutral 525): When I started, Mondai had a button, a colou
 Layout: Answer first: what I made and why it is AI scalable lead; Mondai's situation follows as the reason. Two frames side by side, kit narrow and today wide.
 Covers: A, B, C, D, E.
 
-Statement: Designed as a system that keeps a Mondai screen looking like Mondai, whether a person or an AI built it.
+Statement: Designed as a system that keeps every screen looking like it belongs, whether a person or an AI built it.
 
-Right, paragraph one: I designed and built Mondai's design system, starting from a button, a colour palette, four brand images and two typefaces. Then I made it readable by AI as well as people: each part says what it's for, so either can build Mondai's screens from it. I call that AI scalable.
+Right, paragraph one: I designed and built the design system for Mondai, the startup where I work, starting from a button, a colour palette, four brand images and two typefaces. Then I made it readable by AI as well as people: each part says what it's for, so either can build Mondai's screens from it. I call that AI scalable.
 
-Right, paragraph two (neutral 525): That choice comes from where Mondai stands. It's a startup that hasn't launched, and a product like it is expected to have a system of its own. AI can now build inside a design file, but only as well as the system explains itself. Built this way, Mondai's design can grow as AI gets better, and the quality doesn't depend on who or what drew a screen. The system is still being built, and the page ends on what it doesn't do yet.
+Right, paragraph two (neutral 525): That choice comes from where Mondai stands. It hasn't launched, and a product like it is expected to have a system of its own. AI can now build inside a design file, but only as well as the system explains itself. Built this way, Mondai's design can grow as AI gets better, and the quality doesn't depend on who or what drew a screen. The system is still being built, and the page ends on what it doesn't do yet.
 
 ### Hero · C
 
 Layout: The reader that can't ask: opens on what AI can't do, so statement and stake are one idea. Kit under the statement, Mondai today under the paragraphs.
 Covers: A, B, C, D, E.
 
-Statement: Designed as a system a person or an AI can build Mondai's screens from without asking me what anything means.
+Statement: Designed as a system a person or an AI can build screens from without asking me what anything means.
 
 Right, paragraph one: AI can now build screens inside a design file, but it can't ask a designer what a colour or a component is for. That matters for Mondai, a startup that hasn't launched: a product like it is expected to have a design system of its own, so Mondai's had to answer those questions itself.
 
@@ -87,5 +87,5 @@ Right, paragraph two (neutral 525): It started as a button, a colour palette, fo
 - Humanizer, run as the skill (draft, audit, final) on every line; voice matched to his shipped Haven and framework heroes.
 - Copy guard (`reference/cs2/check-copy.mjs --fragments`): CS2COPY_PASS on the final text; the canvas guard passed on publish.
 - Reader check, three Sonnet runs on all versions together (`../reader-check/hero-r1/r1/`): all three FAILED on the first draft. Flags, each from at least two runs: "AI scalable" used before it was defined (A, B, C) and the launch line not following from the line before it (A, B). Both fixed in the text above: the term is now named after its meaning, and the launch line is joined to what comes before it.
-- Reader check on the fixed text: NOT RUN yet. The session limit of six sub agents a turn was reached; it runs first thing next turn on `../reader-check/hero-r1/copy_num.txt`.
+- Reader check on the fixed text (`../reader-check/hero-r1/run1.txt`, `run2.txt`, `result.txt`): the two earlier flags are gone. Both written runs flagged one new thing, "Mondai" in the left statement before the page introduces it. Fixed: the statements no longer name Mondai, the way Haven's and the framework's do not; B's first paragraph now introduces Mondai as the startup where I work. The third run was held by the words hook before it could write; its reported verdict was no flags on any version. The statement fix itself is not rechecked.
 
