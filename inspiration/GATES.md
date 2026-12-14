@@ -48,7 +48,7 @@ database, with each saved website picked apart into its elements and his own not
 - [x] G9: Screenshots of the page at phone and desktop width reviewed by eye against his tool look.
   EVIDENCE: Reviewed elements grid and site detail at 1440, list and detail sheet at 390. Fixed hover crops filling tiles as zoomed text; they now sit whole in the tile. 14 Dec.
 
-- [ ] G10: The work is committed and pushed to claude/vibrant-darwin-s0l7ip.
+- [x] G10: The work is committed and pushed to claude/vibrant-darwin-s0l7ip.
   CHECK: node scripts/inspiration/check-pushed.mjs
   EXPECT: PUSHED OK
-  EVIDENCE: pending
+  EVIDENCE: PUSHED OK at commit c25d9cb, 14 Dec.
