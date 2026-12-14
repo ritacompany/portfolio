@@ -101,3 +101,11 @@ His square offset ("Square up or down") is now in frame pixels scaled with the w
   white flood.
 - Mobile and tablet have no hover; his note is that the cards will get a learn more button there instead. Nothing
   built for it yet.
+
+## 14 Dec: the frame again
+
+He updated "new work section" (node 6640:27637). WRK is 164 in Neutral/050 with its own letter spacing (W -3.28,
+R -9.84); the band is 176; the card headings are bold white, 4 apart; arrows are 12, 3 in from the right; the squares
+are Neutral/050; the bars between tags are Neutral/675; tags centre on their row. Left as the other cards: the first
+card's tags are Neutral/200 in the frame where the other two are white, and "iOS app" is Regular. The check runner
+now fails on a check name it does not know, instead of passing it.

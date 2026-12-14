@@ -14,7 +14,11 @@
 
    Layout controls (12 Dec, his ask): every dimension of the elements is a --lay-* number in frame pixels at
    1440, set from the tuner's Layout tab; the defaults below are the frame. A size is the number times one
-   frame pixel (--k), never less than the number times its floor ratio (the floors the page had before). */
+   frame pixel (--k), never less than the number times its floor ratio (the floors the page had before).
+
+   Frame update (14 Dec, his ask): WRK at 164 in Neutral/050 with its own letter spacing (W -3.28, R -9.84), the band
+   176 tall; the card headings bold white, 4 apart; arrows 12, 3 in from the right; the squares Neutral/050;
+   the bars between tags Neutral/675 and the tags centred on their row. */
 
 .wg-d {
   --k: calc(min(100vw, 1920px) / 1440);
@@ -33,11 +37,12 @@
   padding-block: calc(var(--lay-top, 112) * max(var(--k), calc(72px / 112))) calc(var(--lay-bottom, 104) * max(var(--k), calc(72px / 104)));
 }
 .wg-d.wg-dark {
-  --wg-head: var(--neutral-100);  /* Figma: portfolio neutral 100 */
+  --wg-head: var(--neutral-000);  /* Figma: the headings are white since 14 Dec */
+  --wg-title: var(--neutral-050);
   --wg-tag: var(--neutral-000);   /* white */
-  --wg-sep: var(--neutral-590);
+  --wg-sep: var(--neutral-675);
   --wg-rule: var(--neutral-700);  /* the frame's hairlines and the square share neutral 700 */
-  --wg-ph: var(--neutral-700);
+  --wg-ph: var(--neutral-050);    /* the light square of 14 Dec */
   --wg-hover-bg: var(--neutral-050); --wg-hover-ink: var(--neutral-900);
 }
 
@@ -48,8 +53,8 @@
   display: block;
   padding: calc(var(--lay-title-y, 28) * max(var(--k), calc(20px / 28))) calc(var(--lay-title-x, 40) * max(var(--k), 0.4px));
   border-top: var(--wg-rule-w) solid var(--wg-rule);
-  font: 500 max(56px, calc(var(--k) * 165.832))/0.98 var(--font); letter-spacing: -0.0058em;
-  color: var(--wg-head); text-box: trim-both cap alphabetic;
+  font: 500 max(56px, calc(var(--k) * 164))/0.98 var(--font); letter-spacing: -0.04em;
+  color: var(--wg-title, var(--wg-head)); text-box: trim-both cap alphabetic;
 }
 
 /* Grid: full bleed, three cells of a third each, hairlines top and bottom and between, and down the right */
@@ -77,16 +82,18 @@
   text-transform: none; max-width: none; margin: 0;
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
-.wg-d .wg-card__kind { margin-top: calc(var(--lay-kind-gap, 8) * max(var(--k), 0.75px)); }
+.wg-d .wg__title .wg__t1 { letter-spacing: -0.02em; }  /* W: -3.28 at 164 */
+.wg-d .wg__title .wg__t2 { letter-spacing: -0.06em; }  /* R: -9.84 at 164 */
+.wg-d .wg-card__kind { margin-top: calc(var(--lay-kind-gap, 4) * max(var(--k), 0.75px)); }
 .wg-d .wg-card__arrow {
-  width: calc(var(--lay-arrow, 14) * max(var(--k), calc(12px / 14))); height: calc(var(--lay-arrow, 14) * max(var(--k), calc(12px / 14)));
-  margin: 0 1px 0 0; color: var(--wg-head);
+  width: calc(var(--lay-arrow, 12) * max(var(--k), calc(12px / 14))); height: calc(var(--lay-arrow, 12) * max(var(--k), calc(12px / 14)));
+  margin: 0 calc(3 * var(--k)) 0 0; color: var(--wg-head);
 }
 .wg-d .wg-card__media { padding-block: 0; }
 .wg-d .wg-card__ph { width: 46.82%; border-radius: calc(var(--lay-sq-r, 0) * var(--k)); } /* 187.28 of the 400 content width */
 
 .wg-d .wg-card__tags {
-  display: flex; justify-content: center; align-items: flex-start; gap: calc(var(--lay-tag-gap, 9) * max(var(--k), calc(7px / 9)));
+  display: flex; justify-content: center; align-items: center; gap: calc(var(--lay-tag-gap, 9) * max(var(--k), calc(7px / 9)));
   margin-bottom: calc(var(--lay-tags-up, 0) * max(var(--k), 0.6px));
   font: 500 var(--wg-tag-size)/1.4 var(--font); letter-spacing: 0.1em; text-transform: uppercase;
   color: var(--wg-tag); white-space: nowrap; text-align: center;

@@ -10,6 +10,9 @@ for (const where of [undefined, '/opt/node22/lib/node_modules', '/usr/local/lib/
   try { chromium = (where ? require(require.resolve('playwright', { paths: [where] })) : require('playwright')).chromium; break; } catch {}
 }
 const mode = process.argv[2];
+// a check that does not exist must fail, never print "passed" for doing nothing
+const MODES = ['bold', 'cases', 'collapse', 'cursorlabel', 'defaults', 'fadesync', 'figma', 'gap', 'heights', 'hover', 'hoverplus', 'hoverpose', 'island', 'layout', 'lid', 'motionsync', 'perhover', 'pill', 'resize', 'responsive', 'sliders', 'spacing', 'state', 'tabs', 'taste', 'toolcheck', 'uploads', 'welcome'];
+if (!MODES.includes(mode)) { console.log(`FAILED\n- no check called ${mode}`); process.exit(1); }
 const ROOT = path.join(__dirname, 'page');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.png': 'image/png' };
 const fails = [];
@@ -273,22 +276,23 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       await p.evaluate(() => window.postMessage({ type: 'wg3d:set', values: { sqSize: 1, sqY: 0 } }, location.origin)); await p.waitForTimeout(300);
       const g = await p.evaluate(() => {
         const r = (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top + scrollY, w: b.width, h: b.height }; };
-        return { dark: document.querySelector('.wg-page').classList.contains('wg-dark'), title: r(document.querySelector('.wg__title')), word: document.querySelector('.wg__title').textContent,
-          cards: [...document.querySelectorAll('.wg-card')].map((c) => ({ card: r(c), name: r(c.querySelector('.wg-card__name')), kind: r(c.querySelector('.wg-card__kind')), ph: r(c.querySelector('.wg-card__ph')), tags: r(c.querySelector('.wg-card__tags > span')), tagsBox: r(c.querySelector('.wg-card__tags')), text: c.querySelector('.wg-card__kind').textContent })) };
+        return { dark: document.querySelector('.wg-page').classList.contains('wg-dark'), title: r(document.querySelector('.wg__title')), word: document.querySelector('.wg__title').textContent, tsize: getComputedStyle(document.querySelector('.wg__title')).fontSize, tcol: getComputedStyle(document.querySelector('.wg__title')).color,
+          cards: [...document.querySelectorAll('.wg-card')].map((c) => ({ card: r(c), name: r(c.querySelector('.wg-card__name')), kind: r(c.querySelector('.wg-card__kind')), ph: r(c.querySelector('.wg-card__ph')), tags: r(c.querySelector('.wg-card__tags > span')), tagsBox: r(c.querySelector('.wg-card__tags')), arrow: r(c.querySelector('.wg-card__arrow')), ink: [getComputedStyle(c.querySelector('.wg-card__name')).color, getComputedStyle(c.querySelector('.wg-card__kind')).color, getComputedStyle(c.querySelector('.wg-card__ph')).backgroundColor, getComputedStyle(c.querySelector('.wg-sep')).color], text: c.querySelector('.wg-card__kind').textContent })) };
       });
       const near = (a, b, what) => ok(Math.abs(a - b) <= 2, `${what}: ${a.toFixed(1)} against Figma ${b}`);
       ok(g.dark, 'not opening in Dark');
-      near(g.title.y, 111.5, 'title top'); near(g.title.h, 177, 'title band height');
-      const T = 111.5 + 177, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
+      near(g.title.y, 111.5, 'title top'); near(g.title.h, 176, 'title band height');
+      const T = 111.5 + 176, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
       g.cards.forEach((c, i) => {
         near(c.card.x, 480 * i + (i ? 0 : 0), `card ${i + 1} left`); near(c.card.w, 480, `card ${i + 1} width`); near(c.card.h, 507, `card ${i + 1} height`);
-        near(c.name.y, T + 41, `card ${i + 1} name top`); near(c.kind.y, T + 41 + 26, `card ${i + 1} second line top`);
-        near(c.ph.y, T + 41 + 133.36, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`);
+        near(c.name.y, T + 41, `card ${i + 1} name top`); near(c.kind.y, T + 41 + 22, `card ${i + 1} second line top`);
+        near(c.ph.y, T + 41 + 131.86, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`);
         near(c.ph.x + c.ph.w / 2, 480 * i + 240, `card ${i + 1} square centre`);
-        near(c.tags.y, T + 41 + 414, `card ${i + 1} tags top`); near(c.tagsBox.x + c.tagsBox.w / 2, 480 * i + 240, `card ${i + 1} tags centre`);
+        near(c.tags.y, T + 41 + 415, `card ${i + 1} tags top`); near(c.arrow.w, 12, `card ${i + 1} arrow size`); near(c.arrow.x + c.arrow.w, 480 * i + 40 + 397, `card ${i + 1} arrow right edge`); near(c.tagsBox.x + c.tagsBox.w / 2, 480 * i + 240, `card ${i + 1} tags centre`);
         ok(c.text === kinds[i], `card ${i + 1} second line "${c.text}"`);
       });
-      ok(g.word === 'WRK', `title reads "${g.word}"`);
+      ok(g.word === 'WRK', `title reads "${g.word}"`); ok(g.tsize === '164px' && g.tcol === 'rgb(242, 241, 248)', `title ${g.tsize} ${g.tcol}`);
+      g.cards.forEach((c, i) => ok(JSON.stringify(c.ink) === JSON.stringify(['rgb(255, 255, 255)', 'rgb(255, 255, 255)', 'rgb(242, 241, 248)', 'rgb(40, 40, 43)']), `card ${i + 1} colours (headings, square, bars) ${c.ink}`));
       console.log(JSON.stringify({ title: g.title, card1: g.cards[0] }));
     }
     if (mode === 'responsive') {
@@ -326,7 +330,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       }
       ok(sizes[1920].head > sizes[1440].head && sizes[1440].head > sizes[1200].head, 'heading size does not follow the window');
       ok(sizes[1920].title > sizes[1440].title && sizes[1440].title > sizes[1200].title, 'title size does not follow the window');
-      ok(Math.abs(sizes[1440].head - 20) < 0.1 && Math.abs(sizes[1440].title - 165.832) < 0.5, 'not the Figma sizes at 1440');
+      ok(Math.abs(sizes[1440].head - 20) < 0.1 && Math.abs(sizes[1440].title - 164) < 0.5, 'not the Figma sizes at 1440');
       // the tuner's Fit view: the preview is the stage's own width, unscaled, and follows a panel resize
       const t = await open(1440, 900);
       await t.click('[data-view="0"]'); await t.waitForTimeout(400);
