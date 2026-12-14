@@ -4,8 +4,8 @@
   {
    "type": "card",
    "name": "Preview strip at the bottom of the screen",
-   "what": "A horizontal row of site previews runs along the bottom of the first screen, shown in black and white with rounded 4px corners, one slightly larger and in colour or lighter than the others. The row moves between frames: in the three captures the thumbnails slide left. His note says video reference: the previews are probably moving clips, but the capture only shows still frames and the facts show no video library, so the live page needs a look in the browser.",
-   "how": "Use a bottom strip of his work as small previews that slide sideways, one lit at a time.",
+   "what": "A horizontal row of site previews runs along the bottom of the first screen, shown in black and white with rounded 4px corners, one slightly larger and in colour or lighter than the others. The row moves between frames: in the three captures the thumbnails slide left. Your note says video reference: the previews are probably moving clips, but the capture only shows still frames and the facts show no video library, so the live page needs a look in the browser.",
+   "how": "Use a bottom strip of your work as small previews that slide sideways, one lit at a time.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -13,7 +13,7 @@
    "type": "button",
    "name": "Projects and Awards toggle",
    "what": "A small pill toggle sits above the strip with two options, 'Projects' and 'Awards', each with a tiny circled number (1 and 2). On hover the outer border goes from 10% to 20% white and the labels from 40% to 60% white, so it brightens but nothing moves.",
-   "how": "Use a pill toggle to switch his work list between two views, such as projects and awards.",
+   "how": "Use a pill toggle to switch your work list between two views, such as projects and awards.",
    "seen": "hover test",
    "shot": "hov-btn"
   },
@@ -21,7 +21,7 @@
    "type": "layout",
    "name": "Five-column CV across the top",
    "what": "The first screen opens with five equal columns under dot labels: INTRO, POSITION, RECOGNITION, BRANDS, CONNECT. Each is a plain list of 11px lines in a mono face, with small grey tag chips ('Avg. project costs', 'Highlights') as sub-heads.",
-   "how": "Present his About information as five short columns so nothing needs scrolling.",
+   "how": "Present your About information as five short columns so nothing needs scrolling.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -29,7 +29,7 @@
    "type": "nav",
    "name": "Contact links as a list, not a bar",
    "what": "There is no nav bar. Links (LinkedIn, Email, GitHub, WhatsApp) are the fifth column, followed by a bracketed 'SCHEDULE CALL' button drawn with four corner marks. A small purple dot starts each column label.",
-   "how": "Put his contact links as one column of the page and mark the main action with corner brackets.",
+   "how": "Put your contact links as one column of the page and mark the main action with corner brackets.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -37,7 +37,7 @@
    "type": "textmotion",
    "name": "Statements that type in word by word",
    "what": "Two large statements ('I founded Code Resolution, an engineering-led studio...' and 'I lead the engineering and the launches...') appear in 24px white sans in the middle of the screen. In the three captures the words appear gradually and the second statement changes between frames, so the text is revealed in steps. The page loads GSAP.",
-   "how": "Reveal the lines of his intro one phrase at a time rather than all at once.",
+   "how": "Reveal the lines of your intro one phrase at a time rather than all at once.",
    "seen": "scrolled once",
    "shot": "s1"
   },
@@ -45,7 +45,7 @@
    "type": "type",
    "name": "Tiny mono type with a larger sans for statements",
    "what": "Labels and lists are 11px Roobert Mono (weight 400 and 700, -0.22px tracking), all left aligned. Statements switch to a larger Neue Montreal sans. The grey chips behind some labels are square with a dark grey fill.",
-   "how": "Set small facts in a mono face and his main statements in a larger sans, so the two jobs look different.",
+   "how": "Set small facts in a mono face and your main statements in a larger sans, so the two jobs look different.",
    "seen": "first screen",
    "shot": "top"
   }

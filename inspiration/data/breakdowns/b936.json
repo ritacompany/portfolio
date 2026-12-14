@@ -4,7 +4,7 @@
   {
    "type": "type",
    "name": "Short headline and one line of copy",
-   "what": "'Build for what's next' is set at 80px in weight 600 with -0.8px tracking, followed by a two line sentence at 16px. Nothing else sits in the left half of the first screen, which is the minimal message he noted.",
+   "what": "'Build for what's next' is set at 80px in weight 600 with -0.8px tracking, followed by a two line sentence at 16px. Nothing else sits in the left half of the first screen, which is the minimal message you noted.",
    "how": "Say one thing in a headline and one short sentence, then stop.",
    "seen": "first screen",
    "shot": "top"

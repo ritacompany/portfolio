@@ -5,7 +5,7 @@
    "type": "type",
    "name": "Two line statement with grey support text",
    "what": "The h1 'I do product at Framer. Building creative tools.' is 48px ABC Repro, weight 400, with -2.4px tracking and a line height of 45.6px, in white and left aligned. The paragraph under it is 18px grey (rgb 153,153,153), held to about 520px wide, so it reads in three short lines.",
-   "how": "Write his intro as two short bold-looking lines in white and a narrow grey paragraph under it, left aligned.",
+   "how": "Write your intro as two short bold-looking lines in white and a narrow grey paragraph under it, left aligned.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -13,7 +13,7 @@
    "type": "nav",
    "name": "Contact links as a small icon list",
    "what": "There is no nav bar. A small shape logo sits at the top left, and under the intro a three line list in 16px grey gives 'Posts', 'Mail' and '2026', each with a tiny circled letter before it. Each link is dim (rgb 102,102,102) against the white heading above it. The hover test found no hover states.",
-   "how": "Replace his nav with a short list of grey lines under the intro: social, mail, year.",
+   "how": "Replace your nav with a short list of grey lines under the intro: social, mail, year.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -21,7 +21,7 @@
    "type": "button",
    "name": "Links as plain grey text lines",
    "what": "The only links are 'Posts' and 'Mail' set in the same grey and size as the list, with no underline or button box. They do not stand out from the year line below them, so what is clickable is told by the circled letter alone.",
-   "how": "Keep his contact links plain and identical in style, and mark them with a small circled letter instead of a button.",
+   "how": "Keep your contact links plain and identical in style, and mark them with a small circled letter instead of a button.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -45,7 +45,7 @@
    "type": "footer",
    "name": "Tiny logo and a number badge at the bottom",
    "what": "The page ends on a row with the small logo, dimmed, at the left and a small outlined '26' badge at the right, both very faint, under the last panels. There is no footer text.",
-   "how": "Close his page with a faint logo and the year in a small outlined badge, no footer block.",
+   "how": "Close your page with a faint logo and the year in a small outlined badge, no footer block.",
    "seen": "page end",
    "shot": "end"
   }

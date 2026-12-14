@@ -4,8 +4,8 @@
   {
    "type": "background",
    "name": "Faint field of 0, 1 and symbols",
-   "what": "Behind the hero and the footer sits a dim grid of tiny characters (0, 1, slashes, plus signs) in dark grey on near black. It is only just visible and keeps the page from reading as flat black. His note says 'checkers'. This is the closest thing the captures show, so check the live page for the exact detail.",
-   "how": "Add a very low contrast field of characters behind a dark hero for texture. Confirm in the browser which detail he meant.",
+   "what": "Behind the hero and the footer sits a dim grid of tiny characters (0, 1, slashes, plus signs) in dark grey on near black. It is only just visible and keeps the page from reading as flat black. Your note says 'checkers'. This is the closest thing the captures show, so check the live page for the exact detail.",
+   "how": "Add a very low contrast field of characters behind a dark hero for texture. Confirm in the browser which detail you meant.",
    "seen": "first screen",
    "shot": "top"
   },

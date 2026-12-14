@@ -4,7 +4,7 @@
   {
    "type": "hover",
    "name": "Cover plays its own animation",
-   "what": "His note points at subtle project animations. The two hover screenshots of the Trippy cover differ: at rest a panel shows a blurred chat bubble and a mascot, on hover a Guten Tag bubble is clear and a Done line is added to the steps. So the cover seems to play an animation when pointed at, but this could also be it looping on its own, so the live page needs a look.",
+   "what": "Your note points at subtle project animations. The two hover screenshots of the Trippy cover differ: at rest a panel shows a blurred chat bubble and a mascot, on hover a Guten Tag bubble is clear and a Done line is added to the steps. So the cover seems to play an animation when pointed at, but this could also be it looping on its own, so the live page needs a look.",
    "how": "Make each case study cover a small live mock that moves on hover, such as a step list finishing.",
    "seen": "hover test",
    "shot": "hov-card"

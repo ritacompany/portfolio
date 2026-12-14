@@ -4,7 +4,7 @@
   {
    "type": "scroll",
    "name": "Live demo that steps through a task",
-   "what": "His note lists animations. Next to the headline a framed demo shows a request, then a row of steps (Request, Understand, Execute, Validate, Awaiting approval) with a PAUSE control and 1.5x playback. The top and end screenshots show different steps lit up, so it plays on its own.",
+   "what": "Your note lists animations. Next to the headline a framed demo shows a request, then a row of steps (Request, Understand, Execute, Validate, Awaiting approval) with a PAUSE control and 1.5x playback. The top and end screenshots show different steps lit up, so it plays on its own.",
    "how": "Show a case study process as a row of steps that lights up one by one, with a pause button.",
    "seen": "first screen",
    "shot": "top"

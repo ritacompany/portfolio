@@ -21,7 +21,7 @@
    "type": "frame",
    "name": "Visible grid with square handles",
    "what": "The content sits in a column outlined by dashed and solid hairlines, with small black squares at the corners where lines cross, like selection handles in a design tool. Behind the hero, blocks of blue noise fill some grid cells.",
-   "how": "Draw the portfolio sections as boxes with dashed hairlines and small square corner marks, since he is a designer.",
+   "how": "Draw the portfolio sections as boxes with dashed hairlines and small square corner marks, since you are a designer.",
    "seen": "first screen",
    "shot": "top"
   },

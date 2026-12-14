@@ -4,7 +4,7 @@
   {
    "type": "hover",
    "name": "Animated logo not captured",
-   "what": "His note points at animated logo projects. The test caught only the zoom and caption change on the Huddly card, so any logo animation inside the covers needs a look in the live browser.",
+   "what": "Your note points at animated logo projects. The test caught only the zoom and caption change on the Huddly card, so any logo animation inside the covers needs a look in the live browser.",
    "how": "Check the live page for the logo animation, then copy the cover frame and caption rule.",
    "seen": "hover test",
    "shot": "hov-card"

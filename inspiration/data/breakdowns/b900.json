@@ -5,7 +5,7 @@
    "type": "type",
    "name": "Headline that flips colour across the divide",
    "what": "'Work changes daily. A release doesn't.' is set at 112px, weight 700, with -5px tracking, centred. The first line is black on the light grey top half and the second line is off-white on the black bottom half, so the colour changes exactly where the background does. The line height is 101px, tighter than the font size.",
-   "how": "Split his hero background in two tones and let one headline cross the line, with each line coloured for the half it sits on.",
+   "how": "Split your hero background in two tones and let one headline cross the line, with each line coloured for the half it sits on.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -29,7 +29,7 @@
    "type": "image",
    "name": "Floating file name chips",
    "what": "Small white rounded tiles with a file icon and a name ('Kestrel_Logo_v14.ai', 'Brandbook_v8.indd') float at different tilts across the top of the hero, each with a small dot at the right. Below, the same names appear as dark chips in a bar labelled 'Kestrel rebrand . Release 03'. They seem to be still pictures; the screenshots show one frame.",
-   "how": "Show his process through real file or screen names as small tilted chips, then line them up in a tidy bar.",
+   "how": "Show your process through real file or screen names as small tilted chips, then line them up in a tidy bar.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -53,7 +53,7 @@
    "type": "footer",
    "name": "Giant faint wordmark at the foot",
    "what": "The footer has a small caption at the left and four text links at the right ('The idea', 'How it works', 'Questions', 'Back to top'). Beneath, the word 'Bindr' is set across most of the width in a very large dark grey on the black, so it barely shows.",
-   "how": "End his page with his name as a giant, barely visible word under a small link row.",
+   "how": "End your page with your name as a giant, barely visible word under a small link row.",
    "seen": "page end",
    "shot": "end"
   }

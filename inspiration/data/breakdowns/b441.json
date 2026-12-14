@@ -1,10 +1,10 @@
 {
- "summary": "A gallery with almost no chrome: two quiet header words, big grey tiles and project names as small captions, which is the calm project list his note points at.",
+ "summary": "A gallery with almost no chrome: two quiet header words, big grey tiles and project names as small captions, which is the calm project list your note points at.",
  "elements": [
   {
    "type": "hover",
    "name": "Hover on the projects",
-   "what": "His note points at the minimal project hover. The capture only tested the header link, so the tile hover itself was not caught. The tiles have no visible button or label to hover, so the effect is probably light, but it needs a look in the browser.",
+   "what": "Your note points at the minimal project hover. The capture only tested the header link, so the tile hover itself was not caught. The tiles have no visible button or label to hover, so the effect is probably light, but it needs a look in the browser.",
    "how": "Open the live site and hover a tile before copying anything, then match the timing to the header link fade.",
    "seen": "hover test",
    "shot": "top"

@@ -5,7 +5,7 @@
    "type": "layout",
    "name": "Bento panels with small caps labels",
    "what": "The page is one screen of dark panels in a grid: About us, Stats and Testimonials across the top, Projects and a Showreel below. Each panel has a small grey caps label above it and about 8px between panels. On phone the same panels stack in one column, with the showreel before the project list.",
-   "how": "Build his About or home page as one screen of labelled panels: bio, a few numbers, a quote, work list.",
+   "how": "Build your About or home page as one screen of labelled panels: bio, a few numbers, a quote, work list.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -21,7 +21,7 @@
    "type": "nav",
    "name": "Header as a single dark bar with a ticker",
    "what": "The top bar is one rounded dark panel with the wordmark at the left, a slow blurred ticker of service names split by double slashes in the middle, a light/dark sun icon and a green outlined 'CONTACT US' button with a phone icon at the right. The ticker text fades at both ends. The nav hover test caught no style change; the capture shows a green dot over a letter of the wordmark, probably the cursor, so the live hover needs a look in the browser.",
-   "how": "Put his name, a line of services scrolling and one contact button into a single bar.",
+   "how": "Put your name, a line of services scrolling and one contact button into a single bar.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -37,7 +37,7 @@
    "type": "card",
    "name": "Project list with dots and a type tag",
    "what": "Each project is a row in a list: a green dot, the project name in bold caps at the left and its category (ECOMMERCE, FINANCE, SAAS) in lighter mono caps at the right, with a hairline between rows. About 68px per row.",
-   "how": "Make his work index a plain list: project name left, kind of work right, a hairline between.",
+   "how": "Make your work index a plain list: project name left, kind of work right, a hairline between.",
    "seen": "first screen",
    "shot": "top"
   },

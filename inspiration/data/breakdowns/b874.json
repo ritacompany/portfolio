@@ -13,7 +13,7 @@
    "type": "frame",
    "name": "Thick black outlines around every tile",
    "what": "Image tiles sit edge to edge, separated only by thick black rules, so the whole page reads as a comic page grid. Tiles vary in width and height, with the hero strip across the top and a dark rule under the nav.",
-   "how": "Frame his project grid with heavy black rules and no gaps, so it reads as a printed page.",
+   "how": "Frame your project grid with heavy black rules and no gaps, so it reads as a printed page.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -21,7 +21,7 @@
    "type": "button",
    "name": "Boxed Filter button with an offset shadow",
    "what": "A white 'Filter' button with a list icon sits at the bottom of the screen with a thick black border and a hard black offset shadow under it. It stays in the same spot while the page scrolls past in all three scroll screens. The hover test found no change on the nav button it tried.",
-   "how": "Use a fixed bottom button with a hard shadow for his work filter, so it is always in reach.",
+   "how": "Use a fixed bottom button with a hard shadow for your work filter, so it is always in reach.",
    "seen": "scrolled once",
    "shot": "s1"
   },
@@ -45,7 +45,7 @@
    "type": "scroll",
    "name": "Banner strips that cut across the grid",
    "what": "Full-width strips, like the wave banner with huge yellow outlined words and a black and white checkerboard band, interrupt the tile grid between rows. The words are cropped at the edges, which suggests they move sideways, though the screenshots only show still frames.",
-   "how": "Break his work grid with a full-width strip carrying one phrase, so a long list gets rhythm.",
+   "how": "Break your work grid with a full-width strip carrying one phrase, so a long list gets rhythm.",
    "seen": "further down",
    "shot": "s2"
   },
@@ -53,7 +53,7 @@
    "type": "footer",
    "name": "Closing tiles instead of a footer",
    "what": "The page end is still the tile grid: a 'Visit the gallery' tile, a product with a cartoon bullet sticker and an Instagram tile with the logo at the top left. There is no separate footer block.",
-   "how": "End his page with tiles pointing to Instagram and contact rather than a plain list of links.",
+   "how": "End your page with tiles pointing to Instagram and contact rather than a plain list of links.",
    "seen": "page end",
    "shot": "end"
   }

@@ -28,7 +28,7 @@
   {
    "type": "textmotion",
    "name": "Glitch not clearly caught",
-   "what": "His note says glitch animations. In the scrolled capture the headline sits behind the nav in cut up letter fragments ('BUS...') which may be a glitch frame. The page loads WebGL and video, but the motion itself needs a look in the browser.",
+   "what": "Your note says glitch animations. In the scrolled capture the headline sits behind the nav in cut up letter fragments ('BUS...') which may be a glitch frame. The page loads WebGL and video, but the motion itself needs a look in the browser.",
    "how": "Look at the live page for the glitch before copying it.",
    "seen": "scrolled once",
    "shot": "s1"

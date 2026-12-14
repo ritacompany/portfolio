@@ -5,7 +5,7 @@
    "type": "frame",
    "name": "Page held between two thin vertical rules",
    "what": "The whole page sits in a centred column about 1280px wide, drawn by faint 1px lines at the left and right and a faint line under the header. Product screens, three column rows and text all stay inside it, while background colour washes run to the screen edges.",
-   "how": "Frame his page with two hairline rules and a line under the nav, so the content reads as a printed column.",
+   "how": "Frame your page with two hairline rules and a line under the nav, so the content reads as a printed column.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -13,7 +13,7 @@
    "type": "nav",
    "name": "Light nav links and one boxed link",
    "what": "The header is a 64px bar on the same dark colour as the page: logo left, then Features, Pricing, Blog and 'Talk to sales' in grey 15px light type, then 'Try Mitra' in a slightly lighter dark box with square corners. On hover the link goes from 50% to full cream white, and nothing else changes. The header stays at the top while you scroll.",
-   "how": "Dim his nav links to 50% and bring them to full on hover, with one link boxed as the main action.",
+   "how": "Dim your nav links to 50% and bring them to full on hover, with one link boxed as the main action.",
    "seen": "hover test",
    "shot": "hov-nav"
   },
@@ -29,7 +29,7 @@
    "type": "type",
    "name": "Light headline in warm white",
    "what": "The h1 is 40px PP Neue Montreal Book at weight 400 with -0.4px tracking and 48px line height, centred, in cream (rgb 255,234,223) on near-black. Section heads are 32px, subtext is grey and smaller, and body text is 14px. Nothing is bold.",
-   "how": "Set his headlines light, in a warm off-white, with only size doing the work of hierarchy.",
+   "how": "Set your headlines light, in a warm off-white, with only size doing the work of hierarchy.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -45,7 +45,7 @@
    "type": "background",
    "name": "Soft colour glow behind product screens",
    "what": "Behind the product window, a warm pink and mauve gradient with grain fills a band at the lower part of the first screen. Further down, a wave-shaped glow of purple, orange and cream melts into the peach footer. The page loads Lenis for smooth scrolling.",
-   "how": "Put a grainy gradient behind his mockups and let one wave of it hand over to the footer colour.",
+   "how": "Put a grainy gradient behind your mockups and let one wave of it hand over to the footer colour.",
    "seen": "page end",
    "shot": "end"
   },
@@ -53,7 +53,7 @@
    "type": "footer",
    "name": "Peach footer with a huge wordmark",
    "what": "The footer is a pale peach panel with a small logo at the left, four link columns (Product, Resources, Company, Connect) with grey headers and black links, and the word 'Mitra' set huge in dark thin type, cropped by the bottom of the screen.",
-   "how": "End his page on a warm light footer with his name huge and cropped at the bottom.",
+   "how": "End your page on a warm light footer with your name huge and cropped at the bottom.",
    "seen": "page end",
    "shot": "end"
   }

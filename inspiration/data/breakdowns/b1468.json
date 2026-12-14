@@ -13,7 +13,7 @@
    "type": "nav",
    "name": "Two outlined pills around an avatar",
    "what": "The top of the page has no header bar. Two white pills with a black outline and a soft shadow (WORK and MEET ME) sit either side of a small cartoon head at the top centre. A round yellow up arrow stays fixed at the bottom right, and on a phone a menu icon appears in the top right corner.",
-   "how": "Put short pill links on either side of his avatar instead of a header.",
+   "how": "Put short pill links on either side of your avatar instead of a header.",
    "seen": "first screen",
    "shot": "top"
   },

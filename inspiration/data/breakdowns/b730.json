@@ -28,7 +28,7 @@
    "type": "type",
    "name": "Condensed black headline against a plain sans",
    "what": "Headlines use a very heavy condensed face (Fk Screamer, weight 900) in caps: 140px for the title, 180px for section dates, centred. Supporting text is a plain grotesk, and small year labels like '1790' are set in a serif.",
-   "how": "Pick one loud condensed face for his titles and keep body copy in a quiet sans.",
+   "how": "Pick one loud condensed face for your titles and keep body copy in a quiet sans.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -44,7 +44,7 @@
    "type": "image",
    "name": "Rows of small images with hand drawn arrows",
    "what": "Archive photos sit in a row between big caps lines, with red hand drawn arrows and scribbles pointing at them. Images differ in size and one is a dark texture tile.",
-   "how": "Add a few hand drawn marks around key images in his case studies to point at what matters.",
+   "how": "Add a few hand drawn marks around key images in your case studies to point at what matters.",
    "seen": "further down",
    "shot": "s2"
   },

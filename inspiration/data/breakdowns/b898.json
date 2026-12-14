@@ -5,7 +5,7 @@
    "type": "button",
    "name": "Small buttons that gain a hard shadow",
    "what": "The nav buttons (Pricing, Apps) are small rounded boxes with a 1px grey border, a half-white fill, 15px Helvetica text and 5px by 9px padding. On hover, Pricing fills grey (rgb 216,216,216) and gets a hard 2px by 2px shadow at 25% black, with no blur. The 'Open Kinopio' button is mint green with a thin dark border.",
-   "how": "Use a flat 2px offset shadow, no blur, as his hover for buttons, so they look like they lift off the page a little.",
+   "how": "Use a flat 2px offset shadow, no blur, as your hover for buttons, so they look like they lift off the page a little.",
    "seen": "hover test",
    "shot": "hov-btn"
   },
@@ -13,7 +13,7 @@
    "type": "nav",
    "name": "Logo left, three buttons right, nothing else",
    "what": "The fixed 46px header has only a small teal character logo at the far left and three buttons at the far right: Pricing, Apps and the mint 'Open Kinopio'. There is no bar or background, so the buttons float above the white page. The mint one repeats in the page body.",
-   "how": "Cut his nav to a logo and two or three buttons with one in an accent colour, floating over the page.",
+   "how": "Cut your nav to a logo and two or three buttons with one in an accent colour, floating over the page.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -29,7 +29,7 @@
    "type": "layout",
    "name": "Narrow centred column with a live sample",
    "what": "Text sits in a single column about 440px wide, left aligned, starting about a quarter of the way in from the left, under a heavy italic wordmark with a small stacked tagline. Under it a hero picture of cards joined by coloured lines on a dotted ground shows the product itself, sitting at about 700px wide.",
-   "how": "Hold his About page text to one narrow left aligned column and put one picture of the real work wider underneath.",
+   "how": "Hold your About page text to one narrow left aligned column and put one picture of the real work wider underneath.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -45,7 +45,7 @@
    "type": "type",
    "name": "Three display voices over plain sans",
    "what": "The wordmark is a heavy italic (baustrabe, 54px), section heads are a wide caps face (microgramma, 20px) and body is Helvetica Neue 15px. Links are default blue underlined, as on the first Web pages.",
-   "how": "Use one distinctive face for his name only and keep everything else in a plain sans.",
+   "how": "Use one distinctive face for your name only and keep everything else in a plain sans.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -53,7 +53,7 @@
    "type": "footer",
    "name": "Signed note and a dark rounded link box",
    "what": "Before the footer there is a personal note ('Hi I'm Piri...') with a handwritten signature image and an email link. The links sit in a dark green rounded box in four columns with white underlined text and caps headings.",
-   "how": "End his About page with a first person note and a handwritten signature before the footer.",
+   "how": "End your About page with a first person note and a handwritten signature before the footer.",
    "seen": "page end",
    "shot": "end"
   }

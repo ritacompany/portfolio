@@ -28,7 +28,7 @@
   {
    "type": "transition",
    "name": "Sound gate before the site",
-   "what": "The page opens on a sound choice before anything else. The page loads WebGL, Lenis and Webflow. His note about stars as pixels and depth is not visible in the captures, so it needs a look after entering the site.",
+   "what": "The page opens on a sound choice before anything else. The page loads WebGL, Lenis and Webflow. Your note about stars as pixels and depth is not visible in the captures, so it needs a look after entering the site.",
    "how": "Look at the live page after the gate for the star effect. A sound choice could suit a showreel.",
    "seen": "first screen",
    "shot": "top"

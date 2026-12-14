@@ -29,7 +29,7 @@
    "type": "type",
    "name": "Big serif headline with Inter labels",
    "what": "The h1 is 88px in a Times style serif, weight 400, tracking -1.76px and tight 79px line height, left aligned and broken over two lines. Labels and nav are Inter at 20px. The story paragraphs are 32px serif.",
-   "how": "Set his headline in a large tight serif and keep all labels in one sans at a single size.",
+   "how": "Set your headline in a large tight serif and keep all labels in one sans at a single size.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -53,7 +53,7 @@
    "type": "footer",
    "name": "Big serif call to action with two link columns",
    "what": "The footer opens with 'Have a project in mind? Let's talk' in large serif with a bent arrow, on the left. On the right are two columns, Socials and More, each headed by a thin rule with plain links beneath.",
-   "how": "Close his pages with one large serif sentence and an arrow, then a small links list beside it.",
+   "how": "Close your pages with one large serif sentence and an arrow, then a small links list beside it.",
    "seen": "page end",
    "shot": "end"
   }

@@ -4,7 +4,7 @@
   {
    "type": "hover",
    "name": "Button text rolls up on hover",
-   "what": "His note lists navigation and animation. On hover the Get Started button's label moves: one copy slides up 10px and another comes in from 10px below, with a third copy scaling to 110 percent in the capture. The label is stacked three times in the markup, so it is probably a roll over where the old text leaves and the new one arrives.",
+   "what": "Your note lists navigation and animation. On hover the Get Started button's label moves: one copy slides up 10px and another comes in from 10px below, with a third copy scaling to 110 percent in the capture. The label is stacked three times in the markup, so it is probably a roll over where the old text leaves and the new one arrives.",
    "how": "Use a text roll on the main header button: duplicate the label and slide it up on hover.",
    "seen": "hover test",
    "shot": "hov-btn"

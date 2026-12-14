@@ -4,7 +4,7 @@
   {
    "type": "nav",
    "name": "Rounded dark header under a thin banner",
-   "what": "His note calls it clean. A thin white banner with one line and a See announcement link sits above a rounded black header with the logo left, six small grey links centred right, Log in and a white Sign up pill. The header is 72px with a 20px blur and stays on the page when scrolled.",
+   "what": "Your note calls it clean. A thin white banner with one line and a See announcement link sits above a rounded black header with the logo left, six small grey links centred right, Log in and a white Sign up pill. The header is 72px with a 20px blur and stays on the page when scrolled.",
    "how": "Put a one line banner above a quiet header and keep one filled pill as the only emphasis.",
    "seen": "first screen",
    "shot": "top"

@@ -5,7 +5,7 @@
    "type": "nav",
    "name": "Logo left, spaced caps links, boxed Hire me",
    "what": "The header has a diamond monogram and the name in a spaced serif at the left, four links (WORK, ABOUT, RESUME, CONTACT) in small widely spaced caps, and a thin bordered 'HIRE ME' box at the right. A hairline sits under the whole bar. The hover test on the name showed no change.",
-   "how": "Set his nav in small spaced caps with the main action as a thin outlined box at the end.",
+   "how": "Set your nav in small spaced caps with the main action as a thin outlined box at the end.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -21,7 +21,7 @@
    "type": "type",
    "name": "Serif title with spaced sans labels",
    "what": "The h1 'Musterhall' is Cinzel at 60px in a small-caps style, dark brown-black. Labels above the content (ROLE, TIMELINE, PLATFORM, TOOLS and the line under the title) are 12px Jost caps with 2.4px spacing in gold-brown (rgb 125,93,51), and body is plain grey Inter.",
-   "how": "Use a classic serif for his case study title and gold spaced caps for every label.",
+   "how": "Use a classic serif for your case study title and gold spaced caps for every label.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -29,7 +29,7 @@
    "type": "layout",
    "name": "Four fact columns under the intro",
    "what": "Under a hairline, four equal columns carry a gold label and a black value: Role, Timeline, Platform and Tools. Tools wraps to three lines while the others stay at one or two.",
-   "how": "Put role, timeline, platform and tools in four columns under his case study summary.",
+   "how": "Put role, timeline, platform and tools in four columns under your case study summary.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -37,7 +37,7 @@
    "type": "frame",
    "name": "Double-line panels",
    "what": "The 'At a glance' summary sits in a panel with two nested thin borders, an outer line and an inner line a few pixels in, over a slightly darker cream. Inside, three columns (The problem, What I did, Key decision) with gold caps labels. The dark product panel further down uses the same double border in a darker colour.",
-   "how": "Frame his case study summary and image blocks with a double hairline to feel like a printed certificate.",
+   "how": "Frame your case study summary and image blocks with a double hairline to feel like a printed certificate.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -45,7 +45,7 @@
    "type": "background",
    "name": "Dark panels for product images",
    "what": "Product screenshots sit in dark brown-black panels with gold caps labels and a green glow behind the mockups. Captions below have a thin gold bar at the left.",
-   "how": "Give his dark UI screenshots a dark panel with a coloured glow so they separate from the cream page.",
+   "how": "Give your dark UI screenshots a dark panel with a coloured glow so they separate from the cream page.",
    "seen": "scrolled once",
    "shot": "s1"
   },
@@ -53,7 +53,7 @@
    "type": "footer",
    "name": "Diamond divider and dark closing block",
    "what": "Sections are separated by a thin line with a small diamond in the middle. The page ends with a dark block: 'SAY HELLO' in gold, a spaced serif line 'Open to remote senior product design roles...', two arrow links (talk about a role, download resume) and LinkedIn and Email at the right, then a thin row with copyright and legal links.",
-   "how": "End his case study with a dark block that states what role he wants and gives two arrow links.",
+   "how": "End your case study with a dark block that states what role you want and gives two arrow links.",
    "seen": "page end",
    "shot": "end"
   }

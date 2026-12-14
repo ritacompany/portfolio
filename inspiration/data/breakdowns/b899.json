@@ -5,7 +5,7 @@
    "type": "nav",
    "name": "Header with a centred wordmark",
    "what": "A sticky 92px header with no fill: a dot logo and three grey links (Explore, Sequence, Shop) at the left, the 'COSMOS' wordmark centred, and 'Log in' as grey text with a black 'Sign up' pill at the right. When the page scrolls, content fades out under the header instead of cutting off. On phone it becomes wordmark left, a black 'Download' pill and a two line menu icon.",
-   "how": "Centre his name in the header, with links left and one dark pill right, and fade the page under it as it scrolls.",
+   "how": "Centre your name in the header, with links left and one dark pill right, and fade the page under it as it scrolls.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -13,7 +13,7 @@
    "type": "hover",
    "name": "Grey nav link goes to black",
    "what": "Nav links sit in mid grey and turn black on hover (colour went from lab 45 to lab 3.6). Nothing moves or underlines. The 'Log in' text link does the same, and the capture shows nearby floating tiles shifting in the background when the pointer moves.",
-   "how": "Use a plain grey to black colour change for his links and nothing else.",
+   "how": "Use a plain grey to black colour change for your links and nothing else.",
    "seen": "hover test",
    "shot": "hov-nav"
   },
@@ -29,7 +29,7 @@
    "type": "background",
    "name": "Scattered tilted photos around the hero",
    "what": "Dozens of small rounded photo tiles at different tilts and sizes float across the whole first screen, some faded out, leaving the centre clear for the headline and search bar. The page loads a WebGL canvas, so they probably move, but the screenshots show a single frame.",
-   "how": "Surround his hero text with small tilted thumbnails of his work and keep the middle empty.",
+   "how": "Surround your hero text with small tilted thumbnails of your work and keep the middle empty.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -37,7 +37,7 @@
    "type": "type",
    "name": "Tight bold headline with inline image chip",
    "what": "The h1 is 72px, weight 700, with -2.88px tracking and 72px line height, centred. Two small overlapping photos sit at the end of the second line as if they were a word. The search bar below is a wide pill inside a lighter pill ring, with a round icon button at its right.",
-   "how": "Set his headline tight and heavy and drop a small image chip at the end of the line.",
+   "how": "Set your headline tight and heavy and drop a small image chip at the end of the line.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -45,7 +45,7 @@
    "type": "card",
    "name": "Profile cards with a mosaic header",
    "what": "Each card has a rounded 1px border, a strip of three cropped photos on top, a round avatar overlapping the strip, a name, a grey handle and a full-width black 'Follow' pill. Cards sit in a row that runs off the right edge, with a round arrow button at the edge.",
-   "how": "Use overlapping avatar plus image strip for his team or client cards, and let the row run off the edge.",
+   "how": "Use overlapping avatar plus image strip for your team or client cards, and let the row run off the edge.",
    "seen": "further down",
    "shot": "s2"
   },

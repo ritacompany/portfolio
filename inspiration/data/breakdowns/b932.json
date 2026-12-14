@@ -1,10 +1,10 @@
 {
- "summary": "A soft sky gradient page with a serif headline, a frosted pill nav and a white Join beta pill that barely changes, which matches his note on minimal animation.",
+ "summary": "A soft sky gradient page with a serif headline, a frosted pill nav and a white Join beta pill that barely changes, which matches your note on minimal animation.",
  "elements": [
   {
    "type": "hover",
    "name": "Button goes from grey white to white",
-   "what": "His note is minimal animation. On hover the Join beta pill moves from off white (rgb 247) to pure white and gains a soft shadow, with nothing else moving. The nav pill showed no change.",
+   "what": "Your note is minimal animation. On hover the Join beta pill moves from off white (rgb 247) to pure white and gains a soft shadow, with nothing else moving. The nav pill showed no change.",
    "how": "Limit hover to a one step colour shift and a soft shadow on the main button.",
    "seen": "hover test",
    "shot": "hov-btn"

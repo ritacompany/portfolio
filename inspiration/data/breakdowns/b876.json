@@ -5,7 +5,7 @@
    "type": "card",
    "name": "Project card styled as a Figma frame",
    "what": "The project card shows a blue selection outline and a small blue tag in the top left reading 'project-modular', like a frame selected in a design tool, with a dark navy panel and a screenshot of the site inside. On hover, three chip photos tilt in over the lower left corner of the card; the hover test read the inner layers moving from offset positions (about 241px away) into place, with opacity going from 0 to 1.",
-   "how": "Use it for his work index: give each cover a frame name tag in the corner and let a loose object slide in over the corner on hover.",
+   "how": "Use it for your work index: give each cover a frame name tag in the corner and let a loose object slide in over the corner on hover.",
    "seen": "hover test",
    "shot": "hov-card"
   },
@@ -13,7 +13,7 @@
    "type": "nav",
    "name": "Nav links with a growing underline",
    "what": "The four links (WORK, ABOUT, SERVICES, CONTACT) are 16px caps in a plain row. At rest they sit at 60% opacity; on hover they go to full opacity and a thin white underline grows from 0 to about 31px wide under the label, matching the label width. They did not show in the first screen capture, which is a dark intro screen.",
-   "how": "Dim his nav links to 60% and draw a thin underline on hover that grows to the label width.",
+   "how": "Dim your nav links to 60% and draw a thin underline on hover that grows to the label width.",
    "seen": "hover test",
    "shot": "hov-nav"
   },
@@ -29,7 +29,7 @@
    "type": "background",
    "name": "Dark intro with floating screenshots",
    "what": "The first screen is near-black (rgb 9,9,9) with small site screenshots and a few colour-tinted photos floating at the edges, blurred or dimmed. The page loads GSAP, ScrollTrigger, Lottie and video, so these are probably moved by scripts, though the screenshots only show one frame.",
-   "how": "Open his site on a dark screen with a few work thumbnails drifting around before the content appears.",
+   "how": "Open your site on a dark screen with a few work thumbnails drifting around before the content appears.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -37,7 +37,7 @@
    "type": "type",
    "name": "Very large tight headline",
    "what": "Section headings use Pretendard at 160px, weight 700, with -7.2px tracking and a 144px line height. Body text is 14px bold Mattersq with tight tracking. Paragraphs are held to 360 to 810px wide.",
-   "how": "Set his big statements very large with strong negative tracking and keep body text small and narrow.",
+   "how": "Set your big statements very large with strong negative tracking and keep body text small and narrow.",
    "seen": "page code"
   },
   {

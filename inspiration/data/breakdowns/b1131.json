@@ -13,7 +13,7 @@
    "type": "type",
    "name": "Giant bold headline with a small kicker line",
    "what": "Above the title is a small grey line ('CASSI . Leadership & Technical Performance . Access by video call'). The h1 is 104px, weight 700, with -4.16px tracking and a line height as tight as the size, in near black, left aligned over two lines. The summary below is 20px grey in a column about 640px wide.",
-   "how": "Set his case study titles very large and tight, with one small kicker line above and a short summary below.",
+   "how": "Set your case study titles very large and tight, with one small kicker line above and a short summary below.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -21,7 +21,7 @@
    "type": "layout",
    "name": "Three outcome numbers in ruled cells",
    "what": "A row under the intro is split into three equal cells by thin vertical rules and a hairline on top: 50%, 5 and 3 months in large bold, each with a small grey caption. The cells are about 427px wide each, aligned with the page margins.",
-   "how": "Show three headline results in ruled cells directly under his case study intro.",
+   "how": "Show three headline results in ruled cells directly under your case study intro.",
    "seen": "first screen",
    "shot": "top"
   },
@@ -29,7 +29,7 @@
    "type": "frame",
    "name": "Dark tool screenshot cut by the white page",
    "what": "A wide screenshot of the design system tool with a dark sidebar and blue selected row runs edge to edge in the content width, starting at the bottom of the first screen and continuing into the second, with a sharp square edge.",
-   "how": "Cut his first big screenshot across the screen fold so the reader scrolls into it.",
+   "how": "Cut your first big screenshot across the screen fold so the reader scrolls into it.",
    "seen": "scrolled once",
    "shot": "s1"
   },
@@ -37,7 +37,7 @@
    "type": "layout",
    "name": "Narrow reading column with small caps labels",
    "what": "Text sections sit in a column about 530px wide in the middle of the page, each opened by a tiny grey caps label (CONTEXT, THE REAL PROBLEM) over a hairline. Body is 17px dark grey with a loose line height, and a large empty gap separates sections.",
-   "how": "Keep his case study text in one narrow column with a caps label and a rule above each section.",
+   "how": "Keep your case study text in one narrow column with a caps label and a rule above each section.",
    "seen": "further down",
    "shot": "s2"
   },
@@ -45,7 +45,7 @@
    "type": "button",
    "name": "Outlined pills for contact",
    "what": "The contact section has three pill buttons with a 1px light grey border, 100px radius and 13px by 28px padding (email, WhatsApp, LinkedIn), 14px medium text. Colour, background and border ease over 0.2s. A form below uses underline-only fields with small caps labels and a pill 'Send message' button.",
-   "how": "Use outlined pill buttons for his contact options and a line-only form below.",
+   "how": "Use outlined pill buttons for your contact options and a line-only form below.",
    "seen": "page end",
    "shot": "end"
   }

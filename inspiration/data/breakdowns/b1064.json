@@ -5,7 +5,7 @@
    "type": "nav",
    "name": "Nav that turns into a floating glass pill",
    "what": "At the top the bar is flat: a grey 'Menu' pill at the left, the Metalab wordmark centred, and a local time ('LDN 5:50 AM') with a moon and a mail icon at the right. After scrolling it becomes a frosted rounded pill about 645px wide, centred, with the same items inside and the page blurring through it.",
-   "how": "Let his header start flat and then shrink into a centred frosted pill with menu, name and a contact icon.",
+   "how": "Let your header start flat and then shrink into a centred frosted pill with menu, name and a contact icon.",
    "seen": "scrolled once",
    "shot": "s1"
   },
@@ -45,14 +45,14 @@
    "type": "button",
    "name": "Pill list of other work",
    "what": "The page lists other projects as 50px radius pills in 20% grey with a transparent border, 16px light text and the padding-right easing over 0.2s. The hover test caught no style change for the pill it tried.",
-   "how": "Link his next projects as small grey pills, and check the live hover for the padding shift.",
+   "how": "Link your next projects as small grey pills, and check the live hover for the padding shift.",
    "seen": "page code"
   },
   {
    "type": "footer",
    "name": "Large serif question and ruled links",
    "what": "The page ends on 'How can we help?' in the same light serif, with three ruled rows at the right ('Work together', 'Join our team', 'Just say hello') each with a diagonal arrow. Under it, social and company links sit in three plain columns, and two small icons sit in the lower right corner.",
-   "how": "Close his case studies with a serif question and three ruled link rows with arrows.",
+   "how": "Close your case studies with a serif question and three ruled link rows with arrows.",
    "seen": "page end",
    "shot": "end"
   }
