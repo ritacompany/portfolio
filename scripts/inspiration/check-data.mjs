@@ -27,13 +27,14 @@ if (what === 'notes') {
 } else if (what === 'breakdowns') {
   const errs = [];
   for (const s of sites.filter((x) => x.shots.includes('top'))) {
+    if (s.blocked) { if (!s.summary) errs.push(`${s.id} blocked with no reason`); continue; }
     const e = s.elements || [];
     if (e.length < 4) errs.push(`${s.id} has ${e.length} elements`);
-    e.forEach((x, n) => { if (!types.has(x.type) || !x.name || !x.what || !x.how || !x.seen) errs.push(`${s.id}:${n} incomplete`); });
+    e.forEach((x, n) => { if (!types.has(x.type) || !x.name || !x.what || !x.how || !x.seen) errs.push(`${s.id}:${n} incomplete`); if (x.shot && !(x.shot.startsWith('hov-') ? (s.hovers || []).some((h) => x.shot === 'hov-' + h.kind) : s.shots.includes(x.shot))) errs.push(`${s.id}:${n} points at missing screen ${x.shot}`); });
     if (!s.summary) errs.push(`${s.id} has no summary`);
   }
   if (errs.length) fail(errs.slice(0, 30).join('\n'));
-  console.log(`breakdowns complete for ${sites.filter((x) => x.shots.includes('top')).length} sites\nBREAKDOWNS OK`);
+  console.log(`${sites.filter((x) => x.blocked).length} blocked by the page itself; breakdowns complete for ${sites.filter((x) => x.shots.includes('top')).length} sites\nBREAKDOWNS OK`);
 } else if (what === 'copy') {
   // his verbatim notes are quotes and stay as he wrote them; everything written for the page is checked
   const texts = [];

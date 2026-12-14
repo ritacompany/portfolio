@@ -74,7 +74,7 @@ const items = cand.map((c) => {
   }
   it.shots = ['top', 's1', 's2', 'end', 'm'].filter((s) => shotFiles.has(`${c.id}-${s}.webp`));
   const bp = `${root}inspiration/data/breakdowns/${c.id}.json`;
-  if (existsSync(bp)) { const b = JSON.parse(readFileSync(bp, 'utf8')); it.summary = b.summary; it.elements = b.elements; }
+  if (existsSync(bp)) { const b = JSON.parse(readFileSync(bp, 'utf8')); it.summary = b.summary; it.elements = b.elements || []; if (b.blocked) it.blocked = b.blocked; }
   if (c.cls === 'element') it.tags = tagsFor(c);
   if (c.cls === 'site') it.tags = [...new Set((it.elements || []).map((e) => e.type))];
   return it;
