@@ -279,6 +279,18 @@
     try { const q = indexedDB.open(SCREENS, 1); q.onupgradeneeded = () => q.result.createObjectStore('pics'); q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch { res(null); }
   });
   const idb = async (mode, fn) => { const d = await db; if (!d) return null; return new Promise((res) => { try { const r = fn(d.transaction('pics', mode).objectStore('pics')); r.onsuccess = () => res(r.result ?? true); r.onerror = () => res(null); } catch { res(null); } }); };
+  // a picture he uploads is also saved to the artifact's own storage (assets), so Claude can read it and build it
+  // into the page: the Send back names it, and a picture kept only in this browser is saved there on the next load
+  const vault = globalThis.claude?.use ? claude.use('assets').catch(() => null) : Promise.resolve(null);
+  async function keep(kind) {
+    const p = pics[kind]; if (!p || p.asset) return;
+    const a = await vault; if (!a) return;
+    try {
+      const r = await a.upload(new File([p.blob], `${kind}-screen.webp`, { type: 'image/webp' }));
+      p.asset = r.id; await idb('readwrite', (s) => s.put({ name: p.name, blob: p.blob, asset: r.id }, kind));
+      rows.get('pic:' + kind)?.show();
+    } catch { /* stays in this browser; the Send back says so */ }
+  }
   function sendPic(kind, blob) { frame.contentWindow?.postMessage({ type: 'wg3d:screen', kind, blob: blob || null }, TO); }
   async function crop(file, kind) {
     const bmp = await createImageBitmap(file), [W, H] = SHAPE[kind], k = Math.min(1, 2048 / Math.max(W, H));
@@ -294,7 +306,7 @@
       <div class="picline"><button class="ghost" type="button">Upload a picture</button><button class="ghost reset" type="button">Back to the start</button></div>
       <input type="file" accept="image/*" hidden aria-label="${c.label} picture"><p class="hint" aria-live="polite"></p>`;
     const file = el.querySelector('input[type=file]'), up = el.querySelector('.ghost'), back = el.querySelector('.reset'), hint = el.querySelector('.hint');
-    const show = (msg) => { const p = pics[c.key]; el.classList.toggle('changed', !!p); back.hidden = !p; hint.textContent = msg || (p ? `Your picture: ${p.name}` : `${c.start}. Drop an image here or upload one`); };
+    const show = (msg) => { const p = pics[c.key]; el.classList.toggle('changed', !!p); back.hidden = !p; hint.textContent = msg || (p ? `Your picture: ${p.name}${p.asset ? '. Saved for Claude' : ''}` : `${c.start}. Drop an image here or upload one`); };
     async function use(f) {
       if (!f || !/^image\//.test(f.type)) { show('That file is not an image'); return; }
       show('Cropping…');
@@ -302,6 +314,7 @@
         const blob = await crop(f, c.key);
         pics[c.key] = { name: f.name, blob }; sendPic(c.key, blob);
         const kept = await idb('readwrite', (s) => s.put({ name: f.name, blob }, c.key));
+        keep(c.key);
         show(kept ? '' : `Your picture: ${f.name}. This browser will not keep it after a reload`);
       } catch { show('That image could not be read'); }
     }
@@ -311,7 +324,7 @@
     el.addEventListener('dragleave', () => el.classList.remove('over'));
     el.addEventListener('drop', (e) => { e.preventDefault(); el.classList.remove('over'); use(e.dataTransfer.files[0]); });
     back.addEventListener('click', async () => { delete pics[c.key]; sendPic(c.key, null); await idb('readwrite', (s) => s.delete(c.key)); show(); });
-    idb('readonly', (s) => s.get(c.key)).then((v) => { if (v && v.blob) { pics[c.key] = v; sendPic(c.key, v.blob); } show(); });
+    idb('readonly', (s) => s.get(c.key)).then((v) => { if (v && v.blob) { pics[c.key] = v; sendPic(c.key, v.blob); keep(c.key); } show(); });
     rows.set('pic:' + c.key, { c, show: () => show() });
     show();
     return el;
@@ -352,7 +365,7 @@
     const all = GROUPS.flatMap((g) => g.rows.filter((c) => c.key).map((c) => ({ ...c, group: `${g.tab}, ${g.title}` })));
     const lines = [`Version: ${V.theme === 'dark' ? 'Dark' : 'Light'}`];
     for (const c of all) {
-      if (c.kind === 'picture') { if (pics[c.key]) lines.push(`${c.group}, ${c.label}: his own picture (${pics[c.key].name})`); continue; }
+      if (c.kind === 'picture') { if (pics[c.key]) lines.push(`${c.group}, ${c.label}: his own picture (${pics[c.key].name}${pics[c.key].asset ? `, saved for Claude as ${pics[c.key].asset}` : ', only in this browser: not saved for Claude'})`); continue; }
       if (c.kind === 'colour') { if (V[c.key] !== DEFAULTS[c.key]) lines.push(`${c.group}, ${c.label}: ${V[c.key]}`); continue; }
       if (V[c.key] === DEFAULTS[c.key]) continue;
       const v = c.kind === 'range' ? fmt(c, V[c.key]) + (c.unit === '°' ? '°' : c.unit ? ' ' + c.unit : '') : c.options.find((o) => o[0] === V[c.key])[1];

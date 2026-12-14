@@ -172,3 +172,8 @@ Running list (his words, 14 Dec): "I just shared the updated settings. This is f
   EVIDENCE: pending
 
 - [ ] G32: a new session has put the finished work section (this grid, his final values, the 3D laptop and phone) on the site's main branch in place of the old work section, and its own checks passed
+
+- [x] G33: a screen picture he uploads in the published tuner reaches Claude (his ask 14 Dec, "I sent them over"): it is saved once to the artifact's own asset store as the cropped webp, the row says Saved for Claude, the Send back names the saved asset, and a picture kept in his browser from before is saved on his next visit
+  CHECK: node check-ui.cjs vault
+  EXPECT: vault check passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/device-tilt/work-grid; path=2c63296e8780/16 entries; EXPECT=matched; output-sha256=3326befe5d62bdffc3d9919875d9a7262d786a0d2600e74f21c3d668855677b7; output-bytes=336

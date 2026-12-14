@@ -11,7 +11,7 @@ for (const where of [undefined, '/opt/node22/lib/node_modules', '/usr/local/lib/
 }
 const mode = process.argv[2];
 // a check that does not exist must fail, never print "passed" for doing nothing
-const MODES = ['bold', 'cases', 'collapse', 'cursorlabel', 'defaults', 'fadesync', 'figma', 'final', 'gap', 'heights', 'hover', 'hoverplus', 'hoverpose', 'island', 'layout', 'lid', 'motionsync', 'perhover', 'pill', 'resize', 'responsive', 'sliders', 'spacing', 'state', 'tabs', 'taste', 'toolcheck', 'uploads', 'welcome'];
+const MODES = ['bold', 'cases', 'collapse', 'cursorlabel', 'defaults', 'fadesync', 'figma', 'final', 'gap', 'heights', 'hover', 'hoverplus', 'hoverpose', 'island', 'layout', 'lid', 'motionsync', 'perhover', 'pill', 'resize', 'responsive', 'sliders', 'spacing', 'state', 'tabs', 'taste', 'toolcheck', 'uploads', 'vault', 'welcome'];
 if (!MODES.includes(mode)) { console.log(`FAILED\n- no check called ${mode}`); process.exit(1); }
 const ROOT = path.join(__dirname, 'page');
 const TYPES = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.woff2': 'font/woff2', '.woff': 'font/woff', '.glb': 'model/gltf-binary', '.webp': 'image/webp', '.png': 'image/png' };
@@ -485,6 +485,36 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const m3 = await mats();
       ok(m3.phone.find((m) => m.name === 'Aluminum').hex === m0.phone.find((m) => m.name === 'Aluminum').hex, 'reset did not bring the starting colour back');
       console.log(`laptop case parts ${m0.laptop.filter((m) => m.isCase).length}, phone ${m0.phone.filter((m) => m.isCase).map((m) => m.name).join('/')}; picked 7a3cff and a0522d; kept on reload; reset ${m3.phone.find((m) => m.name === 'Aluminum').hex}`);
+    }
+    if (mode === 'vault') {
+      // a picture he uploads reaches Claude: with the artifact's assets store present (stubbed here, as the published
+      // page gets it), the cropped picture is uploaded once, the row says so, the Send back names it, and a picture
+      // already kept in the browser from before is saved on the next load without uploading it twice
+      const ctx = await b.newContext({ viewport: { width: 1440, height: 900 } });
+      await ctx.addInitScript(() => { window.__up = []; window.claude = { use: async (n) => (n === 'assets' ? { upload: async (f) => { const bmp = await createImageBitmap(f); window.__up.push({ name: f.name, type: f.type, w: bmp.width, h: bmp.height }); return { id: 'asset' + window.__up.length, url: '/_blob/x' }; } } : null) }; });
+      const p = await ctx.newPage(); p.on('pageerror', (e) => errs.push(e.message));
+      await p.goto(base, { waitUntil: 'networkidle' }); await p.evaluate(() => localStorage.clear());
+      await p.evaluate(() => new Promise((r) => { const q = indexedDB.deleteDatabase('wg3d-screens'); q.onsuccess = q.onerror = q.onblocked = () => r(); }));
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(1500);
+      const png = Buffer.from(await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 1000; c.height = 800; const g = c.getContext('2d'); g.fillStyle = '#0a0'; g.fillRect(0, 0, 1000, 800); return c.toDataURL('image/png').split(',')[1]; }), 'base64');
+      await p.locator('#paneLaptop input[type=file][aria-label="Screen picture"]').setInputFiles({ name: 'MKDAF.png', mimeType: 'image/png', buffer: png });
+      await p.waitForTimeout(1500);
+      const up1 = await p.evaluate(() => window.__up);
+      ok(up1.length === 1 && up1[0].type === 'image/webp' && up1[0].name === 'laptop-screen.webp' && Math.abs(up1[0].w / up1[0].h - 3024 / 1964) < 0.01, 'upload ' + JSON.stringify(up1));
+      const hint = await p.evaluate(() => document.querySelector('#paneLaptop .pic .hint').textContent);
+      ok(/Saved for Claude/.test(hint), 'row says ' + hint);
+      await p.click('#sendBtn'); await p.waitForTimeout(200);
+      const sent = await p.evaluate(() => document.querySelector('#sendDialog pre')?.textContent || '');
+      ok(/his own picture \(MKDAF\.png, saved for Claude as asset1\)/.test(sent), 'Send back: ' + sent);
+      // reload: already saved, so nothing uploads again
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(2000);
+      ok((await p.evaluate(() => window.__up.length)) === 0, 'uploaded again on reload');
+      // a picture kept from before this change (no asset id) is saved on load
+      await p.evaluate(() => new Promise((r) => { const q = indexedDB.open('wg3d-screens', 1); q.onsuccess = () => { const t = q.result.transaction('pics', 'readwrite'); t.objectStore('pics').get('laptop').onsuccess = (e) => { const v = e.target.result; t.objectStore('pics').put({ name: 'hvn.png', blob: v.blob }, 'phone'); }; t.oncomplete = () => { q.result.close(); r(); }; }; }));
+      await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(2000);
+      const up2 = await p.evaluate(() => window.__up);
+      ok(up2.length === 1 && up2[0].name === 'phone-screen.webp', 'older picture not saved on load ' + JSON.stringify(up2));
+      console.log(JSON.stringify({ up1, hint, up2 }), '| send:', sent.replace(/\n/g, ' / '));
     }
     if (mode === 'uploads') {
       // a solid green picture of the wrong shape for each screen, uploaded through the real file inputs

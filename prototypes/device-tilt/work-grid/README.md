@@ -46,8 +46,7 @@ bottom edge, so the gap to the text below is always the square's gap, at every w
 on hover. At size 1 the device's longer side equals the square's side; bigger sizes grow upward and stop at the
 top of the art area. Parts hidden behind the body (the laptop's feet) are measured out from the drawn pixels.
 
-Models are not in git: copy `laptop.glb` and `phone.glb` (made with `../export.py`) into `page/dev3d/` to run it
-locally. The published preview loads them from assets uploaded to the artifact.
+The models are in `page/dev3d/` (made with `../export.py`; free Sketchfab downloads, his word 14 Dec). The published preview loads them from assets uploaded to the artifact.
 
 To publish, inline the chrome with the starter's `inline.mjs page/index.html <out>` and send that file as
 `index.html` with the rest of `page/`.
@@ -117,3 +116,7 @@ browser, so the 14 Dec frame's 4 and 12 stand. His Space above and below of 108 
 stand, because he set them. His two screen pictures (MKDAF.png, hvn.png) start the screens once they are saved as
 `page/assets/screens/laptop-screen.webp` and `phone-screen.webp`; until then each device shows its built in screen.
 Before the grid goes on the site the Sketchfab licences of both models still need checking (see `../README.md`).
+
+Screen pictures reach Claude (14 Dec): the Send back only ever carried a picture's name, so his MKDAF.png and hvn.png
+stayed in his browser. The published tuner now also saves each uploaded picture to the artifact's asset store,
+once, and saves a picture already kept in the browser on the next visit; Claude reads it there with list_assets.
