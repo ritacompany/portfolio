@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Device tilt test</title>
+<meta name="claude:search" content="A dark test page with two portfolio case study cards, a laptop and a phone rendered in 3D. Moving the pointer over a device turns it a few degrees toward the cursor, and it settles back when the pointer leaves. A hover tilt or parallax card effect test.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500&family=IBM+Plex+Sans+Mono:wght@400&display=swap" rel="stylesheet">
+<style>
+  :root { --bg:#0b0b0c; --surface:#141416; --line:#2c2c30; --text:#ececee; --muted:#a3a3aa; }
+  * { box-sizing:border-box; margin:0; }
+  html, body { background:var(--bg); color:var(--text); font-family:Heebo, system-ui, sans-serif; }
+  body { min-height:100vh; display:flex; flex-direction:column; }
+  header { max-width:1440px; width:100%; margin:0 auto; padding:clamp(20px,3vw,40px) clamp(16px,3vw,40px) 0; }
+  h1 { font-size:clamp(20px,2vw,26px); font-weight:500; }
+  .hint { margin-top:8px; color:var(--muted); font-size:16px; line-height:1.5; max-width:62ch; }
+  main { flex:1; max-width:1440px; width:100%; margin:0 auto; padding:clamp(16px,3vw,40px);
+         display:grid; grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:clamp(12px,2vw,24px); }
+  .card { background:var(--surface); border:1px solid var(--line); display:flex; flex-direction:column; min-height:0; }
+  .stage { flex:1; display:grid; place-items:center; padding:clamp(24px,4vw,64px) clamp(16px,3vw,48px);
+           perspective:1400px; cursor:default; aspect-ratio:auto; min-height:clamp(320px,52vh,640px); }
+  .device { position:relative; transform-style:preserve-3d; will-change:transform; width:100%; display:grid; place-items:center; }
+  .device img { position:relative; display:block; max-width:100%; height:auto; transform:translateZ(30px); user-select:none; -webkit-user-drag:none; }
+  .laptop img { width:min(100%, 820px); }
+  .phone img { width:auto; max-height:min(56vh, 560px); }
+  .shadow { position:absolute; left:12%; right:12%; bottom:-2%; height:10%; border-radius:50%;
+            background:radial-gradient(closest-side, rgba(0,0,0,.75), rgba(0,0,0,0)); filter:blur(14px);
+            transform:translateZ(-40px); }
+  .meta { border-top:1px solid var(--line); padding:14px 18px; display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+  .meta b { font-weight:500; font-size:16px; }
+  .meta span { font-family:"IBM Plex Sans Mono", monospace; font-size:13px; color:var(--muted); align-self:center; }
+  @media (max-width: 900px) {
+    main { grid-template-columns:1fr; }
+    .phone img { max-height:min(62vh, 520px); }
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>Device tilt test</h1>
+  <p class="hint">Move your pointer over a device. It turns a few degrees toward the cursor and settles back when you leave. On a phone or with reduced motion on, the devices stay still.</p>
+</header>
+<main>
+  <section class="card" aria-label="Framework case study card">
+    <div class="stage" data-tilt>
+      <div class="device laptop"><div class="shadow"></div><img src="laptop.webp" alt="Mondai Growth Journey screen on a 14 inch laptop"></div>
+    </div>
+    <div class="meta"><b>Framework case study</b><span>Mondai, Growth Journey screen</span></div>
+  </section>
+  <section class="card" aria-label="Haven case study card">
+    <div class="stage" data-tilt>
+      <div class="device phone"><div class="shadow"></div><img src="phone.webp" alt="Haven introduction chat screen on a phone"></div>
+    </div>
+    <div class="meta"><b>Haven</b><span>Introduction chat screen</span></div>
+  </section>
+</main>
+<script>
+(() => {
+  const MAX_Y = 8;      // degrees left and right
+  const MAX_X = 6;      // degrees up and down
+  const EASE = 0.09;    // how quickly it follows; lower is softer
+  const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!canHover || still) return;
+  document.querySelectorAll('[data-tilt]').forEach(stage => {
+    const dev = stage.querySelector('.device');
+    const shadow = stage.querySelector('.shadow');
+    let tx = 0, ty = 0, x = 0, y = 0, raf = 0;
+    const tick = () => {
+      x += (tx - x) * EASE; y += (ty - y) * EASE;
+      dev.style.transform = `rotateX(${(-y * MAX_X).toFixed(3)}deg) rotateY(${(x * MAX_Y).toFixed(3)}deg)`;
+      shadow.style.transform = `translateZ(-40px) translate(${(-x * 14).toFixed(2)}px, ${(y * 6).toFixed(2)}px)`;
+      if (Math.abs(tx - x) > 0.0005 || Math.abs(ty - y) > 0.0005) raf = requestAnimationFrame(tick); else raf = 0;
+    };
+    const go = () => { if (!raf) raf = requestAnimationFrame(tick); };
+    stage.addEventListener('pointermove', e => {
+      const r = stage.getBoundingClientRect();
+      tx = Math.max(-1, Math.min(1, ((e.clientX - r.left) / r.width) * 2 - 1));
+      ty = Math.max(-1, Math.min(1, ((e.clientY - r.top) / r.height) * 2 - 1));
+      go();
+    });
+    stage.addEventListener('pointerleave', () => { tx = 0; ty = 0; go(); });
+  });
+})();
+</script>
+</body>
+</html>
