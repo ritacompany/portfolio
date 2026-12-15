@@ -4,7 +4,7 @@
 // model's own case colour, which the case colour is measured against. Screen pictures he uploads are kept apart
 // (IndexedDB, SCREENS).
 globalThis.WG3D = {
-  KEY: 'wg3d-tuner-v4',
+  KEY: 'wg3d-tuner-v5',
   SCREENS: 'wg3d-screens',
   MODEL_CASE: { laptop: '#3e3b3f', phone: '#cdcdcd' },
   DEFAULTS: {
@@ -12,9 +12,9 @@ globalThis.WG3D = {
     // Laptop
     lapSize: 1.14, lapY: 12, lapOpen: 103.2, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapCase: '#39363a',
     lapLift: 1.135, lapGrow: 14, lapSide: 9.4, lapUpdown: 15, lapRise: 0, lapShift: 0, lapHoverTip: 0, lapHoverLean: 0, lapHoverLid: 0,
-    // Phone
-    phoneSize: 0.95, phoneY: 12, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneCase: '#5d4fc4',
-    phoneLift: 1.233, phoneGrow: 0, phoneSide: 0, phoneUpdown: 13.1, phoneRise: -19, phoneShift: 0, phoneHoverTip: -14.4, phoneHoverLean: 0,
+    // Phone (his 15 Dec Send back: size 0.85, height 21, zoom 1.194, rise -10)
+    phoneSize: 0.85, phoneY: 21, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneCase: '#5d4fc4',
+    phoneLift: 1.194, phoneGrow: 0, phoneSide: 0, phoneUpdown: 13.1, phoneRise: -10, phoneShift: 0, phoneHoverTip: -14.4, phoneHoverLean: 0,
     // Shared
     size: 1.1, sqSize: 1.16, sqY: 23, sit: 16, fade: 668, camHeight: 17.7, shine: 0.33, light: 0.9,
     // Layout, in frame px at 1440. Heading gap 4 and arrow 12 are his 14 Dec Figma frame: the 8 and 14 in the Send back

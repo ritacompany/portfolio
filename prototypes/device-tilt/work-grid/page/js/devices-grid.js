@@ -10,6 +10,11 @@ const local = location.hostname === 'localhost';
 const { DEFAULTS, KEY, MODEL_CASE } = globalThis.WG3D;
 // the Haven phone's own screen: the welcome screen (his ask, 11 Dec), drawn from screens/haven-welcome.html
 const WELCOME = 'assets/screens/haven-welcome.webp';
+// the Mondai laptop's screen: his own picture (MKDAF.png, the green Mondai mark), saved from his tuner 14 Dec
+const LAPTOP = 'assets/screens/laptop-screen.webp';
+// the Haven phone's screen: his own picture (hvn.png), his 15 Dec Send back
+const PHONE = 'assets/screens/phone-screen.webp';
+const mark = {};
 const TO = location.origin === 'null' ? '*' : location.origin;
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').values || {}; } catch { return {}; } })();
 const S = { ...DEFAULTS };
@@ -302,15 +307,19 @@ async function showScreen(d) {
   if (!d.ready) return;
   let tex = d.modelScreen;
   if (uploads[d.kind]) tex = uploads[d.kind];
-  else if (d.kind === 'phone') {
-    welcome.wait ||= fetch(WELCOME).then((r) => r.blob()).then((b) => texFrom(b, 'phone')).then((t) => (welcome.tex = t)).catch(() => null);
+  else if (d.kind === 'laptop') {
+    mark.wait ||= fetch(LAPTOP).then((r) => r.blob()).then((b) => texFrom(b, 'laptop')).then((t) => (mark.tex = t)).catch(() => null);
+    tex = (await mark.wait) || d.modelScreen;
+    if (uploads[d.kind]) tex = uploads[d.kind];
+  } else if (d.kind === 'phone') {
+    welcome.wait ||= fetch(PHONE).then((r) => r.blob()).then((b) => texFrom(b, 'phone')).then((t) => (welcome.tex = t)).catch(() => null);
     tex = (await welcome.wait) || d.modelScreen;
     if (uploads[d.kind]) tex = uploads[d.kind];
   }
   const o = d.modelScreen;
   tex.wrapS = o.wrapS; tex.wrapT = o.wrapT; tex.anisotropy = o.anisotropy;
   for (const m of d.screens) if (m.map !== tex) { m.map = tex; m.needsUpdate = true; }
-  d.screenIs = uploads[d.kind] ? 'upload' : d.kind === 'phone' && tex === welcome.tex ? 'welcome' : 'model';
+  d.screenIs = uploads[d.kind] ? 'upload' : d.kind === 'phone' && tex === welcome.tex ? 'welcome' : d.kind === 'laptop' && tex === mark.tex ? 'mark' : 'model';
   d.draw();
 }
 
