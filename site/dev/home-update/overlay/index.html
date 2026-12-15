@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Chadwick Fenner, product designer</title>
+  <meta name="description" content="Chadwick Fenner is a system-minded product designer in Chicago.">
+  <link rel="preload" href="/assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/assets/fonts/satoshi-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" href="/assets/ui/logo.svg">
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/grid.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/work-grid.css">
+  <link rel="stylesheet" href="/css/home-mvp.css">
+  <link rel="stylesheet" href="/css/page-transition.css">
+</head>
+<body>
+  <div class="canvas home" id="top" data-figma-node="6364:28896">
+    <header class="page-header">
+      <nav class="navbar navbar-mvp" data-figma-node="6686:37197" aria-label="Main">
+        <a class="navbar__logo" href="/" aria-label="Chadwick Fenner, home"><img src="/assets/ui/logo.svg" alt=""></a>
+        <ul class="navbar__links">
+          <li><a class="link-nav" href="#work" aria-label="Work">wrk</a></li>
+          <li><a class="link-nav" href="#about" aria-label="About">abt</a></li>
+          <li><a class="link-nav link-nav-arrow" href="#contact" aria-label="Contact">cntct<img src="/assets/home/nav-arrow-down.svg" alt="" width="12" height="12"></a></li>
+        </ul>
+        <button class="navbar__menu" type="button" aria-label="Menu" aria-controls="site-menu" aria-expanded="false" data-dialog-open="site-menu" data-figma-node="4928:11948"><img src="/assets/ui/menu.svg" alt="" width="18" height="12"></button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Placeholder until his hero is done (his words, 15 Dec: "I'm still working on the hero, but I have a
+           placeholder in there"). Hero image 6364:28910. -->
+      <section class="hero-ph" aria-label="Introduction" data-figma-node="6364:28910">
+        <h1 class="visually-hidden">Chadwick Fenner, product designer</h1>
+        <img class="hero-ph__art" src="/assets/home/hero-placeholder.webp" alt="" width="2400" height="791" data-figma-node="6686:37248">
+      </section>
+
+      <section class="wg" id="work" aria-labelledby="work-title" data-figma-node="6652:27802">
+        <h2 class="wg__title" id="work-title" aria-label="Work"><span class="wg__t1">W</span><span class="wg__t2">R</span>K</h2>
+        <ul class="wg__grid" aria-label="Case studies">
+          <li>
+            <a class="wg-card" href="/mondai/framework/" data-card="framework" data-cursor="button" data-cursor-label="View case study">
+              <span class="wg-card__head"><span class="wg-card__name">Mondai</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">Framework</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>AI product</span><span class="wg-sep" aria-hidden="true">|</span><span>Web-first</span></span>
+            </a>
+          </li>
+          <li>
+            <div class="wg-card" data-card="design-system" data-cursor="button" data-cursor-label="Coming soon">
+              <span class="wg-card__head"><span class="wg-card__name">Mondai</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">Design system</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>AI scaleable</span><span class="wg-sep" aria-hidden="true">|</span><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>Web-first</span></span>
+              <span class="visually-hidden">Coming soon</span>
+            </div>
+          </li>
+          <li>
+            <a class="wg-card" href="/haven/" data-card="haven" data-cursor="button" data-cursor-label="View case study">
+              <span class="wg-card__head"><span class="wg-card__name">Haven</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">LGBTQIA + teen app</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>UX research</span><span class="wg-sep" aria-hidden="true">|</span><span>iOS app</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+
+      <!-- Temp banner 6686:37119: his cat heads, running as a marquee for now (his ask, 15 Dec). The set is drawn twice
+           so the loop never shows a seam; screen readers skip the band. -->
+      <div class="cats" aria-hidden="true" data-figma-node="6686:37119">
+        <div class="cats__track">
+          <div class="cats__set">
+            <span class="cat cat-1"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-2"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-3"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-4"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-5"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-6"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-7"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-8"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-9"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-10"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-11"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-12"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+          </div>
+          <div class="cats__set">
+            <span class="cat cat-1"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-2"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-3"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-4"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-5"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-6"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-7"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-8"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-9"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-10"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+            <span class="cat cat-11"><span class="cat__pic cat__pic-a"><img src="/assets/home/cats/cat-a.webp" alt=""></span></span>
+            <span class="cat cat-12"><span class="cat__pic cat__pic-b"><img src="/assets/home/cats/cat-b.webp" alt=""></span></span>
+          </div>
+        </div>
+      </div>
+
+      <section class="testimonials" id="testimonials" aria-label="Testimonials" data-figma-node="6364:29031" hidden data-hidden-until="his go ahead, on hold at his ask">
+        <figure class="testimonial">
+          <blockquote class="quote__text" data-figma-node="6364:29034"><p>“Chadwick is a joy to work with. Focusing on humans and challenges, his curiosity and empathy simplify complex ideas. Anyone building with AI would be lucky to have him.”</p></blockquote>
+          <figcaption class="quote__by">
+            <span class="quote__person">
+              <span class="quote__avatar" aria-hidden="true" data-figma-node="6364:29037"><span class="quote__avatar-frame"><img src="/assets/ui/footer-portrait.webp" alt=""></span></span>
+              <span class="quote__who">
+                <span class="quote__name" data-figma-node="6364:29040">Allison Courtney</span>
+                <span class="quote__role" data-figma-node="6364:29041">UX Researcher</span>
+              </span>
+            </span>
+            <span class="quote__source" data-figma-node="6364:29042">
+              <span class="quote__source-label">Full recommendation</span>
+              <a class="footer__out quote__link" href="https://www.linkedin.com/in/chadwickfenner/details/recommendations/"><span>Linkedin</span><img src="/assets/ui/arrow-out.svg" alt=""></a>
+            </span>
+          </figcaption>
+        </figure>
+        <div class="quote__dots" aria-hidden="true" data-figma-node="6364:29047"><span class="is-on"></span><span></span><span></span></div>
+      </section>
+
+      <!-- New about section 6685:36941. The scroll accordion of the About row (docs/motion/capabilities-accordion/):
+           the section pins, the DSGNR panel closes while its words fade and the next panel slides in from the
+           right and fills. For now that next panel is the footer (his ask, 15 Dec), at the row's height. -->
+      <section class="ab" id="about" aria-labelledby="ab-dsgnr" data-figma-node="6685:36941">
+        <div class="ab__pin">
+          <div class="ab__row">
+            <div class="ab__label" data-figma-node="6685:36942">
+              <h2 class="visually-hidden" id="ab-dsgnr">About: designer</h2>
+              <img class="ab__label-word" src="/assets/home/about/dsgnr.svg" alt="" width="496" height="123">
+            </div>
+            <article class="ab__panel" data-closes data-figma-node="6685:36944">
+              <div class="ab__inner">
+                <p class="ab__lead ab__fade" data-figma-node="6685:36945">Design in all forms, more now than ever, requires the ability to always be two steps ahead.</p>
+                <div class="ab__pic" aria-hidden="true" data-figma-node="6685:36948"><span class="ab__pic-turn"><img src="/assets/home/about/avatar.webp" alt=""></span></div>
+                <p class="ab__intent ab__fade" data-figma-node="6685:36947">I design with systematic, future focused intentionality. Building proactive, AI-scaleable solutions and people focused design for the modern landscape.</p>
+                <p class="ab__body ab__fade" data-figma-node="6685:36946">My approach stresses the importance of understanding that cause and an effect are never a fixed pair. Whether two variables stay connected, flip or quietly stop mattering changes depending on what else is in the room. However, design work often moves fast and not every problem is solved before the next one appears. I’m the guy that keeps that all together.</p>
+                <ul class="ab__badges ab__fade" data-figma-node="6685:36950">
+                  <li class="ab__badge-row"><span class="ab__badge">systems thinker</span></li>
+                  <li class="ab__badge-row"><span class="ab__badge">cat dad</span><span class="ab__badge">Leo</span></li>
+                  <li class="ab__badge-row"><span class="ab__badge">collaborative</span></li>
+                  <li class="ab__badge-row"><span class="ab__badge">nuance led</span><span class="ab__badge">gay</span></li>
+                  <li class="ab__badge-row"><span class="ab__badge">occasional idiot</span></li>
+                  <li class="ab__badge-row"><span class="ab__badge">pattern finder</span></li>
+                  <li class="ab__badge-row"><span class="ab__badge ab__badge-jk"><s>Not as cool IRL</s><img class="ab__strike" src="/assets/home/about/strike.svg" alt=""><img class="ab__jk" src="/assets/home/about/jk.svg" alt="just kidding"></span></li>
+                </ul>
+              </div>
+            </article>
+            <div class="ab__end">
+                <footer class="footer" role="contentinfo" data-figma-node="6686:37441" id="contact">
+                  <div class="footer__main">
+                    <div class="footer__top grid">
+                      <div class="col-1 span-5">
+                        <a class="footer__back" href="#top"><img src="/assets/ui/arrow-up.svg" alt=""><span>Back to top</span></a>
+                        <ul class="footer__nav">
+                      <li><a class="link-footer" href="#about">About</a></li>
+                      <li><a class="link-footer" href="#work">Selected works</a></li>
+                      <li hidden data-hidden-until="the Testimonials section"><a class="link-footer" href="#testimonials">Testimonials</a></li>
+                        </ul>
+                      </div>
+                      <div class="footer__contact col-6 span-3">
+                        <p class="footer__label">Contact</p>
+                        <a class="footer__email" href="mailto:hello@chadwickfenner.com">hello@chadwickfenner.com</a>
+                        <div class="footer__note">
+                          <p>I’m currently living in Chicago, IL</p>
+                          <p>and seeking opportunities in NYC.</p>
+                        </div>
+                        <a class="button" href="mailto:hello@chadwickfenner.com">
+                          <span class="button__icon" aria-hidden="true"><img src="/assets/ui/mail-asterisk.svg" alt=""></span>
+                          <span class="button__label">Contact</span>
+                        </a>
+                      </div>
+                      <div class="footer__portraits col-10 span-3" aria-hidden="true">
+                        <span class="footer__pill"><span class="footer__frame"><img src="/assets/ui/footer-portrait.webp" alt=""></span></span>
+                        <span class="footer__pill footer__pill-flip"><span class="footer__frame"><img src="/assets/ui/footer-portrait.webp" alt=""></span></span>
+                      </div>
+                    </div>
+                    <img class="footer__wordmark" data-bleed src="/assets/ui/chdwck.svg" alt="" aria-hidden="true">
+                    <div class="footer__bottom grid">
+                      <p class="footer__meta col-1 span-3">@2026, Chadwick Fenner</p>
+                      <p class="footer__meta col-4 span-3"><time>10:24:00pm CST</time></p>
+                      <div class="footer__links">
+                        <p class="footer__label footer__links-label">Links</p>
+                        <a class="footer__out col-7 span-3" href="https://www.linkedin.com/in/chadwickfenner/"><img src="/assets/ui/arrow-out.svg" alt=""><span>Linkedin</span></a>
+                        <a class="footer__out col-10 span-3" data-link-until="his resume file" hidden><img src="/assets/ui/arrow-out.svg" alt=""><span>Resume</span></a>
+                      </div>
+                    </div>
+                  </div>
+                </footer>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+  <div class="menu" id="site-menu" role="dialog" aria-modal="true" aria-label="Menu" hidden data-figma-node="4928:11959">
+    <div class="menu__bar">
+      <a class="navbar__logo" href="/" aria-label="Chadwick Fenner, home"><img src="/assets/ui/logo.svg" alt=""></a>
+      <button class="navbar__menu menu__close" type="button" aria-label="Close menu" data-dialog-close data-figma-node="4929:12498"><img src="/assets/ui/close.svg" alt="" width="14" height="14"></button>
+    </div>
+    <nav class="menu__body" aria-label="Main">
+      <ul class="menu__links">
+        <li><a class="link-footer link-footer-lg" href="#about">About</a></li>
+        <li><a class="link-footer link-footer-lg" href="#work">Works</a></li>
+      </ul>
+      <div class="menu__contact">
+        <p class="footer__label">Contact</p>
+        <a class="footer__email" href="mailto:hello@chadwickfenner.com">hello@chadwickfenner.com</a>
+      </div>
+    </nav>
+  </div>
+<script type="module" src="/js/contact-goo.js"></script>
+<script type="module" src="/js/home-phone.js"></script>
+<script type="module" src="/js/work-grid.js"></script>
+<script type="module" src="/js/about-accordion.js"></script>
+<script src="/js/site.js" defer></script>
+<script src="/vendor/lenis-1.1.20.min.js" defer></script>
+<script src="/js/home-motion.js" defer></script>
+<script src="/js/site-cursor.js" defer></script>
+</body>
+</html>

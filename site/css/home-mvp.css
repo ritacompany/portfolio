@@ -1,0 +1,208 @@
+/* Home, his "updated hero" frame (Desktop 1 MVP file 5RO0m4bYYrTvbiaOgaU3tI, page CS, 6364:28896), 15 Dec: the new
+   navbar, the placeholder hero, the cat band and the new About section, whose scroll accordion ends on the footer.
+   Loaded after home.css and work-grid.css. The work section itself is work-grid.css. Sizes are the frame's pixels at
+   1440; --k is one frame pixel (1 px at 1440, growing to 1920 where it stops), as in work-grid.css. */
+
+.home { --navbar-top: 0px; --k: calc(min(100vw, 1920px) / 1440); }
+
+/* Navbar 6686:37197: 52 tall, 40 in at the sides, the logo left and WRK, ABT, CNTCT with its down arrow at the right,
+   32 apart, Satoshi Bold 14 capitals tracked 6 percent in Neutral/100. The small link hover stays the site's. */
+.navbar-mvp { display: flex; align-items: center; justify-content: space-between; height: 52px; padding-inline: var(--grid-margin); }
+.navbar-mvp .navbar__links { display: flex; justify-content: flex-end; gap: 32px; }
+.navbar-mvp .link-nav {
+  display: inline-flex; align-items: center; gap: 4px; padding-block: 7px;
+  font: 700 14px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-100);
+}
+.navbar-mvp .link-nav img { width: 12px; height: 12px; flex: none; }
+.navbar-mvp .link-nav:is(:hover, :active) img { filter: brightness(1.05); }
+
+/* Hero image 6364:28910: 710 tall, his placeholder picture at 189.3, 237.7, 1047.8 by 345.5. Centred on wider
+   screens, where the frame stops growing. */
+.hero-ph { position: relative; height: calc(710 * var(--k)); overflow: hidden; }
+.hero-ph__art {
+  position: absolute; top: calc(237.72 * var(--k)); left: calc(50% - 530.703 * var(--k));
+  width: calc(1047.793 * var(--k)); height: auto; max-width: none;
+}
+
+/* Temp banner 6686:37119: 76.7 tall with a Neutral/675 line on top, his two cat heads alternating, each turned or
+   flipped its own way as drawn, 63.4 apart. It runs sideways as a marquee for now (his ask, 15 Dec): the set is drawn
+   twice and the track moves by one set, so the loop has no seam. Still with reduced motion. */
+.cats {
+  --c: max(var(--k), 0.75px);
+  --cat-gap: calc(63.437 * var(--c));
+  overflow: hidden; height: calc(76.714 * var(--c));
+  border-top: 1px solid var(--neutral-675); background: var(--neutral-900);
+}
+.cats__track { display: flex; width: max-content; animation: cats-run var(--cats-time, 40s) linear infinite; }
+.cats__set { display: flex; align-items: flex-start; gap: var(--cat-gap); padding: calc(10.636 * var(--c)) var(--cat-gap) 0 0; }
+@keyframes cats-run { to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) { .cats__track { animation: none; } }
+/* Each head: a box the size Figma gives it (sideways heads swap width and height), the picture centred in it and
+   cropped as in the frame, then turned. Cat A is "03_35_02 PM", cat B "03_31_36 PM". */
+.cat { position: relative; flex: none; display: grid; place-items: center; }
+.cat__pic { position: relative; overflow: hidden; flex: none; }
+.cat__pic img { position: absolute; max-width: none; }
+.cat__pic-a { width: calc(49.935 * var(--c)); height: calc(55.442 * var(--c)); }
+.cat__pic-a img { left: -15.34%; top: -10.36%; width: 131.72%; height: 118.64%; }
+.cat__pic-b { width: calc(54.494 * var(--c)); height: calc(51.549 * var(--c)); }
+.cat__pic-b img { left: -6.24%; top: -5.13%; width: 111.07%; height: 117.42%; }
+.cat:has(.cat__pic-a) { width: calc(49.935 * var(--c)); height: calc(55.442 * var(--c)); }
+.cat:has(.cat__pic-b) { width: calc(54.494 * var(--c)); height: calc(51.549 * var(--c)); }
+.cat-1, .cat-5, .cat-11 { width: calc(55.442 * var(--c)) !important; height: calc(49.935 * var(--c)) !important; }
+.cat-2, .cat-8 { width: calc(51.549 * var(--c)) !important; height: calc(54.494 * var(--c)) !important; }
+/* The turns, composed from the frame's nested layers (6686:37120 to 6686:37137). */
+.cat-1 .cat__pic { transform: rotate(90deg) scaleY(-1); }
+.cat-2 .cat__pic { transform: rotate(-90deg) scaleY(-1); }
+.cat-3 .cat__pic { transform: scaleX(-1); }
+.cat-4 .cat__pic { transform: scaleY(-1); }
+.cat-5 .cat__pic { transform: rotate(90deg); }
+.cat-6 .cat__pic { transform: scaleX(-1); }
+.cat-7 .cat__pic { transform: scaleY(-1); }
+.cat-8 .cat__pic { transform: rotate(-90deg); }
+.cat-9 .cat__pic { transform: scaleX(-1); }
+.cat-10 .cat__pic { transform: rotate(180deg); }
+.cat-11 .cat__pic { transform: rotate(-90deg); }
+.cat-12 .cat__pic { transform: scaleX(-1); }
+
+/* New about section 6685:36941, as the About row accordion (docs/motion/capabilities-accordion/): the section pins for
+   its scroll range, the DSGNR panel closes while its words fade, and the next panel, the footer for now (his ask,
+   15 Dec), slides in from the right and fills. js/about-accordion.js sets --s (page width over 1440), --f (the content
+   scale, smaller than --s on a short screen so the 870 tall frame fits), --vw and --ab-range, and the panel's width.
+   From 1200 up and with motion; below 1200 or with reduced motion everything stacks (end of this file). */
+.ab { --s: 1; --f: 1; --vw: 100vw; position: relative; height: calc(100vh + var(--ab-range, 92vh)); }
+.ab__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
+/* The row is the frame's 870 (scaled) and gives way on a short screen, always leaving the navbar's 52 clear above it;
+   it sits on the bottom of the screen, so the page ends on the footer. Lines are Neutral/675 (his call, 15 Dec). */
+.ab__row {
+  flex: 0 0 auto; height: min(calc(100vh - 52px), calc(870px * var(--s)));
+  display: flex; flex-wrap: nowrap; overflow: hidden;
+  background: var(--neutral-900); box-shadow: inset 0 1px 0 var(--neutral-675);
+}
+/* DSGNR column 6685:36942: 117 wide, the word turned up the column, cut by its left edge as drawn. */
+.ab__label { position: relative; flex: 0 0 calc(117px * var(--s)); overflow: hidden; box-shadow: inset -1px 0 0 var(--neutral-675), inset 0 1px 0 var(--neutral-675); }
+.ab__label-word {
+  position: absolute; left: calc(-24.5px * var(--f)); top: calc(59px * var(--f));
+  width: calc(496.076px * var(--f)); height: calc(122.672px * var(--f)); max-width: none;
+  transform-origin: 0 0; transform: translateY(calc(496.076px * var(--f))) rotate(-90deg);
+}
+/* DSGNR panel 6685:36944: 1283 wide open (his call, 15 Dec: this one stays open by default), closing to nothing. The
+   words keep the open width, so a closing panel clips them and never reflows them. */
+.ab__panel { position: relative; flex: 0 0 auto; width: calc(1283px * var(--s)); overflow: hidden; box-shadow: inset -1px 0 0 var(--neutral-675), inset 0 1px 0 var(--neutral-675); }
+.ab__inner { position: absolute; top: 0; bottom: 0; left: 0; width: calc(1283px * var(--s)); }
+.ab__inner > * { position: absolute; margin: 0; }
+.ab__fade { will-change: opacity; }
+.ab__lead {
+  left: calc(39px * var(--f)); top: calc(53px * var(--f)); width: calc(1176px * var(--f));
+  text-indent: calc(193px * var(--f));
+  font: 700 calc(64px * var(--f))/1.15 var(--font); letter-spacing: -0.04em; color: var(--neutral-100);
+  text-box: trim-both cap alphabetic;
+}
+.ab__pic {
+  left: calc(466px * var(--f)); top: calc(257.29px * var(--f)); width: calc(274px * var(--f)); height: calc(328px * var(--f));
+  overflow: hidden; background: var(--about-pic-bg);
+}
+.ab__pic-turn {
+  position: absolute; left: calc(59.75px * var(--f)); top: calc(70.62px * var(--f));
+  width: calc(151.974px * var(--f)); height: calc(182.931px * var(--f)); overflow: hidden; transform: rotate(0.47deg);
+}
+.ab__pic-turn img { position: absolute; left: -7.17%; top: -9.23%; width: 112.49%; height: 120.77%; max-width: none; }
+.ab__intent {
+  left: calc(39px * var(--f)); top: calc(475px * var(--f)); width: calc(338px * var(--f));
+  font: 700 calc(24px * var(--f))/1.16 var(--font); letter-spacing: -0.04em; color: var(--neutral-100);
+  text-box: trim-both cap alphabetic;
+}
+.ab__body {
+  left: calc(39px * var(--f)); top: calc(653.29px * var(--f)); width: calc(487.5px * var(--f));
+  font: 500 max(13px, calc(16px * var(--f)))/1.4 var(--font); color: var(--neutral-000);
+  text-box: trim-both cap alphabetic;
+}
+.ab__badges {
+  left: calc(974px * var(--f)); top: calc(415px * var(--f)); width: calc(180px * var(--f));
+  display: flex; flex-direction: column; align-items: flex-start; gap: calc(8px * var(--f)); list-style: none; padding: 0;
+}
+.ab__badge-row { display: flex; gap: calc(8px * var(--f)); }
+.ab__badge {
+  position: relative; display: inline-flex; align-items: center; justify-content: center;
+  height: calc(32px * var(--f)); padding: 0 calc(12px * var(--f)); border: 1px solid var(--neutral-000); border-radius: calc(48px * var(--f));
+  font: 700 max(11px, calc(12px * var(--f)))/1.4 var(--font); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--neutral-000); white-space: nowrap;
+}
+/* "Not as cool IRL", his hand drawn strike through it and "JK" after (6685:36961). */
+.ab__badge-jk { width: calc(180px * var(--f)); gap: calc(14px * var(--f)); }
+.ab__badge-jk s { text-decoration: none; color: var(--neutral-525); }
+.ab__strike { position: absolute; left: calc(12px * var(--f)); top: calc(13.35px * var(--f)); width: calc(126.523px * var(--f)); height: calc(3.298px * var(--f)); max-width: none; }
+.ab__jk { flex: none; width: calc(20px * var(--f)); height: calc(12px * var(--f)); }
+
+/* The end panel: the footer (his ask, 15 Dec), the row's height, its top block at the top and its bottom row and
+   wordmark at the bottom with the space between. It keeps its final width, everything right of the DSGNR column,
+   so it slides in with the panel's left edge. Sizes that follow the footer's width are container units (cqw). */
+.ab__end { position: relative; flex: 1 0 0; min-width: 0; overflow: hidden; }
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .ab__end .footer {
+    position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--vw) - 117px * var(--s));
+    container-type: inline-size; box-shadow: inset 0 1px 0 var(--neutral-675); margin: 0;
+  }
+  /* At rest the end panel is the frame's dark 40 px strip; its content comes up over the first fifth of the closing
+     (js/about-accordion.js), so the wordmark's C does not peek into the strip. */
+  .ab__end .footer__main { will-change: opacity; }
+  .ab__end .footer__main { height: 100%; gap: 0; justify-content: space-between; padding-top: calc(48px * var(--f)); }
+  /* The wordmark keeps the frame's share below the edge (155.87 of its 382.69) and its visible part, 15.75 percent of
+     the footer's width, sits under the bottom row with the frame's 13 between. */
+  .ab__end .footer__wordmark { top: auto; bottom: 0; transform: translateY(40.73%); }
+  .ab__end .footer__bottom {
+    display: flex; align-items: flex-end; margin-bottom: calc(15.751cqw + 13px);
+    padding-inline: var(--grid-margin);
+  }
+  /* Footer details 6686:37441;5171:16406: Label/12 C, the clock 164 after the copyright and LinkedIn 245 after that, as
+     shares of the 1440 frame. */
+  .ab__end .footer__meta { font: var(--label-12-c); letter-spacing: var(--label-12-c-track); margin: 0; }
+  .ab__end .footer__meta:first-child { margin-right: 11.389cqw; }
+  .ab__end .footer__meta + .footer__meta { margin: 0 17.014cqw 0 0; }
+  .ab__end .footer__out { gap: 10px; margin: 0; font: var(--label-12-c); letter-spacing: var(--label-12-c-track); color: var(--neutral-100); }
+  .ab__end .footer__out img { width: 8.408px; height: 8.408px; }
+}
+
+/* Below 1200 and with reduced motion: no pin, no motion. The column word lies flat above the panel, the panel's parts
+   follow one another, and the footer comes after as it always has. */
+@media (max-width: 1199.98px), (prefers-reduced-motion: reduce) {
+  .ab { height: auto; --s: 1 !important; --f: 1 !important; }
+  .ab__pin { position: static; height: auto; display: block; overflow: visible; }
+  .ab__row { flex-direction: column; height: auto; box-shadow: inset 0 1px 0 var(--neutral-675); }
+  .ab__label { flex: none; height: auto; padding: 48px var(--grid-margin) 0; box-shadow: none; overflow: visible; }
+  .ab__label-word { position: static; transform: none; width: min(320px, 60%); height: auto; }
+  .ab__panel { width: auto !important; box-shadow: none; overflow: visible; }
+  .ab__inner { position: static; width: auto; display: flex; flex-direction: column; gap: 40px; padding: 48px var(--grid-margin) 80px; }
+  .ab__inner > * { position: static; left: auto; top: auto; width: auto; }
+  .ab__fade { opacity: 1 !important; }
+  .ab__lead { font: var(--heading-40); font-weight: 700; letter-spacing: var(--heading-40-track); text-indent: 0; max-width: 900px; }
+  .ab__inner > .ab__pic { position: relative; width: min(274px, 70%); height: auto; aspect-ratio: 274 / 328; }
+  .ab__pic-turn { left: 21.8%; top: 21.5%; width: 55.5%; height: 55.8%; }
+  .ab__intent { font-size: 24px; max-width: 338px; }
+  .ab__body { font-size: 16px; max-width: 487.5px; }
+  .ab__badges { width: auto; gap: 8px; }
+  .ab__badge-row { gap: 8px; }
+  .ab__badge { height: 32px; padding: 0 12px; border-radius: 48px; font-size: 12px; }
+  .ab__badge-jk { width: 180px; gap: 14px; }
+  .ab__strike { left: 12px; top: 13.35px; width: 126.523px; height: 3.298px; }
+  .ab__jk { width: 20px; height: 12px; }
+  .ab__end { flex: none; overflow: visible; }
+  .ab__end .footer { position: static; width: auto; container-type: normal; box-shadow: inset 0 1px 0 var(--neutral-675); }
+}
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .ab__inner { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--grid-gutter); row-gap: 40px; }
+  .ab__lead { grid-column: 1 / -1; }
+  .ab__pic { grid-column: 2; grid-row: 2 / span 3; justify-self: start; }
+}
+
+/* Phone, under 768: the logo shows on the hero now (the old CHDWCK hero is gone), the burger at the right, and the
+   placeholder fills the width in a hero of most of the screen. */
+@media (max-width: 767.98px) {
+  .navbar-mvp { height: auto; padding-top: 24px; }
+  .home .navbar-mvp .navbar__logo { display: block; }
+  .navbar-mvp .navbar__links { display: none; }
+  .hero-ph { height: max(420px, 62svh); }
+  .hero-ph__art { left: var(--grid-margin); width: calc(100% - 2 * var(--grid-margin)); top: 50%; transform: translateY(-50%); }
+  .ab__label { padding-top: 40px; }
+  .ab__inner { padding-block: 40px 64px; }
+  .ab__lead { font: var(--heading-24); font-weight: 700; letter-spacing: var(--heading-24-track); }
+}

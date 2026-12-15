@@ -14,7 +14,7 @@ if (menu) {
 }
 
 const header = document.querySelector(".page-header");
-const hero = document.querySelector(".hero");
+const hero = document.querySelector(".hero, .hero-ph");
 if (header && hero && "IntersectionObserver" in window) {
   // The bar is 50 tall; it drops in once the hero's last 50 px are under it.
   new IntersectionObserver(([entry]) => {
