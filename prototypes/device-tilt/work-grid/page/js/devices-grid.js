@@ -12,6 +12,8 @@ const { DEFAULTS, KEY, MODEL_CASE } = globalThis.WG3D;
 const WELCOME = 'assets/screens/haven-welcome.webp';
 // the Mondai laptop's screen: his own picture (MKDAF.png, the green Mondai mark), saved from his tuner 14 Dec
 const LAPTOP = 'assets/screens/laptop-screen.webp';
+// the Haven phone's screen: his own picture (hvn.png), his 15 Dec Send back
+const PHONE = 'assets/screens/phone-screen.webp';
 const mark = {};
 const TO = location.origin === 'null' ? '*' : location.origin;
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').values || {}; } catch { return {}; } })();
@@ -310,7 +312,7 @@ async function showScreen(d) {
     tex = (await mark.wait) || d.modelScreen;
     if (uploads[d.kind]) tex = uploads[d.kind];
   } else if (d.kind === 'phone') {
-    welcome.wait ||= fetch(WELCOME).then((r) => r.blob()).then((b) => texFrom(b, 'phone')).then((t) => (welcome.tex = t)).catch(() => null);
+    welcome.wait ||= fetch(PHONE).then((r) => r.blob()).then((b) => texFrom(b, 'phone')).then((t) => (welcome.tex = t)).catch(() => null);
     tex = (await welcome.wait) || d.modelScreen;
     if (uploads[d.kind]) tex = uploads[d.kind];
   }

@@ -378,7 +378,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // his final Send back of 14 Dec, typed here from his message, not read from defaults.js; space above and below, the heading gap 4 and arrow
       // 12 are his 14 Dec Figma frame (the 8 and 14 in the Send back were an older saved copy of the starting values)
       const HIS = { theme: 'dark', lapSize: 1.14, lapY: 12, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapLift: 1.135, lapGrow: 14, lapUpdown: 15,
-        phoneSize: 0.95, phoneY: 12, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneLift: 1.233, phoneRise: -19, phoneSide: 0, phoneUpdown: 13.1, phoneHoverTip: -14.4,
+        phoneSize: 0.85, phoneY: 21, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneLift: 1.194, phoneRise: -10, phoneSide: 0, phoneUpdown: 13.1, phoneHoverTip: -14.4,
         secTop: 111.5, secBottom: 136.5, size: 1.1, sqSize: 1.16, sqY: 23, sit: 16, fade: 668, camHeight: 17.7, shine: 0.33, light: 0.9,
         kindGap: 4, arrow: 12,
         /* unchanged in it, so as before */ lapOpen: 103.2, lapCase: '#39363a', phoneCase: '#5d4fc4', lapSide: 9.4 };
@@ -434,7 +434,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const fr = p.frame({ url: /grid\.html/ });
       const ph = await screenColour(fr, 'phone'), lap = await screenColour(fr, 'laptop');
       const [r, g, bl] = ph.rgb;
-      ok(ph.is === 'welcome' && ph.img && ph.img[0] === 1320 && ph.img[1] === 2868, 'phone screen is not the welcome picture: ' + JSON.stringify(ph));
+      ok(ph.is === 'welcome' && ph.img && ph.img[0] === 943 && ph.img[1] === 2048, 'phone screen is not his Haven picture (hvn.png): ' + JSON.stringify(ph));
       // purple by hue: the Haven purples sit near 247 to 251 degrees (blue violet); pure blue (240) or a grey screen fails
       const mx = Math.max(r, g, bl), mn = Math.min(r, g, bl), hue = mx === mn ? -1 : mx === bl ? 60 * ((r - g) / (mx - mn)) + 240 : mx === r ? (60 * ((g - bl) / (mx - mn)) + 360) % 360 : 60 * ((bl - r) / (mx - mn)) + 120;
       ok(bl > 60 && (mx - mn) / mx > 0.35 && hue >= 243 && hue <= 300, `phone screen not drawn purple: ${ph.rgb}, hue ${hue.toFixed(0)}`);
@@ -701,7 +701,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const s2 = await scales();
       ok(Math.abs(s2.phone - 1.05) < 0.01 && Math.abs(s2.laptop - 1) < 0.01, 'phone hover: ' + JSON.stringify(s2));
       // his old saved values (one hover set for both) carry into each device on the next load
-      await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v4');
+      await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v5');
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
       const m = await p.evaluate(() => { const V = window.__tuner.V; return [V.lapSide, V.phoneSide, V.lapLift, V.phoneLift, V.phoneUpdown]; });
       ok(JSON.stringify(m) === JSON.stringify([21, 21, 1.2, 1.2, 7]), 'old saved hover not carried over: ' + m);

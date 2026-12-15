@@ -16,16 +16,16 @@ import { RoomEnvironment } from '../vendor/three-0.170/addons/environments/RoomE
 // paths from this file, so the page works wherever it is served from (the site, or a review preview)
 const at = (f) => new URL(`../assets/work/${f}`, import.meta.url).href;
 const MODELS = { laptop: at('laptop.glb'), phone: at('phone.glb') };
-// the screens are the prototype's own (his call, 15 Dec): the laptop keeps the model's built in screen, the phone shows
-// the Haven welcome screen (prototypes/device-tilt/work-grid/screens/haven-welcome.html)
-const SCREENS = { phone: at('haven-welcome.webp') };
+// the screens are his own pictures (his 15 Dec Send back): the green Mondai mark on the laptop (MKDAF.png) and
+// the Haven welcome screen on the phone (hvn.png)
+const SCREENS = { laptop: at('laptop-screen.webp'), phone: at('phone-screen.webp') };
 const MODEL_CASE = { laptop: '#3e3b3f', phone: '#cdcdcd' };
 // his final values (page/js/defaults.js, 14 Dec); the hover timing is css/work-grid.css --wg-fade
 const S = {
   lapSize: 1.14, lapY: 12, lapOpen: 103.2, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapCase: '#39363a',
   lapLift: 1.135, lapGrow: 14, lapSide: 9.4, lapUpdown: 15, lapRise: 0, lapShift: 0, lapHoverTip: 0, lapHoverLean: 0, lapHoverLid: 0,
-  phoneSize: 0.95, phoneY: 12, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneCase: '#5d4fc4',
-  phoneLift: 1.233, phoneGrow: 0, phoneSide: 0, phoneUpdown: 13.1, phoneRise: -19, phoneShift: 0, phoneHoverTip: -14.4, phoneHoverLean: 0,
+  phoneSize: 0.85, phoneY: 21, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneCase: '#5d4fc4',
+  phoneLift: 1.194, phoneGrow: 0, phoneSide: 0, phoneUpdown: 13.1, phoneRise: -10, phoneShift: 0, phoneHoverTip: -14.4, phoneHoverLean: 0,
   size: 1.1, sit: 16, fade: 668, camHeight: 17.7, shine: 0.33, light: 0.9, screen: 1,
 };
 const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;
@@ -158,7 +158,7 @@ async function showScreen(d) {
   const o = d.modelScreen;
   tex.wrapS = o.wrapS; tex.wrapT = o.wrapT; tex.anisotropy = o.anisotropy;
   for (const m of d.screens) { m.map = tex; m.needsUpdate = true; }
-  d.screenIs = 'welcome';
+  d.screenIs = 'his';
   d.draw();
 }
 

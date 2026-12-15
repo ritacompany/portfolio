@@ -111,7 +111,7 @@ try {
       }, n);
       if (n === 'design-system') { ok(!info.canvas && info.phVis === 'visible', `design system square: canvas ${info.canvas}, square ${info.phVis}`); out.push([n, info.phVis]); continue; }
       ok(info.canvas && info.drawnCls && info.phVis === 'hidden', `${n}: canvas ${info.canvas}, drawn ${info.drawnCls}, square ${info.phVis}`);
-      ok(info.screen === (n === 'haven' ? 'welcome' : 'model'), `${n}: screen is ${info.screen}`);
+      ok(info.screen === 'his', `${n}: screen is ${info.screen}, not his picture`);
       // the drawn device, read from a screenshot of the media: rows that differ from the card's ground
       const png = await p.screenshot({ clip: info.media });
       const limit = Math.round(info.sqBottom - info.media.y + 6); // the tag row's glyphs reach into the media's last rows
@@ -124,10 +124,12 @@ try {
         return { top, bottom, count, w: cv.width };
       }, { b64: png.toString('base64'), limit });
       ok(rows.count > 2000, `${n}: only ${rows.count} drawn pixels`);
-      // his values: a device smaller than the square rises 16 percent of the room left in it, then its own 12 px
+      // his values: a device smaller than the square rises 16 percent of the room left in it, then its own height
+      // (laptop 12 px; phone 21 px since his 15 Dec Send back)
+      const own = n === 'haven' ? 21 : 12;
       const drawnH = rows.bottom - rows.top + 1, rise = 0.16 * Math.max(0, info.side - drawnH);
-      const want = info.sqBottom - info.media.y - rise - 12, got = rows.bottom + 1;
-      ok(Math.abs(got - want) <= 2, `${n}: drawn bottom ${got.toFixed(1)} against ${want.toFixed(1)} (square bottom less rise ${rise.toFixed(1)} and 12)`);
+      const want = info.sqBottom - info.media.y - rise - own, got = rows.bottom + 1;
+      ok(Math.abs(got - want) <= 2, `${n}: drawn bottom ${got.toFixed(1)} against ${want.toFixed(1)} (square bottom less rise ${rise.toFixed(1)} and ${own})`);
       out.push([n, info.kind, info.screen, rows.count, +got.toFixed(1), +want.toFixed(1)]);
     }
     console.log(JSON.stringify(out));
@@ -292,7 +294,7 @@ try {
     for (const f of ['/css/home.css', '/js/home-motion.js', '/assets/home/mondai-card@2x.webp', '/assets/home/haven-card@2x.webp']) ok(file(f), `${f} was deleted though a dev page uses it`);
     ok(/stateEl/.test(shipped('/js/site-cursor.js')), 'site cursor without the label fix');
     ok(!/importmap/.test(idx), 'import map on the home page');
-    ok(!file('/assets/work/laptop-screen.webp') && !/laptop-screen|phone-screen/.test(shipped('/js/work-devices.js')), 'his uploaded screen pictures are still shipped (his call 15 Dec: the prototype screens)');
+    ok(file('/assets/work/laptop-screen.webp') && file('/assets/work/phone-screen.webp') && /laptop-screen/.test(shipped('/js/work-devices.js')) && /phone-screen/.test(shipped('/js/work-devices.js')), 'his two screen pictures are not shipped (his 15 Dec Send back: MKDAF.png on the laptop, hvn.png on the phone)');
     console.log('files checked:', roots.map((r) => r.replace(repo + '/', '')).join(' over '));
   }
 } catch (e) { fails.push('crashed: ' + (e && e.stack || e)); }

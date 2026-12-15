@@ -66,7 +66,7 @@
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
         C('phoneCase', 'Case', 'Tints the sides and back; the black bezel stays. The model\'s own aluminium is #cdcdcd'),
-        P('phone', 'Screen', 'Starts on the Haven welcome screen'),
+        P('phone', 'Screen', 'Starts on your Haven picture'),
       ] },
     ] },
     { tab: 'Layout', pane: 'paneLayout', groups: [
