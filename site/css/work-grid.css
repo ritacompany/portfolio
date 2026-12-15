@@ -1,0 +1,138 @@
+/* Work, the home page's work section: his "new work section" frame (Desktop 1 MVP file 5RO0m4bYYrTvbiaOgaU3tI, page CS,
+   6640:27637; Work 6652:27802), as of 14 Dec. Ported from the merged prototype, prototypes/device-tilt/work-grid/
+   (page/css/work-grid.css, d.css and dark.css, Dark), with his final values baked in (page/js/defaults.js, as fixed on
+   main 15 Dec, PR 111): the layout is exactly the frame (his call, 14 Dec), space above 111.5 and below 136.5, hover
+   timing 668 ms. The 3D laptop and phone are drawn by js/work-devices.js, loaded by js/work-grid.js.
+
+   Fully responsive (his ask, 11 Dec): --k is one frame pixel, 1px at 1440, growing with the window up to 1920 where it
+   stops; each size has a floor so nothing reads too small. Three cards across from 768, one per row below, each in
+   the frame's 480 by 507 proportion. Colours and type are tokens from tokens.css. */
+
+.wg {
+  --k: calc(min(100vw, 1920px) / 1440);
+  --wg-paper: var(--neutral-900);
+  --wg-title: var(--neutral-050);
+  --wg-head: var(--neutral-000);   /* the headings are white since 14 Dec */
+  --wg-tag: var(--neutral-000);
+  --wg-sep: var(--neutral-675);
+  --wg-rule: var(--neutral-700);   /* the frame's hairlines */
+  --wg-ph: var(--neutral-050);     /* the light square of 14 Dec */
+  --wg-ph-hover: var(--neutral-300);
+  --wg-hover-bg: var(--neutral-050);
+  --wg-hover-ink: var(--neutral-900);
+  --wg-fade: 668ms;                /* his Hover timing: the card colour and the devices on one clock */
+  --wg-pad-x: calc(40 * max(var(--k), 0.6px));
+  --wg-pad-y: calc(40 * max(var(--k), 0.6px));
+  --wg-head-size: max(17px, calc(var(--k) * 20));
+  --wg-tag-size: max(11px, calc(var(--k) * 12));
+  --wg-sep-size: max(14px, calc(var(--k) * 16));
+  padding-block: calc(111.5 * max(var(--k), calc(72px / 111.5))) calc(136.5 * max(var(--k), calc(72px / 136.5)));
+  background: var(--wg-paper);
+  color: var(--wg-head);
+}
+.wg ::selection { background: var(--neutral-000); color: var(--neutral-900); }
+
+/* Title: "WRK" (screen readers hear "Work"), Satoshi Medium 164 at 1440 in Neutral/050, line height 0.98, padded 28
+   and 40 under a hairline, so the band is 176 tall. W and R carry their own letter spacing (-3.28 and -9.84). */
+.wg__title {
+  display: block; margin: 0;
+  padding: calc(28 * max(var(--k), calc(20px / 28))) calc(40 * max(var(--k), 0.4px));
+  border-top: 1px solid var(--wg-rule);
+  font: 500 max(56px, calc(var(--k) * 164))/0.98 var(--font); letter-spacing: -0.04em;
+  color: var(--wg-title); text-box: trim-both cap alphabetic;
+}
+.wg__title .wg__t1 { letter-spacing: -0.02em; }
+.wg__title .wg__t2 { letter-spacing: -0.06em; }
+
+/* Grid: full bleed, three cells of a third each, hairlines top and bottom, between and down the right */
+.wg__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--wg-rule); border-right: 1px solid var(--wg-rule);
+}
+.wg__grid > li { min-width: 0; }
+.wg__grid > li + li { border-left: 1px solid var(--wg-rule); }
+
+/* Card: 480 by 507 at 1440, padded 40; heading at the top, tags at the bottom, the square centred between. The card
+   is a size container, so the tag row decides for itself when it no longer fits (its font size is the tag size, so
+   the query below is in tag ems). min-width 0: a card with an aspect ratio would otherwise refuse to get narrower
+   than its content allows and push the page sideways. */
+.wg-card {
+  position: relative; display: grid; grid-template-rows: auto auto 1fr auto;
+  container-type: inline-size; min-width: 0; min-height: 0; aspect-ratio: 480 / 507;
+  padding: var(--wg-pad-y) var(--wg-pad-x);
+  font-size: var(--wg-tag-size);
+  color: var(--wg-head); text-decoration: none; background: var(--wg-paper);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+.wg__title { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+.wg-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 0; height: max(16px, calc(var(--k) * 18)); }
+.wg-card__name,
+.wg-card__kind {
+  margin: 0; font: 700 var(--wg-head-size)/1.32 var(--font); letter-spacing: -0.02em;
+  color: var(--wg-head); text-box: trim-both cap alphabetic;
+}
+.wg-card__kind { margin-top: calc(4 * max(var(--k), 0.75px)); }
+.wg-card__arrow {
+  flex: none; fill: currentColor; color: var(--wg-head);
+  width: calc(12 * max(var(--k), calc(12px / 14))); height: calc(12 * max(var(--k), calc(12px / 14)));
+  margin: 0 calc(3 * var(--k)) 0 0;
+}
+.wg-card__media { position: relative; display: grid; place-items: center; }
+/* The square: the frame's, 46.82 percent of the content width (187.28 of 400), centred. Where a device stands (the
+   devices have started, .has-device) it becomes the hidden anchor that places the device, at his size 1.16 and 23
+   frame px lower; the device stands on its bottom edge (js/work-devices.js). Without WebGL the frame's square stays. */
+.wg-card__ph { display: block; aspect-ratio: 1; width: 46.82%; position: relative; background: var(--wg-ph); }
+.wg-card__media.has-device .wg-card__ph { width: calc(46.82% * 1.16); top: calc(23 * var(--k)); visibility: hidden; }
+.wg-card__media canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
+
+.wg-card__tags {
+  display: flex; justify-content: center; align-items: center; gap: calc(9 * max(var(--k), calc(7px / 9)));
+  font: 500 var(--wg-tag-size)/1.4 var(--font); letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--wg-tag); white-space: nowrap; text-align: center;
+}
+.wg-card__tags > span { text-box: trim-both cap alphabetic; }
+.wg-card__tags > .wg-sep { font-size: var(--wg-sep-size); font-weight: 400; color: var(--wg-sep); }
+
+/* When the card is too narrow for the tag row, the tags stack centred and the bars go, instead of wrapping with a bar
+   left at a line end. The widest row ("AI scaleable | Visual design | Web-first") is about 26.3 tag ems. */
+@container (max-width: 26.6em) {
+  .wg-card__tags { flex-direction: column; align-items: center; gap: 8px; }
+  .wg-card__tags > .wg-sep { display: none; }
+}
+
+/* Hover and focus: the card turns light on one clock (his catch, 12 Dec). Every part that changes colour names its own
+   colour at rest and turned and fades with the card ground's duration and easing; the tags take their row's colour.
+   The devices read this same transition as it plays (js/work-devices.js). Hover comes from the pointer at every width
+   (js/work-grid.js sets .is-hover for a mouse or pen, never for touch). */
+.wg-card,
+.wg-card :is(.wg-card__name, .wg-card__kind, .wg-card__tags) {
+  transition: background-color var(--wg-fade) var(--ease-quart-out), color var(--wg-fade) var(--ease-quart-out);
+}
+.wg-card__arrow { transition: color var(--wg-fade) var(--ease-quart-out), transform var(--wg-fade) var(--ease-expo-out); }
+.wg-card__ph { transition: background-color var(--wg-fade) var(--ease-quart-out), transform 900ms var(--ease-expo-out); }
+.wg-card:is(:focus-visible, .is-hover) {
+  background: var(--wg-hover-bg); color: var(--wg-hover-ink);
+  -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; -webkit-text-stroke: 0.05px currentColor;
+}
+.wg-card:is(:focus-visible, .is-hover) :is(.wg-card__name, .wg-card__kind, .wg-card__arrow, .wg-card__tags) { color: var(--wg-hover-ink); }
+.wg-card:is(:focus-visible, .is-hover) .wg-card__ph { background: var(--wg-ph-hover); transform: scale(1.035); }
+.wg-card:is(:focus-visible, .is-hover) .wg-card__arrow { transform: translate(2px, -2px); }
+.wg-card:focus-visible { outline: 2px solid var(--neutral-900); outline-offset: -6px; }
+@media (prefers-reduced-motion: reduce) {
+  .wg-card:is(:focus-visible, .is-hover) :is(.wg-card__ph, .wg-card__arrow) { transform: none; }
+}
+
+/* Over the light hovered card the cursor pill is black with a white outline and a white label (his call, 12 Dec),
+   solid, so the device under it never shows through. Its press stays the site's own white flood. */
+body:has(.wg-card.is-hover) .site-cursor[data-state="pill"] .site-cursor__shape {
+  box-shadow: inset 0 0 0 3px var(--neutral-000), inset 0 0 0 100px var(--neutral-900), var(--cur-drop); color: var(--neutral-000);
+}
+
+/* Phone, under 768: one card per row in the frame's proportion, with the frame's own type sizes */
+@media (max-width: 767.98px) {
+  .wg { --wg-pad-x: 24px; --wg-pad-y: 24px; --wg-head-size: 20px; --wg-tag-size: 12px; --wg-sep-size: 16px; }
+  .wg__grid { grid-template-columns: 1fr; border-right: 0; }
+  .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
+}
