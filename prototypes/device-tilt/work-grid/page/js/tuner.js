@@ -41,7 +41,7 @@
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
         C('lapCase', 'Case', 'The model\'s own space black is #3e3b3f'),
-        P('laptop', 'Screen', 'The Mondai screen'),
+        P('laptop', 'Screen', 'Starts on your green Mondai mark'),
       ] },
     ] },
     { tab: 'Phone', pane: 'panePhone', groups: [
@@ -66,7 +66,7 @@
       ] },
       { title: 'Case and screen', note: 'A picture is cropped to the screen\'s shape, never stretched. Pictures stay in this browser.', rows: [
         C('phoneCase', 'Case', 'Tints the sides and back; the black bezel stays. The model\'s own aluminium is #cdcdcd'),
-        P('phone', 'Screen', 'The Haven welcome screen'),
+        P('phone', 'Screen', 'Starts on the Haven welcome screen'),
       ] },
     ] },
     { tab: 'Layout', pane: 'paneLayout', groups: [

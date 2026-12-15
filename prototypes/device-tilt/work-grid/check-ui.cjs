@@ -438,7 +438,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       // purple by hue: the Haven purples sit near 247 to 251 degrees (blue violet); pure blue (240) or a grey screen fails
       const mx = Math.max(r, g, bl), mn = Math.min(r, g, bl), hue = mx === mn ? -1 : mx === bl ? 60 * ((r - g) / (mx - mn)) + 240 : mx === r ? (60 * ((g - bl) / (mx - mn)) + 360) % 360 : 60 * ((bl - r) / (mx - mn)) + 120;
       ok(bl > 60 && (mx - mn) / mx > 0.35 && hue >= 243 && hue <= 300, `phone screen not drawn purple: ${ph.rgb}, hue ${hue.toFixed(0)}`);
-      ok(lap.is === 'model' && lap.img && lap.img[0] === 3024, 'laptop lost the Mondai screen: ' + JSON.stringify(lap));
+      ok(lap.is === 'mark' && lap.img && lap.img[0] === 2048, 'laptop lost his Mondai mark screen: ' + JSON.stringify(lap));
       // the picture itself: wordmark, line and button, from the source page
       const src = fs.readFileSync(path.join(__dirname, 'screens/haven-welcome.html'), 'utf8');
       // the picture itself (his call, later on 11 Dec): the wordmark large, the line under it, no Get started button
@@ -543,10 +543,10 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       for (const k of ['laptop', 'phone']) await p.locator(`#pane${k === 'laptop' ? 'Laptop' : 'Phone'} .ctl.pic .reset`).click();
       await p.waitForTimeout(1500);
       const reset = { laptop: await screenColour(fr(), 'laptop'), phone: await screenColour(fr(), 'phone') };
-      ok(reset.laptop.is === 'model' && reset.phone.is === 'welcome', 'reset did not bring the starting screens back ' + JSON.stringify(reset));
+      ok(reset.laptop.is === 'mark' && reset.phone.is === 'welcome', 'reset did not bring the starting screens back ' + JSON.stringify(reset));
       ok(reset.phone.rgb.every((v, i) => Math.abs(v - before.phone.rgb[i]) <= 3), 'phone after reset ' + reset.phone.rgb + ' against ' + before.phone.rgb);
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(3500);
-      ok((await screenColour(fr(), 'laptop')).is === 'model', 'reset not kept after reload');
+      ok((await screenColour(fr(), 'laptop')).is === 'mark', 'reset not kept after reload');
       console.log('upload drawn', after.laptop.rgb, after.phone.rgb, after.laptop.img, after.phone.img, '| kept', kept.laptop.is, kept.phone.is, '| reset', reset.laptop.is, reset.phone.is);
     }
     if (mode === 'hover') {
@@ -913,11 +913,12 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       console.log(JSON.stringify(log));
     }
     if (mode === 'final') {
-      // the screens stay as they are (his call 14 Dec: "There's no images... With what we have, it's fine"): the laptop
-      // keeps the model's own screen and the phone the Haven welcome screen, with nothing uploaded in the browser
+      // the laptop shows his own picture, the green Mondai mark (MKDAF.png, saved from his tuner; his 15 Dec: the
+      // laptop's imagery was not right), the phone the Haven welcome screen; nothing uploaded in the browser
+      // (was: the laptop kept the model's own screen)
       const p = await open(1440, 900); await p.waitForTimeout(3500);
       const fr = p.frame({ url: /grid\.html/ });
-      const want = { laptop: 'model', phone: 'welcome' };
+      const want = { laptop: 'mark', phone: 'welcome' };
       for (const kind of ['laptop', 'phone']) {
         const c = await screenColour(fr, kind);
         ok(c.is === want[kind], `${kind} screen is ${c.is}, not ${want[kind]}`);
