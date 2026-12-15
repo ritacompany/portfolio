@@ -10,11 +10,17 @@
 .navbar-mvp { display: flex; align-items: center; justify-content: space-between; height: 52px; padding-inline: var(--grid-margin); }
 .navbar-mvp .navbar__links { display: flex; justify-content: flex-end; gap: 32px; }
 .navbar-mvp .link-nav {
-  display: inline-flex; align-items: center; gap: 4px; padding-block: 7px;
+  display: inline-flex; align-items: center; gap: 4px; padding: 7px 6px; margin-inline: -6px;
   font: 700 14px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-100);
 }
 .navbar-mvp .link-nav img { width: 12px; height: 12px; flex: none; }
-.navbar-mvp .link-nav:is(:hover, :active) img { filter: brightness(1.05); }
+/* Hover takes the site's light block (his ask, 15 Dec): dark text on Neutral/100, the block 6 px past the word each
+   side and 7 above and below, already there as padding at rest so nothing moves. Instant, like every link. */
+.navbar-mvp .link-nav:is(:hover, :active), .navbar-mvp .link-nav.is-hover {
+  color: var(--neutral-900); background: var(--neutral-100);
+  -webkit-text-stroke: 0; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;
+}
+.navbar-mvp .link-nav:is(:hover, :active) img, .navbar-mvp .link-nav.is-hover img { filter: invert(1); }
 
 /* Hero image 6364:28910: 710 tall, his placeholder picture at 189.3, 237.7, 1047.8 by 345.5. Centred on wider
    screens, where the frame stops growing. */
@@ -33,8 +39,8 @@
   overflow: hidden; height: calc(76.714 * var(--c));
   border-top: 1px solid var(--neutral-675); background: var(--neutral-900);
 }
-.cats__track { display: flex; width: max-content; animation: cats-run var(--cats-time, 40s) linear infinite; }
-.cats__set { display: flex; align-items: flex-start; gap: var(--cat-gap); padding: calc(10.636 * var(--c)) var(--cat-gap) 0 0; }
+.cats__track { display: flex; height: 100%; width: max-content; animation: cats-run var(--cats-time, 40s) linear infinite; }
+.cats__set { display: flex; align-items: center; gap: var(--cat-gap); padding: 0 var(--cat-gap) 0 0; }
 @keyframes cats-run { to { transform: translateX(-50%); } }
 @media (prefers-reduced-motion: reduce) { .cats__track { animation: none; } }
 /* Each head: a box the size Figma gives it (sideways heads swap width and height), the picture centred in it and
@@ -67,38 +73,39 @@
 /* New about section 6685:36941, as the About row accordion (docs/motion/capabilities-accordion/): the section pins for
    its scroll range, the DSGNR panel closes while its words fade, and the next panel, the footer for now (his ask,
    15 Dec), slides in from the right and fills. js/about-accordion.js sets --s (page width over 1440), --f (the content
-   scale, smaller than --s on a short screen so the 870 tall frame fits), --vw and --ab-range, and the panel's width.
+   size, the page width over 1440 like --s, so the panel keeps the frame's layout across the width), --v (the spacing up
+   and down, which tightens on a screen shorter than the frame's 922), --vw, --ab-range, and the panel's width.
    From 1200 up and with motion; below 1200 or with reduced motion everything stacks (end of this file). */
-.ab { --s: 1; --f: 1; --vw: 100vw; position: relative; height: calc(100vh + var(--ab-range, 92vh)); }
+.ab { --s: 1; --f: 1; --v: 1; --ab-line: 1; --vw: 100vw; position: relative; height: calc(100vh + var(--ab-range, 92vh)); }
 .ab__pin { position: sticky; top: 0; height: 100vh; overflow: hidden; display: flex; flex-direction: column; justify-content: flex-end; }
 /* The row is the frame's 870 (scaled) and gives way on a short screen, always leaving the navbar's 52 clear above it;
    it sits on the bottom of the screen, so the page ends on the footer. Lines are Neutral/675 (his call, 15 Dec). */
 .ab__row {
   flex: 0 0 auto; height: min(calc(100vh - 52px), calc(870px * var(--s)));
   display: flex; flex-wrap: nowrap; overflow: hidden;
-  background: var(--neutral-900); box-shadow: inset 0 1px 0 var(--neutral-675);
+  background: var(--neutral-900); box-shadow: inset 0 1px 0 rgb(40 40 43 / var(--ab-line));
 }
 /* DSGNR column 6685:36942: 117 wide, the word turned up the column, cut by its left edge as drawn. */
-.ab__label { position: relative; flex: 0 0 calc(117px * var(--s)); overflow: hidden; box-shadow: inset -1px 0 0 var(--neutral-675), inset 0 1px 0 var(--neutral-675); }
+.ab__label { position: relative; flex: 0 0 calc(117px * var(--s)); overflow: hidden; box-shadow: inset -1px 0 0 var(--neutral-675), inset 0 1px 0 rgb(40 40 43 / var(--ab-line)); }
 .ab__label-word {
-  position: absolute; left: calc(-24.5px * var(--f)); top: calc(59px * var(--f));
+  position: absolute; left: calc(-24.5px * var(--f)); top: calc(59px * var(--v));
   width: calc(496.076px * var(--f)); height: calc(122.672px * var(--f)); max-width: none;
   transform-origin: 0 0; transform: translateY(calc(496.076px * var(--f))) rotate(-90deg);
 }
 /* DSGNR panel 6685:36944: 1283 wide open (his call, 15 Dec: this one stays open by default), closing to nothing. The
    words keep the open width, so a closing panel clips them and never reflows them. */
-.ab__panel { position: relative; flex: 0 0 auto; width: calc(1283px * var(--s)); overflow: hidden; box-shadow: inset -1px 0 0 var(--neutral-675), inset 0 1px 0 var(--neutral-675); }
+.ab__panel { position: relative; flex: 0 0 auto; width: calc(1283px * var(--s)); overflow: hidden; box-shadow: inset -1px 0 0 var(--neutral-675), inset 0 1px 0 rgb(40 40 43 / var(--ab-line)); }
 .ab__inner { position: absolute; top: 0; bottom: 0; left: 0; width: calc(1283px * var(--s)); }
 .ab__inner > * { position: absolute; margin: 0; }
 .ab__fade { will-change: opacity; }
 .ab__lead {
-  left: calc(39px * var(--f)); top: calc(53px * var(--f)); width: calc(1176px * var(--f));
+  left: calc(39px * var(--f)); top: calc(53px * var(--v)); width: calc(1176px * var(--f));
   text-indent: calc(193px * var(--f));
   font: 700 calc(64px * var(--f))/1.15 var(--font); letter-spacing: -0.04em; color: var(--neutral-100);
   text-box: trim-both cap alphabetic;
 }
 .ab__pic {
-  left: calc(466px * var(--f)); top: calc(257.29px * var(--f)); width: calc(274px * var(--f)); height: calc(328px * var(--f));
+  left: calc(466px * var(--f)); top: calc(257.29px * var(--v)); width: calc(274px * var(--f)); height: calc(328px * var(--f));
   overflow: hidden; background: var(--about-pic-bg);
 }
 .ab__pic-turn {
@@ -107,17 +114,17 @@
 }
 .ab__pic-turn img { position: absolute; left: -7.17%; top: -9.23%; width: 112.49%; height: 120.77%; max-width: none; }
 .ab__intent {
-  left: calc(39px * var(--f)); top: calc(475px * var(--f)); width: calc(338px * var(--f));
+  left: calc(39px * var(--f)); top: calc(475px * var(--v)); width: calc(338px * var(--f));
   font: 700 calc(24px * var(--f))/1.16 var(--font); letter-spacing: -0.04em; color: var(--neutral-100);
   text-box: trim-both cap alphabetic;
 }
 .ab__body {
-  left: calc(39px * var(--f)); top: calc(653.29px * var(--f)); width: calc(487.5px * var(--f));
+  left: calc(39px * var(--f)); top: calc(653.29px * var(--v)); width: calc(487.5px * var(--f));
   font: 500 max(13px, calc(16px * var(--f)))/1.4 var(--font); color: var(--neutral-000);
   text-box: trim-both cap alphabetic;
 }
 .ab__badges {
-  left: calc(974px * var(--f)); top: calc(415px * var(--f)); width: calc(180px * var(--f));
+  left: calc(974px * var(--f)); top: calc(415px * var(--v)); width: calc(180px * var(--f));
   display: flex; flex-direction: column; align-items: flex-start; gap: calc(8px * var(--f)); list-style: none; padding: 0;
 }
 .ab__badge-row { display: flex; gap: calc(8px * var(--f)); }
@@ -134,13 +141,15 @@
 .ab__jk { flex: none; width: calc(20px * var(--f)); height: calc(12px * var(--f)); }
 
 /* The end panel: the footer (his ask, 15 Dec), the row's height, its top block at the top and its bottom row and
-   wordmark at the bottom with the space between. It keeps its final width, everything right of the DSGNR column,
-   so it slides in with the panel's left edge. Sizes that follow the footer's width are container units (cqw). */
+   wordmark at the bottom with the space between. It keeps its final width, the whole screen, so it slides in with
+   the panel's left edge; over the second half of the closing the DSGNR column closes too, the row grows to the full
+   screen and the navbar slides up and away, so the page ends on the footer alone with no line on top (his notes,
+   15 Dec). Sizes that follow the footer's width are container units (cqw). */
 .ab__end { position: relative; flex: 1 0 0; min-width: 0; overflow: hidden; }
 @media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
   .ab__end .footer {
-    position: absolute; top: 0; bottom: 0; left: 0; width: calc(var(--vw) - 117px * var(--s));
-    container-type: inline-size; box-shadow: inset 0 1px 0 var(--neutral-675); margin: 0;
+    position: absolute; top: 0; bottom: 0; left: 0; width: var(--vw);
+    container-type: inline-size; box-shadow: none; margin: 0;
   }
   /* At rest the end panel is the frame's dark 40 px strip; its content comes up over the first fifth of the closing
      (js/about-accordion.js), so the wordmark's C does not peek into the strip. */
@@ -174,6 +183,7 @@
   .ab__inner { position: static; width: auto; display: flex; flex-direction: column; gap: 40px; padding: 48px var(--grid-margin) 80px; }
   .ab__inner > * { position: static; left: auto; top: auto; width: auto; }
   .ab__fade { opacity: 1 !important; }
+  .ab__row, .ab__label { --ab-line: 1; }
   .ab__lead { font: var(--heading-40); font-weight: 700; letter-spacing: var(--heading-40-track); text-indent: 0; max-width: 900px; }
   .ab__inner > .ab__pic { position: relative; width: min(274px, 70%); height: auto; aspect-ratio: 274 / 328; }
   .ab__pic-turn { left: 21.8%; top: 21.5%; width: 55.5%; height: 55.8%; }

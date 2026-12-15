@@ -10,6 +10,9 @@ if (section) {
   const panel = section.querySelector("[data-closes]");
   const fades = [...section.querySelectorAll(".ab__fade")];
   const end = section.querySelector(".ab__end .footer__main");
+  const row = section.querySelector(".ab__row");
+  const label = section.querySelector(".ab__label");
+  const header = document.querySelector(".page-header");
   const desktop = matchMedia("(min-width: 1200px)");
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const live = () => desktop.matches && !reduced.matches;
@@ -18,14 +21,20 @@ if (section) {
   // at the motion lab's pace of one twelfth of the screen height per unit.
   const HOLD = 3, SPAN = 8, UNITS = HOLD + SPAN;
   const clamp01 = (v) => Math.min(1, Math.max(0, v));
-  let range = 0, open = 1283;
+  let range = 0, open = 1283, rowH = 870, vh = 900, col = 117;
 
+  // Sizes follow the width, as in the 1440 frame (--f = --s). A screen shorter than the frame's 922 (the 870 row and
+  // the navbar's 52) only tightens the spacing up and down (--v); scaling the whole panel to the height pulled the
+  // content in from the right on a laptop (his notes, 15 Dec).
   function measure() {
-    const vw = document.documentElement.clientWidth, vh = innerHeight;
+    const vw = document.documentElement.clientWidth;
+    vh = innerHeight;
     const s = vw / 1440;
-    const row = Math.min(vh - 52, 870 * s);   // the navbar's 52 stays clear above the row
+    rowH = Math.min(vh - 52, 870 * s);   // the navbar's 52 stays clear above the row
+    col = 117 * s;
     section.style.setProperty("--s", String(s));
-    section.style.setProperty("--f", String(Math.min(s, row / 870)));
+    section.style.setProperty("--f", String(s));
+    section.style.setProperty("--v", String(Math.min(s, rowH / 870)));
     section.style.setProperty("--vw", vw + "px");
     range = (UNITS * vh) / 12;
     section.style.setProperty("--ab-range", range + "px");
@@ -37,9 +46,21 @@ if (section) {
   }
 
   function draw() {
-    if (!live()) { panel.style.width = ""; fades.forEach((el) => (el.style.opacity = "")); if (end) end.style.opacity = ""; return; }
+    if (!live()) {
+      panel.style.width = ""; label.style.flexBasis = ""; row.style.height = ""; section.style.removeProperty("--ab-line");
+      if (header) header.style.transform = "";
+      fades.forEach((el) => (el.style.opacity = "")); if (end) end.style.opacity = ""; return;
+    }
     const t = clamp01((progress() * UNITS - HOLD) / SPAN);
-    panel.style.width = open * (1 - t) + "px";
+    // second half of the closing: the column closes, the row grows to the whole screen and the navbar leaves
+    const u = clamp01((t - 0.5) / 0.5);
+    // under a pixel left is snapped shut, so no hairline of the closed panels' lines stays at the edge
+    const px = (v) => (v < 1 ? 0 : v) + "px";
+    panel.style.width = px(open * (1 - t));
+    label.style.flexBasis = px(col * (1 - u));
+    row.style.height = rowH + (vh - rowH) * u + "px";
+    section.style.setProperty("--ab-line", String(1 - u));
+    if (header) header.style.transform = u > 0 ? `translateY(${-110 * u}%)` : "";
     fades.forEach((el) => (el.style.opacity = String(1 - t)));
     if (end) end.style.opacity = String(clamp01(t * 5));
   }
