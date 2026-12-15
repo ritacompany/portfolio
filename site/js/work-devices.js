@@ -16,8 +16,9 @@ import { RoomEnvironment } from '../vendor/three-0.170/addons/environments/RoomE
 // paths from this file, so the page works wherever it is served from (the site, or a review preview)
 const at = (f) => new URL(`../assets/work/${f}`, import.meta.url).href;
 const MODELS = { laptop: at('laptop.glb'), phone: at('phone.glb') };
-// his own screen pictures (14 Dec): MKDAF on the laptop, hvn on the phone, already cropped to each screen's shape
-const SCREENS = { laptop: at('laptop-screen.webp'), phone: at('phone-screen.webp') };
+// the screens are the prototype's own (his call, 15 Dec): the laptop keeps the model's built in screen, the phone shows
+// the Haven welcome screen (prototypes/device-tilt/work-grid/screens/haven-welcome.html)
+const SCREENS = { phone: at('haven-welcome.webp') };
 const MODEL_CASE = { laptop: '#3e3b3f', phone: '#cdcdcd' };
 // his final values (page/js/defaults.js, 14 Dec); the hover timing is css/work-grid.css --wg-fade
 const S = {
@@ -151,12 +152,13 @@ async function texFrom(blob, kind) {
   t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.needsUpdate = true; return t;
 }
 async function showScreen(d) {
+  if (!SCREENS[d.kind]) { d.screenIs = 'model'; return; }
   const tex = await fetch(SCREENS[d.kind]).then((r) => (r.ok ? r.blob() : null)).then((b) => b && texFrom(b, d.kind)).catch(() => null);
   if (!tex) return; // keeps the model's own screen
   const o = d.modelScreen;
   tex.wrapS = o.wrapS; tex.wrapT = o.wrapT; tex.anisotropy = o.anisotropy;
   for (const m of d.screens) { m.map = tex; m.needsUpdate = true; }
-  d.screenIs = 'his';
+  d.screenIs = 'welcome';
   d.draw();
 }
 
@@ -174,6 +176,7 @@ function finish(d) {
 
 function makeDevice(card, kind) {
   const media = card.querySelector('.wg-card__media');
+  media.classList.add('has-device');
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
   renderer.setClearColor(0x000000, 0);
   renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
@@ -238,10 +241,9 @@ function makeDevice(card, kind) {
     if (kind === 'laptop') setLid(d);
     media.prepend(renderer.domElement);
     d.ready = true; resize(); pose(d); draw();
-    media.classList.add('is-drawn');
     new ResizeObserver(() => { resize(); draw(); }).observe(media);
     showScreen(d);
-  }, undefined, () => { renderer.dispose(); }); // the square stays
+  }, undefined, () => { renderer.dispose(); media.classList.remove('has-device'); }); // the frame's square comes back
 
   if (canHover && !still) {
     card.addEventListener('pointerenter', (e) => {

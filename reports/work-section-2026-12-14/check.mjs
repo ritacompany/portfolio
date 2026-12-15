@@ -51,7 +51,7 @@ async function home(opts = {}, { wait = true, noGL = false } = {}) {
   if (wait) await drawn(p);
   return p;
 }
-const drawn = (p) => p.waitForFunction(() => (window.__workDevices || []).length === 2 && window.__workDevices.every((d) => d.ready && d.screenIs === 'his'), null, { timeout: 60000 }).then(() => p.waitForTimeout(400));
+const drawn = (p) => p.waitForFunction(() => (window.__workDevices || []).length === 2 && window.__workDevices.every((d) => d.ready && d.screenIs), null, { timeout: 60000 }).then(() => p.waitForTimeout(400));
 // scroll a card fully into view, then return its centre (or a point 60 px under its top)
 async function at(p, n, top = false) {
   return p.evaluate(({ n, top }) => {
@@ -63,26 +63,28 @@ async function at(p, n, top = false) {
 
 try {
   if (mode === 'figma') {
-    const p = await home({}, { wait: false });
-    // his square size and offset move the square off the frame on purpose; measure the frame's own square
-    await p.addStyleTag({ content: '.wg-card__ph { width: 46.82% !important; top: 0 !important; }' }); await p.waitForTimeout(300);
+    // at the starting values, no reset (his call 14 Dec: exactly the frame); the devices have started, so the two device
+    // cards' squares are the hidden anchors and the Design system square is the frame's
+    const p = await home();
     const g = await p.evaluate(() => {
-      const s = document.querySelector('section#work'), T0 = s.getBoundingClientRect().top;
+      const s = document.querySelector('section#work'), T0 = s.getBoundingClientRect().top, cs0 = getComputedStyle(s);
       const r = (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top - T0, w: b.width, h: b.height }; };
       const t = s.querySelector('.wg__title'), cs = getComputedStyle(t);
-      return { cls: s.className, ids: document.querySelectorAll('#work').length, title: r(t), word: t.textContent, label: t.getAttribute('aria-label'), tsize: cs.fontSize, tcol: cs.color,
+      return { pad: [parseFloat(cs0.paddingTop), parseFloat(cs0.paddingBottom)], cls: s.className, ids: document.querySelectorAll('#work').length, title: r(t), word: t.textContent, label: t.getAttribute('aria-label'), tsize: cs.fontSize, tcol: cs.color,
         cards: [...s.querySelectorAll('.wg-card')].map((c) => ({ card: r(c), name: r(c.querySelector('.wg-card__name')), kind: r(c.querySelector('.wg-card__kind')), ph: r(c.querySelector('.wg-card__ph')), tags: r(c.querySelector('.wg-card__tags > span')), tagsBox: r(c.querySelector('.wg-card__tags')), arrow: r(c.querySelector('.wg-card__arrow')),
           ink: [getComputedStyle(c).backgroundColor, getComputedStyle(c.querySelector('.wg-card__name')).color, getComputedStyle(c.querySelector('.wg-card__kind')).color, getComputedStyle(c.querySelector('.wg-card__ph')).backgroundColor, getComputedStyle(c.querySelector('.wg-sep')).color, getComputedStyle(c.querySelector('.wg-card__tags')).color],
-          text: c.querySelector('.wg-card__kind').firstChild.textContent, name1: c.querySelector('.wg-card__name').textContent, href: c.getAttribute('href') })) };
+          phVis: getComputedStyle(c.querySelector('.wg-card__ph')).visibility, text: c.querySelector('.wg-card__kind').firstChild.textContent, name1: c.querySelector('.wg-card__name').textContent, href: c.getAttribute('href') })) };
     });
     const near = (a, b, what) => ok(Math.abs(a - b) <= 2, `${what}: ${a.toFixed(1)} against Figma ${b}`);
     ok(g.ids === 1 && g.cls === 'wg', `section#work: ${g.ids} found, class ${g.cls}`);
-    near(g.title.y, 108, 'title top (his Space above, 108)'); near(g.title.h, 176, 'title band height');
-    const T = 108 + 176, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'], names = ['Mondai', 'Mondai', 'Haven'], hrefs = ['/mondai/framework/', null, '/haven/'];
+    near(g.pad[0], 111.5, 'space above'); near(g.pad[1], 136.5, 'space below');
+    near(g.title.y, 111.5, 'title top'); near(g.title.h, 176, 'title band height');
+    const T = 111.5 + 176, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'], names = ['Mondai', 'Mondai', 'Haven'], hrefs = ['/mondai/framework/', null, '/haven/'];
     g.cards.forEach((c, i) => {
       near(c.card.x, 480 * i, `card ${i + 1} left`); near(c.card.w, 480, `card ${i + 1} width`); near(c.card.h, 507, `card ${i + 1} height`);
       near(c.name.y, T + 41, `card ${i + 1} name top`); near(c.kind.y, T + 41 + 22, `card ${i + 1} second line top`);
-      near(c.ph.y, T + 41 + 131.86, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`);
+      if (i === 1) { near(c.ph.y, T + 41 + 131.86, 'design system square top'); near(c.ph.w, 187.28, 'design system square size'); ok(c.phVis === 'visible', 'design system square hidden'); }
+      else { near(c.ph.w, 187.28 * 1.16, `card ${i + 1} anchor size`); near(c.ph.y + c.ph.h / 2, T + 41 + 131.86 + 187.28 / 2 + 23, `card ${i + 1} anchor centre (23 lower)`); ok(c.phVis === 'hidden', `card ${i + 1} anchor shows`); }
       near(c.ph.x + c.ph.w / 2, 480 * i + 240, `card ${i + 1} square centre`);
       near(c.tags.y, T + 41 + 415, `card ${i + 1} tags top`); near(c.arrow.w, 12, `card ${i + 1} arrow size`);
       near(c.arrow.x + c.arrow.w, 480 * i + 40 + 397, `card ${i + 1} arrow right edge`); near(c.tagsBox.x + c.tagsBox.w / 2, 480 * i + 240, `card ${i + 1} tags centre`);
@@ -105,11 +107,11 @@ try {
         const c = document.querySelector(`.wg-card[data-card=${n}]`), m = c.querySelector('.wg-card__media'), ph = c.querySelector('.wg-card__ph');
         const mr = m.getBoundingClientRect(), pr = ph.getBoundingClientRect(), side = parseFloat(getComputedStyle(ph).width);
         const d = (window.__workDevices || []).find((x) => x.card === c);
-        return { media: { x: mr.left, y: mr.top, width: mr.width, height: mr.height }, sqBottom: (pr.top + pr.bottom) / 2 + side / 2, side, canvas: !!m.querySelector('canvas'), drawnCls: m.classList.contains('is-drawn'), phVis: getComputedStyle(ph).visibility, screen: d && d.screenIs, kind: d && d.kind };
+        return { media: { x: mr.left, y: mr.top, width: mr.width, height: mr.height }, sqBottom: (pr.top + pr.bottom) / 2 + side / 2, side, canvas: !!m.querySelector('canvas'), drawnCls: m.classList.contains('has-device'), phVis: getComputedStyle(ph).visibility, screen: d && d.screenIs, kind: d && d.kind };
       }, n);
       if (n === 'design-system') { ok(!info.canvas && info.phVis === 'visible', `design system square: canvas ${info.canvas}, square ${info.phVis}`); out.push([n, info.phVis]); continue; }
       ok(info.canvas && info.drawnCls && info.phVis === 'hidden', `${n}: canvas ${info.canvas}, drawn ${info.drawnCls}, square ${info.phVis}`);
-      ok(info.screen === 'his', `${n}: screen is ${info.screen}`);
+      ok(info.screen === (n === 'haven' ? 'welcome' : 'model'), `${n}: screen is ${info.screen}`);
       // the drawn device, read from a screenshot of the media: rows that differ from the card's ground
       const png = await p.screenshot({ clip: info.media });
       const limit = Math.round(info.sqBottom - info.media.y + 6); // the tag row's glyphs reach into the media's last rows
@@ -209,7 +211,7 @@ try {
     for (const n of ['framework', 'haven']) {
       const c = await at(p, n); await p.mouse.move(c.x, 5); await p.waitForTimeout(200);
       await p.mouse.move(c.x, c.y, { steps: 5 }); await p.waitForTimeout(1200);
-      const r = await p.evaluate((n) => { const c = document.querySelector(`.wg-card[data-card=${n}]`), d = window.__workDevices.find((x) => x.card === c); return { h: d.h, scale: d.pivot.scale.x, hover: c.classList.contains('is-hover'), drawn: c.querySelector('.wg-card__media').classList.contains('is-drawn') }; }, n);
+      const r = await p.evaluate((n) => { const c = document.querySelector(`.wg-card[data-card=${n}]`), d = window.__workDevices.find((x) => x.card === c); return { h: d.h, scale: d.pivot.scale.x, hover: c.classList.contains('is-hover'), drawn: c.querySelector('.wg-card__media').classList.contains('has-device') && d.ready }; }, n);
       ok(r.h === 0 && r.scale === 1 && r.drawn, `${n} with reduced motion: ${JSON.stringify(r)}`);
       out.push([n, r]);
     }
@@ -290,6 +292,7 @@ try {
     for (const f of ['/css/home.css', '/js/home-motion.js', '/assets/home/mondai-card@2x.webp', '/assets/home/haven-card@2x.webp']) ok(file(f), `${f} was deleted though a dev page uses it`);
     ok(/stateEl/.test(shipped('/js/site-cursor.js')), 'site cursor without the label fix');
     ok(!/importmap/.test(idx), 'import map on the home page');
+    ok(!file('/assets/work/laptop-screen.webp') && !/laptop-screen|phone-screen/.test(shipped('/js/work-devices.js')), 'his uploaded screen pictures are still shipped (his call 15 Dec: the prototype screens)');
     console.log('files checked:', roots.map((r) => r.replace(repo + '/', '')).join(' over '));
   }
 } catch (e) { fails.push('crashed: ' + (e && e.stack || e)); }

@@ -2,7 +2,7 @@
 
 OWNS: site/index.html, site/css/work-grid.css, site/js/work-grid.js, site/js/work-devices.js, site/js/site-cursor.js, site/dev/work-section/**, site/vendor/three-0.170/**, site/assets/work/**, reports/work-section-2026-12-14/**
 
-Scope: his finished "new work section" (prototypes/device-tilt/work-grid, his final values of 14 Dec) replaces the old works section on the home page: the WRK band and three cards (Framework with the 3D laptop, Design system coming soon on a plain square, Haven with the 3D phone), tuner code stripped, three.js and the models self hosted and loaded lazily, merged to main once the site checks pass. His yes to merge: 14 Dec.
+Scope (corrected 15 Dec, his yes: layout exactly the frame and the prototype's own screens, as fixed on main in PR 111): his finished "new work section" (prototypes/device-tilt/work-grid, his final values of 14 Dec) replaces the old works section on the home page: the WRK band and three cards (Framework with the 3D laptop, Design system coming soon on a plain square, Haven with the 3D phone), tuner code stripped, three.js and the models self hosted and loaded lazily, merged to main once the site checks pass. His yes to merge: 14 Dec.
 
 - [x] G1: every local link and file on the site resolves
   CHECK: npm run check
@@ -19,12 +19,12 @@ Scope: his finished "new work section" (prototypes/device-tilt/work-grid, his fi
   EXPECT: RESPONSIVE_HEALTH_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=ab0b817fb1c8/16 entries; EXPECT=matched; output-sha256=3b1dfe4adbc1d3f8a1bba687655975d9145612ba5cf9c220340f25a6e892a705; output-bytes=36
 
-- [x] G4: at 1440 the home page section is the Figma frame (6640:27637, Work 6652:27802): WRK 164 in Neutral/050 with a 176 band, cards 480 by 507, headings, second lines, arrows 12 at the right, square (frame size, before his square size and offset) and tag rows within 2 px of the frame's positions measured from the section top at his Space above of 108, and the frame's colours; the section keeps id work and the three cards read Framework, Design system, LGBTQIA + teen app
+- [x] G4: at 1440 the home page section is the Figma frame (6640:27637, Work 6652:27802): WRK 164 in Neutral/050 with a 176 band, cards 480 by 507, headings, second lines, arrows 12 at the right, the Design system square 187.28 at the frame's place and tag rows within 2 px of the frame's positions at the starting values with no reset, space above 111.5 and below 136.5 (his call 14 Dec: exactly the frame), the device cards' hidden anchor squares 1.16 times and 23 lower, and the frame's colours; the section keeps id work and the three cards read Framework, Design system, LGBTQIA + teen app
   CHECK: node reports/work-section-2026-12-14/check.mjs figma
   EXPECT: figma check passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=ab0b817fb1c8/16 entries; EXPECT=matched; output-sha256=295c327e99f5e2def87566fcb1bcb713956c09d9032241d1548f2a17a8862e35; output-bytes=251
 
-- [x] G5: with WebGL the laptop draws in the Framework card and the phone in the Haven card (both canvases have drawn pixels, his MKDAF and hvn screens are on them), the Design system card keeps its plain square, each drawn bottom sits within 2 px of its square's bottom edge (his own height offset taken off), and no console error
+- [x] G5: with WebGL the laptop draws in the Framework card and the phone in the Haven card (both canvases have drawn pixels; the laptop keeps the model's screen and the phone shows the Haven welcome screen, the prototype's own, his call 15 Dec), the Design system card keeps its plain square, each drawn bottom sits within 2 px of its square's bottom edge (his own height offset taken off), and no console error
   CHECK: node reports/work-section-2026-12-14/check.mjs devices
   EXPECT: devices check passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=ab0b817fb1c8/16 entries; EXPECT=matched; output-sha256=93a7bb09e8c97718f8859c40f5939da84cc209e4f34375c2b2129d551de50e5b; output-bytes=134
@@ -59,13 +59,13 @@ Scope: his finished "new work section" (prototypes/device-tilt/work-grid, his fi
   EXPECT: responsive check passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=ab0b817fb1c8/16 entries; EXPECT=matched; output-sha256=911e84ee0613d60813d12464979367ebcbbb5b8248260f28052ca03cf7e38f36; output-bytes=396
 
-- [x] G12: tuner code is gone from the shipped files (no postMessage, localStorage, IndexedDB, upload, gaps reporting or drag to twist) and the old works markup is gone from the home page; its styles, script and pictures stay because site/dev/home-tablet and site/dev/cursor still use them
+- [x] G12: tuner code is gone from the shipped files (no postMessage, localStorage, IndexedDB, upload, gaps reporting or drag to twist), his uploaded screen pictures are not shipped, and the old works markup is gone from the home page; its styles, script and pictures stay because site/dev/home-tablet and site/dev/cursor still use them
   CHECK: node reports/work-section-2026-12-14/check.mjs strip
   EXPECT: strip check passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=ab0b817fb1c8/16 entries; EXPECT=matched; output-sha256=e27462fff484a190ffa48006fc94be185bbb7460ecb50f859e0ac57a1580c474; output-bytes=39
 
 - [x] G13: screenshots at 390, 768 and 1440 (2x) and the real page at each width published for him as one review page
-  EVIDENCE: manual, 15 Dec: https://claude.ai/artifact/7v1YoCXNyrHvBXbZf7avhq (version 2), built with scripts/review-preview/build.mjs; a Screenshots button opens the section shot at 390 (780 by 2932), 768 (1536 by 1042) and 1440 (2880 by 1802), deviceScaleFactor 2. The models load from the artifact's asset store (the host serves no .glb files); same sha256 as site/assets/work/.
+  EVIDENCE: manual, 15 Dec, after the frame correction: https://claude.ai/artifact/7v1YoCXNyrHvBXbZf7avhq (version 3), built with scripts/review-preview/build.mjs; a Screenshots button opens the section at 390 (780 by 2932), 768 (1536 by 1044) and 1440 (2880 by 1866), deviceScaleFactor 2; looked at 1440: frame square on Design system, laptop with its own screen, phone with the Haven welcome screen. The models load from the artifact's asset store (the host serves no .glb files); same sha256 as site/assets/work/.
 
 - [ ] G14: the Site checks workflow passes on the PR, then the PR is squash merged to main
   EVIDENCE: pending

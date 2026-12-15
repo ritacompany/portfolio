@@ -1,8 +1,8 @@
 /* Work, the home page's work section: his "new work section" frame (Desktop 1 MVP file 5RO0m4bYYrTvbiaOgaU3tI, page CS,
    6640:27637; Work 6652:27802), as of 14 Dec. Ported from the merged prototype, prototypes/device-tilt/work-grid/
-   (page/css/work-grid.css, d.css and dark.css, Dark), with his final values of 14 Dec baked in (page/js/defaults.js):
-   Space above and below 108 (the frame has 111.5), hover timing 668 ms, square 1.16 times the frame's and 23 frame
-   px lower. The 3D laptop and phone are drawn by js/work-devices.js, loaded by js/work-grid.js.
+   (page/css/work-grid.css, d.css and dark.css, Dark), with his final values baked in (page/js/defaults.js, as fixed on
+   main 15 Dec, PR 111): the layout is exactly the frame (his call, 14 Dec), space above 111.5 and below 136.5, hover
+   timing 668 ms. The 3D laptop and phone are drawn by js/work-devices.js, loaded by js/work-grid.js.
 
    Fully responsive (his ask, 11 Dec): --k is one frame pixel, 1px at 1440, growing with the window up to 1920 where it
    stops; each size has a floor so nothing reads too small. Three cards across from 768, one per row below, each in
@@ -26,7 +26,7 @@
   --wg-head-size: max(17px, calc(var(--k) * 20));
   --wg-tag-size: max(11px, calc(var(--k) * 12));
   --wg-sep-size: max(14px, calc(var(--k) * 16));
-  padding-block: calc(108 * max(var(--k), calc(72px / 108)));
+  padding-block: calc(111.5 * max(var(--k), calc(72px / 111.5))) calc(136.5 * max(var(--k), calc(72px / 136.5)));
   background: var(--wg-paper);
   color: var(--wg-head);
 }
@@ -80,14 +80,11 @@
   margin: 0 calc(3 * var(--k)) 0 0;
 }
 .wg-card__media { position: relative; display: grid; place-items: center; }
-/* The square: 46.82 percent of the content width in the frame (187.28 of 400), at his size 1.16 and 23 frame px lower.
-   Where a device draws, the square hides and the device stands on its bottom edge (js/work-devices.js). */
-.wg-card__ph {
-  display: block; aspect-ratio: 1; width: calc(46.82% * 1.16);
-  position: relative; top: calc(23 * var(--k));
-  background: var(--wg-ph);
-}
-.wg-card__media.is-drawn .wg-card__ph { visibility: hidden; }
+/* The square: the frame's, 46.82 percent of the content width (187.28 of 400), centred. Where a device stands (the
+   devices have started, .has-device) it becomes the hidden anchor that places the device, at his size 1.16 and 23
+   frame px lower; the device stands on its bottom edge (js/work-devices.js). Without WebGL the frame's square stays. */
+.wg-card__ph { display: block; aspect-ratio: 1; width: 46.82%; position: relative; background: var(--wg-ph); }
+.wg-card__media.has-device .wg-card__ph { width: calc(46.82% * 1.16); top: calc(23 * var(--k)); visibility: hidden; }
 .wg-card__media canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
 
 .wg-card__tags {
