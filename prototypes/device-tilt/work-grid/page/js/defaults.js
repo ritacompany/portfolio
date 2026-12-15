@@ -4,7 +4,7 @@
 // model's own case colour, which the case colour is measured against. Screen pictures he uploads are kept apart
 // (IndexedDB, SCREENS).
 globalThis.WG3D = {
-  KEY: 'wg3d-tuner-v3',
+  KEY: 'wg3d-tuner-v4',
   SCREENS: 'wg3d-screens',
   MODEL_CASE: { laptop: '#3e3b3f', phone: '#cdcdcd' },
   DEFAULTS: {
@@ -20,6 +20,7 @@ globalThis.WG3D = {
     // Layout, in frame px at 1440. Heading gap 4 and arrow 12 are his 14 Dec Figma frame: the 8 and 14 in the Send back
     // were the tuner's older starting values kept in his browser's saved copy, not values he set.
     cardH: 507, padX: 40, padY: 40, kindGap: 4, arrow: 12, tagGap: 9, tagsUp: 0, sqRound: 0,
-    titleY: 28, titleX: 40, secTop: 108, secBottom: 108, rule: 1,
+    // space above and below are the frame's (111.5 and 136.5): his call 14 Dec, the layout is exactly the frame
+    titleY: 28, titleX: 40, secTop: 111.5, secBottom: 136.5, rule: 1,
   },
 };

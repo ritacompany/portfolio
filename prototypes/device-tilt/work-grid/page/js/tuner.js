@@ -83,8 +83,8 @@
       { title: 'Title and section', rows: [
         R('titleY', 'Title padding top and bottom', 0, 120, 0, 'px'),
         R('titleX', 'Title padding sides', 0, 160, 0, 'px'),
-        R('secTop', 'Space above', 0, 320, 0, 'px', 'Above the title line'),
-        R('secBottom', 'Space below', 0, 320, 0, 'px', 'Under the cards'),
+        R('secTop', 'Space above', 0, 320, 1, 'px', 'Above the title line'),
+        R('secBottom', 'Space below', 0, 320, 1, 'px', 'Under the cards'),
         R('rule', 'Hairlines', 0, 4, 1, 'px', '0 hides them'),
       ] },
     ] },
