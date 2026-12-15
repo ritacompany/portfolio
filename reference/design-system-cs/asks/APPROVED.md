@@ -21,3 +21,8 @@ Reopened by him, 10 Dec, when an outline that failed two judges came to him for 
 
 ## A4 Outline: wave4/OUTLINE.md (14 Dec)
 `wave4/OUTLINE.md` round 14 (judge `wave4/JUDGE-OUTLINE.md`, ready), shown to him on the review page https://claude.ai/artifact/4Cq7SS8abxVa2TKpbU6ZvD. His words, 14 Dec: "Yes, this is good. Confirm the outline. If I decide we want to change it, we can make those changes as we go, but I want to start moving forward on this and get this done." Copy starts from it, block by block on the canvas (case-study-canvas skill). A change he makes while writing a block is written here as he makes it; it does not reopen the outline as a whole.
+
+Changes he made block by block:
+- 15 Dec, hero: no image in the hero ("there's no visuals in these introduction parts"). The section 1 image line
+  (the starting kit beside Mondai's look today) moves to the block below the hero. The left line says what the
+  product is; the right paragraphs are about it.

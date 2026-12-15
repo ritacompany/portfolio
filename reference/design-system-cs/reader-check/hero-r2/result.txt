@@ -1,0 +1,5 @@
+V1 PASS
+V2 FAIL
+  V2.S5 Q5 (2/2) bridge sentence with no content, vague on where Mondai stands; vague transition ("where Mondai stands") adds nothing and the reader does not yet know what is meant
+V3 PASS
+Run 1's reply (its file write was held by the words hook) gave one flag, V3.S5 Q5, which no other run gave, so it does not stand. V2.S5 fixed after this result: the bridge sentence is cut.

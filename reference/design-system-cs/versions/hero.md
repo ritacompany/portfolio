@@ -15,8 +15,8 @@ certainly meet in section 8, so it is said here first, in his frame.
 
 ## Points
 
-Images the points need: one, the starting kit beside Mondai's look today (outline section 1 image line). A pair of
-frames counts as one image told two ways; no version adds a screen the points do not talk about.
+Images the points need: none. His 15 Dec note: the introduction has no visuals; the starting kit image moves to the
+block below the hero (`../asks/APPROVED.md` A4 changes).
 
 - **A. The situation and the stake.** Decided: Mondai hasn't launched, a product like it is expected to have a design
   system of its own, and AI can now build screens inside a design file, so what it builds is only as good as what the
@@ -89,3 +89,41 @@ Right, paragraph two (neutral 525): It started as a button, a colour palette, fo
 - Reader check, three Sonnet runs on all versions together (`../reader-check/hero-r1/r1/`): all three FAILED on the first draft. Flags, each from at least two runs: "AI scalable" used before it was defined (A, B, C) and the launch line not following from the line before it (A, B). Both fixed in the text above: the term is now named after its meaning, and the launch line is joined to what comes before it.
 - Reader check on the fixed text (`../reader-check/hero-r1/run1.txt`, `run2.txt`, `result.txt`): the two earlier flags are gone. Both written runs flagged one new thing, "Mondai" in the left statement before the page introduces it. Fixed: the statements no longer name Mondai, the way Haven's and the framework's do not; B's first paragraph now introduces Mondai as the startup where I work. The third run was held by the words hook before it could write; its reported verdict was no flags on any version. The statement fix itself is not rechecked.
 
+## Round 2 (15 Dec)
+
+His notes, read back: 1. The left line says what the product is; the right paragraphs are about it. 2. No images in the hero; the kit image goes to the next block. He held comment on the rest. Changed only those two; the old image slots are gone, the mark stays.
+
+### Round 2 · Hero · A
+
+Layout: Haven order: Mondai's situation first, then what I made. No image.
+Covers: A, B, C, D, E.
+
+Statement: Designed as a startup's design system, for the designers and AI agents who build its screens.
+
+Right, paragraph one: Mondai is a startup that hasn't launched yet, and like any product of its kind it's expected to have a design system of its own. That system now has two kinds of reader: AI can build screens inside a design file, and what it builds is only as good as what the system tells it.
+
+Right, paragraph two (neutral 525): When I started, Mondai had a button, a colour palette, four brand images and two typefaces. I designed and built the system from there. Then I made every part say what it's for, so people and AI can build from it and the quality doesn't depend on who or what drew a screen. That's what I mean by AI scalable: Mondai's design can grow as AI gets better. It's still being built, so this page shows what it does today and what it doesn't do yet.
+
+### Round 2 · Hero · B
+
+Layout: Answer first: what I made and why leads; Mondai's situation second. No image.
+Covers: A, B, C, D, E.
+
+Statement: Designed as one design system that a product's designers and its AI agents both build from.
+
+Right, paragraph one: I designed and built the design system for Mondai, the startup where I work, starting from a button, a colour palette, four brand images and two typefaces. Then I made it readable by AI as well as people: each part says what it's for, so either can build Mondai's screens from it. I call that AI scalable.
+
+Right, paragraph two (neutral 525): Mondai hasn't launched, and a product like it is expected to have a system of its own. AI can now build inside a design file, but only as well as the system explains itself. Built this way, Mondai's design can grow as AI gets better, and the quality doesn't depend on who or what drew a screen. The system is still being built, and the page ends on what it doesn't do yet.
+
+### Round 2 · Hero · C
+
+Layout: The reader that can't ask: opens on what AI can't do, then where Mondai stands. No image.
+Covers: A, B, C, D, E.
+
+Statement: Designed as a design system for a product whose screens are built by people and AI.
+
+Right, paragraph one: AI can now build screens inside a design file, but it can't ask a designer what a colour or a component is for. That matters for Mondai, a startup that hasn't launched: a product like it is expected to have a design system of its own, so Mondai's had to answer those questions itself.
+
+Right, paragraph two (neutral 525): It started as a button, a colour palette, four brand images and two typefaces, and I designed and built the system from there. Because every part carries its own meaning, Mondai's design can grow as AI gets better without the quality depending on who or what drew a screen. I call that AI scalable. It's still being built.
+
+Checks: humanizer as the skill on the changed lines; copy guard CS2COPY_PASS; canvas guard passed on publish. Reader check (`../reader-check/hero-r2/`): A and C pass; B failed on one bridge sentence ("That choice comes from where Mondai stands"), cut after the check. Run 1 could not write its file (words hook); its one flag (C S5) was not shared by any other run. B's fix is not rechecked.

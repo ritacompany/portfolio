@@ -30,7 +30,7 @@ The one home for how a case study gets written. It is the CS2 loop of 26 Oct to 
 
 Taken from his built pages (`site/mondai/framework/index.html`, `site/haven/index.html`, tokens in `site/css/tokens.css`). Satoshi throughout, black page, text at 40px margins, only images touch the frame edge.
 
-- **Hero**: the title in display 212 (`<Name> CS`, as he names it); Role, Affiliate and Focus as label 12 in neutral 525 over body 16 values; a rule under them; the mark; a heading 24 statement on the left (about 440 wide); body 16 paragraphs on the right (about 473 wide), the second in neutral 525.
+- **Hero**: the title in display 212 (`<Name> CS`, as he names it); Role, Affiliate and Focus as label 12 in neutral 525 over body 16 values; a rule under them; the mark; a heading 24 statement on the left (about 440 wide) that says what the product is; body 16 paragraphs on the right (about 473 wide) about it, the second in neutral 525. No image in the hero: the page's visuals start in the block below it (his 15 Dec note).
 - **Eyebrow**: the block's topic in plain words, heading 20 (500, 20/26), grey (neutral 525 or 500), sentence case. Never capitals, never the headline's words.
 - **Headline**: heading 40 (500, 40/46), neutral 050, 720 to 840 wide. It runs three lines at its width and never more, so its message is sized to that. It introduces the screen or the problem in plain words; no solution in a problem headline; never signposts the transition.
 - **Body**: body 16 (400, 16/22), neutral 300. His reasoning first, from the record; research only where it backs a decision he made. Short, beside the image it explains, broken up rather than one long column. I for his decisions, we only for team facts.

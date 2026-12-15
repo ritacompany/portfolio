@@ -1,0 +1,99 @@
+V1 Q1 yes | V1.S6, V1.S3
+V2 Q1 yes | V2.S3, V2.S7
+V3 Q1 yes | V3.S5, V3.S2
+V1.S1 Q2 no
+V1.S1 Q3 no
+V1.S1 Q4 no
+V1.S1 Q5 no | opens the block and reads clearly
+V1.S2 Q2 no
+V1.S2 Q3 no
+V1.S2 Q4 no
+V1.S2 Q5 no | defines Mondai and sets the context
+V1.S3 Q2 no
+V1.S3 Q3 no
+V1.S3 Q4 no
+V1.S3 Q5 no | follows from the context
+V1.S4 Q2 no
+V1.S4 Q3 no
+V1.S4 Q4 no
+V1.S4 Q5 no | gives the starting point
+V1.S5 Q2 no
+V1.S5 Q3 no
+V1.S5 Q4 no
+V1.S5 Q5 no | follows from the starting point
+V1.S6 Q2 no
+V1.S6 Q3 no
+V1.S6 Q4 no
+V1.S6 Q5 no | follows and states decision with reason
+V1.S7 Q2 no
+V1.S7 Q3 no
+V1.S7 Q4 no
+V1.S7 Q5 no | defines AI scalable where it is introduced
+V1.S8 Q2 no
+V1.S8 Q3 no
+V1.S8 Q4 no
+V1.S8 Q5 no | sets expectation for the page
+V2.S1 Q2 no
+V2.S1 Q3 no
+V2.S1 Q4 no
+V2.S1 Q5 no | opens the block and reads clearly
+V2.S2 Q2 no
+V2.S2 Q3 no
+V2.S2 Q4 no
+V2.S2 Q5 no | defines Mondai and the starting point
+V2.S3 Q2 no
+V2.S3 Q3 no
+V2.S3 Q4 no
+V2.S3 Q5 no | states the decision and how it works
+V2.S4 Q2 no
+V2.S4 Q3 no
+V2.S4 Q4 no
+V2.S4 Q5 no | names the idea just described
+V2.S5 Q2 no
+V2.S5 Q3 no
+V2.S5 Q4 no
+V2.S5 Q5 yes | vague transition ("where Mondai stands") adds nothing and the reader does not yet know what is meant
+V2.S6 Q2 no
+V2.S6 Q3 no
+V2.S6 Q4 no
+V2.S6 Q5 no | gives the situation behind the choice
+V2.S7 Q2 no
+V2.S7 Q3 no
+V2.S7 Q4 no
+V2.S7 Q5 no | gives the reason
+V2.S8 Q2 no
+V2.S8 Q3 no
+V2.S8 Q4 no
+V2.S8 Q5 no | states the payoff
+V2.S9 Q2 no
+V2.S9 Q3 no
+V2.S9 Q4 no
+V2.S9 Q5 no | sets expectation for the page
+V3.S1 Q2 no
+V3.S1 Q3 no
+V3.S1 Q4 no
+V3.S1 Q5 no | opens the block and reads clearly
+V3.S2 Q2 no
+V3.S2 Q3 no
+V3.S2 Q4 no
+V3.S2 Q5 no | states the problem
+V3.S3 Q2 no
+V3.S3 Q3 no
+V3.S3 Q4 no
+V3.S3 Q5 no | defines Mondai and ties to the problem
+V3.S4 Q2 no
+V3.S4 Q3 no
+V3.S4 Q4 no
+V3.S4 Q5 no | gives the starting point
+V3.S5 Q2 no
+V3.S5 Q3 no
+V3.S5 Q4 no
+V3.S5 Q5 no | follows and states the payoff
+V3.S6 Q2 no
+V3.S6 Q3 no
+V3.S6 Q4 no
+V3.S6 Q5 no | names the idea just described
+V3.S7 Q2 no
+V3.S7 Q3 no
+V3.S7 Q4 no
+V3.S7 Q5 no | short honest close

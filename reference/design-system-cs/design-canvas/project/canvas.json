@@ -6,28 +6,28 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 1800,
+   "h": 1100,
    "title": "Master"
   },
   "hero-a.dc.html": {
    "x": -1520,
    "y": 0,
    "w": 1440,
-   "h": 1800,
+   "h": 1100,
    "title": "Hero \u00b7 A"
   },
   "hero-b.dc.html": {
    "x": -3040,
    "y": 0,
    "w": 1440,
-   "h": 1700,
+   "h": 1100,
    "title": "Hero \u00b7 B"
   },
   "hero-c.dc.html": {
    "x": -4560,
    "y": 0,
    "w": 1440,
-   "h": 1500,
+   "h": 1100,
    "title": "Hero \u00b7 C"
   }
  },
@@ -52,7 +52,7 @@
    "x": -4560,
    "y": -640,
    "kind": "title1",
-   "text": "Hero, round 1",
+   "text": "Hero, round 2",
    "maxW": 6000
   },
   "label-C": {
@@ -61,7 +61,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 The reader that can't ask\nOpens on what AI can't do. Images sit inside the hero, under each column.\nLook at: does the image there help or crowd the text?"
+   "text": "C \u00b7 The reader that can't ask\nOpens on what AI can't do, then where Mondai stands.\nLook at: is the stake clear before the work?"
   },
   "label-B": {
    "x": -3040,
@@ -69,7 +69,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Answer first\nWhat I made and why leads. Mondai's situation comes second. Two images side by side.\nLook at: does leading with the work feel confident or abrupt?"
+   "text": "B \u00b7 Answer first\nWhat I made and why leads. Mondai's situation comes second.\nLook at: confident or abrupt?"
   },
   "label-A": {
    "x": -1520,
@@ -77,7 +77,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Haven order\nMondai's situation first, then what I made. One image, edge to edge.\nLook at: does the opening earn its place before your work shows up?"
+   "text": "A \u00b7 Haven order\nMondai's situation first, then what I made.\nLook at: does the opening earn its place?"
   },
   "s-master": {
    "x": 0,
@@ -85,7 +85,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "Master\nEmpty until you pick a hero. Approved blocks land here, top to bottom.\nMy pick: A. It opens the way Haven does."
+   "text": "From your notes\n1. Left line now says what the product is; the right is about it.\n2. Images are out of the hero. The kit image moves to the next block.\nMy pick: A, it opens the way Haven does."
   },
   "question": {
    "x": 720,
