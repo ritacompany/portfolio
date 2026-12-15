@@ -15,6 +15,7 @@
   <link rel="stylesheet" href="/css/grid.css">
   <link rel="stylesheet" href="/css/components.css">
   <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/work-grid.css">
   <link rel="stylesheet" href="/css/page-transition.css">
 </head>
 <body>
@@ -52,40 +53,35 @@
         </h1>
       </section>
 
-      <section class="works" id="work" aria-labelledby="works-title" data-figma-node="5812:22886">
-        <h2 class="works__title visually-hidden" id="works-title">Selected works</h2>
-        <div class="works__cards">
-          <a class="work-card work-card-mondai" href="/mondai/" data-figma-node="5812:22891">
-            <span class="work-card__head">
-              <span class="work-card__name" data-figma-node="5812:22894">Mondai</span>
-              <span class="work-card__slashes" aria-hidden="true" data-figma-node="5812:22895">//</span>
-              <span class="work-card__kind" data-figma-node="5812:22896">Case study collection</span>
-              <span class="work-card__desc" data-figma-node="5812:22898">Tech career navigator</span>
-            </span>
-            <span class="work-card__media" data-figma-node="5812:22899">
-              <img class="work-card__desk-art" src="/assets/home/mondai-card@2x.webp" alt="" width="879" height="580">
-              <span class="work-card__phone-art" data-bleed data-figma-node="4928:12059">
-                <img class="mondai-art__laptop" src="/assets/home/mondai-card-phone-laptop.webp" alt="" width="817" height="1024" loading="lazy">
-                <img class="mondai-art__glow" src="/assets/home/mondai-card-phone-glow.webp" alt="" width="455" height="467" loading="lazy">
-              </span>
-              <span class="button-sm" data-figma-node="5812:22904" data-overlay>Learn more</span>
-            </span>
-            <span class="work-card__more button-sm" data-figma-node="4929:12215">Learn more</span>
-          </a>
-          <a class="work-card work-card-haven" href="/haven/" data-figma-node="5812:22905">
-            <span class="work-card__head">
-              <span class="work-card__name" data-figma-node="5812:22907">Haven</span>
-              <span class="work-card__desc" data-figma-node="5812:22908">LGBTQIA + youth app</span>
-            </span>
-            <span class="work-card__media" data-figma-node="5812:22909">
-              <img class="work-card__desk-art" src="/assets/home/haven-card@2x.webp" alt="The Haven app on a phone, wrapped in a glowing purple cable" width="435" height="435">
-              <span class="work-card__phone-art" data-bleed data-figma-node="4929:12238">
-                <span class="haven-art__clip"><img src="/assets/home/haven-card-phone.webp" alt="The Haven app on a phone, wrapped in a glowing purple cable" width="886" height="860" loading="lazy"></span>
-              </span>
-            </span>
-            <span class="work-card__more button-sm" data-figma-node="4929:12230">Learn more</span>
-          </a>
-        </div>
+      <section class="wg" id="work" aria-labelledby="work-title" data-figma-node="6652:27802">
+        <h2 class="wg__title" id="work-title" aria-label="Work"><span class="wg__t1">W</span><span class="wg__t2">R</span>K</h2>
+        <ul class="wg__grid" aria-label="Case studies">
+          <li>
+            <a class="wg-card" href="/mondai/framework/" data-card="framework" data-cursor="button" data-cursor-label="View case study">
+              <span class="wg-card__head"><span class="wg-card__name">Mondai</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">Framework</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>AI product</span><span class="wg-sep" aria-hidden="true">|</span><span>Web-first</span></span>
+            </a>
+          </li>
+          <li>
+            <div class="wg-card" data-card="design-system" data-cursor="button" data-cursor-label="Coming soon">
+              <span class="wg-card__head"><span class="wg-card__name">Mondai</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">Design system</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>AI scaleable</span><span class="wg-sep" aria-hidden="true">|</span><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>Web-first</span></span>
+              <span class="visually-hidden">Coming soon</span>
+            </div>
+          </li>
+          <li>
+            <a class="wg-card" href="/haven/" data-card="haven" data-cursor="button" data-cursor-label="View case study">
+              <span class="wg-card__head"><span class="wg-card__name">Haven</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">LGBTQIA + teen app</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>UX research</span><span class="wg-sep" aria-hidden="true">|</span><span>iOS app</span></span>
+            </a>
+          </li>
+        </ul>
       </section>
 
       <section class="about" id="about" aria-label="About" data-figma-node="5812:22913">
@@ -187,6 +183,7 @@
   </div>
 <script type="module" src="/js/contact-goo.js"></script>
 <script type="module" src="/js/home-phone.js"></script>
+<script type="module" src="/js/work-grid.js"></script>
 <script src="/js/site.js" defer></script>
 <script src="/vendor/lenis-1.1.20.min.js" defer></script>
 <script src="/js/home-motion.js" defer></script>
