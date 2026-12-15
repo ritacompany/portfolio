@@ -10,10 +10,6 @@ const local = location.hostname === 'localhost';
 const { DEFAULTS, KEY, MODEL_CASE } = globalThis.WG3D;
 // the Haven phone's own screen: the welcome screen (his ask, 11 Dec), drawn from screens/haven-welcome.html
 const WELCOME = 'assets/screens/haven-welcome.webp';
-// his own screen pictures from his final Send back (14 Dec): MKDAF.png on the laptop, hvn.png on the phone, cropped to
-// each screen's shape. They are the starting screens when present; without them the earlier ones show.
-const HIS_SCREEN = { laptop: 'assets/screens/laptop-screen.webp', phone: 'assets/screens/phone-screen.webp' };
-const his = {};
 const TO = location.origin === 'null' ? '*' : location.origin;
 const saved = (() => { try { return JSON.parse(localStorage.getItem(KEY) || '{}').values || {}; } catch { return {}; } })();
 const S = { ...DEFAULTS };
@@ -46,7 +42,9 @@ css.textContent = `
   .dev3d canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; pointer-events: none; }
   html[data-dev-square="off"] .dev3d .wg-card__ph { visibility: hidden; }
   /* Spacing, from the tuner: square size and square moved up or down (version D numbers) */
-  .wg-page .wg-card__ph { width: calc(46.82% * var(--sq-size, 1)); position: relative; top: calc(var(--sq-y, 0) * var(--k, 1px)); /* frame px, scaled with the window like the rest of the page */ }
+  /* square size and offset move only the hidden anchor square that places a device; a card with no device (Design
+     system) keeps the Figma frame's square, his call 14 Dec: the layout is exactly the frame */
+  .wg-page .dev3d .wg-card__ph { width: calc(46.82% * var(--sq-size, 1)); position: relative; top: calc(var(--sq-y, 0) * var(--k, 1px)); /* frame px, scaled with the window like the rest of the page */ }
 `;
 document.head.append(css);
 
@@ -302,13 +300,8 @@ async function texFrom(blob, kind) {
 }
 async function showScreen(d) {
   if (!d.ready) return;
-  let tex = d.modelScreen, mine = null;
-  if (!uploads[d.kind]) {
-    his[d.kind] ||= fetch(HIS_SCREEN[d.kind]).then((r) => (r.ok ? r.blob() : null)).then((b) => b && texFrom(b, d.kind)).catch(() => null);
-    mine = await his[d.kind];
-  }
+  let tex = d.modelScreen;
   if (uploads[d.kind]) tex = uploads[d.kind];
-  else if (mine) tex = mine;
   else if (d.kind === 'phone') {
     welcome.wait ||= fetch(WELCOME).then((r) => r.blob()).then((b) => texFrom(b, 'phone')).then((t) => (welcome.tex = t)).catch(() => null);
     tex = (await welcome.wait) || d.modelScreen;
@@ -317,7 +310,7 @@ async function showScreen(d) {
   const o = d.modelScreen;
   tex.wrapS = o.wrapS; tex.wrapT = o.wrapT; tex.anisotropy = o.anisotropy;
   for (const m of d.screens) if (m.map !== tex) { m.map = tex; m.needsUpdate = true; }
-  d.screenIs = uploads[d.kind] ? 'upload' : mine && tex === mine ? 'his' : d.kind === 'phone' && tex === welcome.tex ? 'welcome' : 'model';
+  d.screenIs = uploads[d.kind] ? 'upload' : d.kind === 'phone' && tex === welcome.tex ? 'welcome' : 'model';
   d.draw();
 }
 

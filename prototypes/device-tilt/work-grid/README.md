@@ -110,13 +110,11 @@ card's tags are Neutral/200 in the frame where the other two are white, and "iOS
 now fails on a check name it does not know, instead of passing it.
 
 ## 14 Dec: his final values, locked in
-His final Send back is now the starting state (`js/defaults.js`, saved under a new key so every browser starts
-from it). Two values in it were left out on purpose: the heading gap 8 and arrow 14 were an older saved copy in his
-browser, so the 14 Dec frame's 4 and 12 stand. His Space above and below of 108 differ from the frame's 111.5 and
-stand, because he set them. His two screen pictures (MKDAF.png, hvn.png) start the screens once they are saved as
-`page/assets/screens/laptop-screen.webp` and `phone-screen.webp`; until then each device shows its built in screen.
-Before the grid goes on the site the Sketchfab licences of both models still need checking (see `../README.md`).
+His final Send back is the starting state (`js/defaults.js`, saved under a new key so every browser starts from it).
+The layout is exactly the Figma frame (his call, 14 Dec: "It should just literally look exactly like... I have it in
+Figma"): heading gap 4, arrow 12, space above 111.5 and below 136.5, and the Design system square at the frame's size
+and place. Square size and Square up or down only move the hidden squares that place the laptop and phone. The screens
+stay as they are: the laptop's own screen and the Haven welcome screen.
 
-Screen pictures reach Claude (14 Dec): the Send back only ever carried a picture's name, so his MKDAF.png and hvn.png
-stayed in his browser. The published tuner now also saves each uploaded picture to the artifact's asset store,
-once, and saves a picture already kept in the browser on the next visit; Claude reads it there with list_assets.
+If he ever uploads a screen picture in the published tuner, it is also saved to the artifact's asset store (once), so
+Claude can read it with list_assets; the Send back says where it went.

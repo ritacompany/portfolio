@@ -34,7 +34,7 @@
   --wg-head-size: max(17px, calc(var(--k) * 20));
   --wg-tag-size: max(11px, calc(var(--k) * 12));
   --wg-sep-size: max(14px, calc(var(--k) * 16));
-  padding-block: calc(var(--lay-top, 112) * max(var(--k), calc(72px / 112))) calc(var(--lay-bottom, 104) * max(var(--k), calc(72px / 104)));
+  padding-block: calc(var(--lay-top, 111.5) * max(var(--k), calc(72px / 111.5))) calc(var(--lay-bottom, 136.5) * max(var(--k), calc(72px / 136.5)));
 }
 .wg-d.wg-dark {
   --wg-head: var(--neutral-000);  /* Figma: the headings are white since 14 Dec */

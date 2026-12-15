@@ -272,24 +272,22 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const p = await b.newPage({ viewport: { width: 1440, height: 1000 } });
       p.on('pageerror', (e) => errs.push(e.message));
       await p.goto(base + 'grid.html', { waitUntil: 'networkidle' }); await p.waitForTimeout(1200);
-      // his tuned square (sqSize, sqY) moves it off the frame on purpose; measure the frame's own square
-      await p.evaluate(() => window.postMessage({ type: 'wg3d:set', values: { sqSize: 1, sqY: 0 } }, location.origin)); await p.waitForTimeout(300);
+      // measured at the starting values as they are: the layout is exactly the frame (his call 14 Dec); the square
+      // size and offset only move the hidden squares that place the devices, so the Design system square is the frame's
       const g = await p.evaluate(() => {
         const r = (e) => { const b = e.getBoundingClientRect(); return { x: b.left, y: b.top + scrollY, w: b.width, h: b.height }; };
-        return { dark: document.querySelector('.wg-page').classList.contains('wg-dark'), title: r(document.querySelector('.wg__title')), word: document.querySelector('.wg__title').textContent, tsize: getComputedStyle(document.querySelector('.wg__title')).fontSize, tcol: getComputedStyle(document.querySelector('.wg__title')).color,
+        return { below: parseFloat(getComputedStyle(document.querySelector('.wg-page')).paddingBottom), dark: document.querySelector('.wg-page').classList.contains('wg-dark'), title: r(document.querySelector('.wg__title')), word: document.querySelector('.wg__title').textContent, tsize: getComputedStyle(document.querySelector('.wg__title')).fontSize, tcol: getComputedStyle(document.querySelector('.wg__title')).color,
           cards: [...document.querySelectorAll('.wg-card')].map((c) => ({ card: r(c), name: r(c.querySelector('.wg-card__name')), kind: r(c.querySelector('.wg-card__kind')), ph: r(c.querySelector('.wg-card__ph')), tags: r(c.querySelector('.wg-card__tags > span')), tagsBox: r(c.querySelector('.wg-card__tags')), arrow: r(c.querySelector('.wg-card__arrow')), ink: [getComputedStyle(c.querySelector('.wg-card__name')).color, getComputedStyle(c.querySelector('.wg-card__kind')).color, getComputedStyle(c.querySelector('.wg-card__ph')).backgroundColor, getComputedStyle(c.querySelector('.wg-sep')).color], text: c.querySelector('.wg-card__kind').textContent })) };
       });
       const near = (a, b, what) => ok(Math.abs(a - b) <= 2, `${what}: ${a.toFixed(1)} against Figma ${b}`);
       ok(g.dark, 'not opening in Dark');
-      // the frame puts the section 111.5 down; his final Send back set Space above to 108 (14 Dec), so the section starts
-      // there and everything inside it is measured from it against the frame
-      near(g.title.y, 108, 'title top (his Space above, 108)'); near(g.title.h, 176, 'title band height');
-      const T = 108 + 176, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
+      near(g.title.y, 111.5, 'title top'); near(g.title.h, 176, 'title band height');
+      near(g.below, 136.5, 'space below the cards');
+      const T = 111.5 + 176, kinds = ['Framework', 'Design system', 'LGBTQIA + teen app'];
       g.cards.forEach((c, i) => {
         near(c.card.x, 480 * i + (i ? 0 : 0), `card ${i + 1} left`); near(c.card.w, 480, `card ${i + 1} width`); near(c.card.h, 507, `card ${i + 1} height`);
         near(c.name.y, T + 41, `card ${i + 1} name top`); near(c.kind.y, T + 41 + 22, `card ${i + 1} second line top`);
-        near(c.ph.y, T + 41 + 131.86, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`);
-        near(c.ph.x + c.ph.w / 2, 480 * i + 240, `card ${i + 1} square centre`);
+        if (i === 1) { near(c.ph.y, T + 41 + 131.86, `card ${i + 1} square top`); near(c.ph.w, 187.28, `card ${i + 1} square size`); near(c.ph.x + c.ph.w / 2, 480 * i + 240, `card ${i + 1} square centre`); }
         near(c.tags.y, T + 41 + 415, `card ${i + 1} tags top`); near(c.arrow.w, 12, `card ${i + 1} arrow size`); near(c.arrow.x + c.arrow.w, 480 * i + 40 + 397, `card ${i + 1} arrow right edge`); near(c.tagsBox.x + c.tagsBox.w / 2, 480 * i + 240, `card ${i + 1} tags centre`);
         ok(c.text === kinds[i], `card ${i + 1} second line "${c.text}"`);
       });
@@ -377,11 +375,11 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       return { kind: d.kind, top: (H - 1 - hi) / k, bottom: (H - lo) / k };
     }));
     if (mode === 'defaults') {
-      // his final Send back of 14 Dec, typed here from his message, not read from defaults.js; the heading gap 4 and arrow
+      // his final Send back of 14 Dec, typed here from his message, not read from defaults.js; space above and below, the heading gap 4 and arrow
       // 12 are his 14 Dec Figma frame (the 8 and 14 in the Send back were an older saved copy of the starting values)
       const HIS = { theme: 'dark', lapSize: 1.14, lapY: 12, lapTurn: -25, lapTip: -2.5, lapLean: 4.6, lapLift: 1.135, lapGrow: 14, lapUpdown: 15,
         phoneSize: 0.95, phoneY: 12, phoneTurn: 0, phoneTip: -21.7, phoneLean: 0.4, phoneLift: 1.233, phoneRise: -19, phoneSide: 0, phoneUpdown: 13.1, phoneHoverTip: -14.4,
-        secTop: 108, secBottom: 108, size: 1.1, sqSize: 1.16, sqY: 23, sit: 16, fade: 668, camHeight: 17.7, shine: 0.33, light: 0.9,
+        secTop: 111.5, secBottom: 136.5, size: 1.1, sqSize: 1.16, sqY: 23, sit: 16, fade: 668, camHeight: 17.7, shine: 0.33, light: 0.9,
         kindGap: 4, arrow: 12,
         /* unchanged in it, so as before */ lapOpen: 103.2, lapCase: '#39363a', phoneCase: '#5d4fc4', lapSide: 9.4 };
       const p = await open(1440, 900); await p.waitForTimeout(1500);
@@ -703,7 +701,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       const s2 = await scales();
       ok(Math.abs(s2.phone - 1.05) < 0.01 && Math.abs(s2.laptop - 1) < 0.01, 'phone hover: ' + JSON.stringify(s2));
       // his old saved values (one hover set for both) carry into each device on the next load
-      await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v3');
+      await p.evaluate((K) => { const s = JSON.parse(localStorage.getItem(K)); const v = s.values; for (const k of Object.keys(v)) if (/^(lap|phone)(Side|Updown|Follow|Lift|Back)$/.test(k)) delete v[k]; Object.assign(v, { side: 21, lift: 1.2, follow: 0.15, back: 0.03, updown: 7 }); localStorage.setItem(K, JSON.stringify(s)); }, 'wg3d-tuner-v4');
       await p.reload({ waitUntil: 'networkidle' }); await p.waitForTimeout(800);
       const m = await p.evaluate(() => { const V = window.__tuner.V; return [V.lapSide, V.phoneSide, V.lapLift, V.phoneLift, V.phoneUpdown]; });
       ok(JSON.stringify(m) === JSON.stringify([21, 21, 1.2, 1.2, 7]), 'old saved hover not carried over: ' + m);
@@ -873,7 +871,7 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
         [{ rule: 0 }, (d) => near(d.rule + d.ruleTitle, 0, 'Hairlines 0')],
       ];
       const DEF = await p.evaluate((K) => Object.fromEntries(K.map((k) => [k, globalThis.WG3D.DEFAULTS[k]])), KEYS);
-      ok(d0.padX === 40 && d0.padY === 40 && Math.abs(d0.cardH - d0.cardW * 507 / 480) <= 1 && d0.secTop === 108 && d0.secBottom === 108 && d0.rule === 1, 'starting values are not the frame: ' + JSON.stringify(d0));
+      ok(d0.padX === 40 && d0.padY === 40 && Math.abs(d0.cardH - d0.cardW * 507 / 480) <= 1 && Math.abs(d0.secTop - 111.5) < 0.6 && Math.abs(d0.secBottom - 136.5) < 0.6 && d0.rule === 1, 'starting values are not the frame: ' + JSON.stringify(d0));
       for (const [v, test] of tries) { await p.setVals(v); const d = await m(); test(d); out[Object.keys(v)[0]] = Object.values(v)[0]; await p.setVals(DEF); }
       const back = await m();
       ok(JSON.stringify(back) === JSON.stringify(d0), 'starting values do not bring the frame back');
@@ -915,16 +913,14 @@ const GL = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swifts
       console.log(JSON.stringify(log));
     }
     if (mode === 'final') {
-      // his two screen pictures (MKDAF.png on the laptop, hvn.png on the phone) are the starting screens, kept in the
-      // page's own files so the site gets them too, and drawn on each device with no upload in the browser
-      const files = { laptop: path.join(ROOT, 'assets/screens/laptop-screen.webp'), phone: path.join(ROOT, 'assets/screens/phone-screen.webp') };
-      for (const [k, f] of Object.entries(files)) ok(fs.existsSync(f) && fs.statSync(f).size > 10000, `${k} screen picture missing: ${f}`);
+      // the screens stay as they are (his call 14 Dec: "There's no images... With what we have, it's fine"): the laptop
+      // keeps the model's own screen and the phone the Haven welcome screen, with nothing uploaded in the browser
       const p = await open(1440, 900); await p.waitForTimeout(3500);
       const fr = p.frame({ url: /grid\.html/ });
+      const want = { laptop: 'model', phone: 'welcome' };
       for (const kind of ['laptop', 'phone']) {
         const c = await screenColour(fr, kind);
-        ok(c.is === 'his', `${kind} screen is ${c.is}, not his picture`);
-        ok(c.img && (kind === 'laptop' ? c.img[0] / c.img[1] > 1.4 && c.img[0] / c.img[1] < 1.7 : c.img[1] / c.img[0] > 2 && c.img[1] / c.img[0] < 2.3), `${kind} picture shape ${c.img}`);
+        ok(c.is === want[kind], `${kind} screen is ${c.is}, not ${want[kind]}`);
         console.log(kind, JSON.stringify(c));
       }
     }
