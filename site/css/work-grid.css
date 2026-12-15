@@ -15,7 +15,7 @@
   --wg-head: var(--neutral-000);   /* the headings are white since 14 Dec */
   --wg-tag: var(--neutral-000);
   --wg-sep: var(--neutral-675);
-  --wg-rule: var(--neutral-700);   /* the frame's hairlines */
+  --wg-rule: var(--neutral-675);   /* the frame's hairlines, Neutral/675 since 15 Dec (his call) */
   --wg-ph: var(--neutral-050);     /* the light square of 14 Dec */
   --wg-ph-hover: var(--neutral-300);
   --wg-hover-bg: var(--neutral-050);
@@ -26,7 +26,7 @@
   --wg-head-size: max(17px, calc(var(--k) * 20));
   --wg-tag-size: max(11px, calc(var(--k) * 12));
   --wg-sep-size: max(14px, calc(var(--k) * 16));
-  padding-block: calc(111.5 * max(var(--k), calc(72px / 111.5))) calc(136.5 * max(var(--k), calc(72px / 136.5)));
+  padding-block: calc(106 * max(var(--k), calc(72px / 106)));   /* 106 above and below in the 15 Dec frame (6687:37517) */
   background: var(--wg-paper);
   color: var(--wg-head);
 }
@@ -70,7 +70,7 @@
 .wg-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; min-height: 0; height: max(16px, calc(var(--k) * 18)); }
 .wg-card__name,
 .wg-card__kind {
-  margin: 0; font: 700 var(--wg-head-size)/1.32 var(--font); letter-spacing: -0.02em;
+  margin: 0; font: 500 var(--wg-head-size)/1.32 var(--font); letter-spacing: -0.02em;   /* Medium, Heading/20 (15 Dec) */
   color: var(--wg-head); text-box: trim-both cap alphabetic;
 }
 .wg-card__kind { margin-top: calc(4 * max(var(--k), 0.75px)); }
@@ -93,7 +93,7 @@
   color: var(--wg-tag); white-space: nowrap; text-align: center;
 }
 .wg-card__tags > span { text-box: trim-both cap alphabetic; }
-.wg-card__tags > .wg-sep { font-size: var(--wg-sep-size); font-weight: 400; color: var(--wg-sep); }
+.wg-card__tags > .wg-sep { font-size: var(--wg-sep-size); font-weight: 500; color: var(--wg-sep); }
 
 /* When the card is too narrow for the tag row, the tags stack centred and the bars go, instead of wrapping with a bar
    left at a line end. The widest row ("AI scaleable | Visual design | Web-first") is about 26.3 tag ems. */

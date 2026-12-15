@@ -2,12 +2,12 @@
 /* Current Haven master, read after Chadwick's section spacing corrections. */
 .h40 { line-height:1.15; letter-spacing:-.04em; }
 .h24 { letter-spacing:-.04em; }
-.body, .meta dd { font-weight:400; letter-spacing:-.01em; }
+.body, .meta dd { font-weight: 500; letter-spacing:-.01em; }
 .eyebrow { letter-spacing:-.02em; }
 .flipped { display:inline-block; transform:scaleX(-1); }
 .hero { padding:130px var(--m) 72px; }
 .hero__top { gap:80px; padding-bottom:24px; margin-inline:calc(-1 * var(--m)); padding-inline:var(--m); border-bottom:1px solid var(--neutral-700); }
-.display { font-weight:400; line-height:.83; }
+.display { font-weight: 500; line-height:.83; }
 .meta { gap:calc(141 * var(--g)); }
 .hero__lead { margin-top:64px; flex-direction:row; gap:calc(145 * var(--g)); }
 .hero__tagline { width:calc(440 * var(--g)); flex:none; }
@@ -16,7 +16,7 @@
 .data__intro { padding-inline:var(--m); display:flex; flex-direction:column; gap:40px; }
 .data__intro .h40 { max-width:637px; }
 .data__row { margin:52px 0 92px; padding-left:var(--m); display:grid; grid-template-columns:calc(584 * var(--g)) 1fr; }
-.resources { font-size:14px; line-height:1.4; letter-spacing:.02em; font-weight:400; color:var(--n050); }
+.resources { font-size:14px; line-height:1.4; letter-spacing:.02em; font-weight: 500; color:var(--n050); }
 .resources p { max-width:371px; text-box:trim-both cap alphabetic; }
 .resources ul { display:flex; flex-wrap:wrap; gap:12px; margin-top:32px; max-width:400px; }
 .data__row .resources ul { max-width:264px; }
@@ -24,12 +24,12 @@
 .resources a:hover { background:var(--n400); }
 .data__cards { display:flex; gap:calc(29 * var(--g)); }
 .data-card { width:calc(309 * var(--g)); border:1px solid var(--n500); border-radius:16px; padding:24px; min-height:382px; display:flex; flex-direction:column; justify-content:space-between; }
-.data-card h3 { font-size:14px; line-height:1; letter-spacing:.06em; font-weight:400; text-transform:uppercase; color:var(--n100); } /* Body/Label/14 C, 4683:20289 */
+.data-card h3 { font-size:14px; line-height:1; letter-spacing:.06em; font-weight: 500; text-transform:uppercase; color:var(--n100); } /* Body/Label/14 C, 4683:20289 */
 .data-card__number { margin-top:64px; font-size:96px; line-height:1; letter-spacing:0; color:var(--haven-mantis-bright); font-weight:700; text-box:trim-both cap alphabetic; }
 .data-card__number span { font-size:40px; margin-left:8px; }
-.data-card__caption { margin-top:20px; font-size:16px; line-height:1.4; letter-spacing:-.01em; font-weight:400; color:var(--n100); } /* 4683:20297 */
-.data-card__body { margin-top:32px; font-size:14px; line-height:1.4; font-weight:400; letter-spacing:.02em; }
-.data-card__source { margin-top:40px; font-size:12px; text-transform:uppercase; line-height:1.4; letter-spacing:.1em; font-weight:400; color:var(--n550); }
+.data-card__caption { margin-top:20px; font-size:16px; line-height:1.4; letter-spacing:-.01em; font-weight: 500; color:var(--n100); } /* 4683:20297 */
+.data-card__body { margin-top:32px; font-size:14px; line-height:1.4; font-weight: 500; letter-spacing:.02em; }
+.data-card__source { margin-top:40px; font-size:12px; text-transform:uppercase; line-height:1.4; letter-spacing:.1em; font-weight: 500; color:var(--n550); }
 .data__collage { aspect-ratio:1440/440; }
 .access { padding:64px 0 164px; }
 .access__text { gap:40px; }
