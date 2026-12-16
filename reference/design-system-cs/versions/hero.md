@@ -127,3 +127,10 @@ Right, paragraph one: AI can now build screens inside a design file, but it can'
 Right, paragraph two (neutral 525): It started as a button, a colour palette, four brand images and two typefaces, and I designed and built the system from there. Because every part carries its own meaning, Mondai's design can grow as AI gets better without the quality depending on who or what drew a screen. I call that AI scalable. It's still being built.
 
 Checks: humanizer as the skill on the changed lines; copy guard CS2COPY_PASS; canvas guard passed on publish. Reader check (`../reader-check/hero-r2/`): A and C pass; B failed on one bridge sentence ("That choice comes from where Mondai stands"), cut after the check. Run 1 could not write its file (words hook); its one flag (C S5) was not shared by any other run. B's fix is not rechecked.
+
+## Round 3 (16 Dec)
+
+His note: the left line describes the product, not the project, under the Mondai logo, and it is the exact text of
+the framework page. All three versions now carry "Designed as an AI guide for newcomers from underrepresented
+backgrounds finding their way into tech." under the Mondai mark; the right paragraphs are unchanged from round 2.
+The canvas guard now refuses a Mondai hero without that line and the mark (`fixes/2026-12-16-hero-left-line.md`).

@@ -131,3 +131,6 @@ I feel like your answer, your response here is really over-engineered, so I don'
 ## 2026-12-15T18:16Z session 29b6ff23-dc6
 Okay, so the left text, to be clear, and I believe this is how it was on my original case study, so I don't know why this is different, but that left top section is supposed to be what the product is. The right stuff is like about the product. I don't know why you didn't know that, like, it's pretty clear that's already the way it's written. So, I think like I can't comment on the other ones because these other ones, like I'm assuming, like, require context. Like, and also, I don't know why you're adding images here because, like, oh, are you just saying what should go below? So, those will go in the next section, though, anyway, right? Like, there's no visuals in these introduction parts, right? Like any of the case studies, so I don't know why the spots per image is on these either
 
+## 2026-12-16T01:14Z session 29b6ff23-dc6
+You're still not getting it. That is to describe the product, not the project, the line. And then the Monday logo goes there. It should be the exact same text from the other Monday one, is my point
+

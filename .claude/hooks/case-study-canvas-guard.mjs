@@ -78,6 +78,16 @@ for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
     }
     if (/^(p|h[1-6]|li)$/i.test(m[1])) pieces.push(text);
   }
+  // 5. A Mondai case study's hero says what the product is: the framework page's own line, under the Mondai mark
+  //    (his 15 and 16 Dec notes: "It should be the exact same text from the other Mondai one").
+  if (/^hero/i.test(name) && /\bcs\s?[23]\b|framework|design system/i.test(index.title || '')) {
+    const projectDir = process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd();
+    let line = '';
+    try { line = unesc((fs.readFileSync(path.join(projectDir, 'site/mondai/framework/index.html'), 'utf8').match(/<p[^>]*s-heading-24[^>]*>(Designed as[^<]*)<\/p>/) || [])[1] || ''); } catch {}
+    const body = unesc(html).replace(/[‘’]/g, "'");
+    if (line && !body.includes(line.replace(/[‘’]/g, "'"))) problems.push(`${name}: the hero's left line must be the framework page's product line, word for word: "${line}".`);
+    if (!/mondai-ring/.test(fs.readFileSync(f, 'utf8'))) problems.push(`${name}: the Mondai mark (site/assets/ui/mondai-mark.svg) goes above the hero's left line.`);
+  }
 }
 if (pieces.length) {
   const projectDir = process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd();
