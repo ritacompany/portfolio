@@ -31,4 +31,4 @@ without changing the homepage or anything else. Page: site/dev/hero-option-3/. C
 - [x] G6: Nothing outside the hero page, its check script and this ledger changed against main.
     CHECK: node scripts/verify-hero-option-3.mjs scope
     EXPECT: SCOPE_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=4843e78dc137/16 entries; EXPECT=matched; output-sha256=40f616e5536bab9d312e3b241c723e69f3f85bf690b813e30b90ee2baaf2bff9; output-bytes=17
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=4843e78dc137/16 entries; EXPECT=matched; output-sha256=7bdeb80b4995ea0227010ba4f6c660e9e108f5e78713fc5a61d488565f8869cc; output-bytes=18
