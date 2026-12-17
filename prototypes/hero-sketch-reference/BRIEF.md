@@ -60,5 +60,7 @@ What they share and our drawings lacked: everything is tangled into one mass, no
 ## Picked (8 Dec, later)
 - Gap fill E is the current hero: D plus a fourth ruffle in the hole in the right set. His words: "its better if its just like another purple flower instead. just do that so gap fill E".
 - The other types tried in that spot (cup bloom, orchid, carnation, hellebore) are dropped.
-- Next, his ask, not started: "try flipping the right section of flowers and seeing what it looks like". Build it as a new version from E: mirror the right set about the spring (root x about the spring, lx and bow negated, rolls negated), then run check.mjs and gapcheck.py and add a tab next to E on the review page.
+- On hold (17 Dec): he likes E a lot and wants it kept as it is for now; he is not sure the hero will be used. Nothing changes until he says so, including the flip below.
+- Idea on hold, his words: "it'd be fun to add some more surrillis elements to this, like to the flowers, but let's hold off". Do not start it until he asks.
+- Earlier ask, not started and now on hold: "try flipping the right section of flowers and seeing what it looks like". Build it as a new version from E: mirror the right set about the spring (root x about the spring, lx and bow negated, rolls negated), then run check.mjs and gapcheck.py and add a tab next to E on the review page.
 - Still grey. Color waits until he asks.
