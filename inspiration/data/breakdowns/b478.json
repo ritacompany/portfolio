@@ -1,0 +1,69 @@
+{
+ "summary": "A dark site with pill buttons, a notched orange banner, tab pills that open into a rounded panel and story cards that go from grey to colour on hover.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Sticky bar with a notched banner",
+   "what": "A 64px sticky bar holds the logo, five links with small dots on three of them, then a GitHub count, Get Demo, Log in and a filled Sign Up pill. Under it hangs an orange announcement tab whose top corners curve outward into the bar, like a tab hanging off it.",
+   "how": "Hang a small coloured tab off the bottom of the portfolio header for one current note, such as availability.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Pill buttons with a ghost state",
+   "what": "Buttons are fully rounded pills at 14.5px with 0.36px tracking. Sign Up has a dark fill, Get Demo and Log in have no fill and grey text, and the main hero button is light grey with black text next to a dark Quickstart pill with an arrow.",
+   "how": "Use two levels: one light pill for the main action and one dark pill with a small arrow for the second.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Ghost link fills on hover",
+   "what": "Get Demo starts as plain grey text and on hover gets a dark pill behind it while the text brightens from grey to near white. The change takes 0.15s according to the page styles.",
+   "how": "Use it for header links so they have no box at rest and gain a soft pill on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "hover",
+   "name": "Story card turns from grey to colour",
+   "what": "Customer story cards are black and white photos with a title at the top and a name and Read story at the bottom. On hover the photo gains full colour and the Read story text gets an arrow.",
+   "how": "Show project covers in greyscale and let them turn to colour on hover, with an arrow joining the label.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "hover",
+   "name": "Banner brightens on hover",
+   "what": "The orange banner changes to a slightly deeper, darker orange when hovered, with the text and arrow unchanged. The test did not record style changes for it, so this comes from the two screenshots only.",
+   "how": "Darken a highlighted banner a step on hover rather than moving it.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "frame",
+   "name": "Tabs that open into a rounded panel",
+   "what": "The product tabs (Factory, Agents, Workflows, Harness, Memory, Server) are rounded pills in a dark band. The active one joins the large panel below with a curved edge, so the tab and the panel read as one shape with a 1px outline.",
+   "how": "Use a joined tab shape for a case study switcher, where the active tab flows into its content box.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Two tone centred statements",
+   "what": "Section headlines are centred 40px lines where the first sentence is near white and the second is mid grey, using the Greed font at weight 520. Small labels use a monospace font in capitals with wide tracking.",
+   "how": "Split an intro statement into a bright sentence and a dim sentence, and use a mono font for small labels.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Footer inside a rounded frame",
+   "what": "The footer is a large rounded panel with a 1px outline, with link columns in grey, an email field in a rounded box with a small orange tab on top and a green status dot with FULLY OPERATIONAL in mono type.",
+   "how": "Wrap the portfolio footer in one rounded frame and put a small mono status line inside it.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

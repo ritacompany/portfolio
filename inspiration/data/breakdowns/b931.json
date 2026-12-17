@@ -1,0 +1,53 @@
+{
+ "summary": "A near black page that shows its UI as tilted, perspective cards and floating panels, with a glowing purple Continue button and a nav that is only plain grey text.",
+ "elements": [
+  {
+   "type": "image",
+   "name": "UI shown as tilted floating panels",
+   "what": "Your note is UI display ideas. Product screens are not shown in a browser frame. The inbox tilts back in perspective, a refund form leans on a diagonal with a purple glow below it, and chat bubbles and a language dropdown float as separate panels with soft shadows. In the hero, lines of text streak diagonally behind the headline.",
+   "how": "Show case study screens as tilted panels or cut out pieces rather than full screenshots in a frame.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "button",
+   "name": "Glowing purple Continue pill",
+   "what": "Continue is a dark pill (80 percent black) with a bright purple and blue glow around it, next to a Watch Video pill with a play icon. On hover the fill lightens (to 50 percent black) and the glow spreads, as the two crops show.",
+   "how": "Put a soft coloured glow behind the one main button and let it widen on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "nav",
+   "name": "Plain grey links with one bright item",
+   "what": "The 50px bar holds the logo at the left and Docs, Blog, Company, Community with an arrow, and Pricing in dim grey, with Continue and an arrow in white as the only bright item. Hovering Docs lifts the grey to a lighter grey.",
+   "how": "Keep every nav link dim grey and make only the action link white.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Large tight light headline",
+   "what": "The 94px headline in TWK Lausanne at weight 250 has very tight tracking (-4.7px) and is centred over two lines, in a cool near white. Body text is 15px in a muted grey with a 30px line height.",
+   "how": "Set the hero at a light weight and very tight tracking so large type stays calm.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Staggered use case chips",
+   "what": "Two offset rows of dark rounded chips (Lead Finder, Bug Report, Realtor, User Onboarding) each show an icon, a title and a row of small tool labels, and the rows run past both edges of the screen.",
+   "how": "Use two offset rows of small chips for tags, tools or industries, cropped by the screen edge.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Hairline panels with grey subtext",
+   "what": "Feature blocks sit inside very faint hairline panels, with a short sentence in white for the key words and grey for the rest, such as Handle unlimited customer inbound with unlimited in white.",
+   "how": "Bold the key words of a sentence by making only those white and the rest grey.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  }
+ ]
+}

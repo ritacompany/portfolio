@@ -1,0 +1,53 @@
+{
+ "summary": "A dark purple page with a name set huge in a tall condensed face, pink 3D cubes behind it, small outlined skill pills and coloured full height case tiles.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Name in tall condensed capitals",
+   "what": "The name fills the first screen edge to edge in Morganite capitals at about 390px, white on deep purple. A short line below, Front-end and full-stack developer, is light Poppins with the last word in pink.",
+   "how": "Set your name as the hero at near full width in one condensed face and keep the role line small below it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Outlined skill pills",
+   "what": "Four small pills (Web Apps, Configurators, Dashboards, Automation) sit centred under the role line, each with a faint white fill (6 percent) and a 1px outline at 12 percent white, fully rounded. On phone they wrap to two lines.",
+   "how": "Use pills for the disciplines under the hero line, with a faint fill and a hairline edge.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "background",
+   "name": "Pink 3D cubes behind the type",
+   "what": "Large glossy pink cubes sit around the name and drift into the next sections, cropped by the screen edges. The page loads Three.js or a WebGL canvas, so they are probably live 3D, though the screenshots only show still frames.",
+   "how": "Place one or two large 3D objects in the accent colour behind the headline and let them overlap section edges.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Centred statement with pink phrases",
+   "what": "The intro is a centred 38px light Poppins paragraph where key phrases (web applications, interactive configurators, backend systems, automation) are pink and the rest is off white.",
+   "how": "Write the about statement centred and colour only the phrases you want people to remember.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Tall colour tiles for cases",
+   "what": "Under a huge CASES heading with a pink full stop, three tall tiles in the client brand colours (green, orange, blue) sit edge to edge with the client logo at the bottom. The page also has a Close project pill, so tiles probably open into a project view.",
+   "how": "Show each project as a tall tile in the client colour with the logo at the foot.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "frame",
+   "name": "Dark contact card with rounded fields",
+   "what": "The contact form sits in a rounded panel with a faint border. Fields are two column with tiny labels above, dark fills and 14px radius, and the Send message button is a small pink capital pill at the right.",
+   "how": "Put the contact form in a single bordered panel with small labels and one accent button.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "summary": "A cream and coral timeline site where the four chapter columns act as the navigation, with a circle-reveal hover and a thin top bar.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Thin top bar with chapter columns as the menu",
+   "what": "A fixed 60px bar has 'OUR ROOTS . FLASHLIGHTS' at the left, 'TIMELINE' and a two line menu icon at the right, all small grey caps (14px, bold, tight tracking). Under the title, four full-height coral columns labelled CH.1 to CH.4 with their date ranges work as a second navigation and split the screen into quarters with black rules. A round blob in the top left corner changes colour from black to green between screens. The opened menu was not captured.",
+   "how": "Use the work index itself as the navigation: split the first screen into columns, one per case study, and keep the top bar quiet.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Circle reveal inside the chapter thumbnail",
+   "what": "Each chapter column holds one small portrait image centred below a big date. On hover a circle opens inside the image and shows a different photo, while the rest of the original stays visible around it. The hover test read child opacity changing from 1 to 0 and back to 1, so the swap is real but its timing needs a look in the browser.",
+   "how": "Use it for case study covers: a round window opens in the cover and shows a second image on hover.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "cursor",
+   "name": "Custom cursor",
+   "what": "The facts file flags a custom cursor on this page. The screenshots show no cursor, so what it looks like is unknown.",
+   "how": "Check the live page for the cursor before copying; it may be tied to the circle reveal.",
+   "seen": "page code"
+  },
+  {
+   "type": "type",
+   "name": "Condensed black headline against a plain sans",
+   "what": "Headlines use a very heavy condensed face (Fk Screamer, weight 900) in caps: 140px for the title, 180px for section dates, centred. Supporting text is a plain grotesk, and small year labels like '1790' are set in a serif.",
+   "how": "Pick one loud condensed face for your titles and keep body copy in a quiet sans.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "scroll",
+   "name": "Full-screen colour chapter with a centred date",
+   "what": "After the chapter columns, a full-coral screen opens with 'PERIOD 1' small at the top, the date range centred huge and a two line caption at the bottom, all centred. The next screen slides in as a cream panel from the right while a coral strip stays on the left.",
+   "how": "Open each case study with a full-colour title screen, then slide the content in over it.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "image",
+   "name": "Rows of small images with hand drawn arrows",
+   "what": "Archive photos sit in a row between big caps lines, with red hand drawn arrows and scribbles pointing at them. Images differ in size and one is a dark texture tile.",
+   "how": "Add a few hand drawn marks around key images in your case studies to point at what matters.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "button",
+   "name": "Solid pill next to an underlined text link",
+   "what": "The footer pairs a filled coral rounded button ('PLAY PROJECT INTRO', 10px radius, 16px caps) with a grey underlined 'BACK TO HOME'. Link cards on the right have a 1px white border, rounded corners, caps label and a coral arrow at the right.",
+   "how": "Show one primary button next to one quiet underlined link, and use outlined cards with an arrow for secondary links.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

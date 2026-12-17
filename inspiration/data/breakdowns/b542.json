@@ -1,0 +1,61 @@
+{
+ "summary": "A white page with a full-bleed video hero, a serif and Inter pairing, and project tiles that break into curved slices on hover.",
+ "elements": [
+  {
+   "type": "card",
+   "name": "Project tile breaks into curved slices on hover",
+   "what": "At rest a project tile is a full image with the client name bottom left and the service ('Web') bottom right. On hover the image is cut into a row of five tall oval slices and the title slides up in serif ('Building a NASA-grade brand and website for a space startup'). The hover test read the inner layers going from a stretched scale (2 by 1.5) to about 1.06 by 0.96. The mask shape is seen in the capture; the live animation needs a look in the browser.",
+   "how": "Use it for the work index: each cover reveals its one line story through a shaped mask instead of a plain fade.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Logo left, five links right, on top of the image",
+   "what": "A fixed 56px header holds a small two shape logo at the left and Web, Product, Brand, Video, About and Contact at the right in Inter 20px. Over the hero the links look blue and over white they look black, so the colour probably follows what is behind. On hover the link gets an underline.",
+   "how": "Use a bare fixed nav with no bar behind it, and let the link colour adapt to the image underneath.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Underline-only link hover",
+   "what": "The only hover change on nav links is textDecorationLine going from none to underline. No colour, size or background change.",
+   "how": "Use a plain underline on hover for every small link so nothing competes with the work.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Big serif headline with Inter labels",
+   "what": "The h1 is 88px in a Times style serif, weight 400, tracking -1.76px and tight 79px line height, left aligned and broken over two lines. Labels and nav are Inter at 20px. The story paragraphs are 32px serif.",
+   "how": "Set your headline in a large tight serif and keep all labels in one sans at a single size.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Label in the left column, text in the right half",
+   "what": "In the story section a small 'Story' label sits at the far left while the paragraphs start at the middle of the page and run about 645px wide. A strip of client logos runs along the bottom of that screen.",
+   "how": "Use the same split on the About page: a tiny label left, the long text starting at the midpoint.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Tight grid of full-bleed tiles",
+   "what": "Project tiles sit edge to edge with a gap of about 10px: one wide tile first, then two half-width tiles below. Client name sits bottom left and the discipline bottom right inside each tile. A stat tile ('$8.3B') uses a light grey fill.",
+   "how": "Build the work grid with a thin 10px gap and put name and discipline inside the tile corners.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Big serif call to action with two link columns",
+   "what": "The footer opens with 'Have a project in mind? Let's talk' in large serif with a bent arrow, on the left. On the right are two columns, Socials and More, each headed by a thin rule with plain links beneath.",
+   "how": "Close your pages with one large serif sentence and an arrow, then a small links list beside it.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

@@ -1,0 +1,53 @@
+{
+ "summary": "A gallery with almost no chrome: two quiet header words, big grey tiles and project names as small captions, which is the calm project list your note points at.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Hover on the projects",
+   "what": "Your note points at the minimal project hover. The capture only tested the header link, so the tile hover itself was not caught. The tiles have no visible button or label to hover, so the effect is probably light, but it needs a look in the browser.",
+   "how": "Open the live site and hover a tile before copying anything, then match the timing to the header link fade.",
+   "seen": "hover test",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Quiet grey tiles for each project",
+   "what": "Projects sit in a two column grid of flat light grey tiles with no border and a 5px radius. Each tile shows a small desktop screenshot and a phone screenshot side by side with a soft shadow, and the project name sits bottom left in light grey text.",
+   "how": "Use it on the work index: one flat tile per project, a cover inside it and the title as a small grey caption in the corner.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Two word header, grey at rest",
+   "what": "The header is just the site name on the left and Info on the right, in 17.6px type at half strength grey. On hover the colour goes to full grey and the border colour does the same, so the change is only a step in strength.",
+   "how": "Make the portfolio header two words, one each side, and let hover only raise the opacity.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Big pale headline, small grey body",
+   "what": "The page title is a centred 44.8px line at 30 percent grey, so it reads as a whisper, while labels use 17.6px at 400 weight with 1.44px of letter spacing. One font family at one weight does all the work.",
+   "how": "Set the intro statement large and pale, and keep every other label small with a little tracking.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Wide gutters and long pauses",
+   "what": "Tiles run edge to edge with about 30px between them and big blank space around the title. Rows are tall, with the screenshots floating in the middle of each tile and the caption far below.",
+   "how": "Give each project row a lot of height and let the cover float in the middle rather than fill the tile.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Four word footer line",
+   "what": "The page ends with an Older posts link centred in grey, then a single row of four plain text links (@www_responsive, @Steppot, Imprint, Top) spread across the full width.",
+   "how": "End the portfolio with one spaced row of small links including a back to top link.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

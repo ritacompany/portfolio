@@ -1,0 +1,61 @@
+{
+ "summary": "A white page with a bold three word headline, one short sentence and two buttons, and nav links that turn blue on hover.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Short headline and one line of copy",
+   "what": "'Build for what's next' is set at 80px in weight 600 with -0.8px tracking, followed by a two line sentence at 16px. Nothing else sits in the left half of the first screen, which is the minimal message you noted.",
+   "how": "Say one thing in a headline and one short sentence, then stop.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Blue primary beside a grey secondary",
+   "what": "Get started is a solid blue rectangle with 4px corners and Talk to Sales is a pale grey block of the same size. Start for free repeats the blue button in the bar at the right.",
+   "how": "Use one blue button and one grey button of equal size side by side.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Nav word and its underline turn blue",
+   "what": "On hover Platform changes from near black to a bright blue. The same colour change shows on the border line of the item, which stays under the bar.",
+   "how": "Turn the nav word to your accent colour on hover, nothing else.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "nav",
+   "name": "Plain bar under a blue announcement",
+   "what": "A thin blue strip with a webinar line sits above a white bar: logo at left, six links next to it, then Log in, Contact Sales and a blue Start for free button at the right.",
+   "how": "Put a one line announcement strip over a quiet bar.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Row of small proof cards",
+   "what": "Under the hero a row of tiles each shows one result, such as '$4M+ in pipeline attributed to organic content', over a faint dotted pattern, with the first and last tiles fading out at the edges.",
+   "how": "Show results as a row of small tiles with the number first.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Centred section titles over wide frames",
+   "what": "Sections like 'Introducing Source by Webflow' are centred in a big black title over a wide dark product frame with a light border, and the logo strip above uses grey marks in rows of seven.",
+   "how": "Centre the section intro over a wide framed screenshot.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Giant blue logo mark in the footer",
+   "what": "The footer shows a very large blue W mark on the right, with link columns and small LABS and NEW tags at the left and social icons in a row below.",
+   "how": "Place your own mark very large in the corner of the footer.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

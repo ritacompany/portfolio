@@ -1,0 +1,61 @@
+{
+ "summary": "A grey page with bold labels, square bullet markers, a dark red accent and cover images that show a small preview on hover.",
+ "elements": [
+  {
+   "type": "textmotion",
+   "name": "Text blocks with square markers",
+   "what": "The centred statements ('Not another marketing site...') sit between small black square markers at the left and right edges, and the first screen has a three column text menu with underlined links. The page loads GSAP, Lenis and Barba or Swup, but the stills do not show the text moving, so the way it moves needs a look in the browser.",
+   "how": "Check the live page for the text motion before copying it.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "hover",
+   "name": "Small preview image appears on a cover",
+   "what": "On hover over the R-K cover a small portrait thumbnail appears inside the image near the cursor, and the image scales slightly. The caption beneath stays put.",
+   "how": "Show a small portrait inset on the project cover as you move over it.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Three column text menu with icons",
+   "what": "At the top left a horse logo, then three columns of small underlined links (Repertoire, Narrative, Liaison) each with a small icon and a clock with the language at the right. Items are 12px with -0.48px tracking.",
+   "how": "Group the links in named columns with a tiny icon before each name.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Boxed button with dotted corners",
+   "what": "'Get in touch' is a black box with small dots at the four corners and an arrow, set in the lower left of the first screen.",
+   "how": "Use small corner dots to make a box button look like a selection.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Centred intro over a photo",
+   "what": "Over a dark red lit portrait, a centred line reads 'Ravi Klaassens. Design & Code for those who refuse to settle.' in about 30px with -1.2px tracking, with small square markers around it.",
+   "how": "Centre a short intro over a full screen photo and surround it with tiny markers.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Three column cover index",
+   "what": "Covers sit edge to edge in three columns with one pixel gaps, each followed by a two line caption in black: the client and the service.",
+   "how": "Run covers edge to edge in three columns with a two line caption.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Red banded name over black",
+   "what": "The end is black with phone, email and a start collaboration link in a grid with corner dots, then 'House of Klaassens' in huge type on a dark red band, with four short info cells below separated by vertical bars.",
+   "how": "Close on your name on one solid coloured band.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

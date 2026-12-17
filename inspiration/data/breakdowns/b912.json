@@ -1,0 +1,53 @@
+{
+ "summary": "A white product page with a floating rounded header, a headline whose second line swaps, and a green button that grows and gains shadow on hover.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Floating rounded header bar",
+   "what": "The fixed header is a white rounded bar with a hairline border inset from the screen edges. It holds the logo, links with chevrons on three of them, Login as plain text and a green Book a demo button, with a round theme toggle beside the bar. On phone it keeps the logo and a menu icon.",
+   "how": "Make the portfolio header a floating rounded bar with the logo, a few links and one filled button.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Demo button grows and lifts",
+   "what": "On hover Book a demo scales to 105 percent and gains a layered soft shadow with a light inset glow at the top, so it looks pressed out of the page. The page styles show a 0.3s transition.",
+   "how": "Use a 5 percent scale with a soft shadow for the main button on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "hover",
+   "name": "Link darkens on hover",
+   "what": "Header links start mid grey and change to near black on hover, for example About. Nothing moves.",
+   "how": "Use grey links that go dark on hover with no underline or box.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Headline with a changing green line",
+   "what": "The 48px semibold black headline stays and a second line in green swaps between the top and end screenshots (Your true LTV:CAC by channel, then Which products are about to stock out). Tracking is slightly tight at -1.2px.",
+   "how": "Keep one fixed statement and rotate a single coloured line under it to show different outcomes.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Pair of buttons with a New pill",
+   "what": "Above the headline a small pill pairs a dark green NEW tag with one line of grey text. Under it, Get started free is an outlined button and Book a demo is solid green, both 12px radius with 10px by 24px padding.",
+   "how": "Place a small announcement pill above the headline and put an outlined and a solid button below it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Browser frame with floating cards",
+   "what": "The product shot sits in a browser window with traffic light dots and an address bar, and two white cards (AI Insight and Monthly revenue) overlap its left and right edges with shadows.",
+   "how": "Show case study work in a simple browser frame and pin one or two detail cards over its edges.",
+   "seen": "first screen",
+   "shot": "top"
+  }
+ ]
+}

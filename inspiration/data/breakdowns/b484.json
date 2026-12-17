@@ -1,0 +1,68 @@
+{
+ "summary": "A loud black and orange page where one huge condensed word fills the first screen, with a quiet split header, small plus marks and a thin outlined toggle.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Split header with plus marks",
+   "what": "The header is 48px tall with no fill. Six links in capitals sit on the left and three on the right in 14.4px Tomato Grotesk, the logo is centred, and a small outlined pill toggle sits at the far right. Tiny plus marks sit under some links like registration marks.",
+   "how": "Split the portfolio links either side of a centred wordmark and add small plus marks as quiet separators.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "One huge condensed word",
+   "what": "The first screen is a single word in tall condensed capitals, cream on black, stretched edge to edge at about 470px high, with a faded red portrait behind it.",
+   "how": "Set your name or one word at full width on the first screen and let a muted image sit behind it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Condensed capitals mixed with script",
+   "what": "The quote section sets long lines in condensed capitals centred at about 40px with generous line height, then a script italic title with orange brackets below, and a small copyright year. The orange word Andy in the hero is a thin script.",
+   "how": "Pair one condensed face with one script accent, and use the script only for single words.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  },
+  {
+   "type": "button",
+   "name": "Outlined pill toggle",
+   "what": "The only button in the page styles is the toggle at top right: a pill with a 1px dark grey border, a short line and the word Off. Text is 14.4px and the colour fades over 0.35s.",
+   "how": "Use a small outlined pill for a single control such as a theme or sound switch.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Cut out stickers on the work",
+   "what": "A banana, a soup can and a red lip sticker with a white outline sit on top of the artwork and the page, so images feel placed by hand. A bottom bar of repeated bananas spans the page.",
+   "how": "Add a few cut out objects with a white edge over case study covers to give each page a hand placed feel.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Film strip with labelled slots",
+   "what": "Four SHOOT labels sit above a wide artwork frame in a row, evenly spaced, with the image centred under them on black.",
+   "how": "Label a row of covers with small condensed captions that line up with the columns.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Orange footer with ruler marks",
+   "what": "The page ends on an orange block with the large logo set in black and cream, three small links top left and a ruler scale with numbers along the bottom edge.",
+   "how": "Close the portfolio on one bold colour block with the name big and a few small links.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "transition",
+   "name": "Page loads motion libraries",
+   "what": "The page loads GSAP, ScrollTrigger, Lenis smooth scroll, Barba or Swup page transitions, Lottie, Spline and a WebGL canvas. The screenshots do not show the motion itself.",
+   "how": "Treat it as a motion heavy build and check the live page for the transitions before borrowing any.",
+   "seen": "page code"
+  }
+ ]
+}

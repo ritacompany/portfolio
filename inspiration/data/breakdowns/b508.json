@@ -1,0 +1,45 @@
+{
+ "summary": "Only a loading screen was captured: a counter, a hand drawn outline and a stepped headline with tiny captions.",
+ "elements": [
+  {
+   "type": "transition",
+   "name": "Percent counter with a drawn line",
+   "what": "The first screen is a loader. A big number counts up at left (0, then 2, then 12 on the phone) with a matching percent at the right, and a thin white outline traces down beside it. The page loads GSAP and WebGL.",
+   "how": "Use a counting loader with a line that draws as it fills, and keep it to one number and one outline.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Stepped headline in two blocks",
+   "what": "'We Are Synchronized' is on two lines, the second line indented, at the bottom left, and 'All About Digital Experiences' mirrors it at the bottom right, in a light grotesk (Font-C) at about 75px with a tight 60px line height.",
+   "how": "Offset the second line of a headline to the right to give it a staircase feel, and mirror it on the other side.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Small captions between big text",
+   "what": "Two tiny captions sit in the gaps, 'We are about digital experiences & design' in the middle and 'That bring strategic value to make a change.' at the lower right, both about 14px in white.",
+   "how": "Place tiny supporting captions beside the big headline instead of under it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Paperclip mark at the corner",
+   "what": "A small outline paperclip sits at the bottom left, and the header only holds one link, SHOWREEL, in caps. The rest of the page did not load in the capture, so only the loader was seen.",
+   "how": "Use one small outline icon as a corner mark. The rest of the site needs a look in the browser.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Phone keeps the two blocks",
+   "what": "On phone the headline splits into the same two blocks at the bottom, left and right, in a smaller size, with the counter and outline in the middle of the screen.",
+   "how": "Keep the two block headline at the bottom of the phone screen too.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

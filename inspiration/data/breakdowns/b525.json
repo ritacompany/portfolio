@@ -1,0 +1,61 @@
+{
+ "summary": "A cream page with a pixel mark, bold tight sans headlines and a stack of tilted playing cards that suggest scroll driven motion.",
+ "elements": [
+  {
+   "type": "textmotion",
+   "name": "Pixel mark and tilted card stack",
+   "what": "The first screen has a pink pixel mark under the headline, and further down a stack of three cards, one cream and two grey patterned ones, sit tilted at angles on black. The page loads Lenis, Barba or Swup and Webflow, so the cards probably move on scroll, but the captures only show them at rest.",
+   "how": "Build one object, like a card with your mark on it, and tilt it as a scroll moment. The live motion needs a look in the browser.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "nav",
+   "name": "Small pill nav with filled current",
+   "what": "A fixed bar 43px tall: Service, Work and Connect as small bold words at the left, with the current one in a soft rounded box, and EN and DE at the right in the same style.",
+   "how": "Use a tiny bold nav with a soft rounded box for the current item.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Tight bold headline",
+   "what": "'Crafting Websites that Feel Good' is 90px in weight 600 with -7.2px tracking and a 90px line height, centred. Small text is 14 to 16px and bold with -0.7px tracking.",
+   "how": "Use a bold sans with strong negative tracking for the main line, and keep the supporting text small and bold too.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Project row with name and View arrow",
+   "what": "Each project is a row: the name at the left in large type, a framed preview in the centre on black and an arrow with the word View at the right. The arrow is pink.",
+   "how": "Set each project as one row with the name, a centred preview and a pink arrow.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "cursor",
+   "name": "Custom cursor on the page",
+   "what": "The page code reports a custom cursor. It did not show in the captures, and the nav hover test showed no change, so the live behaviour needs a look in the browser.",
+   "how": "Look at the live page to see what the cursor does before using the idea.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "footer",
+   "name": "Two column sitemap with a centred preview",
+   "what": "On black, a Sitemap list sits at the left and Channels at the right in grey, with a pink framed project preview in the middle and a copyright, Imprint and 'Crafted by Eduard' along the bottom.",
+   "how": "Put a project preview between the two link columns in the footer.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Centred stack on phone",
+   "what": "On phone the nav and language switch share a row, then the headline, the pink mark, the name line and a project preview with the name at the left and 'View' with the arrow at the right.",
+   "how": "Keep the project row of name and arrow on phone too.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

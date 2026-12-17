@@ -1,0 +1,61 @@
+{
+ "summary": "A giant block wordmark over a pill nav and a work grid whose covers cycle to another image on hover.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Pill links with a filled current item",
+   "what": "Under the wordmark sits a row of small bordered pills (Work, About, Play, Contact) with a 4px radius. The current page is filled white with black text, the others stay dark with a thin outline. The local time sits at the far right.",
+   "how": "Use outlined pills for navigation with one filled pill for the current page, and a live city and time on the right.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Wordmark as a full width heading",
+   "what": "TANYA KAR is set in a heavy display face (Jaro Variable) so large that it spans the whole width and reads as the page header. It is white on a near black page.",
+   "how": "Make your name the header at full width, and let the nav be tiny underneath for contrast.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Cover cycles to another image",
+   "what": "On hover the cover image changes to a different picture from the same project, and the label bar at the bottom of the card shows a two dot indicator. The label bar holds title left and discipline right on a translucent strip.",
+   "how": "Show a second image of the project on hover and a small pager so people know there is more inside.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "card",
+   "name": "Grid and list switch",
+   "what": "A bar above the work offers Grid and List as two wide toggles, with 'From 2016', a count in brackets and 'To 2026' under it. Grid shows covers in three columns with rounded corners.",
+   "how": "Add a grid and list toggle and a small timeline line above the work.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Intro text in a right column",
+   "what": "Under the nav a short intro sits in the right half of the page: a tagline, then a short paragraph in a plain sans at about 14px. The left half stays empty.",
+   "how": "Push the intro into the right half and leave the left blank, to give the first screen air.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "footer",
+   "name": "Quiet two column footer",
+   "what": "The footer is a copyright at far left and, in the right half, an email and three underlined links (LinkedIn, Behance, Instagram) in small white text on the dark page.",
+   "how": "Keep the footer small and underlined, aligned to the same right column as the intro.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Pills and toggle fit a phone",
+   "what": "On phone the four pills stretch across the full width in one row, and the Grid and List toggle keeps its two halves. Cards go to one column with rounded corners.",
+   "how": "Keep the pill row as a full width strip on mobile instead of hiding it in a menu.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A strict red on black terminal look: mono caps, hard edged filled tags and glitchy display type.",
+ "elements": [
+  {
+   "type": "colour",
+   "name": "One red on pure black",
+   "what": "Everything is a single red (about oklch 0.635 0.23 28) on pure black. Filled red blocks carry black text, and dark maroon blocks carry red text, so there are only two states.",
+   "how": "Pick one accent and make it the only colour, then flip text and fill for the active state.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Mono caps with a loud display face",
+   "what": "Small text is Replica Mono at 10 to 14px in uppercase with slightly tight tracking. Big titles use AS Therma at 120px bold uppercase with -6px tracking and a tight line height of 96px.",
+   "how": "Pair a small mono for labels with one very large condensed face for headlines.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Fixed strip of filled tags",
+   "what": "A fixed bar 22px tall in black holds DARKROOM.ENGINEERING on a dark maroon block, and WORK, ABOUT and CONTACT as blocks with 8px side padding and square corners. The current page (WORK) is filled solid red.",
+   "how": "Use a thin top strip of square blocks where the current page is the filled one.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Square filter and view toggles",
+   "what": "ALL with a raised [20] count is a solid red block with black text and no radius, and GRID and LIST sit at the right as plain labels with an arrow marker. The hover pair showed no visible change.",
+   "how": "Use filled square tags with a superscript count for filters. The live hover needs a look in the browser.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "card",
+   "name": "Project titles in glitch type",
+   "what": "Each project shows its title in huge red type with a small category tag in a square outline at the side and the cover underneath. Covers are tinted in the same red with a halftone grain.",
+   "how": "Tint covers into the one accent colour so every project looks like part of the same set.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Link columns above a banded wordmark",
+   "what": "The page ends with a LET'S TALK block, small clocks for three cities, four link columns in tiny caps, and the studio name in huge red type cut by horizontal scan lines.",
+   "how": "Use a footer of small caps link columns with a huge stripe-cut name below.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Phone keeps the same blocks",
+   "what": "On phone the strip becomes a name between two small icon boxes, the project cover goes full width, and two filled red buttons (case study and live site) sit under it side by side.",
+   "how": "Keep case study and live site as two equal filled buttons under each cover on mobile.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

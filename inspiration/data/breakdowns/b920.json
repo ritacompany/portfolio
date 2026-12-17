@@ -1,0 +1,45 @@
+{
+ "summary": "A row of full height story panels in alternating yellow and charcoal, each with a bold serif headline over a phone screen, plus a slim bar with store badges.",
+ "elements": [
+  {
+   "type": "layout",
+   "name": "Story as side by side panels",
+   "what": "Your note calls it a story example. Five full height panels sit next to each other in yellow, charcoal, yellow, charcoal and a photo, each with a centred headline, one short line and a phone screen below. The end screenshot shows the phones in different positions, so the strip probably moves with scroll or time.",
+   "how": "Tell a case study as a row of panels, one idea per panel, with a headline on top and the screen below.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Bold serif headlines, small sans lines",
+   "what": "Panel headlines are in a heavy serif (Lastik) at about 22px on the panel, centred and tight, and the line below is small DM Sans at 14px. The colour alternates between dark text on yellow and yellow or white on charcoal.",
+   "how": "Pair a heavy serif headline with a tiny sans sub line, and swap the colours with the background.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Bottom bar with store badges",
+   "what": "A fixed dark rounded bar sits at the bottom on desktop with the logo at the left, App Store and Google Play badges in the middle and a round yellow arrow button at the right. On phone the same bar moves to the top.",
+   "how": "Use one slim fixed bar for the single action, with a round arrow button at the end.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Round yellow arrow button",
+   "what": "The arrow at the right of the bar is a yellow scalloped circle with a dark arrow, which matches the stickers in the screenshots. The tests found no hover.",
+   "how": "Use a single round arrow button in the accent colour for the next step.",
+   "seen": "phone",
+   "shot": "m"
+  },
+  {
+   "type": "colour",
+   "name": "Yellow and charcoal with one photo",
+   "what": "The palette is bright yellow (about rgb 255 212 50), charcoal and cream text, and the last panel is a blue sky photo. Streaks and 3D stickers such as a flame and a number one coin add the only other colour.",
+   "how": "Hold the page to two colours and bring in one photo panel for contrast.",
+   "seen": "first screen",
+   "shot": "top"
+  }
+ ]
+}

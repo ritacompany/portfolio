@@ -1,0 +1,53 @@
+{
+ "summary": "A black one-page portfolio that is only a name set edge to edge, three small links and a stack of rounded project panels.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Name set edge to edge",
+   "what": "The designer's name is the whole hero: Inter at 216px, weight 700, with -10.8px tracking and a 194px line height, in near-white (rgb 250,250,250) on near-black, filling the page width on one line. On phone it breaks into two lines at about a quarter of that size. A two line intro of 16px text is centred beneath it.",
+   "how": "Make your name the hero, one line and full width, with a two line intro in 16px under it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Three links centred at the top",
+   "what": "A fixed 65px bar holds just three text links, Email, LinkedIn and X, centred at the top in 14px Inter with 0.7px letter spacing. There is no logo and no page menu, since the page is one scroll.",
+   "how": "Use three contact links centred at the top in place of a menu, if your site is a single scroll.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Links dim to half on hover",
+   "what": "The hover test read opacity going from 1 to 0.5 on the Email link, and the frame shows it as grey next to a white LinkedIn. No underline or movement.",
+   "how": "Dim the hovered link to 50% so the others stay at full strength.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "card",
+   "name": "Project panels as rounded blocks",
+   "what": "Work sits in large panels with about 16px rounded corners: a row of three phone screens in white, then a pair of square panels, one dark grey and one bright red with a black pixel character. Panels are separated by about 32px gaps on black and run to the same left and right margins as the name.",
+   "how": "Show each project as one big rounded panel in its own colour, aligned to the same margins as your name.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Two panels per row after the first",
+   "what": "After the full-width row of three phone screens, the page switches to two equal square panels side by side with the same gap. The panel colours (dark grey, red) change from block to block, so the grid reads as a quilt.",
+   "how": "Use a full-width hero panel first, then a simple two column grid for the rest of your work.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Obscured email as the closing line",
+   "what": "The page ends with the email written out as 'name [at] gmail [dot] com' in 16px centred text below the last panel, with space of about 130px above. A white panel before it shows a gradient landscape with text split across it ('Your ideas into pics.') in two weights of colour.",
+   "how": "End your page on one line with your email and nothing else.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

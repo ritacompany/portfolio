@@ -1,0 +1,61 @@
+{
+ "summary": "A dark developer portfolio with a floating pill nav, project tiles that grow on hover and a small music card in the footer.",
+ "elements": [
+  {
+   "type": "textmotion",
+   "name": "Scrambled characters and a likes counter",
+   "what": "Next to 'What I do?' a block of random letters and symbols in purple sits at the edge of the text, which looks like a decode effect, and the footer has a '3767 Likes' pill with a heart. Your note says number effect. The stills show only the characters and the counter, so check the live page for the count up.",
+   "how": "Look at the live page to see how the numbers or characters resolve before copying.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Floating pill nav with a green dot",
+   "what": "The bar is fixed at 50px with blur, set as a rounded pill holding Home, Projects and Contact in small text. The current page has a lime green dot before it. The hover test on Home recorded no change.",
+   "how": "Mark the current page with a small coloured dot in a floating pill nav.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "hover",
+   "name": "Project tile grows on hover",
+   "what": "On hover the project tile scales up about 5% and its shadow gets longer and softer. The screenshot inside the frame grows with it.",
+   "how": "Scale a tile a few percent and deepen the shadow on hover.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "button",
+   "name": "Wide pill that brightens and grows",
+   "what": "The 'More projects on GitHub' pill sits full width in dark grey. On hover the text goes from grey to white, the fill lightens and the pill scales to 105%.",
+   "how": "Use a pale pill that grows slightly and brightens on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "card",
+   "name": "Tile with title and two icon buttons",
+   "what": "Each project is a dark rounded tile holding a screenshot in a deeper frame, with the name and a status ('Deployed', 'On Development') at the left and two small square icon buttons at the right.",
+   "how": "Add a status word under each project name and two icon buttons.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "frame",
+   "name": "Contact form with flat fields",
+   "what": "The Contact page has a left text column and a right form with flat dark fields (Name, Email, Message) and a dim Submit bar, split by a thin line from the footer.",
+   "how": "Use flat dark fields in a right column opposite the intro text.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Music card in the footer",
+   "what": "The footer has icon links, 'Built with', 'Styled with' and 'Deployed on' lines and a small music player card showing a track list.",
+   "how": "Add a small now playing card to the footer as a personal touch.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

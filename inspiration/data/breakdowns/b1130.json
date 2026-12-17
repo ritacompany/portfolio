@@ -1,0 +1,61 @@
+{
+ "summary": "A design system case study with a sticky section list on the left, numbered blue section labels, outcome cards and a floating dark pill that opens screens.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Section list that tracks your place",
+   "what": "A vertical list (Overview, Problem, Research, Psychology, Process, Solution, Outcomes, Learnings) sits fixed at the left, about 145px in, with a thin vertical rule. The active item turns blue with a blue bar on the rule while the others stay grey. A blue progress line runs across the very top of the screen and grows as you read.",
+   "how": "Add a sticky contents list to your long case study, with the current section in your accent colour and a progress line on top.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "nav",
+   "name": "Header over a full-bleed photo",
+   "what": "The fixed 72px header has a small 'RM' badge and a bold name at the left, five links in the middle (Work, Field Notes and Lab have small chevrons) and a glass 'Connect' pill at the right. The hover test read the name link dimming to 75% opacity.",
+   "how": "Keep your header transparent over the hero photo and dim the name link slightly on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Glass Connect pill",
+   "what": "'Connect' is a pill with 9px by 22px padding, 14px medium white text, a 15% white fill and a 40% white border over the photo. On hover the fill goes to 25% and the border to 60% over 0.2s. The round LinkedIn and Email buttons use the same glass style.",
+   "how": "Use a translucent pill for your contact button so it works over any hero image, brightening a little on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "layout",
+   "name": "Four fact cells under the hero",
+   "what": "A white strip right under the hero photo has four equal cells split by thin lines: Role, Company, Duration, Year, each a tiny caps label above a 16px value. The title block above it sits at the bottom left of the photo with a small caps kicker, a 65px light title and a one line summary.",
+   "how": "Put role, company, duration and year in four cells directly under your case study hero.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Outcome cards with big blue numbers",
+   "what": "Four white rounded cards in a two by two grid show a big blue number (40%, 200+, 60%, 10+) with a one line grey caption. They sit inside the text column on a pale blue page with faint vertical grid lines behind.",
+   "how": "Show your case study results as four white cards with a large accent number and one line each.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Numbered section labels with light headings",
+   "what": "Each section opens with a small blue caps label ('02 PROBLEM', letter spaced), then a 35px light heading, then 16px grey body with generous line height. Problems are listed as numbered rows with a small blue circle and bold title, with hairlines between.",
+   "how": "Number your case study sections with a small accent label, then a light heading, so the reader can place themselves.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "button",
+   "name": "Floating Design Screens pill",
+   "what": "A dark rounded pill fixed at the bottom right shows a small round thumbnail, the label 'Design Screens' and a small count badge (5). It stays on screen through every scroll position, and its thumbnail changes between screens.",
+   "how": "Keep a floating pill for 'See the screens' on your case study, with a count badge.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  }
+ ]
+}

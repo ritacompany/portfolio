@@ -1,0 +1,53 @@
+{
+ "summary": "A terminal-style dashboard layout: everything sits in dark rounded panels with green corner brackets, mono caps text and one bright green accent.",
+ "elements": [
+  {
+   "type": "layout",
+   "name": "Bento panels with small caps labels",
+   "what": "The page is one screen of dark panels in a grid: About us, Stats and Testimonials across the top, Projects and a Showreel below. Each panel has a small grey caps label above it and about 8px between panels. On phone the same panels stack in one column, with the showreel before the project list.",
+   "how": "Build your About or home page as one screen of labelled panels: bio, a few numbers, a quote, work list.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Green corner brackets on the main panels",
+   "what": "The About and Projects panels carry small bright green L-shaped brackets at the four corners, like a camera focus frame, over a dark grey fill with 4 to 10px rounded corners. Other panels have no brackets.",
+   "how": "Mark the one panel you want read first with corner brackets and leave the rest plain.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Header as a single dark bar with a ticker",
+   "what": "The top bar is one rounded dark panel with the wordmark at the left, a slow blurred ticker of service names split by double slashes in the middle, a light/dark sun icon and a green outlined 'CONTACT US' button with a phone icon at the right. The ticker text fades at both ends. The nav hover test caught no style change; the capture shows a green dot over a letter of the wordmark, probably the cursor, so the live hover needs a look in the browser.",
+   "how": "Put your name, a line of services scrolling and one contact button into a single bar.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Green outlined button with an icon",
+   "what": "'CONTACT US' is a mono caps label with a thin green outline, a rounded corner of about 10px and a small phone icon at the right of the text. It sits as the only bright element in the header.",
+   "how": "Use one outlined accent button with a small icon for 'Contact', and leave every other link plain.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Project list with dots and a type tag",
+   "what": "Each project is a row in a list: a green dot, the project name in bold caps at the left and its category (ECOMMERCE, FINANCE, SAAS) in lighter mono caps at the right, with a hairline between rows. About 68px per row.",
+   "how": "Make your work index a plain list: project name left, kind of work right, a hairline between.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Mono caps for text, bold sans for names",
+   "what": "Body text, stats and testimonials are set in Kode Mono, caps, around 16px with open spacing. Project names switch to a bold sans (Instrument Sans) so they stand out in the mono list. Numbers such as 44+ and 100+ are in green.",
+   "how": "Set all paragraphs in one mono face and use a bold sans only for names, with accent colour on the numbers.",
+   "seen": "first screen",
+   "shot": "top"
+  }
+ ]
+}

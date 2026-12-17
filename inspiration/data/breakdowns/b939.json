@@ -1,0 +1,61 @@
+{
+ "summary": "A black developer page with a live cursor label inside the headline, light logos and a button that glows grey on hover.",
+ "elements": [
+  {
+   "type": "textmotion",
+   "name": "Live cursor tag inside the headline",
+   "what": "In the hero headline a blue text cursor and a small 'Chris' tag sit between 'collaborative' and 'apps', like two people editing the same line. A blurred blue pointer also drifts in the dark image below. The page loads Three.js and Spline, so this is probably animated, but the stills only show it frozen.",
+   "how": "Show a collaboration cursor with a name tag inside your own headline to say 'people working together'.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "White button that goes silver on hover",
+   "what": "Get started is a white rectangle with 6px corners and black 14px text. On hover it turns a pale silver with a soft glow at the centre, and the inner label shifts position slightly in the facts.",
+   "how": "Use a white button on black and dim it to silver on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "nav",
+   "name": "Text links that dim on hover",
+   "what": "The fixed bar has Product, Use cases, Solutions, Resources, Docs and Pricing in white, with Sign in as text and a white Get started button. On hover the nearby links drop to grey.",
+   "how": "Dim the other links when one is hovered instead of marking the hovered one.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Centred headline with a grey second line",
+   "what": "'Unlock the secret sauce behind world-class products.' is in white and 'In just a few lines of code.' is in grey, set at 52px with weight 500 and -1px tracking, centred.",
+   "how": "Finish a headline with a grey second sentence.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Row of use case cards",
+   "what": "A row of cards sits at the bottom edge (AI companion, Annotations, Inbox, AI agents), each with a title, a grey 'like Notion' line and a small product icon, in alternating light and dark fills.",
+   "how": "Name each use case with a familiar product in grey underneath.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "frame",
+   "name": "Two cell panel with hairline",
+   "what": "A bordered panel with two cells (Persistent shared data and Global edge network) sits under a short left aligned text block, with thin grey lines and a dotted globe.",
+   "how": "Split a feature into two bordered cells with a small illustration each.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Dense link columns",
+   "what": "The footer is a set of small grey link lists with white bold headings (Platform, Solutions, Technologies, Company) and compliance badges at the top right.",
+   "how": "Group a long link list with white headings and grey links.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

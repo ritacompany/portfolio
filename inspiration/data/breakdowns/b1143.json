@@ -1,0 +1,53 @@
+{
+ "summary": "A pale grey gallery of experiments with an uppercase wide grotesk headline, a grid and list switch and a canvas-drawn grain background.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Black logo tag with a grid and list switch",
+   "what": "A black rectangle logo ('LUSION : LABS', with the second word in a pixel face) sits at the top left. Centred uppercase links read ABOUT, CONTACT and LUSION with a diagonal arrow, then a small pill switch with GRID and LIST (GRID active in black), and a 'W' with a small ring at the far right. The header is fixed over a transparent background.",
+   "how": "Offer a grid and list switch in the header for how your work is shown.",
+   "seen": "first screen",
+   "shot": "end"
+  },
+  {
+   "type": "hover",
+   "name": "About link greys out and gets an underline",
+   "what": "On hover the ABOUT link fades to a mid grey (the page code records opacity going from 1 to 0.9) and a black line appears under it. The underline is visible in the hover capture but not in the style diff, so the live hover needs a look.",
+   "how": "Fade the link slightly and draw a thin underline under it.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Uppercase grotesk headline with a small mono label",
+   "what": "The h1 is Aeonik at about 74px, uppercase, with tight tracking (-1.5px), left aligned in three lines ('PLAY GROUND R&D COLLECTION EXPERIMENTS'). A tiny mono label 'LABS AREA' sits above it. A short sentence to the right of it lines up with the last line of the title.",
+   "how": "Set the headline in big uppercase, with a tiny mono label above and a short sentence offset to the right.",
+   "seen": "first screen",
+   "shot": "end"
+  },
+  {
+   "type": "background",
+   "name": "Soft grain field behind everything",
+   "what": "The background is a very pale grey with blurred darker specks, like paper grain or dust. It stays behind the header and the first card. The page loads Three.js or WebGL, so it is probably a canvas. The first capture shows the whole headline faded to light grey, which probably means a fade in on load.",
+   "how": "Put a faint moving grain behind the page and fade the headline in on load.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Experiment card with a code and year label",
+   "what": "The first experiment is a wide card with rounded corners, dark and black and white, labelled 'EXP 001 2023' in mono at its top left, with a black round dot at its top right. It starts at the bottom of the first screen under the headline. It is cut off by the capture, so the full card needs a look in the browser.",
+   "how": "Label each experiment with a mono code and year, with a round marker at the corner.",
+   "seen": "first screen",
+   "shot": "end"
+  },
+  {
+   "type": "transition",
+   "name": "Loader counter on the phone",
+   "what": "On a phone the capture caught only a large black counter reading '0' and '50' on a white page, so the phone layout was still loading. There was no usable phone view, so the mobile layout needs a look in the browser.",
+   "how": "Show a big number counter while the page loads.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}
