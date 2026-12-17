@@ -143,3 +143,9 @@ I don't know what you're talking about. We were building it, so I'm looking at t
 ## 2026-12-17T17:19Z session 29b6ff23-dc6
 Did have a design system. It just wasn't like we had to do, like we had like the base of the sound system, but we built it in a pace that didn't allow for certain details like tokens, et cetera, to be to be made, which is just one element. Create a system with the AI so that we could get things done and like the world's moving fast. Like we have to keep up with the world. Like I don't understand, like, and I'm not saying like, don't say it in that way. Like, it's not all about that. Like, that's like so like BS and fluff to a certain extent, but it's like the whole point is We live in an environment where we need it to happen. So, of course, but like, we didn't have that because we didn't have time for it. We also were building in small teams where it wasn't as necessary. It wasn't necessary, but it really became necessary when the speed of productivity relied on that stuff because you need to have that set up properly in a system, right? And I'm just giving you one element of this bigger picture here, but I'm trying to get your mind oriented in the right way
 
+## 2026-12-17T17:20Z session 29b6ff23-dc6
+Clone the repository ritacompany/mondaihistory into this session.
+
+## 2026-12-17T17:20Z session 29b6ff23-dc6
+Clone the repository ritacompany/mondai into this session.
+
