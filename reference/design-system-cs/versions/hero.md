@@ -184,3 +184,25 @@ Right, paragraph two (neutral 525): A product like Mondai is expected to have a 
 Humanizer, independent review (separate Sonnet agent, 17 Dec): flagged rule of three verb chains, tailing negations and the "Then the tools changed" turn line; all fixed above. Its suggestion to put A's first line in present tense was not taken: his note asks for the story in past tense. "Is expected to have" kept: it is his framing (2 Dec notes, "this is the expectation").
 
 Reader check, round 4 (`../reader-check/hero-r4/`, replies inline): first pass flagged "room to do the work" as vague (A, C) and "AI scalable" used before it was explained (B); fixed. Second pass, all three runs: "Mondai" not linked to the product line above it, and "AI scalable" named before its meaning (A, C). Fixed by opening the right column with "Mondai is that guide" and naming AI scalable after it is explained. One run's flag on the product line itself (nothing sets it up) is overruled: it is his fixed opening. The final text is not rechecked.
+
+## The why, from the record (17 Dec, before round 5)
+
+His 17 Dec messages, read against mondaihistory and the Mondai repo once they were attached:
+
+- He had a design system and built it himself. It was made at the pace of a small team shipping features, so parts a
+  bigger setup needs, tokens among them, were left: "I think I feel a little overwelmed on the semantic token things
+  because I could see it getting out of hand real quick lol" (mondaihistory 2026-04-25 organizing filter and sort
+  options, message 0016).
+- The way work got done changed: AI could build designs inside Figma, so speed came to depend on it. "hypothetically
+  the majority of the onboarding screens can literally be thrown into claude, claude can create those designs inside
+  figma and then the designer just has to do touch ups/proper implementation of the design system" (2026-07-28
+  streamlining team work tracking, message 0054).
+- What AI built didn't look like Mondai, because the system wasn't set up for it to read: "I would still have to do a
+  lot of like editing myself to make it look like Monday in Figma because you, you know, you weren't really connected
+  to that in any efficient way" and "it will be even more necessary once I get the design system stuff set up"
+  (2026-09-24 AI design assistance struggles, message 0061). On 20 Sep an agent's screens passed every check while
+  using buttons the system never had ("it's clearly not using design system actually, even though it's kind of
+  pretending it is", mondai/design-system-ai/STORY.md).
+- So the hero's why: the system worked for how we built before; once our pace depended on AI building Mondai's screens,
+  what had been skipped became necessary, because AI can only work from what is set up in the system. The world moving
+  fast is the setting, not the pitch.
