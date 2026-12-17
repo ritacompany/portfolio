@@ -1,0 +1,130 @@
+/* Rebus, the home page section under the hero (Desktop 1 MVP file 5RO0m4bYYrTvbiaOgaU3tI, page CS, Rebus 6694:7473,
+   1440 by 800). Round 1 of layout (17 Dec): three directions on one stylesheet, picked by a modifier on the section.
+     A, .rb-va: one running sentence in big type with pictures set between the words (his ilovecreatives and
+        "Holding tools" references).
+     B, .rb-vb: his own tag frame scaled up, the words as outlined pills with picture pills mixed in.
+     C, .rb-vc: rebus sums, a word plus a picture, with the answer in small capitals beside each line (his
+        "-B+ &-D" poster reference).
+   Lives in site/dev until he picks; the pick moves to the shipped stylesheet with only its own rules.
+   The pictures are his to make; until then each is a placeholder (.rb-ph) the size and shape the picture will take.
+   --k is one frame pixel, 1 px at 1440, growing to 1920 where it stops, as in home-mvp.css and work-grid.css.
+   Colours and type come from tokens.css. Layout only: no motion yet. */
+
+.rb {
+  --k: calc(min(100vw, 1920px) / 1440);
+  --rb-ink: var(--neutral-050);
+  --rb-quiet: var(--neutral-525);
+  --rb-line: var(--neutral-100);
+  --rb-ph: var(--neutral-650);
+  --rb-ph-line: var(--neutral-575);
+  position: relative;
+  display: flex; align-items: center;
+  min-height: calc(800 * var(--k));
+  padding-inline: var(--grid-margin);
+  background: var(--neutral-900);
+  color: var(--rb-ink);
+}
+.rb > * { width: 100%; }
+
+/* Picture placeholder: a dark tile with a thin X, the usual sign for an image still to come. Its size is set by each
+   direction; --w is its width in multiples of its height. */
+.rb-ph {
+  display: inline-block; flex: none;
+  background:
+    linear-gradient(to top right, transparent calc(50% - 0.6px), var(--rb-ph-line) 50%, transparent calc(50% + 0.6px)),
+    linear-gradient(to bottom right, transparent calc(50% - 0.6px), var(--rb-ph-line) 50%, transparent calc(50% + 0.6px)),
+    var(--rb-ph);
+  box-shadow: inset 0 0 0 1px var(--rb-ph-line);
+}
+
+/* A: the sentence. Heading/64 tracking at 64 frame pixels, 140 above and below. */
+.rb-va { padding-block: calc(140 * var(--k)); }
+.rb-va .rb__text {
+  font-weight: 500; font-size: calc(64 * var(--k)); line-height: 1.09; letter-spacing: var(--heading-64-track);
+  text-wrap: pretty;
+}
+.rb-va .rb-ph {
+  width: calc(var(--w, 1.4) * 0.78em); height: 0.78em;
+  margin-inline: 0.04em; border-radius: 0.14em;
+  vertical-align: -0.06em;
+}
+
+/* Words that keep their picture (or their hyphen) on the same line. */
+.rb-nw { white-space: nowrap; }
+
+/* B: the pill field. Three sizes so the field has a rhythm; picture pills share the pill height. */
+.rb-vb { padding-block: calc(120 * var(--k)); justify-content: center; }
+.rb-vb .rb__pills {
+  --pill-l: calc(56 * var(--k)); --pill-m: calc(30 * var(--k)); --pill-s: calc(21 * var(--k));
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: center;
+  gap: calc(12 * var(--k)); max-width: calc(1180 * var(--k));
+  padding: 0; list-style: none;
+}
+.rb-pill {
+  --pill: var(--pill-m);
+  display: inline-flex; align-items: center; min-height: 2em; max-width: 100%;
+  padding: 0.42em 0.9em 0.38em;
+  border: max(1.5px, calc(2 * var(--k))) solid var(--rb-line); border-radius: 999px;
+  font-weight: 500; font-size: var(--pill); line-height: 1.08; letter-spacing: 0.06em; text-transform: uppercase;
+  text-align: center; text-wrap: balance;
+}
+.rb-pill-l { --pill: var(--pill-l); letter-spacing: 0.02em; }
+.rb-pill-s { --pill: var(--pill-s); }
+.rb-pill-img { padding: 0; border: 0; }
+.rb-pill-img .rb-ph { width: calc(var(--w, 1.6) * 2em); height: 2em; border-radius: 999px; }
+
+/* C: the sums. One centred column, each line a word and a picture, the answer in small capitals beside it, on
+   alternate sides like the poster. */
+.rb-vc { padding-block: calc(110 * var(--k)); }
+.rb-vc .rb__sums { display: grid; gap: calc(12 * var(--k)); padding: 0; list-style: none; }
+.rb-sum {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center;
+  column-gap: calc(32 * var(--k));
+}
+.rb-sum__line {
+  grid-row: 1; grid-column: 2;
+  display: flex; align-items: center; gap: 0.16em;
+  font-weight: 500; font-size: calc(80 * var(--k)); line-height: 1; letter-spacing: -0.04em; text-transform: uppercase;
+  white-space: nowrap;
+}
+.rb-sum__op { color: var(--rb-quiet); }
+.rb-sum__line .rb-ph { width: calc(var(--w, 1.3) * 0.8em); height: 0.8em; border-radius: 0.1em; }
+.rb-sum__is {
+  grid-row: 1; grid-column: 3; justify-self: start; max-width: calc(170 * var(--k));
+  font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase; color: var(--neutral-400);
+}
+.rb-sum:nth-child(even) .rb-sum__is { grid-column: 1; justify-self: end; text-align: right; }
+
+/* Tablet, 768 to 1199: fixed sizes so the type stays big as the window narrows. */
+@media (max-width: 1199.98px) {
+  .rb { min-height: 0; }
+  .rb-va { padding-block: 96px; }
+  .rb-va .rb__text { font-size: 48px; }
+  .rb-vb { padding-block: 88px; }
+  .rb-vb .rb__pills { --pill-l: 44px; --pill-m: 24px; --pill-s: 17px; gap: 10px; max-width: none; }
+  .rb-vc { padding-block: 88px; }
+  .rb-vc .rb__sums { gap: 10px; }
+  .rb-sum { column-gap: 20px; }
+  .rb-sum__line { font-size: 56px; }
+  .rb-sum__is { max-width: 130px; font-size: 11px; }
+}
+
+/* Phone, under 768: the sentence and the pills keep their order; the sums stack their answer under each line. */
+@media (max-width: 767.98px) {
+  .rb-va { padding-block: 72px; }
+  .rb-va .rb__text { font-size: 32px; line-height: 1.12; }
+  .rb-vb { padding-block: 72px; }
+  .rb-vb .rb__pills { --pill-l: 28px; --pill-m: 16px; --pill-s: 13px; gap: 8px; }
+  .rb-vc { padding-block: 72px; }
+  .rb-vc .rb__sums { gap: 22px; }
+  .rb-sum { grid-template-columns: minmax(0, 1fr); justify-items: center; row-gap: 8px; }
+  .rb-sum__line { grid-column: 1; font-size: 34px; }
+  .rb-sum__is, .rb-sum:nth-child(even) .rb-sum__is {
+    grid-column: 1; grid-row: 2; justify-self: center; text-align: center; max-width: none;
+  }
+}
+
+/* Placeholder widths, in tenths of the placeholder height (data-w="15" is one and a half times as wide as tall). */
+.rb-ph[data-w="10"] { --w: 1; } .rb-ph[data-w="11"] { --w: 1.1; } .rb-ph[data-w="12"] { --w: 1.2; }
+.rb-ph[data-w="13"] { --w: 1.3; } .rb-ph[data-w="14"] { --w: 1.4; } .rb-ph[data-w="15"] { --w: 1.5; }
+.rb-ph[data-w="16"] { --w: 1.6; } .rb-ph[data-w="18"] { --w: 1.8; }

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Rebus layouts</title>
+<meta name="claude:search" content="Three layout directions for the rebus section under the hero on Chadwick's portfolio home page, shown in place between the real hero and work section at phone, tablet and desktop width, with a reason list, notes and a pick sent back to the chat.">
+<link rel="stylesheet" href="tool.css">
+<style>
+.top .seg button { min-width: 0; }
+.stage { overflow: auto; }
+.stage .wrap { max-width: none; padding: 16px; }
+.view { margin-inline: auto; overflow: hidden; border-radius: 14px; box-shadow: 0 0 0 1px var(--line); }
+.view iframe { display: block; border: 0; transform-origin: 0 0; background: #040405; }
+.why { display: grid; gap: 10px; padding: 0; margin: 0 0 18px; list-style: none; }
+.why li { position: relative; padding-left: 14px; color: var(--text); line-height: 1.45; }
+.why li::before { content: ""; position: absolute; left: 0; top: .62em; width: 5px; height: 5px; border-radius: 50%; background: var(--muted); }
+.opt-title { font-size: 20px; line-height: 1.2; font-weight: 500; letter-spacing: -.02em; margin: 2px 0 12px; }
+.pane h3 { font-size: 13px; font-weight: 500; color: var(--muted); margin: 18px 0 8px; }
+.pane textarea { width: 100%; }
+</style>
+</head>
+<body>
+<div class="app">
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Layout direction" id="optSeg">
+        <button type="button" data-o="a" aria-pressed="true">A Sentence</button>
+        <button type="button" data-o="b" aria-pressed="false">B Pills</button>
+        <button type="button" data-o="c" aria-pressed="false">C Sums</button>
+      </div>
+      <div class="seg" role="group" aria-label="Width" id="wSeg">
+        <button type="button" data-w="390" aria-pressed="false">Phone</button>
+        <button type="button" data-w="768" aria-pressed="false">Tablet</button>
+        <button type="button" data-w="1440" aria-pressed="true">Desktop</button>
+      </div>
+      <span class="what" id="what"></span>
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="solid" type="button" id="sendBtn">Send back</button>
+    </div>
+    <div class="stage" data-scroll-ok><div class="wrap"><div class="view" id="view"><iframe id="frame" title="Home page with the rebus in place" src="frame.html?v=a"></iframe></div></div></div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="About this direction">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
+      <button role="tab" id="tabWhy" aria-controls="paneWhy" aria-selected="true">Why</button>
+      <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Your pick</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="paneWhy" role="tabpanel" aria-labelledby="tabWhy">
+      <p class="opt-title" id="optTitle"></p>
+      <ul class="why" id="why"></ul>
+      <p class="hint">Grey tiles with an X are placeholders for your pictures, at the size and shape each picture would take.</p>
+    </div>
+    <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
+      <h3>Your pick</h3>
+      <div class="seg" role="group" aria-label="Your pick" id="pickSeg">
+        <button type="button" data-p="A" aria-pressed="false">A</button>
+        <button type="button" data-p="B" aria-pressed="false">B</button>
+        <button type="button" data-p="C" aria-pressed="false">C</button>
+        <button type="button" data-p="Mix" aria-pressed="false">Mix</button>
+      </div>
+      <h3><label for="notes">Notes on <span id="notesFor">A</span></label></h3>
+      <textarea id="notes" rows="9" placeholder="What to keep, what to change, in your words"></textarea>
+    </div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<script src="tool.js"></script>
+<script>
+const OPTS = {
+  a: { name: 'A, one running sentence', why: [
+    'Reads as one thought about you, the way the ilovecreatives and "Holding tools" pins do: big type with a picture right after the word it shows.',
+    'Every tag from your frame is in it, joined into sentences. The joining words (with, and, big on, also) are mine; the tags are yours.',
+    'Tradeoff: the longest read of the three, about 20 lines on a phone.',
+    'Motion later: pictures could pop in after their words as it scrolls into view.'] },
+  b: { name: 'B, your tag frame as pills', why: [
+    'Your own frame, scaled up, with picture pills mixed between the words so it reads as a rebus and not a skills list.',
+    'Three sizes give it rhythm. The four biggest (systems thinker, cat dad, verbal processor, occasional idiot) are my pick for the lines that sound most like you.',
+    'Tradeoff: outlined pills can read as filter chips. Taller than the 800 frame at desktop (about 940).',
+    'Motion later: pills could drop in and settle, or a picture could swap in on hover.'] },
+  c: { name: 'C, rebus sums', why: [
+    'The most literal rebus, from the "-B+ &-D" poster: a word plus a picture adds up to the tag, with the answer in small capitals beside it.',
+    'Six lines, so it is the quickest read and the one people would try to solve. It only fits tags that split into a word and a picture, so the rest of your list drops out.',
+    'Picture ideas behind each sum (mine, swap freely): The Thinker statue, a food processor, a cat, a sewing needle, a camera lens, a dunce cap.',
+    'Motion later: the answer could appear only after its picture lands.'] }
+};
+// Tool.store keeps every pick and note in localStorage under this key, so leaving loses nothing.
+const st = Tool.store('rebus-layouts-v1', { o: 'a', w: 1440, pick: '', notes: { a: '', b: '', c: '' } });
+const frame = document.getElementById('frame'), view = document.getElementById('view'), stage = document.querySelector('.stage');
+
+// The frame gets a real screen height for each width (the hero is sized to the screen), and scrolls inside like
+// the page would; on load it opens with the rebus in view.
+const SCREEN = { 390: 844, 768: 1024, 1440: 900 };
+function fit() {
+  const w = st.get().w, h = SCREEN[w], avail = stage.clientWidth - 32;
+  const s = Math.min(1, avail / w);
+  frame.style.width = w + 'px'; frame.style.height = h + 'px'; frame.style.transform = `scale(${s})`;
+  view.style.width = Math.round(w * s) + 'px'; view.style.height = Math.round(h * s) + 'px';
+}
+function toRebus() {
+  try {
+    const d = frame.contentDocument, sec = [...d.querySelectorAll('.rb')].find((x) => d.defaultView.getComputedStyle(x).display !== 'none');
+    if (sec) d.defaultView.scrollTo(0, sec.getBoundingClientRect().top + d.defaultView.scrollY - 80);
+  } catch (e) {}
+}
+function draw() {
+  const s = st.get(), o = OPTS[s.o];
+  document.querySelectorAll('[data-o]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.o === s.o)));
+  document.querySelectorAll('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.w === s.w)));
+  document.querySelectorAll('[data-p]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.p === s.pick)));
+  document.getElementById('optTitle').textContent = o.name;
+  const ul = document.getElementById('why'); ul.textContent = '';
+  for (const line of o.why) { const li = document.createElement('li'); li.textContent = line; ul.appendChild(li); }
+  document.getElementById('notesFor').textContent = s.o.toUpperCase();
+  document.getElementById('notes').value = s.notes[s.o] || '';
+  document.getElementById('what').textContent = (s.w === 390 ? 'Phone, 390' : s.w === 768 ? 'Tablet, 768' : 'Desktop, 1440') + (s.pick ? ', your pick ' + s.pick : '');
+  const want = 'frame.html?v=' + s.o;
+  if (!frame.src.endsWith(want)) frame.src = want; else fit();
+}
+document.querySelectorAll('[data-o]').forEach((b) => (b.onclick = () => { st.set({ o: b.dataset.o }); draw(); }));
+document.querySelectorAll('[data-w]').forEach((b) => (b.onclick = () => { st.set({ w: +b.dataset.w }); draw(); setTimeout(() => { fit(); toRebus(); }, 120); }));
+document.querySelectorAll('[data-p]').forEach((b) => (b.onclick = () => { st.set({ pick: st.get().pick === b.dataset.p ? '' : b.dataset.p }); draw(); }));
+document.getElementById('notes').addEventListener('input', (e) => { const s = st.get(); st.set({ notes: { ...s.notes, [s.o]: e.target.value } }); });
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('textarea, input')) return;
+  const keys = ['a', 'b', 'c'], i = keys.indexOf(st.get().o);
+  if (e.key === 'ArrowRight') { st.set({ o: keys[(i + 1) % 3] }); draw(); }
+  if (e.key === 'ArrowLeft') { st.set({ o: keys[(i + 2) % 3] }); draw(); }
+});
+document.getElementById('sendBtn').onclick = () => {
+  const s = st.get(), lines = ['Rebus layouts, round 1', 'Pick: ' + (s.pick || 'none yet')];
+  for (const k of ['a', 'b', 'c']) if (s.notes[k]) lines.push(k.toUpperCase() + ' notes: ' + s.notes[k]);
+  Tool.send('Send back to the chat', lines.join('\n'));
+};
+frame.addEventListener('load', () => { fit(); setTimeout(() => { fit(); toRebus(); }, 200); });
+addEventListener('resize', fit);
+new ResizeObserver(fit).observe(stage);
+Tool.shell(st); Tool.tabs(st); draw();
+</script>
+</body>
+</html>
