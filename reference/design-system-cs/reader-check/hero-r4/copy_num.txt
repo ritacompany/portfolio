@@ -1,0 +1,35 @@
+VERSION V1: Hero A
+  (label) Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+V1.S1 Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+V1.S2 Around Mondai, the way products get designed was changing.
+V1.S3 AI had just become able to build screens inside a design file, and most public design systems could already be read by AI tools.
+V1.S4 Mondai hadn't launched yet, and we were building it a feature at a time in short sprints.
+V1.S5 A product like it is expected to have a design system of its own.
+V1.S6 We finally had time between features to build one that could keep up with AI.
+V1.S7 I designed and built Mondai's design system and made it AI scalable.
+V1.S8 People and AI can read it and build Mondai's screens from it, and the quality doesn't depend on who or what drew a screen.
+V1.S9 It's still being built.
+
+VERSION V2: Hero B
+  (label) Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+V2.S1 Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+V2.S2 We were building Mondai one feature at a time in short sprints, ahead of launch.
+V2.S3 A product like it is expected to have a design system of its own.
+V2.S4 Then AI became able to build screens inside a design file, and most public design systems could already be read by AI tools.
+V2.S5 To keep up, Mondai needed a system that both AI and people could build from.
+V2.S6 I designed and built it.
+V2.S7 Then I made each part say what it's for, so Mondai's design can grow as AI improves, whoever builds the screen.
+V2.S8 That's what I mean by AI scalable.
+V2.S9 It's still being built.
+
+VERSION V3: Hero C
+  (label) Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+V3.S1 Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+V3.S2 Mondai is a startup that hasn't launched.
+V3.S3 We built it a feature at a time in short sprints.
+V3.S4 Then AI became able to build screens inside a design file, and most public design systems could already be read by AI tools.
+V3.S5 A product like Mondai is expected to have a design system of its own, and this one had to be something AI could build from too.
+V3.S6 We finally had time between features to do it, so I did.
+V3.S7 I designed and built Mondai's design system and made it AI scalable.
+V3.S8 People and AI can both build from it, and their screens still look like Mondai.
+V3.S9 It's still being built.

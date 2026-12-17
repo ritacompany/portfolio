@@ -22,3 +22,14 @@ Scope: the hero block run through the case-study-canvas skill: points, versions 
   CHECK: node -e "const t=require('fs').readFileSync('.claude/skills/case-study-canvas/SKILL.md','utf8');if(/Notes on the canvas/.test(t)&&/background work/.test(t))console.log('SKILL-OK');else process.exit(1)"
   EXPECT: SKILL-OK
   EVIDENCE: SKILL-OK, 14 Dec
+
+## Round 4 (17 Dec, his notes on round 3)
+
+- [ ] G7: Every round 4 version opens story first (where Mondai was, the world around it, why a scalable system was needed), has no starting kit list, keeps the framework product line and mark, and is in past tense for the story.
+  CHECK: node reference/design-system-cs/versions/check-hero.mjs r4
+  EXPECT: HERO-R4-PASS
+  EVIDENCE: pending
+- [ ] G8: An independent humanizer review (separate Sonnet agent, its own context) finds no AI pattern left in any version, the "X but Y" contrast chain included.
+  EVIDENCE: pending
+- [ ] G9: Reader check, three Sonnet runs, every version PASS, or every flag fixed.
+  EVIDENCE: pending

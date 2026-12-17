@@ -13,3 +13,17 @@ if (which === 'reader' || which === 'all') {
 }
 if (bad.length) { console.log(bad.join('\n')); process.exit(1); }
 console.log('HERO-PASS');
+if (process.argv[2] === 'r4') {
+  const r = t.slice(t.indexOf('\n## Round 4 ('));
+  const errs = [];
+  for (const v of 'ABC') {
+    const s = (r.split(`### Round 4 · Hero · ${v}`)[1] || '').split('###')[0];
+    if (!s) { errs.push(`r4 ${v} missing`); continue; }
+    if (/button, a colour palette|four brand images|two typefaces/.test(s)) errs.push(`r4 ${v} still lists the starting kit`);
+    if (!s.includes('Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.')) errs.push(`r4 ${v} lost the product line`);
+    if ((s.match(/\bbut\b/g) || []).length > 1) errs.push(`r4 ${v} has a but chain`);
+    if (/\bcan now\b/.test(s)) errs.push(`r4 ${v} uses present tense for the story (can now)`);
+  }
+  if (errs.length) { console.log(errs.join('\n')); process.exit(1); }
+  console.log('HERO-R4-PASS'); process.exit(0);
+}

@@ -26,3 +26,6 @@ Changes he made block by block:
 - 15 Dec, hero: no image in the hero ("there's no visuals in these introduction parts"). The section 1 image line
   (the starting kit beside Mondai's look today) moves to the block below the hero. The left line says what the
   product is; the right paragraphs are about it.
+- 17 Dec, hero: the starting kit (button, palette, four brand images, two typefaces) is not in the hero; it is its own
+  section, "what we started with, where we are now". The hero is story first: where Mondai was, the world around it
+  and why a scalable system was needed to keep up.
