@@ -52,7 +52,7 @@
    "x": -4560,
    "y": -640,
    "kind": "title1",
-   "text": "Hero, round 3",
+   "text": "Hero, round 4",
    "maxW": 6000
   },
   "label-C": {
@@ -61,7 +61,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 The reader that can't ask\nOpens on what AI can't do, then where Mondai stands.\nLook at: the right column."
+   "text": "C \u00b7 The turn\nWhere Mondai stood, then AI changed, then I built it. Kept closest to the C you liked."
   },
   "label-B": {
    "x": -3040,
@@ -69,7 +69,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Answer first\nWhat I made and why leads. Mondai's situation comes second.\nLook at: the right column."
+   "text": "B \u00b7 Mondai first\nHow we were building it, then what changed, then what it needed to keep up."
   },
   "label-A": {
    "x": -1520,
@@ -77,7 +77,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Haven order\nMondai's situation first, then what I made.\nLook at: the right column."
+   "text": "A \u00b7 The world first\nWhat was changing around Mondai, then where Mondai stood, then the system."
   },
   "s-master": {
    "x": 0,
@@ -85,7 +85,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\n1. Left line is the product, word for word from the framework page, under the Mondai mark.\n2. No images in the hero.\nMy pick: A, it opens the way Haven does."
+   "text": "From your notes\n1. Story first: where Mondai was, the world around it, why it needed a system that keeps up.\n2. Past tense for the story.\n3. The starting kit is out. It becomes its own section next.\n4. Plainer writing, no but chains.\nMy pick: C, the most human, now without the kit."
   },
   "question": {
    "x": 720,

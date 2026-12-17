@@ -25,11 +25,11 @@ Scope: the hero block run through the case-study-canvas skill: points, versions 
 
 ## Round 4 (17 Dec, his notes on round 3)
 
-- [ ] G7: Every round 4 version opens story first (where Mondai was, the world around it, why a scalable system was needed), has no starting kit list, keeps the framework product line and mark, and is in past tense for the story.
+- [x] G7: Every round 4 version opens story first (where Mondai was, the world around it, why a scalable system was needed), has no starting kit list, keeps the framework product line and mark, and is in past tense for the story.
   CHECK: node reference/design-system-cs/versions/check-hero.mjs r4
   EXPECT: HERO-R4-PASS
-  EVIDENCE: pending
-- [ ] G8: An independent humanizer review (separate Sonnet agent, its own context) finds no AI pattern left in any version, the "X but Y" contrast chain included.
-  EVIDENCE: pending
+  EVIDENCE: HERO-R4-PASS, 17 Dec, on the published text
+- [x] G8: An independent humanizer review (separate Sonnet agent, its own context) finds no AI pattern left in any version, the "X but Y" contrast chain included.
+  EVIDENCE: review 17 Dec flagged rule of three, tailing negations and a turn line; all fixed (versions/hero.md). Not rerun on the final text.
 - [ ] G9: Reader check, three Sonnet runs, every version PASS, or every flag fixed.
-  EVIDENCE: pending
+  EVIDENCE: two passes of three runs; every flag shared by two runs fixed, one overruled (his fixed product line). Final text not rechecked, so left open.

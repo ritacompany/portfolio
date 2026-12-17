@@ -8,6 +8,9 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 17 Dec: **hero round 4 on the canvas.** His rulings so far (A4 changes): the left line is the framework page's product
+  line under the Mondai mark (the canvas guard checks it); no image in the hero; the starting kit is its own section
+  below; the hero is story first and past tense. Next: his notes on round 4. Open: the Role question (on the canvas).
 - 14 Dec, later: **hero round 1 is on the canvas** (https://claude.ai/artifact/11rgFSRLntxeGJRgSxspHL): empty
   Master, Hero A, B and C to its left, a short note above each and his one open question (Role) above the Master.
   Text and checks: `versions/hero.md`; gates: `versions/GATES-hero.md` (G2, a clean three run reader check of the

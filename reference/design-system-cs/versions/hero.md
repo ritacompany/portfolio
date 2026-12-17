@@ -155,9 +155,9 @@ Covers: A, B, C, D, E (B as authorship only).
 
 Statement: Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
 
-Right, paragraph one: Around Mondai, the way products get designed was changing. AI had just become able to build screens inside a design file, and most public design systems could already be read by AI tools. Mondai hadn't launched yet, and we were building it a feature at a time in short sprints. A product like it is expected to have a design system of its own.
+Right, paragraph one: Mondai is that guide. Around it, the way products get designed was changing: AI had just become able to build screens inside a design file, and most public design systems could already be read by AI tools. Mondai hadn't launched yet, and we were building it a feature at a time in short sprints. A product like it is expected to have a design system of its own.
 
-Right, paragraph two (neutral 525): We finally had time between features to build one that could keep up with AI. I designed and built Mondai's design system and made it AI scalable. People and AI can read it and build Mondai's screens from it, and the quality doesn't depend on who or what drew a screen. It's still being built.
+Right, paragraph two (neutral 525): We finally had time between features to build one that could keep up with AI. I designed and built Mondai's design system. People and AI can read it and build Mondai's screens from it, and the quality doesn't depend on who or what drew a screen. That's what I mean by AI scalable. It's still being built.
 
 ### Round 4 · Hero · B
 
@@ -166,7 +166,7 @@ Covers: A, B, C, D, E (B as authorship only).
 
 Statement: Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
 
-Right, paragraph one: We were building Mondai one feature at a time in short sprints, ahead of launch. A product like it is expected to have a design system of its own. Then AI became able to build screens inside a design file, and most public design systems could already be read by AI tools.
+Right, paragraph one: Mondai is that guide. We were building it one feature at a time in short sprints before launch. A product like it is expected to have a design system of its own. Then AI became able to build screens inside a design file, and most public design systems could already be read by AI tools.
 
 Right, paragraph two (neutral 525): To keep up, Mondai needed a system that both AI and people could build from. I designed and built it. Then I made each part say what it's for, so Mondai's design can grow as AI improves, whoever builds the screen. That's what I mean by AI scalable. It's still being built.
 
@@ -177,8 +177,10 @@ Covers: A, B, C, D, E (B as authorship only).
 
 Statement: Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
 
-Right, paragraph one: Mondai is a startup that hasn't launched. We built it a feature at a time in short sprints. Then AI became able to build screens inside a design file, and most public design systems could already be read by AI tools.
+Right, paragraph one: Mondai is that guide, a startup that hasn't launched. We built it a feature at a time in short sprints. Then AI became able to build screens inside a design file, and most public design systems could already be read by AI tools.
 
-Right, paragraph two (neutral 525): A product like Mondai is expected to have a design system of its own, and this one had to be something AI could build from too. We finally had time between features to do it, so I did. I designed and built Mondai's design system and made it AI scalable. People and AI can both build from it, and their screens still look like Mondai. It's still being built.
+Right, paragraph two (neutral 525): A product like Mondai is expected to have a design system of its own, and this one had to be something AI could build from too. We finally had time between features to do it, so I did. I designed and built Mondai's design system so people and AI can both build from it and their screens still look like Mondai. I call that AI scalable. It's still being built.
 
 Humanizer, independent review (separate Sonnet agent, 17 Dec): flagged rule of three verb chains, tailing negations and the "Then the tools changed" turn line; all fixed above. Its suggestion to put A's first line in present tense was not taken: his note asks for the story in past tense. "Is expected to have" kept: it is his framing (2 Dec notes, "this is the expectation").
+
+Reader check, round 4 (`../reader-check/hero-r4/`, replies inline): first pass flagged "room to do the work" as vague (A, C) and "AI scalable" used before it was explained (B); fixed. Second pass, all three runs: "Mondai" not linked to the product line above it, and "AI scalable" named before its meaning (A, C). Fixed by opening the right column with "Mondai is that guide" and naming AI scalable after it is explained. One run's flag on the product line itself (nothing sets it up) is overruled: it is his fixed opening. The final text is not rechecked.
