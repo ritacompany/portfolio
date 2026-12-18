@@ -27,7 +27,7 @@
    "x": -4560,
    "y": 1100,
    "w": 1440,
-   "h": 1000,
+   "h": 900,
    "title": "Set up for AI \u00b7 C"
   }
  },
@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "Setting it up, round 6",
+   "text": "Setting it up, round 7",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 Intro left, token types as rows on the right"
+   "text": "C \u00b7 Took and kept\nWhat I took from mature systems beside what I kept of my own design."
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Intro left, cards in a 2 by 2 on the right"
+   "text": "B \u00b7 The names\nWhy names matter to AI, shown with real token names from the system."
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Intro, then four token cards in a row\nThe framework page's card layout."
+   "text": "A \u00b7 The structure\nThe naming model I chose from mature systems, then the kinds of tokens as cards."
   },
   "s-master": {
    "x": 1520,
@@ -84,7 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\nNot just colour: the whole token setup, said briefly. What I took from other systems and why, then the kinds of tokens as cards.\nMy pick: A."
+   "text": "From your notes\nThree different takes, not one draft three ways. No learning story: a choice made from systems I compared.\nMy pick: C, it shows judgment, which is what a lead reader looks for."
   }
  },
  "order": [

@@ -316,3 +316,84 @@ His note: not just colour; say the token system had to be set up properly before
 ```
 
 A: intro, then four cards in a row. B: intro left, cards 2 by 2 right. C: intro left, token types as rows right. Checks: humanizer as the skill this turn; copy check pass; headlines three lines (guard). Reader check not run yet.
+
+## Round 7 (18 Dec)
+
+His notes on round 6: the three were one draft in three layouts; the research read as if he started with no knowledge (junior); keep the opening and the concept. Three different takes: A the structure he chose, B the names and why they matter to AI (real token names, `mondai/mondai/reference/DECISIONS.md` 17 and 22 Oct), C what he took from mature systems beside what he kept (22 Oct: leaner systems would recolour his screens). The canvas guard now refuses versions that share more than 70% of their words (check 6).
+
+```json
+{
+ "eyebrow": "Setting it up",
+ "A": {
+  "head": "Before AI could build for Mondai, our tokens had to be set up properly, so I gave them the structure mature systems share.",
+  "body": [
+   "Working with Claude, I compared how ten mature systems name their tokens and chose the model Primer, Atlassian and Polaris use. A name says what the token paints, then its job and its state. Each name stands for one value.",
+   "Today 425 of 431 values have a token name code can use."
+  ],
+  "cards": [
+   [
+    "Colour",
+    "Roles by job",
+    "76 roles named for what they paint, each with its states."
+   ],
+   [
+    "Type",
+    "Sizes from tokens",
+    "All 19 text styles take their size from a token."
+   ],
+   [
+    "Space",
+    "Steps and radius",
+    "The spacing steps I set, and corner radius named by size."
+   ],
+   [
+    "Layout",
+    "Grid values",
+    "Gaps between related items follow the grid on every screen."
+   ]
+  ]
+ },
+ "B": {
+  "head": "AI picks a token by its name, so I set up every name in Mondai's system to say what the token paints and the job it does.",
+  "body": [
+   "The colour picker shows only these roles, to people and AI alike. Working with Claude, we renamed the ones that didn't match their job. Text/Heading painted titles and nav labels, so it became Text/Title."
+  ],
+  "cards": [
+   [
+    "Text",
+    "Text/Title",
+    "Titles and nav labels."
+   ],
+   [
+    "Text",
+    "Text/Meta",
+    "Times, dates and other small detail."
+   ],
+   [
+    "Border",
+    "Border/Selected",
+    "The outline on anything selected."
+   ],
+   [
+    "Radius",
+    "Radius/M",
+    "Corner radius, named by its size."
+   ]
+  ]
+ },
+ "C": {
+  "head": "Mondai's tokens use the structure that mature design systems share, while every value inside them is one I designed for Mondai.",
+  "intro": "Working with Claude, I compared ten mature systems and set ours up from the parts that fit Mondai.",
+  "took": [
+   "What I took",
+   "The naming model Primer, Atlassian and Polaris share. A token's name says what it paints, then its job and its state. The colour picker offers roles only."
+  ],
+  "kept": [
+   "What I kept",
+   "The palette, spacing steps and type sizes I had designed. Leaner systems like Radix, Material 3 and shadcn would have recoloured Mondai's screens."
+  ]
+ }
+}
+```
+
+Checks: humanizer as the skill this turn; copy check pass; guard pass (three lines, sameness). Reader check not run yet.

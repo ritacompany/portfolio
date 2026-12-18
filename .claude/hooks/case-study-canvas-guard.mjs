@@ -103,6 +103,22 @@ for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
     if (!/mondai-ring/.test(fs.readFileSync(f, 'utf8'))) problems.push(`${name}: the Mondai mark (site/assets/ui/mondai-mark.svg) goes above the hero's left line.`);
   }
 }
+// 6. Versions of a block differ in what they say, not only in layout (his 18 Dec: "these are all the same ... you didn't
+//    write these differently at all"). Two versions whose words overlap by more than 70% are one draft in two layouts.
+{
+  const words = f => new Set(unesc(fs.readFileSync(f, 'utf8').replace(/<(script|helmet)[\s\S]*?<\/\1>/gi, '')).toLowerCase().match(/[a-z0-9']{4,}/g) || []);
+  const versionFiles = sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f)).filter(f => {
+    const b = (index.boards || {})[path.relative(path.join(root || '', 'project'), f)] || (index.boards || {})[path.basename(f)];
+    return b && /·\s+[ABC]$/.test(b.title || '');
+  });
+  const sets = versionFiles.map(f => [path.basename(f), words(f)]);
+  for (let i = 0; i < sets.length; i++) for (let j = i + 1; j < sets.length; j++) {
+    const [na, a] = sets[i], [nb, b] = sets[j];
+    const inter = [...a].filter(w => b.has(w)).length, uni = new Set([...a, ...b]).size;
+    if (uni && inter / uni > 0.7) problems.push(`${na} and ${nb} share ${Math.round(100 * inter / uni)}% of their words. Versions say different things, with different openings and emphasis, not one draft in three layouts.`);
+  }
+}
+
 if (pieces.length) {
   const projectDir = process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd();
   const checker = path.join(projectDir, 'reference/cs2/check-copy.mjs');
