@@ -29,3 +29,6 @@ Changes he made block by block:
 - 17 Dec, hero: the starting kit (button, palette, four brand images, two typefaces) is not in the hero; it is its own
   section, "what we started with, where we are now". The hero is story first: where Mondai was, the world around it
   and why a scalable system was needed to keep up.
+- 18 Dec, hero approved: round 5 version A (`versions/hero.md`), his words "A is actually totally good for now. Let's move
+  on. We can confirm that one and move on to the next section". It is in the Master. Card 1 of section 2 follows its
+  why (a system built fast for a small team, details like tokens left for later), offered to him for a yes.

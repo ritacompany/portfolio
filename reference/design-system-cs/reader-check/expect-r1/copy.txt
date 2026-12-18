@@ -1,0 +1,78 @@
+=== What to expect A
+[eyebrow or sub-heading] The problems
+[headline] Four things stood between the system I had and screens AI could build to my standard.
+[eyebrow or sub-heading] 01. Built fast
+A system made for a small team.
+I built it for a few people who could ask me anything, so details a bigger system needs, like tokens, waited.
+How the system answers it: I finished them on my own design, inside the sprints we were already running.
+Shown in: The system I designed, the system at work.
+[eyebrow or sub-heading] 02. Can't ask
+A reader that can't ask.
+A new designer or an AI can't ask me what a colour or a component is for.
+How the system answers it: The system says it: colours are named for their job, and components describe what they're for.
+Still open: AI agents given only the library don't make fewer mistakes yet.
+Shown in: How the system explains itself, what's still open.
+[eyebrow or sub-heading] 03. One eye
+One person's eye.
+AI makes more screens than I can study one by one.
+How the system answers it: A harness carries my standard. It's everything an AI works inside when it builds for Mondai, from its brief to the checks on the design file and my review.
+Still open: My review is still the last step, and it hasn't shrunk.
+Shown in: The harness, how it holds my standard, what's still open.
+[eyebrow or sub-heading] 04. The field
+A field already ahead.
+In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection.
+How the system answers it: Nearly every value in ours now carries a name for code.
+Still open: A direct connection for AI tools beyond the design file is still being built.
+Shown in: How the system explains itself, what's still open.
+=== What to expect B
+[eyebrow or sub-heading] The problems
+[headline] The system worked for a small team. Four things changed once AI started building with us.
+[eyebrow or sub-heading] 01. Built fast
+A system made for a small team.
+I built it for a few people who could ask me anything, so details a bigger system needs, like tokens, waited.
+How the system answers it: I finished them on my own design, inside the sprints we were already running.
+Shown in: The system I designed, the system at work.
+[eyebrow or sub-heading] 02. Can't ask
+A reader that can't ask.
+A new designer or an AI can't ask me what a colour or a component is for.
+How the system answers it: The system says it: colours are named for their job, and components describe what they're for.
+Still open: AI agents given only the library don't make fewer mistakes yet.
+Shown in: How the system explains itself, what's still open.
+[eyebrow or sub-heading] 03. One eye
+One person's eye.
+AI makes more screens than I can study one by one.
+How the system answers it: A harness carries my standard. It's everything an AI works inside when it builds for Mondai, from its brief to the checks on the design file and my review.
+Still open: My review is still the last step, and it hasn't shrunk.
+Shown in: The harness, how it holds my standard, what's still open.
+[eyebrow or sub-heading] 04. The field
+A field already ahead.
+In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection.
+How the system answers it: Nearly every value in ours now carries a name for code.
+Still open: A direct connection for AI tools beyond the design file is still being built.
+Shown in: How the system explains itself, what's still open.
+=== What to expect C
+[eyebrow or sub-heading] The problems
+[headline] Each gap came from building with AI, and two of them are only half closed so far.
+[eyebrow or sub-heading] 01. Built fast
+A system made for a small team.
+I built it for a few people who could ask me anything, so details a bigger system needs, like tokens, waited.
+How the system answers it: I finished them on my own design, inside the sprints we were already running.
+Shown in: The system I designed, the system at work.
+[eyebrow or sub-heading] 02. Can't ask
+A reader that can't ask.
+A new designer or an AI can't ask me what a colour or a component is for.
+How the system answers it: The system says it: colours are named for their job, and components describe what they're for.
+Still open: AI agents given only the library don't make fewer mistakes yet.
+Shown in: How the system explains itself, what's still open.
+[eyebrow or sub-heading] 03. One eye
+One person's eye.
+AI makes more screens than I can study one by one.
+How the system answers it: A harness carries my standard. It's everything an AI works inside when it builds for Mondai, from its brief to the checks on the design file and my review.
+Still open: My review is still the last step, and it hasn't shrunk.
+Shown in: The harness, how it holds my standard, what's still open.
+[eyebrow or sub-heading] 04. The field
+A field already ahead.
+In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection.
+How the system answers it: Nearly every value in ours now carries a name for code.
+Still open: A direct connection for AI tools beyond the design file is still being built.
+Shown in: How the system explains itself, what's still open.

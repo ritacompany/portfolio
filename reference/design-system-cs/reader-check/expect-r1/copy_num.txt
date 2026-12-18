@@ -1,0 +1,84 @@
+VERSION V1: What to expect A
+  (label) The problems
+V1.S1 Four things stood between the system I had and screens AI could build to my standard.
+  (label) 01. Built fast
+V1.S2 A system made for a small team.
+V1.S3 I built it for a few people who could ask me anything, so details a bigger system needs, like tokens, waited.
+V1.S4 How the system answers it: I finished them on my own design, inside the sprints we were already running.
+V1.S5 Shown in: The system I designed, the system at work.
+  (label) 02. Can't ask
+V1.S6 A reader that can't ask.
+V1.S7 A new designer or an AI can't ask me what a colour or a component is for.
+V1.S8 How the system answers it: The system says it: colours are named for their job, and components describe what they're for.
+V1.S9 Still open: AI agents given only the library don't make fewer mistakes yet.
+V1.S10 Shown in: How the system explains itself, what's still open.
+  (label) 03. One eye
+V1.S11 One person's eye.
+V1.S12 AI makes more screens than I can study one by one.
+V1.S13 How the system answers it: A harness carries my standard.
+V1.S14 It's everything an AI works inside when it builds for Mondai, from its brief to the checks on the design file and my review.
+V1.S15 Still open: My review is still the last step, and it hasn't shrunk.
+V1.S16 Shown in: The harness, how it holds my standard, what's still open.
+  (label) 04. The field
+V1.S17 A field already ahead.
+V1.S18 In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection.
+V1.S19 How the system answers it: Nearly every value in ours now carries a name for code.
+V1.S20 Still open: A direct connection for AI tools beyond the design file is still being built.
+V1.S21 Shown in: How the system explains itself, what's still open.
+
+VERSION V2: What to expect B
+  (label) The problems
+V2.S1 The system worked for a small team.
+V2.S2 Four things changed once AI started building with us.
+  (label) 01. Built fast
+V2.S3 A system made for a small team.
+V2.S4 I built it for a few people who could ask me anything, so details a bigger system needs, like tokens, waited.
+V2.S5 How the system answers it: I finished them on my own design, inside the sprints we were already running.
+V2.S6 Shown in: The system I designed, the system at work.
+  (label) 02. Can't ask
+V2.S7 A reader that can't ask.
+V2.S8 A new designer or an AI can't ask me what a colour or a component is for.
+V2.S9 How the system answers it: The system says it: colours are named for their job, and components describe what they're for.
+V2.S10 Still open: AI agents given only the library don't make fewer mistakes yet.
+V2.S11 Shown in: How the system explains itself, what's still open.
+  (label) 03. One eye
+V2.S12 One person's eye.
+V2.S13 AI makes more screens than I can study one by one.
+V2.S14 How the system answers it: A harness carries my standard.
+V2.S15 It's everything an AI works inside when it builds for Mondai, from its brief to the checks on the design file and my review.
+V2.S16 Still open: My review is still the last step, and it hasn't shrunk.
+V2.S17 Shown in: The harness, how it holds my standard, what's still open.
+  (label) 04. The field
+V2.S18 A field already ahead.
+V2.S19 In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection.
+V2.S20 How the system answers it: Nearly every value in ours now carries a name for code.
+V2.S21 Still open: A direct connection for AI tools beyond the design file is still being built.
+V2.S22 Shown in: How the system explains itself, what's still open.
+
+VERSION V3: What to expect C
+  (label) The problems
+V3.S1 Each gap came from building with AI, and two of them are only half closed so far.
+  (label) 01. Built fast
+V3.S2 A system made for a small team.
+V3.S3 I built it for a few people who could ask me anything, so details a bigger system needs, like tokens, waited.
+V3.S4 How the system answers it: I finished them on my own design, inside the sprints we were already running.
+V3.S5 Shown in: The system I designed, the system at work.
+  (label) 02. Can't ask
+V3.S6 A reader that can't ask.
+V3.S7 A new designer or an AI can't ask me what a colour or a component is for.
+V3.S8 How the system answers it: The system says it: colours are named for their job, and components describe what they're for.
+V3.S9 Still open: AI agents given only the library don't make fewer mistakes yet.
+V3.S10 Shown in: How the system explains itself, what's still open.
+  (label) 03. One eye
+V3.S11 One person's eye.
+V3.S12 AI makes more screens than I can study one by one.
+V3.S13 How the system answers it: A harness carries my standard.
+V3.S14 It's everything an AI works inside when it builds for Mondai, from its brief to the checks on the design file and my review.
+V3.S15 Still open: My review is still the last step, and it hasn't shrunk.
+V3.S16 Shown in: The harness, how it holds my standard, what's still open.
+  (label) 04. The field
+V3.S17 A field already ahead.
+V3.S18 In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection.
+V3.S19 How the system answers it: Nearly every value in ours now carries a name for code.
+V3.S20 Still open: A direct connection for AI tools beyond the design file is still being built.
+V3.S21 Shown in: How the system explains itself, what's still open.
