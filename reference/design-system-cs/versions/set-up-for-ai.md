@@ -397,3 +397,93 @@ His notes on round 6: the three were one draft in three layouts; the research re
 ```
 
 Checks: humanizer as the skill this turn; copy check pass; guard pass (three lines, sameness). Reader check not run yet.
+
+## Round 8 (18 Dec)
+
+His notes on round 7: we did much more than four kinds of token; no specific numbers; no explaining what a token is (junior); say every existing component was updated to the tokens, with AI; headlines read melodic, like a novel, not a case study; B unclear; C leaned on other systems, which he had said not to emphasise; two headlines reused the same wording. Start from A, three new versions on it. Scope from `mondai/design-system-plan/token-cleanup/STATE-2026-11-11.md` (collections Color, Size, Layout with desktop, tablet and mobile modes, Typography, Content; primitives kept out of the pickers) and the MVP re-link (`mondai/design-system-plan/CHATS.md`).
+
+```json
+{
+ "eyebrow": "Setting it up",
+ "A": {
+  "head": "Mondai's token system covers colour, size, layout, type and shared content, and every component in the library now uses it.",
+  "body": [
+   "Claude and I set it up together, using the structure the most established design systems have in common as our starting point. Then we updated every existing component to use the new tokens."
+  ],
+  "cards": [
+   [
+    "Colour",
+    "Roles for what each colour paints. The raw palette stays out of the pickers."
+   ],
+   [
+    "Size",
+    "Spacing, padding, radius and border widths on one scale."
+   ],
+   [
+    "Layout",
+    "Grids and margins that switch between desktop, tablet and mobile."
+   ],
+   [
+    "Type",
+    "Text styles that take their sizes from the system."
+   ],
+   [
+    "Content",
+    "Shared content such as calendar times and weekdays."
+   ],
+   [
+    "Components",
+    "Every existing component updated to the new tokens."
+   ]
+  ]
+ },
+ "B": {
+  "head": "Setting up the tokens properly came first, because AI builds with whatever values the system puts in front of it.",
+  "body": [
+   "I set the pickers up to offer roles, kept the raw palette out of reach and moved every existing component onto the new tokens. Claude did much of the moving while I set the structure and checked the result."
+  ],
+  "cards": [
+   [
+    "In the pickers",
+    "Only roles show up, so whoever picks a colour picks it by its job."
+   ],
+   [
+    "Across screen sizes",
+    "Layout values switch between desktop, tablet and mobile by themselves."
+   ],
+   [
+    "In every component",
+    "Each existing component points at the tokens it should use."
+   ]
+  ]
+ },
+ "C": {
+  "head": "Claude and I rebuilt the token system across the whole library, then moved every component Mondai already had onto it.",
+  "body": [
+   "The structure follows what the most established design systems share. The values are the ones I designed, so Mondai still looks like Mondai."
+  ],
+  "lists": [
+   [
+    "What's tokenized",
+    [
+     "Colour roles",
+     "Spacing, padding, radius and borders",
+     "Layout for each screen size",
+     "Type sizes",
+     "Shared content like calendar times"
+    ]
+   ],
+   [
+    "What changed in the library",
+    [
+     "Every component updated to the new tokens",
+     "The raw palette out of the pickers",
+     "Names that say what each token is for"
+    ]
+   ]
+  ]
+ }
+}
+```
+
+Checks: humanizer as the skill this turn; copy check pass; guard pass. Reader check not run yet.

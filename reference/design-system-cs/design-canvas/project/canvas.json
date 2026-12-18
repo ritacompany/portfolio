@@ -13,21 +13,21 @@
    "x": -1520,
    "y": 1100,
    "w": 1440,
-   "h": 900,
+   "h": 1000,
    "title": "Set up for AI \u00b7 A"
   },
   "setup-b.dc.html": {
    "x": -3040,
    "y": 1100,
    "w": 1440,
-   "h": 1000,
+   "h": 800,
    "title": "Set up for AI \u00b7 B"
   },
   "setup-c.dc.html": {
    "x": -4560,
    "y": 1100,
    "w": 1440,
-   "h": 900,
+   "h": 1000,
    "title": "Set up for AI \u00b7 C"
   }
  },
@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "Setting it up, round 7",
+   "text": "Setting it up, round 8",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 Took and kept\nWhat I took from mature systems beside what I kept of my own design."
+   "text": "C \u00b7 Rebuilt and moved\nThe rebuild in one line, then two lists: what's tokenized and what changed in the library."
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 The names\nWhy names matter to AI, shown with real token names from the system."
+   "text": "B \u00b7 Why it came first\nWhat AI builds with, then three places the setup shows: pickers, screen sizes, components."
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 The structure\nThe naming model I chose from mature systems, then the kinds of tokens as cards."
+   "text": "A \u00b7 What the system covers\nOne line on how we set it up, then six cards for what's tokenized, components included."
   },
   "s-master": {
    "x": 1520,
@@ -84,7 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\nThree different takes, not one draft three ways. No learning story: a choice made from systems I compared.\nMy pick: C, it shows judgment, which is what a lead reader looks for."
+   "text": "From your notes\nBuilt on A. No numbers, no explaining what a token is, outside systems as a starting point only. Every existing component updated, with AI.\nMy pick: A, it shows the full scope of the work."
   }
  },
  "order": [
