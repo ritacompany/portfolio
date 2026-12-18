@@ -69,3 +69,17 @@ Headline: Building with AI opened each of these gaps, and three are still only h
 04. The field: A field already ahead. Problem: In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection. Answer: Ours now gives nearly every value a name for code, so a tool can map it. Still open: A direct connection for AI tools beyond the design file is still being built. Shown in: How the system explains itself, what's still open.
 
 Checks: copy guard pass; independent humanizer review (Sonnet) and two cold reader runs (`../reader-check/expect-r1/`). Shared reader flags fixed: "library" and "harness" used before they were explained, card 1 and the B headline repeating the hero, the C headline count. Humanizer fixes: card 2 answer, card 3 answer, C headline. The fixed text is not rechecked.
+
+## Round 2 (18 Dec)
+
+His notes: card 1 is the system not set up for AI, tokens named once and not explained; outline sections 4 and 5 merged into "set up for AI to build from" (his yes; A4 changes). Headlines and layouts unchanged; the four cards now read:
+
+01. Not set up: A system not set up for AI. Problem: AI can only build from what the system spells out, and pieces like tokens weren't there yet. Answer: With AI's help and under my direction, I set the system up and wrote the rules our AI tools follow when they build with it. Shown in: Set up for AI to build from, the system at work.
+
+02. Can't ask: A reader that can't ask. Problem: A new designer or an AI can't ask me what a colour or a component is for. Answer: Colours are named for their job, and components describe what they're for. Still open: AI agents working from the system's parts alone don't make fewer mistakes yet. Shown in: Set up for AI to build from, what's still open.
+
+03. One eye: One person's eye. Problem: AI makes more screens than I can study one by one. Answer: Everything an AI works inside when it builds for Mondai holds my standard: its brief, the checks on the design file and my review. I call that the harness. Still open: My review is still the last step, and it hasn't shrunk. Shown in: How it holds my standard, what's still open.
+
+04. The field: A field already ahead. Problem: In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection. Answer: Ours now gives nearly every value a name for code, so a tool can map it. Still open: A direct connection for AI tools beyond the design file is still being built. Shown in: Set up for AI to build from, what's still open.
+
+Checks: copy guard pass. Card 1 is new text and has not had a reader or humanizer pass.

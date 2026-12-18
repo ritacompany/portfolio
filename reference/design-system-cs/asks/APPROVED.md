@@ -32,3 +32,8 @@ Changes he made block by block:
 - 18 Dec, hero approved: round 5 version A (`versions/hero.md`), his words "A is actually totally good for now. Let's move
   on. We can confirm that one and move on to the next section". It is in the Master. Card 1 of section 2 follows its
   why (a system built fast for a small team, details like tokens left for later), offered to him for a yes.
+- 18 Dec, outline: sections 4 and 5 merged into one, "set up for AI to build from": the system's tokens, names and
+  descriptions together with the rules the AI tools build by (his "I feel like this could be communicated together", and
+  his yes). Order now: hero, the problems, the system I designed, set up for AI to build from, how it holds my
+  standard, the system at work, what's still open, next case study. Card 1 is the system not set up for AI, tokens
+  named once and not explained ("I don't think we need to go in crazy detail about it").

@@ -44,15 +44,14 @@
   "label-C",
   "label-B",
   "label-A",
-  "s-master",
-  "question"
+  "s-master"
  ],
  "notes": {
   "title": {
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "What to expect, round 1",
+   "text": "What to expect, round 2",
    "maxW": 6000
   },
   "label-C": {
@@ -85,15 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "Master\nHero A is in. What to expect goes under it.\nMy pick: A, it matches your framework page."
-  },
-  "question": {
-   "x": 1520,
-   "y": 520,
-   "w": 520,
-   "size": "l",
-   "fill": "teal",
-   "text": "Your call\nCard 1 now follows the hero's why: what was left for later, like tokens, was what AI needed most. Keep it as the first problem?"
+   "text": "From your notes\n1. Card 1: the system wasn't set up for AI; tokens named once, not explained.\n2. Sections 4 and 5 merged into one: set up for AI to build from.\nMy pick: A, it matches your framework page."
   }
  },
  "order": [
