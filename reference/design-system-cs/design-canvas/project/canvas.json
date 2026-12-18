@@ -52,7 +52,7 @@
    "x": -4560,
    "y": -640,
    "kind": "title1",
-   "text": "Hero, round 4",
+   "text": "Hero, round 5",
    "maxW": 6000
   },
   "label-C": {
@@ -61,7 +61,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 The turn\nWhere Mondai stood, then AI changed, then I built it. Kept closest to the C you liked."
+   "text": "C \u00b7 The setting\nBuilt fast for what we needed, then AI became how we kept pace."
   },
   "label-B": {
    "x": -3040,
@@ -69,7 +69,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Mondai first\nHow we were building it, then what changed, then what it needed to keep up."
+   "text": "B \u00b7 The moment first\nAI's screens didn't look like Mondai, then why, then what I did."
   },
   "label-A": {
    "x": -1520,
@@ -77,7 +77,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 The world first\nWhat was changing around Mondai, then where Mondai stood, then the system."
+   "text": "A \u00b7 Before and after\nThe system as built, then AI set our pace, then what I did."
   },
   "s-master": {
    "x": 0,
@@ -85,7 +85,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\n1. Story first: where Mondai was, the world around it, why it needed a system that keeps up.\n2. Past tense for the story.\n3. The starting kit is out. It becomes its own section next.\n4. Plainer writing, no but chains.\nMy pick: C, the most human, now without the kit."
+   "text": "The why, from your words\nThe system was yours, built fast for a small team, so details like tokens waited. Once our pace depended on AI building screens, those details became necessary. So I made it AI scalable.\nMy pick: A, it tells it in order."
   },
   "question": {
    "x": 720,
