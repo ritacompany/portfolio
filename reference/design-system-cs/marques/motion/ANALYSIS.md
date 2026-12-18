@@ -1,8 +1,9 @@
 # How the Marques design system page moves
 
 The reference is Nayara Marques' case study page "A design system AI can build from" (nayaramarques.com/design-system),
-read on 18 Dec 2026. Chadwick picked it as the style to work from for CS3: "this exact style of animation presenting
-concepts and the overall fantastic organizaiton of concepts is our reference".
+read on 18 Dec 2026. Chadwick picked it as the source of a visual language for CS3: its perspective, animation style
+and visual weight, turned into something different that accompanies our own story. It is not a case study structure
+to follow.
 
 This file is the spec. It says how every moving part on that page is built, with exact values, then reduces the
 diagrams to a small grammar of primitives that our rebuild (`rebuild/`) implements and the Editor session turns into
@@ -377,6 +378,30 @@ pace.
 | settle | `cubic-bezier(.22, 1, .36, 1)` | entrances, cover stages, sheet, index bar |
 | draw | `cubic-bezier(.45, 0, .2, 1)` | line draws, the demo pointer |
 | swap | `cubic-bezier(.65, 0, .35, 1)` | underline wipe, tab bar, CV link |
+
+### The storytelling devices each primitive serves
+
+This page is a source of visual language, not of structure: the primitives exist to tell new and different stories,
+and nothing here suggests how CS3 is ordered. The Organization session reads her pictures as ten storytelling
+devices; each lines up with a primitive or a weight choice here.
+
+| Device | What it does for a reader | Built with |
+|---|---|---|
+| Start faint | shows the whole shape first, then says where to look | `startAs` at 0.25, then `fade` to 1 |
+| Wrong then right | shows the problem in place, then its fix in the same place | flag with `rise` (distance -3), then `swap` |
+| A sweep that reads | makes a check feel like reading, top to bottom | `sweep` |
+| A dot that carries work | shows something moving between two places | `fade` on the connector, then `travel` |
+| The person arrives | marks the moment a human decides | `pop` from 0.6 |
+| One heavy shape | the one result that matters is filled ink; everything else is outline | weight scale below |
+| Pulse to tie | ties an earlier part to what just happened | `dip` to 0.45 |
+| Quiet running process | something that never stops, in the background | `drift` |
+| Rest then retell | the finished picture holds, then the story starts again | `loop` (hold 2500) |
+| Pace to be read | one beat about every 2 s, named in the bar | `timeline` pace 1.9, `stepBar` |
+
+Weight scale (READ from her drawings): ink fill with white type for the one result; ink outline on white for a part in
+play; hairline (#E2DED6) outline for a part that is only context; dashed grey (#B9B4AB, 4 on 4 off) for provisional or
+waiting; 25% opacity for not yet; muted and faint grey caps for labels and notes. Perspective is flat and frontal
+throughout: no depth, no shadow, no tilt, so weight and order carry all of the emphasis.
 
 ### Composition rules that make it read as hers (INFERRED from the measured timelines)
 
