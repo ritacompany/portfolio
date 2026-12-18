@@ -1,0 +1,219 @@
+V1 Q1 yes | V1.S8, V1.S9, V1.S16, V1.S17
+V2 Q1 yes | V2.S7, V2.S8, V2.S15, V2.S16
+V3 Q1 yes | V3.S3, V3.S4, V3.S14, V3.S15
+V1.S1 Q2 no
+V1.S1 Q3 no
+V1.S1 Q4 no
+V1.S1 Q5 no | follows
+V1.S2 Q2 no
+V1.S2 Q3 no
+V1.S2 Q4 no
+V1.S2 Q5 no | follows
+V1.S3 Q2 no
+V1.S3 Q3 no
+V1.S3 Q4 no
+V1.S3 Q5 no | follows
+V1.S4 Q2 no
+V1.S4 Q3 no
+V1.S4 Q4 no
+V1.S4 Q5 no | follows
+V1.S5 Q2 no
+V1.S5 Q3 no
+V1.S5 Q4 no
+V1.S5 Q5 no | follows
+V1.S6 Q2 no
+V1.S6 Q3 no
+V1.S6 Q4 no
+V1.S6 Q5 no | follows
+V1.S7 Q2 no
+V1.S7 Q3 no
+V1.S7 Q4 no
+V1.S7 Q5 yes | image shown before the system and colour names are introduced
+V1.S8 Q2 no
+V1.S8 Q3 no
+V1.S8 Q4 no
+V1.S8 Q5 no | follows
+V1.S9 Q2 no
+V1.S9 Q3 no
+V1.S9 Q4 no
+V1.S9 Q5 no | follows
+V1.S10 Q2 no
+V1.S10 Q3 no
+V1.S10 Q4 no
+V1.S10 Q5 no | follows
+V1.S11 Q2 no
+V1.S11 Q3 no
+V1.S11 Q4 no
+V1.S11 Q5 no | follows
+V1.S12 Q2 no
+V1.S12 Q3 no
+V1.S12 Q4 no
+V1.S12 Q5 no | follows
+V1.S13 Q2 no
+V1.S13 Q3 no
+V1.S13 Q4 no
+V1.S13 Q5 yes | image shown before the brief and rules are introduced
+V1.S14 Q2 no
+V1.S14 Q3 no
+V1.S14 Q4 no
+V1.S14 Q5 no | follows
+V1.S15 Q2 no
+V1.S15 Q3 no
+V1.S15 Q4 no
+V1.S15 Q5 no | follows
+V1.S16 Q2 no
+V1.S16 Q3 no
+V1.S16 Q4 no
+V1.S16 Q5 no | follows
+V1.S17 Q2 no
+V1.S17 Q3 no
+V1.S17 Q4 no
+V1.S17 Q5 no | follows
+V1.S18 Q2 no
+V1.S18 Q3 no
+V1.S18 Q4 no
+V1.S18 Q5 no | follows
+V2.S1 Q2 no
+V2.S1 Q3 no
+V2.S1 Q4 no
+V2.S1 Q5 no | follows
+V2.S2 Q2 no
+V2.S2 Q3 no
+V2.S2 Q4 no
+V2.S2 Q5 no | follows
+V2.S3 Q2 no
+V2.S3 Q3 no
+V2.S3 Q4 no
+V2.S3 Q5 no | follows
+V2.S4 Q2 no
+V2.S4 Q3 no
+V2.S4 Q4 no
+V2.S4 Q5 no | follows
+V2.S5 Q2 no
+V2.S5 Q3 no
+V2.S5 Q4 no
+V2.S5 Q5 no | follows
+V2.S6 Q2 no
+V2.S6 Q3 no
+V2.S6 Q4 no
+V2.S6 Q5 no | follows
+V2.S7 Q2 no
+V2.S7 Q3 no
+V2.S7 Q4 no
+V2.S7 Q5 yes | label numbered 01 repeats the 01 of the earlier problem label, so the numbering clashes
+V2.S8 Q2 no
+V2.S8 Q3 no
+V2.S8 Q4 no
+V2.S8 Q5 no | follows
+V2.S9 Q2 no
+V2.S9 Q3 no
+V2.S9 Q4 no
+V2.S9 Q5 no | follows
+V2.S10 Q2 no
+V2.S10 Q3 no
+V2.S10 Q4 no
+V2.S10 Q5 no | follows
+V2.S11 Q2 no
+V2.S11 Q3 no
+V2.S11 Q4 no
+V2.S11 Q5 no | follows
+V2.S12 Q2 no
+V2.S12 Q3 no
+V2.S12 Q4 no
+V2.S12 Q5 no | follows
+V2.S13 Q2 no
+V2.S13 Q3 no
+V2.S13 Q4 no
+V2.S13 Q5 no | follows
+V2.S14 Q2 no
+V2.S14 Q3 no
+V2.S14 Q4 no
+V2.S14 Q5 no | follows
+V2.S15 Q2 no
+V2.S15 Q3 no
+V2.S15 Q4 no
+V2.S15 Q5 no | follows
+V2.S16 Q2 no
+V2.S16 Q3 no
+V2.S16 Q4 no
+V2.S16 Q5 no | follows
+V2.S17 Q2 no
+V2.S17 Q3 no
+V2.S17 Q4 no
+V2.S17 Q5 no | follows
+V2.S18 Q2 no
+V2.S18 Q3 no
+V2.S18 Q4 no
+V2.S18 Q5 yes | brief image sits after the correction sentence, not after the brief it shows
+V3.S1 Q2 no
+V3.S1 Q3 no
+V3.S1 Q4 no
+V3.S1 Q5 no | follows
+V3.S2 Q2 no
+V3.S2 Q3 no
+V3.S2 Q4 no
+V3.S2 Q5 yes | repeats S1 on buttons and sidebars, adding little
+V3.S3 Q2 no
+V3.S3 Q3 no
+V3.S3 Q4 no
+V3.S3 Q5 no | follows
+V3.S4 Q2 no
+V3.S4 Q3 no
+V3.S4 Q4 no
+V3.S4 Q5 no | follows
+V3.S5 Q2 no
+V3.S5 Q3 no
+V3.S5 Q4 no
+V3.S5 Q5 no | follows
+V3.S6 Q2 no
+V3.S6 Q3 no
+V3.S6 Q4 no
+V3.S6 Q5 no | follows
+V3.S7 Q2 no
+V3.S7 Q3 no
+V3.S7 Q4 no
+V3.S7 Q5 no | follows
+V3.S8 Q2 no
+V3.S8 Q3 no
+V3.S8 Q4 no
+V3.S8 Q5 yes | jumps back to a problem inside the solution section, after the numbers
+V3.S9 Q2 no
+V3.S9 Q3 no
+V3.S9 Q4 no
+V3.S9 Q5 no | follows
+V3.S10 Q2 no
+V3.S10 Q3 no
+V3.S10 Q4 no
+V3.S10 Q5 no | follows
+V3.S11 Q2 no
+V3.S11 Q3 no
+V3.S11 Q4 no
+V3.S11 Q5 no | follows
+V3.S12 Q2 no
+V3.S12 Q3 no
+V3.S12 Q4 no
+V3.S12 Q5 no | follows
+V3.S13 Q2 no
+V3.S13 Q3 no
+V3.S13 Q4 no
+V3.S13 Q5 no | follows
+V3.S14 Q2 no
+V3.S14 Q3 no
+V3.S14 Q4 no
+V3.S14 Q5 no | follows
+V3.S15 Q2 no
+V3.S15 Q3 no
+V3.S15 Q4 no
+V3.S15 Q5 no | follows
+V3.S16 Q2 no
+V3.S16 Q3 no
+V3.S16 Q4 no
+V3.S16 Q5 no | follows
+V3.S17 Q2 no
+V3.S17 Q3 no
+V3.S17 Q4 no
+V3.S17 Q5 yes | colour picker image sits in the rules section, away from the colour names
+V3.S18 Q2 no
+V3.S18 Q3 no
+V3.S18 Q4 no
+V3.S18 Q5 yes | brief image sits after the correction sentence and a stray image

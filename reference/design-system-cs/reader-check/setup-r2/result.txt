@@ -1,0 +1,8 @@
+V1 FAIL
+  V1.S13 Q5 (3/3) image caption about the brief sits after the token sentence and does not follow it; image of the brief appears before the rules section text and follows token figures; image shown before the brief and rules are introduced
+  V1.S7 Q5 (3/3) image caption sits before the section it belongs to and does not follow the dialog sentence before it; image of the colour picker sits before the colour names are explained and follows a sentence about AI's own rules; image shown before the system and colour names are introduced
+V2 PASS
+V3 FAIL
+  V3.S17 Q5 (3/3) colour picker image at the end of the rules section does not follow the rule sentences; colour picker image follows rules text, not the colour section it illustrates; colour picker image sits in the rules section, away from the colour names
+  V3.S2 Q5 (3/3) repeats S1 on buttons and sidebars, adding little; repeats the buttons and sidebar already named in S1; repeats the buttons and sidebar point already made in V3.S1
+  V3.S8 Q5 (3/3) 'It' no longer points to AI after the token sentences; the rules problem is out of place in the system section; jumps back to a problem inside the solution section, after the numbers; rules the AI ignored do not follow from the component and token figures before it

@@ -108,3 +108,81 @@ Headlines made three lines each (his 18 Dec note; the guard now refuses any othe
 - A: AI was building Mondai's screens from a system that couldn't tell it what anything was for, so it copied the look instead.
 - B: Before AI could build a real Mondai screen, the system had to say what each part was for and how AI should use it.
 - C: Screens AI built could pass every check I had and still not look like Mondai, because the system never said what each part was for.
+
+## Round 2 (18 Dec)
+
+His notes on round 1 (version C, his words in `.claude/harness/words/cs3.md`, 18 Dec 16:47 and 16:51), read back:
+
+1. "Checks" is an insider word the page has not explained, so it cannot open the section. A reader who doesn't work
+   with AI may not know what a check is.
+2. Every line was a reversal ("did X and still Y", "instead", "X, not Y"): this, but this. It reads as AI writing.
+3. Write the problems plainly, the way he would tell a friend.
+4. Headlines run exactly three lines at their width (16:41).
+
+Point A changed (the problems, from the record), said plainly and with no checks:
+
+- **A. The problems, from the record.** AI was building our screens and got basic parts of Mondai wrong: buttons in
+  shapes the product doesn't use, a sidebar and avatars it doesn't have (`mondai/cohorts/REBUILD.md` lines 82 to 85,
+  `mondai/design-system-ai/STORY.md`). It didn't follow the rules it had: the dialog button rule was in the rules and
+  AI dropped it, so dialog buttons never filled (`mondai/mondai/reference/DECISIONS.md` 2026-10-09, his words there).
+  It added rules of its own he never wrote (mondaihistory 2026-09-24 ai design assistance struggles, message 0061).
+  CONFIRMED. Weighed: opening on the 20 Sep check that passed the fake; out, because checks are not explained until
+  the next section (his note 1). Weighed: repeating that he fixed screens by hand; out, the hero says it.
+- B, C and D unchanged. B's line on tokens names them once. C's rule example now sits on both sides: the problem (AI
+  dropped the dialog rule) and the answer (the rule says filling is the usual case, so a popover can differ).
+
+Layouts kept from round 1 (he didn't comment on them): A two halves, B problems first, C problem beside answer.
+Sub point labels renamed so a label no longer repeats its title: 01. The system, Every part says what it's for;
+02. The rules, How AI should use it. B's problem labels: 01. Wrong parts, 02. Wrong rules. Covers: A, B, C, D in all three.
+
+Text, shared by all three versions except the headline:
+
+```json
+{
+ "eyebrow": "Set up for AI",
+ "heads": {
+  "A": "AI was building Mondai's screens, and it kept getting basic parts of the product wrong and following rules I never wrote.",
+  "B": "Once AI was building our screens, two problems showed up fast: the wrong parts on the screen and rules nobody on our team had set.",
+  "C": "AI was drawing buttons and sidebars Mondai doesn't have, and some of the rules it worked from were ones it had written itself."
+ },
+ "problems": [
+  "It drew our buttons in shapes Mondai doesn't use, and it added a sidebar and avatars the product doesn't have.",
+  "It also didn't follow the rules it was given. We had a rule that buttons in a dialog fill its width. AI dropped that rule, and from then on they never filled.",
+  "AI had also added rules of its own to its files."
+ ],
+ "sys": {
+  "label": "01. The system",
+  "title": "Every part says what it's for",
+  "body": [
+   "So I set the system up to explain itself. Each colour is named for what it's used for, such as selected. Those names are the only ones the colour picker shows.",
+   "105 of 106 components now have a note saying what they're for, up from 4 of 94. And 425 of 431 values have a token name that code can use."
+  ],
+  "img": "Image: the colour picker offering colour names such as selected, beside a component with its description."
+ },
+ "rules": {
+  "label": "02. The rules",
+  "title": "How AI should use it",
+  "body": [
+   "Then I wrote down how AI should use the system. Every agent that builds a Mondai screen gets the same brief and loads only the rules for the job it's doing.",
+   "Each rule now comes with its reason and the cases where it doesn't apply. The dialog rule says filling is the usual case, so AI keeps it for dialogs and leaves room for a popover that needs a different layout.",
+   "When I correct something, that correction becomes a rule."
+  ],
+  "img": "Image: the screen brief every building agent gets, beside one rule and its reason."
+ }
+}
+```
+
+Humanizer, run as the skill (draft, audit, final) on every line: the round 1 reversals rewritten as plain statements
+("and still", "instead", "copied the look", "not by me" gone); a "like selected, and" line split; A's first headline
+repeated its first line (buttons twice) and was rewritten. Copy guard: CS2COPY_PASS. Headlines at three lines (A 121
+characters at 720, B 130 and C 126 at 840).
+
+Reader check, three Sonnet runs on all three versions (`../reader-check/setup-r2/`, `result.txt`): B PASS. A FAIL on
+image order (each image sat above the text it shows): fixed, images now under their text. C FAIL on three shared flags:
+the headline and first problem both named buttons and sidebars (headline rewritten: "AI was building our screens and
+getting Mondai wrong in basic ways, and some of the rules it worked from were ones it had written itself.", 137
+characters at 840, three lines); "It also" lost its subject after the system answer (now "AI also didn't follow the
+rules it was given."); both images at the end sit away from their text (kept: that is C's layout, he can rule on it).
+Humanizer run again as the skill on the two changed C lines; no change. The fixed text is not rechecked. The
+independent Sonnet humanizer review did not run this round: the session's agent limit held it after the three
+reader runs (it counted held launches), so it is owed on his next turn.

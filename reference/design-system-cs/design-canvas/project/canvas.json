@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "Set up for AI, round 1",
+   "text": "Set up for AI, round 2",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 Problem beside answer\nEach problem sits next to what answered it. Both images at the end."
+   "text": "C \u00b7 Problem beside answer\nEach problem now opens plainly: the wrong parts, then the wrong rules. No checks. Look at whether the two pairs read as one story."
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Problems first\nThe two problems up top, then each answer with its image, alternating sides."
+   "text": "B \u00b7 Problems first\nThe two problems up top as wrong parts and wrong rules, then each answer with its image. Look at the headline."
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Two halves\nThe problems beside the headline, then in the system and around it, side by side."
+   "text": "A \u00b7 Two halves\nThe problems sit beside the headline, told the way you'd say them out loud. Look at the right column."
   },
   "s-master": {
    "x": 1520,
@@ -84,7 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "Master\nHero A is in. This section goes under it: the system set up to explain itself, and the rules AI builds by. Checks and your review come next.\nMy pick: A."
+   "text": "Master\nRound 2 rewrites the problems in plain words, drops checks (they come in the next section) and cuts the this but that lines.\nMy pick: A. Its headline leads on the buttons, the thing a reader can picture."
   }
  },
  "order": [
