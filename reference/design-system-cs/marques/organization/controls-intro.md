@@ -1,5 +1,9 @@
 # Concept animation editor: the controls
 
+**What this is for.** Her page is a reference for a visual language: how a picture tells a short story, its
+perspective, its motion and its weight. It is not a model for how CS3 is structured. CS3's story and order come from
+its own approved outline; these controls only shape how each of its pictures looks and plays.
+
 Every part of a concept visual Chadwick may want to change, grouped the way the editor should show them, each with a
 range, a unit and the value her page uses. The same list is in `controls.json` for the Editor session to load; this
 file is generated from it by `build-controls-md.mjs`, so edit the JSON and rebuild.
@@ -20,5 +24,7 @@ them is in view: steps not yet reached wait at 25% strength, each step lifts to 
 then the figure fades out and starts again. Both carry the same step bar underneath. The editor should offer both as
 the `trigger` mode, not as two tools.
 
-**Groups beyond the ten asked for.** Step bar is its own group because every animation on her page has one and it is
-how she signals position inside a figure.
+**Groups beyond the ten asked for.** Story devices comes first: the moves her pictures use to tell a story (start
+faint, show the wrong version then fix it, sweep a line to show something reading, carry work with a dot, bring a
+person in, close by returning to the start). `ORGANIZATION.md` explains each one. Step bar is its own group because
+every animation on her page has one.

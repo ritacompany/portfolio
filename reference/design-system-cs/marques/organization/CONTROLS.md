@@ -1,5 +1,9 @@
 # Concept animation editor: the controls
 
+**What this is for.** Her page is a reference for a visual language: how a picture tells a short story, its
+perspective, its motion and its weight. It is not a model for how CS3 is structured. CS3's story and order come from
+its own approved outline; these controls only shape how each of its pictures looks and plays.
+
 Every part of a concept visual Chadwick may want to change, grouped the way the editor should show them, each with a
 range, a unit and the value her page uses. The same list is in `controls.json` for the Editor session to load; this
 file is generated from it by `build-controls-md.mjs`, so edit the JSON and rebuild.
@@ -20,14 +24,39 @@ them is in view: steps not yet reached wait at 25% strength, each step lifts to 
 then the figure fades out and starts again. Both carry the same step bar underneath. The editor should offer both as
 the `trigger` mode, not as two tools.
 
-**Groups beyond the ten asked for.** Step bar is its own group because every animation on her page has one and it is
-how she signals position inside a figure.
+**Groups beyond the ten asked for.** Story devices comes first: the moves her pictures use to tell a story (start
+faint, show the wrong version then fix it, sweep a line to show something reading, carry work with a dot, bring a
+person in, close by returning to the start). `ORGANIZATION.md` explains each one. Step bar is its own group because
+every animation on her page has one.
+
+## Story devices
+
+| Control | Range | Her default | Source | Where it was read |
+|---|---|---|---|---|
+| Show the whole picture faint before it plays (`ghostFirst`) | on or off | on | measured | steps not reached wait at 25% in every chapter figure. The reader sees where the story ends before it starts. |
+| Open on the wrong version, then correct it (`wrongThenRight`) | on or off | on | measured | check figure: a dashed grey part is flagged, then the system part replaces it. |
+| Name the problem with a chip (`flagTheProblem`) | on or off | on | measured | check figure: a filled ink chip drops 3px into place under the wrong part. |
+| A line sweeps the drawing to show something reading it (`scanLine`) | on or off | on | measured | check figure: a 1px ink line with a 5% band travels 278 of 332 px. |
+| Sweep time (`scanDuration`) | 500 to 8000 ms, step 50 | 3990 ms | measured | scan 2100 authored ms x 1.9. |
+| Sweep band strength (`scanBand`) | 0 to 30 %, step 1 | 5 % | measured | scan band fill-opacity 0.05. |
+| A dot carries the work from one place to the next (`travelDot`) | on or off | on | measured | where and triage figures: a dot fades in, moves along the connector, fades out. |
+| Dot travel (`travelDistance`) | 20 to 200 px, step 2 | 84 px | measured | where figure dots travel 84 px; triage 40 px. |
+| A person appears where a human decides (`personEnters`) | on or off | on | measured | badge scales from 60% to full on triage. |
+| Only one outcome is filled ink (`emphasisOne`) | on or off | on | measured | overview: the ships card is the only filled card. |
+| Lines draw before the step they lead to (`causeFirst`) | on or off | on | measured | overview: a step fades in once 75% of its incoming lines have drawn. |
+| End by pulsing the place the story started (`closingPulse`) | on or off | on | measured | where figure: the system dims to 45% and back as the decision returns to it. |
+| Pulse a related part to tie two outcomes together (`linkPulse`) | on or off | on | measured | triage figure: a short arrow leaves the waiting part, then the becomes a component outcome dims to 45% and back. |
+| Hold the finished picture before replaying (`restOnEnd`) | on or off | on | measured | loop holds 2.5 s, then fades out and in over 0.6 s. |
+| Keep a quiet flow running on a timeline (`ambientFlow`) | on or off | on | measured | triage figure: four dots on the ship line, 3 s, 0.75 s apart. |
+| Caption for each beat (`beatCaption`) | one present tense sentence, subject first; a short label; none | one present tense sentence, subject first | measured | every step bar sentence is one present tense sentence. |
+| The story written once in full (`altStory`) | as the picture's accessible text; under the picture; off | as the picture's accessible text | measured | every chapter figure carries the whole story as one paragraph in its aria-label. |
+| Beats per picture (`beats`) | 2 to 12 count, step 1 | 6 count | measured | her figures use 5, 6 and 8 beats; the overview 5. |
 
 ## Layout
 
 | Control | Range | Her default | Source | Where it was read |
 |---|---|---|---|---|
-| Frame (`frame`) | cover (full content width, no slot); figure (slot behind the drawing) | figure (slot behind the drawing) | measured | .cover and .fig. Her overview diagram uses the cover frame; every in chapter diagram uses the figure frame. |
+| Frame (`frame`) | cover (full content width, no slot); figure (slot behind the drawing) | figure (slot behind the drawing) | measured | .cover and .fig. Her opening diagram uses the wide frame and plays once; her chapter diagrams use the slot frame and loop. |
 | Drawing width (`canvasWidth`) | 280 to 1040 px, step 1 | 592 px | measured | svg.dia width; cover is 1040. Figure drawings are 592 wide inside a 688 column; the cover is 1040. |
 | Drawing height (`canvasHeight`) | 160 to 700 px, step 1 | 369 px | measured | svg.dia heights 332, 468, 369. Her three figures are 332, 468 and 369 tall. |
 | Slot padding (`slotPadding`) | 0 to 96 px, step 4 | 48 px | measured | .fig__picthe pad token padding. 24 at 640px wide and below. |

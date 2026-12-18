@@ -9,6 +9,7 @@
   "inferred": "my reading, not a value on her page"
  },
  "requiredGroups": [
+  "story",
   "layout",
   "nodes",
   "connectors",
@@ -21,6 +22,200 @@
   "trigger"
  ],
  "groups": [
+  {
+   "id": "story",
+   "label": "Story devices",
+   "controls": [
+    {
+     "id": "ghostFirst",
+     "label": "Show the whole picture faint before it plays",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "steps not reached wait at 25% in every chapter figure",
+     "note": "The reader sees where the story ends before it starts."
+    },
+    {
+     "id": "wrongThenRight",
+     "label": "Open on the wrong version, then correct it",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "check figure: a dashed grey part is flagged, then the system part replaces it",
+     "note": ""
+    },
+    {
+     "id": "flagTheProblem",
+     "label": "Name the problem with a chip",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "check figure: a filled ink chip drops 3px into place under the wrong part",
+     "note": ""
+    },
+    {
+     "id": "scanLine",
+     "label": "A line sweeps the drawing to show something reading it",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "check figure: a 1px ink line with a 5% band travels 278 of 332 px",
+     "note": ""
+    },
+    {
+     "id": "scanDuration",
+     "label": "Sweep time",
+     "type": "range",
+     "unit": "ms",
+     "min": 500,
+     "max": 8000,
+     "step": 50,
+     "default": 3990,
+     "source": "measured",
+     "where": "scan 2100 authored ms x 1.9",
+     "note": ""
+    },
+    {
+     "id": "scanBand",
+     "label": "Sweep band strength",
+     "type": "range",
+     "unit": "%",
+     "min": 0,
+     "max": 30,
+     "step": 1,
+     "default": 5,
+     "source": "measured",
+     "where": "scan band fill-opacity 0.05",
+     "note": ""
+    },
+    {
+     "id": "travelDot",
+     "label": "A dot carries the work from one place to the next",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "where and triage figures: a dot fades in, moves along the connector, fades out",
+     "note": ""
+    },
+    {
+     "id": "travelDistance",
+     "label": "Dot travel",
+     "type": "range",
+     "unit": "px",
+     "min": 20,
+     "max": 200,
+     "step": 2,
+     "default": 84,
+     "source": "measured",
+     "where": "where figure dots travel 84 px; triage 40 px",
+     "note": ""
+    },
+    {
+     "id": "personEnters",
+     "label": "A person appears where a human decides",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "badge scales from 60% to full on triage",
+     "note": ""
+    },
+    {
+     "id": "emphasisOne",
+     "label": "Only one outcome is filled ink",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "overview: the ships card is the only filled card",
+     "note": ""
+    },
+    {
+     "id": "causeFirst",
+     "label": "Lines draw before the step they lead to",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "overview: a step fades in once 75% of its incoming lines have drawn",
+     "note": ""
+    },
+    {
+     "id": "closingPulse",
+     "label": "End by pulsing the place the story started",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "where figure: the system dims to 45% and back as the decision returns to it",
+     "note": ""
+    },
+    {
+     "id": "linkPulse",
+     "label": "Pulse a related part to tie two outcomes together",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "triage figure: a short arrow leaves the waiting part, then the becomes a component outcome dims to 45% and back",
+     "note": ""
+    },
+    {
+     "id": "restOnEnd",
+     "label": "Hold the finished picture before replaying",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "loop holds 2.5 s, then fades out and in over 0.6 s",
+     "note": ""
+    },
+    {
+     "id": "ambientFlow",
+     "label": "Keep a quiet flow running on a timeline",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "triage figure: four dots on the ship line, 3 s, 0.75 s apart",
+     "note": ""
+    },
+    {
+     "id": "beatCaption",
+     "label": "Caption for each beat",
+     "type": "select",
+     "options": [
+      "one present tense sentence, subject first",
+      "a short label",
+      "none"
+     ],
+     "default": "one present tense sentence, subject first",
+     "source": "measured",
+     "where": "every step bar sentence is one present tense sentence",
+     "note": ""
+    },
+    {
+     "id": "altStory",
+     "label": "The story written once in full",
+     "type": "select",
+     "options": [
+      "as the picture's accessible text",
+      "under the picture",
+      "off"
+     ],
+     "default": "as the picture's accessible text",
+     "source": "measured",
+     "where": "every chapter figure carries the whole story as one paragraph in its aria-label",
+     "note": ""
+    },
+    {
+     "id": "beats",
+     "label": "Beats per picture",
+     "type": "range",
+     "unit": "count",
+     "min": 2,
+     "max": 12,
+     "step": 1,
+     "default": 6,
+     "source": "measured",
+     "where": "her figures use 5, 6 and 8 beats; the overview 5",
+     "note": ""
+    }
+   ]
+  },
   {
    "id": "layout",
    "label": "Layout",
@@ -36,7 +231,7 @@
      "default": "figure (slot behind the drawing)",
      "source": "measured",
      "where": ".cover and .fig",
-     "note": "Her overview diagram uses the cover frame; every in chapter diagram uses the figure frame."
+     "note": "Her opening diagram uses the wide frame and plays once; her chapter diagrams use the slot frame and loop."
     },
     {
      "id": "canvasWidth",
@@ -1343,33 +1538,32 @@
   }
  ],
  "conceptTemplate": {
-  "about": "One concept as the editor should hold it. See ORGANIZATION.md, the reusable pattern.",
+  "about": "One concept visual as the editor should hold it: a short story told in beats. It describes the picture only; where it sits in CS3 is decided by the outline, not here.",
   "fields": {
-   "name": "plain name of the part, the same words in the map, the rail and the section",
-   "purpose": "one line: what the part does",
-   "overviewStep": "its step number in the one overview map, or null when it sits outside the map",
-   "section": "the CS3 section that explains it",
-   "subParts": "names of the sub parts, one per subtitle",
-   "visualKind": "overview, figure or still",
-   "steps": "list of {label, sentence}: each step of the animation with the one sentence the step bar shows",
-   "personStep": "index of the step a person decides, which gets the person badge, or null",
-   "emphasis": "index of the one outcome drawn as a filled card, or null"
+   "name": "what the picture shows, in plain words",
+   "story": "the whole story in one paragraph; also the picture's accessible text",
+   "beats": "list of {sentence, device, parts}: one present tense sentence per beat, the story device it uses (see the story group) and the parts that change",
+   "startsFrom": "ghost (whole picture faint), empty, or the wrong version",
+   "personBeat": "index of the beat where a person decides, or null",
+   "emphasis": "the one part drawn in full ink weight or in the signal colour, or null",
+   "ending": "rests on the result, or returns to where it started"
   },
   "example": {
    "name": "example concept",
-   "purpose": "placeholder to show the shape",
-   "overviewStep": 1,
-   "section": "setting it up",
-   "subParts": [],
-   "visualKind": "figure",
-   "steps": [
+   "story": "Placeholder to show the shape.",
+   "beats": [
     {
-     "label": "STEP ONE",
-     "sentence": "What happens in step one."
+     "sentence": "Something happens to one part.",
+     "device": "wrongThenRight",
+     "parts": [
+      "part a"
+     ]
     }
    ],
-   "personStep": null,
-   "emphasis": null
+   "startsFrom": "ghost",
+   "personBeat": null,
+   "emphasis": null,
+   "ending": "rests on the result"
   }
  }
 }

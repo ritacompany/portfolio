@@ -2,7 +2,7 @@
 
 OWNS: reference/design-system-cs/marques/organization/**
 
-Scope: map how nayaramarques.com/design-system organizes concepts, measure its visual system, write ORGANIZATION.md, CONTROLS.md and controls.json for the Editor session, and publish a private page with screenshots.
+Scope: read nayaramarques.com/design-system as a visual storytelling language (not a case study shape), measure its visual system, write ORGANIZATION.md, CONTROLS.md and controls.json for the Editor session, and publish a private page with screenshots. Reframed 18 Dec after Chadwick's note that the reference is for visual storytelling, never for CS3's structure.
 
 - [x] G1: controls.json and CONTROLS.md hold every required group with valid ranges, units and her defaults, and agree with each other
   CHECK: node check.mjs controls-only
@@ -25,3 +25,9 @@ Scope: map how nayaramarques.com/design-system organizes concepts, measure its v
 
 - [x] G6: a draft pull request is open and the parent session has one short message with the page link and branch
   EVIDENCE: draft PR https://github.com/ritacompany/portfolio/pull/122 (base claude/cs3-visual-library); send_message to the parent returned delivered with the page link, branch and PR.
+
+- [ ] G7: the private page is updated in place to the visual language reading, with no CS3 structure mapping left on it
+  EVIDENCE: pending
+
+- [ ] G8: the parent session has a short correction that the structure mapping is withdrawn and the controls gained a story devices group
+  EVIDENCE: pending

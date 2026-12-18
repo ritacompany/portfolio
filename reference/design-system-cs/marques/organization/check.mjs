@@ -10,7 +10,7 @@ const want = process.argv.includes('controls-only') ? ['controls'] : ['controls'
 
 // controls.json
 const d = JSON.parse(readFileSync(join(dir, 'controls.json'), 'utf8'));
-const req = ['layout', 'nodes', 'connectors', 'labels', 'type', 'colour', 'timing', 'easing', 'stagger', 'trigger'];
+const req = ['story', 'layout', 'nodes', 'connectors', 'labels', 'type', 'colour', 'timing', 'easing', 'stagger', 'trigger'];
 const gids = d.groups.map(g => g.id);
 req.forEach(r => need(gids.includes(r), `missing group ${r}`));
 const ids = new Set();
@@ -32,6 +32,7 @@ for (const g of d.groups) {
     else need(false, `${c.id} unknown type ${c.type}`);
   }
 }
+need(!('overviewStep' in d.conceptTemplate.fields) && !('section' in d.conceptTemplate.fields), 'conceptTemplate still places concepts in CS3 structure');
 need(n >= 60, `only ${n} controls`);
 const md = readFileSync(join(dir, 'CONTROLS.md'), 'utf8');
 ids.forEach(id => need(md.includes('`' + id + '`'), `CONTROLS.md misses ${id}`));
@@ -42,10 +43,16 @@ if (want.includes('organization')) {
   need(existsSync(p), 'ORGANIZATION.md missing');
   if (existsSync(p)) {
     const o = readFileSync(p, 'utf8');
-    ['## The organization model', '## Measured visual system', '## How CS3 maps onto it', '## What fits', '## What does not fit', '## Measured and inferred']
+    ['## How to read this', '## The storytelling devices', '## How words and picture split the telling', '## Weight and perspective', '## Where CS3 goes further than hers', '## Measured visual system', '## Measured and inferred']
       .forEach(h => need(o.includes(h), `ORGANIZATION.md lacks "${h}"`));
-    ['The system I designed', 'Setting it up', 'How it holds my standard', 'The system at work', "What's still open"]
-      .forEach(s => need(o.toLowerCase().includes(s.toLowerCase()), `ORGANIZATION.md does not map CS3 section "${s}"`));
+    const devices = (o.split('## The storytelling devices')[1] || '').split('\n## ')[0].match(/^### \d+\./gm) || [];
+    need(devices.length >= 8, `only ${devices.length} storytelling devices`);
+    const body = (o.split('## The storytelling devices')[1] || '');
+    const blocks = body.split(/^### /m).slice(1).map(b => b.split('\n## ')[0]);
+    blocks.forEach((b, i) => ['**She:**', '**Reader:**', '**CS3:**'].forEach(k => need(b.includes(k), `device ${i + 1} lacks ${k}`)));
+    // the reference shapes the visual language only, never CS3's structure
+    ['How CS3 maps onto it', 'Place in a CS3 overview', 'Where the overview sits', 'CS3 section | Marques equivalent', 'opens "setting it up"']
+      .forEach(b => need(!o.includes(b), `ORGANIZATION.md maps CS3 structure onto hers: "${b}"`));
   }
 }
 
