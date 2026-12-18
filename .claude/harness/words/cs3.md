@@ -200,3 +200,6 @@ Oh, well, we don't wait, what? Wait, I thought we had like all this kind of stuf
 ## 2026-12-18T17:18Z session 29b6ff23-dc6
 Okay, do you want to start a new s or yeah, rebuild the three versions and what are you saying session can keep going if it gets processed for a roomless file, so hold everything. But the point is because I can't monitor how many token uses we have in the UI now that I can't see when it's time to compress, and you're just gonna automatically do it, and then I'll be like, Oh my gosh, hopefully, didn't get rid of important stuff
 
+## 2026-12-18T17:31Z session e24b2fb7-ce4
+I think the problem with this is it sounds more reactive rather than proactive and we need to show that we're being proactive which was how the work was actually done this makes it sound more like oh things were messed up so I decided to fix it like technically speaking that's kind of true but that's just part of the iterative process but the way he wrote it doesn't sound proactive
+
