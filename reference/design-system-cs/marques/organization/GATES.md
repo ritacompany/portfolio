@@ -18,7 +18,7 @@ Scope: map how nayaramarques.com/design-system organizes concepts, measure its v
   EVIDENCE: 18 Dec, scratch copy with canvasWidth default 99999, one em dash and one double hyphen planted: check.mjs printed all three failures and exited 1; rerun after every checker change.
 
 - [x] G4: CONTROLS.md and controls.json are pushed on claude/cs3-marques-organization before the rest is polished
-  EVIDENCE: commit e46340c pushed first, holding only controls.json, CONTROLS.md and GATES.md; ORGANIZATION.md came in the next commit.
+  EVIDENCE: commit e46340c pushed first, holding controls.json, CONTROLS.md, their build script, the checker and GATES.md; ORGANIZATION.md came in the next commit.
 
 - [x] G5: a private Artifact page shows the organization map with screenshots, and no screenshot is committed
   EVIDENCE: https://claude.ai/artifact/QMuE2pqwrd5syX7ZgAMsD5 (private), built on the tool-defaults starter, tool-check passed at five widths; screenshots live only inside that page; check.mjs fails on any image file in this folder and passes.
