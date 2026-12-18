@@ -1,0 +1,670 @@
+// Concept animator: the editor. Concepts live in tabs; the panel is drawn from CA.FIELDS; the preview is the
+// same player every export carries. State autosaves through Tool.store.
+(function () {
+  'use strict';
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const uid = () => Math.random().toString(36).slice(2, 8);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  const OS_REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const fromPreset = (pr) => {
+    const c = { id: uid(), name: pr.name, type: pr.type, p: clone(pr.p || {}), nodes: clone(pr.nodes), from: pr.id };
+    c.origin = clone({ type: c.type, p: c.p, nodes: c.nodes });
+    return c;
+  };
+  const first = fromPreset(CA.PRESETS[0]);
+  const st = Tool.store('concept-animator-v1', {
+    concepts: [first], active: first.id, sel: {}, presets: [], w: innerWidth < 600 ? 'phone' : 'wide', compare: false, reduced: OS_REDUCE, t: {},
+  });
+  if (!st.get().concepts || !st.get().concepts.length) st.set({ concepts: [first], active: first.id });
+
+  const S = () => st.get();
+  const active = () => S().concepts.find((c) => c.id === S().active) || S().concepts[0];
+  const P = () => CA.params(active());
+  const selIndex = () => { const i = S().sel[active().id]; return i == null || i >= active().nodes.length ? -1 : i; };
+  function update(fn, how = 'layout') {
+    const s = S();
+    const concepts = s.concepts.map((c) => (c.id === s.active ? fn(clone(c)) || c : c));
+    st.set({ concepts });
+    render(how);
+  }
+  const GATES = new Set(['lineStyle', 'arrow', 'narrowMode', 'trigger', 'loop', 'slot', 'travelDot', 'showSteps']);
+  const setP = (patch, how) => {
+    update((c) => { c.p = { ...c.p, ...patch }; return c; }, how);
+    if (Object.keys(patch).some((k) => GATES.has(k))) drawPanes();
+  };
+
+  // ---------- tabs: one concept per tab ----------
+  let menuOpen = null, renaming = false;
+  function closeMenu() { if (menuOpen) { menuOpen.remove(); menuOpen = null; } }
+  document.addEventListener('pointerdown', (e) => { if (menuOpen && !menuOpen.contains(e.target) && !e.target.closest('[data-menu-btn]')) closeMenu(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+  function menu(anchor, items) {
+    closeMenu();
+    const m = document.createElement('div');
+    m.className = 'menu'; m.setAttribute('role', 'menu');
+    for (const it of items) {
+      if (it === '-') { m.appendChild(document.createElement('hr')); continue; }
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'row' + (it.sub ? ' stack' : '') + (it.danger ? ' danger' : ''); b.setAttribute('role', 'menuitem');
+      b.innerHTML = '<span></span>' + (it.sub ? '<small></small>' : '');
+      b.firstChild.textContent = it.label; if (it.sub) b.lastChild.textContent = it.sub;
+      if (it.id) b.id = it.id;
+      b.onclick = () => {
+        if (it.danger && b.dataset.armed !== 'true') { b.dataset.armed = 'true'; b.firstChild.textContent = it.confirm; return; }
+        closeMenu(); it.run();
+      };
+      m.appendChild(b);
+    }
+    document.body.appendChild(m);
+    const r = anchor.getBoundingClientRect();
+    const w = Math.max(240, m.offsetWidth);
+    m.style.left = Math.max(8, Math.min(r.left, innerWidth - w - 8)) + 'px';
+    m.style.top = r.bottom + 6 + scrollY + 'px';
+    menuOpen = m;
+    m.querySelector('button')?.focus();
+  }
+  function drawTabs() {
+    const bar = $('#tabs');
+    bar.textContent = '';
+    for (const c of S().concepts) {
+      const on = c.id === S().active;
+      const t = document.createElement('div');
+      t.className = 'ctab'; t.setAttribute('role', 'tab'); t.setAttribute('aria-selected', String(on)); t.dataset.id = c.id;
+      if (on && renaming) {
+        const inp = document.createElement('input');
+        inp.value = c.name; inp.setAttribute('aria-label', 'Concept name'); inp.id = 'renameInput';
+        const done = (keep) => { if (!renaming) return; renaming = false; if (keep && inp.value.trim()) update((x) => { x.name = inp.value.trim(); return x; }, 'chrome'); else drawTabs(); };
+        inp.onkeydown = (e) => { if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); };
+        inp.onblur = () => done(true);
+        t.appendChild(inp);
+        bar.appendChild(t);
+        requestAnimationFrame(() => { inp.focus(); inp.select(); });
+        continue;
+      }
+      const nb = document.createElement('button');
+      nb.type = 'button'; nb.className = 'name';
+      nb.innerHTML = '<span></span><span class="kind"></span>';
+      nb.firstChild.textContent = c.name; nb.lastChild.textContent = CA.TYPES[c.type].name;
+      nb.onclick = () => { if (S().active !== c.id) { st.set({ active: c.id }); render('all'); } };
+      nb.ondblclick = () => { renaming = true; drawTabs(); };
+      t.appendChild(nb);
+      if (on) {
+        const more = document.createElement('button');
+        more.type = 'button'; more.className = 'ib more'; more.dataset.menuBtn = '1';
+        more.setAttribute('aria-label', 'Rename, duplicate or delete this concept'); more.title = 'Rename, duplicate or delete';
+        more.innerHTML = '<svg class="i" viewBox="0 0 20 20" fill="currentColor"><circle cx="5" cy="10" r="1.4"/><circle cx="10" cy="10" r="1.4"/><circle cx="15" cy="10" r="1.4"/></svg>';
+        more.onclick = () => menu(more, [
+          { label: 'Rename', id: 'mRename', run: () => { renaming = true; drawTabs(); } },
+          { label: 'Duplicate', id: 'mDuplicate', run: duplicate },
+          { label: 'Reset to how it started', id: 'mReset', run: () => update((x) => { x.type = x.origin.type; x.p = clone(x.origin.p); x.nodes = clone(x.origin.nodes); return x; }, 'all') },
+          '-',
+          { label: 'Delete this concept', id: 'mDelete', danger: true, confirm: 'Click again to delete it', run: remove },
+        ]);
+        t.appendChild(more);
+      }
+      bar.appendChild(t);
+    }
+    const wrap = document.createElement('div');
+    wrap.className = 'addwrap';
+    const add = document.createElement('button');
+    add.type = 'button'; add.className = 'tb'; add.id = 'addConcept'; add.dataset.menuBtn = '1';
+    add.innerHTML = '<svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 4v12M4 10h12"/></svg>New concept';
+    add.onclick = () => menu(add, Object.entries(CA.TYPES).map(([k, T]) => ({ label: T.name, sub: T.blurb, id: 'new-' + k, run: () => addConcept(k) })));
+    wrap.appendChild(add);
+    bar.appendChild(wrap);
+  }
+  function addConcept(type) {
+    const pr = CA.PRESETS.find((x) => x.type === type && x.builtIn) || CA.PRESETS[0];
+    const c = fromPreset(pr);
+    const n = S().concepts.filter((x) => x.type === type).length;
+    c.name = 'New ' + CA.TYPES[type].name.toLowerCase() + (n ? ' ' + (n + 1) : '');
+    st.set({ concepts: [...S().concepts, c], active: c.id });
+    render('all');
+  }
+  function duplicate() {
+    const c = clone(active());
+    c.id = uid(); c.name = c.name + ' copy';
+    const list = S().concepts.slice(); list.splice(list.findIndex((x) => x.id === S().active) + 1, 0, c);
+    st.set({ concepts: list, active: c.id });
+    render('all');
+  }
+  function remove() {
+    const list = S().concepts.filter((x) => x.id !== S().active);
+    if (!list.length) list.push(fromPreset(CA.PRESETS[0]));
+    st.set({ concepts: list, active: list[Math.max(0, S().concepts.findIndex((x) => x.id === S().active) - 1)].id });
+    render('all');
+  }
+
+  // ---------- left: nodes and presets ----------
+  function drawNodes() {
+    const nav = $('#nodeList'); nav.textContent = '';
+    const c = active(), si = selIndex();
+    c.nodes.forEach((n, i) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'row'; b.setAttribute('aria-current', String(i === si));
+      b.innerHTML = '<span></span><i class="tag"></i>';
+      b.firstChild.textContent = n.label || 'Untitled node';
+      b.lastChild.textContent = c.type === 'flow' ? 'step ' + ((n.step || 0) + 1) : '';
+      b.onclick = () => selectNode(i, true);
+      nav.appendChild(b);
+    });
+  }
+  function selectNode(i, openTab) {
+    st.set({ sel: { ...S().sel, [active().id]: i } });
+    drawNodes(); drawNodePane(); markSel();
+    if (openTab) $('#tabNode').click();
+  }
+  function drawPresets() {
+    const nav = $('#presetList'); nav.textContent = '';
+    const all = [...CA.PRESETS, ...S().presets];
+    for (const pr of all) {
+      const b = document.createElement('div');
+      b.className = 'row'; b.style.paddingRight = '4px';
+      const open = document.createElement('button');
+      open.type = 'button'; open.style.cssText = 'flex:1;text-align:left;display:flex;gap:8px;align-items:center;min-width:0';
+      open.innerHTML = '<span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></span><i class="tag"></i>';
+      open.firstChild.textContent = pr.name; open.lastChild.textContent = CA.TYPES[pr.type].name;
+      open.title = 'Open as a new tab';
+      open.onclick = () => { const c = fromPreset(pr); st.set({ concepts: [...S().concepts, c], active: c.id }); render('all'); };
+      b.appendChild(open);
+      if (!pr.builtIn) {
+        const x = document.createElement('button');
+        x.type = 'button'; x.className = 'x'; x.setAttribute('aria-label', 'Delete the preset ' + pr.name); x.title = 'Delete this preset';
+        x.innerHTML = '<svg viewBox="0 0 20 20" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 5l10 10M15 5L5 15"/></svg>';
+        x.onclick = () => { st.set({ presets: S().presets.filter((q) => q.id !== pr.id) }); drawPresets(); };
+        b.appendChild(x);
+      }
+      nav.appendChild(b);
+    }
+  }
+  $('#savePreset').onclick = () => {
+    const c = active();
+    const pr = { id: 'u' + uid(), name: c.name, type: c.type, p: clone(c.p), nodes: clone(c.nodes) };
+    st.set({ presets: [...S().presets, pr] });
+    drawPresets();
+    const b = $('#savePreset'); const t = b.lastChild.textContent; b.lastChild.textContent = 'Saved as a preset'; setTimeout(() => (b.lastChild.textContent = t), 1400);
+  };
+  $('#addNode').onclick = () => setCount(active().nodes.length + 1);
+  function setCount(n) {
+    n = Math.max(1, Math.min(24, n | 0));
+    update((c) => {
+      while (c.nodes.length < n) {
+        const last = c.nodes[c.nodes.length - 1] || { bars: 2, icon: 'dots', step: -1 };
+        c.nodes.push({ label: 'Step ' + (c.nodes.length + 1), icon: last.icon === 'none' ? 'none' : 'dots', bars: 2, step: (last.step || 0) + 1 });
+      }
+      c.nodes.length = n;
+      return c;
+    });
+  }
+
+  // ---------- right: the controls, drawn from the schema ----------
+  const chev = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg>';
+  const open = () => S().openGroups || { layout: true, timing: true };
+  function numCtl(f, val, on) {
+    const row = document.createElement('div'); row.className = 'ctl'; row.dataset.k = f.k;
+    const id = 'f-' + f.k;
+    row.innerHTML = `<label class="cl" for="${id}"></label><input type="range" aria-label=""><label class="nf"><input type="number" id="${id}"><span class="u"></span></label>`;
+    const [lab, rg] = [row.children[0], row.children[1]];
+    const inp = row.querySelector('input[type=number]');
+    lab.textContent = f.label; rg.setAttribute('aria-label', f.label + ' slider');
+    for (const e of [rg, inp]) { e.min = f.min; e.max = f.max; e.step = f.step; e.value = val; }
+    row.querySelector('.u').textContent = f.unit || '';
+    const set = (v, from) => {
+      v = Math.max(f.min, Math.min(f.max, +v));
+      if (!isFinite(v)) return;
+      v = +v.toFixed(4);
+      if (from !== rg) rg.value = v;
+      if (from !== inp) inp.value = v;
+      on(v);
+    };
+    rg.addEventListener('input', () => set(rg.value, rg));
+    inp.addEventListener('input', () => { if (inp.value !== '') set(inp.value, inp); });
+    inp.addEventListener('blur', () => { inp.value = rg.value; });
+    lab.addEventListener('pointerdown', (e) => {
+      e.preventDefault(); lab.setPointerCapture(e.pointerId);
+      const x0 = e.clientX, v0 = +inp.value || 0;
+      const move = (m) => set(v0 + Math.round((m.clientX - x0) / 2) * f.step * (m.shiftKey ? 10 : 1));
+      const up = () => { lab.removeEventListener('pointermove', move); lab.removeEventListener('pointerup', up); };
+      lab.addEventListener('pointermove', move); lab.addEventListener('pointerup', up);
+    });
+    if (f.hint) { const h = document.createElement('p'); h.className = 'hint'; h.textContent = f.hint; row.appendChild(h); }
+    return row;
+  }
+  function segCtl(f, val, on) {
+    const row = document.createElement('div'); row.className = 'ctl'; row.dataset.k = f.k;
+    row.innerHTML = '<span class="cl plain"></span><div class="seg wide2" role="group"></div>';
+    row.firstChild.textContent = f.label;
+    const seg = row.lastChild; seg.setAttribute('aria-label', f.label);
+    for (const [v, l] of f.opts) {
+      const b = document.createElement('button'); b.type = 'button'; b.textContent = l; b.dataset.v = v;
+      b.setAttribute('aria-pressed', String(v === val));
+      b.onclick = () => { $$('button', seg).forEach((x) => x.setAttribute('aria-pressed', String(x === b))); on(v); };
+      seg.appendChild(b);
+    }
+    if (f.hint) { const h = document.createElement('p'); h.className = 'hint'; h.textContent = f.hint; row.appendChild(h); }
+    return row;
+  }
+  function selectCtl(f, val, on, opts) {
+    const row = document.createElement('div'); row.className = 'ctl'; row.dataset.k = f.k;
+    const id = 'f-' + f.k;
+    row.innerHTML = `<label class="cl plain" for="${id}"></label><select class="wide2" id="${id}"></select>`;
+    row.firstChild.textContent = f.label;
+    const sel = row.lastChild;
+    for (const [v, l] of opts || f.opts) { const o = document.createElement('option'); o.value = v; o.textContent = l; sel.appendChild(o); }
+    sel.value = val;
+    sel.addEventListener('input', () => on(sel.value));
+    return row;
+  }
+  function colorCtl(f, val, on) {
+    const row = document.createElement('div'); row.className = 'ctl'; row.dataset.k = f.k;
+    row.innerHTML = '<span class="cl plain"></span><label class="cf wide2"><input type="color"><input type="text" maxlength="7"></label>';
+    row.firstChild.textContent = f.label;
+    const [sw, hx] = $$('input', row);
+    sw.value = val; hx.value = val; sw.setAttribute('aria-label', f.label + ' colour'); hx.setAttribute('aria-label', f.label + ' hex');
+    sw.addEventListener('input', () => { hx.value = sw.value; on(sw.value); });
+    hx.addEventListener('input', () => { const v = hx.value.startsWith('#') ? hx.value : '#' + hx.value; if (/^#[0-9a-f]{6}$/i.test(v)) { sw.value = v.toLowerCase(); on(v.toLowerCase()); } });
+    return row;
+  }
+  function switchCtl(f, val, on) {
+    const row = document.createElement('div'); row.className = 'ctl full'; row.dataset.k = f.k;
+    row.innerHTML = '<label class="sw"><span></span><input type="checkbox"></label>';
+    row.querySelector('span').textContent = f.label;
+    const cb = row.querySelector('input'); cb.checked = !!val;
+    cb.addEventListener('input', () => on(cb.checked));
+    return row;
+  }
+  function textCtl(f, val, on, area) {
+    const row = document.createElement('div'); row.className = 'ctl full'; row.dataset.k = f.k;
+    const id = 'f-' + f.k;
+    row.innerHTML = `<label class="cl plain" for="${id}"></label>` + (area ? `<textarea id="${id}" rows="2"></textarea>` : `<input class="tx" type="text" id="${id}">`);
+    row.firstChild.textContent = f.label;
+    const inp = row.lastChild; inp.value = val || '';
+    if (f.ph) inp.placeholder = f.ph;
+    inp.addEventListener('input', () => on(inp.value));
+    return row;
+  }
+  function curvePath(c) {
+    const B = ConceptPlayer.bezier(c), pts = [];
+    for (let i = 0; i <= 40; i++) { const x = i / 40, y = B(x); pts.push(`${(6 + x * 44).toFixed(1)} ${(50 - y * 44).toFixed(1)}`); }
+    return 'M' + pts.join('L');
+  }
+  function easeCtl(f, p, onName, onCustom) {
+    const row = selectCtl(f, p[f.k], (v) => { onName(v); paint(); });
+    const box = document.createElement('div'); box.className = 'ease';
+    box.innerHTML = '<svg viewBox="0 0 56 56" aria-hidden="true"><path class="ax" d="M6 50H50M6 50V6"/><path class="cv"/></svg><span class="hint">The curve each move follows over its duration.</span><div class="cust"></div>';
+    row.appendChild(box);
+    const cust = $('.cust', box);
+    let cur = (p[f.k] === 'custom' ? p[f.custom] : ConceptPlayer.EASES[p[f.k]]) || [0.22, 1, 0.36, 1];
+    const paint = () => {
+      const name = $('select', row).value;
+      const c = name === 'custom' ? cur : ConceptPlayer.EASES[name];
+      $('.cv', box).setAttribute('d', curvePath(c));
+      cust.hidden = name !== 'custom';
+    };
+    ['x1', 'y1', 'x2', 'y2'].forEach((k, i) => {
+      const l = document.createElement('label'); l.className = 'nf';
+      l.innerHTML = '<input type="number" step="0.01">';
+      const inp = l.firstChild; inp.value = cur[i]; inp.min = i % 2 ? -1 : 0; inp.max = i % 2 ? 2 : 1; inp.setAttribute('aria-label', f.label + ' curve ' + k);
+      inp.addEventListener('input', () => { if (inp.value === '') return; cur = cur.slice(); cur[i] = Math.max(+inp.min, Math.min(+inp.max, +inp.value)); onCustom(cur); paint(); });
+      cust.appendChild(l);
+    });
+    paint();
+    return row;
+  }
+  const HOW = (f) => (f.g === 'timing' || f.g === 'drawing' || f.g === 'order' ? 'motion' : 'layout');
+  function control(f, p, onSet) {
+    if (f.t === 'num') return numCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
+    if (f.t === 'seg') return segCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
+    if (f.t === 'select') return selectCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
+    if (f.t === 'color') return colorCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, 'layout'));
+    if (f.t === 'switch') return switchCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
+    if (f.t === 'ease') return easeCtl(f, p, (v) => onSet({ [f.k]: v }, 'motion'), (v) => onSet({ [f.custom]: v }, 'motion'));
+    return document.createElement('div');
+  }
+  function drawPanes() {
+    const c = active(), p = P();
+    for (const tab of ['design', 'motion']) {
+      const pane = $(tab === 'design' ? '#paneDesign' : '#paneMotion');
+      const keep = pane.scrollTop;
+      pane.textContent = '';
+      for (const gp of CA.GROUPS.filter((x) => x.tab === tab)) {
+        const fields = CA.FIELDS.filter((f) => f.g === gp.id && (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p)));
+        if (!fields.length) continue;
+        const d = document.createElement('details');
+        d.className = 'group'; d.open = !!open()[gp.id]; d.dataset.g = gp.id;
+        d.innerHTML = `<summary><span></span>${chev}</summary><div class="ctls"></div>`;
+        d.querySelector('summary span').textContent = gp.title;
+        d.addEventListener('toggle', () => st.set({ openGroups: { ...open(), [gp.id]: d.open } }));
+        const box = d.lastChild;
+        for (const f of fields) {
+          if (f.k === 'nodeCount') { box.appendChild(numCtl(f, c.nodes.length, (v) => setCount(v))); continue; }
+          box.appendChild(control(f, p, setP));
+        }
+        if (gp.id === 'colours') {
+          const r = document.createElement('div'); r.className = 'btnrow';
+          r.innerHTML = '<button class="ghost" type="button" data-scheme="paper">Light paper</button><button class="ghost" type="button" data-scheme="dark">Portfolio dark</button>';
+          $$('button', r).forEach((b) => (b.onclick = () => { setP(SCHEMES[b.dataset.scheme]); drawPanes(); }));
+          box.appendChild(r);
+        }
+        pane.appendChild(d);
+      }
+      if (tab === 'design') {
+        const h = document.createElement('p'); h.className = 'hint';
+        h.textContent = 'Drag a label sideways to scrub its value; hold Shift for bigger steps. Sizes are in the drawing\'s own pixels at its full width.';
+        pane.appendChild(h);
+      }
+      pane.scrollTop = keep;
+    }
+    drawNodePane();
+  }
+  const SCHEMES = {
+    paper: { ground: '#faf8f4', card: '#ffffff', stroke: '#111111', ink: '#111111', muted: '#696969', skeleton: '#e2ded6', dark: '#111111', darkInk: '#ffffff', darkSkeleton: '#646464', ghost: '#b9b4ab', slotColour: '#efebe4' },
+    dark: { ground: '#0d0e0d', card: '#151715', stroke: '#5c675d', ink: '#eefae8', muted: '#a4aea3', skeleton: '#2a2e29', dark: '#eefae8', darkInk: '#0d0e0d', darkSkeleton: '#b5bdb1', ghost: '#434942', slotColour: '#131513' },
+  };
+
+  const NODE_FIELDS = [
+    { k: 'label', label: 'Title', t: 'text', ph: 'What this step is' },
+    { k: 'sub', label: 'Detail under the title', t: 'area', ph: 'Optional, one short line' },
+    { k: 'step', label: 'Step', t: 'num', min: 1, max: 24, step: 1, flow: true, hint: 'Nodes that share a step arrive together as branches' },
+    { k: 'icon', label: 'Icon', t: 'select' },
+    { k: 'badge', label: 'Badge', t: 'seg', opts: CA.BADGE_OPTS },
+    { k: 'look', label: 'Look', t: 'seg', opts: [['plain', 'Plain'], ['dark', 'Emphasis'], ['ghost', 'Pending']], hint: 'Emphasis fills the node; pending draws it dashed' },
+    { k: 'bars', label: 'Placeholder lines', t: 'num', min: 0, max: 8, step: 1 },
+    { k: 'h', label: 'Height', t: 'num', min: 0, max: 400, step: 1, unit: 'px', hint: '0 sizes it from its lines' },
+    { k: 'space', label: 'Extra space before', t: 'num', min: -60, max: 200, step: 1, unit: 'px' },
+  ];
+  const setNode = (i, patch, how = 'layout') => update((c) => { c.nodes[i] = { ...c.nodes[i], ...patch }; return c; }, how);
+  function drawNodePane() {
+    const pane = $('#paneNode'); pane.textContent = '';
+    const c = active(), i = selIndex();
+    if (i < 0) {
+      const h = document.createElement('p'); h.className = 'hint';
+      h.textContent = 'Pick a node in the list on the left, or click one in the preview, to edit its words and look.';
+      pane.appendChild(h); return;
+    }
+    const n = c.nodes[i];
+    const head = document.createElement('p'); head.className = 'label'; head.textContent = `Node ${i + 1} of ${c.nodes.length}`;
+    pane.appendChild(head);
+    const box = document.createElement('div'); box.className = 'ctls';
+    for (const f of NODE_FIELDS) {
+      if (f.flow && c.type !== 'flow') continue;
+      const v = f.k === 'step' ? (n.step || 0) + 1 : n[f.k];
+      let row;
+      const fk = { ...f, k: 'node-' + f.k };
+      if (f.t === 'text') row = textCtl(fk, v, (x) => { setNode(i, { label: x }, 'text'); });
+      else if (f.t === 'area') row = textCtl(fk, v, (x) => { setNode(i, { sub: x }, 'text'); }, true);
+      else if (f.t === 'num') row = numCtl(fk, v || 0, (x) => setNode(i, { [f.k]: f.k === 'step' ? x - 1 : x }));
+      else if (f.t === 'select') row = selectCtl(fk, n.icon || 'none', (x) => setNode(i, { icon: x }), CA.ICON_OPTS.map((k) => [k, k === 'none' ? 'No icon' : k[0].toUpperCase() + k.slice(1)]));
+      else if (f.k === 'badge') row = segCtl(fk, n.badge || 'none', (x) => setNode(i, { badge: x }));
+      else if (f.k === 'look') row = segCtl(fk, n.look || (n.dark ? 'dark' : 'plain'), (x) => setNode(i, { look: x, dark: x === 'dark' }));
+      box.appendChild(row);
+    }
+    pane.appendChild(box);
+    const acts = document.createElement('div'); acts.className = 'btnrow';
+    acts.innerHTML = '<button class="ghost" type="button" data-a="up">Move earlier</button><button class="ghost" type="button" data-a="down">Move later</button><button class="ghost" type="button" data-a="dup">Duplicate node</button><button class="ghost" type="button" data-a="del">Delete node</button>';
+    acts.onclick = (e) => {
+      const a = e.target.closest('[data-a]')?.dataset.a; if (!a) return;
+      update((x) => {
+        const ns = x.nodes;
+        if (a === 'up' && i > 0) { [ns[i - 1], ns[i]] = [ns[i], ns[i - 1]]; S().sel[x.id] = i - 1; }
+        if (a === 'down' && i < ns.length - 1) { [ns[i + 1], ns[i]] = [ns[i], ns[i + 1]]; S().sel[x.id] = i + 1; }
+        if (a === 'dup') { ns.splice(i + 1, 0, { ...clone(ns[i]), label: (ns[i].label || 'Node') + ' copy' }); S().sel[x.id] = i + 1; }
+        if (a === 'del' && ns.length > 1) { ns.splice(i, 1); S().sel[x.id] = Math.min(i, ns.length - 1); }
+        return x;
+      });
+    };
+    pane.appendChild(acts);
+  }
+
+  // ---------- preview and transport ----------
+  const WIDTHS = { wide: 1040, mid: 720, phone: 358 };
+  let players = [], frames = [], data = null, raf = 0;
+  function dataFor(c, tag) { return CA.toData(c, tag + c.id); }
+  function drawPreview(keepT, autoplay) {
+    const box = $('#frames');
+    players.forEach((p) => p.destroy());
+    players = []; frames = [];
+    box.textContent = '';
+    const c = active();
+    const list = [{ title: S().compare ? 'Now' : '', c }];
+    if (S().compare && c.origin) list.unshift({ title: 'As it started', c: { ...c, type: c.origin.type, p: c.origin.p, nodes: c.origin.nodes } });
+    const fw = WIDTHS[S().w];
+    for (const it of list) {
+      const wrap = document.createElement('div'); wrap.className = 'fwrap';
+      const h = document.createElement('div'); h.className = 'ftitle'; h.innerHTML = '<span></span><span class="scale"></span>';
+      h.firstChild.textContent = it.title || `${it.c.name}, ${CA.TYPES[it.c.type].name.toLowerCase()} with ${it.c.nodes.length} nodes`;
+      wrap.appendChild(h);
+      const fit = document.createElement('div'); fit.className = 'fit';
+      const frame = document.createElement('div'); frame.className = 'frame page';
+      const d = dataFor(it.c, it.title ? (it.title === 'Now' ? 'b' : 'a') : 'm');
+      frame.style.width = fw + 32 + 'px';
+      frame.style.setProperty('--pg', d.tokens.ground);
+      const host = document.createElement('figure');
+      frame.appendChild(host); fit.appendChild(frame); wrap.appendChild(fit); box.appendChild(wrap);
+      const reduce = S().reduced;
+      const pl = ConceptPlayer.mount(host, d, { manual: true, reduce, force: true, width: fw, onTime: it.title === 'As it started' ? null : onTime, onEnd: () => setPlaying(false) });
+      players.push(pl); frames.push({ fit, frame, host });
+      if (it.c === c) data = d;
+      host.addEventListener('click', (e) => {
+        const g = e.target.closest('.ca__node'); if (!g || it.title === 'As it started') return;
+        const idx = [...host.querySelectorAll('.ca__node')].indexOf(g);
+        if (idx >= 0) selectNode(idx, true);
+      });
+    }
+    fitFrames();
+    const main = players[players.length - 1];
+    const tt = S().reduced ? main.total : keepT != null ? Math.min(keepT, main.total) : 0;
+    players.forEach((p) => p.seek(tt));
+    drawTicks(main);
+    markSel();
+    if (autoplay && !S().reduced) play(0);
+    else onTime(tt, null);
+  }
+  function fitFrames() {
+    const avail = $('#frames').getBoundingClientRect().width;
+    for (const f of frames) {
+      const w = f.frame.offsetWidth, h = f.frame.offsetHeight;
+      const s = Math.min(1, avail / w);
+      f.frame.style.transform = `scale(${s})`;
+      f.fit.style.height = Math.ceil(h * s) + 'px';
+      f.fit.style.width = Math.ceil(w * s) + 'px';
+      f.fit.style.margin = '0 auto';
+    }
+    const s = frames[0] ? Math.min(1, avail / frames[0].frame.offsetWidth) : 1;
+    $$('.ftitle .scale').forEach((e) => (e.textContent = s < 1 ? `Shown at ${Math.round(s * 100)} percent to fit` : 'Shown at full size'));
+  }
+  new ResizeObserver(() => fitFrames()).observe($('#frames'));
+  function markSel() {
+    const i = selIndex();
+    frames.forEach((f, k) => {
+      if (S().compare && k === 0) return;
+      $$('.ca__node', f.host).forEach((g, j) => g.classList.toggle('is-sel', j === i));
+    });
+  }
+  function drawTicks(pl) {
+    const wrap = $('#scrubWrap');
+    $$('.tk', wrap).forEach((t) => t.remove());
+    const sc = $('#scrub');
+    sc.max = Math.round(pl.total);
+    pl.steps.forEach((s, i) => {
+      if (!i) return;
+      const t = document.createElement('span'); t.className = 'tk';
+      t.style.left = `calc(7px + (100% - 14px) * ${(s.start / pl.total).toFixed(4)})`;
+      wrap.appendChild(t);
+    });
+  }
+  function onTime(t) {
+    const main = players[players.length - 1];
+    if (!main) return;
+    $('#scrub').value = Math.round(t);
+    $('#clock').textContent = `${(t / 1000).toFixed(1)} s of ${(main.total / 1000).toFixed(1)} s`;
+    let k = 0; main.steps.forEach((s, i) => { if (t >= s.start) k = i; });
+    $('#stepName').textContent = main.steps.length ? `Step ${k + 1} of ${main.steps.length}: ${main.steps[k].name || 'untitled'}` : '';
+    const ts = { ...(S().t || {}) }; ts[active().id] = Math.round(t);
+    S().t = ts;
+  }
+  let playing = false;
+  function setPlaying(on) {
+    playing = on;
+    $('#playText').textContent = on ? 'Pause' : 'Play';
+    $('#play').setAttribute('aria-label', on ? 'Pause' : 'Play');
+    $('#playIcon').innerHTML = on ? '<path d="M6 4.5h3v11H6zM11 4.5h3v11h-3z"/>' : '<path d="M6 4.5v11l9.5-5.5z"/>';
+    cancelAnimationFrame(raf);
+    if (on) {
+      const main = players[players.length - 1];
+      const t0 = performance.now() - main.t;
+      const loop = (now) => {
+        if (!playing) return;
+        const t = now - t0;
+        if (t >= main.total) { players.forEach((p) => p.seek(main.total)); onTime(main.total); setPlaying(false); return; }
+        players.forEach((p) => p.seek(t)); onTime(t);
+        raf = requestAnimationFrame(loop);
+      };
+      raf = requestAnimationFrame(loop);
+    }
+  }
+  function play(from) {
+    const main = players[players.length - 1];
+    if (!main) return;
+    if (S().reduced) { players.forEach((p) => p.seek(main.total)); onTime(main.total); setNote(); return; }
+    if (from != null) players.forEach((p) => p.seek(from));
+    if (main.t >= main.total - 1) players.forEach((p) => p.seek(0));
+    setPlaying(true);
+  }
+  const seekAll = (t) => { setPlaying(false); players.forEach((p) => p.seek(t)); onTime(players[players.length - 1].t); };
+  $('#play').onclick = () => (playing ? setPlaying(false) : play());
+  $('#replay').onclick = () => play(0);
+  $('#scrub').addEventListener('input', () => seekAll(+$('#scrub').value));
+  const stepTo = (dir) => {
+    const main = players[players.length - 1]; if (!main) return;
+    const ends = [0, ...main.steps.map((s) => s.start + s.dur)];
+    const t = main.t;
+    const next = dir > 0 ? ends.find((e) => e > t + 1) : [...ends].reverse().find((e) => e < t - 1);
+    seekAll(next == null ? (dir > 0 ? main.total : 0) : next);
+  };
+  $('#prevStep').onclick = () => stepTo(-1);
+  $('#nextStep').onclick = () => stepTo(1);
+  document.addEventListener('keydown', (e) => {
+    const a = document.activeElement;
+    if (a && a !== document.body && (/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName) || a.closest('[role=tablist]') || a.closest('.menu'))) return;
+    if (e.key === ' ') { e.preventDefault(); $('#play').click(); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); stepTo(1); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); stepTo(-1); }
+  });
+  function setNote() {
+    $('#reduced').checked = S().reduced;
+    $('#play').disabled = S().reduced; $('#replay').disabled = S().reduced;
+    $('#play').title = S().reduced ? 'Reduced motion is on: the drawing shows its finished state' : '';
+  }
+
+  // ---------- view bar ----------
+  $$('[data-w]').forEach((b) => (b.onclick = () => { st.set({ w: b.dataset.w }); render('view'); }));
+  $('#compare').addEventListener('input', () => { st.set({ compare: $('#compare').checked }); render('view'); });
+  $('#reduced').addEventListener('input', () => { st.set({ reduced: $('#reduced').checked }); setNote(); render('view'); });
+
+  // ---------- export ----------
+  const slug = (s) => (s || 'concept').toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim().replace(/ /g, '_') || 'concept';
+  function staticMarkup(d) {
+    const host = document.createElement('figure');
+    host.style.cssText = 'position:fixed;left:-99999px;top:0;width:1040px';
+    document.body.appendChild(host);
+    const pl = ConceptPlayer.mount(host, d, { manual: true, reduce: true, width: 1040 });
+    const html = host.innerHTML;
+    pl.destroy(); host.remove();
+    return html;
+  }
+  function exportText(kind) {
+    const c = active(), d = CA.toData(c, 'x' + uid());
+    const id = 'ca_' + slug(c.name);
+    const css = ConceptPlayer.CSS.trim();
+    if (kind === 'css') return `/* ${c.name}: the styles every concept snippet shares. Colours and sizes come in as custom properties on the drawing. */\n${css}\n`;
+    const snippet = [
+      `<figure class="ca" data-ca="${id}_data" aria-label="${ConceptPlayer.esc(c.name)}">${staticMarkup(d)}</figure>`,
+      `<script type="application/json" id="${id}_data">${JSON.stringify(d).replace(/</g, '\\u003c')}<\/script>`,
+      `<style id="ca-style">${css}</style>`,
+      `<script>if(!window.ConceptPlayer){${ConceptPlayer.source}}ConceptPlayer.auto();<\/script>`,
+    ].join('\n');
+    if (kind === 'snippet') return snippet;
+    const fontLink = P().font === 'Instrument Sans' ? '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">\n' : '';
+    return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${ConceptPlayer.esc(c.name)}</title>\n${fontLink}<style>body{margin:0;background:${d.tokens.ground}}main{max-width:1040px;margin:0 auto;padding:48px 16px 120vh}</style>\n</head>\n<body>\n<main>\n${snippet}\n</main>\n</body>\n</html>\n`;
+  }
+  let exKind = 'snippet';
+  const dlg = $('#exportDialog');
+  function showExport() {
+    $$('[data-ex]', dlg).forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.ex === exKind)));
+    $('#exportCode').textContent = exportText(exKind);
+    $('#exportNote').textContent = exKind === 'css'
+      ? 'The shared stylesheet on its own. The snippet already carries it; use this to move it into the site stylesheet.'
+      : exKind === 'page'
+        ? 'A whole page with the drawing in it, to open on its own or check on a phone.'
+        : 'Paste the snippet where the drawing should sit. It carries its own styles and script, plays when scrolled into view and shows the finished drawing to anyone with reduced motion on.';
+  }
+  $('#exportBtn').onclick = () => { showExport(); dlg.showModal(); };
+  dlg.addEventListener('click', async (e) => {
+    const k = e.target.closest('[data-ex]');
+    if (k) { exKind = k.dataset.ex; showExport(); }
+    if (e.target.closest('[data-close]') || e.target === dlg) dlg.close();
+  });
+  $('#exportCopy').onclick = async () => {
+    const b = $('#exportCopy');
+    try { await navigator.clipboard.writeText($('#exportCode').textContent); b.textContent = 'Copied'; }
+    catch (er) { const r = document.createRange(); r.selectNodeContents($('#exportCode')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected, press copy'; }
+    setTimeout(() => (b.textContent = 'Copy'), 1500);
+  };
+  $('#exportDownload').onclick = () => {
+    const kind = exKind === 'css' ? 'css' : 'html';
+    const blob = new Blob([exportText(exKind === 'snippet' ? 'page' : exKind)], { type: kind === 'css' ? 'text/css' : 'text/html' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob); a.download = slug(active().name) + (kind === 'css' ? '.css' : '.html');
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  };
+
+  // ---------- send back ----------
+  function describe(c) {
+    const p = CA.params(c), base = { ...CA.DEF, ...(CA.TYPES[c.type].defaults || {}) };
+    const out = [`${c.name} (${CA.TYPES[c.type].name}, ${c.nodes.length} nodes)`];
+    const changed = CA.FIELDS.filter((f) => !f.derived && (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p)) && JSON.stringify(p[f.k]) !== JSON.stringify(base[f.k]));
+    out.push(changed.length ? '  Changed from the defaults:' : '  No values changed from the defaults.');
+    for (const f of changed) out.push(`    ${f.label}: ${p[f.k]}${f.unit ? ' ' + f.unit : ''} (default ${base[f.k]}${f.unit ? ' ' + f.unit : ''})`);
+    for (const k of ['nodeEaseCustom', 'lineEaseCustom']) if (p[k.replace('Custom', '')] === 'custom') out.push(`    ${k === 'nodeEaseCustom' ? 'Node' : 'Line'} curve: cubic-bezier(${p[k].join(', ')})`);
+    out.push('  Nodes:');
+    c.nodes.forEach((n, i) => out.push(`    ${i + 1}. ${n.label || 'Untitled'}${n.sub ? ' / ' + n.sub : ''}` + (c.type === 'flow' ? `, step ${(n.step || 0) + 1}` : '') + `, icon ${n.icon || 'none'}, ${n.bars || 0} lines` + ((n.look || (n.dark ? 'dark' : 'plain')) !== 'plain' ? ', ' + (n.look === 'ghost' ? 'pending' : 'emphasis') : '') + (n.badge && n.badge !== 'none' ? `, badge ${n.badge}` : '') + (n.h ? `, height ${n.h} px` : '') + (n.space ? `, extra space ${n.space} px` : '')));
+    return out.join('\n');
+  }
+  $('#sendBtn').onclick = () => {
+    const s = S();
+    const text = ['Concept animator, sent back', '', `Open tab: ${active().name}`, '', ...s.concepts.map(describe).join('\n\n').split('\n'), '', 'Exact values (JSON):',
+      JSON.stringify({ concepts: s.concepts.map(({ id, name, type, p, nodes }) => ({ id, name, type, p, nodes })), presets: s.presets }, null, 1)].join('\n');
+    Tool.send('Send back to the chat', text);
+  };
+
+  // ---------- render ----------
+  function render(how) {
+    const keep = (S().t || {})[active().id];
+    if (how === 'all' || how === 'chrome') drawTabs();
+    if (how === 'all') { drawNodes(); drawPresets(); drawPanes(); }
+    if (how === 'layout' || how === 'text') { drawNodes(); if (how === 'layout') drawCountField(); }
+    $$('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === S().w)));
+    $('#compare').checked = S().compare;
+    setNote();
+    if (how === 'chrome') { fitFrames(); return; }
+    setPlaying(false);
+    drawPreview(how === 'motion' ? 0 : keep, how === 'motion');
+  }
+  function drawCountField() {
+    const row = $('#paneDesign [data-k=nodeCount]');
+    if (!row) return;
+    const n = active().nodes.length;
+    $$('input', row).forEach((i) => { if (document.activeElement !== i) i.value = n; });
+    if (selIndex() >= 0 && !$('#paneNode').contains(document.activeElement)) drawNodePane();
+  }
+
+  Tool.shell(st); Tool.tabs(st);
+  render('all');
+  // play once on open, so the first look is the motion itself
+  (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { render('view'); if (!S().reduced) play(0); });
+  window.__CA = { st, players: () => players, play, seekAll, exportText, describe, active };
+})();

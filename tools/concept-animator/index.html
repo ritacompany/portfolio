@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept animator</title>
+<meta name="claude:search" content="An editor for animated concept diagrams in a step by step style: one concept per tab, nodes joined by connectors that draw in order while each step fades in and settles. Sliders and fields for layout, nodes, connectors, labels, colour tokens and motion, with play, replay and a scrub bar, presets, autosave, a send back and a copy out as HTML and CSS.">
+<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Nodes and presets">
+    <div class="brandrow">
+      <span class="brand">Concept animator</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+    </div>
+    <div class="sec">
+      <span class="label">Nodes in this concept</span>
+      <nav class="nav" id="nodeList" aria-label="Nodes"></nav>
+      <button class="tb add" type="button" id="addNode"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 4v12M4 10h12"/></svg>Add a node</button>
+    </div>
+    <div class="sec">
+      <span class="label">Presets</span>
+      <nav class="nav" id="presetList" aria-label="Presets"></nav>
+      <button class="tb add" type="button" id="savePreset"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 3.5h8l2.5 2.5v10.5h-10.5z"/><path d="M7.5 3.5v4h5v-4M7.5 16.5v-5h5v5"/></svg>Save this as a preset</button>
+    </div>
+    <p class="hint" style="padding:0 8px">Pick a node to edit its words, or click it in the preview. A preset opens in a new tab. Everything saves as you go.</p>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+
+  <main class="centre">
+    <div class="top tabsbar">
+      <div class="ctabs" id="tabs" role="tablist" aria-label="Concepts"></div>
+      <div class="acts">
+        <button class="ghost" type="button" id="exportBtn">Copy HTML and CSS</button>
+        <button class="solid" type="button" id="sendBtn">Send back</button>
+      </div>
+    </div>
+    <div class="top viewbar">
+      <div class="seg" role="group" aria-label="Preview width">
+        <button type="button" data-w="wide" aria-pressed="true">Wide 1040</button>
+        <button type="button" data-w="mid" aria-pressed="false">Medium 720</button>
+        <button type="button" data-w="phone" aria-pressed="false">Phone 390</button>
+      </div>
+      <label class="sw">Compare to start <input type="checkbox" id="compare"></label>
+      <label class="sw">Reduced motion <input type="checkbox" id="reduced"></label>
+      <span class="saved" data-saved>All changes saved</span>
+    </div>
+    <div class="stage" id="stage"><div class="frames" id="frames"></div></div>
+    <div class="transport" aria-label="Timeline">
+      <button class="tb" type="button" id="play" aria-label="Play">
+        <svg class="i" id="playIcon" viewBox="0 0 20 20" fill="currentColor"><path d="M6 4.5v11l9.5-5.5z"/></svg><span id="playText">Play</span>
+      </button>
+      <button class="tb" type="button" id="replay"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4.5 10a5.5 5.5 0 1 0 1.6-3.9"/><path d="M5.5 3v3.5H9"/></svg>Replay</button>
+      <button class="ib" type="button" id="prevStep" aria-label="Back one step" title="Back one step"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12.5 5l-5 5 5 5"/></svg></button>
+      <button class="ib" type="button" id="nextStep" aria-label="Forward one step" title="Forward one step"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7.5 5l5 5-5 5"/></svg></button>
+      <div class="scrub" id="scrubWrap"><input type="range" id="scrub" min="0" max="1000" step="1" value="0" aria-label="Scrub through the timeline"></div>
+      <span class="clock" id="clock">0.0 s of 0.0 s</span>
+      <span class="stepname" id="stepName"></span>
+    </div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Controls">
+      <button role="tab" id="tabDesign" aria-controls="paneDesign" aria-selected="true">Design</button>
+      <button role="tab" id="tabMotion" aria-controls="paneMotion" aria-selected="false">Motion</button>
+      <button role="tab" id="tabNode" aria-controls="paneNode" aria-selected="false">Node</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="paneDesign" role="tabpanel" aria-labelledby="tabDesign"></div>
+    <div class="pane" id="paneMotion" role="tabpanel" aria-labelledby="tabMotion" hidden></div>
+    <div class="pane" id="paneNode" role="tabpanel" aria-labelledby="tabNode" hidden></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<dialog class="send export" id="exportDialog">
+  <h2>Copy it into the case study</h2>
+  <p id="exportNote">Paste the snippet where the diagram should sit. It carries its own styles and script, plays when scrolled into view and shows the finished drawing to anyone who has reduced motion on.</p>
+  <div class="seg" role="group" aria-label="What to copy">
+    <button type="button" data-ex="snippet" aria-pressed="true">Snippet for the page</button>
+    <button type="button" data-ex="css" aria-pressed="false">CSS only</button>
+    <button type="button" data-ex="page" aria-pressed="false">Standalone page</button>
+  </div>
+  <pre id="exportCode"></pre>
+  <div class="acts">
+    <button class="ghost" type="button" data-close>Close</button>
+    <button class="ghost" type="button" id="exportDownload">Download as a file</button>
+    <button class="solid" type="button" id="exportCopy">Copy</button>
+  </div>
+</dialog>
+
+<script src="tool.js"></script>
+<script src="player.js"></script>
+<script src="schema.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
