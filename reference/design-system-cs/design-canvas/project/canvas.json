@@ -20,14 +20,14 @@
    "x": -3040,
    "y": 1100,
    "w": 1440,
-   "h": 1300,
+   "h": 1000,
    "title": "Set up for AI \u00b7 B"
   },
   "setup-c.dc.html": {
    "x": -4560,
    "y": 1100,
    "w": 1440,
-   "h": 1300,
+   "h": 1000,
    "title": "Set up for AI \u00b7 C"
   }
  },
@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "Set up for AI, round 5",
+   "text": "Setting it up, round 6",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 Headline and body side by side\nThe picker image wide underneath."
+   "text": "C \u00b7 Intro left, token types as rows on the right"
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Two small points\nColour roles, then token names and component notes."
+   "text": "B \u00b7 Intro left, cards in a 2 by 2 on the right"
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Text beside the picker\nOne short section: the setup, said once, next to one image."
+   "text": "A \u00b7 Intro, then four token cards in a row\nThe framework page's card layout."
   },
   "s-master": {
    "x": 1520,
@@ -84,7 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\nThis is setup, not the meat, so it stays short: first things first, I worked with Claude to tokenize the system and give colours roles. The rest of the page builds on it.\nMy pick: A."
+   "text": "From your notes\nNot just colour: the whole token setup, said briefly. What I took from other systems and why, then the kinds of tokens as cards.\nMy pick: A."
   }
  },
  "order": [

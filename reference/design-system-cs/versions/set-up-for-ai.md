@@ -279,3 +279,40 @@ Image: Image: the colour picker offering role names such as selected, with their
 A: text beside the image. B: headline, two small sub points, image under. C: headline and body side by side, image
 wide under. Checks: humanizer as the skill on every line in the publishing turn; copy check pass (reversal and
 two-beat checks included); headlines three lines (guard). Reader check not run on this round yet.
+
+## Round 6 (18 Dec)
+
+His note: not just colour; say the token system had to be set up properly before anything else, what we took from other systems and why, then the kinds of tokens briefly as cards. Sources: `mondai/design-system-plan/research/R4-patterns-ten-systems-2026-09-25.md` (ten systems), `mondai/mondai/reference/DECISIONS.md` 17 Oct (one name, one value, one job; Primer, Atlassian and Polaris; 76 roles; radius XS to 2XL; layout grid) and 22 Oct (leaner systems would recolour his screens), N21, N24.
+
+```json
+{
+ "eyebrow": "Setting it up",
+ "head": "Before AI could build anything for Mondai, our tokens had to be set up properly, and I worked with Claude to get there.",
+ "p1": "First I looked at how ten mature design systems structure their tokens, Primer, Atlassian and Polaris among them. They name a token by what it paints, then its job and its state. Each name stands for one value, and I used that rule for ours.",
+ "p2": "The leaner systems I looked at would have recoloured Mondai's screens, so the values I'd designed stayed as they were. Today 425 of 431 values have a token name code can use.",
+ "cards": [
+  {
+   "label": "Colour",
+   "title": "Roles by job",
+   "body": "76 roles named for what they paint, like text, icons, actions and progress, each with its states."
+  },
+  {
+   "label": "Type",
+   "title": "Sizes from tokens",
+   "body": "Each of the 19 text styles takes its size from a token."
+  },
+  {
+   "label": "Space",
+   "title": "Spacing and radius",
+   "body": "The spacing steps I set, and corner radius named by size, XS up to 2XL."
+  },
+  {
+   "label": "Layout",
+   "title": "Grid values",
+   "body": "The gap between related items follows the grid on every screen size."
+  }
+ ]
+}
+```
+
+A: intro, then four cards in a row. B: intro left, cards 2 by 2 right. C: intro left, token types as rows right. Checks: humanizer as the skill this turn; copy check pass; headlines three lines (guard). Reader check not run yet.
