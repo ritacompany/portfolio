@@ -8,6 +8,25 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 18 Dec, end of this lead: **next action is round 2 of "set up for AI"** (`versions/set-up-for-ai.md`), three new versions
+  to the left of the Master on the canvas. His notes on round 1, version C (his words in `.claude/harness/words/cs3.md`,
+  18 Dec): "checks" is an insider word the page hasn't explained, so it can't open the section; every line was a
+  reversal ("did X and still Y", "instead", "X, not Y"), which reads as AI. Write the problems plainly, the way he
+  would tell a friend: AI was building our screens and they didn't look like Mondai; it didn't follow the rules it had,
+  and some of those rules were written by AI. Leave checks for the section after.
+- What holds the writing now: humanizer covers reversal sentences; `reference/cs2/check-copy.mjs` fails more than one
+  reversal in a block; the canvas guard refuses a publish unless humanizer ran as the skill in that turn, and unless
+  every 40px headline is exactly three lines (fix records in `fixes/2026-12-18-*`).
+- Approved so far (A4 in `asks/APPROVED.md`, each change in his words): hero A in the Master (framework product line
+  under the Mondai mark, story first, no image); problems overview dropped; outline sections 4 and 5 merged into "set up
+  for AI to build from". Order now: hero, set up for AI, the system I designed (kit to today), how it holds my
+  standard, the system at work, what's still open, next case study.
+- The why behind everything: `versions/hero.md` "The why, from the record", traced to mondaihistory and the Mondai repo
+  (attach ritacompany/mondai, ritacompany/mondaihistory and ritacompany/mondai-site to read them).
+- Open, his: the Role field (Founding designer, matching the framework page, or lead designer).
+- How he works with the canvas: notes on the canvas above each version, short; chat replies short and only what he
+  needs; one question at most.
+
 - 18 Dec, latest: problems overview dropped (A4). **Set up for AI round 1** on the canvas under the hero
   (`versions/set-up-for-ai.md`). Next: his notes on it; then "how it holds my standard" (checks and his review).
 - 18 Dec, later: **hero A approved and in the Master** (A4). What to expect round 1 is on the canvas (`versions/what-to-expect.md`);
