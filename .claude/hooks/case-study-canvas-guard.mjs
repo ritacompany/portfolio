@@ -43,6 +43,20 @@ if (tp && fs.existsSync(tp)) {
   for (let i = rows.length - 1; i >= 0; i--) { const e = rows[i]; if ((e.type === 'system' && e.subtype === 'compact_boundary') || e.isCompactSummary) { since = i; break; } }
   const loaded = rows.slice(since).some(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.type === 'tool_use' && ((x.name === 'Skill' && /(^|:)case-study-canvas$/.test((x.input && x.input.skill) || '')) || (x.name === 'Read' && /case-study-canvas\/SKILL\.md$/.test((x.input && x.input.file_path) || '')))));
   if (!loaded) problems.push('The case-study-canvas skill is not loaded in this session. Load it (Skill case-study-canvas) and follow it before publishing to a case study canvas.');
+  // Humanizer runs as the skill in the same turn as any publish that sends copy (his 18 Dec: "humanizer should always be
+  // used"). A turn starts at the last user entry that is not a tool result; an earlier pass or a sub agent's review does not count.
+  if (sent.some(f => /\.dc\.html$/.test(f))) {
+    let turnStart = 0;
+    for (let i = rows.length - 1; i >= 0; i--) {
+      const e = rows[i];
+      if (e.type !== 'user' || e.isMeta) continue;
+      const c = e.message && e.message.content;
+      const isToolResult = Array.isArray(c) && c.some(x => x && x.type === 'tool_result');
+      if (!isToolResult) { turnStart = i; break; }
+    }
+    const humanized = rows.slice(Math.max(turnStart, since)).some(e => e.type === 'assistant' && ((e.message && e.message.content) || []).some(x => x.type === 'tool_use' && x.name === 'Skill' && /(^|:)humanizer$/.test((x.input && x.input.skill) || '')));
+    if (!humanized) problems.push('Humanizer has not run as the skill in this turn. Load it (Skill humanizer), run its draft, audit and final pass on every line you are sending, then publish.');
+  }
 }
 
 // 2. Master plus the versions of one block

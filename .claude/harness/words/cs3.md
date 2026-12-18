@@ -182,3 +182,6 @@ Yeah, if we want to do this part that like previews the problems we can do that 
 ## 2026-12-18T16:36Z session 29b6ff23-dc6
 Did you use humanizer on these??
 
+## 2026-12-18T16:40Z session 29b6ff23-dc6
+okay humanier should always be used i thought we already had tht set up
+
