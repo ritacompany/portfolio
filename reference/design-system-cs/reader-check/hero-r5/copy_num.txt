@@ -1,0 +1,30 @@
+VERSION V1: Hero A
+  (label) Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+V1.S1 Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+V1.S2 Mondai is that guide, and I designed its design system.
+V1.S3 I built it at the pace of a small team shipping one feature after another.
+V1.S4 It covered what we needed then, and some of what a bigger system carries, like tokens, could wait.
+V1.S5 That changed once our pace came to depend on AI building screens inside the design file.
+V1.S6 What it made didn't look like Mondai, and I was fixing it by hand, because AI can only work from what's set up in the system.
+V1.S7 So I went back and made the system AI scalable: people and AI build Mondai's screens from it and get the same result.
+V1.S8 It's still being built.
+
+VERSION V2: Hero B
+  (label) Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+V2.S1 Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+V2.S2 Mondai is that guide.
+V2.S3 When AI started building our screens inside the design file, what it made didn't look like Mondai, and I was fixing it by hand.
+V2.S4 The design system was mine, and it worked for how we'd built until then: a small team shipping fast, with details like tokens left for later.
+V2.S5 AI can only build from what's set up in the system, so those details became the work.
+V2.S6 I made the system AI scalable, and now the screens people and AI build from it look like Mondai.
+V2.S7 It's still being built.
+
+VERSION V3: Hero C
+  (label) Design System CS. Role: Founding designer. Affiliate: Mondai. Focus: Design systems and AI.
+V3.S1 Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+V3.S2 Mondai is that guide, and the design system behind it is mine.
+V3.S3 We built fast with a small team, so the system held what we needed and left the rest, like tokens, for when it mattered.
+V3.S4 It started to matter when AI became how we kept pace.
+V3.S5 AI builds from what's in the system, and ours wasn't set up for it, so its screens never quite looked like Mondai.
+V3.S6 I made the system AI scalable, so people and AI now build from the same source and the screens look like Mondai either way.
+V3.S7 It's still being built.

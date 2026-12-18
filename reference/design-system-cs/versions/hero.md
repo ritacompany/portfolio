@@ -206,3 +206,41 @@ His 17 Dec messages, read against mondaihistory and the Mondai repo once they we
 - So the hero's why: the system worked for how we built before; once our pace depended on AI building Mondai's screens,
   what had been skipped became necessary, because AI can only work from what is set up in the system. The world moving
   fast is the setting, not the pitch.
+
+## Round 5 (18 Dec)
+
+Built on "The why, from the record" above, his yes of 17 Dec. Same product line and mark; right column only.
+
+### Round 5 · Hero · A
+
+Layout: Before and after: the system as I built it, then what changed when AI set our pace, then what I did. No image.
+Covers: A, B, C, D, E.
+
+Statement: Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+
+Right, paragraph one: Mondai is that guide, and I designed its design system. I built it at the pace of a small team shipping one feature after another. It covered what we needed then, and some of what a bigger system carries, like tokens, could wait.
+
+Right, paragraph two (neutral 525): That changed once our pace came to depend on AI building screens inside the design file. What it made didn't look like Mondai, and I was fixing it by hand, because AI can only work from what's set up in the system. So I went back and made the system AI scalable: people and AI build Mondai's screens from it and get the same result. It's still being built.
+
+### Round 5 · Hero · B
+
+Layout: The moment first: AI's screens not looking like Mondai, then why, then what I did. No image.
+Covers: A, B, C, D, E.
+
+Statement: Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+
+Right, paragraph one: Mondai is that guide. When AI started building our screens inside the design file, what it made didn't look like Mondai, and I was fixing it by hand.
+
+Right, paragraph two (neutral 525): The design system was mine, and it worked for how we'd built until then: a small team shipping fast, with details like tokens left for later. AI can only build from what's set up in the system, so those details became the work. I made the system AI scalable, and now the screens people and AI build from it look like Mondai. It's still being built.
+
+### Round 5 · Hero · C
+
+Layout: The setting: built fast for what we needed, then AI became how we kept pace, then what I did. No image.
+Covers: A, B, C, D, E.
+
+Statement: Designed as an AI guide for newcomers from underrepresented backgrounds finding their way into tech.
+
+Right, paragraph one: Mondai is that guide, and the design system behind it is mine. We built fast with a small team, so the system held what we needed and left the rest, like tokens, for when it mattered.
+
+Right, paragraph two (neutral 525): It started to matter when AI became how we kept pace. AI builds from what's in the system, and ours wasn't set up for it, so its screens never quite looked like Mondai. I made the system AI scalable, so people and AI now build from the same source and the screens look like Mondai either way. It's still being built.
+
