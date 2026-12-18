@@ -245,3 +245,16 @@ Right, paragraph one: Mondai is that guide, and the design system behind it is m
 Right, paragraph two (neutral 525): That changed when we began relying on AI to keep pace. AI builds from what's in the system. Ours wasn't set up for it, so its screens didn't look like Mondai. I set it up so people and AI build from the same source and the screens look like Mondai. I call that AI scalable. I'm still building it.
 
 Checks, round 5: copy guard pass; independent humanizer review (Sonnet, own context) flagged tailing clauses, stacked conjunctions and the passive last line, all rewritten above ("I'm still building it"). Reader check, two runs: A pass; "AI scalable" used before it was explained in B (2 of 2) and C (1 of 2), fixed by naming it after its meaning. The final text is not rechecked.
+
+## Hero A, paragraph two made proactive (18 Dec)
+
+His note on set up for AI (reads reactive; the work was planned) held for the hero too, and he said to fix it without
+asking ("I just told you it was wrong, so why wouldn't you just fix it?"). In the Master, paragraph two was:
+"That changed once our pace came to depend on AI building screens inside the design file. What it made didn't look like
+Mondai, so I fixed it by hand. AI can only work from what's set up in the system, so I went back and made the system AI
+scalable. People and AI now build Mondai's screens from it and get the same result. I'm still building it."
+
+Now: "That changed once I planned for AI to build our screens inside the design file. AI can only build from what's set
+up in the system, so I set ours up for it. People and AI now build Mondai's screens from it and get the same result,
+which is what I mean by AI scalable. I'm still building it." The plan is his 28 Jul message (mondaihistory, streamlining
+team work tracking, 0054). Humanizer run as the skill. Paragraph one unchanged.

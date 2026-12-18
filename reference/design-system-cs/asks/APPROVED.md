@@ -44,3 +44,6 @@ Changes he made block by block:
   rather than proactive and we need to show that we're being proactive which was how the work was actually done ...
   technically speaking that's kind of true but that's just part of the iterative process". The early mistakes are what
   the first tests showed inside planned work, never the reason the work started.
+- 18 Dec, hero: paragraph two rewritten to read as planned work under his proactive note ("I just told you it was
+  wrong, so why wouldn't you just fix it?"). A note of his that a line is wrong applies wherever the same line or
+  framing appears, approved blocks included, without asking him first.

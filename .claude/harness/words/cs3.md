@@ -203,3 +203,6 @@ Okay, do you want to start a new s or yeah, rebuild the three versions and what 
 ## 2026-12-18T17:31Z session e24b2fb7-ce4
 I think the problem with this is it sounds more reactive rather than proactive and we need to show that we're being proactive which was how the work was actually done this makes it sound more like oh things were messed up so I decided to fix it like technically speaking that's kind of true but that's just part of the iterative process but the way he wrote it doesn't sound proactive
 
+## 2026-12-18T17:38Z session e24b2fb7-ce4
+I don't know why you're asking me that. I just told you it was wrong, so why wouldn't you just fix it?
+
