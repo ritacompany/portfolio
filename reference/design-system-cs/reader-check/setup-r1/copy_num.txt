@@ -1,0 +1,56 @@
+VERSION V1: Set up A
+  (label) Set up for AI
+V1.S1 AI built screens that passed every check I had and still used buttons Mondai never had.
+V1.S2 On one screen an agent passed every check I'd written and still used buttons Mondai has never had.
+V1.S3 It looked like the system without really using it.
+V1.S4 It didn't follow the rules it was given either, and some of the rules it worked from had been written by AI, not by me.
+V1.S5 So I was fixing its screens by hand.
+  (label) In the system
+V1.S6 I set the system up to explain itself.
+V1.S7 Colours are named for the job they do, and the colour picker offers the job instead of the shade.
+V1.S8 Components say what they're for: 105 of 106 do now, up from 4 of 94.
+V1.S9 Tokens came with that: 425 of 431 values now have a name for code.
+  (label) Around it
+V1.S10 Then I wrote down how AI should use it.
+V1.S11 Every agent that builds a Mondai screen starts from the same brief.
+V1.S12 Each job loads only its own rules, with the reason beside each one.
+V1.S13 Buttons in a dialog fill it, for example, unless the content needs something else.
+V1.S14 Each rule traces back to a correction of mine.
+
+VERSION V2: Set up B
+  (label) Set up for AI
+V2.S1 Before AI could build Mondai's screens, the system had to tell it what each part was for.
+V2.S2 On one screen an agent passed every check I'd written and still used buttons Mondai has never had.
+V2.S3 It looked like the system without really using it.
+V2.S4 It didn't follow the rules it was given either, and some of the rules it worked from had been written by AI, not by me.
+V2.S5 So I was fixing its screens by hand.
+  (label) In the system
+V2.S6 I set the system up to explain itself.
+V2.S7 Colours are named for the job they do, and the colour picker offers the job instead of the shade.
+V2.S8 Components say what they're for: 105 of 106 do now, up from 4 of 94.
+V2.S9 Tokens came with that: 425 of 431 values now have a name for code.
+  (label) Around it
+V2.S10 Then I wrote down how AI should use it.
+V2.S11 Every agent that builds a Mondai screen starts from the same brief.
+V2.S12 Each job loads only its own rules, with the reason beside each one.
+V2.S13 Buttons in a dialog fill it, for example, unless the content needs something else.
+V2.S14 Each rule traces back to a correction of mine.
+
+VERSION V3: Set up C
+  (label) Set up for AI
+V3.S1 AI only builds as well as the system explains itself, and ours didn't explain enough yet.
+V3.S2 On one screen an agent passed every check I'd written and still used buttons Mondai has never had.
+V3.S3 It looked like the system without really using it.
+V3.S4 It didn't follow the rules it was given either, and some of the rules it worked from had been written by AI, not by me.
+V3.S5 So I was fixing its screens by hand.
+  (label) In the system
+V3.S6 I set the system up to explain itself.
+V3.S7 Colours are named for the job they do, and the colour picker offers the job instead of the shade.
+V3.S8 Components say what they're for: 105 of 106 do now, up from 4 of 94.
+V3.S9 Tokens came with that: 425 of 431 values now have a name for code.
+  (label) Around it
+V3.S10 Then I wrote down how AI should use it.
+V3.S11 Every agent that builds a Mondai screen starts from the same brief.
+V3.S12 Each job loads only its own rules, with the reason beside each one.
+V3.S13 Buttons in a dialog fill it, for example, unless the content needs something else.
+V3.S14 Each rule traces back to a correction of mine.

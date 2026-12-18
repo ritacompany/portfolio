@@ -37,3 +37,6 @@ Changes he made block by block:
   his yes). Order now: hero, the problems, the system I designed, set up for AI to build from, how it holds my
   standard, the system at work, what's still open, next case study. Card 1 is the system not set up for AI, tokens
   named once and not explained ("I don't think we need to go in crazy detail about it").
+- 18 Dec, outline: the problems overview (old section 2) is dropped; it can come back at the end if the page needs it
+  (his "we can go back at the end and like add a section if we really needed it yes to both"). The section under the
+  hero is "set up for AI to build from", opening on its own problems from the record.
