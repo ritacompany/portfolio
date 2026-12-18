@@ -1,0 +1,52 @@
+/* Shared look for the concept rebuilds: warm paper, near black ink, hairlines, caps labels. Our own tokens. */
+:root {
+  --paper: #faf8f4;
+  --ink: #111111;
+  --text: #3d3d3d;
+  --muted: #6b6b6b;
+  --faint: #9a958c;
+  --outline: #b9b4ab;
+  --line: #e2ded6;
+  --slot: #efebe4;
+  --white: #ffffff;
+  --serif: "EB Garamond", Garamond, "Times New Roman", serif;
+  --sans: "Instrument Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --settle: cubic-bezier(.22, 1, .36, 1);
+  --step: cubic-bezier(.4, 0, .2, 1);
+  --swap: cubic-bezier(.65, 0, .35, 1);
+  --column: 688px;
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--text); font: 400 14px/22px var(--sans); -webkit-font-smoothing: antialiased; }
+.page { max-width: calc(var(--column) + 48px); margin: 0 auto; padding: 48px 24px 96px; }
+h1 { font: 400 32px/38px var(--serif); color: var(--ink); margin: 0 0 8px; }
+.page > p { margin: 0 0 32px; color: var(--muted); }
+
+/* a figure: a soft slot with padding, the drawing, then the step bar */
+.fig { margin: 32px 0 48px; display: flex; flex-direction: column; gap: 8px; }
+.fig__pic { position: relative; border-radius: 4px; overflow: hidden; background: var(--slot); padding: 48px; }
+@media (max-width: 640px) { .fig__pic { padding: 24px; } }
+.dia { display: block; width: 100%; height: auto; overflow: visible; }
+.dia g, .dia circle { transform-box: fill-box; }
+.dia .pop { transform-origin: center; }
+.dia text { font-family: var(--sans); font-weight: 600; font-size: 10px; letter-spacing: 1.4px; }
+
+/* the step bar: even ticks, a fill that runs through the step, "n / N" and the step name */
+.cm-bar { position: relative; height: 30px; }
+.cm-bar__track { position: absolute; left: 0; right: 0; top: 0; height: 2px; background: var(--line); }
+.cm-bar__fill { position: absolute; left: 0; top: 0; height: 2px; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+.cm-bar__tick { position: absolute; top: -3px; width: 1px; height: 8px; background: var(--muted); }
+.cm-bar__text { position: absolute; left: 0; top: 10px; display: flex; font: 400 13px/20px var(--sans); white-space: nowrap; }
+.cm-bar__n { color: var(--muted); min-width: 40px; font-variant-numeric: tabular-nums; }
+.cm-bar__name { color: var(--ink); }
+.cm-bar[hidden] { display: none; }
+
+/* the cover: full width, no slot */
+.cover { margin: 32px 0 64px; }
+.cover .cm-bar { margin-top: 16px; }
+
+/* one time entrance */
+.js [data-enter] { opacity: 0; transform: translateY(12px); }
+.js [data-enter].in { opacity: 1; transform: none; transition: opacity 600ms var(--settle), transform 600ms var(--settle); }
+@media (prefers-reduced-motion: reduce) { .js [data-enter] { opacity: 1; transform: none; } }
