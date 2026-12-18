@@ -8,6 +8,8 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 18 Dec, later: **hero A approved and in the Master** (A4). What to expect round 1 is on the canvas (`versions/what-to-expect.md`);
+  card 1 now follows the hero's why and waits on his yes. Next: his notes on it.
 - 18 Dec: **hero round 5 on the canvas**, built on the why traced to mondaihistory and the Mondai repo
   (`versions/hero.md` "The why, from the record", his yes 17 Dec). Next: his notes on round 5.
 - 17 Dec: **hero round 4 on the canvas.** His rulings so far (A4 changes): the left line is the framework page's product

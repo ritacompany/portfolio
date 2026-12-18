@@ -9,26 +9,26 @@
    "h": 1100,
    "title": "Master"
   },
-  "hero-a.dc.html": {
+  "expect-a.dc.html": {
    "x": -1520,
-   "y": 0,
+   "y": 1100,
    "w": 1440,
-   "h": 1100,
-   "title": "Hero \u00b7 A"
+   "h": 1000,
+   "title": "What to expect \u00b7 A"
   },
-  "hero-b.dc.html": {
+  "expect-b.dc.html": {
    "x": -3040,
-   "y": 0,
+   "y": 1100,
    "w": 1440,
-   "h": 1100,
-   "title": "Hero \u00b7 B"
+   "h": 1500,
+   "title": "What to expect \u00b7 B"
   },
-  "hero-c.dc.html": {
+  "expect-c.dc.html": {
    "x": -4560,
-   "y": 0,
+   "y": 1100,
    "w": 1440,
    "h": 1100,
-   "title": "Hero \u00b7 C"
+   "title": "What to expect \u00b7 C"
   }
  },
  "createdOnFiles": {
@@ -50,57 +50,57 @@
  "notes": {
   "title": {
    "x": -4560,
-   "y": -640,
+   "y": 460,
    "kind": "title1",
-   "text": "Hero, round 5",
+   "text": "What to expect, round 1",
    "maxW": 6000
   },
   "label-C": {
    "x": -4560,
-   "y": -300,
+   "y": 800,
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 The setting\nBuilt fast for what we needed, then AI became how we kept pace."
+   "text": "C \u00b7 Table\nProblem, answer, still open and where it's shown, side by side."
   },
   "label-B": {
    "x": -3040,
-   "y": -300,
+   "y": 800,
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 The moment first\nAI's screens didn't look like Mondai, then why, then what I did."
+   "text": "B \u00b7 Headline left, problems stacked right\nReads like a list you scan down."
   },
   "label-A": {
    "x": -1520,
-   "y": -300,
+   "y": 800,
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Before and after\nThe system as built, then AI set our pace, then what I did."
+   "text": "A \u00b7 Four cards in a row\nThe framework page's competitive analysis layout."
   },
   "s-master": {
-   "x": 0,
-   "y": -300,
-   "w": 640,
+   "x": 1520,
+   "y": 0,
+   "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "The why, from your words\nThe system was yours, built fast for a small team, so details like tokens waited. Once our pace depended on AI building screens, those details became necessary. So I made it AI scalable.\nMy pick: A, it tells it in order."
+   "text": "Master\nHero A is in. What to expect goes under it.\nMy pick: A, it matches your framework page."
   },
   "question": {
-   "x": 720,
-   "y": -300,
-   "w": 640,
+   "x": 1520,
+   "y": 520,
+   "w": 520,
    "size": "l",
    "fill": "teal",
-   "text": "Your call\nRole says Founding designer, to match the framework page. Your CS3 notes say lead designer. Keep Founding designer?"
+   "text": "Your call\nCard 1 now follows the hero's why: what was left for later, like tokens, was what AI needed most. Keep it as the first problem?"
   }
  },
  "order": [
   "Main.dc.html",
-  "hero-a.dc.html",
-  "hero-b.dc.html",
-  "hero-c.dc.html"
+  "expect-a.dc.html",
+  "expect-b.dc.html",
+  "expect-c.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"
