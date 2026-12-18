@@ -8,6 +8,8 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 18 Dec, latest: problems overview dropped (A4). **Set up for AI round 1** on the canvas under the hero
+  (`versions/set-up-for-ai.md`). Next: his notes on it; then "how it holds my standard" (checks and his review).
 - 18 Dec, later: **hero A approved and in the Master** (A4). What to expect round 1 is on the canvas (`versions/what-to-expect.md`);
   card 1 now follows the hero's why and waits on his yes. Next: his notes on it.
 - 18 Dec: **hero round 5 on the canvas**, built on the why traced to mondaihistory and the Mondai repo

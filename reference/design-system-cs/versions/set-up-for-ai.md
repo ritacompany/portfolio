@@ -25,3 +25,44 @@ description) and the rules around it (the screen brief beside one rule with its 
   problems' answers at once.
 
 Left out: process story, colleague names, speed or days.
+
+## Versions (round 1, as on the canvas 18 Dec)
+
+A: problems beside the headline, then "in the system" and "around it" side by side, each over its image. B: the two problems as numbered points, then each answer as a row with its image, sides alternating. C: each problem beside the answer to it, both images at the end. Covers: A, B, C, D in all three.
+
+Text (headline differs per version):
+
+```json
+{
+ "eyebrow": "Set up for AI",
+ "heads": {
+  "A": "AI was building Mondai's screens from a system that couldn't tell it what anything was for.",
+  "B": "AI couldn't build Mondai's screens well until the system told it what each part was for.",
+  "C": "AI couldn't build well from our system, because the system didn't explain itself enough."
+ },
+ "problems": [
+  "On one screen an agent passed every check I'd written and still used buttons Mondai has never had. It looked like the system but didn't use it.",
+  "It didn't follow its rules either, and some of those rules were written by AI rather than by me."
+ ],
+ "sys": {
+  "title": "In the system",
+  "body": [
+   "I set the system up to explain itself. I named colours for the job they do, and the colour picker offers the job, not the shade.",
+   "Components say what they're for. 105 of 106 do now, up from 4 of 94.",
+   "Tokens followed. 425 of 431 values now have a name for code."
+  ],
+  "img": "Image: the colour picker offering jobs such as selected, beside a component with its description."
+ },
+ "rules": {
+  "title": "Around it",
+  "body": [
+   "Then I wrote down how AI should use it. Every agent that builds a Mondai screen starts from the same brief, and each kind of work loads only its own rules.",
+   "Buttons in a dialog usually stretch across it, side by side. When that rule was written down without its reason, AI stopped stretching them at all, so now every rule carries its reason and its exceptions.",
+   "The rules are mine, written from my own corrections."
+  ],
+  "img": "Image: the screen brief every building agent gets, beside one rule and its reason."
+ }
+}
+```
+
+Checks: copy guard pass; independent humanizer review (Sonnet) applied; two cold reader runs (`../reader-check/setup-r1/`), shared flags fixed: the "fixing by hand" line repeated the hero (cut), A's headline repeated its first line, "job" unexplained, the dialog rule example unclear, the closing line read as process. The fixed text is not rechecked.

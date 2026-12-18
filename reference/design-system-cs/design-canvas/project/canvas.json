@@ -9,26 +9,26 @@
    "h": 1100,
    "title": "Master"
   },
-  "expect-a.dc.html": {
+  "setup-a.dc.html": {
    "x": -1520,
    "y": 1100,
    "w": 1440,
-   "h": 700,
-   "title": "What to expect \u00b7 A"
+   "h": 1400,
+   "title": "Set up for AI \u00b7 A"
   },
-  "expect-b.dc.html": {
+  "setup-b.dc.html": {
    "x": -3040,
    "y": 1100,
    "w": 1440,
-   "h": 1100,
-   "title": "What to expect \u00b7 B"
+   "h": 1900,
+   "title": "Set up for AI \u00b7 B"
   },
-  "expect-c.dc.html": {
+  "setup-c.dc.html": {
    "x": -4560,
    "y": 1100,
    "w": 1440,
-   "h": 1150,
-   "title": "What to expect \u00b7 C"
+   "h": 1500,
+   "title": "Set up for AI \u00b7 C"
   }
  },
  "createdOnFiles": {
@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "What to expect, round 3",
+   "text": "Set up for AI, round 1",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 Two subsections\nWhat I had to solve, then where each one stands."
+   "text": "C \u00b7 Problem beside answer\nEach problem sits next to what answered it. Both images at the end."
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 One subsection each\nFour subsections: the problem, the answer, what's still open."
+   "text": "B \u00b7 Problems first\nThe two problems up top, then each answer with its image, alternating sides."
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Simple cards\nTitle and one line each. The answers wait for the sections that show them."
+   "text": "A \u00b7 Two halves\nThe problems beside the headline, then in the system and around it, side by side."
   },
   "s-master": {
    "x": 1520,
@@ -84,14 +84,14 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\nToo heavy, too much crammed into the cards. Layout set aside for now.\nMy pick: A. The page answers each problem later, so the cards only need to name them."
+   "text": "Master\nHero A is in. This section goes under it: the system set up to explain itself, and the rules AI builds by. Checks and your review come next.\nMy pick: A."
   }
  },
  "order": [
   "Main.dc.html",
-  "expect-a.dc.html",
-  "expect-b.dc.html",
-  "expect-c.dc.html"
+  "setup-a.dc.html",
+  "setup-b.dc.html",
+  "setup-c.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"
