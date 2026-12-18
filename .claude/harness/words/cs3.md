@@ -191,3 +191,6 @@ Also, the headlines here for these sections should always like if they're used o
 ## 2026-12-18T16:47Z session 29b6ff23-dc6
 So I'm starting with C. You're writing this like an AI model understanding the audience and who we're talking to. Screens built could pass every check. I had still not still gonna look like Monday. Why are we talking about checks that we haven't even explained like any of that at all? So maybe someone's not familiar with AI, or like you know, they don't do the hands that work with AI as much, so maybe most people should understand what a check is at this point, but I don't think that's the case necessarily, right? So I guess I don't know why we're setting saying that like that. Seems like a weird introduction. It also still feels very like AI, like AI wrote this because it's doing that certain type of writing where it's like this, but this, this, but this kind of thing, and that's kind of how all these are written. And usually, when you use humanizer, it gets rid of that BS. So I don't know what we need to do to avoid that. But can you identify what I'm talking about before rebuilding?
 
+## 2026-12-18T16:51Z session 29b6ff23-dc6
+Okay, so why are we not this is like worried to me, it's already on my rejected list, a reversal sent. So, why is that not being caught
+

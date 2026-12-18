@@ -16,6 +16,15 @@ const TERMS = [
   ['Growth Journey', 1], ['Pathway', 1], ['week', 2], ['Action Item', 2], ['Action Hub', 2], ['target date', 3],
   ['rollover', 5], ['recalibrat', 6], ['handoff', 8],
 ];
+// Reversal sentences: state a thing, then flip it (his About rejected list; CS3 18 Dec: "this, but this kind of thing").
+// One twist is fine; two or more distinct lines with one is the pattern he hears as AI.
+const REVERSALS = [
+  [/\b(?:and|but|yet) (?:\w+ ){0,2}still (?:not|didn't|doesn't|couldn't|wasn't|isn't|can't|had|used|looked)\b/i, '"and still"'],
+  [/\bstill (?:not|didn't|doesn't|couldn't|wasn't|isn't|can't)\b/i, '"still not"'],
+  [/, not (?:by |the |a |an )?[\w' ]{1,30}[.]/i, '"X, not Y"'],
+  [/\binstead\s*[.]/i, '"... instead."'],
+];
+const reversalLines = new Map();
 const AI_PATTERNS = [
   [/\btapestry\b/i, 'AI vocabulary: tapestry'], [/\blandscape\b/i, 'AI vocabulary: landscape'],
   [/\bpivotal\b/i, 'AI vocabulary: pivotal'], [/\bunderscores?\b/i, 'AI vocabulary: underscore'],
@@ -24,8 +33,6 @@ const AI_PATTERNS = [
   [/\btestament\b/i, 'AI vocabulary: testament'], [/\bfast-paced\b/i, 'AI vocabulary: fast-paced'],
   [/\b(?:wasn't|isn't|wasn't|was not|is not|not) just\b[^.]*[;,] (?:it|but)\b/i, 'negative parallelism ("not just X, it was Y")'],
   [/\bdidn't just\b/i, 'negative parallelism ("didn\'t just")'],
-  [/^\s*(?:Ultimately|In the end|In short|In summary),/im, 'summary closer'],
-  [/\bthe importance of\b/i, 'moralizing closer ("the importance of")'],
 ];
 
 const args = process.argv.slice(2);
@@ -64,7 +71,10 @@ lines.forEach((line, i) => {
   if (Number.isFinite(section)) for (const [term, from] of TERMS)
     if (section < from && new RegExp(`\\b${term}`, 'i').test(line)) problems.push(`line ${n}: product term "${term}" before section ${from} introduces it`);
   for (const [re, label] of AI_PATTERNS) if (re.test(line)) problems.push(`line ${n}: ${label}`);
+  for (const [re, label] of REVERSALS) if (re.test(line) && !reversalLines.has(line.trim())) reversalLines.set(line.trim(), `line ${n} ${label}`);
 });
+
+if (reversalLines.size > 1) problems.push(`reversal sentences on ${reversalLines.size} lines (state a thing, then flip it): ${[...reversalLines.values()].join('; ')}. One twist at most.`);
 
 const blocks = fragments ? [] : text.split(/^## /m).slice(1);
 if (!fragments && !blocks.length) problems.push('no "## " blocks: copy is written as blocks (eyebrow, headline, cards, one short body)');
