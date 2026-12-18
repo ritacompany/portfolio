@@ -161,3 +161,6 @@ A is actually totally good for now. Let's move on. We can confirm that one and m
 ## 2026-12-18T16:18Z session 29b6ff23-dc6
 Yeah, setting up the tokens is fine. I don't think we need to go in crazy detail about it. I think token systems are pretty clear, and I think everyone kind of knows what those are, so we don't have to explain what a token system is. I think that it will be important to mention that we have tokens in a larger context. So I don't know if like the whole section should be about setting up tokens or if it is the first problem is just like not having them is getting that set up, and we can like you talk about utilizing the AI for that, maybe with all that said, I'm curious of your suggestions Don't over-engineer your response. Please keep it clean /unlazy
 
+## 2026-12-18T16:19Z session 29b6ff23-dc6
+What should be the next area that feels like the most natural transition as well? Like, would we connect this to something else? Like, for instance, how we are, and this is like kind of where it gets complicated. I don't know how to explain it, but there's like Claude Code, right? There's also like the rules and everything that we set for like how to use the design system. So, it feels like that is where we should start. Like, I feel like this could be communicated together, right?? /unlazy
+
