@@ -102,3 +102,9 @@ He asked whether humanizer ran. It had run as an independent review on the first
  }
 }
 ```
+
+Headlines made three lines each (his 18 Dec note; the guard now refuses any other count), humanizer run as the skill on them:
+
+- A: AI was building Mondai's screens from a system that couldn't tell it what anything was for, so it copied the look instead.
+- B: Before AI could build a real Mondai screen, the system had to say what each part was for and how AI should use it.
+- C: Screens AI built could pass every check I had and still not look like Mondai, because the system never said what each part was for.

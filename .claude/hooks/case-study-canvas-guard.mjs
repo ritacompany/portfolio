@@ -5,7 +5,7 @@
 //   1. the case-study-canvas skill was loaded (or its SKILL.md read in full) in this session since it started or last compacted;
 //   2. the canvas holds only the Master artboard and the versions of one block ("<Block> · A" to "· C");
 //   3. every artboard sent keeps his block anatomy: no capitals except numbered sub point labels ("01. Progress"),
-//      headlines (40px) at three lines or fewer at their width;
+//      headlines (40px) at exactly three lines at their width;
 //   4. its copy passes reference/cs2/check-copy.mjs (dashes, Oxford commas, quotes, AI vocabulary, colleague names).
 // Headline lines are estimated at 0.42em a character, calibrated on his built framework headlines (121 characters at 719px
 // and 135 at 842px are three lines each). The method itself lives in .claude/skills/case-study-canvas/SKILL.md. Tests: .claude/hooks/tests/case-study-canvas-guard-cases.mjs
@@ -88,7 +88,7 @@ for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
     if (fs40) {
       const w = Number((style.match(/(?:^|;)\s*(?:max-)?width:\s*(\d+)px/) || [])[1]) || 800;
       const lines = Math.ceil((text.length * 40 * 0.42) / w);
-      if (lines > 3) problems.push(`${name}: the headline "${text.slice(0, 50)}" runs about ${lines} lines at ${w}px. Three lines at most.`);
+      if (lines !== 3) problems.push(`${name}: the headline "${text.slice(0, 50)}" runs about ${lines} lines at ${w}px. His headlines run exactly three lines at their width (his 18 Dec note); resize the message to fit.`);
     }
     if (/^(p|h[1-6]|li)$/i.test(m[1])) pieces.push(text);
   }

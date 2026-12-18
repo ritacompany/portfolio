@@ -185,3 +185,6 @@ Did you use humanizer on these??
 ## 2026-12-18T16:40Z session 29b6ff23-dc6
 okay humanier should always be used i thought we already had tht set up
 
+## 2026-12-18T16:41Z session 29b6ff23-dc6
+Also, the headlines here for these sections should always like if they're used on the actual size that we use in the case study, should always be three lines. Like if you look at the case studies that we've done so far, they're both like that /unlazy
+
