@@ -138,6 +138,12 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 **After:**
 > The options come from the selected item without forcing the user to guess.
 
+**Reversal sentences.** The same move in other clothes: state a thing, then flip it. "It passed every check and still looked wrong", "it copied the look instead", "written by AI, not by me", "X, but Y". One in a piece can land; a run of them, line after line, is one of the most obvious tells. Say the plain thing once.
+**Before:**
+> Screens AI built could pass every check I had and still not look like Mondai. It copied how the system looked and skipped the parts underneath.
+**After:**
+> AI was building our screens, and they didn't look like Mondai. It was copying what the screens looked like without using the system's own parts.
+
 ### 10. Rule of Three Overuse
 **Problem:** LLMs force ideas into groups of three to appear comprehensive.
 **Before:**
