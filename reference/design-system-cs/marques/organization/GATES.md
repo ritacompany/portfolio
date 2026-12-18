@@ -26,8 +26,8 @@ Scope: read nayaramarques.com/design-system as a visual storytelling language (n
 - [x] G6: a draft pull request is open and the parent session has one short message with the page link and branch
   EVIDENCE: draft PR https://github.com/ritacompany/portfolio/pull/122 (base claude/cs3-visual-library); send_message to the parent returned delivered with the page link, branch and PR.
 
-- [ ] G7: the private page is updated in place to the visual language reading, with no CS3 structure mapping left on it
-  EVIDENCE: pending
+- [x] G7: the private page is updated in place to the visual language reading, with no CS3 structure mapping left on it
+  EVIDENCE: version 2 of https://claude.ai/artifact/QMuE2pqwrd5syX7ZgAMsD5; its source holds no "setting it up" or "maps onto" text (grep count 0); tool-check passed at five widths.
 
-- [ ] G8: the parent session has a short correction that the structure mapping is withdrawn and the controls gained a story devices group
-  EVIDENCE: pending
+- [x] G8: the parent session has a short correction that the structure mapping is withdrawn and the controls gained a story devices group
+  EVIDENCE: send_message to the parent returned delivered, with his 18 Dec words verbatim and the request that the Editor and Motion sessions drop the mapping.
