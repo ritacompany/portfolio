@@ -1,0 +1,195 @@
+[
+ {
+  "section": "Hero",
+  "slot": "No image. Their 15 Dec note: no visuals in the introduction parts.",
+  "picks": []
+ },
+ {
+  "section": "The system I designed",
+  "slot": "Two slots in the round 2 versions: the kit Mondai started with laid out on its own, and one ordinary Mondai screen today. Version B also wants colour given the most room.",
+  "cats": [
+   "before-after",
+   "colour-ranges",
+   "neutrals-tints",
+   "type-specimen",
+   "grid-layout",
+   "components-sheet"
+  ],
+  "picks": [
+   [
+    "wise",
+    "07.jpg",
+    "The kit slot. Wise shows each brand's colours as one composed tile of circles, not a swatch table. The same treatment fits the green, magenta, teal and orange beside the green button, so the kit reads as a brand object, not a spec sheet."
+   ],
+   [
+    "musterhall",
+    "11.jpg",
+    "Kit beside today. A labelled pair on one dark ground, before on the left and after on the right, is the plainest frame for the kit and today's screen side by side. Musterhall is dark with a green accent, the nearest match in the set to Mondai's dark only, green accent colour rules as the section draft records them (inferred match, judged from the screenshot)."
+   ],
+   [
+    "musterhall",
+    "05-musterhall-23.png",
+    "Colour by job, annotated. A plate listing each role, what it means and how it looks in dark and light, with the rule as a caption under it. The model for green as the one accent for action and magenta for work carried over, each with its meaning written beside it."
+   ],
+   [
+    "n12-bitsight",
+    "12-bitsight-4.png",
+    "The green tinted neutrals as surfaces. Four elevation levels drawn as nested panels, each pinned with a label. Mondai's tinted blacks and neutrals drawn this way show the tint doing a job, not just a ramp."
+   ],
+   [
+    "pioneer",
+    "01.jpg",
+    "The neutral ramp itself. Ramps with the token name, hex and contrast printed on each step; a green tinted ramp beside the four colour ramps shows the tint without a word of copy."
+   ],
+   [
+    "wise",
+    "21.jpg",
+    "Type. Two cards, one per role, each with its scale. This fits Heebo for words beside IBM Plex Mono for labels and figures."
+   ],
+   [
+    "linear",
+    "09.jpg",
+    "Grid and components. A close up with alignment guides drawn over the real sidebar is how to show buttons one or two columns wide and margins on column edges, with no pixel values on the page."
+   ]
+  ],
+  "note": "No page in the set shows a starting brand kit as its own image; Mondai's kit to look story has no direct precedent. The nearest are tiles that show a brand's colours compactly (Wise 07 and 08) and before and after frames (Musterhall 11 to 13, Linear 05 to 07, Currents 13). Nothing in the set shows brutalism in a system; if the look matters, a close up of Mondai's own heaviest element says it better than any reference.",
+  "also": [
+   "n16-jwplayer 16-jwplayer-21.png (container spacing drawn on real components)",
+   "musterhall 05-musterhall-25.png (every button tier in five states and both themes)",
+   "n18-esignature 18-esignature-2.png (neutrals as swatches with their values)"
+  ]
+ },
+ {
+  "section": "Setting it up for AI to build from",
+  "slot": "The outline's image was the colour picker showing jobs, beside a component with its description. Since 18 Dec the section holds tokens, names and descriptions together with the rules the AI tools build by. Annotated chains and name anatomy fit it best.",
+  "cats": [
+   "token-structure",
+   "ai-tooling",
+   "system-diagram"
+  ],
+  "picks": [
+   [
+    "n12-bitsight",
+    "12-bitsight-2.png",
+    "The token chain, annotated. A raw value, the primitive it becomes and the one semantic token named for its job, drawn top to bottom. Mondai is dark only, so one column of this is the honest version."
+   ],
+   [
+    "n12-bitsight",
+    "12-bitsight-3.jpg",
+    "How a name carries its job. The four parts of a token name, each pinned and numbered, then explained. The plainest way to show names an AI can read."
+   ],
+   [
+    "wise",
+    "25.jpg",
+    "A component with its token names pointing at each part. It shows naming by job on a real component, which is the picker idea made visible."
+   ],
+   [
+    "marques",
+    "02.jpg",
+    "A decision map: the job, the component to use and the one never to use. It is the closest public match to components that say what they are for, readable by a person and an agent."
+   ],
+   [
+    "vercel",
+    "02.jpg",
+    "The rule file itself as an excerpt. If one rule with its reason goes on the page, this is the precedent for showing the real text, not a drawing of it."
+   ]
+  ],
+  "also": [
+   "n12-bitsight 12-bitsight-1.png (a value travelling through its tokens into a live component)",
+   "n14-holzprofi24 14-holzprofi24-6.png (one value branching into the components that use it)",
+   "n11-bupa 11-bupa-17.png (three token tiers as columns with examples)",
+   "currents 07.jpg (type tokens mapped from values to roles)"
+  ]
+ },
+ {
+  "section": "How it holds my standard",
+  "slot": "A check on a real screen, and one review note beside the rule it became. The harness diagram (brief, rules, checks, their review) has no confirmed home since the 18 Dec merge; inferred to sit here or in the section above.",
+  "cats": [
+   "checks-tests",
+   "before-after",
+   "system-diagram",
+   "ai-tooling"
+  ],
+  "picks": [
+   [
+    "vercel",
+    "05.jpg",
+    "A review note beside the rule it became. Vercel shows one table before and after a correction turned into a rule, which is the loop in one pair."
+   ],
+   [
+    "bill",
+    "08.jpg",
+    "A check on real output: hardcoded values flagged red beside tokens ticked green. It reads at a glance without explaining the checker."
+   ],
+   [
+    "marques",
+    "01.jpg",
+    "The harness diagram. One quiet flow from the system to the AI build to the checks to shipping or triage, which every later part can point back to."
+   ]
+  ],
+  "also": [
+   "hellmuth 05.jpg (sources to surfaces, solid lines generated and dashed hand written)",
+   "hellmuth 01.jpg (failures counted by kind, named in plain words)"
+  ]
+ },
+ {
+  "section": "The system at work",
+  "slot": "Studio screens on the handoff board with the clean check; findings handed off 596 on 99 screens, then 97 on 72, then 0 of the agents' own.",
+  "cats": [
+   "components-in-context",
+   "results-metrics",
+   "audit-inventory"
+  ],
+  "picks": [
+   [
+    "linear",
+    "13.jpg",
+    "A table of named views, each with small screenshots. The right frame for Studio's 42 screens as a set, not one hero screen."
+   ],
+   [
+    "hellmuth",
+    "01.jpg",
+    "Counts as plain bars with the label in words. Three bars (596, 97, 0) in this style carry the record without a chart axis or a speed claim."
+   ],
+   [
+    "wise",
+    "47.jpg",
+    "One screen shown in every context the system supports. Useful only if Mondai has a screen worth showing in more than one state; inferred, not checked."
+   ]
+  ],
+  "also": [
+   "vercel 06.jpg (a wall of generated pages across rounds)",
+   "currents 15.jpg (a wide canvas of component specs)"
+  ]
+ },
+ {
+  "section": "What's still open",
+  "slot": "The four cards from the old problems overview, each marked answered or open. The overview was dropped on 18 Dec, so this slot may need a new image.",
+  "cats": [
+   "results-metrics",
+   "checks-tests"
+  ],
+  "picks": [
+   [
+    "hellmuth",
+    "04.jpg",
+    "Before and after on one axis, with two scores marked as unchanged on purpose. It is the model for showing what did not move (N17 flat, review rounds not shrunk) without hiding it."
+   ],
+   [
+    "stripe",
+    "02.jpg",
+    "A plain pass rate beside each item, including 0% passing. Shows an open item as a number, not an apology."
+   ],
+   [
+    "linear",
+    "16.jpg",
+    "A real status post (on track, what is new, focus this week). A model if the close shows where the work goes next."
+   ]
+  ]
+ },
+ {
+  "section": "Next case study",
+  "slot": "The same card the framework and Haven pages end on; no reference needed.",
+  "picks": []
+ }
+]

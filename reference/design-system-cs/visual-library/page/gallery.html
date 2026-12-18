@@ -1,0 +1,145 @@
+<title>CS3 visual library</title>
+<meta name="claude:search" content="A dark gallery of screenshots from published design system case studies, grouped by the kind of visual: colour ranges, neutrals, type, components, before and after, token structure, system diagrams, AI tooling, checks and results. Browse by category, by study or by the case study section each image could serve, and open any image larger with its source link. Similar to a moodboard or a reference library.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tool.css">
+<style>
+.stage>.wrap{max-width:1320px}
+.app{height:auto;min-height:100dvh}
+.side,.rail{position:sticky;top:0;height:100dvh;align-self:flex-start}
+.stage{overflow:visible}
+@media (max-width:900px){.side,.rail{position:static;height:auto}}
+.intro{display:grid;gap:10px;margin-bottom:28px;max-width:76ch}
+.intro h1{font-size:clamp(28px,3.4vw,40px);font-weight:500;letter-spacing:-.03em;line-height:1.05}
+.intro p{color:var(--muted)}
+section.grp{margin-bottom:44px;scroll-margin-top:72px}
+.grp>h2{font-size:22px;font-weight:500;letter-spacing:-.02em;margin-bottom:6px}
+.grp>.sub{color:var(--muted);max-width:80ch;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(360px,1fr))}
+.tile{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;text-align:left;color:var(--text);transition:background .15s,border-color .15s}
+.tile:hover{background:var(--raise);border-color:var(--line2)}
+.tile:active{background:var(--fill2)}
+.tile .im{aspect-ratio:16/10;background:#1b1b1b;display:flex;align-items:center;justify-content:center;overflow:hidden;border-bottom:1px solid var(--line)}
+.tile img{width:100%;height:100%;object-fit:contain}
+.tile .tx{padding:12px 14px 14px;display:grid;gap:6px}
+.tile .who{font-weight:500;font-size:14px}
+.tile .what{color:var(--muted);font-size:14px;line-height:1.4}
+.tile .why{font-size:14px;line-height:1.45;color:var(--text);border-top:1px solid var(--line);padding-top:8px;margin-top:2px}
+.meta{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;line-height:1;padding:5px 8px;border-radius:var(--r-pill);background:var(--fill2);color:var(--muted)}
+.pill.s{color:var(--text);background:var(--fill3)}
+.note{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:16px 18px;color:var(--muted);margin-top:14px;max-width:90ch}
+.slot{color:var(--muted);max-width:90ch;margin-bottom:16px}
+.nav a.row{text-decoration:none}
+@media (max-width:900px){.side .hint{display:none}.nav a.row{min-height:30px;padding:4px 8px}}
+.cnt{margin-left:auto;font-style:normal;color:var(--dim);font-size:12px}
+.top .grow{flex:1}
+dialog.lb{width:min(1200px,94vw);max-height:92vh;background:var(--panel);color:var(--text);border:1px solid var(--line2);border-radius:var(--r-card);padding:0;box-shadow:0 30px 80px rgba(0,0,0,.6)}
+dialog.lb::backdrop{background:rgba(0,0,0,.7)}
+.lb .body{display:grid;grid-template-columns:minmax(0,1fr) 300px;max-height:92vh}
+.lb .pic{background:#1b1b1b;overflow:auto;display:flex;align-items:flex-start;justify-content:center;padding:16px}
+.lb .pic img{max-width:100%;height:auto}
+.lb .info{padding:18px;display:flex;flex-direction:column;gap:10px;overflow:auto;border-left:1px solid var(--line)}
+.lb .info h3{font-size:17px;font-weight:500}
+.lb .info p{color:var(--muted);font-size:14px}
+.lb .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.lb a.ghost{display:inline-flex;align-items:center}
+@media (max-width:900px){.lb .body{grid-template-columns:1fr}.lb .info{border-left:0;border-top:1px solid var(--line)}.grid.big{grid-template-columns:1fr}.grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}}
+</style>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Sections">
+    <div class="brandrow">
+      <span class="brand">Visual library</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+    </div>
+    <div><span class="label" id="navlabel">Jump to</span><nav class="nav" id="nav" aria-labelledby="navlabel"></nav></div>
+    <p class="hint" style="padding:0 8px">Click any image to open it larger with its source page. Arrow keys move between images.</p>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="View">
+        <button type="button" data-v="map" id="vMap">For CS3 sections</button>
+        <button type="button" data-v="cat" id="vCat">By category</button>
+        <button type="button" data-v="study" id="vStudy">By study</button>
+      </div>
+      <span class="grow"></span>
+      <button class="tb" type="button" id="ann" aria-pressed="false">Annotated only</button>
+      <button class="tb" type="button" id="strong" aria-pressed="false">Strong only</button>
+    </div>
+    <div class="stage" id="stage"><div class="wrap" id="out"></div></div>
+  </main>
+</div>
+<dialog class="lb" id="lb" aria-label="Image detail"><div class="body"><div class="pic"><img id="lbImg" alt=""></div><div class="info" id="lbInfo"></div></div></dialog>
+<script src="tool.js"></script>
+<script src="data.js"></script>
+<script>
+{
+const L = window.LIB, CAT = Object.fromEntries(L.cats), P = Object.fromEntries(L.pages.map(p => [p.id, p]));
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const st = Tool.store('cs3-visual-library-v1', { v: 'map', strong: false, ann: false });
+const who = id => { const p = P[id]; return (p.a && p.a !== 'not stated' ? p.a : id.charAt(0).toUpperCase() + id.slice(1)); };
+const all = L.pages.flatMap(p => p.v.map(v => ({ ...v, id: p.id })));
+const find = (id, f) => all.find(x => x.id === id && x.f === f);
+let shown = [];
+const tile = (x, why) => { shown.push(x); const i = shown.length - 1; return `<button type="button" class="tile" data-i="${i}"><div class="im"><img loading="lazy" src="${esc(x.img)}" alt="${esc(x.s)}"></div><div class="tx"><span class="who">${esc(who(x.id))}</span><span class="what">${esc(x.s)}</span><span class="meta"><span class="pill">${esc(x.c)}</span>${x.pos ? `<span class="pill">in story: ${esc(x.pos)}</span>` : ''}${x.a ? '<span class="pill">annotated</span>' : ''}${x.w === 3 ? '<span class="pill s">Strong</span>' : ''}</span>${why ? `<span class="why">${esc(why)}</span>` : ''}</div></button>`; };
+const keep = x => (!st.get().strong || x.w === 3) && (!st.get().ann || x.a);
+const slug = s => s.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+function render() {
+  const s = st.get(); shown = []; const out = document.getElementById('out'), nav = [];
+  let h = '';
+  document.querySelectorAll('[data-v]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.v === s.v)));
+  document.getElementById('strong').setAttribute('aria-pressed', String(s.strong));
+  document.getElementById('ann').setAttribute('aria-pressed', String(s.ann));
+  if (s.v === 'map') {
+    h += `<div class="intro"><h1>Images for each CS3 section</h1><p>Two or three precedents per image slot, in the page's current order, with why each fits. Picks are recommendations; the slot text is from the approved outline and its 18 Dec changes.</p></div>`;
+    for (const sec of L.map) {
+      const id = 's-' + slug(sec.section); nav.push([id, sec.section, sec.picks.length]);
+      h += `<section class="grp" id="${id}"><h2>${esc(sec.section)}</h2><p class="slot">${esc(sec.slot)}</p>`;
+      if (sec.picks.length) h += `<div class="grid big">${sec.picks.map(([pid, f, why]) => tile({ ...find(pid, f), id: pid }, why)).join('')}</div>`;
+      if (sec.also) h += `<p class="note">Also worth a look: ${esc(sec.also.join('; '))}.</p>`;
+      if (sec.note) h += `<p class="note">${esc(sec.note)}</p>`;
+      h += `</section>`;
+    }
+  } else if (s.v === 'cat') {
+    h += `<div class="intro"><h1>How strong case studies show a design system</h1><p>${all.length} visuals rated solid or strong from ${L.pages.length} case studies (the 18 Dec study and the 25 Nov study merged), grouped by what each image does. Annotated visuals come first: plates with a rule as caption, token chains, name anatomy and labelled components. An image that does two jobs appears under both.</p></div>`;
+    for (const [c, label] of L.cats) {
+      const xs = all.filter(x => (x.cat === c || x.al === c) && keep(x)).sort((a, b) => (a.cat !== c) - (b.cat !== c) || b.w - a.w);
+      const id = 'c-' + c; nav.push([id, label, xs.length]);
+      h += `<section class="grp" id="${id}"><h2>${esc(label)}</h2>`;
+      if (c === 'starting-point') h += `<p class="sub">No page in the set shows the material a system started from as its own image. The nearest are the before halves of before and after pairs and brand colours shown as a compact tile (Wise, under colour ranges). This is a gap CS3 would fill, not copy.</p>`;
+      else if (!xs.length) h += `<p class="sub">Nothing strong here; switch off strong only to see the rest.</p>`;
+      h += `<div class="grid">${xs.map(x => tile(x)).join('')}</div></section>`;
+    }
+  } else {
+    h += `<div class="intro"><h1>Every study in the library</h1><p>Each study with what it does visually and its solid and strong images, strongest studies first.</p></div>`;
+    const ps = [...L.pages].sort((a, b) => b.v.filter(v => v.w === 3).length - a.v.filter(v => v.w === 3).length);
+    for (const p of ps) {
+      const xs = p.v.map(v => ({ ...v, id: p.id })).filter(keep); const id = 'p-' + p.id; nav.push([id, who(p.id), xs.length]);
+      h += `<section class="grp" id="${id}"><h2>${esc(who(p.id))}, ${esc(p.t)}</h2><p class="sub">${esc(p.k)}. ${esc(p.st)} ${esc(p.vs_)} <a href="${esc(p.url)}" target="_blank" rel="noopener">Open the page</a></p><div class="grid">${xs.map(x => tile(x)).join('')}</div></section>`;
+    }
+  }
+  out.innerHTML = h;
+  document.getElementById('nav').innerHTML = nav.map(([id, t, n]) => `<a class="row" href="#${id}" data-j="${id}"><span>${esc(t)}</span><i class="cnt">${n}</i></a>`).join('');
+}
+const lb = document.getElementById('lb'); let cur = -1;
+function open(i) {
+  cur = (i + shown.length) % shown.length; const x = shown[cur], p = P[x.id];
+  document.getElementById('lbImg').src = x.img; document.getElementById('lbImg').alt = x.s;
+  document.getElementById('lbInfo').innerHTML = `<h3>${esc(who(x.id))}</h3><p>${esc(p.t)}</p><p style="color:var(--text)">${esc(x.s)}</p><div class="meta"><span class="pill">${esc(CAT[x.cat] || x.cat)}</span>${x.al ? `<span class="pill">${esc(CAT[x.al] || x.al)}</span>` : ''}<span class="pill">${esc(x.c)}</span>${x.pos ? `<span class="pill">in story: ${esc(x.pos)}</span>` : ''}<span class="pill">${esc(x.set)} set</span><span class="pill${x.w === 3 ? ' s' : ''}">${x.w === 3 ? 'Strong' : 'Solid'}</span></div>${x.n ? `<p>${esc(x.n)}</p>` : ''}<p>Image ${esc(x.img)}. Private reference only.</p><div class="acts"><a class="ghost" href="${esc(p.url)}" target="_blank" rel="noopener">Open the source page</a><button class="ghost" type="button" data-prev>Previous</button><button class="ghost" type="button" data-next>Next</button><button class="solid" type="button" data-x>Close</button></div>`;
+  if (!lb.open) lb.showModal();
+}
+document.addEventListener('click', e => {
+  const t = e.target.closest('.tile'); if (t) return open(+t.dataset.i);
+  if (e.target.closest('[data-prev]')) return open(cur - 1);
+  if (e.target.closest('[data-next]')) return open(cur + 1);
+  if (e.target.closest('[data-x]') || e.target === lb) return lb.close();
+  const v = e.target.closest('[data-v]'); if (v) { st.set({ v: v.dataset.v }); render(); window.scrollTo(0, 0); return; }
+  const j = e.target.closest('[data-j]'); if (j) { e.preventDefault(); document.getElementById(j.dataset.j)?.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+});
+document.getElementById('strong').onclick = () => { st.set({ strong: !st.get().strong }); render(); };
+document.getElementById('ann').onclick = () => { st.set({ ann: !st.get().ann }); render(); };
+document.addEventListener('keydown', e => { if (!lb.open) return; if (e.key === 'ArrowRight') open(cur + 1); if (e.key === 'ArrowLeft') open(cur - 1); });
+Tool.shell(st); render();
+}
+</script>
