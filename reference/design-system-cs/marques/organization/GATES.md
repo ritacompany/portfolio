@@ -1,0 +1,27 @@
+# Gates: Marques organization and editor controls
+
+OWNS: reference/design-system-cs/marques/organization/**
+
+Scope: map how nayaramarques.com/design-system organizes concepts, measure its visual system, write ORGANIZATION.md, CONTROLS.md and controls.json for the Editor session, and publish a private page with screenshots.
+
+- [ ] G1: controls.json and CONTROLS.md hold every required group with valid ranges, units and her defaults, and agree with each other
+  CHECK: node reference/design-system-cs/marques/organization/check.mjs --controls-only
+  EXPECT: ORGANIZATION CHECK OK
+  EVIDENCE: pending
+
+- [ ] G2: ORGANIZATION.md has the model, the measured system, the CS3 mapping with fits and misfits and the measured versus inferred split, and the folder holds no image, dash or double hyphen
+  CHECK: node reference/design-system-cs/marques/organization/check.mjs
+  EXPECT: ORGANIZATION CHECK OK
+  EVIDENCE: pending
+
+- [ ] G3: the checker fails on a planted bad default, a planted em dash and a planted double hyphen (positive control, run by hand on a scratch copy)
+  EVIDENCE: pending
+
+- [ ] G4: CONTROLS.md and controls.json are pushed on claude/cs3-marques-organization before the rest is polished
+  EVIDENCE: pending
+
+- [ ] G5: a private Artifact page shows the organization map with screenshots, and no screenshot is committed
+  EVIDENCE: pending
+
+- [ ] G6: a draft pull request is open and the parent session has one short message with the page link and branch
+  EVIDENCE: pending
