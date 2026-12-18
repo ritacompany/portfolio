@@ -202,18 +202,18 @@ how it holds my standard; the system at work; what's still open; next case study
 
 | CS3 section | Marques equivalent | Place in a CS3 overview | Visual kind |
 |---|---|---|---|
-| Hero | title, lead and role card | none; his 15 Dec rule is no visuals in the introduction | a text role card would keep that rule (inferred) |
+| Hero | title, lead and role card | none; Chadwick's 15 Dec rule is no visuals in the introduction | a text role card would keep that rule (inferred) |
 | The system I designed | her step 1 is the nearest part | step 1: the system as designed | still: one spread with a rule per caption, per the outline |
 | Setting it up for AI to build from | steps 1 and 2: tokens and contracts | step 2: names for the job, what each component is for, names for code | still, or a short figure of a value picked by its job |
-| How it holds my standard | steps 3 and 4: the AI builds, checks | steps 3 and 4: the brief and rules, then checks on the design file and his review, the person badge on review | animated figure: the path a screen takes, a failed check fixed |
+| How it holds my standard | steps 3 and 4: the AI builds, checks | steps 3 and 4: the brief and rules, then checks on the design file and Chadwick's review, the person badge on review | animated figure: the path a screen takes, a failed check fixed |
 | The system at work | step 5 and chapter 7, the test | step 5: the screen reaches developers, corrections go back in as checks and rules | figure or still: the check result beside the handed over screens |
 | What's still open | chapter 10, what this case does not cover | after the map | none, or the map again with the open parts shown as ghosts (inferred) |
 | Next case study | the next case card | none | card |
 
-Recommendation for where the overview sits: at the top of "setting it up", not under the hero. Reason: his 15 Dec
-rule keeps visuals out of the introduction, and his 18 Dec move puts the system he designed first, as design, with
+Recommendation for where the overview sits: at the top of "setting it up", not under the hero. Reason: Chadwick's 15 Dec
+rule keeps visuals out of the introduction, and their 18 Dec move puts the system they designed first, as design, with
 nothing about AI yet. The map is the AI half of the story, so it opens that half, with step 1 pointing back to the
-system the reader has just seen. What would change it: his wanting the map as the page's first picture, which moves
+system the reader has just seen. What would change it: their wanting the map as the page's first picture, which moves
 it directly under the hero, where hers is.
 
 ## What fits
@@ -225,7 +225,7 @@ it directly under the hero, where hers is.
   from `docs/about-source/case_study_tactics.html` entries t39 and t18 and the outline in `../../asks/wave4/OUTLINE.md`.
 - Plain part names as section titles, with the argument in the paragraphs and the step sentences. This matches the
   heading finding in `../../synthesis/REFERENCES.md`.
-- The person badge. CS3's harness ends in his review, so the badge marks the one human step, as hers marks triage.
+- The person badge. CS3's harness ends in Chadwick's review, so the badge marks the one human step, as hers marks triage.
 - Evidence placed after the mechanism. Her test sits after the five steps; CS3's results sit in "the system at work",
   after the harness.
 - Ending on limits. "What's still open" does the job of her chapter 10, at more length.
@@ -247,8 +247,8 @@ it directly under the hero, where hers is.
 - **Chapter count.** Eleven chapters fill her rail; CS3 has six sections and a next card. A six item rail works
   (inferred), but her chapters on large teams, lessons and reuse have no CS3 equivalent and should not be added: the
   outline is approved.
-- **Her look.** Garamond, Instrument Sans and the warm paper palette are hers. CS3's concept visuals should use his
-  own site's type and colour; her values are the editor's starting reference, not the target.
+- **Her look.** Garamond, Instrument Sans and the warm paper palette are hers. CS3's concept visuals should use the type
+  and colour of Chadwick's own portfolio; her values are the editor's starting reference, not the target.
 - **The fan in at step 1.** Her step 1 is three parts. CS3's step 1 is one designed system; a fan in would fit only
   if the map showed colour, type, grid and components as separate inputs, which adds detail the outline does not ask
   for there.

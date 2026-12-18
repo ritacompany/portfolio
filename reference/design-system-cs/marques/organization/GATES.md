@@ -14,14 +14,14 @@ Scope: map how nayaramarques.com/design-system organizes concepts, measure its v
   EXPECT: ORGANIZATION CHECK OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/marques/organization; path=620ecdf8a148/16 entries; EXPECT=matched; output-sha256=ab2bcf25958eebcba01c3ccb0c11af7be35baa2934a81059cf9548fc61d78684; output-bytes=48
 
-- [ ] G3: the checker fails on a planted bad default, a planted em dash and a planted double hyphen (positive control, run by hand on a scratch copy)
-  EVIDENCE: pending
+- [x] G3: the checker fails on a planted bad default, a planted em dash and a planted double hyphen (positive control, run by hand on a scratch copy)
+  EVIDENCE: 18 Dec, scratch copy with canvasWidth default 99999, one em dash and one double hyphen planted: check.mjs printed all three failures and exited 1; rerun after every checker change.
 
-- [ ] G4: CONTROLS.md and controls.json are pushed on claude/cs3-marques-organization before the rest is polished
-  EVIDENCE: pending
+- [x] G4: CONTROLS.md and controls.json are pushed on claude/cs3-marques-organization before the rest is polished
+  EVIDENCE: commit e46340c pushed first, holding only controls.json, CONTROLS.md and GATES.md; ORGANIZATION.md came in the next commit.
 
-- [ ] G5: a private Artifact page shows the organization map with screenshots, and no screenshot is committed
-  EVIDENCE: pending
+- [x] G5: a private Artifact page shows the organization map with screenshots, and no screenshot is committed
+  EVIDENCE: https://claude.ai/artifact/QMuE2pqwrd5syX7ZgAMsD5 (private), built on the tool-defaults starter, tool-check passed at five widths; screenshots live only inside that page; check.mjs fails on any image file in this folder and passes.
 
 - [ ] G6: a draft pull request is open and the parent session has one short message with the page link and branch
   EVIDENCE: pending
