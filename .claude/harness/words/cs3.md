@@ -179,3 +179,6 @@ Isn't not set up into can't ask like very similar like we're just talking about 
 ## 2026-12-18T16:34Z session 29b6ff23-dc6
 Yeah, if we want to do this part that like previews the problems we can do that at the like we can go back at the end and like add a section if we really needed it yes to both
 
+## 2026-12-18T16:36Z session 29b6ff23-dc6
+Did you use humanizer on these??
+

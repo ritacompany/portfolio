@@ -66,3 +66,39 @@ Text (headline differs per version):
 ```
 
 Checks: copy guard pass; independent humanizer review (Sonnet) applied; two cold reader runs (`../reader-check/setup-r1/`), shared flags fixed: the "fixing by hand" line repeated the hero (cut), A's headline repeated its first line, "job" unexplained, the dialog rule example unclear, the closing line read as process. The fixed text is not rechecked.
+
+## Round 1, humanizer pass (18 Dec)
+
+He asked whether humanizer ran. It had run as an independent review on the first draft, but the lines rewritten after the reader check had no pass. Run now as the skill on the whole text (draft, audit, final): punchline closers, an X not Y line and three same shape headlines rewritten.
+
+```json
+{
+ "eyebrow": "Set up for AI",
+ "heads": {
+  "A": "AI was building Mondai's screens from a system that couldn't tell it what anything was for.",
+  "B": "Before AI could build a real Mondai screen, the system needed to say what each part was for.",
+  "C": "Screens AI built could pass my checks and still not look like Mondai."
+ },
+ "problems": [
+  "One agent's screens passed every check I'd written, and they still had buttons Mondai has never used. It copied how the system looked and skipped the parts underneath.",
+  "It also ignored rules it had been given, and some of the rules it was working from were ones AI had written itself."
+ ],
+ "sys": {
+  "title": "In the system",
+  "body": [
+   "So I set the system up to explain itself. Every colour is named for the job it does, so the colour picker shows choices like selected.",
+   "105 of 106 components now say what they're for, up from 4 of 94. The tokens came along with that, and 425 of 431 values have a name for code."
+  ],
+  "img": "Image: the colour picker offering jobs such as selected, beside a component with its description."
+ },
+ "rules": {
+  "title": "Around it",
+  "body": [
+   "Then I wrote down how AI should use it. Every agent that builds a Mondai screen starts from the same brief and loads only the rules for the kind of work it's doing.",
+   "Each rule keeps its reason and its exceptions next to it. Buttons in a dialog usually stretch across it, and when that rule lost its reason, AI stopped stretching them at all.",
+   "Every rule in there came out of a correction I made."
+  ],
+  "img": "Image: the screen brief every building agent gets, beside one rule and its reason."
+ }
+}
+```
