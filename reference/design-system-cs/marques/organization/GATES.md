@@ -23,5 +23,5 @@ Scope: map how nayaramarques.com/design-system organizes concepts, measure its v
 - [x] G5: a private Artifact page shows the organization map with screenshots, and no screenshot is committed
   EVIDENCE: https://claude.ai/artifact/QMuE2pqwrd5syX7ZgAMsD5 (private), built on the tool-defaults starter, tool-check passed at five widths; screenshots live only inside that page; check.mjs fails on any image file in this folder and passes.
 
-- [ ] G6: a draft pull request is open and the parent session has one short message with the page link and branch
-  EVIDENCE: pending
+- [x] G6: a draft pull request is open and the parent session has one short message with the page link and branch
+  EVIDENCE: draft PR https://github.com/ritacompany/portfolio/pull/122 (base claude/cs3-visual-library); send_message to the parent returned delivered with the page link, branch and PR.
