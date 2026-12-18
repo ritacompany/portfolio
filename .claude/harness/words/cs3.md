@@ -251,3 +251,6 @@ I think this is definitely like where we show exactly like what was there in the
 ## 2026-12-18T23:31Z session 29b6ff23-dc6
 "I joined as founding designer when Mondai was an idea and the start of a brand. The button was already showing up in social posts, and the palette held green, magenta, teal and orange. Everything a screen needs beyond that, I designed." this part should set up for the display of these things so for example you wouldnt want to say the colors there because you would show and mention the colors in the main body. so that section is decent it needs adjusted and slightly fluffed using humanizer.  i also think the openers are not quite what i mentioned tho i know i did offer the body i dont see any integration of that concept. it kind of feels liek you are mentioning things twice and stuff and not distributing info properly
 
+## 2026-12-18T23:40Z session 29b6ff23-dc6
+the idea is michaels not my own this feels a bit off but its getting better.
+

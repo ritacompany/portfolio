@@ -105,3 +105,10 @@ new canvas (they were pointing at the old canvas's uploads).
 Checks: humanizer as the skill; copy check pass; reader check three Sonnet runs (`reader-check/system-r4/`): one flag
 from two runs (C's intro repeated its headline), fixed; single run flags fixed (C "The neutrals and the feel." fragment).
 Headlines three lines in a local render with Satoshi loaded; guard passed. Copy in `the-system-i-designed-r4.json`.
+
+## Round 5 (18 Dec): the idea is not his
+His note: "the idea is michaels not my own this feels a bit off but its getting better." Headlines rewritten so they no
+longer say he started with or owned the idea: Mondai "was still an idea" when he joined. No name in the copy (no colleague
+names). Open: whether to credit the idea by role (founder or CEO); Michael's role is not in the record. Copy in
+`the-system-i-designed-r5.json`. Checks: humanizer as the skill; copy check pass; three lines in a local render; guard
+passed. Reader check not rerun (headlines only).
