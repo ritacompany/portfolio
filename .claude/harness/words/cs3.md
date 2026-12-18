@@ -240,3 +240,8 @@ I'm just telling you when I open it, they can't see anything, so I don't know wh
 ## 2026-12-18T19:45Z session 29b6ff23-dc6
 Okay, when I click that, now I see the design system case study. Like, I see the current, but I don't see like the new proposals or whatever
 
+## 2026-12-18T21:18Z session 29b6ff23-dc6
+Shouldn't the section go before the other? Like, I think this should be the first section because we actually hadn't even spoken to the faculty built design system enough until, like, in the, I mean, I guess we did in the Dutch paragraph, but barely, so it just seems so much more natural for this to go over and explaining like the foundation. Why would we put it after, you know
+
+ So I think we need to like write it in that context
+

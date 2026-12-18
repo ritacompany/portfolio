@@ -57,3 +57,9 @@ See `the-system-i-designed-r1.json` for the exact text on the canvas.
   "work the same way" vague (rewritten). Fixes not re checked by a second round.
 - Headlines three lines at 720, checked in a local render; guard passed on publish.
 - Canvas: https://claude.ai/artifact/Nyi4rbxNHDv2oHaW3j9fY5, versions at y 2100 left of the Master.
+
+## Round 2 (18 Dec): moved up to the first section under the hero
+His note: it should come first, as the foundation, before setting it up (A4). Bodies rewritten so each reads straight
+after the hero: the system is what the small team built every screen from. Headlines, sub points and layouts unchanged.
+Copy in `the-system-i-designed-r2.json`. Checks: humanizer as the skill; copy check CS2COPY_PASS; guard passed. Reader
+check not rerun (only the body lines changed). Versions now sit at y 1100, between the hero and setting it up.

@@ -8,6 +8,7 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 18 Dec, round 2: **the system I designed moved up to the first section under the hero** (his note, A4); round 2 on the canvas at y 1100. When one is approved it goes into the Master between the hero and setting it up, and setting it up moves down.
 - 18 Dec, last: **the system I designed, round 1 is on the canvas** (A before and after, B colour gets the room, C what each kit piece became; `versions/the-system-i-designed.md`, copy in `-r1.json`). My pick C. Next: his notes on it, read back as a numbered list.
 - 18 Dec, latest: **the canvas moved to a new link: https://claude.ai/artifact/Nyi4rbxNHDv2oHaW3j9fY5.** The old one (11rgFSRLntxeGJRgSxspHL) opened blank for him after the setting it up versions came off it, though its files were intact and it drew correctly in a local check; cause not found. The new canvas holds the same Master and note, with Satoshi uploaded to it. Use the new link from here on; the stage gate covers both.
 - 18 Dec, end: **setting it up is approved** (round 8 C with his changes, `versions/set-up-for-ai.md` last section) and sits in the Master under the hero; versions are off the canvas. He will adjust its layout himself. **Next block: the system I designed (kit to today).** Do not start it until he names it. Open: Role field, Founding designer or lead designer. The child session (CS3 set up for AI, round 2) is still holding.
