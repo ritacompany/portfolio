@@ -209,3 +209,6 @@ I don't know why you're asking me that. I just told you it was wrong, so why wou
 ## 2026-12-18T17:44Z session e24b2fb7-ce4
 this is a really confusing transition for like the first section. Like the way it opens up is like really weird to me Like I thought we already understood what we were talking about here it feels like it's talking to like it feels like fluff and you're still doing the same thing every B. I plan for AI to build money screens and size since every plan I had to say what it's for, and every rule had to give its reason. It's like that beat thing that sounds so stupid and fake. Like it's like still there and I don't know why
 
+## 2026-12-18T17:53Z session e24b2fb7-ce4
+Okay, but here's the thing, right? It's like this was supposed to be about the tokens. Like, you literally said tokens could wait, but then you're like, it's like you're starting off with an ending or something. It's really weird. Like, this is the beginning of this section. This isn't a headline. It's like you're confusing the concept of like a header when the style that we're utilizing here is like the first sentence in an introduction to the topic
+
