@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebus web references</title>
-<meta name="claude:search" content="A review board of website references where big type and pictures combine: images set between words, pictures standing in for letters, word stacks with photos between rows and words scattered over a tall scroll. Each reference shows a full screenshot, the layout move in one line and why it differs, with keep, maybe or drop picks and a note. Like a mood board or a design reference library.">
+<meta name="claude:search" content="A review board of website references where a run of big words has pictures set into the flow between them, like a rebus: bands of titles with picture stamps, sentences with photos between the words and pictures standing in for letters. Each reference shows a full screenshot, the layout move in one line and why it differs, with keep, maybe or drop picks and a note. Like a mood board or a design reference library.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <style>
 /* Tool starter: the look he picked for the Swipe library page (8 Dec 2026, round 2 board A) and the
@@ -414,7 +414,8 @@ const GROUPS = {
   A: 'Pictures set between words', B: 'A picture for a letter', C: 'Pictures inside the letters',
   D: 'Word stacks with picture rows', E: 'Words and pictures scattered down the page', F: 'One word per row, picture opposite',
   G: 'A headline split by a picture', H: 'Pictures that appear on scroll or hover', I: 'Small glyphs in the type',
-  J: 'Letters and photos in a grid', K: 'Other ways words and pictures combine'
+  J: 'Letters and photos in a grid', K: 'Other ways words and pictures combine',
+  L: 'Bands of words with a picture in every row'
 };
 const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const st = Tool.store('rebus-refs-v1', { cur: 0, z: 'fit', filter: 'all', picks: {} });
@@ -501,7 +502,7 @@ document.getElementById('sendBtn').onclick = () => {
 Tool.shell(st); Tool.tabs(st);
 document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === st.get().filter)));
 fetch('finds.json').then((r) => r.json()).then((d) => {
-  F = d.slice().sort((a, b) => a.group.localeCompare(b.group));
+  const ORDER = 'LABDCEFGHIJK'; F = d.slice().sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
   if (st.get().cur >= F.length) st.set({ cur: 0 });
   zoom(st.get().z); all();
 }).catch(() => { document.getElementById('view').innerHTML = '<p class="empty">The reference list could not load.</p>'; });
