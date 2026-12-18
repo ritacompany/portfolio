@@ -91,3 +91,17 @@ feel). Single run flags also fixed: B "each with work of its own", A mono "struc
 region and card, Mondai DECISIONS.md 26 Sep), C "the kit" label (now "From the brand"). Fixes not rechecked. Headlines
 three lines in a local render; guard passed.
 Visual reference library: a separate session builds it (session_01NtNprrpCmrKAGE8wjDGGp8, branch claude/cs3-visual-library).
+
+## Round 4 (18 Dec): openers and where each fact lives
+His notes on round 3, read as a list:
+1. The intro paragraph should set up the display, not list the colours; the colours are shown and named in the main body. Keep it, adjust it, fluff it slightly with humanizer.
+2. The openers don't carry what he said: joining as founding designer when all that existed was an idea and the beginning of a brand.
+3. Things are said twice; information isn't distributed.
+His hand edit on the canvas kept: "social posts" is now "social marketing".
+Changes: every headline now carries the founding designer opener. The intro paragraph only sets up the pieces in
+general terms. Each specific (the button, the four base colours, neutrals, the typefaces, the feel) is named once, in the
+display. A has five parts now (button, colour, neutrals, type, feel). Version files now load the fonts uploaded to the
+new canvas (they were pointing at the old canvas's uploads).
+Checks: humanizer as the skill; copy check pass; reader check three Sonnet runs (`reader-check/system-r4/`): one flag
+from two runs (C's intro repeated its headline), fixed; single run flags fixed (C "The neutrals and the feel." fragment).
+Headlines three lines in a local render with Satoshi loaded; guard passed. Copy in `the-system-i-designed-r4.json`.

@@ -8,6 +8,7 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 18 Dec, round 4: **the system I designed, round 4 on the canvas** (founding designer opener in every headline, intro only sets up, each fact named once). My pick A. Next: his notes, read back as a list.
 - 18 Dec, library done: **visual reference library** at https://claude.ai/artifact/X3ozAY9wEukp9KpQvN5RUt, `visual-library/LIBRARY.md` on branch claude/cs3-visual-library (draft PR #121, not merged here). 25 case studies, 186 visuals in 18 categories, picks per section. Gap: none shows a starting brand kit as its own image. Screenshots are private reference only.
 - 18 Dec, round 3: **the system I designed opens on what existed when he joined** (his notes, A4; `versions/the-system-i-designed.md` Round 3). My pick A. A research session is building a visual reference library from strong design system case studies (session_01NtNprrpCmrKAGE8wjDGGp8, branch claude/cs3-visual-library, `visual-library/LIBRARY.md` when done); image frames wait for it.
 - 18 Dec, round 2: **the system I designed moved up to the first section under the hero** (his note, A4); round 2 on the canvas at y 1100. When one is approved it goes into the Master between the hero and setting it up, and setting it up moves down.

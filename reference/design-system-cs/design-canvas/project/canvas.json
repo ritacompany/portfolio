@@ -3,37 +3,37 @@
  "attachments": {},
  "boards": {
   "Main.dc.html": {
-   "x": 0,
-   "y": 0,
-   "w": 1440,
    "h": 2100,
-   "title": "Master"
+   "title": "Master",
+   "w": 1440,
+   "x": 0,
+   "y": 0
   },
   "system-a.dc.html": {
-   "x": -1520,
-   "y": 1100,
-   "w": 1440,
    "h": 1300,
-   "title": "The system I designed \u00b7 A"
+   "title": "The system I designed \u00b7 A",
+   "w": 1440,
+   "x": -1520,
+   "y": 1100
   },
   "system-b.dc.html": {
-   "x": -3040,
-   "y": 1100,
-   "w": 1440,
    "h": 1450,
-   "title": "The system I designed \u00b7 B"
+   "title": "The system I designed \u00b7 B",
+   "w": 1440,
+   "x": -3040,
+   "y": 1100
   },
   "system-c.dc.html": {
-   "x": -4560,
-   "y": 1100,
-   "w": 1440,
    "h": 1600,
-   "title": "The system I designed \u00b7 C"
+   "title": "The system I designed \u00b7 C",
+   "w": 1440,
+   "x": -4560,
+   "y": 1100
   }
  },
  "createdOnFiles": {
-  "v": 1,
-  "at": "2026-12-18T19:40:00Z"
+  "at": "2026-12-18T19:40:00Z",
+  "v": 1
  },
  "designSystems": [],
  "launch": {
@@ -47,44 +47,45 @@
   "s-master"
  ],
  "notes": {
-  "s-master": {
-   "x": 1520,
-   "y": 0,
-   "w": 520,
-   "size": "l",
+  "label-A": {
    "fill": "gray",
-   "text": "The system I designed, round 3\nOpens on what existed when you joined: an idea, the start of a brand, the green button, four base colours, two typefaces. Image frames wait for the reference library.\nMy pick: A, it tells the start as your story and gives the green tinted neutrals their own line."
-  },
-  "title": {
-   "x": -4560,
-   "y": 380,
-   "kind": "title1",
-   "text": "The system I designed, round 3",
-   "maxW": 4400
-  },
-  "label-C": {
-   "x": -4560,
-   "y": 640,
+   "size": 40,
+   "text": "A \u00b7 Where it started\nOpens on you joining, then the brand's first pieces one by one: button, colour, neutrals, type, feel.",
    "w": 640,
-   "size": "l",
-   "fill": "gray",
-   "text": "C \u00b7 From the brand to the product\nEach piece of the early brand beside what it became, then what you added: green tinted neutrals and the feel."
+   "x": -1520,
+   "y": 640
   },
   "label-B": {
+   "fill": "gray",
+   "size": 40,
+   "text": "B \u00b7 Green as the voice\nOpens on green leading the brand, then colour takes most of the room, with type and feel after.",
+   "w": 640,
    "x": -3040,
-   "y": 640,
-   "w": 640,
-   "size": "l",
-   "fill": "gray",
-   "text": "B \u00b7 Green as the voice\nThe green button and four base colours grown into a full palette, colour taking most of the room, then type and feel."
+   "y": 640
   },
-  "label-A": {
-   "x": -1520,
-   "y": 640,
-   "w": 640,
-   "size": "l",
+  "label-C": {
    "fill": "gray",
-   "text": "A \u00b7 Where it started\nYou joining as founding designer, the kit beside today, then colour, neutrals, type and feel."
+   "size": 40,
+   "text": "C \u00b7 From the brand to the product\nOpens on the pieces as seeds, then each one beside what it became and what you added.",
+   "w": 640,
+   "x": -4560,
+   "y": 640
+  },
+  "s-master": {
+   "fill": "gray",
+   "size": 40,
+   "text": "The system I designed, round 4\nHeadlines now carry the founding designer opener. The intro only sets up the pieces; colours, type and the rest are named once, in the display below it. Your social marketing edit is kept.\nMy pick: A.",
+   "w": 520,
+   "x": 1520,
+   "y": 0
+  },
+  "title": {
+   "kind": "title1",
+   "maxW": 4400,
+   "text": "The system I designed, round 4",
+   "w": 240,
+   "x": -4560,
+   "y": 380
   }
  },
  "order": [
