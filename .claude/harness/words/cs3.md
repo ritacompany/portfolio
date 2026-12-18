@@ -237,3 +237,6 @@ When I open this, I can't see anything when I open it for some reason
 ## 2026-12-18T19:27Z session 29b6ff23-dc6
 I'm just telling you when I open it, they can't see anything, so I don't know what you're talking about. Something's going on, so don't point blame, just fix it /unlazy
 
+## 2026-12-18T19:45Z session 29b6ff23-dc6
+Okay, when I click that, now I see the design system case study. Like, I see the current, but I don't see like the new proposals or whatever
+
