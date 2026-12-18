@@ -1,0 +1,77 @@
+VERSION V1: The system A
+  (label) The system I designed
+V1.S1 Mondai started with a button, a palette, four brand images and two typefaces.
+V1.S2 I designed the rest of the system from those.
+V1.S3 The kit gave Mondai a look but no way to build a screen with it.
+V1.S4 I kept its colours and fonts as the base and added the rules every screen follows for colour, layout, components and type.
+V1.S5 [image] The starting kit: the button, the palette, the four brand images, Heebo and IBM Plex Sans
+V1.S6 [image] Mondai today: one ordinary screen built from the system
+  (label) Colour
+V1.S7 [sub title] Green is the one accent
+V1.S8 The product is dark, and green is the only colour that marks an action or asks for attention.
+V1.S9 Magenta comes second and marks work carried into the next week.
+V1.S10 I picked it over orange and red, which already meant alerts and errors, because carrying work over isn't a mistake.
+  (label) Layout
+V1.S11 [sub title] Margins land on the grid
+V1.S12 Every screen sits on a 12 column grid, and each page margin lands on a column edge.
+V1.S13 Content lines up the same way whichever margin a screen uses.
+  (label) Components
+V1.S14 [sub title] Each part has a written use
+V1.S15 A button outside a container is one or two columns wide and never sized to its label.
+V1.S16 Chips and badges are one component with two variants, and I wrote when to use each.
+  (label) Type
+V1.S17 [sub title] Two voices
+V1.S18 Heebo carries the words.
+V1.S19 IBM Plex Mono, which I added later, carries labels and figures.
+V1.S20 Everything is in sentence case.
+V1.S21 Sources: Mondai design decision log; my design chats.
+
+VERSION V2: The system B
+  (label) The system I designed
+V2.S1 The starting kit gave Mondai its colours, and I decided what each one is allowed to do on a screen.
+V2.S2 Mondai began with a button, a palette, four brand images and two typefaces.
+V2.S3 Colour needed the most rules of anything in that kit, so it gets most of this section.
+V2.S4 Layout, components and type work the same way, with one job for each part.
+V2.S5 [image] Mondai today: one ordinary screen, with the green and magenta on it called out
+  (label) Green
+V2.S6 The only accent.
+V2.S7 It marks an action or the one thing to look at, and it never decorates.
+  (label) Magenta
+V2.S8 Second to green, for work carried into a new week.
+V2.S9 Orange already meant alerts and red meant errors, and carried work is neither.
+  (label) Black
+V2.S10 The page itself.
+V2.S11 The product has one theme, and it's dark.
+V2.S12 [image] The starting kit, small: button, palette, brand images, typefaces
+  (label) Layout
+V2.S13 A 12 column grid, with every page margin on a column edge.
+  (label) Components
+V2.S14 Buttons span one or two columns instead of their label's width.
+V2.S15 Chips and badges share one component, with a written use for each.
+  (label) Type
+V2.S16 Heebo for words, IBM Plex Mono for labels and figures, sentence case throughout.
+V2.S17 The mono was my addition.
+V2.S18 Sources: Mondai design decision log; my design chats.
+
+VERSION V3: The system C
+  (label) From the kit to today
+V3.S1 Each piece of the starting kit grew into part of the system, and I designed the parts it never covered.
+V3.S2 The kit was a button, a palette, four brand images and two typefaces.
+V3.S3 It had nothing for layout and no rules for when to use what.
+V3.S4 This is what each piece turned into.
+  (label) Kit: The palette
+V3.S5 Colour with a job for each shade.
+V3.S6 Green is the only accent, for actions and attention.
+V3.S7 Magenta marks work carried into a new week, softer than the orange of alerts or the red of errors.
+V3.S8 The product runs in dark only.
+  (label) Kit: The button
+V3.S9 A component library where every part has a written use.
+V3.S10 Buttons outside a container take one or two columns, never their label's width, and chips and badges became one component with two variants.
+  (label) Kit: Two typefaces
+V3.S11 Heebo for anything read as words, and IBM Plex Mono, which I brought in, for labels and figures.
+V3.S12 All of it in sentence case.
+  (label) Kit: Nothing yet
+V3.S13 A 12 column grid.
+V3.S14 I placed each page margin on a column edge so content stays aligned at any margin.
+V3.S15 [image] The starting kit pinned beside one ordinary Mondai screen today
+V3.S16 Sources: Mondai design decision log; my design chats.

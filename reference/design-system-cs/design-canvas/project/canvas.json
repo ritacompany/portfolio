@@ -8,6 +8,27 @@
    "w": 1440,
    "h": 2100,
    "title": "Master"
+  },
+  "system-a.dc.html": {
+   "x": -1520,
+   "y": 2100,
+   "w": 1440,
+   "h": 1400,
+   "title": "The system I designed \u00b7 A"
+  },
+  "system-b.dc.html": {
+   "x": -3040,
+   "y": 2100,
+   "w": 1440,
+   "h": 1650,
+   "title": "The system I designed \u00b7 B"
+  },
+  "system-c.dc.html": {
+   "x": -4560,
+   "y": 2100,
+   "w": 1440,
+   "h": 1600,
+   "title": "The system I designed \u00b7 C"
   }
  },
  "createdOnFiles": {
@@ -19,6 +40,10 @@
   "view": "canvas"
  },
  "noteOrder": [
+  "title",
+  "label-C",
+  "label-B",
+  "label-A",
   "s-master"
  ],
  "notes": {
@@ -28,11 +53,45 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "Setting it up approved\nC, with the first thing I had to do framing and polish in place of rebuild. Body is heavier and the values line is gone. Layout is yours to adjust.\nNext: the system I designed, kit to today."
+   "text": "The system I designed, round 1\nAll three start from the kit and stay on your design only, no AI. Image frames are placeholders for you.\nMy pick: C, it says what each piece of the kit turned into."
+  },
+  "title": {
+   "x": -4560,
+   "y": 1380,
+   "kind": "title1",
+   "text": "The system I designed, round 1",
+   "maxW": 4400
+  },
+  "label-C": {
+   "x": -4560,
+   "y": 1640,
+   "w": 640,
+   "size": "l",
+   "fill": "gray",
+   "text": "C \u00b7 What each piece became\nA table from each kit piece to what it is today, with the grid as the part the kit never had."
+  },
+  "label-B": {
+   "x": -3040,
+   "y": 1640,
+   "w": 640,
+   "size": "l",
+   "fill": "gray",
+   "text": "B \u00b7 Colour gets the room\nOne big screen with the colour rules beside it; layout, components and type as a short row."
+  },
+  "label-A": {
+   "x": -1520,
+   "y": 1640,
+   "w": 640,
+   "size": "l",
+   "fill": "gray",
+   "text": "A \u00b7 Before and after\nThe kit and today side by side, then the four parts in equal weight."
   }
  },
  "order": [
-  "Main.dc.html"
+  "Main.dc.html",
+  "system-a.dc.html",
+  "system-b.dc.html",
+  "system-c.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"

@@ -1,0 +1,105 @@
+{
+ "A": {
+  "eyebrow": "The system I designed",
+  "head": "Mondai started with a button, a palette, four brand images and two typefaces. I designed the rest from those.",
+  "body": [
+   "The kit gave Mondai a look but no way to build a screen with it. I kept its colours and fonts as the base and added the rules every screen follows for colour, layout, components and type."
+  ],
+  "images": [
+   "The starting kit: the button, the palette, the four brand images, Heebo and IBM Plex Sans",
+   "Mondai today: one ordinary screen built from the system"
+  ],
+  "subs": [
+   [
+    "Colour",
+    "Green is the one accent",
+    "The product is dark, and green is the only colour that marks an action or asks for attention. Magenta comes second and marks unfinished work carried into the next week. I picked it over orange and red, which already meant alerts and errors, because carrying work over isn't a mistake."
+   ],
+   [
+    "Layout",
+    "Margins land on the grid",
+    "Every screen sits on a 12 column grid, and each page margin lands on a column edge. Content lines up the same way whichever margin a screen uses."
+   ],
+   [
+    "Components",
+    "Each part has a written use",
+    "A button outside a container is one or two columns wide and never sized to its label. Chips and badges are one component with two variants, and I wrote when to use each."
+   ],
+   [
+    "Type",
+    "Two voices",
+    "Heebo carries the words. IBM Plex Mono, which I added later, carries labels and figures. Everything is in sentence case."
+   ]
+  ],
+  "sources": "Sources: Mondai design decision log; my design chats."
+ },
+ "B": {
+  "eyebrow": "The system I designed",
+  "head": "The brand kit Mondai started with gave it its colours, and I decided what each one is allowed to do on a screen.",
+  "body": [
+   "Mondai began with a button, a palette, four brand images and two typefaces. Colour needed the most rules of anything in that kit, so it gets most of this section. Layout, components and type each got a rule of their own too."
+  ],
+  "images": [
+   "Mondai today: one ordinary screen, with the green and magenta on it called out",
+   "The starting kit, small: button, palette, brand images, typefaces"
+  ],
+  "colour": [
+   [
+    "Green",
+    "The only accent. It marks an action or the one thing to look at, and it never decorates."
+   ],
+   [
+    "Magenta",
+    "Second to green, for unfinished work carried into a new week. Orange already meant alerts and red meant errors, and carried work is neither."
+   ],
+   [
+    "Black",
+    "The page itself. The product has one theme, and it's dark."
+   ]
+  ],
+  "row": [
+   [
+    "Layout",
+    "A 12 column grid, with every page margin on a column edge."
+   ],
+   [
+    "Components",
+    "Buttons span one or two columns instead of their label's width. Chips and badges share one component, with a written use for each."
+   ],
+   [
+    "Type",
+    "Heebo for words, IBM Plex Mono for labels and figures, sentence case throughout. The mono was my addition."
+   ]
+  ],
+  "sources": "Sources: Mondai design decision log; my design chats."
+ },
+ "C": {
+  "eyebrow": "From the kit to today",
+  "head": "Each piece of the kit Mondai started with grew into part of the system, and I designed the parts it never covered.",
+  "body": [
+   "The kit was a button, a palette, four brand images and two typefaces. It had nothing for layout and no rules for when to use what. This is what each piece turned into."
+  ],
+  "table": [
+   [
+    "The palette",
+    "Colour with a job for each shade. Green is the only accent, for actions and attention. Magenta marks unfinished work carried into a new week, softer than the orange of alerts or the red of errors. The product runs in dark only."
+   ],
+   [
+    "The button",
+    "A component library where every part has a written use. Buttons outside a container take one or two columns, never their label's width, and chips and badges became one component with two variants."
+   ],
+   [
+    "Two typefaces",
+    "Heebo for anything read as words, and IBM Plex Mono, which I brought in, for labels and figures. All of it in sentence case."
+   ],
+   [
+    "Nothing yet",
+    "A 12 column grid. I placed each page margin on a column edge so content stays aligned at any margin."
+   ]
+  ],
+  "images": [
+   "The starting kit pinned beside one ordinary Mondai screen today"
+  ],
+  "sources": "Sources: Mondai design decision log; my design chats."
+ }
+}

@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The system I designed · C</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";font-weight:400;src:url("/_blob/a792f3c34429e0c8d27a061f30244d57") format("woff2")}
+@font-face{font-family:"Satoshi";font-weight:500;src:url("/_blob/bffed55b3d5255d887e3e35717e3c24c") format("woff2")}
+body{margin:0}
+</style>
+</helmet>
+<div style="width: 1440px; min-height: 1600px; box-sizing: border-box; background: #000000; font-family: Satoshi, system-ui, sans-serif; display: flex; flex-direction: column">
+<div style="padding: 120px 40px; display: flex; flex-direction: column; gap: 64px"><div style="display: flex; gap: 80px; align-items: flex-end"><div style="flex: 1"><div style="display: flex; flex-direction: column; gap: 24px"><h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #90909d">From the kit to today</h2><p style="margin: 0; max-width: 720px; font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.04em; color: #f2f1f8">Each piece of the kit Mondai started with grew into part of the system, and I designed the parts it never covered.</p></div></div><div style="width: 473px; flex: none; display: flex; flex-direction: column; gap: 16px"><p style="margin: 0; font-size: 16px; line-height: 22px; letter-spacing: -0.01em; color: #d2d2db">The kit was a button, a palette, four brand images and two typefaces. It had nothing for layout and no rules for when to use what. This is what each piece turned into.</p></div></div><div style="display: flex; flex-direction: column"><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #2c2c33; padding: 24px 0"><div style="grid-column: span 4"><p style="margin: 0; font-size: 14px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #90909d">01. From the kit</p><div style="height: 12px"></div><h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #f2f1f8">The palette</h3></div><div style="grid-column: span 8; max-width: 640px"><p style="margin: 0; font-size: 16px; line-height: 22px; letter-spacing: -0.01em; color: #d2d2db">Colour with a job for each shade. Green is the only accent, for actions and attention. Magenta marks unfinished work carried into a new week, softer than the orange of alerts or the red of errors. The product runs in dark only.</p></div></div><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #2c2c33; padding: 24px 0"><div style="grid-column: span 4"><p style="margin: 0; font-size: 14px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #90909d">02. From the kit</p><div style="height: 12px"></div><h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #f2f1f8">The button</h3></div><div style="grid-column: span 8; max-width: 640px"><p style="margin: 0; font-size: 16px; line-height: 22px; letter-spacing: -0.01em; color: #d2d2db">A component library where every part has a written use. Buttons outside a container take one or two columns, never their label's width, and chips and badges became one component with two variants.</p></div></div><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #2c2c33; padding: 24px 0"><div style="grid-column: span 4"><p style="margin: 0; font-size: 14px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #90909d">03. From the kit</p><div style="height: 12px"></div><h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #f2f1f8">Two typefaces</h3></div><div style="grid-column: span 8; max-width: 640px"><p style="margin: 0; font-size: 16px; line-height: 22px; letter-spacing: -0.01em; color: #d2d2db">Heebo for anything read as words, and IBM Plex Mono, which I brought in, for labels and figures. All of it in sentence case.</p></div></div><div style="display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 24px; border-top: 1px solid #2c2c33; padding: 24px 0"><div style="grid-column: span 4"><p style="margin: 0; font-size: 14px; line-height: 14px; letter-spacing: 0.06em; text-transform: uppercase; color: #90909d">04. From the kit</p><div style="height: 12px"></div><h3 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: #90909d">Nothing yet</h3></div><div style="grid-column: span 8; max-width: 640px"><p style="margin: 0; font-size: 16px; line-height: 22px; letter-spacing: -0.01em; color: #d2d2db">A 12 column grid. I placed each page margin on a column edge so content stays aligned at any margin.</p></div></div></div><div data-picture-slot style="width: 100%; aspect-ratio: 21 / 9; box-sizing: border-box; border: 1px dashed #4a4a52; border-radius: 12px; background: #0c0c0f; display: flex; align-items: center; justify-content: center; padding: 24px; text-align: center; font-size: 14px; line-height: 20px; color: #90909d">The starting kit pinned beside one ordinary Mondai screen today</div><p style="margin: 0; font-size: 12px; line-height: 16px; color: #90909d">Sources: Mondai design decision log; my design chats.</p></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
