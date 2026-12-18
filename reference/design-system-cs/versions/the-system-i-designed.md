@@ -63,3 +63,31 @@ His note: it should come first, as the foundation, before setting it up (A4). Bo
 after the hero: the system is what the small team built every screen from. Headlines, sub points and layouts unchanged.
 Copy in `the-system-i-designed-r2.json`. Checks: humanizer as the skill; copy check CS2COPY_PASS; guard passed. Reader
 check not rerun (only the body lines changed). Versions now sit at y 1100, between the hero and setting it up.
+
+## Round 3 (18 Dec): the starting story, from his notes
+His notes on round 2, read as a list (his words in `asks/APPROVED.md` A4, 18 Dec):
+1. This section shows exactly what was there in the beginning.
+2. Open on him as founding designer: when he joined, all that existed was an idea and the beginning of a brand, made by the
+   brand designer (role only, no name).
+3. The green button already existed (used on social media); green was meant to be the central colour driving the product.
+4. The palette's base colours were green, magenta, teal and orange. He created the rest: all the shades.
+5. Roles don't need defining here: say what was there and how it's used.
+6. Show visual judgment: all the blacks and neutrals carry a very soft tint of green for uniformity.
+7. Two typefaces came with the brand; he added the mono.
+8. Green given a strong voice.
+9. Essences of brutalism in a modern, clean, product forward interface; not a brutalist system.
+10. Images: later, from a reference library a separate research session builds (step 11).
+11. A new session researches strong design system case studies and builds a categorised library of their imagery.
+New points P6 (founding designer, idea and the beginning of a brand: his words 18 Dec), P7 (green tinted neutrals: his
+words 18 Dec; Mondai design system README, "pale green tinted text"), P8 (brutalism kept clean: his words 18 Dec;
+`realign/CONTEXT.md` brutalist direction 2024). P1 updated: green button (used on social posts), base colours green,
+magenta, teal and orange (his words 18 Dec). P2's role detail (magenta for carried work) dropped on his note 5.
+Copy in `the-system-i-designed-r3.json`.
+Checks, round 3: humanizer as the skill; copy check CS2COPY_PASS; reader check three Sonnet runs (`reader-check/system-r3/`).
+Flags from two or more runs, all fixed: A's "I built the system from there" restated the hero (headline now ends on the
+start of a brand); B's grid line had no lead in (dropped, his notes did not ask for layout here); C's "Nothing yet" row was a
+fragment and the green tinted neutrals sat under "four base colours" (now one row, "What I added": the neutrals and the
+feel). Single run flags also fixed: B "each with work of its own", A mono "structure" (now: mono labels head each page,
+region and card, Mondai DECISIONS.md 26 Sep), C "the kit" label (now "From the brand"). Fixes not rechecked. Headlines
+three lines in a local render; guard passed.
+Visual reference library: a separate session builds it (session_01NtNprrpCmrKAGE8wjDGGp8, branch claude/cs3-visual-library).

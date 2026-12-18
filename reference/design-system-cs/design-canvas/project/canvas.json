@@ -13,14 +13,14 @@
    "x": -1520,
    "y": 1100,
    "w": 1440,
-   "h": 1400,
+   "h": 1300,
    "title": "The system I designed \u00b7 A"
   },
   "system-b.dc.html": {
    "x": -3040,
    "y": 1100,
    "w": 1440,
-   "h": 1650,
+   "h": 1450,
    "title": "The system I designed \u00b7 B"
   },
   "system-c.dc.html": {
@@ -53,13 +53,13 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "The system I designed, round 2\nNow the first section under the hero, before setting it up, as the foundation the small team built from. The one you pick goes in between.\nMy pick: C, it says what each piece of the kit turned into."
+   "text": "The system I designed, round 3\nOpens on what existed when you joined: an idea, the start of a brand, the green button, four base colours, two typefaces. Image frames wait for the reference library.\nMy pick: A, it tells the start as your story and gives the green tinted neutrals their own line."
   },
   "title": {
    "x": -4560,
    "y": 380,
    "kind": "title1",
-   "text": "The system I designed, round 2",
+   "text": "The system I designed, round 3",
    "maxW": 4400
   },
   "label-C": {
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 What each piece became\nA table from each kit piece to what it is today, with the grid as the part the kit never had."
+   "text": "C \u00b7 From the brand to the product\nEach piece of the early brand beside what it became, then what you added: green tinted neutrals and the feel."
   },
   "label-B": {
    "x": -3040,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Colour gets the room\nOne big screen with the colour rules beside it; layout, components and type as a short row."
+   "text": "B \u00b7 Green as the voice\nThe green button and four base colours grown into a full palette, colour taking most of the room, then type and feel."
   },
   "label-A": {
    "x": -1520,
@@ -84,7 +84,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Before and after\nThe kit and today side by side, then the four parts in equal weight."
+   "text": "A \u00b7 Where it started\nYou joining as founding designer, the kit beside today, then colour, neutrals, type and feel."
   }
  },
  "order": [

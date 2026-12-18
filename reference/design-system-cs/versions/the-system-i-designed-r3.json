@@ -1,0 +1,101 @@
+{
+ "A": {
+  "eyebrow": "Where it started",
+  "head": "When I joined as founding designer, Mondai was an idea, a green button and the start of a brand.",
+  "body": [
+   "Our brand designer had made the button, already in use on social posts, and a palette of base colours: green, magenta, teal and orange. There were also four brand images and two typefaces, Heebo and IBM Plex Sans. I designed everything that turned those pieces into a product."
+  ],
+  "images": [
+   "What we started with: the green button, the base palette, four brand images, Heebo and IBM Plex Sans",
+   "Mondai today: one ordinary screen built from the system"
+  ],
+  "subs": [
+   [
+    "Colour",
+    "From four colours to full ranges",
+    "I built out every shade from the base colours. Green leads the product and gets its loudest moments: actions, the current step and whatever matters right now."
+   ],
+   [
+    "Neutrals",
+    "Blacks with a hint of green",
+    "Every black, grey and white has a very soft tint of green, so the greys and the green read as one family on every screen."
+   ],
+   [
+    "Type",
+    "A third typeface",
+    "I kept Heebo for anything read as words and added IBM Plex Mono for labels and figures. Mono labels head each page, region and card, which gives the interface its structure."
+   ],
+   [
+    "Feel",
+    "Brutalism, kept clean",
+    "The system takes a few things from brutalism, like mono labels, outlined shapes and one bold colour, and sets them in a clean interface built around the product."
+   ]
+  ],
+  "sources": "Sources: Mondai design decision log; my design chats."
+ },
+ "B": {
+  "eyebrow": "The system I designed",
+  "head": "Mondai's brand gave me a green button and four base colours. I turned them into a full palette with green as its voice.",
+  "body": [
+   "I joined as founding designer when Mondai was an idea and the start of a brand. The button was already showing up in social posts, and the palette held green, magenta, teal and orange. Everything a screen needs beyond that, I designed."
+  ],
+  "images": [
+   "Mondai today: one ordinary screen, with its greens and green tinted blacks called out",
+   "What we started with, small: the green button, the four base colours, brand images and typefaces"
+  ],
+  "colour": [
+   [
+    "Green",
+    "The colour that drives the product. I gave it the strongest voice on every screen and keep it for actions and the moments that matter."
+   ],
+   [
+    "Magenta, teal and orange",
+    "Kept from the brand and widened into full ranges of shades."
+   ],
+   [
+    "Blacks and greys",
+    "Each carries a soft tint of green, which holds the dark interface together as one family."
+   ]
+  ],
+  "row": [
+   [
+    "Type",
+    "Heebo and IBM Plex Sans came with the brand. I added IBM Plex Mono for labels and figures."
+   ],
+   [
+    "Feel",
+    "A touch of brutalism in the mono labels and the one loud colour, inside a clean product interface."
+   ]
+  ],
+  "sources": "Sources: Mondai design decision log; my design chats."
+ },
+ "C": {
+  "eyebrow": "From the brand to the product",
+  "head": "Each piece of Mondai's early brand grew into part of the system I designed as its founding designer.",
+  "body": [
+   "Mondai was an idea when I joined. Our brand designer had started the brand: a green button already used in social posts, four base colours, four brand images and two typefaces. This is what each piece became."
+  ],
+  "table": [
+   [
+    "The green button",
+    "Green became the colour that drives the product. It speaks loudest on a screen and points to what to do next."
+   ],
+   [
+    "Four base colours",
+    "Green, magenta, teal and orange, each built out into a full range of shades."
+   ],
+   [
+    "Two typefaces",
+    "Heebo stayed for words. I added IBM Plex Mono for labels and figures."
+   ],
+   [
+    "What I added",
+    "The neutrals and the feel. Every black and grey takes a soft green tint so the interface reads as one, and the look borrows from brutalism, in mono labels and one loud colour, inside a clean interface built for the product."
+   ]
+  ],
+  "images": [
+   "What we started with pinned beside one ordinary Mondai screen today"
+  ],
+  "sources": "Sources: Mondai design decision log; my design chats."
+ }
+}
