@@ -61,7 +61,7 @@ for i,t in enumerate(T):
     rows+=f'<div class="b" style="background: {bg}; color: {fg}; padding-left: {pl}px;">{inner}</div>\n'
 board('Bands.dc.html','51 bands of tags with a picture tile in each, from GASS Records',1600,
 '''.b{height:145.45px;display:flex;align-items:center;gap:28px;padding-right:40px;box-sizing:border-box}
-.t{white-space:nowrap;font-weight:700;font-size:104px;line-height:1;letter-spacing:-0.055em}
+.t{white-space:nowrap;font-weight:500;font-size:104px;line-height:1;letter-spacing:-0.055em}
 .p{flex:none}''', rows)
 
 # 52 Rows, from Possible Monuments
@@ -103,7 +103,7 @@ for i,t in enumerate(T):
 board('Imagine.dc.html','53 rows held edge to edge by pictures, from Replicate',2800,
 '''.w{position:absolute;left:0;top:120px;width:1440px;display:flex;flex-direction:column;gap:56px}
 .r{display:flex;align-items:center;gap:32px;padding-right:40px;box-sizing:border-box}
-.t{white-space:nowrap;font-weight:700;font-size:120px;line-height:1;letter-spacing:-0.05em}
+.t{white-space:nowrap;font-weight:500;font-size:120px;line-height:1;letter-spacing:-0.05em}
 .p{flex:none;height:170px;min-width:120px;background:#2a2a2f}''', '<div class="w">\n'+rows+'</div>')
 
 # 54 Editorial, from Editorial Story
@@ -128,7 +128,7 @@ for i,t in enumerate(T):
     pill='' if i==10 else f'<span data-picture-slot class="p" style="width: {shapes[i][0]}px; height: {shapes[i][1]}px;"></span>'
     rows+=f'<div class="l" style="padding-left: {COL(cols[i])}px;"><span>{t}</span>{pill}</div>\n'
 board('Pills.dc.html','55 heavy italic lines with a pill after each, from Video in Text',1600,
-'''.k{position:absolute;left:0;top:250px;width:1440px;font-weight:700;font-style:italic;font-size:100px;line-height:0.96;letter-spacing:-0.05em}
+'''.k{position:absolute;left:0;top:250px;width:1440px;font-weight:500;font-style:italic;font-size:100px;line-height:0.96;letter-spacing:-0.05em}
 .l{display:flex;align-items:center;gap:34px;white-space:nowrap}
 .p{flex:none;border-radius:999px;background:#2a2a2f}''', '<div class="k">\n'+rows+'</div>')
 
@@ -142,7 +142,7 @@ for i,t in enumerate(T):
         body+=f' <span data-picture-slot class="p" style="width: {w}px; height: {h}px; border-radius: {r}px;"></span> '
 LEFTDEV=open('/tmp/claude-0/s/078110508237/scratchpad/gen/leftdev').read().strip() if os.path.exists('/tmp/claude-0/s/078110508237/scratchpad/gen/leftdev') else '98.5'
 board('Devices.dc.html','56 a headline with small product shots inside it, from Uxerflow',1600,
-'''.s{position:absolute;left:LEFTDEVpx;top:440px;width:1243px;text-align:center;font-weight:700;font-size:84px;line-height:1.12;letter-spacing:-0.045em}
+'''.s{position:absolute;left:LEFTDEVpx;top:440px;width:1243px;text-align:center;font-weight:500;font-size:84px;line-height:1.12;letter-spacing:-0.045em}
 .w{white-space:nowrap}
 .p{display:inline-block;vertical-align:middle;margin:0 4px;background:#2a2a2f;position:relative;top:-6px}''',
 '<div class="s">'+body+'</div>')
@@ -171,7 +171,7 @@ for i,l in enumerate(lines):
     st='' if i==10 else f' <span data-picture-slot class="p" style="width: {stamps[i][2]}px; height: 104px; background: {stamps[i][0]}; {stamps[i][1]}"></span>'
     body+=f'<div class="l">{l}{st}</div>\n'
 board('Swap.dc.html','57 heavy caps with a picture for one letter, from ROVE',2000,
-'''.k{position:absolute;left:40px;top:180px;font-weight:700;font-size:136px;line-height:0.88;letter-spacing:-0.045em}
+'''.k{position:absolute;left:40px;top:180px;font-weight:500;font-size:136px;line-height:0.88;letter-spacing:-0.045em}
 .l{white-space:nowrap}
 .x,.p{display:inline-block;vertical-align:baseline;margin:0 2px}
 .p{margin-left:14px}''', '<div class="k">\n'+body+'</div>')
@@ -200,7 +200,7 @@ L=[(0,'Systems thinker'+bt('blob','#2a2a2f',122,139)),
 body=''
 for c,l in L: body+=f'<div class="l" style="padding-left: {COL(c)}px;">{l}</div>\n'
 board('Things.dc.html','58 objects stand in for letters, from The Rechabite',1960,
-'''.k{position:absolute;left:0;top:220px;width:1440px;font-weight:700;font-size:124px;line-height:1.1;letter-spacing:-0.05em}
+'''.k{position:absolute;left:0;top:220px;width:1440px;font-weight:500;font-size:124px;line-height:1.1;letter-spacing:-0.05em}
 .l{white-space:nowrap;display:flex;align-items:center;gap:0}
 .o{flex:none;margin:-50px 8px}''', '<div class="k">\n'+body+'</div>')
 
@@ -219,6 +219,6 @@ for p in parts:
     elif p.startswith('Cat dad') or '-' in __import__('re').sub(r'<[^>]+>','',p): body+=f'<span class="w">{p}</span>'
     else: body+=p
 board('Stamps.dc.html','59 a wall of words with shape stamps, from Geoform',2180,
-'''.k{position:absolute;left:40px;top:80px;width:1360px;font-weight:700;font-size:158px;line-height:0.98;letter-spacing:-0.055em}
+'''.k{position:absolute;left:40px;top:80px;width:1360px;font-weight:500;font-size:158px;line-height:0.98;letter-spacing:-0.055em}
 .w{white-space:nowrap}
 .s1{display:inline-block;vertical-align:baseline;margin:0 8px}''', '<div class="k">'+body+'</div>')

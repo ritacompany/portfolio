@@ -12,6 +12,7 @@ TAGS: Systems thinker | Collaborative | Occasional idiot | Future-minded | Cat d
 
 ## Look
 - All caps for all text (18 Dec). No mixed case inside words: "like a big T in the middle of a word ... that's not proper" (18 Dec).
+- Caps text defaults to medium weight (Satoshi 500), not bold (18 Dec, his words: "please make all of these defaulted to medium weight. the caps text").
 - No chips, pills or loops around words: "I told you to stop using the chips idea" (17 and 18 Dec).
 - Blank picture placeholders between every two tags; his pictures come later (17 Dec).
 - Type scale and white space like the references, not filling the frame (17 Dec).
