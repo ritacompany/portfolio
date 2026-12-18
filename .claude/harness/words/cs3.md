@@ -234,3 +234,6 @@ I think I don't hate A, but if you like think about the fact that it was coming 
 ## 2026-12-18T19:17Z session 29b6ff23-dc6
 When I open this, I can't see anything when I open it for some reason
 
+## 2026-12-18T19:27Z session 29b6ff23-dc6
+I'm just telling you when I open it, they can't see anything, so I don't know what you're talking about. Something's going on, so don't point blame, just fix it /unlazy
+

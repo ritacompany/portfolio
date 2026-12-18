@@ -16,7 +16,8 @@
  },
  "designSystems": [],
  "launch": {
-  "view": "canvas"
+  "view": "focused",
+  "file": "Main.dc.html"
  },
  "noteOrder": [
   "s-master"
