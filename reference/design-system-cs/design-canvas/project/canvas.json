@@ -13,21 +13,21 @@
    "x": -1520,
    "y": 1100,
    "w": 1440,
-   "h": 1000,
+   "h": 700,
    "title": "What to expect \u00b7 A"
   },
   "expect-b.dc.html": {
    "x": -3040,
    "y": 1100,
    "w": 1440,
-   "h": 1500,
+   "h": 1100,
    "title": "What to expect \u00b7 B"
   },
   "expect-c.dc.html": {
    "x": -4560,
    "y": 1100,
    "w": 1440,
-   "h": 1100,
+   "h": 1150,
    "title": "What to expect \u00b7 C"
   }
  },
@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "What to expect, round 2",
+   "text": "What to expect, round 3",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 Table\nProblem, answer, still open and where it's shown, side by side."
+   "text": "C \u00b7 Two subsections\nWhat I had to solve, then where each one stands."
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 Headline left, problems stacked right\nReads like a list you scan down."
+   "text": "B \u00b7 One subsection each\nFour subsections: the problem, the answer, what's still open."
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Four cards in a row\nThe framework page's competitive analysis layout."
+   "text": "A \u00b7 Simple cards\nTitle and one line each. The answers wait for the sections that show them."
   },
   "s-master": {
    "x": 1520,
@@ -84,7 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\n1. Card 1: the system wasn't set up for AI; tokens named once, not explained.\n2. Sections 4 and 5 merged into one: set up for AI to build from.\nMy pick: A, it matches your framework page."
+   "text": "From your notes\nToo heavy, too much crammed into the cards. Layout set aside for now.\nMy pick: A. The page answers each problem later, so the cards only need to name them."
   }
  },
  "order": [

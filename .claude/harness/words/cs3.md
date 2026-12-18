@@ -167,3 +167,6 @@ What should be the next area that feels like the most natural transition as well
 ## 2026-12-18T16:22Z session 29b6ff23-dc6
 yes
 
+## 2026-12-18T16:27Z session 29b6ff23-dc6
+I'm really confused by the way you're writing this. Don't you have the information about like the layouts and stuff? But now we have decided on the come in here, like what we're using and stuff. If we're like, I don't hate it, I'm just like, if it makes sense to me, probably to have something like this, we don't have to use the image, like ignore my thing with the layout for now, I guess. My guess, my thought is just like, is this the best way to write this? I think for one, it's like overengineered, there's like way too much context here. If you're gonna do something or like hang out for things like this, I think there's a way to like simplify it so it just doesn't feel so heavy. Like, there's a lot here to the point that's like crammed into the carts. So  We learn to divide this up into like subsections or multiple subsections or like one subsection for each or we need to like simplify the cards. So if you can give me versions for each of those maybe or?
+

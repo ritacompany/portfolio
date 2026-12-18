@@ -83,3 +83,55 @@ His notes: card 1 is the system not set up for AI, tokens named once and not exp
 04. The field: A field already ahead. Problem: In an outside count, 20 of 21 public design systems could already be read by AI tools through a direct connection. Answer: Ours now gives nearly every value a name for code, so a tool can map it. Still open: A direct connection for AI tools beyond the design file is still being built. Shown in: Set up for AI to build from, what's still open.
 
 Checks: copy guard pass. Card 1 is new text and has not had a reader or humanizer pass.
+
+## Round 3 (18 Dec)
+
+His notes: too heavy, too much crammed into the cards; set layout aside; asked for a simplified card, one subsection each, or several subsections. A: simple cards, title and one line, answers left to the sections that show them. B: one subsection per problem with problem, answer and what is still open. C: two subsections, what I had to solve and where each one stands. The "shown in" lines are gone from all three.
+
+{
+ "eyebrow": "The problems",
+ "heads": {
+  "A": "Four things stood between the system I had and screens AI could build to my standard.",
+  "B": "Once AI started building with us, four things in the system had to change.",
+  "C": "Building with AI opened four gaps, and three are still only half closed."
+ },
+ "problems": [
+  {
+   "label": "Not set up",
+   "title": "A system not set up for AI",
+   "problem": "AI can only build from what the system spells out, and pieces like tokens weren't there yet.",
+   "answer": "I set it up with AI's help and wrote the rules our AI tools build by.",
+   "status": "Answered",
+   "short": "Set up, with rules our AI tools build by."
+  },
+  {
+   "label": "Can't ask",
+   "title": "A reader that can't ask",
+   "problem": "A new designer or an AI can't ask me what a colour or a component is for.",
+   "answer": "Colours are named for their job, and components say what they're for.",
+   "open": "AI working from the parts alone isn't better yet.",
+   "status": "Half answered",
+   "short": "Every part says what it's for. AI working from the parts alone isn't better yet."
+  },
+  {
+   "label": "One eye",
+   "title": "One person's eye",
+   "problem": "AI makes more screens than I can study one by one.",
+   "answer": "A harness carries my standard: the brief, the checks and my review.",
+   "open": "My review hasn't shrunk.",
+   "status": "Half answered",
+   "short": "A harness carries my standard. My review hasn't shrunk."
+  },
+  {
+   "label": "The field",
+   "title": "A field already ahead",
+   "problem": "20 of 21 public design systems already had a direct connection AI tools could read.",
+   "answer": "Nearly every value in ours now has a name for code.",
+   "open": "A direct connection beyond the design file is still being built.",
+   "status": "Half answered",
+   "short": "Values have names for code. The direct connection is still being built."
+  }
+ ]
+}
+
+Checks: copy guard pass. No reader or humanizer pass on this round yet.
