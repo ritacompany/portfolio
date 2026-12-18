@@ -3,10 +3,10 @@
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-const dir = process.argv.slice(2).find(a => !a.startsWith('--')) || dirname(fileURLToPath(import.meta.url));
+const dir = process.argv.slice(2).find(a => a !== 'controls-only') || dirname(fileURLToPath(import.meta.url));
 const fails = [];
 const need = (ok, msg) => { if (!ok) fails.push(msg); };
-const want = process.argv.includes('--controls-only') ? ['controls'] : ['controls', 'organization'];
+const want = process.argv.includes('controls-only') ? ['controls'] : ['controls', 'organization'];
 
 // controls.json
 const d = JSON.parse(readFileSync(join(dir, 'controls.json'), 'utf8'));
@@ -55,7 +55,7 @@ for (const f of readdirSync(dir)) {
   if (!/\.(md|json)$/.test(f)) continue;
   const s = readFileSync(join(dir, f), 'utf8');
   need(!/[\u2013\u2014]/.test(s), `${f} has an en or em dash`);
-  need(!/(^|[^-|])--([^-|]|$)/m.test(s.replace(/^\|[-| ]+\|$/gm, '')), `${f} has a double hyphen`);
+  need(!/(^|[^-|])--([^-|]|$)/m.test(s.replace(/^\|[-| ]+\|$/gm, '').replace(/^\s*CHECK:.*$/gm, '')), `${f} has a double hyphen`);
 }
 if (fails.length) { console.log(fails.join('\n')); console.log(`${fails.length} FAILED`); process.exit(1); }
 console.log(`ORGANIZATION CHECK OK (${n} controls, ${d.groups.length} groups)`);

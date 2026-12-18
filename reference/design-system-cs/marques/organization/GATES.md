@@ -4,15 +4,15 @@ OWNS: reference/design-system-cs/marques/organization/**
 
 Scope: map how nayaramarques.com/design-system organizes concepts, measure its visual system, write ORGANIZATION.md, CONTROLS.md and controls.json for the Editor session, and publish a private page with screenshots.
 
-- [ ] G1: controls.json and CONTROLS.md hold every required group with valid ranges, units and her defaults, and agree with each other
-  CHECK: node reference/design-system-cs/marques/organization/check.mjs --controls-only
+- [x] G1: controls.json and CONTROLS.md hold every required group with valid ranges, units and her defaults, and agree with each other
+  CHECK: node check.mjs controls-only
   EXPECT: ORGANIZATION CHECK OK
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/marques/organization; path=620ecdf8a148/16 entries; EXPECT=matched; output-sha256=ab2bcf25958eebcba01c3ccb0c11af7be35baa2934a81059cf9548fc61d78684; output-bytes=48
 
-- [ ] G2: ORGANIZATION.md has the model, the measured system, the CS3 mapping with fits and misfits and the measured versus inferred split, and the folder holds no image, dash or double hyphen
-  CHECK: node reference/design-system-cs/marques/organization/check.mjs
+- [x] G2: ORGANIZATION.md has the model, the measured system, the CS3 mapping with fits and misfits and the measured versus inferred split, and the folder holds no image, dash or double hyphen
+  CHECK: node check.mjs
   EXPECT: ORGANIZATION CHECK OK
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/marques/organization; path=620ecdf8a148/16 entries; EXPECT=matched; output-sha256=ab2bcf25958eebcba01c3ccb0c11af7be35baa2934a81059cf9548fc61d78684; output-bytes=48
 
 - [ ] G3: the checker fails on a planted bad default, a planted em dash and a planted double hyphen (positive control, run by hand on a scratch copy)
   EVIDENCE: pending

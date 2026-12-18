@@ -1341,5 +1341,35 @@
     }
    ]
   }
- ]
+ ],
+ "conceptTemplate": {
+  "about": "One concept as the editor should hold it. See ORGANIZATION.md, the reusable pattern.",
+  "fields": {
+   "name": "plain name of the part, the same words in the map, the rail and the section",
+   "purpose": "one line: what the part does",
+   "overviewStep": "its step number in the one overview map, or null when it sits outside the map",
+   "section": "the CS3 section that explains it",
+   "subParts": "names of the sub parts, one per subtitle",
+   "visualKind": "overview, figure or still",
+   "steps": "list of {label, sentence}: each step of the animation with the one sentence the step bar shows",
+   "personStep": "index of the step a person decides, which gets the person badge, or null",
+   "emphasis": "index of the one outcome drawn as a filled card, or null"
+  },
+  "example": {
+   "name": "example concept",
+   "purpose": "placeholder to show the shape",
+   "overviewStep": 1,
+   "section": "setting it up",
+   "subParts": [],
+   "visualKind": "figure",
+   "steps": [
+    {
+     "label": "STEP ONE",
+     "sentence": "What happens in step one."
+    }
+   ],
+   "personStep": null,
+   "emphasis": null
+  }
+ }
 }
