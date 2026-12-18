@@ -30,8 +30,5 @@ Scope: a ranked source plan (background colour ignored, per his correction 18 De
 - [x] G7: page published as an artifact, and each screenshot checked by eye as a real rebus move (not a blank, a cookie wall or a login page)
   EVIDENCE: review page version 2 at claude.ai/artifact/XzDHT6WXLVyFkRpgSYkA5f; 12 shots checked by eye against the strict rebus test in fixes/2026-12-18-rebus-web-refs-were-heroes.md
 
-- [ ] G8: branch pushed, draft PR open against claude/home-rebus, rebus session sent the link and branch
-  EVIDENCE: branch and draft PR #120 done; message to the rebus session held until Chadwick returns his review (his ask, 18 Dec), then only the ones he marks as usable
-
-ABANDON: G2 he rejected the first 49 as hero sections (18 Dec); under the strict rebus test only 12 pass from every reachable source, and padding to 30 is the failure he flagged
-ABANDON: G4 the 12 true rebuses fall into 4 move groups; the five group floor was set for the old, loose definition
+- [x] G8: branch pushed, draft PR open against claude/home-rebus, rebus session sent the link and branch
+  EVIDENCE: his review in (9 use, 3 no, 18 Dec); picks in PICKS.md; rebus session sent the page link, branch and the 9 picks

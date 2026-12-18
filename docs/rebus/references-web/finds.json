@@ -11,7 +11,9 @@
   "chips": true,
   "notes": "Inline stamps are rounded rectangles with lettering art, so close to chips. Upper case titles with some mixed case in small labels.",
   "call": "yes",
-  "take": "The one you picked. Every band of big titles has a picture stamp dropped between the words, so the whole wall reads as words and pictures in turn."
+  "take": "The one you picked. Every band of big titles has a picture stamp dropped between the words, so the whole wall reads as words and pictures in turn.",
+  "his_review": "use",
+  "his_note": "I don't know if it technically qualifies as one, but I like the style as an idea."
  },
  {
   "url": "https://possiblemonuments.se/",
@@ -25,7 +27,8 @@
   "chips": false,
   "notes": "Mixed case serif names. Rows scroll sideways as marquees.",
   "call": "yes",
-  "take": "Rows of huge names with a photo tile in the same row, like a table where pictures are cells beside the words."
+  "take": "Rows of huge names with a photo tile in the same row, like a table where pictures are cells beside the words.",
+  "his_review": "use"
  },
  {
   "url": "https://ohako.stream/",
@@ -39,7 +42,8 @@
   "notes": "Six words and six portraits in frame. Pictures are slightly shorter than the cap height of the type. Row moves as a marquee, so the exact crop changes. It is a music type quiz app rather than a label, so it sits outside the seam but was found through the music galleries.",
   "group": "L",
   "call": "yes",
-  "take": "Two moving rows that alternate a round portrait and a big word, again and again. Japanese type, but the rhythm is the point."
+  "take": "Two moving rows that alternate a round portrait and a big word, again and again. Japanese type, but the rhythm is the point.",
+  "his_review": "no"
  },
  {
   "url": "https://replicate.com/",
@@ -53,7 +57,8 @@
   "chips": false,
   "notes": "Live homepage no longer shows this hero. Mixed case type, tiles are square cornered not pills. Tiles are product demos, so swap in photos for portfolio use.",
   "call": "yes",
-  "take": "A picture in every gap of a short sentence, three lines deep. The original hero is gone, so this is a gallery copy."
+  "take": "A picture in every gap of a short sentence, three lines deep. The original hero is gone, so this is a gallery copy.",
+  "his_review": "use"
  },
  {
   "url": "https://editorialstory.framer.website/",
@@ -67,7 +72,8 @@
   "notes": "A component demo, not a live studio site, and the block fills the whole demo page. Pictures are soft rounded rectangles, not pills. Best structural model for a text-and-photo wall.",
   "group": "A",
   "call": "yes",
-  "take": "Four lines of big type with photos the height of the words sitting between them. Closest to a block of your tags. Mixed case, and a Framer component demo, not a live site."
+  "take": "Four lines of big type with photos the height of the words sitting between them. Closest to a block of your tags. Mixed case, and a Framer component demo, not a live site.",
+  "his_review": "use"
  },
  {
   "url": "https://www.framer.com/marketplace/components/video-in-text/",
@@ -81,7 +87,8 @@
   "notes": "Component demo, not a finished site. The pictures are on the small side next to the letters and read as pills more than as photos, so treat it as a secondary pass. Dark theme.",
   "group": "A",
   "call": "yes",
-  "take": "Three lines of heavy caps with a small video tile between the words on each line. The tiles are rounded and small. A Framer component demo."
+  "take": "Three lines of heavy caps with a small video tile between the words on each line. The tiles are rounded and small. A Framer component demo.",
+  "his_review": "use"
  },
  {
   "url": "https://owo.app/",
@@ -95,7 +102,8 @@
   "chips": true,
   "notes": "Mixed case. Word blocks are rounded rectangles, the chip look he dislikes.",
   "call": "yes",
-  "take": "A three line statement where a QR tile sits in the line like a word. The words sit in coloured blocks, which is close to the chips you ruled out."
+  "take": "A three line statement where a QR tile sits in the line like a word. The words sit in coloured blocks, which is close to the chips you ruled out.",
+  "his_review": "no"
  },
  {
   "url": "https://uxerflow.com/",
@@ -109,7 +117,8 @@
   "chips": false,
   "notes": "Mixed upper and lower case, sentence style, a studio hero. Corners are rounded but they are rectangles, not capsules.",
   "call": "yes",
-  "take": "Small product pictures dropped into the headline between words. Mixed case and the pictures are small."
+  "take": "Small product pictures dropped into the headline between words. Mixed case and the pictures are small.",
+  "his_review": "use"
  },
  {
   "url": "https://www.rovebeyond.com",
@@ -123,7 +132,8 @@
   "notes": "Near the bottom of the page, not the hero. Only two swaps and they are flat pictograms, not photos. Weaker on test point 2 than the Editorial Story find, but the letter-swap move is the clearest in this batch.",
   "group": "B",
   "call": "yes",
-  "take": "A two line caps sentence where pictures stand in for the T and the O. Pictograms, not photos."
+  "take": "A two line caps sentence where pictures stand in for the T and the O. Pictograms, not photos.",
+  "his_review": "use"
  },
  {
   "url": "https://therechabite.com.au/",
@@ -137,7 +147,8 @@
   "notes": "This is a hero, but it is a four word sentence over three lines with at least four objects set into the flow, so it passes the test. Borderline point: some objects replace letters inside a word instead of sitting between words, and two birds sit on top of the first line. The Hello Rooftop band further down has only two words and fails.",
   "group": "B",
   "call": "yes",
-  "take": "A four word caps sentence where objects stand in for letters and sit in the line: chopsticks for an E, a beehive for an A, a toy in the margin."
+  "take": "A four word caps sentence where objects stand in for letters and sit in the line: chopsticks for an E, a beehive for an A, a toy in the margin.",
+  "his_review": "use"
  },
  {
   "url": "https://geoform.co",
@@ -151,7 +162,8 @@
   "notes": "Shot is the services block below the hero; the opening statement 'Geoform is a multi-disciplinary design studio' uses the same move. The stamps are flat geometric shapes, not photos or illustrations, so a strict reviewer may call test point 2 borderline. Shapes sit mid word and cut letters, so some words read poorly.",
   "group": "B",
   "call": "yes",
-  "take": "A list of services in huge type with a coloured shape dropped into almost every word. Shapes, not photos, and mixed case."
+  "take": "A list of services in huge type with a coloured shape dropped into almost every word. Shapes, not photos, and mixed case.",
+  "his_review": "use"
  },
  {
   "url": "https://mauricemoynihan.com/",
@@ -165,6 +177,7 @@
   "chips": false,
   "notes": "All caps words. Objects move with the cursor, so the position in the shot is one frame.",
   "call": "yes",
-  "take": "Three huge caps words on ruled rows with objects floating between the rows. Fewer pictures than the others, but the scale matches your tags."
+  "take": "Three huge caps words on ruled rows with objects floating between the rows. Fewer pictures than the others, but the scale matches your tags.",
+  "his_review": "no"
  }
 ]
