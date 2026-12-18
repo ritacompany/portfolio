@@ -1,0 +1,39 @@
+=== Set up A
+[eyebrow or sub-heading] Set up for AI
+[headline] Mondai's colour picker only offers names like selected, so people and AI pick a colour by what it does on the screen.
+105 of 106 components now have a note saying what they're for, up from 4 of 94.
+425 of 431 values have a token name that code can use.
+[Image: the colour picker offering colour names such as selected, beside a component with its description.]
+[eyebrow or sub-heading] 01. The rules
+[eyebrow or sub-heading] The brief and the rules
+Every agent that builds a Mondai screen starts from one brief. From there it loads only the rules for the job it's doing.
+Each rule lists its reason and its exceptions. The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.
+Each correction I make becomes a new rule.
+[Image: the screen brief every building agent gets, beside one rule and its reason.]
+=== Set up B
+[eyebrow or sub-heading] Set up for AI
+[headline] Every agent that builds a Mondai screen starts from one brief, which points it to the rules for the job it's doing.
+[eyebrow or sub-heading] 01. The rules
+[eyebrow or sub-heading] The brief and the rules
+Each rule lists its reason and its exceptions. The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.
+Each correction I make becomes a new rule.
+[Image: the screen brief every building agent gets, beside one rule and its reason.]
+[eyebrow or sub-heading] 02. The system
+[eyebrow or sub-heading] Colours, components and tokens
+Each colour is named for what it's used for. The colour picker only offers those names, such as selected.
+105 of 106 components now have a note saying what they're for, up from 4 of 94. 425 of 431 values have a token name that code can use.
+[Image: the colour picker offering colour names such as selected, beside a component with its description.]
+=== Set up C
+[eyebrow or sub-heading] Set up for AI
+[headline] Almost every component in Mondai's design library now carries a note saying what it's for: 105 of 106, up from 4 of 94.
+[eyebrow or sub-heading] 01. The system
+[eyebrow or sub-heading] Colours, components and tokens
+Each colour is named for what it's used for. The colour picker only offers those names, such as selected.
+425 of 431 values also have a token name that code can use.
+[Image: the colour picker offering colour names such as selected, beside a component with its description.]
+[eyebrow or sub-heading] 02. The rules
+[eyebrow or sub-heading] The brief and the rules
+Every agent that builds a Mondai screen starts from one brief. From there it loads only the rules for the job it's doing.
+Each rule lists its reason and its exceptions. The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.
+Each correction I make becomes a new rule.
+[Image: the screen brief every building agent gets, beside one rule and its reason.]

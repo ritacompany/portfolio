@@ -1,0 +1,48 @@
+=== Set up A
+[eyebrow or sub-heading] Set up for AI
+[headline] In our first tests, AI drew buttons Mondai doesn't use and gave screens a sidebar the product has never had.
+It also dropped our rule that buttons in a dialog fill its width, and it wrote some rules of its own.
+[eyebrow or sub-heading] 01. The system
+[eyebrow or sub-heading] Every part says what it's for
+Each colour is named for what it's used for, such as selected. Those names are the only ones the colour picker shows.
+105 of 106 components now have a note saying what they're for, up from 4 of 94. And 425 of 431 values have a token name that code can use.
+[Image: the colour picker offering colour names such as selected, beside a component with its description.]
+[eyebrow or sub-heading] 02. The rules
+[eyebrow or sub-heading] How AI should use it
+Every agent that builds a Mondai screen gets the same brief and loads only the rules for the job it's doing.
+Each rule comes with its reason and the cases where it doesn't apply. The dialog rule says filling is the usual case, so AI keeps it for dialogs and leaves room for a popover that needs a different layout.
+When I correct something, that correction becomes a rule.
+[Image: the screen brief every building agent gets, beside one rule and its reason.]
+=== Set up B
+[eyebrow or sub-heading] Set up for AI
+[headline] Mondai's colour picker only offers names like selected, so whoever builds a screen picks a colour by what it does there.
+[eyebrow or sub-heading] 01. The system
+[eyebrow or sub-heading] Every part says what it's for
+Components work the same way. 105 of 106 now have a note saying what they're for, up from 4 of 94.
+425 of 431 values also have a token name that code can use.
+[Image: the colour picker offering colour names such as selected, beside a component with its description.]
+[eyebrow or sub-heading] 02. The rules
+[eyebrow or sub-heading] How AI should use it
+Every agent that builds a Mondai screen gets the same brief and loads only the rules for the job it's doing.
+Each rule comes with its reason and the cases where it doesn't apply. The dialog rule says filling is the usual case, so AI keeps it for dialogs and leaves room for a popover that needs a different layout.
+When I correct something, that correction becomes a rule.
+[Image: the screen brief every building agent gets, beside one rule and its reason.]
+[eyebrow or sub-heading] 03. The first tests
+[eyebrow or sub-heading] What the first tests caught
+In the first tests, AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have. It also dropped our dialog rule and wrote some rules of its own.
+=== Set up C
+[eyebrow or sub-heading] Set up for AI
+[headline] Every agent that builds a Mondai screen starts from the same brief and loads only the rules for the job it's doing.
+In the first tests, AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have.
+[eyebrow or sub-heading] 01. The system
+[eyebrow or sub-heading] Every part says what it's for
+Each colour is named for what it's used for, such as selected. Those names are the only ones the colour picker shows.
+105 of 106 components now have a note saying what they're for, up from 4 of 94. And 425 of 431 values have a token name that code can use.
+In the same tests, AI dropped our rule that buttons in a dialog fill its width, and it wrote some rules of its own.
+[eyebrow or sub-heading] 02. The rules
+[eyebrow or sub-heading] How AI should use it
+Each rule comes with its reason and the cases where it doesn't apply.
+The dialog rule says filling is the usual case, so AI keeps it for dialogs and leaves room for a popover that needs a different layout.
+When I correct something, that correction becomes a rule.
+[Image: the colour picker offering colour names such as selected, beside a component with its description.]
+[Image: the screen brief every building agent gets, beside one rule and its reason.]

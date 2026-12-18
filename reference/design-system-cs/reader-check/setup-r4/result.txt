@@ -1,0 +1,12 @@
+V1 FAIL
+  V1.S1 Q3 (2/3) 
+  V1.S2 Q3 (2/3) 
+V2 FAIL
+  V2.S11 Q3 (2/3) 
+  V2.S12 Q3 (2/3) 
+  V2.S8 Q2 (3/3) dialog rule
+V3 FAIL
+  V3.S11 Q5 (3/3) colour picker image sits after the rules text, away from the colour text it shows; colour picker image sits far from the colour text it shows; colour picker image sits under the rules heading, away from its text
+  V3.S2 Q3 (2/3) 
+  V3.S7 Q3 (2/3) 
+  V3.S7 Q5 (3/3) interrupts the components point under the system label with a test result; interrupts the system section on colours and components with a test result; jumps from colours and components to a test finding about a dialog rule

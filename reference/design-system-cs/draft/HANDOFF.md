@@ -8,7 +8,7 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
-- 18 Dec, new lead: **set up for AI round 3 is on the canvas** (`versions/set-up-for-ai.md` Round 3), told as planned work on his note that round 2 read reactive (A4). Next, his notes on it, read back as a numbered list. The hero's paragraph two was rewritten the same way in the Master (versions/hero.md, last section); his note: fix what he called wrong without asking.
+- 18 Dec, new lead: **set up for AI round 4 is on the canvas** (`versions/set-up-for-ai.md` Round 4); the first test findings moved to "how it holds my standard".md` Round 3), told as planned work on his note that round 2 read reactive (A4). Next, his notes on it, read back as a numbered list. The hero's paragraph two was rewritten the same way in the Master (versions/hero.md, last section); his note: fix what he called wrong without asking.
 - 18 Dec, end of the last lead: **next action was round 2 of "set up for AI"** (`versions/set-up-for-ai.md`), three new versions
   to the left of the Master on the canvas. His notes on round 1, version C (his words in `.claude/harness/words/cs3.md`,
   18 Dec): "checks" is an insider word the page hasn't explained, so it can't open the section; every line was a

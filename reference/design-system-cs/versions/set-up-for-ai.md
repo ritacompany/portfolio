@@ -232,3 +232,33 @@ Independent humanizer review on Sonnet (`../reader-check/setup-r3/humanizer-revi
 I never wrote" tail read as a mild reversal, now "and it wrote some rules of its own"; the teaser line cut as above;
 C's headline read as the most reactive, rewritten as above; proactive ranking B, A, C. Humanizer run again as the
 skill on the changed lines. The fixed text is not rechecked by readers.
+
+## Round 4 (18 Dec)
+
+His notes on round 3, read back:
+
+1. The opening restates what the hero now says (I planned for AI and set the system up for it), so it reads as
+   filler and the step from the hero is confusing.
+2. B's headline still had the two-beat ("every part had to say what it's for and every rule had to give its reason"),
+   the same AI pattern coming back.
+
+Process fix for note 2: `fixes/2026-12-18-two-beat-sentences.md` (the copy check the canvas guard runs now fails two
+joined clauses built the same way; humanizer names the shape).
+
+Points changed. A (the first tests) moves to the next section, how the system holds my standard, where the checks
+are: in three reader runs the test findings read as process story (Q3), and the independent review read them as
+reactive, which his note 1 of round 3 rules out. This section now shows only what he built, B and C, and opens on
+something the hero has not said. D unchanged.
+
+Versions (full text in `set-up-for-ai-r4.json`):
+- A, the picker first: "Mondai's colour picker only offers names like selected, so people and AI pick a colour by what it does on the screen." Counts beside it, then the rules beside the brief image.
+- B, the brief first: "Every agent that builds a Mondai screen starts from one brief, which points it to the rules for the job it's doing." Rules row, then the system row.
+- C, the count first: "Almost every component in Mondai's design library now carries a note saying what it's for: 105 of 106, up from 4 of 94." System and rules side by side.
+
+Rules lines: "Each rule lists its reason and its exceptions. The dialog rule, for one, says buttons usually fill the
+dialog, which leaves a popover free to use its own layout." "Each correction I make becomes a new rule."
+
+Checks: humanizer as the skill on every line; copy check (with the two-beat check) pass; headlines three lines. First
+reader check on a draft that still had the tests: all three failed (process story, test lines out of place); the
+independent Sonnet humanizer review flagged two-beat lines and the tests as reactive (`../reader-check/setup-r4/`).
+After the changes above, a second reader check, three runs: A, B and C all PASS (`../reader-check/setup-r4b/result.txt`).

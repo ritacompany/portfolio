@@ -1,0 +1,45 @@
+Humanizer review, setup r4. No dashes or Oxford commas found in any version.
+
+SHARED LINES (A, B, C, quoted once)
+
+1. "105 of 106 components now have a note saying what they're for, up from 4 of 94."
+Reactive (before and after story). Rewrite: "105 of 106 components have a note saying what they're for. 4 of 94 did before."
+
+2. "Every agent that builds a Mondai screen gets the same brief and loads only the rules for the job it's doing."
+Two-beat (gets X and loads Y). Rewrite: "Every agent that builds a Mondai screen gets the same brief. It loads only the rules for its job."
+
+3. "so AI keeps it for dialogs and leaves room for a popover that needs a different layout."
+Two-beat. Rewrite: "AI applies it to dialogs. A popover can use a different layout."
+
+4. "When I correct something, that correction becomes a rule."
+Reactive, and the clause answers itself. Rewrite: "I turn each correction into a rule."
+
+5. "Each rule comes with its reason and the cases where it doesn't apply."
+Mild two-beat. Rewrite: "Each rule lists its reason and its exceptions."
+
+6. Eyebrow "Set up for AI" restates the hero ("I set ours up for it"). Cut it or name the topic.
+
+VERSION A
+
+"In our first tests, AI drew buttons Mondai doesn't use and gave screens a sidebar the product has never had." Reactive, and two-beat (two matched "doesn't use / never had" clauses). Rewrite: "In our first tests, AI added a sidebar the product has never had and used button shapes Mondai doesn't."
+"It also dropped our rule that buttons in a dialog fill its width, and it wrote some rules of its own." Two-beat. Rewrite: "It ignored our rule that dialog buttons fill the width. It also wrote its own rules."
+"Each colour is named for what it's used for, such as selected. Those names are the only ones the colour picker shows." Two sentences answering each other. Rewrite: "The colour picker shows only names for what a colour is used for, such as selected."
+"Every part says what it's for" restates the hero's "set up for it". Name the parts instead.
+
+VERSION B
+
+"Mondai's colour picker only offers names like selected, so whoever builds a screen picks a colour by what it does there." Two-beat cause and effect. Rewrite: "Mondai's colour picker shows names like selected, so people and AI pick a colour by what it does there."
+"In the first tests, AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have." Reactive, two-beat. Rewrite: "In the first tests, AI used button shapes Mondai doesn't have, plus a sidebar and avatars."
+"It also dropped our dialog rule and wrote some rules of its own." Two-beat. Rewrite: "It ignored our dialog rule. It also wrote its own rules."
+"What the first tests caught" is a reactive heading. Rewrite: "The first tests".
+"Components work the same way." Opens by echoing the headline. Cut it and start with the count.
+
+VERSION C
+
+"Every agent that builds a Mondai screen starts from the same brief and loads only the rules for the job it's doing." Two-beat, and restates the hero ("get the same result"). Open on something new.
+"In the first tests, AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have." Reactive, two-beat. Same rewrite as B.
+"In the same tests, AI dropped our rule that buttons in a dialog fill its width, and it wrote some rules of its own." Two-beat, reactive, and it interrupts the system section. Same rewrite as A, moved to the rules section.
+"Each colour is named for what it's used for... Those names are the only ones the colour picker shows." Same as A.
+
+OVERALL
+B has the fewest reactive lines but still ends on one. C puts the failures twice, in two places, and is the most reactive. A is the middle.

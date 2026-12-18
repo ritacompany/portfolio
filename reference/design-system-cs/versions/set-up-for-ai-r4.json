@@ -1,0 +1,41 @@
+{
+ "img_sys": "Image: the colour picker offering colour names such as selected, beside a component with its description.",
+ "img_rules": "Image: the screen brief every building agent gets, beside one rule and its reason.",
+ "sys_title": "Colours, components and tokens",
+ "rules_title": "The brief and the rules",
+ "A": {
+  "head": "Mondai's colour picker only offers names like selected, so people and AI pick a colour by what it does on the screen.",
+  "sys": [
+   "105 of 106 components now have a note saying what they're for, up from 4 of 94.",
+   "425 of 431 values have a token name that code can use."
+  ],
+  "rules": [
+   "Every agent that builds a Mondai screen starts from one brief. From there it loads only the rules for the job it's doing.",
+   "Each rule lists its reason and its exceptions. The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.",
+   "Each correction I make becomes a new rule."
+  ]
+ },
+ "B": {
+  "head": "Every agent that builds a Mondai screen starts from one brief, which points it to the rules for the job it's doing.",
+  "sys": [
+   "Each colour is named for what it's used for. The colour picker only offers those names, such as selected.",
+   "105 of 106 components now have a note saying what they're for, up from 4 of 94. 425 of 431 values have a token name that code can use."
+  ],
+  "rules": [
+   "Each rule lists its reason and its exceptions. The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.",
+   "Each correction I make becomes a new rule."
+  ]
+ },
+ "C": {
+  "head": "Almost every component in Mondai's design library now carries a note saying what it's for: 105 of 106, up from 4 of 94.",
+  "sys": [
+   "Each colour is named for what it's used for. The colour picker only offers those names, such as selected.",
+   "425 of 431 values also have a token name that code can use."
+  ],
+  "rules": [
+   "Every agent that builds a Mondai screen starts from one brief. From there it loads only the rules for the job it's doing.",
+   "Each rule lists its reason and its exceptions. The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.",
+   "Each correction I make becomes a new rule."
+  ]
+ }
+}

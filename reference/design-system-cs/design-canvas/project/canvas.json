@@ -13,21 +13,21 @@
    "x": -1520,
    "y": 1100,
    "w": 1440,
-   "h": 1400,
+   "h": 1500,
    "title": "Set up for AI \u00b7 A"
   },
   "setup-b.dc.html": {
    "x": -3040,
    "y": 1100,
    "w": 1440,
-   "h": 1900,
+   "h": 1700,
    "title": "Set up for AI \u00b7 B"
   },
   "setup-c.dc.html": {
    "x": -4560,
    "y": 1100,
    "w": 1440,
-   "h": 1500,
+   "h": 1400,
    "title": "Set up for AI \u00b7 C"
   }
  },
@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "Set up for AI, round 3",
+   "text": "Set up for AI, round 4",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 Designer's time first\nOpens on why: a designer's time goes into finishing, so AI builds the first version. Each test finding sits beside what I set up for it."
+   "text": "C \u00b7 The count first\nOpens on 105 of 106 components saying what they're for, then the system and the rules side by side."
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 What it had to say\nThe headline names what the system needed. The plan and the first tests sit side by side under it."
+   "text": "B \u00b7 The brief first\nOpens on the brief every agent starts from, then the rules, then the system underneath."
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 Plan first\nOpens on the plan: AI builds the first version, so the system had to explain itself. The tests sit under it as what the plan needed."
+   "text": "A \u00b7 The picker first\nOpens on the colour picker, the thing a reader can picture. The component and token counts sit beside it."
   },
   "s-master": {
    "x": 1520,
@@ -84,7 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "Master\nRound 3 tells this as planned work: AI was going to build our screens, so I set the system up for it. The early mistakes come in as what the first tests showed.\nMy pick: A, it leads with the plan."
+   "text": "Master\nThe hero already says you planned this and set the system up for AI, so this section goes straight to what you built. The early test findings move to the next section, where the checks are.\nMy pick: A, the picker is the clearest picture of the idea."
   }
  },
  "order": [

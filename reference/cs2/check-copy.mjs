@@ -72,6 +72,18 @@ lines.forEach((line, i) => {
     if (section < from && new RegExp(`\\b${term}`, 'i').test(line)) problems.push(`line ${n}: product term "${term}" before section ${from} introduces it`);
   for (const [re, label] of AI_PATTERNS) if (re.test(line)) problems.push(`line ${n}: ${label}`);
   for (const [re, label] of REVERSALS) if (re.test(line) && !reversalLines.has(line.trim())) reversalLines.set(line.trim(), `line ${n} ${label}`);
+  // Two-beat sentences: two joined clauses built the same way ("every part had to say X and every rule had to give Y").
+  // His 17 and 18 Dec notes hear it as the same AI beat as a reversal, so it is checked by shape, not by word list.
+  for (const sentence of line.split(/(?<=[.!?])\s+/)) {
+    const clauses = sentence.split(/,? (?:and|so|but|while|yet) |; /i).map(c => c.trim().toLowerCase().split(/\s+/));
+    for (let k = 1; k < clauses.length; k++) {
+      const [a, b] = [clauses[k - 1], clauses[k]];
+      const lead = w => /^(every|each|all|no|none|some|nothing|everything)$/.test(w);
+      const modal = c => (c.join(' ').match(/\b(had to|has to|have to|must|needed to|got to)\b/) || [])[1];
+      if ((lead(a[0]) && a[0] === b[0]) || (modal(a) && modal(a) === modal(b) && a[0] !== 'i'))
+        problems.push(`line ${n}: two-beat sentence (two clauses built the same way): "${sentence.slice(0, 70)}". Say it once, plainly.`);
+    }
+  }
 });
 
 if (reversalLines.size > 1) problems.push(`reversal sentences on ${reversalLines.size} lines (state a thing, then flip it): ${[...reversalLines.values()].join('; ')}. One twist at most.`);

@@ -206,3 +206,6 @@ I think the problem with this is it sounds more reactive rather than proactive a
 ## 2026-12-18T17:38Z session e24b2fb7-ce4
 I don't know why you're asking me that. I just told you it was wrong, so why wouldn't you just fix it?
 
+## 2026-12-18T17:44Z session e24b2fb7-ce4
+this is a really confusing transition for like the first section. Like the way it opens up is like really weird to me Like I thought we already understood what we were talking about here it feels like it's talking to like it feels like fluff and you're still doing the same thing every B. I plan for AI to build money screens and size since every plan I had to say what it's for, and every rule had to give its reason. It's like that beat thing that sounds so stupid and fake. Like it's like still there and I don't know why
+

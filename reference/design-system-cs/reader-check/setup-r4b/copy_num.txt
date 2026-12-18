@@ -1,0 +1,49 @@
+VERSION V1: Set up A
+  (label) Set up for AI
+V1.S1 Mondai's colour picker only offers names like selected, so people and AI pick a colour by what it does on the screen.
+V1.S2 105 of 106 components now have a note saying what they're for, up from 4 of 94.
+V1.S3 425 of 431 values have a token name that code can use.
+V1.S4 [Image: the colour picker offering colour names such as selected, beside a component with its description.]
+  (label) 01. The rules
+  (label) The brief and the rules
+V1.S5 Every agent that builds a Mondai screen starts from one brief.
+V1.S6 From there it loads only the rules for the job it's doing.
+V1.S7 Each rule lists its reason and its exceptions.
+V1.S8 The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.
+V1.S9 Each correction I make becomes a new rule.
+V1.S10 [Image: the screen brief every building agent gets, beside one rule and its reason.]
+
+VERSION V2: Set up B
+  (label) Set up for AI
+V2.S1 Every agent that builds a Mondai screen starts from one brief, which points it to the rules for the job it's doing.
+  (label) 01. The rules
+  (label) The brief and the rules
+V2.S2 Each rule lists its reason and its exceptions.
+V2.S3 The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.
+V2.S4 Each correction I make becomes a new rule.
+V2.S5 [Image: the screen brief every building agent gets, beside one rule and its reason.]
+  (label) 02. The system
+  (label) Colours, components and tokens
+V2.S6 Each colour is named for what it's used for.
+V2.S7 The colour picker only offers those names, such as selected.
+V2.S8 105 of 106 components now have a note saying what they're for, up from 4 of 94.
+V2.S9 425 of 431 values have a token name that code can use.
+V2.S10 [Image: the colour picker offering colour names such as selected, beside a component with its description.]
+
+VERSION V3: Set up C
+  (label) Set up for AI
+V3.S1 Almost every component in Mondai's design library now carries a note saying what it's for: 105 of 106, up from 4 of 94.
+  (label) 01. The system
+  (label) Colours, components and tokens
+V3.S2 Each colour is named for what it's used for.
+V3.S3 The colour picker only offers those names, such as selected.
+V3.S4 425 of 431 values also have a token name that code can use.
+V3.S5 [Image: the colour picker offering colour names such as selected, beside a component with its description.]
+  (label) 02. The rules
+  (label) The brief and the rules
+V3.S6 Every agent that builds a Mondai screen starts from one brief.
+V3.S7 From there it loads only the rules for the job it's doing.
+V3.S8 Each rule lists its reason and its exceptions.
+V3.S9 The dialog rule, for one, says buttons usually fill the dialog, which leaves a popover free to use its own layout.
+V3.S10 Each correction I make becomes a new rule.
+V3.S11 [Image: the screen brief every building agent gets, beside one rule and its reason.]

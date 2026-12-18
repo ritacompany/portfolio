@@ -144,6 +144,8 @@ When voice is appropriate, avoid uniform sentence structures, bloodless neutrali
 **After:**
 > AI was building our screens, and they didn't look like Mondai. It was copying what the screens looked like without using the system's own parts.
 
+**Two-beat sentences.** Two joined clauses built the same way: "every part had to say what it's for and every rule had to give its reason", "nothing tells them X, and nothing tells them Y". It is the reversal's rhythm without the flip, and it reads just as staged. Say the point once, or give each clause its own sentence with its own shape.
+
 ### 10. Rule of Three Overuse
 **Problem:** LLMs force ideas into groups of three to appear comprehensive.
 **Before:**

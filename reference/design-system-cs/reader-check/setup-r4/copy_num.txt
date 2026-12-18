@@ -1,0 +1,58 @@
+VERSION V1: Set up A
+  (label) Set up for AI
+V1.S1 In our first tests, AI drew buttons Mondai doesn't use and gave screens a sidebar the product has never had.
+V1.S2 It also dropped our rule that buttons in a dialog fill its width, and it wrote some rules of its own.
+  (label) 01. The system
+  (label) Every part says what it's for
+V1.S3 Each colour is named for what it's used for, such as selected.
+V1.S4 Those names are the only ones the colour picker shows.
+V1.S5 105 of 106 components now have a note saying what they're for, up from 4 of 94.
+V1.S6 And 425 of 431 values have a token name that code can use.
+V1.S7 [Image: the colour picker offering colour names such as selected, beside a component with its description.]
+  (label) 02. The rules
+  (label) How AI should use it
+V1.S8 Every agent that builds a Mondai screen gets the same brief and loads only the rules for the job it's doing.
+V1.S9 Each rule comes with its reason and the cases where it doesn't apply.
+V1.S10 The dialog rule says filling is the usual case, so AI keeps it for dialogs and leaves room for a popover that needs a different layout.
+V1.S11 When I correct something, that correction becomes a rule.
+V1.S12 [Image: the screen brief every building agent gets, beside one rule and its reason.]
+
+VERSION V2: Set up B
+  (label) Set up for AI
+V2.S1 Mondai's colour picker only offers names like selected, so whoever builds a screen picks a colour by what it does there.
+  (label) 01. The system
+  (label) Every part says what it's for
+V2.S2 Components work the same way.
+V2.S3 105 of 106 now have a note saying what they're for, up from 4 of 94.
+V2.S4 425 of 431 values also have a token name that code can use.
+V2.S5 [Image: the colour picker offering colour names such as selected, beside a component with its description.]
+  (label) 02. The rules
+  (label) How AI should use it
+V2.S6 Every agent that builds a Mondai screen gets the same brief and loads only the rules for the job it's doing.
+V2.S7 Each rule comes with its reason and the cases where it doesn't apply.
+V2.S8 The dialog rule says filling is the usual case, so AI keeps it for dialogs and leaves room for a popover that needs a different layout.
+V2.S9 When I correct something, that correction becomes a rule.
+V2.S10 [Image: the screen brief every building agent gets, beside one rule and its reason.]
+  (label) 03. The first tests
+  (label) What the first tests caught
+V2.S11 In the first tests, AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have.
+V2.S12 It also dropped our dialog rule and wrote some rules of its own.
+
+VERSION V3: Set up C
+  (label) Set up for AI
+V3.S1 Every agent that builds a Mondai screen starts from the same brief and loads only the rules for the job it's doing.
+V3.S2 In the first tests, AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have.
+  (label) 01. The system
+  (label) Every part says what it's for
+V3.S3 Each colour is named for what it's used for, such as selected.
+V3.S4 Those names are the only ones the colour picker shows.
+V3.S5 105 of 106 components now have a note saying what they're for, up from 4 of 94.
+V3.S6 And 425 of 431 values have a token name that code can use.
+V3.S7 In the same tests, AI dropped our rule that buttons in a dialog fill its width, and it wrote some rules of its own.
+  (label) 02. The rules
+  (label) How AI should use it
+V3.S8 Each rule comes with its reason and the cases where it doesn't apply.
+V3.S9 The dialog rule says filling is the usual case, so AI keeps it for dialogs and leaves room for a popover that needs a different layout.
+V3.S10 When I correct something, that correction becomes a rule.
+V3.S11 [Image: the colour picker offering colour names such as selected, beside a component with its description.]
+V3.S12 [Image: the screen brief every building agent gets, beside one rule and its reason.]
