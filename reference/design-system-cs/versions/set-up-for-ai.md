@@ -487,3 +487,17 @@ His notes on round 7: we did much more than four kinds of token; no specific num
 ```
 
 Checks: humanizer as the skill this turn; copy check pass; guard pass. Reader check not run yet.
+
+
+## Approved (18 Dec): round 8 C, with his changes
+
+Headline framed as the first thing he had to do, polish in place of rebuild; the values line cut; body made heavier. In the Master under the hero; he will adjust the layout.
+
+- Eyebrow: Setting it up
+- Head: The first thing I had to do was polish the token system, and I used Claude to do it across the whole library.
+- Body: I based the structure on what the most established design systems have in common, then fitted Mondai's existing colours, spacing and type into it. Claude moved every component in the library onto the new tokens while I set the structure and reviewed the result.
+- Body: The pickers now offer only tokens named for their job, so anyone building a screen, person or AI, chooses from the same set.
+- List, What's tokenized: Colour roles; Spacing, padding, radius and borders; Layout for each screen size; Type sizes; Shared content like calendar times
+- List, What changed in the library: Every component updated to the new tokens; The raw palette out of the pickers; Names that say what each token is for
+
+Checks: humanizer as the skill this turn; copy check pass; guard pass. Reader check not run.

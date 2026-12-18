@@ -47,3 +47,4 @@ Changes he made block by block:
 - 18 Dec, hero: paragraph two rewritten to read as planned work under his proactive note ("I just told you it was
   wrong, so why wouldn't you just fix it?"). A note of his that a line is wrong applies wherever the same line or
   framing appears, approved blocks included, without asking him first.
+- 18 Dec, setting it up: version C of round 8 approved with changes. His words: "it shouldn't say it now ... the first thing I had to do, blah, blah, blah, like, and this is how I did it"; "I use Claude to polish the token system so we don't have to say like what it wasn't before"; "the values are the ones I designed as a weird sentence"; "that whole paragraph can be a little bit heavier". He will adjust the layout himself.

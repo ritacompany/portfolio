@@ -6,29 +6,8 @@
    "x": 0,
    "y": 0,
    "w": 1440,
-   "h": 1100,
+   "h": 2100,
    "title": "Master"
-  },
-  "setup-a.dc.html": {
-   "x": -1520,
-   "y": 1100,
-   "w": 1440,
-   "h": 1000,
-   "title": "Set up for AI \u00b7 A"
-  },
-  "setup-b.dc.html": {
-   "x": -3040,
-   "y": 1100,
-   "w": 1440,
-   "h": 800,
-   "title": "Set up for AI \u00b7 B"
-  },
-  "setup-c.dc.html": {
-   "x": -4560,
-   "y": 1100,
-   "w": 1440,
-   "h": 1000,
-   "title": "Set up for AI \u00b7 C"
   }
  },
  "createdOnFiles": {
@@ -40,58 +19,20 @@
   "view": "canvas"
  },
  "noteOrder": [
-  "title",
-  "label-C",
-  "label-B",
-  "label-A",
   "s-master"
  ],
  "notes": {
-  "title": {
-   "x": -4560,
-   "y": 460,
-   "kind": "title1",
-   "text": "Setting it up, round 8",
-   "maxW": 6000
-  },
-  "label-C": {
-   "x": -4560,
-   "y": 800,
-   "w": 640,
-   "size": "l",
-   "fill": "gray",
-   "text": "C \u00b7 Rebuilt and moved\nThe rebuild in one line, then two lists: what's tokenized and what changed in the library."
-  },
-  "label-B": {
-   "x": -3040,
-   "y": 800,
-   "w": 640,
-   "size": "l",
-   "fill": "gray",
-   "text": "B \u00b7 Why it came first\nWhat AI builds with, then three places the setup shows: pickers, screen sizes, components."
-  },
-  "label-A": {
-   "x": -1520,
-   "y": 800,
-   "w": 640,
-   "size": "l",
-   "fill": "gray",
-   "text": "A \u00b7 What the system covers\nOne line on how we set it up, then six cards for what's tokenized, components included."
-  },
   "s-master": {
    "x": 1520,
    "y": 0,
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "From your notes\nBuilt on A. No numbers, no explaining what a token is, outside systems as a starting point only. Every existing component updated, with AI.\nMy pick: A, it shows the full scope of the work."
+   "text": "Setting it up approved\nC, with the first thing I had to do framing and polish in place of rebuild. Body is heavier and the values line is gone. Layout is yours to adjust.\nNext: the system I designed, kit to today."
   }
  },
  "order": [
-  "Main.dc.html",
-  "setup-a.dc.html",
-  "setup-b.dc.html",
-  "setup-c.dc.html"
+  "Main.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"
