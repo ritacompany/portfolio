@@ -32,5 +32,5 @@ Scope: a measured spec of every animation on the Marques design system page, the
 - [x] G6: a private Artifact page shows her recording beside our rebuild for each animation, with the primitive list and the frame by frame differences
   EVIDENCE: https://claude.ai/artifact/5U8DNW72Tjrwj5LXYvMtnx (private). Four clips: check, flow and branch frame locked (her WAAPI paused and set per frame, ours by seekAt), cover as a live recording beside our render. Checked in Chromium at 720 wide: no errors, all four videos ready, no sideways scroll.
 
-- [ ] G7: branch pushed, draft pull request open, parent session sent the page link and branch
-  EVIDENCE: pending
+- [x] G7: branch pushed, draft pull request open, parent session sent the page link and branch
+  EVIDENCE: branch claude/cs3-marques-motion pushed; draft PR https://github.com/ritacompany/portfolio/pull/123 (base claude/cs3-visual-library, the branch this one was cut from); parent messaged with the page link and branch.
