@@ -245,3 +245,9 @@ Shouldn't the section go before the other? Like, I think this should be the firs
 
  So I think we need to like write it in that context
 
+## 2026-12-18T23:43Z session 03721c4e-9fa
+I just want to say her page is one diagram told chapter by temper. Okay, sure, but I just want to make sure that that's not what you took from it because that's not all what you should be taking from it. We're talking about the visual storytelling.   That you can imagine was taken that that was like behind how this is used, not the connection of how, like, it the way it's telling its story, it's a different thing than what we have here. We're not following its case study, right? Like, there's a lot of danger in what you're building because it could try to shape our case study into something like that. That's the wrong perspective entirely. We're trying to use our examples to build a visual language that accompanies our case study, which is different. So, the idea is to think: okay, this is what our case study meant, or was about this is how she utilized it. But how does she use it to tell a story? How Claude learn from this and build on it, right? Like, this is we're gonna take hers and make it something different because we're utilizing the perspective and animation style and the weight it looks visually and turning that into something more or different /unlazy
+
+## 2026-12-18T23:45Z session 03721c4e-9fa
+I just want to say her page is one diagram told chapter by temper. Okay, sure, but I just want to make sure that that's not what you took from it because that's not all what you should be taking from it. We're talking about the visual storytelling
+
