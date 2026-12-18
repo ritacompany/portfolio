@@ -8,7 +8,7 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
-- 18 Dec, new lead: **set up for AI round 2 is on the canvas** (`versions/set-up-for-ai.md` Round 2); next, his notes on it, read back as a numbered list. The independent Sonnet humanizer review of round 2 is owed (held by the agent limit).
+- 18 Dec, new lead: **set up for AI round 3 is on the canvas** (`versions/set-up-for-ai.md` Round 3), told as planned work on his note that round 2 read reactive (A4). Next, his notes on it, read back as a numbered list. Open: the approved hero still says "What it made didn't look like Mondai, so I fixed it by hand", which reads reactive by the same note.
 - 18 Dec, end of the last lead: **next action was round 2 of "set up for AI"** (`versions/set-up-for-ai.md`), three new versions
   to the left of the Master on the canvas. His notes on round 1, version C (his words in `.claude/harness/words/cs3.md`,
   18 Dec): "checks" is an insider word the page hasn't explained, so it can't open the section; every line was a

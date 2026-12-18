@@ -1,0 +1,9 @@
+V1 FAIL
+  V1.S3 Q3 (3/3) 
+V2 FAIL
+  V2.S3 Q3 (3/3) 
+  V2.S6 Q5 (2/3) label 01 repeats the earlier 01, so numbering breaks; restates V2.S1 and the label numbering repeats 01 and 02 from the earlier labels
+V3 FAIL
+  V3.S1 Q3 (3/3) 
+  V3.S15 Q5 (2/3) colour picker image sits far from S5 and S6 it illustrates, after a sentence on corrections; image sits apart from the colour naming it shows
+  V3.S9 Q5 (3/3) dialog rule drops into the system stats and does not follow S8; returns to the test findings after the token counts, so it does not follow; the dropped dialog rule sits among the token counts and does not follow from them; 'also' points back across a heading

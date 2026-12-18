@@ -186,3 +186,49 @@ rules it was given."); both images at the end sit away from their text (kept: th
 Humanizer run again as the skill on the two changed C lines; no change. The fixed text is not rechecked. The
 independent Sonnet humanizer review did not run this round: the session's agent limit held it after the three
 reader runs (it counted held launches), so it is owed on his next turn.
+
+## Round 3 (18 Dec)
+
+His note on round 2, read back:
+
+1. It reads reactive: things were messed up, so I fixed them. The work was proactive and should read that way.
+2. The mistakes are true, but they were part of the iterative process, not what set the work off.
+
+Point A changed. **A. The plan, then what the first tests showed.** Decided: open on the plan. He meant AI to build the
+first version of our screens in Figma, with a designer finishing them (mondaihistory 2026-07-28 streamlining team work
+tracking, message 0054: "claude can create those designs inside figma and then the designer just has to do touch
+ups/proper implementation of the design system"; `mondai/design-system-ai/PLAN.md`, 2 Oct objective). The first
+tests (20 Sep) showed what that needed: wrong button shapes, an invented sidebar and avatars, a dropped dialog rule,
+rules AI added itself (sources as round 2). CONFIRMED. Weighed: problems first (round 2); out on his note 1. The record
+shows the October work came after the 20 Sep tests, so no version claims the setup came before every mistake.
+
+Versions: A plan first (plan and tests beside the headline), B what it had to say (headline names the two needs; the
+plan and the first tests as numbered points), C tests shaped it (headline on the tests; each finding beside its
+answer). Covers: A, B, C, D in all three. "So I set" and "Then I wrote" became "I set" and "I also wrote", and "Each
+rule now comes" lost its "now", so the answers read as part of the plan.
+
+Headlines:
+- A: Once I knew AI would be building Mondai's screens, I set the system up to tell it what every part is for and how to use it.
+- B: I planned for AI to build Mondai's screens from the design system, so every part had to say what it's for and every rule had to give its reason.
+- C: Our first tests showed what AI does with a system that doesn't explain itself, and that shaped how I set ours up for it.
+
+New lines (the rest as round 2):
+- The idea was for AI to build the first version of our screens in Figma, so a designer would only need to finish them.
+- The first tests showed what that would take. AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have. (C drops its first sentence; its headline says it.)
+- It also dropped our rule that buttons in a dialog fill its width, and it added rules of its own that I never wrote. (C starts it with "AI also".)
+- I set the system up to explain itself. / I also wrote down how AI should use the system. / Each rule comes with its reason and the cases where it doesn't apply.
+
+Humanizer run as the skill on every new line: B's headline and plan line both said "I planned", so the plan line
+became "The idea was"; C's tests sentence repeated its headline and was cut there. Copy check pass; headlines three
+lines (A 123 at 720, B 144 and C 120 at 840).
+
+Reader check, three Sonnet runs (`../reader-check/setup-r3/result.txt`): all three failed on process story (Q3, 3 of 3):
+"The first tests showed what that would take" (A, B) and C's headline on the tests. Fixed: the findings now open
+"In the first tests, AI drew buttons..."; C's headline is now "I wanted a designer's time to go into finishing
+screens, so the system had to be clear enough for AI to build the first version on its own." (139 at 840) and its
+plan paragraph is cut, since the headline carries it; C's second finding opens "In the same tests". B's answer labels
+renumbered 03 and 04 (2 of 3 flagged the repeated 01). C's images at the end kept as its layout (2 of 3).
+Independent humanizer review on Sonnet (`../reader-check/setup-r3/humanizer-review.txt`): the "rules of its own that
+I never wrote" tail read as a mild reversal, now "and it wrote some rules of its own"; the teaser line cut as above;
+C's headline read as the most reactive, rewritten as above; proactive ranking B, A, C. Humanizer run again as the
+skill on the changed lines. The fixed text is not rechecked by readers.

@@ -40,3 +40,7 @@ Changes he made block by block:
 - 18 Dec, outline: the problems overview (old section 2) is dropped; it can come back at the end if the page needs it
   (his "we can go back at the end and like add a section if we really needed it yes to both"). The section under the
   hero is "set up for AI to build from", opening on its own problems from the record.
+- 18 Dec, set up for AI: the section reads proactive, because the work was planned. His words: "it sounds more reactive
+  rather than proactive and we need to show that we're being proactive which was how the work was actually done ...
+  technically speaking that's kind of true but that's just part of the iterative process". The early mistakes are what
+  the first tests showed inside planned work, never the reason the work started.

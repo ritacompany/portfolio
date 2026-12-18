@@ -1,0 +1,22 @@
+HUMANIZER REVIEW, setup-r3 (A, B, C)
+
+Shared lines (all three): no em or en dashes, no Oxford commas, no rule of three, no promo words. Clean in every version: "I set the system up to explain itself." / "Those names are the only ones the colour picker shows." / "105 of 106 components now have a note ... up from 4 of 94. And 425 of 431 values ..." / "I also wrote down how AI should use the system." / "Each rule comes with its reason and the cases where it doesn't apply." / "The dialog rule says filling is the usual case, so AI keeps it ..." / "When I correct something, that correction becomes a rule."
+
+Shared weak line (A line 6, B line 25, C line 46): "it added rules of its own that I never wrote." Mild reversal tail (dropped ours, added its own). Plain: "It also dropped our rule that buttons in a dialog fill its width and added rules I hadn't written."
+
+VERSION A
+- "The first tests showed what that would take." Pattern: teaser or signpost that announces the next sentence (section 28). Plain: "In the first tests, AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have."
+- Reactive risk: problems come before the system, so the order reads broke then fixed. The headline ("Once I knew AI would be building...") carries the proactive claim and is clean.
+- Clean: headline, "The idea was for AI to build the first version ...", the 01 and 02 blocks.
+
+VERSION B
+- "The first tests showed what that would take." Under the heading "02. The first tests" it repeats the heading and teases (sections 28, 29). Plain: "AI drew buttons in shapes Mondai doesn't use ..."
+- Numbering clash: "01. The plan" and "01. The system" both exist. Renumber or drop numbers on the plan and tests.
+- Clean and the most proactive: headline ("I planned for AI to build ... so every part had to say what it's for and every rule had to give its reason."), the plan block, the test results as a labelled step.
+
+VERSION C
+- Headline: "Our first tests showed what AI does with a system that doesn't explain itself, and that shaped how I set ours up for it." Most reactive line in the set: the tests lead and the setup follows. Also a slightly grand gloss ("what AI does with a system that doesn't explain itself"). Plain: "I set up our system for AI to build Mondai's screens, and the first tests showed what it needed."
+- "AI also dropped our rule ..." (line 46) sits after the component stats and is cut off from the tests. "Also" dangles. Move it up beside "AI drew buttons ...", then say it plainly as above.
+- Clean: "AI drew buttons in shapes Mondai doesn't use and added a sidebar and avatars the product doesn't have." (no teaser), the 01 and 02 blocks, image notes.
+
+RANKING for proactive tone: B, then A, then C. B needs the numbering fix and the heading-restating teaser cut; A needs the teaser cut; C needs the headline and the line 46 move.
