@@ -262,3 +262,20 @@ Checks: humanizer as the skill on every line; copy check (with the two-beat chec
 reader check on a draft that still had the tests: all three failed (process story, test lines out of place); the
 independent Sonnet humanizer review flagged two-beat lines and the tests as reactive (`../reader-check/setup-r4/`).
 After the changes above, a second reader check, three runs: A, B and C all PASS (`../reader-check/setup-r4b/result.txt`).
+
+## Round 5 (18 Dec, written by the parent session on his direction)
+
+His note: this is setup, not the meat; one short section, said plainly: first things first, he worked with Claude to
+tokenize the system and define roles, then briefly what that work defined. Tactics: case t31 (scene for minutes,
+summary for months: summary here, the scenes come later) and tact t39 (name the actual thing: Claude, tokens,
+roles). Authorship per `../ANSWERS.md` item 17. Facts: N21 (425 of 431), N22 (105 of 106), N32 (roles in the picker).
+The rules AI builds by move to the next section with the checks.
+
+Eyebrow: Setting it up
+Headline: First things first, AI needed a system it could read, so I worked with Claude to tokenize ours and give every colour a role.
+Body: We named each colour for the job it does on a screen. The colour picker now offers those names, like selected, so whoever picks a colour picks it by what it's for. Almost every value now has a token name code can use, 425 of 431. Components got the same care: 105 of 106 carry a short note on what they're for.
+Image: Image: the colour picker offering role names such as selected, with their token names beside them.
+
+A: text beside the image. B: headline, two small sub points, image under. C: headline and body side by side, image
+wide under. Checks: humanizer as the skill on every line in the publishing turn; copy check pass (reversal and
+two-beat checks included); headlines three lines (guard). Reader check not run on this round yet.

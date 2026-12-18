@@ -8,6 +8,10 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 18 Dec, late: set up for AI round 5 written in the parent session on his direction: one short setup section
+  (tokens and colour roles with Claude, briefly what it defined). The rules AI builds by move to the next section,
+  with the checks. The child session was asked to hold this block.
+
 - 18 Dec, new lead: **set up for AI round 4 is on the canvas** (`versions/set-up-for-ai.md` Round 4); the first test findings moved to "how it holds my standard".md` Round 3), told as planned work on his note that round 2 read reactive (A4). Next, his notes on it, read back as a numbered list. The hero's paragraph two was rewritten the same way in the Master (versions/hero.md, last section); his note: fix what he called wrong without asking.
 - 18 Dec, end of the last lead: **next action was round 2 of "set up for AI"** (`versions/set-up-for-ai.md`), three new versions
   to the left of the Master on the canvas. His notes on round 1, version C (his words in `.claude/harness/words/cs3.md`,

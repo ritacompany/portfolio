@@ -13,21 +13,21 @@
    "x": -1520,
    "y": 1100,
    "w": 1440,
-   "h": 1500,
+   "h": 900,
    "title": "Set up for AI \u00b7 A"
   },
   "setup-b.dc.html": {
    "x": -3040,
    "y": 1100,
    "w": 1440,
-   "h": 1700,
+   "h": 1300,
    "title": "Set up for AI \u00b7 B"
   },
   "setup-c.dc.html": {
    "x": -4560,
    "y": 1100,
    "w": 1440,
-   "h": 1400,
+   "h": 1300,
    "title": "Set up for AI \u00b7 C"
   }
  },
@@ -51,7 +51,7 @@
    "x": -4560,
    "y": 460,
    "kind": "title1",
-   "text": "Set up for AI, round 4",
+   "text": "Set up for AI, round 5",
    "maxW": 6000
   },
   "label-C": {
@@ -60,7 +60,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "C \u00b7 The count first\nOpens on 105 of 106 components saying what they're for, then the system and the rules side by side."
+   "text": "C \u00b7 Headline and body side by side\nThe picker image wide underneath."
   },
   "label-B": {
    "x": -3040,
@@ -68,7 +68,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "B \u00b7 The brief first\nOpens on the brief every agent starts from, then the rules, then the system underneath."
+   "text": "B \u00b7 Two small points\nColour roles, then token names and component notes."
   },
   "label-A": {
    "x": -1520,
@@ -76,7 +76,7 @@
    "w": 640,
    "size": "l",
    "fill": "gray",
-   "text": "A \u00b7 The picker first\nOpens on the colour picker, the thing a reader can picture. The component and token counts sit beside it."
+   "text": "A \u00b7 Text beside the picker\nOne short section: the setup, said once, next to one image."
   },
   "s-master": {
    "x": 1520,
@@ -84,7 +84,7 @@
    "w": 520,
    "size": "l",
    "fill": "gray",
-   "text": "Master\nThe hero already says you planned this and set the system up for AI, so this section goes straight to what you built. The early test findings move to the next section, where the checks are.\nMy pick: A, the picker is the clearest picture of the idea."
+   "text": "From your notes\nThis is setup, not the meat, so it stays short: first things first, I worked with Claude to tokenize the system and give colours roles. The rest of the page builds on it.\nMy pick: A."
   }
  },
  "order": [
