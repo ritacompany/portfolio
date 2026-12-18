@@ -8,6 +8,7 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 18 Dec, latest: **the canvas moved to a new link: https://claude.ai/artifact/Nyi4rbxNHDv2oHaW3j9fY5.** The old one (11rgFSRLntxeGJRgSxspHL) opened blank for him after the setting it up versions came off it, though its files were intact and it drew correctly in a local check; cause not found. The new canvas holds the same Master and note, with Satoshi uploaded to it. Use the new link from here on; the stage gate covers both.
 - 18 Dec, end: **setting it up is approved** (round 8 C with his changes, `versions/set-up-for-ai.md` last section) and sits in the Master under the hero; versions are off the canvas. He will adjust its layout himself. **Next block: the system I designed (kit to today).** Do not start it until he names it. Open: Role field, Founding designer or lead designer. The child session (CS3 set up for AI, round 2) is still holding.
 - 18 Dec, late: set up for AI round 5 written in the parent session on his direction: one short setup section
   (tokens and colour roles with Claude, briefly what it defined). The rules AI builds by move to the next section,

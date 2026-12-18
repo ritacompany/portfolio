@@ -21,12 +21,13 @@ const CS = path.join(root, 'reference/design-system-cs');
 if (!fs.existsSync(CS)) process.exit(0);
 
 const GATED = /reference\/design-system-cs\/(asks\/wave\d+\/structure-[a-z]\.md|asks\/(?:[\w-]+\/)*PAGE\.md|versions\/[\w-]+\.md|design-canvas\/project\/(?!Main\.dc|canvas\.json)[\w-]+\.dc\.html)/;
-const CANVAS = '11rgFSRLntxeGJRgSxspHL';
+// The canvas moved to a fresh link on 18 Dec (the old one opened blank for him); both stay gated.
+const CANVASES = ['11rgFSRLntxeGJRgSxspHL', 'Nyi4rbxNHDv2oHaW3j9fY5'];
 
 function touchesGated() {
   if (['Write', 'Edit', 'MultiEdit', 'NotebookEdit'].includes(tool)) return GATED.test(path.resolve(root, input.file_path || ''));
   if (tool === 'Artifact') {
-    if (!String(input.url || '').includes(CANVAS) || input.asset || (input.action && input.action !== 'publish')) return false;
+    if (!CANVASES.some((c) => String(input.url || '').includes(c)) || input.asset || (input.action && input.action !== 'publish')) return false;
     const keys = Array.isArray(input.files) ? input.files.map((x) => x.path || '') : Object.keys(input.files || {});
     return keys.some((k) => /\.dc\.html$/.test(k) && !/Main\.dc\.html$/.test(k));
   }
