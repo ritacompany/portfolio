@@ -158,3 +158,6 @@ yes three new options please
 ## 2026-12-18T16:12Z session 29b6ff23-dc6
 A is actually totally good for now. Let's move on. We can confirm that one and move on to the next section
 
+## 2026-12-18T16:18Z session 29b6ff23-dc6
+Yeah, setting up the tokens is fine. I don't think we need to go in crazy detail about it. I think token systems are pretty clear, and I think everyone kind of knows what those are, so we don't have to explain what a token system is. I think that it will be important to mention that we have tokens in a larger context. So I don't know if like the whole section should be about setting up tokens or if it is the first problem is just like not having them is getting that set up, and we can like you talk about utilizing the AI for that, maybe with all that said, I'm curious of your suggestions Don't over-engineer your response. Please keep it clean /unlazy
+
