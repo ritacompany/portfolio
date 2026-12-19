@@ -39,4 +39,5 @@ Scope: every hook keeps its rule and its strictness; only when and how it speaks
   EXPECT: pushed-match
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/setup/token-use; path=d94143696b37/16 entries; EXPECT=matched; output-sha256=772d840f6402c0ab04c0f6b6df696af1455c0e0442c6c3406f8717473a468666; output-bytes=13
 
-- [ ] G8: draft PR open and the parent session messaged with the link and one line per hook changed
+- [x] G8: draft PR open and the parent session messaged with the link and one line per hook changed
+  EVIDENCE: draft PR #129 stacked on #128; parent messaged 19 Dec (delivered)
