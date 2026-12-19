@@ -65,20 +65,21 @@ if (mode === "structure") {
     for (const [id, p] of Object.entries(fonts)) body = body.replaceAll("/_blob/" + id, "file://" + p);
     const tmp = join(out, f + ".html");
     writeFileSync(tmp, "<!doctype html><meta charset=utf-8><body style=margin:0>" + body);
-    const H = index.boards[f]?.h || 800;
+    const H = +(s.match(/"height":(\d+)/) || [0, index.boards[f]?.h || 800])[1];
     const page = await browser.newPage({ viewport: { width: 1440, height: H } });
     await page.goto("file://" + tmp); await page.evaluate(() => document.fonts.ready); await page.waitForTimeout(300);
     const r = await page.evaluate(() => {
       const frame = document.querySelector("body > div");
       const fb = frame.getBoundingClientRect();
       const slots = [...frame.querySelectorAll("[data-picture-slot]")];
-      const seq = [];
+      const seq = []; const labels = [];
       const walk = (n) => {
         if (n.nodeType === 1 && n.hasAttribute("data-picture-slot")) {
           const b = n.getBoundingClientRect();
           seq.push(n.dataset.letter ? { text: n.dataset.letter, letter: true, box: { t: b.top, b: b.bottom, h: b.height } } : { slot: true, box: { t: b.top, b: b.bottom, h: b.height } }); return;
         }
         if (n.nodeType === 1 && /^(STYLE|SCRIPT|LINK)$/.test(n.tagName)) return;
+        if (n.nodeType === 1 && n.hasAttribute("data-label")) { labels.push(n.textContent.trim()); return; }
         if (n.nodeType === 1 && n.tagName === "BR") { seq.push({ text: " " }); return; }
         if (n.nodeType === 3) { if (n.textContent.trim()) { const rg = document.createRange(); rg.selectNodeContents(n); const rs = [...rg.getClientRects()].filter((x) => x.width);
           const fs = parseFloat(getComputedStyle(n.parentElement).fontSize);
@@ -101,7 +102,7 @@ if (mode === "structure") {
       const main = [...w.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || 0;
       const big = Math.max(0, ...slots.filter((e) => !e.dataset.letter).map((e) => Math.min(e.getBoundingClientRect().height, e.getBoundingClientRect().width)));
       const spill = [];
-      for (const el of frame.querySelectorAll("*")) { const b = el.getBoundingClientRect(); if (!b.width || !b.height) continue;
+      for (const el of frame.querySelectorAll("*")) { if (el.closest("[data-picture-slot]") || ![...el.childNodes].some((c) => c.nodeType === 3 && c.textContent.trim())) continue; const b = el.getBoundingClientRect(); if (!b.width || !b.height) continue;
         if (b.right > fb.right + 1 || b.bottom > fb.bottom + 1 || b.left < fb.left - 1 || b.top < fb.top - 1) spill.push(el.tagName + " " + (el.textContent || "").trim().slice(0, 24)); }
       const lower = []; const tw3 = document.createTreeWalker(frame, NodeFilter.SHOW_TEXT);
       const loops = []; let firstLeft = null;
@@ -112,12 +113,14 @@ if (mode === "structure") {
         for (let a = e; a && a !== frame.parentElement; a = a.parentElement) { const cs = getComputedStyle(a);
           if (parseFloat(cs.borderTopWidth) > 0 && cs.borderTopStyle !== "none" && parseFloat(cs.borderTopLeftRadius) > 0) { loops.push(t.slice(0, 20)); break; } }
         const rg = document.createRange(); rg.selectNodeContents(n); const rr = rg.getClientRects()[0];
-        if (rr && (firstLeft === null || rr.top < firstLeft.top - 2 || (Math.abs(rr.top - firstLeft.top) <= 2 && rr.left < firstLeft.left))) firstLeft = { top: rr.top, left: rr.left };
+        if (rr && !e.closest("[data-label]") && (firstLeft === null || rr.top < firstLeft.top - 2 || (Math.abs(rr.top - firstLeft.top) <= 2 && rr.left < firstLeft.left))) firstLeft = { top: rr.top, left: rr.left };
       }
-      return { lower, loops, firstLeft: firstLeft && firstLeft.left, frameH: fb.height, seq: seq.map(({ text, slot, letter, box, fs, first, last }) => ({ text, slot, letter, box, fs, first, last })), slotText: slots.map((e) => e.textContent.trim()).filter(Boolean), catNodes, main, fams: fams.size, swaps: slots.filter((e) => e.dataset.letter).length, heroRatio: main ? big / main : 0, spill: [...new Set(spill)].slice(0, 4) };
+      return { labels, lower, loops, firstLeft: firstLeft && firstLeft.left, frameH: fb.height, seq: seq.map(({ text, slot, letter, box, fs, first, last }) => ({ text, slot, letter, box, fs, first, last })), slotText: slots.map((e) => e.textContent.trim()).filter(Boolean), catNodes, main, fams: fams.size, swaps: slots.filter((e) => e.dataset.letter).length, heroRatio: main ? big / main : 0, spill: [...new Set(spill)].slice(0, 4) };
     });
     await page.close();
     if (mode === "words") {
+      const ok = new Set(TAGS.map(norm));
+      for (const l of r.labels) for (const part of l.split(/\s*[|/]\s*|\s{2,}/)) if (part && !ok.has(norm(part)) && !/^\d{1,2}$/.test(part.trim())) bad.push(`${f}: label "${l.slice(0, 40)}" is not one of his tags or an index number`);
       let all = " " + norm(r.seq.map((x) => (x.slot ? " " : x.text)).join("").replace(/\s+/g, " ")) + " ";
       // Swapped letters sit inside a word with no spaces around them; join them back.
       for (const t of TAGS) { const k = " " + norm(t) + " "; const n = all.split(k).length - 1; if (n !== 1) bad.push(`${f}: "${t}" appears ${n} times`); all = all.replace(k, " "); }

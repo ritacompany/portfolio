@@ -12,25 +12,37 @@
 @font-face{font-family:"Satoshi";src:url("/_blob/a7a05ede7089ef4927f19af1bd87070c") format("woff2");font-weight:500}
 @font-face{font-family:"Satoshi";src:url("/_blob/173a78441da44ff5b5d28d24afe2ff98") format("woff2");font-weight:700}
 body{margin:0}
-.k{position:absolute;left:0;top:250px;width:1440px;font-weight:500;font-style:italic;font-size:100px;line-height:0.96;letter-spacing:-0.05em}
-.l{display:flex;align-items:center;gap:34px;white-space:nowrap}
-.p{flex:none;border-radius:999px;background:#2a2a2f}
+.bar{position:absolute;left:0;top:0;width:1440px;height:50px;border-bottom:1px solid #1c1c21;display:flex;align-items:center;padding:0 24px 0 10px;box-sizing:border-box}
+.dd{width:118px;height:30px;border-radius:8px;background:#1c1c21}.bk{width:30px;height:30px;border-radius:8px;background:#1c1c21;margin-left:12px}
+.tabs{position:absolute;left:50%;transform:translateX(-50%);display:flex;gap:22px;font-size:13px;color:#8a8a93;letter-spacing:0}
+.srch{margin-left:auto;width:240px;height:30px;border-radius:8px;background:#1c1c21}
+.card{position:absolute;left:113px;top:50px;width:1200px;height:1210px;border-radius:0 0 24px 24px;background:#0f0f13;display:flex;align-items:center;justify-content:center}
+.blk{display:flex;flex-direction:column;align-items:center}
+.l{display:flex;align-items:center;gap:6px;white-space:nowrap;height:62px}
+.t{font-style:italic;font-weight:500;font-size:60px;line-height:1;letter-spacing:-0.06em;padding-right:4px}
+.v{display:block;flex:none;height:46px;border-radius:999px;background:linear-gradient(135deg,#301687,#d236fd 60%,#2a2a2f)}
+.below{position:absolute;left:113px;top:1320px;display:flex;flex-direction:column;gap:16px}
+.below span{display:block;background:#1c1c21;border-radius:4px}
+.h1{width:224px;height:30px}.h2{width:160px;height:18px;margin-top:8px}.tx{width:740px;height:14px}
+.side{position:absolute;left:993px;top:1300px;width:320px;height:200px;border-radius:16px;background:#0f0f13;padding:24px;box-sizing:border-box}
+.av{display:block;width:34px;height:34px;border-radius:8px;background:#2a2a2f}.sl{display:block;width:140px;height:12px;background:#1c1c21;margin-top:12px}
 </style>
 </helmet>
 <div style="position: relative; width: 1440px; height: 1600px; overflow: hidden; background: #040405; color: #f2f1f8; font-family: Satoshi, sans-serif; text-transform: uppercase;">
-<div class="k">
-<div class="l" style="padding-left: 273.33px;"><span>Systems thinker</span><span data-picture-slot class="p" style="width: 84px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 273.33px;"><span>Collaborative</span><span data-picture-slot class="p" style="width: 170px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 273.33px;"><span>Occasional idiot</span><span data-picture-slot class="p" style="width: 84px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 273.33px;"><span>Future-minded</span><span data-picture-slot class="p" style="width: 150px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 506.67px;"><span>Cat dad</span><span data-picture-slot class="p" style="width: 84px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 273.33px;"><span>Impact-driven</span><span data-picture-slot class="p" style="width: 190px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 273.33px;"><span>People-focused</span><span data-picture-slot class="p" style="width: 84px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 390.0px;"><span>Nuance-led</span><span data-picture-slot class="p" style="width: 140px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 156.67px;"><span>Intentional design</span><span data-picture-slot class="p" style="width: 84px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 156.67px;"><span>Verbal processor</span><span data-picture-slot class="p" style="width: 170px; height: 84px;"></span></div>
-<div class="l" style="padding-left: 273.33px;"><span>Pattern finder</span></div>
-</div>
+<div class="bar"><span class="dd"></span><span class="bk"></span><span class="tabs"><span data-label>01</span><span data-label>02</span><span data-label>03</span><span data-label>04</span></span><span class="srch"></span></div>
+<div class="card"><div class="blk" style="transform: translateX(55.56px);">
+<div class="l"><span class="t">Systems thinker</span><span data-picture-slot class="v" style="width: 44px;"></span></div>
+<div class="l"><span class="t">Collaborative</span><span data-picture-slot class="v" style="width: 96px;"></span></div>
+<div class="l"><span class="t">Occasional idiot</span><span data-picture-slot class="v" style="width: 44px;"></span></div>
+<div class="l"><span class="t">Future-minded</span><span data-picture-slot class="v" style="width: 96px;"></span><span class="t">Cat dad</span><span data-picture-slot class="v" style="width: 44px;"></span></div>
+<div class="l"><span class="t">Impact-driven</span><span data-picture-slot class="v" style="width: 110px;"></span></div>
+<div class="l"><span class="t">People-focused</span><span data-picture-slot class="v" style="width: 44px;"></span><span class="t">Nuance-led</span><span data-picture-slot class="v" style="width: 96px;"></span></div>
+<div class="l"><span class="t">Intentional design</span><span data-picture-slot class="v" style="width: 44px;"></span></div>
+<div class="l"><span class="t">Verbal processor</span><span data-picture-slot class="v" style="width: 88px;"></span></div>
+<div class="l"><span class="t">Pattern finder</span></div>
+</div></div>
+<div class="below"><span class="h1"></span><span class="h2"></span><span class="tx"></span><span class="tx"></span><span class="tx" style="width: 520px;"></span></div>
+<div class="side"><span class="av"></span><span class="sl"></span><span class="sl" style="width: 90px;"></span></div>
 </div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1600}}'>

@@ -12,29 +12,38 @@
 @font-face{font-family:"Satoshi";src:url("/_blob/a7a05ede7089ef4927f19af1bd87070c") format("woff2");font-weight:500}
 @font-face{font-family:"Satoshi";src:url("/_blob/173a78441da44ff5b5d28d24afe2ff98") format("woff2");font-weight:700}
 body{margin:0}
-.w{position:absolute;left:0;top:120px;width:1440px;display:flex;flex-direction:column;gap:56px}
-.r{display:flex;align-items:center;gap:32px;padding-right:40px;box-sizing:border-box}
-.t{white-space:nowrap;font-weight:500;font-size:120px;line-height:1;letter-spacing:-0.05em}
-.p{flex:none;height:170px;min-width:120px;background:#2a2a2f}
+.logo{position:absolute;left:40px;top:0;width:67px;height:150px}
+.ln{position:absolute;top:0;width:1px;height:84px;background:linear-gradient(#f2f1f8,#d2142a)}
+.sq{position:absolute;left:0;top:84px;width:67px;height:67px;background:#d2142a}
+.rows{position:absolute;left:40px;top:250px;width:1360px;display:flex;flex-direction:column;gap:40px}
+.r{display:flex;align-items:center;gap:32px;height:156px}
+.w{flex:none;white-space:nowrap;font-size:108px;line-height:1;letter-spacing:-0.035em;font-weight:500}
+.p{flex:1;min-width:90px;height:156px;box-sizing:border-box;border:1px solid #040405;background:#2a2a2f}
+.para{position:absolute;left:40px;top:2450px;width:440px;display:flex;flex-direction:column;gap:12px}
+.para span{display:block;height:16px;background:#c9c8d1;width:440px}
+.btn{position:absolute;left:40px;top:2584px;width:111px;height:42px;background:#040405}
 </style>
 </helmet>
-<div style="position: relative; width: 1440px; height: 2800px; overflow: hidden; background: #040405; color: #f2f1f8; font-family: Satoshi, sans-serif; text-transform: uppercase;">
-<div class="w">
-<div class="r" style="padding-left: 40px;"><span class="t">Systems thinker</span><span data-picture-slot class="p" style="flex: 1;"></span></div>
-<div class="r" style="padding-left: 40px;"><span data-picture-slot class="p" style="width: 201.33px;"></span><span class="t">Collaborative</span><span data-picture-slot class="p" style="flex: 1;"></span></div>
-<div class="r" style="padding-left: 40px;"><span class="t">Occasional idiot</span><span data-picture-slot class="p" style="flex: 1;"></span></div>
-<div class="r" style="padding-left: 40px;"><span data-picture-slot class="p" style="width: 201.33px;"></span><span class="t">Future-minded</span><span data-picture-slot class="p" style="flex: 1; background: #9090f7;"></span></div>
-<div class="r" style="padding-left: 40px;"><span data-picture-slot class="p" style="width: 318.0px;"></span><span class="t">Cat dad</span><span data-picture-slot class="p" style="flex: 1;"></span></div>
-<div class="r" style="padding-left: 40px;"><span class="t">Impact-driven</span><span data-picture-slot class="p" style="flex: 1; background: #d2142a;"></span></div>
-<div class="r" style="padding-left: 40px;"><span class="t">People-focused</span><span data-picture-slot class="p" style="flex: 1;"></span></div>
-<div class="r" style="padding-left: 40px;"><span data-picture-slot class="p" style="width: 434.67px;"></span><span class="t">Nuance-led</span><span data-picture-slot class="p" style="flex: 1; background: #dfec90;"></span></div>
-<div class="r" style="padding-left: 40px;"><span class="t">Intentional design</span><span data-picture-slot class="p" style="flex: 1;"></span></div>
-<div class="r" style="padding-left: 40px;"><span class="t">Verbal processor</span><span data-picture-slot class="p" style="flex: 1; background: #9090f7;"></span></div>
-<div class="r" style="padding-left: 390.0px;"><span class="t">Pattern finder</span></div>
+<div style="position: relative; width: 1440px; height: 2720px; overflow: hidden; background: #f2f1f8; color: #040405; font-family: Satoshi, sans-serif; text-transform: uppercase;">
+<div class="logo"><span class="ln" style="left: 10px;"></span><span class="ln" style="left: 38px;"></span><span data-picture-slot class="sq"></span></div>
+<div class="rows">
+<div class="r"><span class="w">Systems thinker</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span data-picture-slot class="p" style="flex: none; width: 84.67px;"></span><span class="w">Collaborative</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span class="w">Occasional idiot</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span data-picture-slot class="p" style="flex: none; width: 201.33px;"></span><span class="w">Future-minded</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span data-picture-slot class="p" style="flex: none; width: 318.00px;"></span><span class="w">Cat dad</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span class="w">Impact-driven</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span data-picture-slot class="p" style="flex: none; width: 84.67px;"></span><span class="w">People-focused</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span class="w">Nuance-led</span><span data-picture-slot class="p"></span><span data-picture-slot class="p"></span></div>
+<div class="r"><span class="w">Intentional design</span><span data-picture-slot class="p"></span></div>
+<div class="r"><span data-picture-slot class="p" style="flex: none; width: 201.34px;"></span><span class="w">Verbal processor</span></div>
+<div class="r"><span data-picture-slot class="p" style="flex: none; width: 318.00px;"></span><span class="w">Pattern finder</span></div>
 </div>
+<div class="para"><span></span><span></span><span></span><span style="width: 60px;"></span></div>
+<div class="btn"></div>
 </div>
 </x-dc>
-<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2800}}'>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2720}}'>
 class Component extends DCLogic {
 renderVals() { return {}; }
 }
