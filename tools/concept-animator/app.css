@@ -96,6 +96,8 @@
 .export .acts{flex-wrap:wrap}
 
 @media (max-width:900px){
+  /* the page scrolls as a whole, so the timeline bar can stay pinned to the bottom of the screen */
+  body{overflow:visible}
   .transport{position:sticky;bottom:0;z-index:6}
   .centre{order:1}
   .panel{order:2}

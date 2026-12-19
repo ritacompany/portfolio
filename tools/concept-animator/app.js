@@ -29,11 +29,21 @@
     st.set({ concepts });
     render(how);
   }
-  const GATES = new Set(['lineStyle', 'arrow', 'narrowMode', 'trigger', 'loop', 'slot', 'travelDot', 'showSteps']);
-  const setP = (patch, how) => {
-    update((c) => { c.p = { ...c.p, ...patch }; return c; }, how);
-    if (Object.keys(patch).some((k) => GATES.has(k))) drawPanes();
+  const setP = (patch, how) => { update((c) => { c.p = { ...c.p, ...patch }; return c; }, how); refreshPanes(); };
+  // redraw a pane only when the set of controls it should show has changed, so typing never loses focus
+  const visible = () => {
+    const c = active(), p = P();
+    const d = CA.FIELDS.filter((f) => (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p, c))).map((f) => f.k).join();
+    const i = selIndex(), n = c.nodes[i];
+    const nd = i < 0 ? 'none' : NODE_FIELDS.filter((f) => !(f.flow && c.type !== 'flow') && !(f.when && !f.when(n, c, i))).map((f) => f.k).join() + ':' + i;
+    return { d, nd };
   };
+  let shown = { d: '', nd: '' };
+  function refreshPanes() {
+    const v = visible();
+    if (v.d !== shown.d) drawPanes(true);
+    if (v.nd !== shown.nd) drawNodePane();
+  }
 
   // ---------- tabs: one concept per tab ----------
   let menuOpen = null, renaming = false;
@@ -197,6 +207,7 @@
       c.nodes.length = n;
       return c;
     });
+    refreshPanes();
   }
 
   // ---------- right: the controls, drawn from the schema ----------
@@ -316,21 +327,22 @@
   const HOW = (f) => (f.g === 'timing' || f.g === 'drawing' || f.g === 'order' ? 'motion' : 'layout');
   function control(f, p, onSet) {
     if (f.t === 'num') return numCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
-    if (f.t === 'seg') return segCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
+    if (f.t === 'seg') return segCtl(f.optsFor && f.optsFor[active().type] ? { ...f, opts: f.optsFor[active().type] } : f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
     if (f.t === 'select') return selectCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
     if (f.t === 'color') return colorCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, 'layout'));
     if (f.t === 'switch') return switchCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
     if (f.t === 'ease') return easeCtl(f, p, (v) => onSet({ [f.k]: v }, 'motion'), (v) => onSet({ [f.custom]: v }, 'motion'));
     return document.createElement('div');
   }
-  function drawPanes() {
+  function drawPanes(skipNode) {
     const c = active(), p = P();
+    shown.d = visible().d;
     for (const tab of ['design', 'motion']) {
       const pane = $(tab === 'design' ? '#paneDesign' : '#paneMotion');
       const keep = pane.scrollTop;
       pane.textContent = '';
       for (const gp of CA.GROUPS.filter((x) => x.tab === tab)) {
-        const fields = CA.FIELDS.filter((f) => f.g === gp.id && (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p)));
+        const fields = CA.FIELDS.filter((f) => f.g === gp.id && (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p, c)));
         if (!fields.length) continue;
         const d = document.createElement('details');
         d.className = 'group'; d.open = !!open()[gp.id]; d.dataset.g = gp.id;
@@ -345,7 +357,7 @@
         if (gp.id === 'colours') {
           const r = document.createElement('div'); r.className = 'btnrow';
           r.innerHTML = '<button class="ghost" type="button" data-scheme="paper">Light paper</button><button class="ghost" type="button" data-scheme="dark">Portfolio dark</button>';
-          $$('button', r).forEach((b) => (b.onclick = () => { setP(SCHEMES[b.dataset.scheme]); drawPanes(); }));
+          $$('button', r).forEach((b) => (b.onclick = () => { setP(SCHEMES[b.dataset.scheme]); drawPanes(true); }));
           box.appendChild(r);
         }
         pane.appendChild(d);
@@ -357,7 +369,7 @@
       }
       pane.scrollTop = keep;
     }
-    drawNodePane();
+    if (!skipNode) drawNodePane();
   }
   const SCHEMES = {
     paper: { ground: '#faf8f4', card: '#ffffff', stroke: '#111111', ink: '#111111', muted: '#696969', skeleton: '#e2ded6', dark: '#111111', darkInk: '#ffffff', darkSkeleton: '#646464', ghost: '#b9b4ab', slotColour: '#efebe4' },
@@ -368,15 +380,20 @@
     { k: 'label', label: 'Title', t: 'text', ph: 'What this step is' },
     { k: 'sub', label: 'Detail under the title', t: 'area', ph: 'Optional, one short line' },
     { k: 'step', label: 'Step', t: 'num', min: 1, max: 24, step: 1, flow: true, hint: 'Nodes that share a step arrive together as branches' },
+    { k: 'lpos', label: 'Title position', t: 'select', opts: [['default', 'Same as the others'], ['below', 'Below'], ['above', 'Above'], ['right', 'Right'], ['inside', 'Inside the node']] },
     { k: 'icon', label: 'Icon', t: 'select' },
     { k: 'badge', label: 'Badge', t: 'seg', opts: CA.BADGE_OPTS },
     { k: 'look', label: 'Look', t: 'seg', opts: [['plain', 'Plain'], ['dark', 'Emphasis'], ['ghost', 'Pending']], hint: 'Emphasis fills the node; pending draws it dashed' },
     { k: 'bars', label: 'Placeholder lines', t: 'num', min: 0, max: 8, step: 1 },
     { k: 'h', label: 'Height', t: 'num', min: 0, max: 400, step: 1, unit: 'px', hint: '0 sizes it from its lines' },
-    { k: 'space', label: 'Extra space before', t: 'num', min: -60, max: 200, step: 1, unit: 'px' },
+    { k: 'space', label: 'Extra space before', t: 'num', min: -60, max: 200, step: 1, unit: 'px', flow: true, when: (n, c, i) => c.nodes.slice(0, i).some((m) => (m.step || 0) === (n.step || 0)), hint: 'Space from the branch before it' },
   ];
-  const setNode = (i, patch, how = 'layout') => update((c) => { c.nodes[i] = { ...c.nodes[i], ...patch }; return c; }, how);
+  const setNode = (i, patch, how = 'layout') => {
+    update((c) => { c.nodes[i] = { ...c.nodes[i], ...patch }; return c; }, how);
+    refreshPanes();
+  };
   function drawNodePane() {
+    shown.nd = visible().nd;
     const pane = $('#paneNode'); pane.textContent = '';
     const c = active(), i = selIndex();
     if (i < 0) {
@@ -390,12 +407,14 @@
     const box = document.createElement('div'); box.className = 'ctls';
     for (const f of NODE_FIELDS) {
       if (f.flow && c.type !== 'flow') continue;
+      if (f.when && !f.when(n, c, i)) continue;
       const v = f.k === 'step' ? (n.step || 0) + 1 : n[f.k];
       let row;
       const fk = { ...f, k: 'node-' + f.k };
       if (f.t === 'text') row = textCtl(fk, v, (x) => { setNode(i, { label: x }, 'text'); });
       else if (f.t === 'area') row = textCtl(fk, v, (x) => { setNode(i, { sub: x }, 'text'); }, true);
       else if (f.t === 'num') row = numCtl(fk, v || 0, (x) => setNode(i, { [f.k]: f.k === 'step' ? x - 1 : x }));
+      else if (f.k === 'lpos') row = selectCtl(fk, n.lpos || 'default', (x) => setNode(i, { lpos: x }));
       else if (f.t === 'select') row = selectCtl(fk, n.icon || 'none', (x) => setNode(i, { icon: x }), CA.ICON_OPTS.map((k) => [k, k === 'none' ? 'No icon' : k[0].toUpperCase() + k.slice(1)]));
       else if (f.k === 'badge') row = segCtl(fk, n.badge || 'none', (x) => setNode(i, { badge: x }));
       else if (f.k === 'look') row = segCtl(fk, n.look || (n.dark ? 'dark' : 'plain'), (x) => setNode(i, { look: x, dark: x === 'dark' }));
@@ -414,6 +433,7 @@
         if (a === 'del' && ns.length > 1) { ns.splice(i, 1); S().sel[x.id] = Math.min(i, ns.length - 1); }
         return x;
       });
+      drawNodePane(); markSel(); refreshPanes();
     };
     pane.appendChild(acts);
   }
@@ -464,18 +484,21 @@
   }
   function fitFrames() {
     const avail = $('#frames').getBoundingClientRect().width;
+    const stage = $('#stage'), phone = matchMedia('(max-width: 900px)').matches;
+    const room = (stage.clientHeight - 64 - frames.length * 30 - (frames.length - 1) * 22) / Math.max(1, frames.length);
     for (const f of frames) {
       const w = f.frame.offsetWidth, h = f.frame.offsetHeight;
-      const s = Math.min(1, avail / w);
+      const s = Math.min(1, avail / w, phone ? 1 : Math.max(0.2, room / h));
       f.frame.style.transform = `scale(${s})`;
       f.fit.style.height = Math.ceil(h * s) + 'px';
       f.fit.style.width = Math.ceil(w * s) + 'px';
       f.fit.style.margin = '0 auto';
     }
-    const s = frames[0] ? Math.min(1, avail / frames[0].frame.offsetWidth) : 1;
+    const f0 = frames[0], s = f0 ? Math.min(1, avail / f0.frame.offsetWidth, phone ? 1 : Math.max(0.2, room / f0.frame.offsetHeight)) : 1;
     $$('.ftitle .scale').forEach((e) => (e.textContent = s < 1 ? `Shown at ${Math.round(s * 100)} percent to fit` : 'Shown at full size'));
   }
   new ResizeObserver(() => fitFrames()).observe($('#frames'));
+  new ResizeObserver(() => fitFrames()).observe($('#stage'));
   function markSel() {
     const i = selIndex();
     frames.forEach((f, k) => {
@@ -626,7 +649,7 @@
   function describe(c) {
     const p = CA.params(c), base = { ...CA.DEF, ...(CA.TYPES[c.type].defaults || {}) };
     const out = [`${c.name} (${CA.TYPES[c.type].name}, ${c.nodes.length} nodes)`];
-    const changed = CA.FIELDS.filter((f) => !f.derived && (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p)) && JSON.stringify(p[f.k]) !== JSON.stringify(base[f.k]));
+    const changed = CA.FIELDS.filter((f) => !f.derived && (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p, c)) && JSON.stringify(p[f.k]) !== JSON.stringify(base[f.k]));
     out.push(changed.length ? '  Changed from the defaults:' : '  No values changed from the defaults.');
     for (const f of changed) out.push(`    ${f.label}: ${p[f.k]}${f.unit ? ' ' + f.unit : ''} (default ${base[f.k]}${f.unit ? ' ' + f.unit : ''})`);
     for (const k of ['nodeEaseCustom', 'lineEaseCustom']) if (p[k.replace('Custom', '')] === 'custom') out.push(`    ${k === 'nodeEaseCustom' ? 'Node' : 'Line'} curve: cubic-bezier(${p[k].join(', ')})`);
@@ -666,5 +689,5 @@
   render('all');
   // play once on open, so the first look is the motion itself
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { render('view'); if (!S().reduced) play(0); });
-  window.__CA = { st, players: () => players, play, seekAll, exportText, describe, active };
+  window.__CA = { st, players: () => players, play, seekAll, exportText, describe, active, render };
 })();

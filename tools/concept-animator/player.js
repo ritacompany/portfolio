@@ -78,7 +78,7 @@
 .ca__links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .ca__links path{fill:none;stroke:var(--ca-ink);stroke-linecap:butt;stroke-linejoin:miter}
 .ca__links .ca__head{stroke-linecap:round;stroke-linejoin:round}
-.ca__links .ca__head.is-dot{fill:var(--ca-ink);stroke:none}
+.ca__links .ca__head.is-dot{stroke-linecap:round}
 .ca__links .ca__dot{fill:var(--ca-ink);stroke:none}
 .ca__links .ca__mask{stroke:#fff}
 .ca__node{position:absolute;will-change:transform,opacity}
@@ -99,6 +99,8 @@
 .ca__label{position:absolute;width:calc(var(--ca-lw) * var(--u));text-align:var(--ca-la,left)}
 .ca__t{display:block;font-size:calc(var(--ca-ls) * var(--u));line-height:calc(var(--ca-llh) * var(--u));font-weight:var(--ca-lwt);letter-spacing:var(--ca-ltr);text-transform:var(--ca-lcase);color:var(--ca-muted)}
 .ca__node.is-strong .ca__t{color:var(--ca-ink)}
+.ca__node.is-dark .ca__label.is-inside .ca__t,.ca__node.is-dark .ca__label.is-inside .ca__s{color:var(--ca-dark-ink)}
+.ca__node.is-dark .ca__label.is-inside .ca__s{opacity:.75}
 .ca__s{display:block;margin-top:calc(var(--ca-sg) * var(--u));font-size:calc(var(--ca-ss) * var(--u));line-height:calc(var(--ca-slh) * var(--u));font-weight:var(--ca-swt);color:var(--ca-muted)}
 .ca__steps{position:relative;height:30px;margin-top:var(--ca-bar-gap,16px);font-family:var(--ca-font)}
 .ca__steps[hidden]{display:none}
@@ -199,7 +201,7 @@
         draw = svg('path', { ...common, class: 'ca__mask', 'stroke-width': st.lineW + 4 }, mask);
         svg('path', { d: l.d, 'stroke-width': st.lineW, 'stroke-dasharray': `${st.dash} ${st.dash}`, mask: `url(#${id})` }, grp);
       }
-      const head = l.head ? svg('path', { d: l.head, class: 'ca__head' + (st.arrow === 'dot' ? ' is-dot' : ''), 'stroke-width': st.lineW }, grp) : null;
+      const head = l.head ? svg('path', { d: l.head, class: 'ca__head' + (st.arrow === 'dot' ? ' is-dot' : ''), 'stroke-width': st.arrow === 'dot' ? st.arrowSize : st.lineW }, grp) : null;
       const dot = st.travelDot ? svg('circle', { class: 'ca__dot', r: st.dotR, cx: 0, cy: 0, opacity: 0 }, grp) : null;
       return { draw, head, dot, len: dot ? draw.getTotalLength() : 0 };
     });
@@ -222,8 +224,8 @@
         g.badge = b;
       }
       if (n.label || n.sub) {
-        const lab = el('div', 'ca__label', g);
-        lab.style.cssText = `left:calc(${n.lx} * var(--u));top:calc(${n.ly} * var(--u))`;
+        const lab = el('div', 'ca__label' + (n.inside ? ' is-inside' : ''), g);
+        lab.style.cssText = `left:calc(${n.lx} * var(--u));top:calc(${n.ly} * var(--u))` + (n.lw ? `;width:calc(${n.lw} * var(--u))` : '');
         if (n.label) el('span', 'ca__t', lab).textContent = n.label;
         if (n.sub) el('span', 'ca__s', lab).textContent = n.sub;
       }
@@ -260,6 +262,7 @@
       parts = draw(stage, data, scene);
       slot.className = 'ca__slot' + (data.shape.slot ? ' is-slot' : '');
       slot.style.cssText = stage.style.cssText.replace(/aspect-ratio:[^;]+;?/, '');
+      bar.style.cssText = slot.style.cssText;
       P = plan(scene, m);
       bar.innerHTML = '';
       bar.hidden = !m.showSteps;

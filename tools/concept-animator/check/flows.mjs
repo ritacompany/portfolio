@@ -1,0 +1,189 @@
+// G3 to G6: the editor's flows, the timeline, reduced motion and the exported snippet, each run in a real browser.
+// Usage: node check/flows.mjs <dist file> [concepts | timeline | reduced | export]   (no part: concepts)
+import { writeFileSync, mkdirSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { tmpdir } from 'node:os';
+import { launch, openTool, main, drawn, fail, fileUrl } from './lib.mjs';
+
+const file = process.argv[2] || 'dist/concept-animator.html';
+const part = process.argv[3] || 'concepts';
+const problems = [];
+const ok = (cond, msg) => { if (!cond) problems.push(msg); };
+const browser = await launch();
+const tabNames = (page) => page.$$eval('#tabs .ctab', (t) => t.map((x) => x.querySelector('.name span')?.textContent || x.querySelector('input')?.value));
+const finished = (d) => d.nodes.every(([o, tr]) => o === 1 && tr === 'none') && d.links.every((x) => x === 0);
+
+if (part === 'concepts') {
+  const { ctx, page, errors } = await openTool(browser, file);
+  ok((await tabNames(page)).length === 1, 'should start with one concept tab');
+  // add one of each animation type from the New concept menu
+  for (const type of ['flow', 'cycle', 'hub']) {
+    const n = (await tabNames(page)).length;
+    await page.click('#addConcept'); await page.click(`#new-${type}`); await page.waitForTimeout(80);
+    const names = await tabNames(page);
+    ok(names.length === n + 1, `adding a ${type} did not add a tab`);
+    const kind = await page.$eval('#tabs .ctab[aria-selected=true] .kind', (e) => e.textContent);
+    ok(kind.toLowerCase() === type, `the new tab says ${kind}, not ${type}`);
+    const nodes = await page.$$eval('#frames .ca__node', (g) => g.length);
+    ok(nodes > 1, `the new ${type} drew ${nodes} nodes`);
+  }
+  // rename from the tab menu
+  await page.click('#tabs .ctab[aria-selected=true] .more'); await page.click('#mRename');
+  await page.fill('#renameInput', 'Renamed concept'); await page.press('#renameInput', 'Enter'); await page.waitForTimeout(60);
+  ok((await tabNames(page)).includes('Renamed concept'), 'rename did not take');
+  // rename by double click
+  await page.dblclick('#tabs .ctab[aria-selected=true] .name');
+  await page.fill('#renameInput', 'Renamed twice'); await page.press('#renameInput', 'Enter'); await page.waitForTimeout(60);
+  ok((await tabNames(page)).includes('Renamed twice'), 'double click rename did not take');
+  // duplicate
+  let n = (await tabNames(page)).length;
+  await page.click('#tabs .ctab[aria-selected=true] .more'); await page.click('#mDuplicate'); await page.waitForTimeout(60);
+  ok((await tabNames(page)).length === n + 1 && (await tabNames(page)).includes('Renamed twice copy'), 'duplicate did not add a copy');
+  // delete takes two clicks
+  n = (await tabNames(page)).length;
+  await page.click('#tabs .ctab[aria-selected=true] .more'); await page.click('#mDelete');
+  ok((await tabNames(page)).length === n, 'delete fired on the first click');
+  await page.click('#mDelete'); await page.waitForTimeout(60);
+  ok((await tabNames(page)).length === n - 1 && !(await tabNames(page)).includes('Renamed twice copy'), 'delete did not remove the concept');
+  // edit a node label: pick it in the list, type, see it in the preview
+  await page.click('#tabs .ctab:first-child .name'); await page.waitForTimeout(60);
+  await page.click('#nodeList .row:nth-child(2)');
+  await page.fill('#f-node-label', 'Edited label');
+  await page.waitForTimeout(60);
+  const labels = await page.$$eval('#frames .ca__t', (t) => t.map((x) => x.textContent));
+  ok(labels.includes('Edited label'), 'the edited label is not in the preview');
+  ok((await page.$$eval('#nodeList .row span', (s) => s.map((x) => x.textContent))).includes('Edited label'), 'the edited label is not in the node list');
+  // clicking a node in the preview selects it
+  await page.click('#frames .ca__node:nth-of-type(4)', { force: true });
+  ok(await page.$eval('#tabNode', (t) => t.getAttribute('aria-selected') === 'true'), 'clicking a node did not open the node pane');
+  // presets: save, see it listed, open it as a new tab, delete it
+  const before = await page.$$eval('#presetList .row', (r) => r.length);
+  await page.click('#savePreset');
+  ok((await page.$$eval('#presetList .row', (r) => r.length)) === before + 1, 'save as preset did not add a preset');
+  n = (await tabNames(page)).length;
+  await page.click(`#presetList .row:nth-child(${before + 1}) button`); await page.waitForTimeout(60);
+  ok((await tabNames(page)).length === n + 1, 'opening a preset did not open a tab');
+  ok((await page.$$eval('#frames .ca__t', (t) => t.map((x) => x.textContent))).includes('Edited label'), 'the saved preset lost its edited label');
+  // everything survives a reload
+  const snap = await tabNames(page);
+  await page.waitForTimeout(100);
+  await page.reload(); await page.waitForFunction(() => window.__CA && window.__CA.players().length); await page.waitForTimeout(200);
+  ok(JSON.stringify(await tabNames(page)) === JSON.stringify(snap), `tabs after reload ${JSON.stringify(await tabNames(page))} differ from ${JSON.stringify(snap)}`);
+  ok((await page.$$eval('#presetList .row', (r) => r.length)) === before + 1, 'the saved preset did not survive a reload');
+  // send back carries the exact values
+  await page.click('#sendBtn');
+  const sent = await page.$eval('#sendDialog pre', (p) => p.textContent);
+  ok(/Exact values \(JSON\)/.test(sent) && sent.includes('"Edited label"'), 'send back does not carry the exact values');
+  await page.click('#sendDialog [data-close]');
+  ok(!errors.length, 'script errors: ' + errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+if (part === 'timeline') {
+  const { ctx, page, errors } = await openTool(browser, file);
+  await page.click('#play'); // pause the opening play
+  await page.click('#replay'); await page.waitForTimeout(600);
+  let m = await main(page);
+  ok(m.t > 300 && m.t < m.total, `replay did not run the timeline (t ${m.t})`);
+  await page.click('#play'); // pause
+  const t1 = (await main(page)).t; await page.waitForTimeout(300);
+  ok(Math.abs((await main(page)).t - t1) < 1, 'pause did not hold the timeline');
+  await page.click('#play'); await page.waitForTimeout(300);
+  ok((await main(page)).t > t1 + 100, 'play did not resume');
+  await page.click('#play');
+  // scrub
+  await page.fill('#scrub', '2000');
+  m = await main(page);
+  ok(Math.abs(m.t - 2000) < 1, `scrub to 2000 gave ${m.t}`);
+  const mid = await drawn(page);
+  ok(!finished(mid), 'at 2 s the drawing should still be arriving');
+  // step forward lands on the end of a step, step back returns
+  await page.fill('#scrub', '0');
+  await page.click('#nextStep'); const s1 = (await main(page)).t;
+  await page.click('#nextStep'); const s2 = (await main(page)).t;
+  ok(s1 > 0 && s2 > s1, `step forward did not move (${s1}, ${s2})`);
+  await page.click('#prevStep');
+  ok(Math.abs((await main(page)).t - s1) < 1, 'step back did not return to the step before');
+  // the end of the scrub is the finished drawing, the same state reduced motion shows
+  await page.fill('#scrub', String(Math.round(m.total)));
+  const end = await drawn(page);
+  ok(finished(end), 'scrubbing to the end is not the finished drawing');
+  await page.click('label.sw:has(#reduced)'); await page.waitForTimeout(80);
+  ok(JSON.stringify(await drawn(page)) === JSON.stringify(end), 'the end of the timeline differs from the reduced motion state');
+  await page.click('label.sw:has(#reduced)');
+  // keyboard: space plays, arrows step
+  await page.click('#frames', { position: { x: 2, y: 2 } });
+  await page.evaluate(() => document.activeElement && document.activeElement.blur());
+  await page.fill('#scrub', '0'); await page.evaluate(() => document.activeElement.blur());
+  await page.keyboard.press('ArrowRight');
+  ok((await main(page)).t > 0, 'the right arrow did not step forward');
+  ok(!errors.length, 'script errors: ' + errors.slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+if (part === 'reduced') {
+  const { ctx, page, errors } = await openTool(browser, file, { reduce: true });
+  await page.waitForTimeout(600);
+  const m = await main(page);
+  ok(m.t === m.total, `with reduced motion the editor should rest on the finished drawing (t ${m.t} of ${m.total})`);
+  ok(await page.$eval('#reduced', (c) => c.checked), 'the reduced motion switch should start on');
+  ok(await page.$eval('#play', (b) => b.disabled), 'play should be off with reduced motion');
+  ok(finished(await drawn(page)), 'the drawing is not finished with reduced motion');
+  const snippet = await page.evaluate(() => window.__CA.exportText('page'));
+  const dir = resolve(tmpdir(), 'concept-animator-export'); mkdirSync(dir, { recursive: true });
+  const f = resolve(dir, 'reduced.html'); writeFileSync(f, snippet);
+  const p2 = await ctx.newPage();
+  const e2 = []; p2.on('pageerror', (e) => e2.push(e.message));
+  await p2.goto(fileUrl(f)); await p2.waitForTimeout(150);
+  const a = await drawn(p2, 'figure.ca'); await p2.waitForTimeout(900);
+  const b = await drawn(p2, 'figure.ca');
+  ok(finished(a) && JSON.stringify(a) === JSON.stringify(b), 'the exported snippet moves or is unfinished with reduced motion');
+  ok(!errors.length && !e2.length, 'script errors: ' + [...errors, ...e2].slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+if (part === 'export') {
+  const { ctx, page, errors } = await openTool(browser, file);
+  const html = await page.evaluate(() => window.__CA.exportText('page'));
+  const snippet = await page.evaluate(() => window.__CA.exportText('snippet'));
+  const css = await page.evaluate(() => window.__CA.exportText('css'));
+  const total = (await main(page)).total;
+  ok(/--ca-ink: ?#111111/.test(snippet) && /--ca-ground: ?#faf8f4/.test(snippet), 'the snippet does not carry its colour tokens as custom properties');
+  ok(/\.ca__node\{/.test(css) && /var\(--ca-ink\)/.test(css), 'the CSS export is missing the shared styles');
+  ok(!/localStorage|__CA/.test(snippet), 'the snippet carries editor code');
+  // put the drawing below the fold, so it must wait to be scrolled into view
+  const below = html.replace('<main>', '<main><div style="height:150vh"></div>');
+  const dir = resolve(tmpdir(), 'concept-animator-export'); mkdirSync(dir, { recursive: true });
+  const f = resolve(dir, 'export.html'); writeFileSync(f, below);
+  // the editor's finished state, for comparison
+  await page.fill('#scrub', String(Math.round(total)));
+  const editorEnd = await drawn(page);
+  const p2 = await ctx.newPage();
+  const e2 = []; p2.on('pageerror', (e) => e2.push(e.message));
+  await p2.setViewportSize({ width: 1440, height: 900 });
+  await p2.goto(fileUrl(f)); await p2.waitForTimeout(500);
+  const waiting = await drawn(p2, 'figure.ca');
+  ok(waiting.nodes.every(([o]) => o === 0), 'the snippet played before it was scrolled into view');
+  await p2.evaluate(() => document.querySelector('figure.ca').scrollIntoView({ block: 'center' }));
+  await p2.waitForTimeout(900);
+  const playing = await drawn(p2, 'figure.ca');
+  ok(!finished(playing) && playing.nodes.some(([o]) => o > 0), 'the snippet did not start playing in view');
+  await p2.waitForTimeout(total);
+  const end = await drawn(p2, 'figure.ca');
+  ok(finished(end), 'the snippet did not finish');
+  const barInk = await p2.$eval('figure.ca .ca__name', (e) => getComputedStyle(e).color);
+  ok(barInk === 'rgb(17, 17, 17)', `the step bar name is drawn in ${barInk}, not the ink token`);
+  ok(JSON.stringify(end) === JSON.stringify(editorEnd), 'the snippet ends in a different state from the editor');
+  // on a phone the flow turns downward
+  await p2.setViewportSize({ width: 390, height: 844 }); await p2.waitForTimeout(300);
+  const tall = await p2.$eval('figure.ca .ca__stage', (s) => s.getBoundingClientRect().height > s.getBoundingClientRect().width);
+  ok(tall, 'the snippet did not switch to its downward phone drawing at 390 wide');
+  const small = await p2.$$eval('figure.ca .ca__t', (t) => t.map((x) => parseFloat(getComputedStyle(x).fontSize)).filter((s) => s < 10.5));
+  ok(!small.length, `labels on the phone drawing are too small to read: ${small.slice(0, 3).join(', ')} px`);
+  ok(!errors.length && !e2.length, 'script errors: ' + [...errors, ...e2].slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+await browser.close();
+fail(problems, 'flows');
+console.log(`flows passed (${part})`);

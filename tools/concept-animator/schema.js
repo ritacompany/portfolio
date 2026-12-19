@@ -4,7 +4,8 @@
 // Add a control: push one entry to CA.FIELDS. The panel draws it, autosave stores it, the send back lists it.
 //   { k: 'key', g: 'group id', label: 'Plain label', t: 'num' | 'seg' | 'select' | 'color' | 'text' | 'switch' | 'ease',
 //     min, max, step, unit, def, opts: [[value, 'Label'], ...], only: ['flow'], when: (p) => p.other === 'x', hint: 'what it does' }
-//   only limits it to some types; when hides it while it would do nothing (an arrowhead size with no arrowheads).
+//   only limits it to some types; when(p, concept) hides it while it would do nothing (an arrowhead size with no
+//   arrowheads); optsFor gives a type its own options.
 //   Then read p.key in a layout (CA.TYPES) or in toData() below.
 // Add an animation type: add an entry to CA.TYPES with name, blurb, defaults (overrides of FIELDS defs),
 //   nodeFields (which per node fields show) and layout(concept, p, measure) returning a scene:
@@ -37,8 +38,8 @@
     { k: 'direction', g: 'layout', label: 'Direction', t: 'seg', opts: [['h', 'Across'], ['v', 'Down']], def: 'h', only: ['flow'] },
     { k: 'nodeW', g: 'layout', label: 'Node width', t: 'num', min: 40, max: 320, step: 1, unit: 'px', def: 124 },
     { k: 'gap', g: 'layout', label: 'Space between steps', t: 'num', min: 0, max: 240, step: 1, unit: 'px', def: 60, only: ['flow'] },
-    { k: 'rowGap', g: 'layout', label: 'Space between branches', t: 'num', min: 0, max: 200, step: 1, unit: 'px', def: 52, only: ['flow'] },
-    { k: 'align', g: 'layout', label: 'Branches line up', t: 'seg', opts: [['center', 'Centre line'], ['start', 'Top']], def: 'center', only: ['flow'] },
+    { k: 'rowGap', g: 'layout', label: 'Space between branches', t: 'num', min: 0, max: 200, step: 1, unit: 'px', def: 52, only: ['flow'], when: (p, c) => branched(c) },
+    { k: 'align', g: 'layout', label: 'Branches line up', t: 'seg', opts: [['center', 'Centre line'], ['start', 'Top']], def: 'center', only: ['flow'], when: (p, c) => branched(c) && p.direction === 'h' },
     { k: 'radius', g: 'layout', label: 'Ring size', t: 'num', min: 60, max: 420, step: 1, unit: 'px', def: 170, only: ['cycle', 'hub'] },
     { k: 'startAngle', g: 'layout', label: 'First node at', t: 'num', min: -180, max: 180, step: 1, unit: 'deg', def: -90, only: ['cycle', 'hub'], hint: 'Minus 90 is the top' },
     { k: 'clockwise', g: 'layout', label: 'Clockwise', t: 'switch', def: true, only: ['cycle', 'hub'] },
@@ -49,10 +50,10 @@
     { k: 'padBottom', g: 'layout', label: 'Bottom margin', t: 'num', min: 0, max: 200, step: 1, unit: 'px', def: 17 },
     { k: 'slot', g: 'layout', label: 'Sit on a slot (a tinted panel behind it)', t: 'switch', def: false },
     { k: 'slotPad', g: 'layout', label: 'Slot padding', t: 'num', min: 0, max: 96, step: 4, unit: 'px', def: 48, when: (p) => p.slot },
-    { k: 'frameR', g: 'layout', label: 'Frame corners', t: 'num', min: 0, max: 40, step: 1, unit: 'px', def: 0 },
+    { k: 'frameR', g: 'layout', label: 'Slot corners', t: 'num', min: 0, max: 40, step: 1, unit: 'px', def: 4, when: (p) => p.slot },
 
     // nodes
-    { k: 'nodeH', g: 'nodes', label: 'Default height', t: 'num', min: 0, max: 320, step: 1, unit: 'px', def: 0, hint: '0 sizes each node from its lines' },
+    { k: 'nodeH', g: 'nodes', label: 'Smallest height', t: 'num', min: 0, max: 320, step: 1, unit: 'px', def: 0, hint: 'No node is shorter than this; 0 lets each size from its lines' },
     { k: 'radiusCard', g: 'nodes', label: 'Corner radius', t: 'num', min: 0, max: 32, step: 0.5, unit: 'px', def: 2 },
     { k: 'border', g: 'nodes', label: 'Outline weight', t: 'num', min: 0, max: 6, step: 0.25, unit: 'px', def: 1 },
     { k: 'iconSize', g: 'nodes', label: 'Icon size', t: 'num', min: 0, max: 64, step: 1, unit: 'px', def: 26 },
@@ -65,15 +66,15 @@
     { k: 'barX', g: 'nodes', label: 'Lines from left', t: 'num', min: 0, max: 80, step: 1, unit: 'px', def: 14 },
     { k: 'barR', g: 'nodes', label: 'Line corners', t: 'num', min: 0, max: 10, step: 0.5, unit: 'px', def: 0 },
     { k: 'barScale', g: 'nodes', label: 'Line length', t: 'num', min: 20, max: 200, step: 1, unit: '%', def: 100 },
-    { k: 'padIn', g: 'nodes', label: 'Space under lines', t: 'num', min: 0, max: 80, step: 1, unit: 'px', def: 18 },
-    { k: 'badge', g: 'nodes', label: 'Badge size', t: 'num', min: 8, max: 60, step: 1, unit: 'px', def: 23 },
-    { k: 'ghostDash', g: 'nodes', label: 'Pending outline dash', t: 'num', min: 1, max: 12, step: 0.5, unit: 'px', def: 4, hint: 'For nodes set to Pending' },
+    { k: 'padIn', g: 'nodes', label: 'Space under lines', t: 'num', min: 0, max: 80, step: 1, unit: 'px', def: 18, when: (p, c) => c.nodes.some((n) => !n.h && autoH(n, p) >= (p.nodeH || 0)), hint: 'For nodes without a set height' },
+    { k: 'badge', g: 'nodes', label: 'Badge size', t: 'num', min: 8, max: 60, step: 1, unit: 'px', def: 23, when: (p, c) => c.nodes.some((n) => n.badge && n.badge !== 'none') },
+    { k: 'ghostDash', g: 'nodes', label: 'Pending outline dash', t: 'num', min: 1, max: 12, step: 0.5, unit: 'px', def: 4, when: (p, c) => c.nodes.some((n) => n.look === 'ghost') },
 
     // connectors
-    { k: 'lineStyle', g: 'links', label: 'Shape', t: 'seg', opts: [['elbow', 'Elbow'], ['curve', 'Curve'], ['straight', 'Straight']], def: 'elbow' },
+    { k: 'lineStyle', g: 'links', label: 'Shape', t: 'seg', opts: [['elbow', 'Elbow'], ['curve', 'Curve'], ['straight', 'Straight']], optsFor: { cycle: [['curve', 'Curve'], ['straight', 'Straight']] }, def: 'elbow', only: ['flow', 'cycle'] },
     { k: 'lineW', g: 'links', label: 'Line weight', t: 'num', min: 0.25, max: 8, step: 0.25, unit: 'px', def: 1 },
-    { k: 'curve', g: 'links', label: 'Curve amount', t: 'num', min: 0, max: 100, step: 1, unit: '%', def: 50, when: (p) => p.lineStyle === 'curve' },
-    { k: 'corner', g: 'links', label: 'Elbow rounding', t: 'num', min: 0, max: 40, step: 1, unit: 'px', def: 0, only: ['flow'], when: (p) => p.lineStyle === 'elbow' },
+    { k: 'curve', g: 'links', label: 'Curve amount', t: 'num', min: 0, max: 100, step: 1, unit: '%', def: 50, only: ['flow', 'cycle'], when: (p) => p.lineStyle === 'curve' },
+    { k: 'corner', g: 'links', label: 'Elbow rounding', t: 'num', min: 0, max: 30, step: 1, unit: 'px', def: 0, only: ['flow'], when: (p) => p.lineStyle === 'elbow' },
     { k: 'busAt', g: 'links', label: 'Where branches split', t: 'num', min: 5, max: 95, step: 1, unit: '%', def: 50, only: ['flow'], when: (p) => p.lineStyle === 'elbow', hint: 'Share of the gap before the split' },
     { k: 'arrow', g: 'links', label: 'Arrowheads', t: 'seg', opts: [['none', 'None'], ['end', 'Chevron'], ['dot', 'Dot']], def: 'none' },
     { k: 'arrowSize', g: 'links', label: 'Arrowhead size', t: 'num', min: 2, max: 20, step: 0.5, unit: 'px', def: 5, when: (p) => p.arrow !== 'none' },
@@ -84,7 +85,7 @@
     { k: 'dotR', g: 'links', label: 'Dot radius', t: 'num', min: 1, max: 8, step: 0.5, unit: 'px', def: 2.5, when: (p) => p.travelDot },
 
     // labels
-    { k: 'labelPos', g: 'labels', label: 'Position', t: 'seg', opts: [['below', 'Below'], ['above', 'Above'], ['right', 'Right']], def: 'below' },
+    { k: 'labelPos', g: 'labels', label: 'Position', t: 'seg', opts: [['below', 'Below'], ['above', 'Above'], ['right', 'Right'], ['inside', 'Inside']], optsFor: { cycle: [['outside', 'Outside the ring'], ['below', 'Below'], ['above', 'Above'], ['inside', 'Inside']], hub: [['outside', 'Outside the ring'], ['below', 'Below'], ['above', 'Above'], ['inside', 'Inside']] }, def: 'below', when: (p, c) => c.type !== 'flow' || p.direction === 'h' },
     { k: 'font', g: 'labels', label: 'Typeface', t: 'select', opts: [['Instrument Sans', 'Instrument Sans'], ['Satoshi', 'Satoshi (portfolio)'], ['Aspekta', 'Aspekta'], ['inherit', 'The page font']], def: 'Instrument Sans' },
     { k: 'labelSize', g: 'labels', label: 'Title size', t: 'num', min: 8, max: 32, step: 0.5, unit: 'px', def: 11.5 },
     { k: 'labelWeight', g: 'labels', label: 'Title weight', t: 'num', min: 300, max: 700, step: 100, def: 500 },
@@ -94,10 +95,10 @@
     { k: 'labelGap', g: 'labels', label: 'Space from node', t: 'num', min: 0, max: 60, step: 1, unit: 'px', def: 11 },
     { k: 'labelW', g: 'labels', label: 'Label width', t: 'num', min: 40, max: 320, step: 1, unit: 'px', def: 124 },
     { k: 'labelAlign', g: 'labels', label: 'Align', t: 'seg', opts: [['left', 'Left'], ['center', 'Centre']], def: 'left' },
-    { k: 'subSize', g: 'labels', label: 'Detail size', t: 'num', min: 8, max: 28, step: 0.5, unit: 'px', def: 11.5 },
-    { k: 'subWeight', g: 'labels', label: 'Detail weight', t: 'num', min: 300, max: 700, step: 100, def: 400 },
-    { k: 'subLH', g: 'labels', label: 'Detail line height', t: 'num', min: 8, max: 40, step: 0.5, unit: 'px', def: 17 },
-    { k: 'subGap', g: 'labels', label: 'Space above detail', t: 'num', min: 0, max: 30, step: 1, unit: 'px', def: 5 },
+    { k: 'subSize', g: 'labels', label: 'Detail size', t: 'num', min: 8, max: 28, step: 0.5, unit: 'px', def: 11.5, when: (p, c) => c.nodes.some((n) => n.sub) },
+    { k: 'subWeight', g: 'labels', label: 'Detail weight', t: 'num', min: 300, max: 700, step: 100, def: 400, when: (p, c) => c.nodes.some((n) => n.sub) },
+    { k: 'subLH', g: 'labels', label: 'Detail line height', t: 'num', min: 8, max: 40, step: 0.5, unit: 'px', def: 17, when: (p, c) => c.nodes.some((n) => n.sub) },
+    { k: 'subGap', g: 'labels', label: 'Space above detail', t: 'num', min: 0, max: 30, step: 1, unit: 'px', def: 5, when: (p, c) => c.nodes.some((n) => n.sub) },
 
     // colours, as tokens
     { k: 'ground', g: 'colours', label: 'Ground', t: 'color', def: '#faf8f4', token: '--ca-ground' },
@@ -106,11 +107,11 @@
     { k: 'ink', g: 'colours', label: 'Ink (lines, icons, strong titles)', t: 'color', def: '#111111', token: '--ca-ink' },
     { k: 'muted', g: 'colours', label: 'Titles and detail', t: 'color', def: '#696969', token: '--ca-muted' },
     { k: 'skeleton', g: 'colours', label: 'Placeholder lines', t: 'color', def: '#e2ded6', token: '--ca-skel' },
-    { k: 'dark', g: 'colours', label: 'Emphasis fill', t: 'color', def: '#111111', token: '--ca-dark' },
-    { k: 'darkInk', g: 'colours', label: 'Emphasis icon', t: 'color', def: '#ffffff', token: '--ca-dark-ink' },
-    { k: 'darkSkeleton', g: 'colours', label: 'Emphasis lines', t: 'color', def: '#646464', token: '--ca-dark-skel' },
-    { k: 'ghost', g: 'colours', label: 'Pending outline', t: 'color', def: '#b9b4ab', token: '--ca-ghost' },
-    { k: 'slotColour', g: 'colours', label: 'Slot', t: 'color', def: '#efebe4', token: '--ca-slot' },
+    { k: 'dark', g: 'colours', label: 'Emphasis fill', t: 'color', def: '#111111', token: '--ca-dark', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
+    { k: 'darkInk', g: 'colours', label: 'Emphasis icon', t: 'color', def: '#ffffff', token: '--ca-dark-ink', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
+    { k: 'darkSkeleton', g: 'colours', label: 'Emphasis lines', t: 'color', def: '#646464', token: '--ca-dark-skel', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
+    { k: 'ghost', g: 'colours', label: 'Pending outline', t: 'color', def: '#b9b4ab', token: '--ca-ghost', when: (p, c) => c.nodes.some((n) => n.look === 'ghost') },
+    { k: 'slotColour', g: 'colours', label: 'Slot', t: 'color', def: '#efebe4', token: '--ca-slot', when: (p) => p.slot },
 
     // phone
     { k: 'narrowMode', g: 'phone', label: 'On narrow screens', t: 'seg', opts: [['stack', 'Turn it downward'], ['scale', 'Scale it down']], def: 'stack', only: ['flow'] },
@@ -124,8 +125,8 @@
     { k: 'fromOpacity', g: 'timing', label: 'Starts at opacity', t: 'num', min: 0, max: 100, step: 1, unit: '%', def: 0 },
     { k: 'fromScale', g: 'timing', label: 'Starts at size', t: 'num', min: 50, max: 150, step: 1, unit: '%', def: 100 },
     { k: 'nodeEase', g: 'timing', label: 'Easing', t: 'ease', def: 'settle', opts: EASE_OPTS, custom: 'nodeEaseCustom' },
-    { k: 'overlap', g: 'timing', label: 'Arrives when lines are', t: 'num', min: 0, max: 100, step: 1, unit: '% drawn', def: 75 },
-    { k: 'stagger', g: 'timing', label: 'Stagger inside a step', t: 'num', min: 0, max: 1500, step: 10, unit: 'ms', def: 0, hint: 'Delay between branches of one step' },
+    { k: 'overlap', g: 'timing', label: 'Arrives once its lines are drawn this far', t: 'num', min: 0, max: 100, step: 1, unit: '%', def: 75 },
+    { k: 'stagger', g: 'timing', label: 'Stagger inside a step', t: 'num', min: 0, max: 1500, step: 10, unit: 'ms', def: 0, when: (p, c) => c.type === 'hub' ? p.hubOrder === 'together' : branched(c), hint: 'Delay between nodes that arrive in the same step' },
     { k: 'stepMin', g: 'timing', label: 'Shortest step', t: 'num', min: 0, max: 5000, step: 10, unit: 'ms', def: 1300 },
     { k: 'badgePop', g: 'timing', label: 'Badges pop in after their node', t: 'switch', def: true },
 
@@ -134,7 +135,7 @@
     { k: 'linePer100', g: 'drawing', label: 'Extra time per 100 px', t: 'num', min: 0, max: 1000, step: 5, unit: 'ms', def: 110 },
     { k: 'lineMax', g: 'drawing', label: 'Longest draw', t: 'num', min: 100, max: 4000, step: 10, unit: 'ms', def: 900 },
     { k: 'lineEase', g: 'drawing', label: 'Easing', t: 'ease', def: 'draw', opts: EASE_OPTS, custom: 'lineEaseCustom' },
-    { k: 'mergeWait', g: 'drawing', label: 'Shared line waits for branches', t: 'num', min: 0, max: 100, step: 1, unit: '%', def: 87, only: ['flow'] },
+    { k: 'mergeWait', g: 'drawing', label: 'Shared line waits for branches', t: 'num', min: 0, max: 100, step: 1, unit: '%', def: 87, only: ['flow'], when: (p, c) => p.lineStyle === 'elbow' && branched(c) },
 
     // motion: order and trigger
     { k: 'order', g: 'order', label: 'Order', t: 'seg', opts: [['sequence', 'Step by step'], ['reverse', 'Reversed'], ['together', 'All at once']], def: 'sequence' },
@@ -151,6 +152,8 @@
     { k: 'barGap', g: 'steps', label: 'Space above the bar', t: 'num', min: 0, max: 48, step: 1, unit: 'px', def: 16, when: (p) => p.showSteps },
   ];
 
+  // does any step hold more than one node (a branch)?
+  function branched(c) { const k = {}; for (const n of c.nodes) { const s = n.step || 0; k[s] = (k[s] || 0) + 1; if (k[s] > 1) return c.type === 'flow'; } return false; }
   const DEF = Object.fromEntries(FIELDS.map((f) => [f.k, f.def]));
   DEF.nodeEaseCustom = [0.22, 1, 0.36, 1];
   DEF.lineEaseCustom = [0.45, 0, 0.2, 1];
@@ -182,7 +185,8 @@
     return { w: lw, h };
   }
 
-  const nodeHeight = (n, p) => n.h || p.nodeH || Math.max(p.barTop + Math.max(0, (n.bars || 0) - 1) * p.barPitch + p.barH + p.padIn, p.iconY * 2 + p.iconSize);
+  function autoH(n, p) { return Math.max(p.barTop + Math.max(0, (n.bars || 0) - 1) * p.barPitch + p.barH + p.padIn, p.iconY * 2 + p.iconSize); }
+  const nodeHeight = (n, p) => Math.max(p.nodeH || 0, n.h || autoH(n, p));
   const barWidths = (n, p, w) => Array.from({ length: n.bars || 0 }, (_, i) => Math.max(0, Math.min(Math.round(BAR_PATTERN[i % BAR_PATTERN.length] * p.barScale) / 100, (w || p.nodeW) - p.barX * 2)));
 
   // ---------- paths ----------
@@ -192,7 +196,8 @@
     for (let i = 1; i < pts.length - 1; i++) {
       const [ax, ay] = pts[i - 1], [bx, by] = pts[i], [cx, cy] = pts[i + 1];
       const l1 = Math.hypot(bx - ax, by - ay), l2 = Math.hypot(cx - bx, cy - by);
-      const k = Math.min(r, l1 / 2, l2 / 2);
+      // an end segment has only this one corner, so the corner may use all of it
+      const k = Math.min(r, i === 1 ? l1 : l1 / 2, i === pts.length - 2 ? l2 : l2 / 2);
       if (k < 0.01) { d += `L${bx.toFixed(2)} ${by.toFixed(2)}`; continue; }
       const p1 = [bx - ((bx - ax) / l1) * k, by - ((by - ay) / l1) * k], p2 = [bx + ((cx - bx) / l2) * k, by + ((cy - by) / l2) * k];
       d += `L${p1[0].toFixed(2)} ${p1[1].toFixed(2)}Q${bx.toFixed(2)} ${by.toFixed(2)} ${p2[0].toFixed(2)} ${p2[1].toFixed(2)}`;
@@ -219,7 +224,7 @@
   }
   function endMark(tip, from, p) {
     if (p.arrow === 'end') return head(tip, from, p.arrowSize);
-    if (p.arrow === 'dot') { const r = p.arrowSize / 2; return `M${(tip[0] - r).toFixed(2)} ${tip[1].toFixed(2)}a${r} ${r} 0 1 0 ${2 * r} 0a${r} ${r} 0 1 0 ${-2 * r} 0`; }
+    if (p.arrow === 'dot') return `M${tip[0].toFixed(2)} ${tip[1].toFixed(2)}L${(tip[0] + 0.01).toFixed(2)} ${tip[1].toFixed(2)}`;
     return null;
   }
   // a link from a to b; dir 'h' or 'v' sets which way an elbow or curve leaves; bus is the split position
@@ -254,11 +259,17 @@
   }
 
   function placeLabel(n, p, out, pos) {
+    if (n.inside) {
+      const lw = n.w - p.barX * 2, lb = labelBox(n, { ...p, labelW: lw });
+      n.lw = lw; n.lh = 0; n.lx = p.barX; n.ly = n.icon !== 'none' ? p.iconY + p.iconSize + 8 : p.barX; n.lin = lb.h;
+      out.push(n); return;
+    }
     const lb = labelBox(n, p);
     n.lw = lb.w; n.lh = lb.h;
     const al = p.labelAlign === 'center' ? (n.w - lb.w) / 2 : 0;
     if (pos === 'above') { n.lx = al; n.ly = -p.labelGap - lb.h; }
     else if (pos === 'right') { n.lx = n.w + p.labelGap; n.ly = Math.max(0, (n.h - lb.h) / 2); }
+    else if (pos === 'outside') { n.lx = (n.w - lb.w) / 2; n.ly = n.h + p.labelGap; }
     else { n.lx = al; n.ly = n.h + p.labelGap; }
     if (!n.label && !n.sub) n.lh = 0;
     out.push(n);
@@ -283,7 +294,18 @@
     return scene;
   }
   const look = (n) => n.look || (n.dark ? 'dark' : 'plain');
-  const base = (n, p) => ({ label: n.label || '', sub: n.sub || '', icon: n.icon || 'none', badge: n.badge || 'none', dark: look(n) === 'dark', strong: look(n) === 'dark', ghost: look(n) === 'ghost', bars: barWidths(n, p), w: p.nodeW, h: nodeHeight(n, p), bd: p.badge, space: n.space || 0 });
+  const lposOf = (n, p) => n.lpos && n.lpos !== 'default' ? n.lpos : p.labelPos;
+  function base(n, p) {
+    const o = { label: n.label || '', sub: n.sub || '', icon: n.icon || 'none', badge: n.badge || 'none', dark: look(n) === 'dark', strong: look(n) === 'dark', ghost: look(n) === 'ghost', bars: barWidths(n, p), w: p.nodeW, h: nodeHeight(n, p), bd: p.badge, space: n.space || 0, lpos: lposOf(n, p) };
+    if (o.lpos === 'inside' && (o.label || o.sub)) {
+      // the words take the placeholder lines' place, and the node grows to hold them
+      o.bars = []; o.inside = true;
+      const lb = labelBox(o, { ...p, labelW: o.w - p.barX * 2 });
+      const top = o.icon !== 'none' ? p.iconY + p.iconSize + 8 : p.barX;
+      o.h = Math.max(n.h || 0, p.nodeH || 0, top + lb.h + p.barX);
+    }
+    return o;
+  }
 
   // ---------- flow: columns of steps, branches inside a step ----------
   function flow(c, p) {
@@ -295,7 +317,7 @@
     const placed = [];
     // sizes first
     cols.forEach((col) => col.forEach(([n, i]) => { out[i] = { ...base(n, p), step: n.step || 0 }; }));
-    const lab = (o) => { const lb = labelBox(o, p); return o.label || o.sub ? lb.h + p.labelGap : 0; };
+    const lab = (o) => { const lb = labelBox(o, p); return !o.inside && (o.label || o.sub) ? lb.h + p.labelGap : 0; };
     if (dir === 'h') {
       // centres along the cross axis, then line the columns up on one centre line
       const ext = cols.map((col) => {
@@ -310,7 +332,7 @@
           const o = out[i];
           o.x = ci * (p.nodeW + p.gap);
           o.y = (p.align === 'center' ? top - D / 2 : top) + cs[k] - o.h / 2;
-          placeLabel(o, p, placed, pos);
+          placeLabel(o, p, placed, o.lpos === 'default' ? pos : o.lpos);
         });
       });
     } else {
@@ -326,7 +348,7 @@
           if (k) x += p.rowGap + o.space;
           o.x = x; o.y = y + (rowH - o.h) / 2; x += o.w;
           placeLabel(o, p, placed, 'below');
-          o.ly = rowH - (rowH - o.h) / 2 + p.labelGap;
+          if (!o.inside) o.ly = rowH - (rowH - o.h) / 2 + p.labelGap;
         });
         y += rowH + rowL + p.gap;
       });
@@ -391,7 +413,12 @@
     });
     if (hub && nodes[0]) { nodes[0].x = -nodes[0].w / 2; nodes[0].y = -nodes[0].h / 2; nodes[0].step = 0; }
     const placed = [];
-    nodes.forEach((o) => placeLabel(o, p, placed, p.labelPos));
+    nodes.forEach((o, i) => {
+      let pos = o.lpos;
+      if (pos === 'outside') pos = hub && i === 0 ? 'below' : o.y + o.h / 2 < -R * 0.35 ? 'above' : 'below';
+      placeLabel(o, p, placed, pos);
+      if (pos === 'above' || pos === 'below') o.lx = (o.w - o.lw) / 2;
+    });
     const links = [];
     const ctr = (o) => [o.x + o.w / 2, o.y + o.h / 2];
     const join = (A, B, step, name) => {
@@ -420,9 +447,9 @@
   const TYPES = {
     flow: { name: 'Flow', blurb: 'Steps left to right, with branches that split and join', nodeFields: ['step'], layout: flow },
     cycle: { name: 'Cycle', blurb: 'Steps around a ring that loops back to the start', nodeFields: [], layout: (c, p) => ring(c, p, false),
-      defaults: { radius: 190, padX: 40, padTop: 40, padBottom: 30, labelAlign: 'center', labelW: 132, lineStyle: 'curve', arrow: 'end', stepMin: 1000 } },
+      defaults: { radius: 160, nodeW: 112, padX: 40, padTop: 32, padBottom: 28, labelPos: 'outside', labelAlign: 'center', labelW: 132, lineStyle: 'curve', arrow: 'end', stepMin: 1000 } },
     hub: { name: 'Hub', blurb: 'One centre with spokes out to its parts', nodeFields: [], layout: (c, p) => ring(c, p, true),
-      defaults: { radius: 200, padX: 40, padTop: 40, padBottom: 30, labelAlign: 'center', labelW: 132, stepMin: 700 } },
+      defaults: { radius: 190, nodeW: 112, padX: 40, padTop: 32, padBottom: 28, labelPos: 'outside', labelAlign: 'center', labelW: 132, stepMin: 700 } },
   };
 
   // ---------- presets: the first one is measured from the reference diagram, with neutral labels ----------
@@ -452,7 +479,7 @@
     {
       id: 'hub', name: 'Centre and parts', builtIn: true, type: 'hub', p: {},
       nodes: [
-        { label: 'System', icon: 'layers', bars: 3, dark: true }, { label: 'Tokens', icon: 'dots', bars: 2 },
+        { label: 'System', icon: 'layers', bars: 3, dark: true, lpos: 'inside' }, { label: 'Tokens', icon: 'dots', bars: 2 },
         { label: 'Parts', icon: 'grid', bars: 2 }, { label: 'Rules', icon: 'list', bars: 2 },
         { label: 'Checks', icon: 'checks', bars: 2 }, { label: 'Patterns', icon: 'layout', bars: 2 },
       ],
@@ -486,7 +513,7 @@
         labelW: p.labelW, labelSize: p.labelSize, labelLH: p.labelLH, labelWeight: p.labelWeight, labelTrack: p.labelTrack, labelCaps: p.labelCaps,
         labelAlign: p.labelAlign, subSize: p.subSize, subLH: p.subLH, subWeight: p.subWeight, subGap: p.subGap,
         lineW: p.lineW, dash: p.dash, lineOpacity: p.lineOpacity / 100, frameR: p.frameR, slot: p.slot, slotPad: p.slotPad, ghostDash: p.ghostDash,
-        travelDot: p.travelDot, dotR: p.dotR, arrow: p.arrow, barGap: p.barGap,
+        travelDot: p.travelDot, dotR: p.dotR, arrow: p.arrow, arrowSize: p.arrowSize, barGap: p.barGap,
       },
       motion: {
         delay: p.delay, pace: p.pace / 100, nodeDur: p.nodeDur, rise: p.rise, fromOpacity: p.fromOpacity / 100, fromScale: p.fromScale / 100,
@@ -497,5 +524,5 @@
     };
   }
 
-  g.CA = { GROUPS, FIELDS, DEF, TYPES, PRESETS, ICON_OPTS, BADGE_OPTS, BAR_PATTERN, params, toData, nodeHeight };
+  g.CA = { GROUPS, FIELDS, DEF, TYPES, PRESETS, ICON_OPTS, BADGE_OPTS, BAR_PATTERN, params, toData, nodeHeight, branched };
 })(typeof window !== 'undefined' ? window : globalThis);
