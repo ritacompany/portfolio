@@ -8,6 +8,7 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 19 Dec: **swipe layouts for the kit image done**: https://claude.ai/artifact/WBNm3tdFbokiKk3Msr8oyV (ritacompany/Swipe branch claude/cs3-starting-kit-layouts, draft PR #1, report cs3-starting-kit-layouts.md). Its pick: a small bento for the two up; a specimen strip if kit and today merge into one image. Brand start visuals session still running.
 - 19 Dec, later: **A only on the canvas**, refined (round 7). Two research sessions running for the kit image: brand start visuals (session_01NtNprtau8DMg9ZPdbYNaEv) and swipe layouts (session_01NtNprtZdj9gUYWx3K6RfpU).
 - 19 Dec: **the system I designed, round 6** on the canvas, built on its tactics walk (`versions/tactics-the-system-i-designed.md`). Every later section gets a walk before copy (docs/tactics/PROCESS.md); the outline walk in `asks/wave4/TACTICS-OUTLINE.md` is the starting point but a section whose job changed needs a fresh one.
 - 18 Dec, round 4: **the system I designed, round 4 on the canvas** (founding designer opener in every headline, intro only sets up, each fact named once). My pick A. Next: his notes, read back as a list.
