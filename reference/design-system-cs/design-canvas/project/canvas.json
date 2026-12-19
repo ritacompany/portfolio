@@ -23,13 +23,6 @@
       "x": -3040,
       "y": 2440
     },
-    "built-c-ifur.dc.html": {
-      "h": 1100,
-      "title": "Already built · C copy",
-      "w": 1440,
-      "x": -5111,
-      "y": 3889
-    },
     "built-c.dc.html": {
       "h": 1100,
       "title": "Already built · C",
@@ -99,8 +92,7 @@
     "Main.dc.html",
     "built-a.dc.html",
     "built-b.dc.html",
-    "built-c.dc.html",
-    "built-c-ifur.dc.html"
+    "built-c.dc.html"
   ],
   "pages": [],
   "title": "CS3 design system case study"

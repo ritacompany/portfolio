@@ -81,3 +81,9 @@ Exact text in `already-built-r1.json`.
    being built from the library I'd designed for Mondai."
 His hand edit kept: the 94 caption cut to "Components". He made a copy of C on the canvas ("Already built · C copy",
 `built-c-ifur.dc.html`) and is rearranging it by hand; left untouched. Humanizer run as the skill; guard passed.
+4. List label: "the components spand across a variety of categories ... better using humanier". Now "The components
+   cover many kinds of parts".
+5. "i feel like we should fix up this seciton so thtis is like at the end somehow?" The figures row moved to the end,
+   after the list.
+6. "we could make this and colors smaller than components number". 94 at 240px over half the row; 18 and 89 at 80px.
+His C copy was a sketch he was playing with, and he took it off the canvas himself.
