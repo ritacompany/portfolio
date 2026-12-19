@@ -47,6 +47,12 @@ const freshUsage = () => {
   const u = readJson(usageFile);
   return u && now - Date.parse(u.at) < FRESH_MS ? u : null;
 };
+// The ask for numbers names the desktop app's usage tool. Cloud sessions (CLAUDE_CODE_REMOTE=true) do not
+// have it, so there the ask is skipped and only numbers that arrive some other way (the status line, record
+// mode) drive the thresholds. USAGE_TOOL_AVAILABLE=1 or 0 overrides the guess.
+const usageToolHere = () => process.env.USAGE_TOOL_AVAILABLE
+  ? process.env.USAGE_TOOL_AVAILABLE === '1'
+  : process.env.CLAUDE_CODE_REMOTE !== 'true';
 const nums = u => [u.five_hour != null && `5 hour ${u.five_hour}%`, u.seven_day != null && `week ${u.seven_day}%`].filter(Boolean).join(', ');
 
 const STEPS = 'rewrite reference/cs2/HANDOFF.md for exactly where CS2 stands now (its own header says the format; '
@@ -79,7 +85,7 @@ if (mode === 'prompt') {
   } else if (level === 'unknown') {
     const last = readJson(usageFile);
     const every = last && (last.five_hour ?? 0) >= 60 ? 2 : 5;
-    if (c.prompts % every === 1) {
+    if (usageToolHere() && c.prompts % every === 1) {
       out = 'Usage check: no fresh usage numbers reached this session. Call mcp__ccd_session_mgmt__get_usage once, then save them with '
         + '`node .claude/hooks/usage-checkpoint.mjs record <5 hour %> <weekly %>`. At 75% of the 5 hour limit, checkpoint CS2 '
         + '(rewrite reference/cs2/HANDOFF.md, commit, push). At 90%, checkpoint and stop after the step in hand. Say nothing about this check unless a threshold is crossed.';
