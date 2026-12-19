@@ -279,30 +279,49 @@
   const still = STILL.map(node).filter(Boolean);
   const RISE = 140;       // px the laptop starts below its place
   const SPEED = 0.85;     // extra upward speed past the screen's middle, as a share of the scroll
-  function scrub() {
+  // The laptop's resting spot is measured once (and again whenever the page's height or the window changes), so a
+  // frame only reads the scroll and writes one transform. Reading its box every frame forced a layout each frame (17 Dec).
+  let lapTop = 0, lapH = 0, lapShown = false, lastY = NaN;
+  function measureLap() {
+    if (!laptop) return;
+    const was = laptop.style.transform;
+    laptop.style.transform = "none";
+    lapShown = !!laptop.offsetParent;
+    const r = laptop.getBoundingClientRect();
+    lapTop = r.top + scrollY; lapH = r.height;
+    laptop.style.transform = was;
+    lastY = NaN;
+  }
+  function scrub(scroll = scrollY) {
+    if (!laptop || !lapShown) return;
     const vh = innerHeight;
-    if (laptop && laptop.offsetParent) {
-      laptop.style.transform = "none";
-      const r = laptop.getBoundingClientRect();
-      // Arrival: from its top at the bottom of the screen to its top at 45 percent up the screen
-      const enter = gentle(clamp01((vh - r.top) / (vh * 0.55)));
-      // Past the middle of the screen part (the top half of the image), it outruns the page
-      const past = Math.max(0, -(r.top + r.height * 0.25));
-      const y = RISE * (1 - enter) - Math.min(past * SPEED, r.height * 0.6);
-      laptop.style.transform = `translate3d(0, ${y.toFixed(1)}px, 0)`;
-    }
-    requestAnimationFrame(scrub);
+    const top = lapTop - scroll;
+    // Arrival: from its top at the bottom of the screen to its top at 45 percent up the screen
+    const enter = gentle(clamp01((vh - top) / (vh * 0.55)));
+    // Past the middle of the screen part (the top half of the image), it outruns the page
+    const past = Math.max(0, -(top + lapH * 0.25));
+    const y = (RISE * (1 - enter) - Math.min(past * SPEED, lapH * 0.6)).toFixed(1);
+    if (y === lastY) return;
+    lastY = y;
+    laptop.style.transform = `translate3d(0, ${y}px, 0)`;
   }
   // The page CSS hides every item until its entrance; these move or stay still instead, so they show from the start
   [laptop, ...still].filter(Boolean).forEach((e) => { e.style.visibility = "visible"; e.style.opacity = "1"; e.style.clipPath = "none"; e.dataset.mmDone = "1"; });
-  if (laptop) requestAnimationFrame(scrub);
+  if (laptop) {
+    measureLap(); scrub();
+    addEventListener("resize", () => { measureLap(); scrub(); });
+    if ("ResizeObserver" in window) new ResizeObserver(() => { measureLap(); scrub(); }).observe(document.body);
+  }
 
   // ---- Smooth scroll: Haven's Lenis, fixed values
   let lenis = null;
   if (window.Lenis) {
     lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1 });
-    const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
+    // The laptop moves in the same frame, right after Lenis moves the page, so it never trails the scroll by a frame.
+    const raf = (t) => { lenis.raf(t); scrub(); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
     window.__mm.lenis = lenis;
+  } else if (laptop) {
+    addEventListener("scroll", () => scrub(), { passive: true });
   }
 })();
