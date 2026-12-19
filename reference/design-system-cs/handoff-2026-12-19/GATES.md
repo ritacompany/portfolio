@@ -22,8 +22,8 @@ Scope: everything this work has lived through reaches a new lead session, it pro
 - [ ] G4: the new lead's read back answers every question in the answer key correctly before it changes anything
   EVIDENCE: pending
 
-- [ ] G5: the earlier thin lead (session_01NtNprtRzbFuzMDftDvG3ZR) is told to stand down, so one lead holds CS3
-  EVIDENCE: pending
+- [x] G5: the earlier thin lead (session_01NtNprtRzbFuzMDftDvG3ZR) is told to stand down, so one lead holds CS3
+  EVIDENCE: send_message delivered 19 Dec 04:54; new lead session_01NtNprqFj8G5h6SdViHMawu started from BRIEF.md.
 
 - [ ] G6: everything is committed and pushed to claude/busy-hawking-pf14c4
   CHECK: node reference/design-system-cs/handoff-2026-12-19/check-handoff.mjs pushed
