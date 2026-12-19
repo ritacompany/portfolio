@@ -13,6 +13,10 @@ https://claude.ai/artifact/DeTLb9qANkGb8YNEjSKQvk (concepts save in the browser 
 - **Nodes.** The left list holds the open concept's nodes. Pick one (or click it in the preview) and the Node tab
   edits its title, detail line, step, icon, badge, look (plain, emphasis or pending), placeholder lines, height and
   spacing, and moves, duplicates or deletes it.
+- **Look.** Every concept opens in Mondai dark: its colour roles (read from the Mondai repo's generated roles,
+  `mondai/kit/COLOUR-ROLES.md`), green as the one accent, magenta for the person, IBM Plex Mono for titles and Heebo
+  for detail, loaded from Google Fonts in the editor and in every export. Each colour control offers the Mondai roles
+  by name, with a free colour as the fallback. The reference light look stays as a second theme to compare.
 - **Story.** A concept is a short visual story. Its nodes arrive step by step, then beats play in order, each with
   one sentence for the step bar. The Story tab adds any of the ten storytelling devices from the motion study as a
   beat with its own controls: start faint, wrong then right, a sweep that reads, a dot that carries work, the person

@@ -1,4 +1,7 @@
 /* Concept animator: the tool's own parts. The chrome comes from tool.css (the tool-defaults starter). */
+/* Mondai's faces: loaded from Google Fonts in the page head; these copies from the portfolio keep the preview right offline */
+@font-face{font-family:"Heebo";src:url(fonts/heebo-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
 @font-face{font-family:"Satoshi";src:url(fonts/satoshi-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Satoshi";src:url(fonts/satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
@@ -35,7 +38,7 @@
 .ftitle{font-size:var(--fs-s);color:var(--dim);display:flex;justify-content:space-between;gap:12px}
 .fit{position:relative;width:100%;overflow:hidden;border-radius:var(--r-card)}
 .frame{position:absolute;left:0;top:0;transform-origin:0 0}
-.page{background:var(--pg,#faf8f4);padding:24px 16px}
+.page{background:var(--pg,#faf8f4);padding:24px 16px;box-shadow:inset 0 0 0 1px var(--line)}
 .page .ca__node{cursor:pointer}
 .page .ca__node.is-sel .ca__card{outline:1.5px dashed rgba(127,127,127,.9);outline-offset:3px}
 .note{font-size:var(--fs-s);color:var(--dim);text-align:center}
@@ -73,6 +76,8 @@
 .ctl select{width:100%;height:32px;border-radius:var(--r-field);background:var(--fill);padding:0 8px;color:var(--text);cursor:pointer}
 .ctl select option{background:var(--raise)}
 .ctl .cf{height:32px}
+.cpick{display:grid;gap:6px}
+.cpick select{height:32px}
 .ctl .sw{min-height:28px}
 .ctl .tx{width:100%;height:32px;border-radius:var(--r-field);background:var(--fill);border:1px solid transparent;padding:0 9px;color:var(--text);outline:none}
 .ctl .tx:focus{border-color:var(--line3)}

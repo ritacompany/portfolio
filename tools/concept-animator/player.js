@@ -79,7 +79,7 @@
 .ca__links path{fill:none;stroke:var(--ca-ink);stroke-linecap:butt;stroke-linejoin:miter}
 .ca__links .ca__head{stroke-linecap:round;stroke-linejoin:round}
 .ca__links .ca__head.is-dot{stroke-linecap:round}
-.ca__links .ca__dot{fill:var(--ca-ink);stroke:none}
+.ca__links .ca__dot{fill:var(--ca-accent);stroke:none}
 .ca__links .ca__mask{stroke:#fff}
 .ca__node{position:absolute;will-change:transform,opacity}
 .ca__card{position:absolute;inset:0;background:var(--ca-card);box-shadow:inset 0 0 0 calc(var(--ca-bw) * var(--u)) var(--ca-stroke);border-radius:calc(var(--ca-r) * var(--u));overflow:visible}
@@ -93,12 +93,12 @@
 .ca__icon *{fill:none;stroke:currentColor;stroke-width:var(--ca-iw);stroke-linecap:round;stroke-linejoin:round}
 .ca__bar{position:absolute;left:calc(var(--ca-bx) * var(--u));height:calc(var(--ca-bh) * var(--u));background:var(--ca-skel);border-radius:calc(var(--ca-br) * var(--u))}
 .ca__node.is-dark .ca__bar{background:var(--ca-dark-skel)}
-.ca__badge{position:absolute;width:calc(var(--ca-bd) * var(--u));height:calc(var(--ca-bd) * var(--u));margin:calc(var(--ca-bd) * var(--u) / -2) 0 0 calc(var(--ca-bd) * var(--u) / -2);border-radius:50%;background:var(--ca-card);box-shadow:inset 0 0 0 calc(var(--ca-bw) * var(--u)) var(--ca-stroke);color:var(--ca-ink);display:grid;place-items:center}
+.ca__badge{position:absolute;width:calc(var(--ca-bd) * var(--u));height:calc(var(--ca-bd) * var(--u));margin:calc(var(--ca-bd) * var(--u) / -2) 0 0 calc(var(--ca-bd) * var(--u) / -2);border-radius:50%;background:var(--ca-card);box-shadow:inset 0 0 0 calc(var(--ca-bw) * var(--u)) var(--ca-accent2);color:var(--ca-accent2);display:grid;place-items:center}
 .ca__badge svg{width:64%;height:64%;overflow:visible}
 .ca__badge svg *{fill:none;stroke:currentColor;stroke-width:var(--ca-iw);stroke-linecap:round;stroke-linejoin:round}
 .ca__label{position:absolute;width:calc(var(--ca-lw) * var(--u));text-align:var(--ca-la,left)}
-.ca__t{display:block;font-size:calc(var(--ca-ls) * var(--u));line-height:calc(var(--ca-llh) * var(--u));font-weight:var(--ca-lwt);letter-spacing:var(--ca-ltr);text-transform:var(--ca-lcase);color:var(--ca-muted)}
-.ca__node.is-strong .ca__t{color:var(--ca-ink)}
+.ca__t{display:block;font-family:var(--ca-lfont);font-size:calc(var(--ca-ls) * var(--u));line-height:calc(var(--ca-llh) * var(--u));font-weight:var(--ca-lwt);letter-spacing:var(--ca-ltr);text-transform:var(--ca-lcase);color:var(--ca-muted)}
+.ca__node.is-strong .ca__t{color:var(--ca-strong)}
 .ca__node.is-dark .ca__label.is-inside .ca__t,.ca__node.is-dark .ca__label.is-inside .ca__s{color:var(--ca-dark-ink)}
 .ca__node.is-dark .ca__label.is-inside .ca__s{opacity:.75}
 .ca__s{display:block;margin-top:calc(var(--ca-sg) * var(--u));font-size:calc(var(--ca-ss) * var(--u));line-height:calc(var(--ca-slh) * var(--u));font-weight:var(--ca-swt);color:var(--ca-muted)}
@@ -106,18 +106,18 @@
 .ca__steps[hidden]{display:none}
 .ca__track,.ca__fill{position:absolute;left:0;top:0;height:2px;width:100%}
 .ca__track{background:var(--ca-skel)}
-.ca__fill{background:var(--ca-ink);transform-origin:0 50%;transform:scaleX(0)}
+.ca__fill{background:var(--ca-accent);transform-origin:0 50%;transform:scaleX(0)}
 .ca__tick{position:absolute;top:-3px;width:1px;height:8px;background:var(--ca-muted)}
 .ca__text{position:absolute;left:0;top:10px;display:flex;font-size:13px;line-height:20px;white-space:nowrap}
-.ca__n{color:var(--ca-muted);min-width:40px;font-variant-numeric:tabular-nums}
-.ca__name{color:var(--ca-ink)}
-.ca__chip{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%);background:var(--ca-ink);color:var(--ca-card);font-size:calc(var(--ca-ls) * 0.8 * var(--u));line-height:1;letter-spacing:var(--ca-ltr);text-transform:uppercase;font-weight:600;padding:calc(4 * var(--u)) calc(6 * var(--u));border-radius:calc(2 * var(--u));pointer-events:none}
+.ca__n{color:var(--ca-muted);min-width:56px;padding-right:12px;font-family:var(--ca-lfont);font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ca__name{color:var(--ca-strong)}
+.ca__chip{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%);background:var(--ca-flag);color:var(--ca-ground);font-family:var(--ca-lfont);font-size:calc(var(--ca-ls) * 0.8 * var(--u));line-height:1;letter-spacing:var(--ca-ltr);text-transform:uppercase;font-weight:600;padding:calc(4 * var(--u)) calc(6 * var(--u));border-radius:calc(2 * var(--u));pointer-events:none}
 .ca__heavy{position:absolute;inset:0;background:var(--ca-dark);border-radius:inherit;opacity:0}
 .ca__wrong{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
 .ca__wrong rect{fill:var(--ca-card);stroke:var(--ca-ghost)}
 .ca__sweep{position:absolute;pointer-events:none;opacity:0}
-.ca__sweep i{position:absolute;left:0;right:0;bottom:0;background:var(--ca-ink)}
-.ca__sweep b{position:absolute;left:0;right:0;bottom:0;height:calc(1 * var(--u));background:var(--ca-ink)}
+.ca__sweep i{position:absolute;left:0;right:0;bottom:0;background:var(--ca-accent)}
+.ca__sweep b{position:absolute;left:0;right:0;bottom:0;height:calc(1 * var(--u));background:var(--ca-accent)}
 .ca .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 `;
 
@@ -194,7 +194,8 @@
     const v = {
       '--ca-ground': t.ground, '--ca-card': t.card, '--ca-stroke': t.stroke, '--ca-ink': t.ink, '--ca-muted': t.muted,
       '--ca-skel': t.skeleton, '--ca-dark': t.dark, '--ca-dark-ink': t.darkInk, '--ca-dark-skel': t.darkSkeleton,
-      '--ca-font': data.font, '--ca-w': scene.w,
+      '--ca-font': data.font, '--ca-lfont': data.labelFont || data.font, '--ca-w': scene.w,
+      '--ca-strong': t.strong || t.ink, '--ca-accent': t.accent || t.ink, '--ca-accent2': t.accent2 || t.ink, '--ca-flag': t.flag || t.ink,
       '--ca-bw': s.border, '--ca-r': s.radius, '--ca-ix': s.iconX, '--ca-iy': s.iconY, '--ca-is': s.iconSize, '--ca-iw': s.iconStroke,
       '--ca-bx': s.barX, '--ca-bh': s.barH, '--ca-br': s.barR, '--ca-bd': s.badge,
       '--ca-lw': s.labelW, '--ca-ls': s.labelSize, '--ca-llh': s.labelLH, '--ca-lwt': s.labelWeight, '--ca-ltr': s.labelTrack + 'em',

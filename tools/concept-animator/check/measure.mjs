@@ -20,7 +20,8 @@ const browser = await launch();
 const { ctx, page, errors } = await openTool(browser, file);
 const r = await page.evaluate(() => {
   const pr = CA.PRESETS.find((x) => x.id === 'five-step');
-  const d = CA.toData({ type: pr.type, p: pr.p, nodes: pr.nodes }, 'm');
+  // compared in the reference light theme, the look the measurements come from
+  const d = CA.toData({ type: pr.type, p: { ...pr.p, ...CA.THEMES.reference.p }, nodes: pr.nodes }, 'm');
   const sc = d.scenes.wide;
   const P = ConceptPlayer.plan(sc, d.motion);
   const xs = sc.links.flatMap((l) => [...l.d.matchAll(/(-?[\d.]+) (-?[\d.]+)/g)].map((m) => +m[1]));

@@ -24,7 +24,7 @@ async function useControl(page, pane, k, seen, width) {
   const row = `${pane} .ctl[data-k="${k}"]`;
   if (!(await page.$(row))) return;
   seen.add(k);
-  const kind = await page.$eval(row, (r) => (r.querySelector('select') ? 'select' : r.querySelector('.seg') ? 'seg' : r.querySelector('input[type=checkbox]') ? 'switch' : r.querySelector('input[type=color]') ? 'color' : r.querySelector('textarea') ? 'area' : r.querySelector('.tx') ? 'text' : r.querySelector('input[type=range]') ? 'num' : 'other'));
+  const kind = await page.$eval(row, (r) => (r.querySelector('input[type=color]') ? 'color' : r.querySelector('select') ? 'select' : r.querySelector('.seg') ? 'seg' : r.querySelector('input[type=checkbox]') ? 'switch' : r.querySelector('textarea') ? 'area' : r.querySelector('.tx') ? 'text' : r.querySelector('input[type=range]') ? 'num' : 'other'));
   const check = async (what, how = 'set') => {
     used++;
     if (process.env.VERBOSE > 1) console.log('  ', k, kind, Date.now() % 100000);
@@ -79,6 +79,8 @@ async function useControl(page, pane, k, seen, width) {
     n++;
     await check(() => page.fill(`${row} input[type=text]`, '#' + (0x3a5f00 + n).toString(16)), 'hex');
     if (await page.$(row)) await check(() => page.fill(`${row} input[type=color]`, '#' + (0x7d3a00 + n).toString(16)), 'swatch');
+    // and a Mondai role picked by name
+    if (await page.$(row)) await check(() => page.selectOption(`${row} select`, ['Surface/Selected', 'Calendar/Mondai event', 'Border/Selected'][n % 3]), 'role');
   } else if (kind === 'text') {
     await check(() => page.fill(`${row} .tx`, 'Edited title ' + ++n));
   } else if (kind === 'area') {

@@ -270,12 +270,22 @@
   }
   function colorCtl(f, val, on) {
     const row = document.createElement('div'); row.className = 'ctl'; row.dataset.k = f.k;
-    row.innerHTML = '<span class="cl plain"></span><label class="cf wide2"><input type="color"><input type="text" maxlength="7"></label>';
+    row.innerHTML = '<span class="cl plain"></span><div class="wide2 cpick"><select></select><label class="cf"><input type="color"><input type="text" maxlength="7"></label></div>';
     row.firstChild.textContent = f.label;
-    const [sw, hx] = $$('input', row);
+    const sel = $('select', row), [sw, hx] = $$('input', row);
+    sel.setAttribute('aria-label', f.label + ' Mondai role');
+    sel.innerHTML = '<option value="">Free colour</option>' + CA.MONDAI_ROLES.map(([r, h]) => `<option value="${r}">${r} ${h}</option>`).join('');
+    const p = P(), role = p[f.k + 'Role'] != null ? p[f.k + 'Role'] : (val === f.def ? f.role : '') || '';
+    const match = CA.MONDAI_ROLES.find(([r, h]) => r === role && h === val);
+    sel.value = match ? role : '';
     sw.value = val; hx.value = val; sw.setAttribute('aria-label', f.label + ' colour'); hx.setAttribute('aria-label', f.label + ' hex');
-    sw.addEventListener('input', () => { hx.value = sw.value; on(sw.value); });
-    hx.addEventListener('input', () => { const v = hx.value.startsWith('#') ? hx.value : '#' + hx.value; if (/^#[0-9a-f]{6}$/i.test(v)) { sw.value = v.toLowerCase(); on(v.toLowerCase()); } });
+    sel.addEventListener('input', () => {
+      const r = CA.MONDAI_ROLES.find(([n]) => n === sel.value);
+      if (!r) { on(sw.value, ''); return; }
+      sw.value = r[1]; hx.value = r[1]; on(r[1], r[0]);
+    });
+    sw.addEventListener('input', () => { hx.value = sw.value; sel.value = ''; on(sw.value, ''); });
+    hx.addEventListener('input', () => { const v = hx.value.startsWith('#') ? hx.value : '#' + hx.value; if (/^#[0-9a-f]{6}$/i.test(v)) { sw.value = v.toLowerCase(); sel.value = ''; on(v.toLowerCase(), ''); } });
     return row;
   }
   function switchCtl(f, val, on) {
@@ -329,7 +339,7 @@
     if (f.t === 'num') return numCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
     if (f.t === 'seg') return segCtl(f.optsFor && f.optsFor[active().type] ? { ...f, opts: f.optsFor[active().type] } : f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
     if (f.t === 'select') return selectCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
-    if (f.t === 'color') return colorCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, 'layout'));
+    if (f.t === 'color') return colorCtl(f, p[f.k], (v, role) => onSet({ [f.k]: v, [f.k + 'Role']: role }, 'layout'));
     if (f.t === 'switch') return switchCtl(f, p[f.k], (v) => onSet({ [f.k]: v }, HOW(f)));
     if (f.t === 'ease') return easeCtl(f, p, (v) => onSet({ [f.k]: v }, 'motion'), (v) => onSet({ [f.custom]: v }, 'motion'));
     return document.createElement('div');
@@ -356,8 +366,13 @@
         }
         if (gp.id === 'colours') {
           const r = document.createElement('div'); r.className = 'btnrow';
-          r.innerHTML = '<button class="ghost" type="button" data-scheme="paper">Light paper</button><button class="ghost" type="button" data-scheme="dark">Portfolio dark</button>';
-          $$('button', r).forEach((b) => (b.onclick = () => { setP(SCHEMES[b.dataset.scheme]); drawPanes(true); }));
+          r.innerHTML = Object.entries(CA.THEMES).map(([k, T]) => `<button class="ghost" type="button" data-theme-pick="${k}">${T.name}</button>`).join('');
+          $$('button', r).forEach((b) => (b.onclick = () => {
+            // a theme sets the whole look at once and clears any single colour picked by hand
+            const keys = new Set([...CA.FIELDS.filter((f) => f.t === 'color').flatMap((f) => [f.k, f.k + 'Role']), ...Object.keys(CA.THEMES.reference.p)]);
+            update((c) => { const p = { ...c.p }; keys.forEach((k) => delete p[k]); c.p = { ...p, ...CA.THEMES[b.dataset.themePick].p }; return c; }, 'layout');
+            drawPanes(true);
+          }));
           box.appendChild(r);
         }
         pane.appendChild(d);
@@ -371,10 +386,7 @@
     }
     if (!skipNode) drawNodePane();
   }
-  const SCHEMES = {
-    paper: { ground: '#faf8f4', card: '#ffffff', stroke: '#111111', ink: '#111111', muted: '#696969', skeleton: '#e2ded6', dark: '#111111', darkInk: '#ffffff', darkSkeleton: '#646464', ghost: '#b9b4ab', slotColour: '#efebe4' },
-    dark: { ground: '#0d0e0d', card: '#151715', stroke: '#5c675d', ink: '#eefae8', muted: '#a4aea3', skeleton: '#2a2e29', dark: '#eefae8', darkInk: '#0d0e0d', darkSkeleton: '#b5bdb1', ghost: '#434942', slotColour: '#131513' },
-  };
+
 
   const NODE_FIELDS = [
     { k: 'label', label: 'Title', t: 'text', ph: 'What this step is' },
@@ -603,15 +615,18 @@
     const id = 'ca_' + slug(c.name);
     const css = ConceptPlayer.CSS.trim();
     if (kind === 'css') return `/* ${c.name}: the styles every concept snippet shares. Colours and sizes come in as custom properties on the drawing. */\n${css}\n`;
+    const gf = { 'Heebo': 'Heebo:wght@400;500;700', 'IBM Plex Mono': 'IBM+Plex+Mono:wght@400;500;700', 'Instrument Sans': 'Instrument+Sans:wght@400;500;600' };
+    const fams = (d.fonts || []).filter((f) => gf[f]).map((f) => 'family=' + gf[f]);
+    const fontLink = fams.length ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fams.join('&')}&display=swap">` : '';
     const snippet = [
+      fontLink,
       `<figure class="ca" data-ca="${id}_data" aria-label="${ConceptPlayer.esc(c.name)}">${staticMarkup(d)}</figure>`,
       `<script type="application/json" id="${id}_data">${JSON.stringify(d).replace(/</g, '\\u003c')}<\/script>`,
       `<style id="ca-style">${css}</style>`,
       `<script>if(!window.ConceptPlayer){${ConceptPlayer.source}}ConceptPlayer.auto();<\/script>`,
-    ].join('\n');
+    ].filter(Boolean).join('\n');
     if (kind === 'snippet') return snippet;
-    const fontLink = P().font === 'Instrument Sans' ? '<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">\n' : '';
-    return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${ConceptPlayer.esc(c.name)}</title>\n${fontLink}<style>body{margin:0;background:${d.tokens.ground}}main{max-width:1040px;margin:0 auto;padding:48px 16px 120vh}</style>\n</head>\n<body>\n<main>\n${snippet}\n</main>\n</body>\n</html>\n`;
+    return `<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>${ConceptPlayer.esc(c.name)}</title>\n<style>body{margin:0;background:${d.tokens.ground}}main{max-width:1040px;margin:0 auto;padding:48px 16px 120vh}</style>\n</head>\n<body>\n<main>\n${snippet}\n</main>\n</body>\n</html>\n`;
   }
   let exKind = 'snippet';
   const dlg = $('#exportDialog');
@@ -644,7 +659,7 @@
     const out = [`${c.name} (${CA.TYPES[c.type].name}, ${c.nodes.length} nodes)`];
     const changed = CA.FIELDS.filter((f) => !f.derived && (!f.only || f.only.includes(c.type)) && (!f.when || f.when(p, c)) && JSON.stringify(p[f.k]) !== JSON.stringify(base[f.k]));
     out.push(changed.length ? '  Changed from the defaults:' : '  No values changed from the defaults.');
-    for (const f of changed) out.push(`    ${f.label}: ${p[f.k]}${f.unit ? ' ' + f.unit : ''} (default ${base[f.k]}${f.unit ? ' ' + f.unit : ''})`);
+    for (const f of changed) out.push(`    ${f.label}: ${p[f.k]}${f.unit ? ' ' + f.unit : ''}${f.t === 'color' && p[f.k + 'Role'] ? ' (Mondai ' + p[f.k + 'Role'] + ')' : ''} (default ${base[f.k]}${f.unit ? ' ' + f.unit : ''})`);
     for (const k of ['nodeEaseCustom', 'lineEaseCustom']) if (p[k.replace('Custom', '')] === 'custom') out.push(`    ${k === 'nodeEaseCustom' ? 'Node' : 'Line'} curve: cubic-bezier(${p[k].join(', ')})`);
     out.push('  Nodes:');
     (c.beats || []).forEach((b, i) => {

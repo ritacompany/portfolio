@@ -148,7 +148,8 @@ if (part === 'export') {
   const snippet = await page.evaluate(() => window.__CA.exportText('snippet'));
   const css = await page.evaluate(() => window.__CA.exportText('css'));
   const total = (await main(page)).total;
-  ok(/--ca-ink: ?#111111/.test(snippet) && /--ca-ground: ?#faf8f4/.test(snippet), 'the snippet does not carry its colour tokens as custom properties');
+  ok(/--ca-ink: ?#c9cfc6/.test(snippet) && /--ca-ground: ?#080908/.test(snippet) && /--ca-accent: ?#39f145/.test(snippet), 'the snippet does not carry the Mondai tokens as custom properties');
+  ok(/fonts\.googleapis\.com\/css2\?family=Heebo/.test(snippet) && /IBM\+Plex\+Mono/.test(snippet), 'the snippet does not load Heebo and IBM Plex Mono');
   ok(/\.ca__node\{/.test(css) && /var\(--ca-ink\)/.test(css), 'the CSS export is missing the shared styles');
   ok(!/localStorage|__CA/.test(snippet), 'the snippet carries editor code');
   // put the drawing below the fold, so it must wait to be scrolled into view
@@ -172,7 +173,9 @@ if (part === 'export') {
   const end = await drawn(p2, 'figure.ca');
   ok(finished(end), 'the snippet did not finish');
   const barInk = await p2.$eval('figure.ca .ca__name', (e) => getComputedStyle(e).color);
-  ok(barInk === 'rgb(17, 17, 17)', `the step bar name is drawn in ${barInk}, not the ink token`);
+  ok(barInk === 'rgb(238, 250, 232)', `the step bar name is drawn in ${barInk}, not Text/Display`);
+  const lf = await p2.$eval('figure.ca .ca__t', (e) => getComputedStyle(e).fontFamily);
+  ok(/IBM Plex Mono/.test(lf), `titles are set in ${lf}, not IBM Plex Mono`);
   ok(JSON.stringify(end) === JSON.stringify(editorEnd), 'the snippet ends in a different state from the editor');
   // on a phone the flow turns downward
   await p2.setViewportSize({ width: 390, height: 844 }); await p2.waitForTimeout(300);
@@ -235,6 +238,37 @@ if (part === 'story') {
     ok(m.steps > 3 && m.total > 5000, `the preset ${name} did not open as a story (${m.steps} steps)`);
   }
   ok(!errors.length && !e2.length, 'script errors: ' + [...errors, ...e2].slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
+if (part === 'theme') {
+  const { ctx, page, errors } = await openTool(browser, file);
+  const bg = () => page.$eval('#frames .ca__slot', (e) => getComputedStyle(e).backgroundColor);
+  const gv = () => page.$eval('#frames .ca__stage', (e) => e.style.getPropertyValue('--ca-ground').trim());
+  ok((await bg()) === 'rgb(8, 9, 8)', `the default ground is ${await bg()}, not Surface/Page #080908`);
+  // every built in preset opens in Mondai dark
+  for (const row of await page.$$eval('#presetList .row button span:first-child', (s) => s.map((x) => x.textContent))) {
+    await page.click(`#presetList .row:has-text("${row}") button`); await page.waitForTimeout(80);
+    const g = await page.$eval('#frames .ca__stage', (e) => e.style.getPropertyValue('--ca-ground').trim());
+    ok(g === '#080908', `the preset ${row} opens on ${g}, not Mondai dark`);
+  }
+  // the colour pickers offer Mondai roles by name, and the defaults show theirs
+  await page.click('#tabDesign');
+  await page.click('#paneDesign details[data-g=colours] summary');
+  const sel = await page.$eval('#paneDesign .ctl[data-k=ground] select', (s) => [s.value, s.options.length]);
+  ok(sel[0] === 'Surface/Page' && sel[1] > 60, `the ground picker shows ${sel[0]} with ${sel[1]} options`);
+  await page.selectOption('#paneDesign .ctl[data-k=card] select', 'Surface/Hover'); await page.waitForTimeout(60);
+  ok((await page.evaluate(() => window.__CA.active().p.card)) === '#101110', 'picking a role by name did not set its value');
+  // the reference light theme switches in, and back
+  await page.click('[data-theme-pick=reference]'); await page.waitForTimeout(80);
+  ok((await gv()) === '#faf8f4', 'the reference light theme did not switch in');
+  await page.click('[data-theme-pick=mondai]'); await page.waitForTimeout(80);
+  ok((await gv()) === '#080908', 'Mondai dark did not come back');
+  const tf = await page.$eval('#frames .ca__t', (e) => getComputedStyle(e).fontFamily);
+  ok(/IBM Plex Mono/.test(tf), `titles use ${tf}`);
+  const sf = await page.$eval('#frames .ca__s', (e) => getComputedStyle(e).fontFamily).catch(() => 'Heebo');
+  ok(/Heebo/.test(sf), `details use ${sf}`);
+  ok(!errors.length, 'script errors: ' + errors.slice(0, 3).join(' | '));
   await ctx.close();
 }
 

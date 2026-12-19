@@ -30,6 +30,104 @@
     { id: 'steps', tab: 'motion', title: 'Step bar' },
   ];
 
+  // Mondai colour roles by name, read from mondai/kit/COLOUR-ROLES.md (generated from the Figma library, 13 Nov 2026).
+  // Retiring roles are left out. [role, hex, primitive]
+  const MONDAI_ROLES = [
+    ["Text/Display", "#eefae8", "Neutral/100"],
+    ["Text/Title", "#d9dfd1", "Neutral/150"],
+    ["Text/Body", "#c9cfc6", "Neutral/200"],
+    ["Text/Secondary", "#a4aea3", "Neutral/250"],
+    ["Text/Muted", "#767c74", "Neutral/350"],
+    ["Text/Accent", "#39f145", "Green/400"],
+    ["Text/Success", "#09c916", "Green/500"],
+    ["Text/Alert", "#e7480d", "Orange/400"],
+    ["Text/Error", "#ff6884", "Red/300"],
+    ["Text/Meta", "#90968e", "Neutral/300"],
+    ["Text/Disabled", "#434942", "Neutral/450"],
+    ["Text/On accent", "#080908", "Neutral/1000"],
+    ["Icon/Display", "#d9dfd1", "Neutral/150"],
+    ["Icon/Title", "#c9cfc6", "Neutral/200"],
+    ["Icon/Body", "#a4aea3", "Neutral/250"],
+    ["Icon/Secondary", "#90968e", "Neutral/300"],
+    ["Icon/Muted", "#5c675d", "Neutral/400"],
+    ["Icon/Disabled", "#333633", "Neutral/500"],
+    ["Icon/Accent", "#27e434", "Green/450"],
+    ["Icon/On accent", "#080908", "Neutral/1000"],
+    ["Surface/Page", "#080908", "Neutral/1000"],
+    ["Surface/Raised", "#0a0b0a", "Neutral/950"],
+    ["Surface/Scrim", "#080908", "Overlay/Scrim"],
+    ["Surface/Success", "#031905", "Green/950"],
+    ["Surface/Alert", "#110500", "Orange/1000"],
+    ["Surface/Hover", "#101110", "Neutral/850"],
+    ["Surface/Error", "#240108", "Red/950"],
+    ["Surface/Field", "#0b0c0a", "Neutral/900"],
+    ["Surface/Selected", "#021504", "Green/975"],
+    ["Surface/Badge", "#101110", "Neutral/850"],
+    ["Surface/Pressed", "#181a18", "Neutral/700"],
+    ["Surface/Control off", "#131513", "Neutral/750"],
+    ["Surface/Tooltip", "#181a18", "Neutral/700"],
+    ["Surface/Selected neutral", "#1a1c1a", "Neutral/650"],
+    ["Border/Default", "#292d28", "Neutral/550"],
+    ["Border/Subtle", "#222321", "Neutral/600"],
+    ["Border/Strong", "#434942", "Neutral/450"],
+    ["Border/Selected", "#39f145", "Green/400"],
+    ["Border/Success", "#099a15", "Green/600"],
+    ["Border/Alert", "#5c1d05", "Orange/700"],
+    ["Border/Control", "#333633", "Neutral/500"],
+    ["Border/Hover", "#5c675d", "Neutral/400"],
+    ["Border/Focus", "#767c74", "Neutral/350"],
+    ["Border/Error", "#ad2e45", "Red/600"],
+    ["Border/Button", "#5c675d", "Neutral/400"],
+    ["Border/Divider", "#222321", "Neutral/600"],
+    ["Border/Divider subtle", "#181a18", "Neutral/700"],
+    ["Action/Primary", "#39f145", "Green/400"],
+    ["Action/Primary hover", "#5bff65", "Green/300"],
+    ["Action/Primary pressed", "#09c916", "Green/500"],
+    ["Action/Primary disabled", "#095e10", "Green/750"],
+    ["Action/Destructive", "#110500", "Orange/1000"],
+    ["Action/Destructive hover", "#1c0e08", "Orange/950"],
+    ["Action/Toggle on", "#09c916", "Green/500"],
+    ["Status/Error", "#ff3055", "Red/400"],
+    ["Status/Alert", "#e7480d", "Orange/400"],
+    ["Status/Alert trim", "#8b2b08", "Orange/600"],
+    ["Status/Online", "#39f145", "Green/400"],
+    ["Progress/Fill", "#39f145", "Green/400"],
+    ["Progress/Track", "#222321", "Neutral/600"],
+    ["Stepper/Done", "#09c916", "Green/500"],
+    ["Categories/Article", "#d643fa", "Magenta/400"],
+    ["Categories/Books", "#6588ff", "Blue/300"],
+    ["Categories/Tools", "#ec6d3d", "Orange/300"],
+    ["Categories/Videos", "#00c3b2", "Turquoise/500"],
+    ["Categories/Article fill", "#2a002e", "Magenta/950"],
+    ["Categories/Books fill", "#001453", "Blue/600"],
+    ["Categories/Tools fill", "#471300", "Orange/850"],
+    ["Categories/Videos fill", "#002a26", "Turquoise/900"],
+    ["Categories/Article label", "#eba1fd", "Magenta/200"],
+    ["Categories/Books label", "#a3b8ff", "Blue/100"],
+    ["Categories/Tools label", "#f5b69e", "Orange/150"],
+    ["Categories/Videos label", "#01deca", "Turquoise/400"],
+    ["Brand/Surface", "#130b14", "Magenta/Mondai fill"],
+    ["Brand/Border", "#7a0c95", "Magenta/700"],
+    ["Brand/Text", "#f5d0fe", "Magenta/100"],
+    ["Calendar/Action item", "#39f145", "Green/400"],
+    ["Calendar/Action item inactive", "#099a15", "Green/600"],
+    ["Calendar/Mondai event", "#d643fa", "Magenta/400"],
+    ["Calendar/Mondai event inactive", "#a310c7", "Magenta/600"],
+    ["Calendar/Grid line", "#181a18", "Neutral/700"],
+    ["Calendar/Grid line quiet", "#131513", "Neutral/750"],
+  ];
+  const FONT_OPTS = [['IBM Plex Mono', 'IBM Plex Mono (Mondai labels)'], ['Heebo', 'Heebo (Mondai words)'], ['Instrument Sans', 'Instrument Sans (reference look)'], ['Satoshi', 'Satoshi (portfolio)'], ['Aspekta', 'Aspekta'], ['inherit', 'The page font']];
+  // Themes: a whole look at once. Mondai dark is the default (the system the case study is about); the reference
+  // light look stays so the two can be compared. Each value names its Mondai role in the colour fields.
+  const THEMES = {
+    mondai: { name: 'Mondai dark', p: {} },
+    reference: { name: 'Reference light', p: {
+      ground: '#faf8f4', card: '#ffffff', stroke: '#111111', ink: '#111111', strong: '#111111', muted: '#696969', skeleton: '#e2ded6',
+      accent: '#111111', accent2: '#111111', flag: '#111111', dark: '#111111', darkInk: '#ffffff', darkSkeleton: '#646464', ghost: '#b9b4ab', slotColour: '#efebe4',
+      labelFont: 'Instrument Sans', font: 'Instrument Sans', labelSize: 11.5, labelWeight: 500, labelTrack: 0.14, labelLH: 15, subSize: 11.5, subLH: 17,
+      radiusCard: 2, frameR: 4, barR: 0,
+    } },
+  };
   const EASE_OPTS = [['settle', 'Settle (fast in, soft stop)'], ['draw', 'Draw (slow start and end)'], ['standard', 'Standard'], ['sine', 'Sine in and out'], ['out', 'Ease out'], ['linear', 'Linear'], ['custom', 'Custom curve']];
 
   const FIELDS = [
@@ -50,11 +148,11 @@
     { k: 'padBottom', g: 'layout', label: 'Bottom margin', t: 'num', min: 0, max: 200, step: 1, unit: 'px', def: 17 },
     { k: 'slot', g: 'layout', label: 'Sit on a slot (a tinted panel behind it)', t: 'switch', def: false },
     { k: 'slotPad', g: 'layout', label: 'Slot padding', t: 'num', min: 0, max: 96, step: 4, unit: 'px', def: 48, when: (p) => p.slot },
-    { k: 'frameR', g: 'layout', label: 'Slot corners', t: 'num', min: 0, max: 40, step: 1, unit: 'px', def: 4, when: (p) => p.slot },
+    { k: 'frameR', g: 'layout', label: 'Slot corners', t: 'num', min: 0, max: 40, step: 1, unit: 'px', def: 12, when: (p) => p.slot },
 
     // nodes
     { k: 'nodeH', g: 'nodes', label: 'Smallest height', t: 'num', min: 0, max: 320, step: 1, unit: 'px', def: 0, hint: 'No node is shorter than this; 0 lets each size from its lines' },
-    { k: 'radiusCard', g: 'nodes', label: 'Corner radius', t: 'num', min: 0, max: 32, step: 0.5, unit: 'px', def: 2 },
+    { k: 'radiusCard', g: 'nodes', label: 'Corner radius', t: 'num', min: 0, max: 32, step: 0.5, unit: 'px', def: 8 },
     { k: 'border', g: 'nodes', label: 'Outline weight', t: 'num', min: 0, max: 6, step: 0.25, unit: 'px', def: 1 },
     { k: 'iconSize', g: 'nodes', label: 'Icon size', t: 'num', min: 0, max: 64, step: 1, unit: 'px', def: 26 },
     { k: 'iconX', g: 'nodes', label: 'Icon from left', t: 'num', min: 0, max: 80, step: 1, unit: 'px', def: 12 },
@@ -64,7 +162,7 @@
     { k: 'barPitch', g: 'nodes', label: 'Line spacing', t: 'num', min: 2, max: 40, step: 1, unit: 'px', def: 14 },
     { k: 'barH', g: 'nodes', label: 'Line thickness', t: 'num', min: 1, max: 20, step: 0.5, unit: 'px', def: 6 },
     { k: 'barX', g: 'nodes', label: 'Lines from left', t: 'num', min: 0, max: 80, step: 1, unit: 'px', def: 14 },
-    { k: 'barR', g: 'nodes', label: 'Line corners', t: 'num', min: 0, max: 10, step: 0.5, unit: 'px', def: 0 },
+    { k: 'barR', g: 'nodes', label: 'Line corners', t: 'num', min: 0, max: 10, step: 0.5, unit: 'px', def: 3 },
     { k: 'barScale', g: 'nodes', label: 'Line length', t: 'num', min: 20, max: 200, step: 1, unit: '%', def: 100 },
     { k: 'padIn', g: 'nodes', label: 'Space under lines', t: 'num', min: 0, max: 80, step: 1, unit: 'px', def: 18, when: (p, c) => c.nodes.some((n) => !n.h && autoH(n, p) >= (p.nodeH || 0)), hint: 'For nodes without a set height' },
     { k: 'badge', g: 'nodes', label: 'Badge size', t: 'num', min: 8, max: 60, step: 1, unit: 'px', def: 23, when: (p, c) => c.nodes.some((n) => n.badge && n.badge !== 'none') },
@@ -86,32 +184,37 @@
 
     // labels
     { k: 'labelPos', g: 'labels', label: 'Position', t: 'seg', opts: [['below', 'Below'], ['above', 'Above'], ['right', 'Right'], ['inside', 'Inside']], optsFor: { cycle: [['outside', 'Outside the ring'], ['below', 'Below'], ['above', 'Above'], ['inside', 'Inside']], hub: [['outside', 'Outside the ring'], ['below', 'Below'], ['above', 'Above'], ['inside', 'Inside']] }, def: 'below', when: (p, c) => c.type !== 'flow' || p.direction === 'h' },
-    { k: 'font', g: 'labels', label: 'Typeface', t: 'select', opts: [['Instrument Sans', 'Instrument Sans'], ['Satoshi', 'Satoshi (portfolio)'], ['Aspekta', 'Aspekta'], ['inherit', 'The page font']], def: 'Instrument Sans' },
-    { k: 'labelSize', g: 'labels', label: 'Title size', t: 'num', min: 8, max: 32, step: 0.5, unit: 'px', def: 11.5 },
-    { k: 'labelWeight', g: 'labels', label: 'Title weight', t: 'num', min: 300, max: 700, step: 100, def: 500 },
-    { k: 'labelTrack', g: 'labels', label: 'Title letter spacing', t: 'num', min: -0.05, max: 0.3, step: 0.01, unit: 'em', def: 0.14 },
+    { k: 'labelFont', g: 'labels', label: 'Title typeface', t: 'select', opts: FONT_OPTS, def: 'IBM Plex Mono' },
+    { k: 'font', g: 'labels', label: 'Detail typeface', t: 'select', opts: FONT_OPTS, def: 'Heebo' },
+    { k: 'labelSize', g: 'labels', label: 'Title size', t: 'num', min: 8, max: 32, step: 0.5, unit: 'px', def: 12 },
+    { k: 'labelWeight', g: 'labels', label: 'Title weight', t: 'num', min: 300, max: 700, step: 100, def: 400 },
+    { k: 'labelTrack', g: 'labels', label: 'Title letter spacing', t: 'num', min: -0.05, max: 0.3, step: 0.01, unit: 'em', def: 0.12 },
     { k: 'labelCaps', g: 'labels', label: 'Title in capitals', t: 'switch', def: true },
-    { k: 'labelLH', g: 'labels', label: 'Title line height', t: 'num', min: 8, max: 48, step: 0.5, unit: 'px', def: 15 },
+    { k: 'labelLH', g: 'labels', label: 'Title line height', t: 'num', min: 8, max: 48, step: 0.5, unit: 'px', def: 16 },
     { k: 'labelGap', g: 'labels', label: 'Space from node', t: 'num', min: 0, max: 60, step: 1, unit: 'px', def: 11 },
     { k: 'labelW', g: 'labels', label: 'Label width', t: 'num', min: 40, max: 320, step: 1, unit: 'px', def: 124 },
     { k: 'labelAlign', g: 'labels', label: 'Align', t: 'seg', opts: [['left', 'Left'], ['center', 'Centre']], def: 'left' },
-    { k: 'subSize', g: 'labels', label: 'Detail size', t: 'num', min: 8, max: 28, step: 0.5, unit: 'px', def: 11.5, when: (p, c) => c.nodes.some((n) => n.sub) },
+    { k: 'subSize', g: 'labels', label: 'Detail size', t: 'num', min: 8, max: 28, step: 0.5, unit: 'px', def: 13, when: (p, c) => c.nodes.some((n) => n.sub) },
     { k: 'subWeight', g: 'labels', label: 'Detail weight', t: 'num', min: 300, max: 700, step: 100, def: 400, when: (p, c) => c.nodes.some((n) => n.sub) },
-    { k: 'subLH', g: 'labels', label: 'Detail line height', t: 'num', min: 8, max: 40, step: 0.5, unit: 'px', def: 17, when: (p, c) => c.nodes.some((n) => n.sub) },
+    { k: 'subLH', g: 'labels', label: 'Detail line height', t: 'num', min: 8, max: 40, step: 0.5, unit: 'px', def: 18, when: (p, c) => c.nodes.some((n) => n.sub) },
     { k: 'subGap', g: 'labels', label: 'Space above detail', t: 'num', min: 0, max: 30, step: 1, unit: 'px', def: 5, when: (p, c) => c.nodes.some((n) => n.sub) },
 
     // colours, as tokens
-    { k: 'ground', g: 'colours', label: 'Ground', t: 'color', def: '#faf8f4', token: '--ca-ground' },
-    { k: 'card', g: 'colours', label: 'Node fill', t: 'color', def: '#ffffff', token: '--ca-card' },
-    { k: 'stroke', g: 'colours', label: 'Node outline', t: 'color', def: '#111111', token: '--ca-stroke' },
-    { k: 'ink', g: 'colours', label: 'Ink (lines, icons, strong titles)', t: 'color', def: '#111111', token: '--ca-ink' },
-    { k: 'muted', g: 'colours', label: 'Titles and detail', t: 'color', def: '#696969', token: '--ca-muted' },
-    { k: 'skeleton', g: 'colours', label: 'Placeholder lines', t: 'color', def: '#e2ded6', token: '--ca-skel' },
-    { k: 'dark', g: 'colours', label: 'Emphasis fill', t: 'color', def: '#111111', token: '--ca-dark', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
-    { k: 'darkInk', g: 'colours', label: 'Emphasis icon', t: 'color', def: '#ffffff', token: '--ca-dark-ink', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
-    { k: 'darkSkeleton', g: 'colours', label: 'Emphasis lines', t: 'color', def: '#646464', token: '--ca-dark-skel', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
-    { k: 'ghost', g: 'colours', label: 'Pending outline', t: 'color', def: '#b9b4ab', token: '--ca-ghost', when: (p, c) => c.nodes.some((n) => n.look === 'ghost') },
-    { k: 'slotColour', g: 'colours', label: 'Slot', t: 'color', def: '#efebe4', token: '--ca-slot', when: (p) => p.slot },
+    { k: 'ground', g: 'colours', label: 'Ground', t: 'color', def: '#080908', role: 'Surface/Page', token: '--ca-ground' },
+    { k: 'card', g: 'colours', label: 'Node fill', t: 'color', def: '#0a0b0a', role: 'Surface/Raised', token: '--ca-card' },
+    { k: 'stroke', g: 'colours', label: 'Node outline', t: 'color', def: '#434942', role: 'Border/Strong', token: '--ca-stroke' },
+    { k: 'ink', g: 'colours', label: 'Lines and icons', t: 'color', def: '#c9cfc6', role: 'Icon/Title', token: '--ca-ink' },
+    { k: 'strong', g: 'colours', label: 'Strong titles', t: 'color', def: '#eefae8', role: 'Text/Display', token: '--ca-strong' },
+    { k: 'muted', g: 'colours', label: 'Titles and detail', t: 'color', def: '#a4aea3', role: 'Text/Secondary', token: '--ca-muted' },
+    { k: 'skeleton', g: 'colours', label: 'Placeholder lines and bar track', t: 'color', def: '#222321', role: 'Progress/Track', token: '--ca-skel' },
+    { k: 'accent', g: 'colours', label: 'Accent (moving dots, sweep, step bar)', t: 'color', def: '#39f145', role: 'Progress/Fill', token: '--ca-accent' },
+    { k: 'accent2', g: 'colours', label: 'Second accent (the person)', t: 'color', def: '#d643fa', role: 'Calendar/Mondai event', token: '--ca-accent2' },
+    { k: 'flag', g: 'colours', label: 'Flag on a wrong part', t: 'color', def: '#e7480d', role: 'Status/Alert', token: '--ca-flag' },
+    { k: 'dark', g: 'colours', label: 'Emphasis fill', t: 'color', def: '#39f145', role: 'Action/Primary', token: '--ca-dark', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
+    { k: 'darkInk', g: 'colours', label: 'Emphasis icon', t: 'color', def: '#080908', role: 'Icon/On accent', token: '--ca-dark-ink', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
+    { k: 'darkSkeleton', g: 'colours', label: 'Emphasis lines', t: 'color', def: '#09c916', role: 'Action/Primary pressed', token: '--ca-dark-skel', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
+    { k: 'ghost', g: 'colours', label: 'Pending outline', t: 'color', def: '#5c675d', role: 'Border/Hover', token: '--ca-ghost', when: (p, c) => c.nodes.some((n) => n.look === 'ghost') },
+    { k: 'slotColour', g: 'colours', label: 'Slot', t: 'color', def: '#101110', role: 'Surface/Hover', token: '--ca-slot', when: (p) => p.slot },
 
     // phone
     { k: 'narrowMode', g: 'phone', label: 'On narrow screens', t: 'seg', opts: [['stack', 'Turn it downward'], ['scale', 'Scale it down']], def: 'stack', only: ['flow'] },
@@ -166,7 +269,7 @@
   function lines(text, size, weight, track, caps, width, font) {
     if (!text) return 0;
     if (!cv) return 1;
-    cv.font = `${weight} ${size}px "${font === 'inherit' ? 'Aspekta' : font}", system-ui, sans-serif`;
+    cv.font = `${weight} ${size}px "${font === 'inherit' ? 'Aspekta' : font}", ${/Mono/.test(font) ? 'monospace' : 'system-ui, sans-serif'}`;
     const t = caps ? text.toUpperCase() : text;
     const words = t.split(/\s+/);
     let n = 1, line = '';
@@ -179,7 +282,7 @@
   }
   function labelBox(n, p) {
     const lw = p.labelW;
-    const a = lines(n.label, p.labelSize, p.labelWeight, p.labelTrack, p.labelCaps, lw, p.font);
+    const a = lines(n.label, p.labelSize, p.labelWeight, p.labelTrack, p.labelCaps, lw, p.labelFont);
     const b = lines(n.sub, p.subSize, p.subWeight, 0, false, lw, p.font);
     const h = a * p.labelLH + (b ? (a ? p.subGap : 0) + b * p.subLH : 0);
     return { w: lw, h };
@@ -592,6 +695,8 @@
     const out = {
       scenes: { wide, narrow }, story, narrowMode: c.type === 'flow' ? p.narrowMode : 'scale', narrowAt: p.narrowAt,
       font: p.font === 'inherit' ? 'inherit' : `"${p.font}", system-ui, sans-serif`,
+      labelFont: p.labelFont === 'inherit' ? 'inherit' : `"${p.labelFont}", ${/Mono/.test(p.labelFont) ? 'ui-monospace, monospace' : 'system-ui, sans-serif'}`,
+      fonts: [...new Set([p.font, p.labelFont])].filter((f) => f !== 'inherit'),
       tokens: Object.fromEntries(FIELDS.filter((f) => f.t === 'color').map((f) => [f.k, p[f.k]])),
       shape: {
         border: p.border, radius: p.radiusCard, iconX: p.iconX, iconY: p.iconY, iconSize: p.iconSize, iconStroke: (p.iconStroke * 24) / Math.max(1, p.iconSize),
@@ -615,5 +720,5 @@
     return out;
   }
 
-  g.CA = { GROUPS, FIELDS, DEF, TYPES, PRESETS, ICON_OPTS, BADGE_OPTS, BAR_PATTERN, params, toData, nodeHeight, branched, DEVICES, newBeat, beatDefaults };
+  g.CA = { MONDAI_ROLES, THEMES, FONT_OPTS, GROUPS, FIELDS, DEF, TYPES, PRESETS, ICON_OPTS, BADGE_OPTS, BAR_PATTERN, params, toData, nodeHeight, branched, DEVICES, newBeat, beatDefaults };
 })(typeof window !== 'undefined' ? window : globalThis);
