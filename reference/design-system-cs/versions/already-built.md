@@ -87,3 +87,17 @@ His hand edit kept: the 94 caption cut to "Components". He made a copy of C on t
    after the list.
 6. "we could make this and colors smaller than components number". 94 at 240px over half the row; 18 and 89 at 80px.
 His C copy was a sketch he was playing with, and he took it off the canvas himself.
+
+## Round 2 (19 Dec): C three ways, built, not yet on the canvas
+His note, read as a list:
+1. Use caps more: the type system now sets the parts and the labels under the big numbers in caps (Label/14 C).
+2. No sources line: he doesn't source himself. Taken out of the Master's "The system I designed" too (his rule that a
+   note applies wherever the same line appears).
+3. Explore C through his other layouts, for example his rounded light quarter frames, or something else.
+4. No strokes: hairline dividers are not part of his system.
+Built in `already-built-r2/`: A quarter frames (light rounded frames, 94 over two quarters), B dark panels (each part a
+Neutral 850 tile, numbers in one panel), C type only (parts as one caps line, numbers at full size). Same words in all
+three; the layouts differ. Canvas guard changes in this round: capitals allowed on his 12 and 14 px label styles, and a
+new refusal for solid hairline strokes on versions (tests in `.claude/hooks/tests/case-study-canvas-guard-cases.mjs`,
+CASES_OK). Not published: the guard's word overlap rule refuses three versions that keep the same approved words,
+and loosening it for a layout round needs his go.

@@ -27,10 +27,11 @@ function canvas(title, boards, files) {
   return dir;
 }
 function transcript(withSkill) {
-  if (withSkill === 'read') { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'csgt-')), 't.jsonl'); fs.writeFileSync(f, JSON.stringify({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Read', input: { file_path: '/repo/.claude/skills/case-study-canvas/SKILL.md' } }] } })); return f; }
+  const hum = { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'humanizer' } }] } };
+  if (withSkill === 'read') { const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'csgt-')), 't.jsonl'); fs.writeFileSync(f, [{ type: 'user', message: { content: 'go' } }, { type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Read', input: { file_path: '/repo/.claude/skills/case-study-canvas/SKILL.md' } }] } }, hum].map(r => JSON.stringify(r)).join('\n')); return f; }
   const f = path.join(fs.mkdtempSync(path.join(os.tmpdir(), 'csgt-')), 't.jsonl');
   const rows = [{ type: 'user', message: { content: 'start the next block' } }];
-  if (withSkill) rows.push({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'case-study-canvas' } }] } });
+  if (withSkill) rows.push({ type: 'assistant', message: { content: [{ type: 'tool_use', name: 'Skill', input: { skill: 'case-study-canvas' } }] } }, hum);
   fs.writeFileSync(f, rows.map(r => JSON.stringify(r)).join('\n'));
   return f;
 }
@@ -51,7 +52,14 @@ const two = canvas('CS3 design system case study', [['Main.dc.html', 'Master'], 
   { 'a.dc.html': art(EYE, 'The system', OK_HEAD) });
 const other = canvas('Mentor hero, ten layouts', [['Main.dc.html', 'Hero'], ['b.dc.html', 'Layout 2']], { 'b.dc.html': art('text-transform: uppercase', 'LAYOUT', 'x') });
 
+const LBL = '<p style="margin: 0; font-size: 14px; letter-spacing: 0.06em; text-transform: uppercase">Buttons and chips</p>';
+const withLabel = canvas('CS3 design system case study', [['Main.dc.html', 'Master'], ['l-a.dc.html', 'The system · A']], { 'l-a.dc.html': art(EYE, 'Where it started', OK_HEAD).replace('</div></x-dc>', LBL + '</div></x-dc>') });
+const capsEyebrow = canvas('CS3 design system case study', [['Main.dc.html', 'Master'], ['e-a.dc.html', 'The system · A']], { 'e-a.dc.html': art(EYE + '; text-transform: uppercase', 'Where it started', OK_HEAD) });
+const stroke = canvas('CS3 design system case study', [['Main.dc.html', 'Master'], ['s-a.dc.html', 'The system · A']], { 's-a.dc.html': art(EYE, 'Where it started', OK_HEAD).replace('</div></x-dc>', '<div style="border-top: 1px solid #2c2c33"><p style="margin: 0">x</p></div></div></x-dc>') });
 const cases = [
+  ['caps on a 14px label (his Label/14 C)', run(withLabel, 'l-a.dc.html', true), 0],
+  ['caps on a 20px eyebrow', run(capsEyebrow, 'e-a.dc.html', true), 2],
+  ['solid hairline stroke on a version', run(stroke, 's-a.dc.html', true), 2],
   ['good: master plus one block, skill loaded', run(good, 'sys-a.dc.html', true), 0],
   ['bad 1 Dec canvas', run(bad, 'grid.dc.html', true), 2],
   ['good canvas but skill not loaded', run(good, 'sys-a.dc.html', false), 2],

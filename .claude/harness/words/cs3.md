@@ -430,3 +430,6 @@ Answer this comment in its thread, not here. Read the artifact and act on the co
 ## 2026-12-19T05:44Z session 7da30274-de3
 I don't know what you're asking me Are you talking about the copy I made below that I was playing around with? No.
 
+## 2026-12-19T05:47Z session 7da30274-de3
+Can we like utilize like all caps more like we've changed this the type system a little bit so we're supposed to be using more caps so like you could use all caps for like the different parts and the like the labels for the big numbers you don't need to say source that like stupid you don't need to source myself I don't need to source myself we also need to try different ways of like exploring this based on our other layouts like maybe we use some of those like rounded like white quarter frames or like maybe we do something different but like you default to this weird like stroke thing and I like don't design anything like this like this is not part of the system right now so I don't know why you keep doing that either /unlazy
+
