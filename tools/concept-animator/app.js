@@ -9,8 +9,8 @@
   const OS_REDUCE = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const fromPreset = (pr) => {
-    const c = { id: uid(), name: pr.name, type: pr.type, p: clone(pr.p || {}), nodes: clone(pr.nodes), from: pr.id };
-    c.origin = clone({ type: c.type, p: c.p, nodes: c.nodes });
+    const c = { id: uid(), name: pr.name, type: pr.type, p: clone(pr.p || {}), nodes: clone(pr.nodes), beats: clone(pr.beats || []), story: pr.story || '', captions: clone(pr.captions || []), from: pr.id };
+    c.origin = clone({ type: c.type, p: c.p, nodes: c.nodes, beats: c.beats, story: c.story, captions: c.captions });
     return c;
   };
   const first = fromPreset(CA.PRESETS[0]);
@@ -108,7 +108,7 @@
         more.onclick = () => menu(more, [
           { label: 'Rename', id: 'mRename', run: () => { renaming = true; drawTabs(); } },
           { label: 'Duplicate', id: 'mDuplicate', run: duplicate },
-          { label: 'Reset to how it started', id: 'mReset', run: () => update((x) => { x.type = x.origin.type; x.p = clone(x.origin.p); x.nodes = clone(x.origin.nodes); return x; }, 'all') },
+          { label: 'Reset to how it started', id: 'mReset', run: () => update((x) => { x.type = x.origin.type; x.p = clone(x.origin.p); x.nodes = clone(x.origin.nodes); x.beats = clone(x.origin.beats || []); x.story = x.origin.story || ''; x.captions = clone(x.origin.captions || []); return x; }, 'all') },
           '-',
           { label: 'Delete this concept', id: 'mDelete', danger: true, confirm: 'Click again to delete it', run: remove },
         ]);
@@ -191,7 +191,7 @@
   }
   $('#savePreset').onclick = () => {
     const c = active();
-    const pr = { id: 'u' + uid(), name: c.name, type: c.type, p: clone(c.p), nodes: clone(c.nodes) };
+    const pr = { id: 'u' + uid(), name: c.name, type: c.type, p: clone(c.p), nodes: clone(c.nodes), beats: clone(c.beats || []), story: c.story || '', captions: clone(c.captions || []) };
     st.set({ presets: [...S().presets, pr] });
     drawPresets();
     const b = $('#savePreset'); const t = b.lastChild.textContent; b.lastChild.textContent = 'Saved as a preset'; setTimeout(() => (b.lastChild.textContent = t), 1400);
@@ -207,7 +207,7 @@
       c.nodes.length = n;
       return c;
     });
-    refreshPanes();
+    refreshPanes(); drawStory();
   }
 
   // ---------- right: the controls, drawn from the schema ----------
@@ -433,7 +433,7 @@
         if (a === 'del' && ns.length > 1) { ns.splice(i, 1); S().sel[x.id] = Math.min(i, ns.length - 1); }
         return x;
       });
-      drawNodePane(); markSel(); refreshPanes();
+      drawNodePane(); markSel(); refreshPanes(); drawStory();
     };
     pane.appendChild(acts);
   }
@@ -449,7 +449,7 @@
     box.textContent = '';
     const c = active();
     const list = [{ title: S().compare ? 'Now' : '', c }];
-    if (S().compare && c.origin) list.unshift({ title: 'As it started', c: { ...c, type: c.origin.type, p: c.origin.p, nodes: c.origin.nodes } });
+    if (S().compare && c.origin) list.unshift({ title: 'As it started', c: { ...c, type: c.origin.type, p: c.origin.p, nodes: c.origin.nodes, beats: c.origin.beats || [], story: c.origin.story || '', captions: c.origin.captions || [] } });
     const fw = WIDTHS[S().w];
     for (const it of list) {
       const wrap = document.createElement('div'); wrap.className = 'fwrap';
@@ -647,13 +647,19 @@
     for (const f of changed) out.push(`    ${f.label}: ${p[f.k]}${f.unit ? ' ' + f.unit : ''} (default ${base[f.k]}${f.unit ? ' ' + f.unit : ''})`);
     for (const k of ['nodeEaseCustom', 'lineEaseCustom']) if (p[k.replace('Custom', '')] === 'custom') out.push(`    ${k === 'nodeEaseCustom' ? 'Node' : 'Line'} curve: cubic-bezier(${p[k].join(', ')})`);
     out.push('  Nodes:');
+    (c.beats || []).forEach((b, i) => {
+      const D = CA.DEVICES[b.dev]; if (!D) return;
+      const vals = D.fields.map((f) => `${f.label.toLowerCase()} ${b[f.k]}${f.unit ? ' ' + f.unit : ''}`).join(', ');
+      out.push(`  Beat ${i + 1}: ${D.name}` + (D.target ? ` on ${b.node < 0 ? 'the whole picture' : (c.nodes[b.node] || {}).label || 'node ' + (b.node + 1)}` : '') + (b.sentence && !D.global ? ` ("${b.sentence}")` : '') + (b.with ? ', with the beat before' : '') + `: ${vals}`);
+    });
+    if (c.story) out.push(`  Story: ${c.story}`);
     c.nodes.forEach((n, i) => out.push(`    ${i + 1}. ${n.label || 'Untitled'}${n.sub ? ' / ' + n.sub : ''}` + (c.type === 'flow' ? `, step ${(n.step || 0) + 1}` : '') + `, icon ${n.icon || 'none'}, ${n.bars || 0} lines` + ((n.look || (n.dark ? 'dark' : 'plain')) !== 'plain' ? ', ' + (n.look === 'ghost' ? 'pending' : 'emphasis') : '') + (n.badge && n.badge !== 'none' ? `, badge ${n.badge}` : '') + (n.h ? `, height ${n.h} px` : '') + (n.space ? `, extra space ${n.space} px` : '')));
     return out.join('\n');
   }
   $('#sendBtn').onclick = () => {
     const s = S();
     const text = ['Concept animator, sent back', '', `Open tab: ${active().name}`, '', ...s.concepts.map(describe).join('\n\n').split('\n'), '', 'Exact values (JSON):',
-      JSON.stringify({ concepts: s.concepts.map(({ id, name, type, p, nodes }) => ({ id, name, type, p, nodes })), presets: s.presets }, null, 1)].join('\n');
+      JSON.stringify({ concepts: s.concepts.map(({ id, name, type, p, nodes, beats, story, captions }) => ({ id, name, type, p, nodes, beats, story, captions })), presets: s.presets }, null, 1)].join('\n');
     Tool.send('Send back to the chat', text);
   };
 
@@ -661,8 +667,9 @@
   function render(how) {
     const keep = (S().t || {})[active().id];
     if (how === 'all' || how === 'chrome') drawTabs();
-    if (how === 'all') { drawNodes(); drawPresets(); drawPanes(); }
+    if (how === 'all') { drawNodes(); drawPresets(); drawPanes(); drawStory(); }
     if (how === 'layout' || how === 'text') { drawNodes(); if (how === 'layout') drawCountField(); }
+    if (how === 'beats') drawStory();
     $$('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === S().w)));
     $('#compare').checked = S().compare;
     setNote();
@@ -678,9 +685,90 @@
     if (selIndex() >= 0 && !$('#paneNode').contains(document.activeElement)) drawNodePane();
   }
 
+  // ---------- story: the picture told as beats ----------
+  const setBeat = (j, patch) => update((c) => { c.beats = (c.beats || []).slice(); c.beats[j] = { ...c.beats[j], ...patch }; return c; }, 'motion');
+  function drawStory() {
+    const pane = $('#paneStory'); const keep = pane.scrollTop; pane.textContent = '';
+    const c = active(), beats = c.beats || [];
+    const intro = document.createElement('p'); intro.className = 'hint';
+    intro.textContent = 'A concept is a short visual story. Its nodes arrive step by step, then each beat plays in order with one sentence in the step bar.';
+    pane.appendChild(intro);
+    const top = document.createElement('div'); top.className = 'ctls'; top.style.paddingTop = '12px';
+    top.appendChild(textCtl({ k: 'story', label: 'The whole story in one paragraph (read out by screen readers)', ph: 'What the picture shows, start to end' }, c.story || '', (v) => update((x) => { x.story = v; return x; }, 'text'), true));
+    pane.appendChild(top);
+    // arrival captions, one per step
+    const main = players[players.length - 1];
+    const arrivals = main ? main.steps.filter((s) => !s.beat) : [];
+    const cap = document.createElement('details'); cap.className = 'group'; cap.open = !!open().captions; cap.dataset.g = 'captions';
+    cap.innerHTML = `<summary><span>Step bar sentences for the arrivals</span>${chev}</summary><div class="ctls"></div>`;
+    cap.addEventListener('toggle', () => st.set({ openGroups: { ...open(), captions: cap.open } }));
+    arrivals.forEach((s, i) => {
+      const row = textCtl({ k: 'cap-' + i, label: `Step ${i + 1}`, ph: s.name || 'untitled' }, (c.captions || [])[i] || '', (v) => update((x) => { x.captions = (x.captions || []).slice(); x.captions[i] = v; return x; }, 'motion'));
+      cap.lastChild.appendChild(row);
+    });
+    pane.appendChild(cap);
+    // beats
+    beats.forEach((b, j) => {
+      const D = CA.DEVICES[b.dev]; if (!D) return;
+      const d = document.createElement('details'); d.className = 'group'; d.open = true; d.dataset.beat = j;
+      d.innerHTML = `<summary><span></span>${chev}</summary><div class="ctls"></div>`;
+      d.querySelector('summary span').textContent = `Beat ${j + 1}: ${D.name}`;
+      const box = d.lastChild;
+      const blurb = document.createElement('p'); blurb.className = 'hint'; blurb.textContent = D.blurb; box.appendChild(blurb);
+      if (!D.global) box.appendChild(textCtl({ k: `beat-${j}-sentence`, label: 'Step bar sentence', ph: 'One present tense sentence' }, b.sentence, (v) => setBeat(j, { sentence: v })));
+      if (D.target) {
+        const opts = c.nodes.map((n, i) => [String(i), n.label || 'Node ' + (i + 1)]);
+        if (D.target === 'nodeOrAll') opts.unshift(['-1', 'The whole picture']);
+        box.appendChild(selectCtl({ k: `beat-${j}-node`, label: b.dev === 'dot' || b.dev === 'drift' ? 'Along the line into' : 'On' }, String(b.node), (v) => setBeat(j, { node: +v }), opts));
+      }
+      for (const f of D.fields) {
+        const fk = { ...f, k: `beat-${j}-${f.k}` };
+        box.appendChild(f.t === 'text' ? textCtl(fk, b[f.k], (v) => setBeat(j, { [f.k]: v })) : numCtl(fk, b[f.k], (v) => setBeat(j, { [f.k]: v })));
+      }
+      if (!D.global && j > 0) box.appendChild(switchCtl({ k: `beat-${j}-with`, label: 'Plays together with the beat before' }, !!b.with, (v) => setBeat(j, { with: v })));
+      const acts = document.createElement('div'); acts.className = 'btnrow';
+      // global beats change the whole play and have no place in the order, so only timed beats move
+      acts.innerHTML = (D.global ? '' : '<button class="ghost" type="button" data-b="up">Move earlier</button><button class="ghost" type="button" data-b="down">Move later</button>') + '<button class="ghost" type="button" data-b="del">Delete beat</button>';
+      acts.onclick = (e) => {
+        const a = e.target.closest('[data-b]')?.dataset.b; if (!a) return;
+        update((x) => {
+          const bs = (x.beats || []).slice();
+          const timed = (i) => bs[i] && !CA.DEVICES[bs[i].dev].global;
+          let k = j;
+          if (a === 'up') { k = j - 1; while (k >= 0 && !timed(k)) k--; }
+          if (a === 'down') { k = j + 1; while (k < bs.length && !timed(k)) k++; }
+          if (a !== 'del' && timed(k)) [bs[k], bs[j]] = [bs[j], bs[k]];
+          if (a === 'del') bs.splice(j, 1);
+          x.beats = bs; return x;
+        }, 'motion');
+        drawStory();
+      };
+      box.appendChild(acts);
+      pane.appendChild(d);
+    });
+    // add a beat
+    const add = document.createElement('div'); add.className = 'ctls'; add.style.paddingTop = '12px';
+    const have = new Set(beats.map((b) => b.dev));
+    const choices = Object.entries(CA.DEVICES).filter(([k, D]) => !(D.global && have.has(k)));
+    const row = selectCtl({ k: 'addBeatDev', label: 'Add a beat' }, S().nextDev && choices.some(([k]) => k === S().nextDev) ? S().nextDev : choices[0][0], (v) => { st.set({ nextDev: v }); blurb.textContent = CA.DEVICES[v].blurb; }, choices.map(([k, D]) => [k, D.name]));
+    row.removeAttribute('data-k'); row.id = 'addBeatRow';
+    add.appendChild(row);
+    const blurb = document.createElement('p'); blurb.className = 'hint'; blurb.textContent = CA.DEVICES[$('select', row).value].blurb; add.appendChild(blurb);
+    const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'ghost'; btn.id = 'addBeat'; btn.textContent = 'Add this beat';
+    btn.onclick = () => {
+      const dev = $('select', row).value;
+      const sel = Math.max(0, selIndex());
+      update((x) => { x.beats = [...(x.beats || []), CA.newBeat(dev, CA.DEVICES[dev].target === 'nodeOrAll' ? -1 : sel)]; return x; }, 'motion');
+      drawStory();
+    };
+    add.appendChild(btn);
+    pane.appendChild(add);
+    pane.scrollTop = keep;
+  }
+
   Tool.shell(st); Tool.tabs(st);
   render('all');
   // play once on open, so the first look is the motion itself
   (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { render('view'); if (!S().reduced) play(0); });
-  window.__CA = { st, players: () => players, play, seekAll, exportText, describe, active, render };
+  window.__CA = { st, players: () => players, play, seekAll, exportText, describe, active, render, drawStory };
 })();

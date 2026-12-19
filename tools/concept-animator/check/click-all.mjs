@@ -112,6 +112,33 @@ for (const width of [1440, 390]) {
       for (const k of await keys(page, pane)) if (!seen.has(k)) { await reset(page); await openGroups(page, pane); await useControl(page, pane, k, seen, width); }
       if (seen.size < 5) problems.push(`${width}px ${type}: only ${seen.size} controls found on ${pane}`);
     }
+    // story pane: add one beat of every device, then use every control each beat shows
+    await page.click('#tabStory');
+    for (;;) {
+      const opts = await page.$$eval('#addBeatRow select option', (o) => o.map((x) => x.value));
+      const have = await page.evaluate(() => (window.__CA.active().beats || []).map((b) => b.dev));
+      const next = opts.find((v) => !have.includes(v));
+      if (!next) break;
+      const before = await sig(page);
+      await page.selectOption('#addBeatRow select', next); await page.click('#addBeat'); await page.waitForTimeout(40);
+      used++;
+      if (before === (await sig(page))) problems.push(`${width}px ${type}: adding a ${next} beat changed nothing`);
+    }
+    {
+      where = `${type} story`;
+      const s3 = new Set();
+      for (const k of await keys(page, '#paneStory')) if (!s3.has(k)) await useControl(page, '#paneStory', k, s3, width);
+      const devs = await page.evaluate(() => (window.__CA.active().beats || []).map((b) => b.dev));
+      if (new Set(devs).size !== 10) problems.push(`${width}px ${type}: ${new Set(devs).size} of the ten devices could be added`);
+      for (const a of ['up', 'down', 'del']) {
+        const before = await sig(page);
+        // the second timed beat can move both ways
+        const j = await page.evaluate(() => { const bs = window.__CA.active().beats; const t = bs.map((b, i) => [b, i]).filter(([b]) => !['faint', 'rest', 'pace'].includes(b.dev)); return t[1][1]; });
+        await page.click(`#paneStory details[data-beat="${j}"] [data-b=${a}]`); await page.waitForTimeout(40);
+        if (before === (await sig(page))) problems.push(`${width}px ${type}: beat button "${a}" changed nothing`);
+        used++;
+      }
+    }
     // node pane: pick each kind of node from the list and use every field it shows
     await page.click('#tabNode');
     const count = await page.$$eval('#nodeList .row', (r) => r.length);

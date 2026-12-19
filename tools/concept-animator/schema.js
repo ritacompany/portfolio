@@ -316,13 +316,14 @@
     const pos = dir === 'v' ? 'below' : p.labelPos;
     const placed = [];
     // sizes first
-    cols.forEach((col) => col.forEach(([n, i]) => { out[i] = { ...base(n, p), step: n.step || 0 }; }));
+    cols.forEach((col) => col.forEach(([n, i]) => { out[i] = { ...base(n, p), step: n.step || 0, idx: i }; }));
     const lab = (o) => { const lb = labelBox(o, p); return !o.inside && (o.label || o.sub) ? lb.h + p.labelGap : 0; };
     if (dir === 'h') {
       // centres along the cross axis, then line the columns up on one centre line
       const ext = cols.map((col) => {
         let c0 = 0; const cs = [];
-        col.forEach(([, i], k) => { const o = out[i]; if (k) { const pr = out[col[k - 1][1]]; c0 += pr.h / 2 + p.rowGap + o.space + o.h / 2; } cs.push(c0); });
+        // a label hanging under a branch always keeps clear of the next branch
+        col.forEach(([, i], k) => { const o = out[i]; if (k) { const pr = out[col[k - 1][1]]; c0 += pr.h / 2 + Math.max(p.rowGap, pos === 'below' && pr.lpos !== 'inside' ? lab(pr) + 8 : 0) + o.space + o.h / 2; } cs.push(c0); });
         return cs;
       });
       const top = Math.max(...cols.map((col, ci) => { const cs = ext[ci], f = out[col[0][1]]; return p.align === 'center' ? cs[cs.length - 1] / 2 + f.h / 2 : f.h / 2; }));
@@ -365,10 +366,10 @@
       const b0 = H ? Math.min(...dst.map((o) => enterPt(o)[0])) : Math.min(...dst.map((o) => enterPt(o)[1]));
       const bus = a0 + (b0 - a0) * (p.busAt / 100);
       const ax = H ? 1 : 0;
-      const add = (a, b, extra) => { const L = link(a, b, p, H ? 'h' : 'v', bus); links.push({ ...L, step, ...extra }); return links.length - 1; };
-      if (src.length === 1 && dst.length === 1) add(exitPt(src[0]), enterPt(dst[0]));
+      const add = (a, b, extra, into) => { const L = link(a, b, p, H ? 'h' : 'v', bus); links.push({ ...L, step, to: into ? into.idx : -1, ...extra }); return links.length - 1; };
+      if (src.length === 1 && dst.length === 1) add(exitPt(src[0]), enterPt(dst[0]), {}, dst[0]);
       else if (dst.length === 1 || src.length === 1 || p.lineStyle !== 'elbow') {
-        if (p.lineStyle !== 'elbow') { src.forEach((s) => dst.forEach((t) => add(exitPt(s), enterPt(t)))); continue; }
+        if (p.lineStyle !== 'elbow') { src.forEach((s) => dst.forEach((t) => add(exitPt(s), enterPt(t), {}, t))); continue; }
         if (dst.length === 1) {
           // branches run into the split point, then one shared line carries on once they are mostly there
           const t = enterPt(dst[0]);
@@ -378,23 +379,23 @@
             const a = exitPt(s), mid = a.slice(); mid[1 - ax] = bus;
             const end = mid.slice(); end[ax] = t[ax];
             const pts = [a, mid, end];
-            branches.push(links.push({ d: poly(pts, p.corner), len: plen(pts), step, head: null }) - 1);
+            branches.push(links.push({ d: poly(pts, p.corner), len: plen(pts), step, head: null, to: dst[0].idx }) - 1);
           });
           const from = aligned ? exitPt(aligned) : (() => { const q = t.slice(); q[1 - ax] = bus; return q; })();
           const longest = branches.reduce((m, i) => (links[i].len > links[m].len ? i : m), branches[0]);
-          add(from, t, branches.length ? { after: [longest, p.mergeWait / 100] } : {});
+          add(from, t, branches.length ? { after: [longest, p.mergeWait / 100] } : {}, dst[0]);
         } else {
           // one source fans out: the first line runs the whole way, the others leave from the split point as it passes
           const s = exitPt(src[0]);
-          const first = add(s, enterPt(dst[0]));
+          const first = add(s, enterPt(dst[0]), {}, dst[0]);
           const toBus = Math.abs(bus - s[1 - ax]) / (links[first].len || 1);
-          dst.slice(1).forEach((t) => { const q = s.slice(); q[1 - ax] = bus; add(q, enterPt(t), { after: [first, toBus] }); });
+          dst.slice(1).forEach((t) => { const q = s.slice(); q[1 - ax] = bus; add(q, enterPt(t), { after: [first, toBus] }, t); });
         }
       } else {
         // many to many: into the split point, then out to each
-        const ins = src.map((s) => { const a = exitPt(s), m = a.slice(); m[1 - ax] = bus; const pts = [a, m]; return links.push({ d: poly(pts), len: plen(pts), step, head: null }) - 1; });
+        const ins = src.map((s) => { const a = exitPt(s), m = a.slice(); m[1 - ax] = bus; const pts = [a, m]; return links.push({ d: poly(pts), len: plen(pts), step, head: null, to: -1 }) - 1; });
         const mid = (() => { const ys = src.map((s) => exitPt(s)[ax]); const q = [0, 0]; q[1 - ax] = bus; q[ax] = (Math.min(...ys) + Math.max(...ys)) / 2; return q; })();
-        dst.forEach((t) => add(mid, enterPt(t), { after: [ins[0], 0.9] }));
+        dst.forEach((t) => add(mid, enterPt(t), { after: [ins[0], 0.9] }, t));
       }
     }
     return fit({ nodes: out, links }, p);
@@ -402,7 +403,7 @@
 
   // ---------- cycle and hub: nodes on a ring ----------
   function ring(c, p, hub) {
-    const nodes = c.nodes.map((n) => base(n, p));
+    const nodes = c.nodes.map((n, i) => ({ ...base(n, p), idx: i }));
     const R = p.radius, sgn = p.clockwise ? 1 : -1;
     const ringNodes = hub ? nodes.slice(1) : nodes;
     const N = ringNodes.length || 1;
@@ -434,7 +435,7 @@
         d = `M${a2[0].toFixed(2)} ${a2[1].toFixed(2)}Q${q[0].toFixed(2)} ${q[1].toFixed(2)} ${b2[0].toFixed(2)} ${b2[1].toFixed(2)}`;
         len = cubicLen(a2, [(a2[0] + 2 * q[0]) / 3, (a2[1] + 2 * q[1]) / 3], [(b2[0] + 2 * q[0]) / 3, (b2[1] + 2 * q[1]) / 3], b2); pre = q;
       } else { d = poly([a2, b2]); len = l; }
-      links.push({ d, len, step, name, head: endMark(b2, pre, p) });
+      links.push({ d, len, step, name, to: B.idx, head: endMark(b2, pre, p) });
     };
     if (hub) ringNodes.forEach((o) => join(nodes[0], o, o.step));
     else {
@@ -451,6 +452,35 @@
     hub: { name: 'Hub', blurb: 'One centre with spokes out to its parts', nodeFields: [], layout: (c, p) => ring(c, p, true),
       defaults: { radius: 190, nodeW: 112, padX: 40, padTop: 32, padBottom: 28, labelPos: 'outside', labelAlign: 'center', labelW: 132, stepMin: 700 } },
   };
+
+  // ---------- story beats: the ten storytelling devices from the motion study, each with its own controls ----------
+  // A concept is a short visual story. Its nodes arrive step by step; beats then play in order after them, each
+  // with a one sentence caption for the step bar. Global beats (start faint, rest then retell, pace to be read)
+  // change how the whole picture plays and take no time of their own. Defaults are the measured values, played.
+  const DEVICES = {
+    faint: { name: 'Start faint', blurb: 'The whole picture waits faint, so the reader sees the shape first', global: true,
+      fields: [{ k: 'opacity', label: 'Waiting strength', min: 0, max: 80, step: 1, unit: '%', def: 25 }, { k: 'rise', label: 'Rise as it lights', min: 0, max: 20, step: 1, unit: 'px', def: 0 }] },
+    wrong: { name: 'Wrong then right', blurb: 'A part shows dashed and flagged, then the right one takes its place', target: 'node', sentence: 'The wrong part is replaced',
+      fields: [{ k: 'flag', label: 'Flag text', t: 'text', def: 'Not in the system' }, { k: 'flagDur', label: 'Flag drops in', min: 100, max: 2000, step: 10, unit: 'ms', def: 560 }, { k: 'swapAt', label: 'Swap after', min: 200, max: 6000, step: 50, unit: 'ms', def: 1900 }, { k: 'swapDur', label: 'Swap takes', min: 100, max: 3000, step: 10, unit: 'ms', def: 840 }] },
+    sweep: { name: 'A sweep that reads', blurb: 'A line reads the picture top to bottom, the way a check reads a screen', target: 'nodeOrAll', sentence: 'A scan reads the picture',
+      fields: [{ k: 'dur', label: 'Sweep time', min: 500, max: 8000, step: 50, unit: 'ms', def: 3990 }, { k: 'band', label: 'Band strength', min: 0, max: 30, step: 1, unit: '%', def: 5 }, { k: 'bandH', label: 'Band height', min: 0, max: 60, step: 1, unit: 'px', def: 12 }] },
+    dot: { name: 'A dot that carries work', blurb: 'A dot runs the line into a part, carrying something there', target: 'node', sentence: 'Work moves to the next part',
+      fields: [{ k: 'dur', label: 'Travel time', min: 200, max: 4000, step: 10, unit: 'ms', def: 1710 }, { k: 'r', label: 'Dot radius', min: 1, max: 8, step: 0.5, unit: 'px', def: 3 }, { k: 'edge', label: 'Fade at the ends', min: 0, max: 50, step: 1, unit: '%', def: 20 }] },
+    person: { name: 'The person arrives', blurb: 'A person badge pops onto the part where a human decides', target: 'node', sentence: 'A person decides',
+      fields: [{ k: 'dur', label: 'Pop time', min: 100, max: 2000, step: 10, unit: 'ms', def: 700 }, { k: 'from', label: 'Starts at size', min: 0, max: 100, step: 1, unit: '%', def: 60 }] },
+    heavy: { name: 'One heavy shape', blurb: 'The one result that matters fills with ink; everything else stays outline', target: 'node', sentence: 'The result that matters lands',
+      fields: [{ k: 'dur', label: 'Fill time', min: 100, max: 3000, step: 10, unit: 'ms', def: 840 }] },
+    pulse: { name: 'Pulse to tie', blurb: 'A part already there dims and returns, to say it changed or ties to what just happened', target: 'node', sentence: 'The earlier part takes the change',
+      fields: [{ k: 'dur', label: 'Pulse time', min: 200, max: 4000, step: 10, unit: 'ms', def: 1520 }, { k: 'low', label: 'Dims to', min: 0, max: 95, step: 1, unit: '%', def: 45 }] },
+    drift: { name: 'Quiet running process', blurb: 'Small dots keep running a line in the background', target: 'node', sentence: 'The process keeps running',
+      fields: [{ k: 'count', label: 'Dots', min: 1, max: 8, step: 1, def: 4 }, { k: 'period', label: 'One run takes', min: 500, max: 8000, step: 100, unit: 'ms', def: 3000 }, { k: 'r', label: 'Dot radius', min: 1, max: 6, step: 0.5, unit: 'px', def: 2.5 }] },
+    rest: { name: 'Rest then retell', blurb: 'The finished picture holds, fades and the story starts again', global: true,
+      fields: [{ k: 'hold', label: 'Hold the end', min: 0, max: 10000, step: 100, unit: 'ms', def: 2500 }, { k: 'fade', label: 'Fade out and in', min: 0, max: 3000, step: 50, unit: 'ms', def: 600 }] },
+    pace: { name: 'Pace to be read', blurb: 'About one beat every two seconds, each named in the step bar', global: true,
+      fields: [{ k: 'stepMin', label: 'Shortest beat', min: 0, max: 5000, step: 50, unit: 'ms', def: 1900 }, { k: 'pace', label: 'Pace of everything', min: 25, max: 400, step: 5, unit: '%', def: 100 }] },
+  };
+  const beatDefaults = (dev) => Object.fromEntries((DEVICES[dev] || { fields: [] }).fields.map((f) => [f.k, f.def]));
+  const newBeat = (dev, node = 0) => ({ dev, node, sentence: DEVICES[dev].sentence || '', with: false, ...beatDefaults(dev) });
 
   // ---------- presets: the first one is measured from the reference diagram, with neutral labels ----------
   const PRESETS = [
@@ -484,6 +514,56 @@
         { label: 'Checks', icon: 'checks', bars: 2 }, { label: 'Patterns', icon: 'layout', bars: 2 },
       ],
     },
+    {
+      id: 'reads', name: 'A check reads a surface', builtIn: true, type: 'flow', note: 'Style of the reference check diagram',
+      p: { nodeW: 132, gap: 72, rowGap: 18, padX: 48, slot: true },
+      story: 'A scan reads a surface, one part is flagged and replaced, the rules tick off and the result lands.',
+      captions: ['The surface is there', 'The rules wait', 'The result waits'],
+      nodes: [
+        { label: 'Surface', icon: 'layout', bars: 5, h: 150, step: 0 },
+        { label: 'Part', icon: 'grid', bars: 1, step: 0 },
+        { label: 'Rule one', icon: 'check', bars: 0, step: 1, lpos: 'inside' },
+        { label: 'Rule two', icon: 'check', bars: 0, step: 1, lpos: 'inside' },
+        { label: 'Rule three', icon: 'check', bars: 0, step: 1, lpos: 'inside' },
+        { label: 'Result', icon: 'checks', bars: 2, step: 2 },
+      ],
+      beats: [
+        { ...newBeat('faint'), opacity: 25 }, newBeat('pace'), { ...newBeat('sweep', -1), sentence: 'A scan reads the surface' },
+        { ...newBeat('wrong', 1), sentence: 'One part is flagged and swapped' }, { ...newBeat('pulse', 2), sentence: 'The rules tick off' },
+        { ...newBeat('heavy', 5), sentence: 'The result lands' }, newBeat('rest'),
+      ],
+    },
+    {
+      id: 'carries', name: 'Work moves and comes back', builtIn: true, type: 'cycle', note: 'Style of the reference flow diagram',
+      p: { radius: 150, slot: true },
+      story: 'The source lights up, work moves to a second stage and on to a list, a person decides and the decision goes back to the source.',
+      nodes: [
+        { label: 'Source', icon: 'layers', bars: 3 }, { label: 'Stage', icon: 'checks', bars: 2 }, { label: 'List', icon: 'list', bars: 2 },
+      ],
+      beats: [
+        newBeat('faint'), newBeat('pace'), { ...newBeat('dot', 1), sentence: 'Work moves to the stage' }, { ...newBeat('dot', 2), sentence: 'New items reach the list' },
+        { ...newBeat('person', 2), sentence: 'The owner decides' }, { ...newBeat('pulse', 0), sentence: 'The decision goes back to the source' }, newBeat('rest'),
+      ],
+    },
+    {
+      id: 'splits', name: 'One decision, four outcomes', builtIn: true, type: 'flow', note: 'Style of the reference branch diagram',
+      p: { rowGap: 20, gap: 64, slot: true },
+      story: 'Work is checked and reaches a decision, a person sorts it into four outcomes, one waits, and the outcomes join back.',
+      nodes: [
+        { label: 'Check', icon: 'checks', bars: 2, step: 0 },
+        { label: 'Decide', icon: 'filter', bars: 2, step: 1 },
+        { label: 'Outcome one', icon: 'none', bars: 0, step: 2, lpos: 'inside' },
+        { label: 'Outcome two', icon: 'none', bars: 0, step: 2, lpos: 'inside' },
+        { label: 'Outcome three', icon: 'none', bars: 0, step: 2, lpos: 'inside' },
+        { label: 'Waits', icon: 'none', bars: 0, step: 2, look: 'ghost', lpos: 'inside' },
+        { label: 'Joins back', icon: 'layers', bars: 2, step: 3 },
+      ],
+      beats: [
+        newBeat('faint'), newBeat('pace'), { ...newBeat('dot', 1), sentence: 'Work crosses to the decision' },
+        { ...newBeat('person', 1), sentence: 'A person sorts it' }, { ...newBeat('pulse', 4), sentence: 'One outcome ties to the one that waits' },
+        { ...newBeat('drift', 6), sentence: 'Joined work keeps flowing' }, newBeat('rest'),
+      ],
+    },
   ];
 
   // a value set for a concept: field defaults, then the type's own, then the concept's
@@ -503,8 +583,14 @@
       const q = { ...p, direction: 'v', nodeW: w, labelW: w, rowGap: rg, gap: p.narrowGap, padX: pad, padTop: pad, padBottom: pad, align: 'center' };
       narrow = { ...flow(c, q), uid: uid + 'n' };
     }
-    return {
-      scenes: { wide, narrow }, narrowMode: c.type === 'flow' ? p.narrowMode : 'scale', narrowAt: p.narrowAt,
+    // beat times are already the played values, so the pace beat defaults to 100 and leans on its shortest beat
+    // beats: globals change the whole play; the rest are timed and drawn by the player
+    const beats = (c.beats || []).filter((b) => DEVICES[b.dev]).map((b) => ({ ...beatDefaults(b.dev), ...b }));
+    const g0 = (dev) => beats.find((b) => b.dev === dev);
+    const story = { beats: beats.filter((b) => !DEVICES[b.dev].global && (DEVICES[b.dev].target !== 'node' || (b.node >= 0 && b.node < c.nodes.length))), captions: c.captions || [], text: c.story || '' };
+    for (const sc of [wide, narrow]) if (sc) story.beats.forEach((b) => { if (b.dev === 'person' && sc.nodes[b.node] && sc.nodes[b.node].badge === 'none') { sc.nodes[b.node].badge = 'person'; } });
+    const out = {
+      scenes: { wide, narrow }, story, narrowMode: c.type === 'flow' ? p.narrowMode : 'scale', narrowAt: p.narrowAt,
       font: p.font === 'inherit' ? 'inherit' : `"${p.font}", system-ui, sans-serif`,
       tokens: Object.fromEntries(FIELDS.filter((f) => f.t === 'color').map((f) => [f.k, p[f.k]])),
       shape: {
@@ -522,7 +608,12 @@
         order: p.order, trigger: p.trigger, threshold: p.threshold / 100, loop: p.loop, hold: p.hold, fade: p.fade, showSteps: p.showSteps, badgePop: p.badgePop,
       },
     };
+    const m = out.motion;
+    if (g0('faint')) { m.fromOpacity = g0('faint').opacity / 100; m.rise = g0('faint').rise; }
+    if (g0('rest')) { m.loop = true; m.hold = g0('rest').hold; m.fade = g0('rest').fade; }
+    if (g0('pace')) { m.pace = g0('pace').pace / 100; m.stepMin = g0('pace').stepMin; }
+    return out;
   }
 
-  g.CA = { GROUPS, FIELDS, DEF, TYPES, PRESETS, ICON_OPTS, BADGE_OPTS, BAR_PATTERN, params, toData, nodeHeight, branched };
+  g.CA = { GROUPS, FIELDS, DEF, TYPES, PRESETS, ICON_OPTS, BADGE_OPTS, BAR_PATTERN, params, toData, nodeHeight, branched, DEVICES, newBeat, beatDefaults };
 })(typeof window !== 'undefined' ? window : globalThis);

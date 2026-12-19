@@ -184,6 +184,60 @@ if (part === 'export') {
   await ctx.close();
 }
 
+if (part === 'story') {
+  // every device plays as a beat: it lengthens the timeline, names its step and ends in the same state in the export
+  const { ctx, page, errors } = await openTool(browser, file);
+  await page.click('#play');
+  await page.click('#tabStory');
+  const devs = await page.$$eval('#addBeatRow select option', (o) => o.map((x) => x.value));
+  ok(devs.length === 10, `the add menu offers ${devs.length} devices, not ten`);
+  for (const dev of devs) {
+    const before = await main(page);
+    await page.click('#nodeList .row:nth-child(4)');
+    await page.click('#tabStory');
+    await page.selectOption('#addBeatRow select', dev); await page.click('#addBeat'); await page.waitForTimeout(60);
+    const after = await main(page);
+    const global = ['faint', 'rest', 'pace'].includes(dev);
+    if (!global) ok(after.steps === before.steps + 1, `a ${dev} beat did not add a step to the bar (${before.steps} to ${after.steps})`);
+    if (!global) ok(after.total > before.total, `a ${dev} beat did not lengthen the timeline`);
+  }
+  // each timed beat is visible mid play: sweep, dot, chip, badge, fill
+  const tot = (await main(page)).total;
+  const seen = { sweep: false, dot: false, chip: false };
+  for (let t = 0; t < tot; t += 120) {
+    await page.evaluate((t) => window.__CA.seekAll(t), t);
+    const v = await page.evaluate(() => ({
+      sweep: [...document.querySelectorAll('#frames .ca__sweep')].some((e) => +getComputedStyle(e).opacity > 0.5),
+      dot: [...document.querySelectorAll('#frames .ca__dot')].some((e) => +e.getAttribute('opacity') > 0.5),
+      chip: [...document.querySelectorAll('#frames .ca__chip')].some((e) => +e.style.opacity > 0.5),
+    }));
+    for (const k in seen) seen[k] = seen[k] || v[k];
+  }
+  for (const k in seen) ok(seen[k], `the ${k} never showed during the play`);
+  await page.evaluate((t) => window.__CA.seekAll(t), tot);
+  const end = await drawn(page);
+  const heavy = await page.$$eval('#frames .ca__heavy', (h) => h.map((e) => +e.style.opacity));
+  ok(heavy.length && heavy.every((x) => x === 1), 'the heavy shape is not filled at the end');
+  // the export ends the same way
+  const html = await page.evaluate(() => window.__CA.exportText('page'));
+  const dir = resolve(tmpdir(), 'concept-animator-export'); mkdirSync(dir, { recursive: true });
+  const f = resolve(dir, 'story.html'); writeFileSync(f, html);
+  const p2 = await ctx.newPage(); const e2 = []; p2.on('pageerror', (e) => e2.push(e.message));
+  await p2.setViewportSize({ width: 1440, height: 900 });
+  await p2.goto(fileUrl(f)); await p2.waitForTimeout(tot + 800);
+  const xend = await drawn(p2, 'figure.ca');
+  ok(JSON.stringify(xend.links) === JSON.stringify(end.links) && xend.nodes.every(([o]) => o === 1), 'the exported story does not end like the editor');
+  ok(await p2.$eval('figure.ca', (f) => (f.getAttribute('aria-label') || '').length >= 0), 'no figure');
+  // presets: the three story styles open and play
+  for (const name of ['A check reads a surface', 'Work moves and comes back', 'One decision, four outcomes']) {
+    await page.click(`#presetList .row:has-text("${name}") button`); await page.waitForTimeout(120);
+    const m = await main(page);
+    ok(m.steps > 3 && m.total > 5000, `the preset ${name} did not open as a story (${m.steps} steps)`);
+  }
+  ok(!errors.length && !e2.length, 'script errors: ' + [...errors, ...e2].slice(0, 3).join(' | '));
+  await ctx.close();
+}
+
 await browser.close();
 fail(problems, 'flows');
 console.log(`flows passed (${part})`);

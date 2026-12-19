@@ -13,7 +13,7 @@ reference page, one concept per tab, with every aspect on a control, autosave, a
 - [x] G2: every control is clicked or moved at 390 and 1440 wide, each one changes the preview or the saved state, and no script error fires
   CHECK: node check/click-all.mjs dist/concept-animator.html
   EXPECT: click-all passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/concept-animator; path=05b7b44afb23/16 entries; EXPECT=matched; output-sha256=27572074b3c6ad1cb3d1aecb779c4b1d201ba28ba667b96cfa2025fe9a935934; output-bytes=43
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/concept-animator; path=05b7b44afb23/16 entries; EXPECT=matched; output-sha256=bde9fe778081323dbc859ae13d4192b1ad9f4643eb7ce323838cb68ec5e9bd57; output-bytes=43
 
 - [x] G3: concepts can be added (each animation type), renamed, duplicated and deleted; node labels edit; presets save and open; values survive a reload
   CHECK: node check/flows.mjs dist/concept-animator.html
@@ -45,5 +45,10 @@ reference page, one concept per tab, with every aspect on a control, autosave, a
   EXPECT: clean-room passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/concept-animator; path=05b7b44afb23/16 entries; EXPECT=matched; output-sha256=375eaa3aeab61215950a6732a64b2960bee8ae5a7810eedeff570ccaad307d56; output-bytes=18
 
+- [x] G10: each of the ten storytelling devices can be added as a beat with its own controls, adds its step to the bar, shows during the play and ends the same in the export; the three story style presets open and play
+  CHECK: node check/flows.mjs dist/concept-animator.html story
+  EXPECT: flows passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/concept-animator; path=05b7b44afb23/16 entries; EXPECT=matched; output-sha256=60d863bcbdda4d19638bc39995e83d1ea8ad8c97122b32c203e323f4fc03ed31; output-bytes=21
+
 - [x] G9: I looked at the screenshots at phone and desktop width and they read as designed, not stacked or cramped
-  EVIDENCE: 19 Dec, checker shots at 390, 768, 1280, 1440 and 1920 plus state shots (cycle, hub, slot on the dark scheme, compare, export and send back dialogs, phone stack). Fixed from the review: preview now fits the visible height, ring labels sit outside the ring, the step bar took the page text colour, the phone timeline bar now stays pinned. Contact sheet of the flow at six moments reads step by step.
+  EVIDENCE: 19 Dec, rechecked after the story beats: checker shots at five widths, the Story tab at 1440 and 390, the three story presets at four moments each (sweep, flag and swap, dot, badge, ink fill, drift all read). Fixed from this pass: labels under short branches collided (branches now keep clear of the label above), number fields clipped four digits, the pace beat doubled the played times, the two top bars covered each other on a phone.

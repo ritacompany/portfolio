@@ -111,11 +111,18 @@
 .ca__text{position:absolute;left:0;top:10px;display:flex;font-size:13px;line-height:20px;white-space:nowrap}
 .ca__n{color:var(--ca-muted);min-width:40px;font-variant-numeric:tabular-nums}
 .ca__name{color:var(--ca-ink)}
+.ca__chip{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%);background:var(--ca-ink);color:var(--ca-card);font-size:calc(var(--ca-ls) * 0.8 * var(--u));line-height:1;letter-spacing:var(--ca-ltr);text-transform:uppercase;font-weight:600;padding:calc(4 * var(--u)) calc(6 * var(--u));border-radius:calc(2 * var(--u));pointer-events:none}
+.ca__heavy{position:absolute;inset:0;background:var(--ca-dark);border-radius:inherit;opacity:0}
+.ca__wrong{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.ca__wrong rect{fill:var(--ca-card);stroke:var(--ca-ghost)}
+.ca__sweep{position:absolute;pointer-events:none;opacity:0}
+.ca__sweep i{position:absolute;left:0;right:0;bottom:0;background:var(--ca-ink)}
+.ca__sweep b{position:absolute;left:0;right:0;bottom:0;height:calc(1 * var(--u));background:var(--ca-ink)}
 .ca .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 `;
 
   // ---------- timeline: when every link draws and every node arrives ----------
-  function plan(scene, m) {
+  function plan(scene, m, story) {
     const pace = m.pace || 1;
     const nodeEase = bezier(curve(m.nodeEase, m.nodeEaseCustom));
     const lineEase = bezier(curve(m.lineEase, m.lineEaseCustom));
@@ -140,14 +147,30 @@
       mine.forEach(([, i], k) => { nodes[i].start = nodeStart + k * m.stagger * pace; });
       const last = mine.length ? nodeStart + (mine.length - 1) * m.stagger * pace + m.nodeDur * pace : t + lead;
       const span = Math.max(m.stepMin * pace, last - t, t + lead - t);
-      const name = mine.map(([n]) => n.label).filter(Boolean).join(', ') || (into.find(([l]) => l.name) || [{}])[0].name || '';
+      const cap = story && story.captions && story.captions[steps.length];
+      const name = cap || mine.map(([n]) => n.label).filter(Boolean).join(', ') || (into.find(([l]) => l.name) || [{}])[0].name || '';
       steps.push({ start: t, dur: span, name, step: s });
       if (!together) t += span; else steps[steps.length - 1].dur = span;
     }
     let total = together ? Math.max(...steps.map((s) => s.start + s.dur), 0) : t;
+    // story beats play after the arrival, in order; a beat set to play with the one before shares its start
+    if (together) t = total;
+    const beats = [];
+    let last = null;
+    for (const b of (story && story.beats) || []) {
+      const d = (b.dev === 'wrong' ? b.swapAt + b.swapDur : b.dev === 'drift' ? b.period : b.dur) * pace;
+      const start = b.with && last ? last.start : t;
+      const span = Math.max(m.stepMin * pace, d);
+      const bt = { ...b, start, dur: (b.dev === 'drift' ? 0 : d), span };
+      beats.push(bt);
+      if (b.with && last) { last.mark.dur = Math.max(last.mark.dur, span); last.mark.name += b.sentence ? ', ' + b.sentence.charAt(0).toLowerCase() + b.sentence.slice(1) : ''; }
+      else { const mark = { start, dur: span, name: b.sentence || '', beat: true }; steps.push(mark); bt.mark = mark; t += span; }
+      last = b.with && last ? last : bt;
+    }
+    total = Math.max(total, t);
     const end = Math.max(total, ...nodes.map((n) => n.start + n.dur), ...links.map((l) => l.start + l.dur + 240 * pace));
     // the bar shows order, never time: ticks sit at each step start, evenly spaced
-    return { nodes, links, steps, total: end, nodeEase, lineEase, headDur: 240 * pace };
+    return { nodes, links, steps, beats, total: end, nodeEase, lineEase, headDur: 240 * pace, pace };
   }
 
   // ---------- render a scene into a host element ----------
@@ -236,7 +259,36 @@
     [...new Set(scene.nodes.map((n) => n.step))].sort((a, b) => a - b).forEach((s) => {
       el('li', '', sr).textContent = scene.nodes.filter((n) => n.step === s).map((n) => n.label + (n.sub ? ': ' + n.sub : '')).join(', ');
     });
-    return { L, N };
+    // the parts story beats move
+    const B = ((data.story && data.story.beats) || []).map((b) => {
+      const o = { b };
+      const n = scene.nodes[b.node], g = N[b.node];
+      if (b.dev === 'wrong' && g) {
+        const bw = Math.max(0.5, st.border || 1);
+        o.ghost = el('span', '', g, `<svg class="ca__wrong" viewBox="0 0 ${n.w} ${n.h}" preserveAspectRatio="none" aria-hidden="true"><rect x="${bw / 2}" y="${bw / 2}" width="${n.w - bw}" height="${n.h - bw}" rx="${st.radius}" stroke-width="${bw}" stroke-dasharray="${st.ghostDash} ${st.ghostDash}"/></svg>`).firstChild;
+        if (b.flag) { o.chip = el('span', 'ca__chip', g); o.chip.textContent = b.flag; o.chip.style.top = `calc(${n.h - 6} * var(--u))`; }
+        o.card = g.querySelector('.ca__card'); o.label = g.querySelector('.ca__label');
+      }
+      if (b.dev === 'heavy' && g) { o.fill = el('span', 'ca__heavy', g.querySelector('.ca__card')); g.querySelector('.ca__card').prepend(o.fill); o.g = g; }
+      if (b.dev === 'person' && g) o.badge = g.badge;
+      if (b.dev === 'pulse' && g) o.g = g;
+      if (b.dev === 'sweep') {
+        const ns = b.node >= 0 && n ? [n] : scene.nodes;
+        const x0 = Math.min(...ns.map((q) => q.x)), x1 = Math.max(...ns.map((q) => q.x + q.w)), y0 = Math.min(...ns.map((q) => q.y)), y1 = Math.max(...ns.map((q) => q.y + q.h));
+        o.box = { x0, x1, y0, y1 };
+        o.el = el('div', 'ca__sweep', inn);
+        o.el.style.cssText = `left:${(x0 / scene.w) * 100}%;width:${((x1 - x0) / scene.w) * 100}%;top:${(y0 / scene.h) * 100}%;height:calc(${b.bandH + 1} * var(--u))`;
+        o.el.innerHTML = `<i style="height:100%;opacity:${(b.band / 100).toFixed(3)}"></i><b></b>`;
+      }
+      if (b.dev === 'dot' || b.dev === 'drift') {
+        o.paths = scene.links.map((l, j) => [l, j]).filter(([l]) => l.to === b.node).map(([, j]) => L[j].draw);
+        const count = b.dev === 'drift' ? b.count : 1;
+        o.dots = o.paths.length ? Array.from({ length: count }, () => svg('circle', { class: 'ca__dot', r: b.r, opacity: 0 }, links)) : [];
+        o.lens = o.paths.map((p) => p.getTotalLength());
+      }
+      return o;
+    });
+    return { L, N, B };
   }
 
   // ---------- the player: mount, seek(t), play, replay; the editor drives seek itself ----------
@@ -263,7 +315,8 @@
       slot.className = 'ca__slot' + (data.shape.slot ? ' is-slot' : '');
       slot.style.cssText = stage.style.cssText.replace(/aspect-ratio:[^;]+;?/, '');
       bar.style.cssText = slot.style.cssText;
-      P = plan(scene, m);
+      P = plan(scene, m, data.story);
+      if (data.story && data.story.text) host.setAttribute('aria-label', data.story.text);
       bar.innerHTML = '';
       bar.hidden = !m.showSteps;
       el('div', 'ca__track', bar); const fill = el('div', 'ca__fill', bar);
@@ -287,7 +340,7 @@
         g.style.opacity = op.toFixed(4);
         g.style.transform = k >= 1 ? '' : `translateY(${y.toFixed(2)}px) scale(${sc.toFixed(4)})`;
         g.style.transformOrigin = m.scaleFrom || 'center';
-        if (g.badge) {
+        if (g.badge && !(data.story && data.story.beats.some((b) => b.dev === 'person' && b.node === i))) {
           const b0 = p.start + (m.badgePop ? 200 * (m.pace || 1) : 0), bd = m.badgePop ? 700 * (m.pace || 1) : p.dur;
           const kb = m.badgePop ? P.nodeEase(Math.max(0, Math.min(1, (t - b0) / bd))) : 1;
           g.badge.style.opacity = m.badgePop ? kb.toFixed(3) : '';
@@ -309,6 +362,7 @@
         }
         if (parts.L[i].head) parts.L[i].head.style.opacity = Math.max(0, Math.min(1, (t - (p.start + p.dur - 60)) / P.headDur)).toFixed(3);
       });
+      seekBeats(t);
       // step bar: which step, and how far along the even ticks
       const n = P.steps.length;
       let k = 0;
@@ -321,6 +375,73 @@
       if (opt.onTime) opt.onTime(t, P);
       return t;
     }
+    function seekBeats(t, ambientOnly) {
+      const E = P.nodeEase, clamp = (x) => Math.max(0, Math.min(1, x));
+      P.beats.forEach((bt, i) => {
+        const o = parts.B[i], b = bt;
+        if (!o) return;
+        const raw = (t - bt.start) / (bt.dur || 1);
+        if (b.dev === 'drift') {
+          const on = t >= bt.start && !reduce;
+          o.dots.forEach((dt, j) => {
+            const p = o.paths[0], L = o.lens[0];
+            if (!on || !p) { dt.setAttribute('opacity', 0); return; }
+            const u = ((t - bt.start) / (b.period * P.pace) + j / b.count) % 1;
+            const q = p.getPointAtLength(u * L);
+            dt.setAttribute('cx', q.x.toFixed(2)); dt.setAttribute('cy', q.y.toFixed(2));
+            dt.setAttribute('opacity', Math.min(1, u / 0.08, (1 - u) / 0.08).toFixed(3));
+          });
+          return;
+        }
+        if (ambientOnly) return;
+        if (b.dev === 'wrong' && o.ghost) {
+          const kf = E(clamp((t - bt.start) / (b.flagDur * P.pace)));
+          const s0 = bt.start + b.swapAt * P.pace, sd = b.swapDur * P.pace;
+          const ks = E(clamp((t - s0) / sd));
+          o.ghost.style.opacity = (1 - ks).toFixed(3);
+          o.card.style.opacity = ks.toFixed(3);
+          if (o.chip) { o.chip.style.opacity = (t < s0 ? kf : 1 - ks).toFixed(3); o.chip.style.transform = `translateX(-50%) translateY(${(-3 * (1 - kf) * scale).toFixed(2)}px)`; }
+        }
+        if (b.dev === 'heavy' && o.fill) {
+          const k = E(clamp(raw));
+          o.fill.style.opacity = k.toFixed(3);
+          o.g.classList.toggle('is-dark', k >= 0.5); o.g.classList.toggle('is-strong', k >= 0.5);
+        }
+        if (b.dev === 'person' && o.badge) {
+          const k = E(clamp(raw)), f = b.from / 100;
+          o.badge.style.opacity = k.toFixed(3);
+          o.badge.style.transform = k < 1 ? `scale(${(f + (1 - f) * k).toFixed(4)})` : '';
+        }
+        if (b.dev === 'pulse' && o.g && raw > 0 && raw < 1) {
+          const x = clamp(raw), lo = b.low / 100;
+          const dipK = x < 0.35 ? E(x / 0.35) : 1 - E((x - 0.35) / 0.65);
+          o.g.style.opacity = ((+o.g.style.opacity || 1) * (1 - (1 - lo) * dipK)).toFixed(4);
+        }
+        if (b.dev === 'sweep' && o.el) {
+          const x = clamp(raw), H = o.box.y1 - o.box.y0;
+          o.el.style.opacity = raw <= 0 || raw >= 1 ? 0 : Math.min(1, x / 0.06, (1 - x) / 0.06).toFixed(3);
+          o.el.style.transform = `translateY(${(x * H * scale).toFixed(2)}px)`;
+        }
+        if (b.dev === 'dot') {
+          o.dots.forEach((dt, j) => {
+            const p = o.paths[j] || o.paths[0], L = o.lens[j] || o.lens[0];
+            if (raw <= 0 || raw >= 1) { dt.setAttribute('opacity', 0); return; }
+            const q = p.getPointAtLength(P.lineEase(raw) * L);
+            dt.setAttribute('cx', q.x.toFixed(2)); dt.setAttribute('cy', q.y.toFixed(2));
+            const e = Math.max(0.001, b.edge / 100);
+            dt.setAttribute('opacity', Math.min(1, raw / e, (1 - raw) / e).toFixed(3));
+          });
+        }
+      });
+    }
+    // a quiet running process keeps going after the story ends, until the next play
+    let amb = 0, ambT0 = 0;
+    function ambient() {
+      if (reduce || opt.manual || !P.beats.some((b) => b.dev === 'drift')) return;
+      cancelAnimationFrame(amb); ambT0 = performance.now();
+      const go = (now) => { if (playing) return; seekBeats(P.total + (now - ambT0), true); amb = requestAnimationFrame(go); };
+      amb = requestAnimationFrame(go);
+    }
     function frame(now) {
       if (!playing) return;
       const tt = now - t0;
@@ -328,6 +449,7 @@
         seek(P.total);
         if (m.loop && !opt.manual) { playing = false; clearTimeout(holdT); holdT = setTimeout(() => { if (inView) fadeRestart(); }, m.hold); }
         else { playing = false; if (opt.onEnd) opt.onEnd(); }
+        ambient();
         return;
       }
       seek(tt);

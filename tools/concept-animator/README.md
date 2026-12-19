@@ -13,7 +13,15 @@ https://claude.ai/artifact/DeTLb9qANkGb8YNEjSKQvk (concepts save in the browser 
 - **Nodes.** The left list holds the open concept's nodes. Pick one (or click it in the preview) and the Node tab
   edits its title, detail line, step, icon, badge, look (plain, emphasis or pending), placeholder lines, height and
   spacing, and moves, duplicates or deletes it.
-- **Presets.** The five step framework preset is measured from the reference diagram with neutral labels. Save this
+- **Story.** A concept is a short visual story. Its nodes arrive step by step, then beats play in order, each with
+  one sentence for the step bar. The Story tab adds any of the ten storytelling devices from the motion study as a
+  beat with its own controls: start faint, wrong then right, a sweep that reads, a dot that carries work, the person
+  arrives, one heavy shape, pulse to tie, quiet running process, rest then retell and pace to be read. It also holds
+  the story in one paragraph (the picture's text for screen readers) and the arrival sentences. The reference page is
+  a source of visual language only: nothing here maps onto how CS3 is ordered.
+- **Presets.** The five step framework preset is measured from the reference diagram with neutral labels; three
+  story presets carry the style of its other diagrams (a check reads a surface, work moves and comes back, one
+  decision with four outcomes), also with neutral labels. Save this
   as a preset keeps the open concept; a preset opens in a new tab.
 - **Controls.** Design: layout, nodes, connectors, labels, colours (as tokens) and the phone version. Motion: how
   nodes arrive, how lines draw, the order and trigger, and the step bar. Every number has a slider, a typed field and
