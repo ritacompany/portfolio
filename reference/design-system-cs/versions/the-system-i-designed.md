@@ -140,3 +140,19 @@ His notes, read as a list:
 5. A new session searches the swipe repo for ways to lay out the kit image, maybe a small bento, with labels and a few
    supporting notes (session_01NtNprtZdj9gUYWx3K6RfpU, ritacompany/Swipe branch claude/cs3-starting-kit-layouts).
 Copy in `the-system-i-designed-r7.json`. Checks: humanizer as the skill; copy check pass; local render; guard passed.
+
+## Round 8 (19 Dec): A, intro in his words and what he added
+His notes, read as a list:
+1. Intro: a few brand elements forming the foundation of Mondai's identity, an initial guide to building Mondai's identity
+   from a product perspective.
+2. Cut "I used them as the base for the product and grew everything a product needs around them" (reads as AI).
+3. Mono labels were his addition, so they can't stand as an example of the brand's feel in the intro.
+4. A place for what he added: the mono font and why; a blue taken from the system, because teal and green read alike for
+   many people (thin lines like a border, depth, a lot of it on screen), an accessibility call that shows him shaping
+   decisions. His own colour vision is background, not copy.
+Changes: the display splits into "From the brand" (green, colour, type) and "What I added" (green tinted neutrals, mono,
+blue). The added band sits inside this section; it can lift out as its own short section if he wants.
+Sources: blue, his words 19 Dec; Mondai DECISIONS.md 15 Dec (Blue 400 added to the calendar; colour blindness noted there
+for blue and magenta). INFERENCE: "from the wider palette" (his "I pulled that from the system"). Mono headers: DECISIONS.md
+26 Sep.
+Copy in `the-system-i-designed-r8.json`. Checks: humanizer as the skill; copy check pass; local render; guard passed.

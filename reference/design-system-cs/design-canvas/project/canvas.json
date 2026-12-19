@@ -10,7 +10,7 @@
    "y": 0
   },
   "system-a.dc.html": {
-   "h": 1400,
+   "h": 1600,
    "title": "The system I designed \u00b7 A",
    "w": 1440,
    "x": -1520,
@@ -34,7 +34,7 @@
   "label-A": {
    "fill": "gray",
    "size": 40,
-   "text": "A \u00b7 refined\nNew intro: the brand designer's foundation, what you grew from it and the feel. Feel no longer repeats below.",
+   "text": "A \u00b7 refined\nIntro rewritten around your words. The parts now split into what came from the brand and what you added: neutrals, mono, blue.",
    "w": 640,
    "x": -1520,
    "y": 640
@@ -42,7 +42,7 @@
   "s-master": {
    "fill": "gray",
    "size": 40,
-   "text": "The system I designed, A refined\nOnly A now. The intro carries the brand foundation and the feel; the parts below are green, neutrals, colour and type. Image frames wait on the two research sessions.",
+   "text": "The system I designed, A refined, round 2\nWhat you added sits as its own band inside this section. If it reads better as a short section of its own between this one and setting it up, it lifts out as is.",
    "w": 520,
    "x": 1520,
    "y": 0
@@ -50,7 +50,7 @@
   "title": {
    "kind": "title1",
    "maxW": 1440,
-   "text": "The system I designed, A refined",
+   "text": "The system I designed, A refined, round 2",
    "w": 240,
    "x": -1520,
    "y": 380

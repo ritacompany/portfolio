@@ -1,0 +1,51 @@
+{
+ "A": {
+  "eyebrow": "Where it started",
+  "head": "When I joined Mondai as their founding designer, it was still an idea and the beginning of a brand.",
+  "body": [
+   "Our brand designer had made a few brand elements that formed the foundation of Mondai's identity. They were my first guide to building that identity into a product. I gave the look a touch of brutalism, with outlined shapes and one loud colour, and kept it inside an interface that feels familiar to the people using it."
+  ],
+  "images": {
+   "kit": "The starting kit: the green button, four base colours, four brand images, Heebo and IBM Plex Sans",
+   "today": "One Mondai screen today"
+  },
+  "brand": [
+   {
+    "label": "Green",
+    "was": "A green button, already in use on social marketing.",
+    "now": "Green became the colour that drives the product. I gave it the strongest voice on a screen and kept it for the moments that matter, so it never turns into decoration.",
+    "weight": "full"
+   },
+   {
+    "label": "Colour",
+    "was": "Four base colours: green, magenta, teal and orange.",
+    "now": "I built out every shade from each one.",
+    "weight": "short"
+   },
+   {
+    "label": "Type",
+    "was": "Heebo and IBM Plex Sans.",
+    "now": "Heebo carries everything people read as words.",
+    "weight": "short"
+   }
+  ],
+  "added": [
+   {
+    "label": "Neutrals",
+    "now": "Every black, grey and white carries a very soft tint of green. It ties the dark interface to the green, so a screen reads as one family.",
+    "weight": "full"
+   },
+   {
+    "label": "Mono",
+    "now": "IBM Plex Mono sets the labels and figures. Mono headers on each page, region and card give the interface a structure that sits apart from the words.",
+    "weight": "short"
+   },
+   {
+    "label": "Blue",
+    "now": "Teal and green can read alike, more so in thin lines like a border and for people with colour blindness. I added a blue from the wider palette so the system has a colour that stays distinct.",
+    "weight": "short"
+   }
+  ],
+  "sources": "Sources: Mondai design decision log; my design chats."
+ }
+}
