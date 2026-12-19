@@ -13,7 +13,7 @@
       "h": 1760,
       "title": "51 bands of tags with a picture tile in each, from GASS Records",
       "w": 1440,
-      "x": -2590,
+      "x": -4264,
       "y": 17462
     },
     "Banner.dc.html": {
@@ -78,13 +78,6 @@
       "w": 1440,
       "x": 1520,
       "y": 10160
-    },
-    "Devices.dc.html": {
-      "h": 1520,
-      "title": "56 a headline with small product shots inside it, from Uxerflow",
-      "w": 1440,
-      "x": 3702,
-      "y": 17462
     },
     "Diagonal.dc.html": {
       "h": 800,
@@ -203,6 +196,13 @@
       "title": "52 rows of names with a photo cell, from Possible Monuments",
       "w": 1440,
       "x": -1018,
+      "y": 17462
+    },
+    "NamesDark.dc.html": {
+      "h": 2736,
+      "title": "52b Inverse of 52: dark page, portfolio line colour for the rules",
+      "w": 1440,
+      "x": -2590,
       "y": 17462
     },
     "Notes.dc.html": {
@@ -387,12 +387,12 @@
       "x": 0,
       "y": 6320
     },
-    "NamesDark.dc.html": {
-      "x": -1018,
-      "y": 20358,
+    "Hybrid.dc.html": {
+      "x": 1370,
+      "y": 20482,
       "w": 1440,
-      "h": 2736,
-      "title": "52b Inverse of 52: dark page, portfolio line colour for the rules"
+      "h": 2000,
+      "title": "58.5 tall caps between 58 and 59, rows on different columns, objects two rows tall"
     }
   },
   "createdOnFiles": {
@@ -497,11 +497,11 @@
     "Mosaic.dc.html",
     "Tumble.dc.html",
     "Bands.dc.html",
-    "Devices.dc.html",
     "Stamps.dc.html",
     "Names.dc.html",
     "Things.dc.html",
-    "NamesDark.dc.html"
+    "NamesDark.dc.html",
+    "Hybrid.dc.html"
   ],
   "pages": [],
   "title": "Rebus section"
