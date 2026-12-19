@@ -50,12 +50,12 @@ reference page, one concept per tab, with every aspect on a control, autosave, a
   EXPECT: flows passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/concept-animator; path=e87250d9062e/16 entries; EXPECT=matched; output-sha256=60d863bcbdda4d19638bc39995e83d1ea8ad8c97122b32c203e323f4fc03ed31; output-bytes=21
 
-- [x] G11: every concept and preset opens in Mondai dark by default, its colours carry Mondai role names from the repo's generated roles, the reference light theme still switches in, and the export loads Satoshi with titles in capitals
+- [x] G11: every concept and preset opens on the page black with Mondai's colours by default (his pick, 19 Dec), its colours carry Mondai role names from the repo's generated roles, the reference light theme still switches in, and the export loads Satoshi with titles in capitals
   CHECK: node check/flows.mjs dist/concept-animator.html theme
   EXPECT: flows passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/concept-animator; path=e87250d9062e/16 entries; EXPECT=matched; output-sha256=0ac1c75ee092670b532356cc7fbd37a26bbcd3de43d15aa06cbf25b94af325af; output-bytes=21
 
-- [x] G12: the two dark versions (Mondai green black and Mondai on the page black) switch in as themes and play side by side, both shown on the case study page colour
+- [x] G12: the two dark versions (page black, the default, and Mondai green black) switch in as themes and play side by side, both shown on the case study page colour
   CHECK: node check/flows.mjs dist/concept-animator.html theme
   EXPECT: flows passed (theme)
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/concept-animator; path=e87250d9062e/16 entries; EXPECT=matched; output-sha256=0ac1c75ee092670b532356cc7fbd37a26bbcd3de43d15aa06cbf25b94af325af; output-bytes=21

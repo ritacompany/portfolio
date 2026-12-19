@@ -148,7 +148,7 @@ if (part === 'export') {
   const snippet = await page.evaluate(() => window.__CA.exportText('snippet'));
   const css = await page.evaluate(() => window.__CA.exportText('css'));
   const total = (await main(page)).total;
-  ok(/--ca-ink: ?#c9cfc6/.test(snippet) && /--ca-ground: ?#080908/.test(snippet) && /--ca-accent: ?#39f145/.test(snippet), 'the snippet does not carry the Mondai tokens as custom properties');
+  ok(/--ca-ink: ?#c9cfc6/.test(snippet) && /--ca-ground: ?#040405/.test(snippet) && /--ca-accent: ?#39f145/.test(snippet), 'the snippet does not carry the Mondai tokens as custom properties');
   ok(/fontshare\.com\/v2\/css\?f\[\]=satoshi/.test(snippet), 'the snippet does not load Satoshi');
   ok(/\.ca__node\{/.test(css) && /var\(--ca-ink\)/.test(css), 'the CSS export is missing the shared styles');
   ok(!/localStorage|__CA/.test(snippet), 'the snippet carries editor code');
@@ -245,25 +245,25 @@ if (part === 'theme') {
   const { ctx, page, errors } = await openTool(browser, file);
   const bg = () => page.$eval('#frames .ca__slot', (e) => getComputedStyle(e).backgroundColor);
   const gv = () => page.$eval('#frames .ca__stage', (e) => e.style.getPropertyValue('--ca-ground').trim());
-  ok((await bg()) === 'rgb(8, 9, 8)', `the default ground is ${await bg()}, not Surface/Page #080908`);
+  ok((await bg()) === 'rgb(4, 4, 5)', `the default ground is ${await bg()}, not the page black #040405`);
   // every built in preset opens in Mondai dark
   for (const row of await page.$$eval('#presetList .row button span:first-child', (s) => s.map((x) => x.textContent))) {
     await page.click(`#presetList .row:has-text("${row}") button`); await page.waitForTimeout(80);
     const g = await page.$eval('#frames .ca__stage', (e) => e.style.getPropertyValue('--ca-ground').trim());
-    ok(g === '#080908', `the preset ${row} opens on ${g}, not Mondai dark`);
+    ok(g === '#040405', `the preset ${row} opens on ${g}, not the page black`);
   }
   // the colour pickers offer Mondai roles by name, and the defaults show theirs
   await page.click('#tabDesign');
   await page.click('#paneDesign details[data-g=colours] summary');
-  const sel = await page.$eval('#paneDesign .ctl[data-k=ground] select', (s) => [s.value, s.options.length]);
-  ok(sel[0] === 'Surface/Page' && sel[1] > 60, `the ground picker shows ${sel[0]} with ${sel[1]} options`);
+  const sel = await page.$eval('#paneDesign .ctl[data-k=stroke] select', (s) => [s.value, s.options.length]);
+  ok(sel[0] === 'Border/Strong' && sel[1] > 60, `the ground picker shows ${sel[0]} with ${sel[1]} options`);
   await page.selectOption('#paneDesign .ctl[data-k=card] select', 'Surface/Hover'); await page.waitForTimeout(60);
   ok((await page.evaluate(() => window.__CA.active().p.card)) === '#101110', 'picking a role by name did not set its value');
   // the reference light theme switches in, and back
   await page.click('[data-theme-pick=reference]'); await page.waitForTimeout(80);
   ok((await gv()) === '#faf8f4', 'the reference light theme did not switch in');
-  await page.click('[data-theme-pick=mondai]'); await page.waitForTimeout(80);
-  ok((await gv()) === '#080908', 'Mondai dark did not come back');
+  await page.click('[data-theme-pick=portfolio]'); await page.waitForTimeout(80);
+  ok((await gv()) === '#040405', 'the page black did not come back');
   // both dark versions side by side, on the page colour the case study uses
   await page.click('[data-cmp=themes]'); await page.waitForTimeout(120);
   const grounds = await page.$$eval('#frames .ca__stage', (s) => s.map((e) => e.style.getPropertyValue('--ca-ground').trim()));
@@ -271,9 +271,9 @@ if (part === 'theme') {
   const pg = await page.$$eval('#frames .frame', (f) => f.map((e) => e.style.getPropertyValue('--pg').trim()));
   ok(pg.every((x) => x === '#040405'), `the preview is not on the case study page colour: ${pg.join(', ')}`);
   await page.click('[data-cmp=none]');
-  await page.click('[data-theme-pick=portfolio]'); await page.waitForTimeout(80);
-  ok((await gv()) === '#040405', 'the page black version did not switch in');
   await page.click('[data-theme-pick=mondai]'); await page.waitForTimeout(80);
+  ok((await gv()) === '#080908', 'the Mondai green black version did not switch in');
+  await page.click('[data-theme-pick=portfolio]'); await page.waitForTimeout(80);
   const tf = await page.$eval('#frames .ca__t', (e) => getComputedStyle(e).fontFamily);
   ok(/Satoshi/.test(tf), `titles use ${tf}`);
   const sf = await page.$eval('#frames .ca__s', (e) => getComputedStyle(e).fontFamily).catch(() => 'Satoshi');

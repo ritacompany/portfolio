@@ -120,10 +120,11 @@
   // Themes: a whole look at once. Mondai dark is the default (the system the case study is about); the reference
   // light look stays so the two can be compared. Each value names its Mondai role in the colour fields.
   const THEMES = {
-    mondai: { name: 'Mondai dark', p: {} },
-    // Mondai's colours on the portfolio's own blacks (site/css/tokens.css: neutral 900 page, 850 panel, 800 raised),
-    // so the drawing's ground matches the case study page instead of sitting on it as a green black
-    portfolio: { name: 'Mondai on the page black', p: { ground: '#040405', groundRole: '', card: '#0b0b0d', cardRole: '', slotColour: '#121214', slotColourRole: '' } },
+    // the default (his pick, 19 Dec): Mondai's colours on the portfolio's own blacks (site/css/tokens.css: neutral 900
+    // page, 850 panel, 800 raised), so the drawing melts into the case study page
+    portfolio: { name: 'Page black', p: {} },
+    // the alternative: Mondai's own green blacks for the ground, nodes and slot
+    mondai: { name: 'Mondai green black', p: { ground: '#080908', groundRole: 'Surface/Page', card: '#0a0b0a', cardRole: 'Surface/Raised', slotColour: '#101110', slotColourRole: 'Surface/Hover' } },
     reference: { name: 'Reference light', p: {
       ground: '#faf8f4', card: '#ffffff', stroke: '#111111', ink: '#111111', strong: '#111111', muted: '#696969', skeleton: '#e2ded6',
       accent: '#111111', accent2: '#111111', flag: '#111111', dark: '#111111', darkInk: '#ffffff', darkSkeleton: '#646464', ghost: '#b9b4ab', slotColour: '#efebe4',
@@ -203,8 +204,8 @@
     { k: 'subGap', g: 'labels', label: 'Space above detail', t: 'num', min: 0, max: 30, step: 1, unit: 'px', def: 5, when: (p, c) => c.nodes.some((n) => n.sub) },
 
     // colours, as tokens
-    { k: 'ground', g: 'colours', label: 'Ground', t: 'color', def: '#080908', role: 'Surface/Page', token: '--ca-ground' },
-    { k: 'card', g: 'colours', label: 'Node fill', t: 'color', def: '#0a0b0a', role: 'Surface/Raised', token: '--ca-card' },
+    { k: 'ground', g: 'colours', label: 'Ground', t: 'color', def: '#040405', token: '--ca-ground', hint: 'The case study page black (portfolio neutral 900)' },
+    { k: 'card', g: 'colours', label: 'Node fill', t: 'color', def: '#0b0b0d', token: '--ca-card', hint: 'Portfolio neutral 850' },
     { k: 'stroke', g: 'colours', label: 'Node outline', t: 'color', def: '#434942', role: 'Border/Strong', token: '--ca-stroke' },
     { k: 'ink', g: 'colours', label: 'Lines and icons', t: 'color', def: '#c9cfc6', role: 'Icon/Title', token: '--ca-ink' },
     { k: 'strong', g: 'colours', label: 'Strong titles', t: 'color', def: '#eefae8', role: 'Text/Display', token: '--ca-strong' },
@@ -217,7 +218,7 @@
     { k: 'darkInk', g: 'colours', label: 'Emphasis icon', t: 'color', def: '#080908', role: 'Icon/On accent', token: '--ca-dark-ink', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
     { k: 'darkSkeleton', g: 'colours', label: 'Emphasis lines', t: 'color', def: '#09c916', role: 'Action/Primary pressed', token: '--ca-dark-skel', when: (p, c) => c.nodes.some((n) => (n.look || (n.dark ? 'dark' : 'plain')) === 'dark') },
     { k: 'ghost', g: 'colours', label: 'Pending outline', t: 'color', def: '#5c675d', role: 'Border/Hover', token: '--ca-ghost', when: (p, c) => c.nodes.some((n) => n.look === 'ghost') },
-    { k: 'slotColour', g: 'colours', label: 'Slot', t: 'color', def: '#101110', role: 'Surface/Hover', token: '--ca-slot', when: (p) => p.slot },
+    { k: 'slotColour', g: 'colours', label: 'Slot', t: 'color', def: '#121214', token: '--ca-slot', when: (p) => p.slot },
 
     // phone
     { k: 'narrowMode', g: 'phone', label: 'On narrow screens', t: 'seg', opts: [['stack', 'Turn it downward'], ['scale', 'Scale it down']], def: 'stack', only: ['flow'] },

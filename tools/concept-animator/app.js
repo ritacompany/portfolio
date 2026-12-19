@@ -462,8 +462,8 @@
     const c = active();
     const cmp = S().compare === true ? 'start' : S().compare || 'none';
     // the other dark version of this concept: on the page black if it is on Mondai's green black, and the other way round
-    const onPage = CA.params(c).ground === CA.THEMES.portfolio.p.ground;
-    const other = { ...c, p: onPage ? Object.fromEntries(Object.entries(c.p || {}).filter(([k]) => !(k in CA.THEMES.portfolio.p))) : { ...c.p, ...CA.THEMES.portfolio.p } };
+    const onPage = CA.params(c).ground !== CA.THEMES.mondai.p.ground;
+    const other = { ...c, p: onPage ? { ...c.p, ...CA.THEMES.mondai.p } : Object.fromEntries(Object.entries(c.p || {}).filter(([k]) => !(k in CA.THEMES.mondai.p))) };
     const list = [{ title: cmp === 'start' ? 'Now' : cmp === 'themes' ? (onPage ? 'On the page black (now)' : 'On Mondai green black (now)') : '', c }];
     if (cmp === 'themes') list.unshift({ title: onPage ? 'On Mondai green black' : 'On the page black', c: other, side: true });
     if (cmp === 'start' && c.origin) list.unshift({ title: 'As it started', c: { ...c, type: c.origin.type, p: c.origin.p, nodes: c.origin.nodes, beats: c.origin.beats || [], story: c.origin.story || '', captions: c.origin.captions || [] }, side: true });
