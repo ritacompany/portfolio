@@ -13,8 +13,8 @@
       "h": 1760,
       "title": "51 bands of tags with a picture tile in each, from GASS Records",
       "w": 1440,
-      "x": 0,
-      "y": 12260
+      "x": -2590,
+      "y": 17462
     },
     "Banner.dc.html": {
       "h": 800,
@@ -83,8 +83,8 @@
       "h": 1520,
       "title": "56 a headline with small product shots inside it, from Uxerflow",
       "w": 1440,
-      "x": 0,
-      "y": 15156
+      "x": 3702,
+      "y": 17462
     },
     "Diagonal.dc.html": {
       "h": 800,
@@ -106,13 +106,6 @@
       "w": 1440,
       "x": 4560,
       "y": 2100
-    },
-    "Editorial.dc.html": {
-      "h": 2700,
-      "title": "54 one sentence with photos between the words, from Editorial Story",
-      "w": 1440,
-      "x": 4560,
-      "y": 12260
     },
     "Flow.dc.html": {
       "h": 800,
@@ -141,13 +134,6 @@
       "w": 1440,
       "x": 1520,
       "y": 6320
-    },
-    "Imagine.dc.html": {
-      "h": 2720,
-      "title": "53 rows held edge to edge by pictures, from Replicate",
-      "w": 1440,
-      "x": 3040,
-      "y": 12260
     },
     "Index.dc.html": {
       "h": 800,
@@ -216,8 +202,8 @@
       "h": 2736,
       "title": "52 rows of names with a photo cell, from Possible Monuments",
       "w": 1440,
-      "x": 1520,
-      "y": 12260
+      "x": -1018,
+      "y": 17462
     },
     "Notes.dc.html": {
       "h": 800,
@@ -246,13 +232,6 @@
       "w": 1440,
       "x": 1520,
       "y": 8440
-    },
-    "Pills.dc.html": {
-      "h": 1600,
-      "title": "55 heavy italic lines with a pill after each, from Video in Text",
-      "w": 1440,
-      "x": 6080,
-      "y": 12260
     },
     "Poem.dc.html": {
       "h": 800,
@@ -321,8 +300,8 @@
       "h": 2080,
       "title": "59 a wall of words with shape stamps, from Geoform",
       "w": 1440,
-      "x": 4560,
-      "y": 15156
+      "x": 2185,
+      "y": 17462
     },
     "Stanza.dc.html": {
       "h": 1600,
@@ -366,13 +345,6 @@
       "x": 3040,
       "y": 6320
     },
-    "Swap.dc.html": {
-      "h": 2400,
-      "title": "57 heavy caps with a picture for one letter, from ROVE",
-      "w": 1440,
-      "x": 1520,
-      "y": 15156
-    },
     "Swaps.dc.html": {
       "h": 800,
       "title": "05 Swapped letters, from Courageous thinkers",
@@ -384,8 +356,8 @@
       "h": 2860,
       "title": "58 objects stand in for letters, from The Rechabite",
       "w": 1440,
-      "x": 3040,
-      "y": 15156
+      "x": 554,
+      "y": 17462
     },
     "Tiles.dc.html": {
       "h": 800,
@@ -414,6 +386,13 @@
       "w": 1440,
       "x": 0,
       "y": 6320
+    },
+    "NamesDark.dc.html": {
+      "x": -1018,
+      "y": 20358,
+      "w": 1440,
+      "h": 2736,
+      "title": "52b Inverse of 52: dark page, portfolio line colour for the rules"
     }
   },
   "createdOnFiles": {
@@ -518,14 +497,11 @@
     "Mosaic.dc.html",
     "Tumble.dc.html",
     "Bands.dc.html",
-    "Imagine.dc.html",
-    "Editorial.dc.html",
-    "Pills.dc.html",
     "Devices.dc.html",
-    "Swap.dc.html",
     "Stamps.dc.html",
     "Names.dc.html",
-    "Things.dc.html"
+    "Things.dc.html",
+    "NamesDark.dc.html"
   ],
   "pages": [],
   "title": "Rebus section"

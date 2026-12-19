@@ -51,7 +51,9 @@ const fonts = {
 const bad = [];
 
 if (mode === "structure") {
-  if (index.order.length !== 59) bad.push(`${index.order.length} boards, want 59`);
+  // He curates the canvas himself (19 Dec he took four round 7 boards off it), so the count is not fixed: every board
+  // listed must exist, and every earlier board must still be listed and unchanged.
+  for (const f of earlier) if (!index.order.includes(f)) bad.push(`${f} no longer on the canvas`);
   if (earlier.length !== 50) bad.push(`${earlier.length} boards in the round6 baseline, want 50`);
   for (const f of index.order) if (!index.boards[f] || !existsSync(join(proj, f))) bad.push(`${f} missing`);
   for (const f of earlier) if (readFileSync(join(proj, f), "utf8") !== readFileSync(join(root, "round6", f), "utf8")) bad.push(`${f} changed`);
