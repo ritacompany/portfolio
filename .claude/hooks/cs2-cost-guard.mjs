@@ -6,7 +6,9 @@
 //           run in the turn, so one re-check round fits), unless his latest message asks for more or for Opus. Write/Edit on a process doc: fix-the-process must be loaded first.
 //   stop:   Stop. A process doc edited this session: a fix record in fixes/ written this session (by Write/Edit, or
 //           changed in git since the session began) must pass the skill's checker, from ~/.claude or the repo.
-//   prompt: UserPromptSubmit. Shows him (not me) a one time notice when the session runs on Opus.
+//   prompt: UserPromptSubmit. Shows him (not me) a one time notice when the session runs on Opus, and tells
+//           the model the agent rules once per session, before any Agent call can be refused (19 Dec).
+//   read:   PostToolUse on Read. The first read of a process doc says fix-the-process comes before editing it.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -73,12 +75,32 @@ if (mode === 'stop') {
   process.exit(0);
 }
 
-if (mode === 'prompt') {
-  const last = [...rows].reverse().find(e => e.type === 'assistant' && !e.isSidechain && e.message && e.message.model);
-  if (!last || !/opus/i.test(last.message.model)) process.exit(0);
-  const flag = path.join(os.tmpdir(), `cs2-opus-notice-${p.session_id || 'x'}`);
+if (mode === 'read') {
+  // Tell before the block: the first read of a process doc says what an edit to it needs, so the edit
+  // goes through the first time. Once per file per session (and again after compaction).
+  const f = rel((p.tool_input || {}).file_path);
+  if (!PROCESS_DOCS.test(f) || skillLoaded('fix-the-process')) process.exit(0);
+  const flag = path.join(os.tmpdir(), `cs2-procdoc-${String(p.session_id || 'x').slice(0, 40)}-${since}-${f.replace(/[^\w.-]/g, '_')}`);
   if (fs.existsSync(flag)) process.exit(0);
-  fs.writeFileSync(flag, '');
-  out({ systemMessage: 'This session runs on Opus, which uses your limit several times faster than Sonnet. Switch to Sonnet in the model picker unless you are drafting a new section.' });
+  try { fs.writeFileSync(flag, ''); } catch {}
+  out({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: `${f} is a process doc. Before editing it, load the fix-the-process skill; the turn then needs a fix record in fixes/ that passes its checker.` } });
+}
+
+if (mode === 'prompt') {
+  const res = {};
+  // Tell before the block: the agent rules reach the model once per session (and again after compaction),
+  // before it writes a brief, so an Agent call is not refused and re-sent for a missing model.
+  const ruleFlag = path.join(os.tmpdir(), `cs2-agent-rules-${String(p.session_id || 'x').slice(0, 40)}-${since}`);
+  if (!fs.existsSync(ruleFlag)) {
+    try { fs.writeFileSync(ruleFlag, ''); } catch {}
+    res.hookSpecificOutput = { hookEventName: 'UserPromptSubmit', additionalContext: 'Agent calls in this repo: pass model "sonnet" or "haiku" (Opus only when his message asks for Opus), and at most three per turn until aggregate.py has combined a round. A hook refuses anything else.' };
+  }
+  const last = [...rows].reverse().find(e => e.type === 'assistant' && !e.isSidechain && e.message && e.message.model);
+  const flag = path.join(os.tmpdir(), `cs2-opus-notice-${p.session_id || 'x'}`);
+  if (last && /opus/i.test(last.message.model) && !fs.existsSync(flag)) {
+    fs.writeFileSync(flag, '');
+    res.systemMessage = 'This session runs on Opus, which uses your limit several times faster than Sonnet. Switch to Sonnet in the model picker unless you are drafting a new section.';
+  }
+  if (Object.keys(res).length) out(res);
 }
 process.exit(0);
