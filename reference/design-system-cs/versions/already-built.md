@@ -70,3 +70,14 @@ Exact text in `already-built-r1.json`.
   moved further from A (the guard's 70% overlap rule).
 - Canvas: versions at y 2440, A at x -1520, B at -3040, C at -4560, notes above each, title note, Master note with the
   pick (C).
+
+## His comments on C (19 Dec, on the canvas)
+1. The 12 figure: "grid system should be part of the list nd this should be abut colors." Done: third figure is 89
+   colours in the palette (CONFIRMED: Mondai `process/token-picker/before-after/SUMMARY.md` line 31, the 89 raw
+   primitives before the 14 Oct restructure); Grid system added to the list (the library's grids page).
+2. The body: "dont need this section". Removed.
+3. The headline: "dont love that it gives a bit fo that Ai two beats thing also its weird to say 94 components here
+   when that is in the body." Now one clause, no number: "Before the tokens work began, our first features were already
+   being built from the library I'd designed for Mondai."
+His hand edit kept: the 94 caption cut to "Components". He made a copy of C on the canvas ("Already built · C copy",
+`built-c-ifur.dc.html`) and is rearranging it by hand; left untouched. Humanizer run as the skill; guard passed.

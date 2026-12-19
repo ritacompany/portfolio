@@ -1,99 +1,107 @@
 {
- "v": 3,
- "attachments": {},
- "boards": {
-  "Main.dc.html": {
-   "h": 3700,
-   "title": "Master",
-   "w": 1440,
-   "x": 0,
-   "y": 0
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 3700,
+      "title": "Master",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "built-a.dc.html": {
+      "h": 1300,
+      "title": "Already built · A",
+      "w": 1440,
+      "x": -1520,
+      "y": 2440
+    },
+    "built-b.dc.html": {
+      "h": 1150,
+      "title": "Already built · B",
+      "w": 1440,
+      "x": -3040,
+      "y": 2440
+    },
+    "built-c-ifur.dc.html": {
+      "h": 1100,
+      "title": "Already built · C copy",
+      "w": 1440,
+      "x": -5111,
+      "y": 3889
+    },
+    "built-c.dc.html": {
+      "h": 1100,
+      "title": "Already built · C",
+      "w": 1440,
+      "x": -4560,
+      "y": 2440
+    }
   },
-  "built-a.dc.html": {
-   "h": 1300,
-   "title": "Already built \u00b7 A",
-   "w": 1440,
-   "x": -1520,
-   "y": 2440
+  "createdOnFiles": {
+    "at": "2026-12-18T19:40:00Z",
+    "v": 1
   },
-  "built-b.dc.html": {
-   "h": 1150,
-   "title": "Already built \u00b7 B",
-   "w": 1440,
-   "x": -3040,
-   "y": 2440
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
   },
-  "built-c.dc.html": {
-   "h": 1100,
-   "title": "Already built \u00b7 C",
-   "w": 1440,
-   "x": -4560,
-   "y": 2440
-  }
- },
- "createdOnFiles": {
-  "at": "2026-12-18T19:40:00Z",
-  "v": 1
- },
- "designSystems": [],
- "launch": {
-  "view": "canvas"
- },
- "noteOrder": [
-  "s-master",
-  "built-title",
-  "built-A",
-  "built-B",
-  "built-C"
- ],
- "notes": {
-  "s-master": {
-   "fill": "gray",
-   "size": 40,
-   "text": "The system I designed: written part final, layout waits for you.\nAlready built, round 1: my pick is C. The count is the visual, so the section works before any image exists.",
-   "w": 520,
-   "x": 1520,
-   "y": 0
+  "noteOrder": [
+    "s-master",
+    "built-title",
+    "built-A",
+    "built-B",
+    "built-C"
+  ],
+  "notes": {
+    "built-A": {
+      "fill": "gray",
+      "size": 40,
+      "text": "A · the library pages\nOpens on when and how big. One wide picture of the library pages carries the range.",
+      "w": 640,
+      "x": -1520,
+      "y": 1980
+    },
+    "built-B": {
+      "fill": "gray",
+      "size": 40,
+      "text": "B · one screen built from it\nOpens on the first features. One real screen shows the parts in use.",
+      "w": 640,
+      "x": -3040,
+      "y": 1980
+    },
+    "built-C": {
+      "fill": "gray",
+      "size": 40,
+      "text": "C · the count drawn in type\nOpens on before any of it was tokenized. The numbers are the visual, so it needs no image.",
+      "w": 640,
+      "x": -4560,
+      "y": 1980
+    },
+    "built-title": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "Already built, round 1",
+      "w": 240,
+      "x": -4560,
+      "y": 1720
+    },
+    "s-master": {
+      "fill": "gray",
+      "size": 40,
+      "text": "The system I designed: written part final, layout waits for you.\nAlready built, round 1: my pick is C. The count is the visual, so the section works before any image exists.",
+      "w": 520,
+      "x": 1520,
+      "y": 0
+    }
   },
-  "built-title": {
-   "kind": "title1",
-   "maxW": 4480,
-   "text": "Already built, round 1",
-   "w": 240,
-   "x": -4560,
-   "y": 1720
-  },
-  "built-A": {
-   "fill": "gray",
-   "size": 40,
-   "text": "A \u00b7 the library pages\nOpens on when and how big. One wide picture of the library pages carries the range.",
-   "w": 640,
-   "x": -1520,
-   "y": 1980
-  },
-  "built-B": {
-   "fill": "gray",
-   "size": 40,
-   "text": "B \u00b7 one screen built from it\nOpens on the first features. One real screen shows the parts in use.",
-   "w": 640,
-   "x": -3040,
-   "y": 1980
-  },
-  "built-C": {
-   "fill": "gray",
-   "size": 40,
-   "text": "C \u00b7 the count drawn in type\nOpens on before any of it was tokenized. The numbers are the visual, so it needs no image.",
-   "w": 640,
-   "x": -4560,
-   "y": 1980
-  }
- },
- "order": [
-  "Main.dc.html",
-  "built-a.dc.html",
-  "built-b.dc.html",
-  "built-c.dc.html"
- ],
- "pages": [],
- "title": "CS3 design system case study"
+  "order": [
+    "Main.dc.html",
+    "built-a.dc.html",
+    "built-b.dc.html",
+    "built-c.dc.html",
+    "built-c-ifur.dc.html"
+  ],
+  "pages": [],
+  "title": "CS3 design system case study"
 }
