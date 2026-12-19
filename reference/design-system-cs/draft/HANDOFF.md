@@ -6,6 +6,13 @@ left off then?"). CS3 is now written by `reference/design-system-cs/WORKING_LOOP
 `claude/busy-hawking-pf14c4`, draft PR #47 into `claude/design-system-cs-draft` (not merged). Read this
 first. Nothing here quotes Mondai sources.
 
+## Start here (19 Dec, 05:00): `../handoff-2026-12-19/BRIEF.md`
+
+The takeover brief for the next lead: his 19 Dec approval of "The system I designed" as written (layout open), his hand
+edit "a soft touch of brutalism", the task (into the Master, then wait for him on layout), what to read in order,
+corrections to the section below, and the read back to send before changing anything. The transcript of the child
+session is beside it.
+
 ## Read this first: CS3 at the close of the 14 to 19 Dec lead session
 
 This lead session is closed (his note, 19 Dec: "this is like definitely the last session we need to be doing here.
