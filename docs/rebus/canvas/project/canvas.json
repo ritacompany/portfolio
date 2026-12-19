@@ -1,0 +1,508 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Axis.dc.html": {
+      "h": 1600,
+      "title": "46 Words either side of a line, from the corecore02 flyer",
+      "w": 1440,
+      "x": 0,
+      "y": 10160
+    },
+    "Bands.dc.html": {
+      "h": 1760,
+      "title": "51 bands of tags with a picture tile in each, from GASS Records",
+      "w": 1440,
+      "x": -4264,
+      "y": 17462
+    },
+    "Banner.dc.html": {
+      "h": 800,
+      "title": "10 Big word and tiles, from Buena Suerte",
+      "w": 1440,
+      "x": 6080,
+      "y": 920
+    },
+    "Block.dc.html": {
+      "h": 800,
+      "title": "15 Contained wall, from the Seoul poster, small and dense",
+      "w": 1440,
+      "x": 6080,
+      "y": 2100
+    },
+    "Caps.dc.html": {
+      "h": 800,
+      "title": "17 Swapped letters, large and left, from Courageous thinkers",
+      "w": 1440,
+      "x": 1520,
+      "y": 3020
+    },
+    "Card.dc.html": {
+      "h": 800,
+      "title": "34 Poem and photo card, from ilovecreatives",
+      "w": 1440,
+      "x": 4560,
+      "y": 6320
+    },
+    "Cells.dc.html": {
+      "h": 800,
+      "title": "30 Grid of words and pictures",
+      "w": 1440,
+      "x": 6080,
+      "y": 5120
+    },
+    "Center.dc.html": {
+      "h": 800,
+      "title": "25 Centred stack, small",
+      "w": 1440,
+      "x": 6080,
+      "y": 4200
+    },
+    "Column.dc.html": {
+      "h": 1600,
+      "title": "45 One column of answers, from the -B+ &-D poster",
+      "w": 1440,
+      "x": 6080,
+      "y": 8440
+    },
+    "Constellation.dc.html": {
+      "h": 800,
+      "title": "09 Constellation, from the corecore02 flyer",
+      "w": 1440,
+      "x": 4560,
+      "y": 920
+    },
+    "Dense.dc.html": {
+      "h": 1600,
+      "title": "47 One word, then a dense block, from the Seoul design festival poster",
+      "w": 1440,
+      "x": 1520,
+      "y": 10160
+    },
+    "Diagonal.dc.html": {
+      "h": 800,
+      "title": "07 Diagonal, from new.company",
+      "w": 1440,
+      "x": 1520,
+      "y": 920
+    },
+    "Drift.dc.html": {
+      "h": 800,
+      "title": "20 Sparse diagonal, from new.company",
+      "w": 1440,
+      "x": 6080,
+      "y": 3020
+    },
+    "Edge.dc.html": {
+      "h": 800,
+      "title": "14 Index set edge to edge, from Yosi Negr\u00edn, dense",
+      "w": 1440,
+      "x": 4560,
+      "y": 2100
+    },
+    "Flow.dc.html": {
+      "h": 800,
+      "title": "21 One sentence of tags, reference scale",
+      "w": 1440,
+      "x": 0,
+      "y": 4200
+    },
+    "Footnotes.dc.html": {
+      "h": 800,
+      "title": "04 Footnotes, from Holding tools",
+      "w": 1440,
+      "x": 4560,
+      "y": 0
+    },
+    "Halo.dc.html": {
+      "h": 800,
+      "title": "35 Loops and circles, from Space Settlements",
+      "w": 1440,
+      "x": 6080,
+      "y": 6320
+    },
+    "Handles.dc.html": {
+      "h": 800,
+      "title": "32 Sentence and handles, from Holding tools",
+      "w": 1440,
+      "x": 1520,
+      "y": 6320
+    },
+    "Index.dc.html": {
+      "h": 800,
+      "title": "02 Index, from Yosi Negr\u00edn's portfolio cover",
+      "w": 1440,
+      "x": 1520,
+      "y": 0
+    },
+    "Justify.dc.html": {
+      "h": 800,
+      "title": "22 Tags justified edge to edge, dense",
+      "w": 1440,
+      "x": 1520,
+      "y": 4200
+    },
+    "Key.dc.html": {
+      "h": 800,
+      "title": "24 Two column key, small",
+      "w": 1440,
+      "x": 4560,
+      "y": 4200
+    },
+    "Ledger.dc.html": {
+      "h": 800,
+      "title": "18 Dark sums, from the -B+ &-D poster, reference scale",
+      "w": 1440,
+      "x": 3040,
+      "y": 3020
+    },
+    "List.dc.html": {
+      "h": 800,
+      "title": "23 One tag per line",
+      "w": 1440,
+      "x": 3040,
+      "y": 4200
+    },
+    "Loops.dc.html": {
+      "h": 800,
+      "title": "08 Loops, from Space Settlements",
+      "w": 1440,
+      "x": 3040,
+      "y": 920
+    },
+    "Main.dc.html": {
+      "h": 800,
+      "title": "01 Wall, from the Seoul design festival poster",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "Mix.dc.html": {
+      "h": 800,
+      "title": "37 Mixed case wall, from the Seoul design festival poster",
+      "w": 1440,
+      "x": 1520,
+      "y": 7240
+    },
+    "Mosaic.dc.html": {
+      "h": 1600,
+      "title": "49 Big word over staggered tiles, from Buena Suerte",
+      "w": 1440,
+      "x": 4560,
+      "y": 10160
+    },
+    "Names.dc.html": {
+      "h": 2736,
+      "title": "52 rows of names with a photo cell, from Possible Monuments",
+      "w": 1440,
+      "x": -1018,
+      "y": 17462
+    },
+    "NamesDark.dc.html": {
+      "h": 2736,
+      "title": "52b Inverse of 52: dark page, portfolio line colour for the rules",
+      "w": 1440,
+      "x": -2590,
+      "y": 17462
+    },
+    "Notes.dc.html": {
+      "h": 800,
+      "title": "12 Footnoted sentence, from Holding tools, reference scale",
+      "w": 1440,
+      "x": 1520,
+      "y": 2100
+    },
+    "Objects.dc.html": {
+      "h": 800,
+      "title": "03 Objects, from the ilovecreatives poem",
+      "w": 1440,
+      "x": 3040,
+      "y": 0
+    },
+    "Orbit.dc.html": {
+      "h": 800,
+      "title": "13 Small constellation, from the corecore02 flyer, reference scale",
+      "w": 1440,
+      "x": 3040,
+      "y": 2100
+    },
+    "Pages.dc.html": {
+      "h": 1600,
+      "title": "42 Sentence then big words, from Holding tools",
+      "w": 1440,
+      "x": 1520,
+      "y": 8440
+    },
+    "Poem.dc.html": {
+      "h": 800,
+      "title": "16 Poem with header, from ilovecreatives, full scale",
+      "w": 1440,
+      "x": 0,
+      "y": 3020
+    },
+    "Poster.dc.html": {
+      "h": 1821,
+      "title": "44 Lines and a photo card, from ilovecreatives",
+      "w": 1440,
+      "x": 11668,
+      "y": 13299
+    },
+    "Ring.dc.html": {
+      "h": 800,
+      "title": "19 One row of loops, from Space Settlements",
+      "w": 1440,
+      "x": 4560,
+      "y": 3020
+    },
+    "Rings.dc.html": {
+      "h": 1600,
+      "title": "43 Pictures for the O's, from Courageous thinkers",
+      "w": 1440,
+      "x": 3040,
+      "y": 8440
+    },
+    "Rows.dc.html": {
+      "h": 800,
+      "title": "29 Ruled rows, alternating sides",
+      "w": 1440,
+      "x": 4560,
+      "y": 5120
+    },
+    "Ruler.dc.html": {
+      "h": 800,
+      "title": "38 Index, from Yosi Negr\u00edn's portfolio",
+      "w": 1440,
+      "x": 3040,
+      "y": 7240
+    },
+    "Scale.dc.html": {
+      "h": 800,
+      "title": "27 Big words, small words",
+      "w": 1440,
+      "x": 1520,
+      "y": 5120
+    },
+    "Scatter.dc.html": {
+      "h": 800,
+      "title": "28 Scattered across the frame",
+      "w": 1440,
+      "x": 3040,
+      "y": 5120
+    },
+    "Stairs.dc.html": {
+      "h": 800,
+      "title": "26 Staircase",
+      "w": 1440,
+      "x": 0,
+      "y": 5120
+    },
+    "Stamps.dc.html": {
+      "h": 2080,
+      "title": "59 a wall of words with shape stamps, from Geoform",
+      "w": 1440,
+      "x": 2185,
+      "y": 17462
+    },
+    "Stanza.dc.html": {
+      "h": 1600,
+      "title": "48 Three stanzas down the page, from Tan vac\u00eda",
+      "w": 1440,
+      "x": 3040,
+      "y": 10160
+    },
+    "Stanzas.dc.html": {
+      "h": 800,
+      "title": "11 Two stanzas, from Tan vac\u00eda, reference scale",
+      "w": 1440,
+      "x": 0,
+      "y": 2100
+    },
+    "Stem.dc.html": {
+      "h": 800,
+      "title": "36 Constellation, from the corecore02 flyer",
+      "w": 1440,
+      "x": 0,
+      "y": 7240
+    },
+    "Steps.dc.html": {
+      "h": 1600,
+      "title": "41 Index stepping across the grid, from Yosi Negr\u00edn",
+      "w": 1440,
+      "x": 0,
+      "y": 8440
+    },
+    "Sums.dc.html": {
+      "h": 800,
+      "title": "06 Sums, from the -B+ &-D poster",
+      "w": 1440,
+      "x": 0,
+      "y": 920
+    },
+    "Sun.dc.html": {
+      "h": 800,
+      "title": "33 Swapped letters, from Courageous thinkers",
+      "w": 1440,
+      "x": 3040,
+      "y": 6320
+    },
+    "Swaps.dc.html": {
+      "h": 800,
+      "title": "05 Swapped letters, from Courageous thinkers",
+      "w": 1440,
+      "x": 6080,
+      "y": 0
+    },
+    "Things.dc.html": {
+      "h": 2860,
+      "title": "58 objects stand in for letters, from The Rechabite",
+      "w": 1440,
+      "x": 554,
+      "y": 17462
+    },
+    "Tiles.dc.html": {
+      "h": 800,
+      "title": "39 Big word and tiles, from Buena Suerte",
+      "w": 1440,
+      "x": 4560,
+      "y": 7240
+    },
+    "Tilt.dc.html": {
+      "h": 800,
+      "title": "40 Tilted stack, from new.company",
+      "w": 1440,
+      "x": 6080,
+      "y": 7240
+    },
+    "Tumble.dc.html": {
+      "h": 1600,
+      "title": "50 Tilted words over two screens, from new.company",
+      "w": 1440,
+      "x": 6080,
+      "y": 10160
+    },
+    "Verse.dc.html": {
+      "h": 800,
+      "title": "31 One verse, from Tan vac\u00eda",
+      "w": 1440,
+      "x": 0,
+      "y": 6320
+    },
+    "Hybrid.dc.html": {
+      "x": 1370,
+      "y": 20482,
+      "w": 1440,
+      "h": 2000,
+      "title": "58.5 tall caps between 58 and 59, rows on different columns, objects two rows tall"
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-17T17:45:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "notes": {
+    "round3": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Round 3: reference scale, more white space, refined detail",
+      "w": 240,
+      "x": 0,
+      "y": 1800
+    },
+    "round4": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Round 4: only your 14 tags, pictures between them",
+      "w": 240,
+      "x": 0,
+      "y": 3900
+    },
+    "round5": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Round 5: your 11 tags, round 3 approach",
+      "w": 240,
+      "x": 0,
+      "y": 6020
+    },
+    "round6": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Round 6: round 3 method, two screens tall, all caps, on the grid",
+      "w": 240,
+      "x": 0,
+      "y": 8140
+    },
+    "round7": {
+      "kind": "title1",
+      "maxW": 7520,
+      "text": "Round 7, redone: each board adapts its reference layout",
+      "w": 240,
+      "x": 0,
+      "y": 11960
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "Index.dc.html",
+    "Objects.dc.html",
+    "Footnotes.dc.html",
+    "Swaps.dc.html",
+    "Sums.dc.html",
+    "Diagonal.dc.html",
+    "Loops.dc.html",
+    "Constellation.dc.html",
+    "Banner.dc.html",
+    "Stanzas.dc.html",
+    "Notes.dc.html",
+    "Orbit.dc.html",
+    "Edge.dc.html",
+    "Block.dc.html",
+    "Poem.dc.html",
+    "Caps.dc.html",
+    "Ledger.dc.html",
+    "Ring.dc.html",
+    "Drift.dc.html",
+    "Flow.dc.html",
+    "Justify.dc.html",
+    "List.dc.html",
+    "Key.dc.html",
+    "Center.dc.html",
+    "Stairs.dc.html",
+    "Scale.dc.html",
+    "Scatter.dc.html",
+    "Rows.dc.html",
+    "Cells.dc.html",
+    "Verse.dc.html",
+    "Handles.dc.html",
+    "Sun.dc.html",
+    "Card.dc.html",
+    "Halo.dc.html",
+    "Stem.dc.html",
+    "Mix.dc.html",
+    "Ruler.dc.html",
+    "Tiles.dc.html",
+    "Tilt.dc.html",
+    "Steps.dc.html",
+    "Pages.dc.html",
+    "Rings.dc.html",
+    "Poster.dc.html",
+    "Column.dc.html",
+    "Axis.dc.html",
+    "Dense.dc.html",
+    "Stanza.dc.html",
+    "Mosaic.dc.html",
+    "Tumble.dc.html",
+    "Bands.dc.html",
+    "Stamps.dc.html",
+    "Names.dc.html",
+    "Things.dc.html",
+    "NamesDark.dc.html",
+    "Hybrid.dc.html"
+  ],
+  "pages": [],
+  "title": "Rebus section"
+}

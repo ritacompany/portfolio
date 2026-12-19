@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Rebus in place</title>
+  <link rel="preload" href="/assets/fonts/satoshi-500.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/tokens.css">
+  <link rel="stylesheet" href="/css/base.css">
+  <link rel="stylesheet" href="/css/grid.css">
+  <link rel="stylesheet" href="/css/components.css">
+  <link rel="stylesheet" href="/css/home.css">
+  <link rel="stylesheet" href="/css/work-grid.css">
+  <link rel="stylesheet" href="/css/home-mvp.css">
+  <link rel="stylesheet" href="/dev/rebus/rebus.css">
+  <script>
+    (function () {
+      var v = (new URLSearchParams(location.search).get("v") || "a").toLowerCase();
+      document.documentElement.dataset.rb = /^[abc]$/.test(v) ? v : "a";
+    })();
+  </script>
+  <style>
+    html:not([data-rb="a"]) .rb-va, html:not([data-rb="b"]) .rb-vb, html:not([data-rb="c"]) .rb-vc { display: none; }
+  </style>
+</head>
+<body>
+  <div class="canvas home" id="top">
+    <header class="page-header">
+      <nav class="navbar navbar-mvp" aria-label="Main">
+        <a class="navbar__logo" href="/" aria-label="Chadwick Fenner, home"><img src="/assets/ui/logo.svg" alt=""></a>
+        <ul class="navbar__links">
+          <li><a class="link-nav" href="#work" aria-label="Work">wrk</a></li>
+          <li><a class="link-nav" href="#about" aria-label="About">abt</a></li>
+          <li><a class="link-nav link-nav-arrow" href="#contact" aria-label="Contact">cntct<img src="/assets/home/nav-arrow-down.svg" alt="" width="12" height="12"></a></li>
+        </ul>
+        <button class="navbar__menu" type="button" aria-label="Menu"><img src="/assets/ui/menu.svg" alt="" width="18" height="12"></button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero-ph" aria-label="Introduction">
+        <h1 class="visually-hidden">Chadwick Fenner, product designer</h1>
+        <img class="hero-ph__art" src="/assets/home/hero-placeholder.webp" alt="" width="2400" height="791">
+      </section>
+      <section class="rb rb-va" aria-label="A little about me" data-figma-node="6694:7473">
+        <p class="rb__text">Systems <span class="rb-nw">thinker <span class="rb-ph" data-w="15" aria-hidden="true"></span></span> with an eye for what&rsquo;s quietly moving the <span class="rb-nw">needle <span class="rb-ph" data-w="10" aria-hidden="true"></span></span> and a proclivity for pattern <span class="rb-nw">recognition <span class="rb-ph" data-w="18" aria-hidden="true"></span>.</span> Collaborative and <span class="rb-nw">people-focused <span class="rb-ph" data-w="12" aria-hidden="true"></span>,</span> a verbal <span class="rb-nw">processor <span class="rb-ph" data-w="10" aria-hidden="true"></span></span> with the kind of energy that pulls people in. <span class="rb-nw">Future-minded,</span> <span class="rb-nw">impact-driven <span class="rb-ph" data-w="14" aria-hidden="true"></span></span> and <span class="rb-nw">nuance-led,</span> big on intentional <span class="rb-nw">design <span class="rb-ph" data-w="11" aria-hidden="true"></span>.</span> Also a cat <span class="rb-nw">dad <span class="rb-ph" data-w="10" aria-hidden="true"></span>,</span> <span class="rb-nw">homosexual <span class="rb-ph" data-w="13" aria-hidden="true"></span></span> and occasional <span class="rb-nw">idiot <span class="rb-ph" data-w="10" aria-hidden="true"></span>.</span></p>
+      </section>
+      <section class="rb rb-vb" aria-label="A little about me" data-figma-node="6694:7473">
+        <ul class="rb__pills">
+          <li class="rb-pill rb-pill-l">Systems thinker</li>
+          <li class="rb-pill rb-pill-img" aria-hidden="true"><span class="rb-ph" data-w="15"></span></li>
+          <li class="rb-pill">Collaborative</li>
+          <li class="rb-pill">Future-minded</li>
+          <li class="rb-pill rb-pill-s">An eye for what&rsquo;s quietly moving the needle</li>
+          <li class="rb-pill rb-pill-img" aria-hidden="true"><span class="rb-ph" data-w="10"></span></li>
+          <li class="rb-pill rb-pill-l">Cat dad</li>
+          <li class="rb-pill">Impact-driven</li>
+          <li class="rb-pill">People-focused</li>
+          <li class="rb-pill rb-pill-img" aria-hidden="true"><span class="rb-ph" data-w="18"></span></li>
+          <li class="rb-pill rb-pill-s">A proclivity for pattern recognition</li>
+          <li class="rb-pill">Nuance-led</li>
+          <li class="rb-pill rb-pill-l">Verbal processor</li>
+          <li class="rb-pill rb-pill-img" aria-hidden="true"><span class="rb-ph" data-w="12"></span></li>
+          <li class="rb-pill">Intentional design</li>
+          <li class="rb-pill rb-pill-s">The kind of energy that pulls people in</li>
+          <li class="rb-pill">Homosexual</li>
+          <li class="rb-pill rb-pill-img" aria-hidden="true"><span class="rb-ph" data-w="10"></span></li>
+          <li class="rb-pill rb-pill-l">Occasional idiot</li>
+        </ul>
+      </section>
+      <section class="rb rb-vc" aria-label="A little about me" data-figma-node="6694:7473">
+        <ol class="rb__sums">
+          <li class="rb-sum" aria-label="Systems thinker"><span class="rb-sum__line" aria-hidden="true">Systems <span class="rb-sum__op">+</span> <span class="rb-ph" data-w="10"></span></span><span class="rb-sum__is" aria-hidden="true">= Systems thinker</span></li>
+          <li class="rb-sum" aria-label="Verbal processor"><span class="rb-sum__line" aria-hidden="true">Verbal <span class="rb-sum__op">+</span> <span class="rb-ph" data-w="13"></span></span><span class="rb-sum__is" aria-hidden="true">= Verbal processor</span></li>
+          <li class="rb-sum" aria-label="Cat dad"><span class="rb-sum__line" aria-hidden="true"><span class="rb-ph" data-w="12"></span> <span class="rb-sum__op">+</span> Dad</span><span class="rb-sum__is" aria-hidden="true">= Cat dad</span></li>
+          <li class="rb-sum" aria-label="An eye for what's quietly moving the needle"><span class="rb-sum__line" aria-hidden="true">Moving the <span class="rb-sum__op">+</span> <span class="rb-ph" data-w="16"></span></span><span class="rb-sum__is" aria-hidden="true">= An eye for what&rsquo;s quietly moving the needle</span></li>
+          <li class="rb-sum" aria-label="People-focused"><span class="rb-sum__line" aria-hidden="true">People <span class="rb-sum__op">+</span> <span class="rb-ph" data-w="10"></span></span><span class="rb-sum__is" aria-hidden="true">= People-focused</span></li>
+          <li class="rb-sum" aria-label="Occasional idiot"><span class="rb-sum__line" aria-hidden="true">Occasional <span class="rb-sum__op">+</span> <span class="rb-ph" data-w="11"></span></span><span class="rb-sum__is" aria-hidden="true">= Occasional idiot</span></li>
+        </ol>
+      </section>
+
+      <section class="wg" id="work" aria-labelledby="work-title" data-figma-node="6652:27802">
+        <h2 class="wg__title" id="work-title" aria-label="Work"><span class="wg__t1">W</span><span class="wg__t2">R</span>K</h2>
+        <ul class="wg__grid" aria-label="Case studies">
+          <li>
+            <a class="wg-card" href="/mondai/framework/" data-card="framework" data-cursor="button" data-cursor-label="View case study">
+              <span class="wg-card__head"><span class="wg-card__name">Mondai</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">Framework</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>AI product</span><span class="wg-sep" aria-hidden="true">|</span><span>Web-first</span></span>
+            </a>
+          </li>
+          <li>
+            <div class="wg-card" data-card="design-system" data-cursor="button" data-cursor-label="Coming soon">
+              <span class="wg-card__head"><span class="wg-card__name">Mondai</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">Design system</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>AI scaleable</span><span class="wg-sep" aria-hidden="true">|</span><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>Web-first</span></span>
+              <span class="visually-hidden">Coming soon</span>
+            </div>
+          </li>
+          <li>
+            <a class="wg-card" href="/haven/" data-card="haven" data-cursor="button" data-cursor-label="View case study">
+              <span class="wg-card__head"><span class="wg-card__name">Haven</span><svg class="wg-card__arrow" width="12" height="12" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg></span>
+              <span class="wg-card__kind">LGBTQIA + teen app</span>
+              <span class="wg-card__media" aria-hidden="true"><span class="wg-card__ph"></span></span>
+              <span class="wg-card__tags"><span>Visual design</span><span class="wg-sep" aria-hidden="true">|</span><span>UX research</span><span class="wg-sep" aria-hidden="true">|</span><span>iOS app</span></span>
+            </a>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</body>
+</html>
