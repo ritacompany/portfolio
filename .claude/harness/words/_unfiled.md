@@ -26,3 +26,6 @@ https://nayaramarques.com/design-system this website has perfect animations and 
 ## 2026-12-19T04:25Z session 69ef46c9-460
 can we please exchange the colors with dark mode lke our system, use our fonts, colors, etc.
 
+## 2026-12-19T04:40Z session 69ef46c9-460
+why would it take this long? also why is evry chat filling  up its tokens so much? so quickly? can u have a new session start figuring this out please.
+
