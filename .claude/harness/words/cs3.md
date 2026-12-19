@@ -284,3 +284,8 @@ this is perfect now just need to settle the layout thing. but we can start that 
 ## 2026-12-19T05:01Z session e24b2fb7-ce4
 Confuse whatever happened to the work looking at branding for like branding case studies and potentially other design system case studies if they have something like this their branding cases would probably be better. I thought we were supposed to have a session go out and do research on that stuff so that we could get and then we had like a couple bento box or something suggestive I don't know what the hell those were like that was just like you running with bento boxes for some odd reason because I said that word uncanny valley humanoid but then I like followed later on I don't think it's just because of a separate ask so I'm confused where that is and if it never happened /unlazy
 
+## 2026-12-19T05:06Z session e24b2fb7-ce4
+Brand start visuals, my picks and notes:
+Alif Naufal (Layerice), Crevra branding (picked as a reference)
+  if we really just need to show a couple of things like the colors we could do colors in the middle top box, imagery on the right top box, button style and text in the box below those or n the box below the right top box then on the left of that not have the two boxes but just text erxplaining like this is what we startee with" bsically explaining briefly exactlyw hat we were given which will connect and hlp them better underestand the purpose of the right content.
+
