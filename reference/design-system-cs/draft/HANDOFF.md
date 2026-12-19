@@ -6,6 +6,63 @@ left off then?"). CS3 is now written by `reference/design-system-cs/WORKING_LOOP
 `claude/busy-hawking-pf14c4`, draft PR #47 into `claude/design-system-cs-draft` (not merged). Read this
 first. Nothing here quotes Mondai sources.
 
+## Read this first: CS3 at the close of the 14 to 19 Dec lead session
+
+This lead session is closed (his note, 19 Dec: "this is like definitely the last session we need to be doing here.
+Everything else here needs to be closed up and like passed on with full information"). The next lead starts here,
+then `../WORKING_LOOP.md` and the case-study-canvas skill (`.claude/skills/case-study-canvas/SKILL.md`).
+
+**The canvas.** https://claude.ai/artifact/Nyi4rbxNHDv2oHaW3j9fY5 (a Claude Design canvas; the older link
+11rgFSRLntxeGJRgSxspHL opened blank for him and is retired). A mirror of its files is in `../design-canvas/project/`.
+The Master holds two approved blocks: the hero, and "Setting it up" (tokens polished with Claude). To its left sits one
+artboard, `system-a.dc.html`, "The system I designed", version A refined: the only block in work.
+
+**Page order now** (A4 in `../asks/APPROVED.md` holds every change in his words): hero, the system I designed, setting it
+up, how it holds my standard, the system at work, what's still open, next case study. "The system I designed" moved above
+setting it up on 18 Dec, because the reader needs the foundation before the AI work. When he approves it, it goes into the
+Master between the hero and "Setting it up", which moves down.
+
+**Where "The system I designed" stands.** Copy is `../versions/the-system-i-designed-r8.json`; every round and his
+notes are in `../versions/the-system-i-designed.md`; its tactics walk is `../versions/tactics-the-system-i-designed.md`
+(section: before and after, cs-t12 with re-t37; headline: decision in the stress position, cs-t16 with cs-t27; blind
+readers agreed with both). The headline: "When I joined Mondai as their founding designer, it was still an idea and the
+beginning of a brand." The idea was not his (it was Michael's); copy never says otherwise and names nobody. The intro
+paragraph uses his wording: the brand designer's few brand elements formed the foundation of Mondai's identity and were
+his first guide to building it into a product, plus a touch of brutalism inside a familiar interface. It must only set up
+the display; each fact is said once. Below it: the kit beside one Mondai screen today (image slots, he makes the images),
+then "From the brand" (green, the four base colours built out, Heebo) and "What I added" (green tinted neutrals, IBM Plex
+Mono and why, a blue added because teal and green read alike for many people, an accessibility call). That added band
+could lift out as its own short section; he hasn't said. He has not approved round 8 yet: next step is his notes on it,
+read back as a numbered list before changing anything.
+
+**What he has said that holds for every block** (all in A4 and the versions files): versions must differ in what they
+say; headlines run exactly three lines; no process story, no explaining what a token is, no specific numbers in setting up;
+reversal and two beat sentences are out; humanizer runs as the skill on every line before a publish (the canvas guard
+checks it); every section gets a tactics walk from both banks before copy (`docs/tactics/PROCESS.md`, checked by
+`docs/tactics/tactics.mjs`); a note of his that a line is wrong applies wherever the same line appears. When he picks one
+version, refine only that one.
+
+**Images.** Three research outputs exist. (1) Visual library of 25 design system case studies:
+https://claude.ai/artifact/X3ozAY9wEukp9KpQvN5RUt, branch claude/cs3-visual-library, draft PR #121 (not merged). Gap: none
+shows a starting brand kit as its own image. (2) Swipe layouts for the kit image: https://claude.ai/artifact/WBNm3tdFbokiKk3Msr8oyV,
+ritacompany/Swipe branch claude/cs3-starting-kit-layouts, draft PR #1. **He rejected it** (19 Dec): the examples were random
+and had nothing to do with design system or branding case studies, which is what he expected the search to use. The cause
+is not traced yet: the brief sent it into his whole swipe library and asked for layout ideas, and it did not say the swipe
+entries had to be design system or branding case studies, nor tell it to report a thin result rather than force matches.
+That is a candidate cause, not verified; a fix record (fix-the-process skill) is still owed. One thing he liked from it:
+the layout the report called "mobile detail rows" (it is a normal website, not a mobile view), an asymmetric editorial
+layout with supporting images under the header. He wants it added to his preset layout pool (the Case study layouts in
+Figma, page VC), built in Figma later; not for this kit image. (3) Brand start visuals (how a brand system's very
+beginning is shown): session_01NtNprtau8DMg9ZPdbYNaEv, branch claude/cs3-brand-start-visuals, `visual-library/BRAND-START.md`
+when done; it had not reported at close. Check it before any image work, and check it against his expectation: design
+system and branding case studies only.
+
+**Open and unanswered.** Whether the headline should credit the idea to Michael by role (my pick: keep it neutral; he
+hasn't answered). The Role field in the hero: founding designer (current) or lead designer. Whether "What I added" becomes
+its own section. The reader check was not rerun after rounds 6 to 8. Sessions still around: the round 2 child session for
+set up for AI (session_01NtNprt4uLEQA18PbLdfeSb, holding, its work is superseded) and the brand start visuals session.
+A partial clone of ritacompany/swipe may exist at /home/user/swipe in this container; it was interrupted and is not needed.
+
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
 - 19 Dec: **swipe layouts for the kit image done**: https://claude.ai/artifact/WBNm3tdFbokiKk3Msr8oyV (ritacompany/Swipe branch claude/cs3-starting-kit-layouts, draft PR #1, report cs3-starting-kit-layouts.md). Its pick: a small bento for the two up; a specimen strip if kit and today merge into one image. Brand start visuals session still running.
