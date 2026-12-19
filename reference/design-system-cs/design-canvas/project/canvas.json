@@ -3,18 +3,11 @@
  "attachments": {},
  "boards": {
   "Main.dc.html": {
-   "h": 2100,
+   "h": 3700,
    "title": "Master",
    "w": 1440,
    "x": 0,
    "y": 0
-  },
-  "system-a.dc.html": {
-   "h": 1600,
-   "title": "The system I designed \u00b7 A",
-   "w": 1440,
-   "x": -1520,
-   "y": 1100
   }
  },
  "createdOnFiles": {
@@ -26,39 +19,20 @@
   "view": "canvas"
  },
  "noteOrder": [
-  "title",
-  "label-A",
   "s-master"
  ],
  "notes": {
-  "label-A": {
-   "fill": "gray",
-   "size": 40,
-   "text": "A \u00b7 refined\nIntro rewritten around your words. The parts now split into what came from the brand and what you added: neutrals, mono, blue.",
-   "w": 640,
-   "x": -1520,
-   "y": 640
-  },
   "s-master": {
    "fill": "gray",
    "size": 40,
-   "text": "The system I designed, A refined, round 2\nWhat you added sits as its own band inside this section. If it reads better as a short section of its own between this one and setting it up, it lifts out as is.",
+   "text": "The system I designed is in. The written part is final; the layout and the two images wait for you.",
    "w": 520,
    "x": 1520,
    "y": 0
-  },
-  "title": {
-   "kind": "title1",
-   "maxW": 1440,
-   "text": "The system I designed, A refined, round 2",
-   "w": 240,
-   "x": -1520,
-   "y": 380
   }
  },
  "order": [
-  "Main.dc.html",
-  "system-a.dc.html"
+  "Main.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"
