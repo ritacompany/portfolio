@@ -19,8 +19,9 @@ Scope: everything this work has lived through reaches a new lead session, it pro
   EXPECT: APPROVED_OK
   EVIDENCE: pending
 
-- [ ] G4: the new lead's read back answers every question in the answer key correctly before it changes anything
-  EVIDENCE: pending
+- [x] G4: the new lead's read back answers every question in the answer key correctly before it changes anything
+  EVIDENCE: read back from session_01NtNprqFj8G5h6SdViHMawu, 19 Dec 04:56: 10 of 10 against the key; it also found the
+  retired canvas link in WORKING_LOOP on main and the stale tactics walk note. "Go" sent 04:57.
 
 - [x] G5: the earlier thin lead (session_01NtNprtRzbFuzMDftDvG3ZR) is told to stand down, so one lead holds CS3
   EVIDENCE: send_message delivered 19 Dec 04:54; new lead session_01NtNprqFj8G5h6SdViHMawu started from BRIEF.md.
