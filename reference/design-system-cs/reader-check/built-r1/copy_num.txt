@@ -1,0 +1,35 @@
+VERSION V1: Already built A
+  (label) What was already there
+V1.S1 By the time I started on the tokens, the library I'd built for Mondai already held 94 components.
+V1.S2 The library grew one feature at a time, as each new screen needed parts.
+V1.S3 Our first features were all built from it: the home screen, action items, cohorts and one to one peer matching.
+V1.S4 None of it was tokenized yet.
+  (label) In the library
+V1.S5 Buttons and chips, Selection controls, Input fields, Cards and containers, Lists, Notifications, Navigation, Progress indicators, Calendars, Icons
+V1.S6 Also in place: 18 text styles and one 12 column grid with page margins on its column edges.
+V1.S7 [image] The library's pages as they stood when the tokens work began
+V1.S8 Sources: Mondai design system audit; library inventory; design decision log.
+
+VERSION V2: Already built B
+  (label) Where the library stood
+V2.S1 Mondai's library grew one feature at a time, and when I started on the tokens it already held 94 components.
+V2.S2 Our first features were built from these parts: the home screen, action items, cohorts and one to one peer matching.
+V2.S3 Type had 18 styles of its own.
+V2.S4 One 12 column grid set the page margins.
+V2.S5 None of it was tokenized yet.
+  (label) In the library
+V2.S6 Buttons and chips, Selection controls, Input fields, Cards and containers, Lists, Notifications, Navigation, Progress indicators, Calendars, Icons
+V2.S7 [image] One screen from a first feature, built from these parts
+V2.S8 Sources: Mondai design system audit; library inventory; design decision log.
+
+VERSION V3: Already built C
+  (label) What I had built
+V3.S1 Before any of it was tokenized, the library I'd built held 94 components, and our first features came from them.
+V3.S2 I added to the library as each feature needed new parts: the home screen, action items, cohorts and one to one peer matching.
+V3.S3 Type and layout were already set by the time the tokens work began.
+V3.S4 [figure] 94 Components
+V3.S5 [figure] 18 Text styles
+V3.S6 [figure] 12 Column grid, with page margins on its column edges
+  (label) By library page
+V3.S7 Buttons and chips, Selection controls, Input fields, Cards and containers, Lists, Notifications, Navigation, Progress indicators, Calendars, Icons
+V3.S8 Sources: Mondai design system audit; library inventory; design decision log.

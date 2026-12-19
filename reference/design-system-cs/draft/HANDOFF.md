@@ -1,5 +1,7 @@
 # Design system CS: handoff
 
+**19 Dec, later:** on his ask, a new section between "The system I designed" and "Setting it up" (working name already built: what existed before the tokens, 94 components). Round 1, versions A, B and C, is on the canvas left of the Master (`../versions/already-built.md`); pick C. Next: his notes, read back as a numbered list. The system I designed still waits for him on layout.
+
 **19 Dec, latest:** "The system I designed" (round 8 A, his hand edit kept) is approved and in the Master between the hero and "Setting it up". Next: his call on its layout and the two images. Canvas https://claude.ai/artifact/Nyi4rbxNHDv2oHaW3j9fY5. Then read "Read this first" below, where BRIEF.md in `../handoff-2026-12-19/` corrects it.
 
 29 Nov 2026, new CS3 lead (picked up on his ask of 29 Nov: "can you have a new session pick up where that

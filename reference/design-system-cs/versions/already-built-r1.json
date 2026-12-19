@@ -1,0 +1,71 @@
+{
+ "A": {
+  "eyebrow": "What was already there",
+  "head": "By the time I started on the tokens, the library I'd built for Mondai already held 94 components.",
+  "body": "Our first features were all built from it: the home screen, action items, small peer groups and one to one peer matching. Each one added the parts it needed, and those parts are what the tokens work started from.",
+  "groups": [
+   "Buttons and chips",
+   "Selection controls",
+   "Input fields",
+   "Cards and containers",
+   "Lists",
+   "Notifications",
+   "Navigation",
+   "Progress indicators",
+   "Calendars",
+   "Icons"
+  ],
+  "also": "Type had 18 text styles of its own, and a 12 column grid fixed the page margins.",
+  "image": "The library's pages as they stood when the tokens work began"
+ },
+ "B": {
+  "eyebrow": "Where the library stood",
+  "head": "When I started on the tokens, Mondai's library held 94 components, and every screen in our first features came from them.",
+  "body": "Those features were the home screen, action items, small peer groups and one to one peer matching. Behind them sat 18 type styles and a twelve column grid that set each page's margins.",
+  "groups": [
+   "Buttons and chips",
+   "Selection controls",
+   "Input fields",
+   "Cards and containers",
+   "Lists",
+   "Notifications",
+   "Navigation",
+   "Progress indicators",
+   "Calendars",
+   "Icons"
+  ],
+  "image": "Our home screen from that first version, made from these parts"
+ },
+ "C": {
+  "eyebrow": "What I had built",
+  "head": "The library I'd built held 94 components before any of it was tokenized, enough for every screen in our first features.",
+  "body": "Those features were the home screen, action items, small peer groups and one to one peer matching, and I designed the parts each one needed.",
+  "figures": [
+   [
+    "94",
+    "Components across the library's pages"
+   ],
+   [
+    "18",
+    "Text styles in the library"
+   ],
+   [
+    "12",
+    "Columns in one grid, every page margin landing on a column edge"
+   ]
+  ],
+  "groups": [
+   "Buttons and chips",
+   "Selection controls",
+   "Input fields",
+   "Cards and containers",
+   "Lists",
+   "Notifications",
+   "Navigation",
+   "Progress indicators",
+   "Calendars",
+   "Icons"
+  ]
+ },
+ "sources": "Sources: Mondai design system audit; library inventory; design decision log."
+}

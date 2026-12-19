@@ -1,0 +1,27 @@
+=== Already built A
+[eyebrow or sub-heading] What was already there
+[headline] By the time I started on the tokens, the library I'd built for Mondai already held 94 components.
+The library grew one feature at a time, as each new screen needed parts. Our first features were all built from it: the home screen, action items, cohorts and one to one peer matching. None of it was tokenized yet.
+[eyebrow or sub-heading] In the library
+Buttons and chips, Selection controls, Input fields, Cards and containers, Lists, Notifications, Navigation, Progress indicators, Calendars, Icons
+Also in place: 18 text styles and one 12 column grid with page margins on its column edges.
+[image] The library's pages as they stood when the tokens work began
+Sources: Mondai design system audit; library inventory; design decision log.
+=== Already built B
+[eyebrow or sub-heading] Where the library stood
+[headline] Mondai's library grew one feature at a time, and when I started on the tokens it already held 94 components.
+Our first features were built from these parts: the home screen, action items, cohorts and one to one peer matching. Type had 18 styles of its own. One 12 column grid set the page margins. None of it was tokenized yet.
+[eyebrow or sub-heading] In the library
+Buttons and chips, Selection controls, Input fields, Cards and containers, Lists, Notifications, Navigation, Progress indicators, Calendars, Icons
+[image] One screen from a first feature, built from these parts
+Sources: Mondai design system audit; library inventory; design decision log.
+=== Already built C
+[eyebrow or sub-heading] What I had built
+[headline] Before any of it was tokenized, the library I'd built held 94 components, and our first features came from them.
+I added to the library as each feature needed new parts: the home screen, action items, cohorts and one to one peer matching. Type and layout were already set by the time the tokens work began.
+[figure] 94 Components
+[figure] 18 Text styles
+[figure] 12 Column grid, with page margins on its column edges
+[eyebrow or sub-heading] By library page
+Buttons and chips, Selection controls, Input fields, Cards and containers, Lists, Notifications, Navigation, Progress indicators, Calendars, Icons
+Sources: Mondai design system audit; library inventory; design decision log.

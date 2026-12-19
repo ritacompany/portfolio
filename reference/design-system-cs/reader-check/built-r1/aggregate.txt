@@ -1,0 +1,9 @@
+V1 FAIL | Q1 no decision
+  V1.S2 Q4 (2/3) K3
+  V1.S3 Q2 (3/3) cohorts
+  V1.S4 Q4 (2/3) K3
+V2 FAIL | Q1 no decision
+  V2.S2 Q2 (3/3) cohorts
+  V2.S5 Q4 (2/3) K3
+V3 FAIL | Q1 no decision
+  V3.S2 Q2 (3/3) cohorts
