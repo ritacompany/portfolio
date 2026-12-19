@@ -149,7 +149,7 @@ if (part === 'export') {
   const css = await page.evaluate(() => window.__CA.exportText('css'));
   const total = (await main(page)).total;
   ok(/--ca-ink: ?#c9cfc6/.test(snippet) && /--ca-ground: ?#080908/.test(snippet) && /--ca-accent: ?#39f145/.test(snippet), 'the snippet does not carry the Mondai tokens as custom properties');
-  ok(/fonts\.googleapis\.com\/css2\?family=Heebo/.test(snippet) && /IBM\+Plex\+Mono/.test(snippet), 'the snippet does not load Heebo and IBM Plex Mono');
+  ok(/fontshare\.com\/v2\/css\?f\[\]=satoshi/.test(snippet), 'the snippet does not load Satoshi');
   ok(/\.ca__node\{/.test(css) && /var\(--ca-ink\)/.test(css), 'the CSS export is missing the shared styles');
   ok(!/localStorage|__CA/.test(snippet), 'the snippet carries editor code');
   // put the drawing below the fold, so it must wait to be scrolled into view
@@ -174,8 +174,8 @@ if (part === 'export') {
   ok(finished(end), 'the snippet did not finish');
   const barInk = await p2.$eval('figure.ca .ca__name', (e) => getComputedStyle(e).color);
   ok(barInk === 'rgb(238, 250, 232)', `the step bar name is drawn in ${barInk}, not Text/Display`);
-  const lf = await p2.$eval('figure.ca .ca__t', (e) => getComputedStyle(e).fontFamily);
-  ok(/IBM Plex Mono/.test(lf), `titles are set in ${lf}, not IBM Plex Mono`);
+  const lf = await p2.$eval('figure.ca .ca__t', (e) => [getComputedStyle(e).fontFamily, getComputedStyle(e).textTransform]);
+  ok(/Satoshi/.test(lf[0]) && lf[1] === 'uppercase', `titles are set in ${lf.join(', ')}, not Satoshi capitals`);
   ok(JSON.stringify(end) === JSON.stringify(editorEnd), 'the snippet ends in a different state from the editor');
   // on a phone the flow turns downward
   await p2.setViewportSize({ width: 390, height: 844 }); await p2.waitForTimeout(300);
@@ -264,10 +264,20 @@ if (part === 'theme') {
   ok((await gv()) === '#faf8f4', 'the reference light theme did not switch in');
   await page.click('[data-theme-pick=mondai]'); await page.waitForTimeout(80);
   ok((await gv()) === '#080908', 'Mondai dark did not come back');
+  // both dark versions side by side, on the page colour the case study uses
+  await page.click('[data-cmp=themes]'); await page.waitForTimeout(120);
+  const grounds = await page.$$eval('#frames .ca__stage', (s) => s.map((e) => e.style.getPropertyValue('--ca-ground').trim()));
+  ok(grounds.length === 2 && grounds.includes('#080908') && grounds.includes('#040405'), `both dark versions are not side by side: ${grounds.join(', ')}`);
+  const pg = await page.$$eval('#frames .frame', (f) => f.map((e) => e.style.getPropertyValue('--pg').trim()));
+  ok(pg.every((x) => x === '#040405'), `the preview is not on the case study page colour: ${pg.join(', ')}`);
+  await page.click('[data-cmp=none]');
+  await page.click('[data-theme-pick=portfolio]'); await page.waitForTimeout(80);
+  ok((await gv()) === '#040405', 'the page black version did not switch in');
+  await page.click('[data-theme-pick=mondai]'); await page.waitForTimeout(80);
   const tf = await page.$eval('#frames .ca__t', (e) => getComputedStyle(e).fontFamily);
-  ok(/IBM Plex Mono/.test(tf), `titles use ${tf}`);
-  const sf = await page.$eval('#frames .ca__s', (e) => getComputedStyle(e).fontFamily).catch(() => 'Heebo');
-  ok(/Heebo/.test(sf), `details use ${sf}`);
+  ok(/Satoshi/.test(tf), `titles use ${tf}`);
+  const sf = await page.$eval('#frames .ca__s', (e) => getComputedStyle(e).fontFamily).catch(() => 'Satoshi');
+  ok(/Satoshi/.test(sf), `details use ${sf}`);
   ok(!errors.length, 'script errors: ' + errors.slice(0, 3).join(' | '));
   await ctx.close();
 }

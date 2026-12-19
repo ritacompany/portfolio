@@ -162,9 +162,11 @@ for (const width of [1440, 390]) {
   }
   // view controls
   for (const w of ['mid', 'phone', 'wide']) { await page.click(`[data-w=${w}]`); used++; }
-  await page.click('label.sw:has(#compare)'); used++;
-  if ((await page.$$('#frames .fwrap')).length !== 2) problems.push(`${width}px: compare did not show two drawings`);
-  await page.click('label.sw:has(#compare)'); used++;
+  for (const k of ['start', 'themes']) {
+    await page.click(`[data-cmp=${k}]`); used++;
+    if ((await page.$$('#frames .fwrap')).length !== 2) problems.push(`${width}px: compare ${k} did not show two drawings`);
+  }
+  await page.click('[data-cmp=none]'); used++;
   await page.click('label.sw:has(#reduced)'); used++;
   await page.click('label.sw:has(#reduced)'); used++;
   for (const id of ['#play', '#replay', '#prevStep', '#nextStep']) { await page.click(id); used++; }

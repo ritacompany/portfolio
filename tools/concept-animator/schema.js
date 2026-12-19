@@ -116,11 +116,14 @@
     ["Calendar/Grid line", "#181a18", "Neutral/700"],
     ["Calendar/Grid line quiet", "#131513", "Neutral/750"],
   ];
-  const FONT_OPTS = [['IBM Plex Mono', 'IBM Plex Mono (Mondai labels)'], ['Heebo', 'Heebo (Mondai words)'], ['Instrument Sans', 'Instrument Sans (reference look)'], ['Satoshi', 'Satoshi (portfolio)'], ['Aspekta', 'Aspekta'], ['inherit', 'The page font']];
+  const FONT_OPTS = [['Satoshi', 'Satoshi (portfolio)'], ['IBM Plex Mono', 'IBM Plex Mono'], ['Heebo', 'Heebo'], ['Instrument Sans', 'Instrument Sans (reference look)'], ['Aspekta', 'Aspekta'], ['inherit', 'The page font']];
   // Themes: a whole look at once. Mondai dark is the default (the system the case study is about); the reference
   // light look stays so the two can be compared. Each value names its Mondai role in the colour fields.
   const THEMES = {
     mondai: { name: 'Mondai dark', p: {} },
+    // Mondai's colours on the portfolio's own blacks (site/css/tokens.css: neutral 900 page, 850 panel, 800 raised),
+    // so the drawing's ground matches the case study page instead of sitting on it as a green black
+    portfolio: { name: 'Mondai on the page black', p: { ground: '#040405', groundRole: '', card: '#0b0b0d', cardRole: '', slotColour: '#121214', slotColourRole: '' } },
     reference: { name: 'Reference light', p: {
       ground: '#faf8f4', card: '#ffffff', stroke: '#111111', ink: '#111111', strong: '#111111', muted: '#696969', skeleton: '#e2ded6',
       accent: '#111111', accent2: '#111111', flag: '#111111', dark: '#111111', darkInk: '#ffffff', darkSkeleton: '#646464', ghost: '#b9b4ab', slotColour: '#efebe4',
@@ -184,11 +187,11 @@
 
     // labels
     { k: 'labelPos', g: 'labels', label: 'Position', t: 'seg', opts: [['below', 'Below'], ['above', 'Above'], ['right', 'Right'], ['inside', 'Inside']], optsFor: { cycle: [['outside', 'Outside the ring'], ['below', 'Below'], ['above', 'Above'], ['inside', 'Inside']], hub: [['outside', 'Outside the ring'], ['below', 'Below'], ['above', 'Above'], ['inside', 'Inside']] }, def: 'below', when: (p, c) => c.type !== 'flow' || p.direction === 'h' },
-    { k: 'labelFont', g: 'labels', label: 'Title typeface', t: 'select', opts: FONT_OPTS, def: 'IBM Plex Mono' },
-    { k: 'font', g: 'labels', label: 'Detail typeface', t: 'select', opts: FONT_OPTS, def: 'Heebo' },
+    { k: 'labelFont', g: 'labels', label: 'Title typeface', t: 'select', opts: FONT_OPTS, def: 'Satoshi' },
+    { k: 'font', g: 'labels', label: 'Detail typeface', t: 'select', opts: FONT_OPTS, def: 'Satoshi' },
     { k: 'labelSize', g: 'labels', label: 'Title size', t: 'num', min: 8, max: 32, step: 0.5, unit: 'px', def: 12 },
-    { k: 'labelWeight', g: 'labels', label: 'Title weight', t: 'num', min: 300, max: 700, step: 100, def: 400 },
-    { k: 'labelTrack', g: 'labels', label: 'Title letter spacing', t: 'num', min: -0.05, max: 0.3, step: 0.01, unit: 'em', def: 0.12 },
+    { k: 'labelWeight', g: 'labels', label: 'Title weight', t: 'num', min: 300, max: 700, step: 100, def: 500 },
+    { k: 'labelTrack', g: 'labels', label: 'Title letter spacing', t: 'num', min: -0.05, max: 0.3, step: 0.01, unit: 'em', def: 0.1 },
     { k: 'labelCaps', g: 'labels', label: 'Title in capitals', t: 'switch', def: true },
     { k: 'labelLH', g: 'labels', label: 'Title line height', t: 'num', min: 8, max: 48, step: 0.5, unit: 'px', def: 16 },
     { k: 'labelGap', g: 'labels', label: 'Space from node', t: 'num', min: 0, max: 60, step: 1, unit: 'px', def: 11 },

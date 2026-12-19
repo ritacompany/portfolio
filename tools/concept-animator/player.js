@@ -109,7 +109,7 @@
 .ca__fill{background:var(--ca-accent);transform-origin:0 50%;transform:scaleX(0)}
 .ca__tick{position:absolute;top:-3px;width:1px;height:8px;background:var(--ca-muted)}
 .ca__text{position:absolute;left:0;top:10px;display:flex;font-size:13px;line-height:20px;white-space:nowrap}
-.ca__n{color:var(--ca-muted);min-width:56px;padding-right:12px;font-family:var(--ca-lfont);font-size:12px;letter-spacing:.06em;font-variant-numeric:tabular-nums}
+.ca__n{color:var(--ca-muted);min-width:56px;padding-right:12px;font-family:var(--ca-lfont);font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-variant-numeric:tabular-nums}
 .ca__name{color:var(--ca-strong)}
 .ca__chip{position:absolute;left:50%;white-space:nowrap;transform:translateX(-50%);background:var(--ca-flag);color:var(--ca-ground);font-family:var(--ca-lfont);font-size:calc(var(--ca-ls) * 0.8 * var(--u));line-height:1;letter-spacing:var(--ca-ltr);text-transform:uppercase;font-weight:600;padding:calc(4 * var(--u)) calc(6 * var(--u));border-radius:calc(2 * var(--u));pointer-events:none}
 .ca__heavy{position:absolute;inset:0;background:var(--ca-dark);border-radius:inherit;opacity:0}

@@ -15,7 +15,7 @@
   };
   const first = fromPreset(CA.PRESETS[0]);
   const st = Tool.store('concept-animator-v1', {
-    concepts: [first], active: first.id, sel: {}, presets: [], w: innerWidth < 600 ? 'phone' : 'wide', compare: false, reduced: OS_REDUCE, t: {},
+    concepts: [first], active: first.id, sel: {}, presets: [], w: innerWidth < 600 ? 'phone' : 'wide', compare: 'none', reduced: OS_REDUCE, t: {},
   });
   if (!st.get().concepts || !st.get().concepts.length) st.set({ concepts: [first], active: first.id });
 
@@ -460,8 +460,13 @@
     players = []; frames = [];
     box.textContent = '';
     const c = active();
-    const list = [{ title: S().compare ? 'Now' : '', c }];
-    if (S().compare && c.origin) list.unshift({ title: 'As it started', c: { ...c, type: c.origin.type, p: c.origin.p, nodes: c.origin.nodes, beats: c.origin.beats || [], story: c.origin.story || '', captions: c.origin.captions || [] } });
+    const cmp = S().compare === true ? 'start' : S().compare || 'none';
+    // the other dark version of this concept: on the page black if it is on Mondai's green black, and the other way round
+    const onPage = CA.params(c).ground === CA.THEMES.portfolio.p.ground;
+    const other = { ...c, p: onPage ? Object.fromEntries(Object.entries(c.p || {}).filter(([k]) => !(k in CA.THEMES.portfolio.p))) : { ...c.p, ...CA.THEMES.portfolio.p } };
+    const list = [{ title: cmp === 'start' ? 'Now' : cmp === 'themes' ? (onPage ? 'On the page black (now)' : 'On Mondai green black (now)') : '', c }];
+    if (cmp === 'themes') list.unshift({ title: onPage ? 'On Mondai green black' : 'On the page black', c: other, side: true });
+    if (cmp === 'start' && c.origin) list.unshift({ title: 'As it started', c: { ...c, type: c.origin.type, p: c.origin.p, nodes: c.origin.nodes, beats: c.origin.beats || [], story: c.origin.story || '', captions: c.origin.captions || [] }, side: true });
     const fw = WIDTHS[S().w];
     for (const it of list) {
       const wrap = document.createElement('div'); wrap.className = 'fwrap';
@@ -470,17 +475,18 @@
       wrap.appendChild(h);
       const fit = document.createElement('div'); fit.className = 'fit';
       const frame = document.createElement('div'); frame.className = 'frame page';
-      const d = dataFor(it.c, it.title ? (it.title === 'Now' ? 'b' : 'a') : 'm');
+      const d = dataFor(it.c, it.side ? 'a' : 'm');
       frame.style.width = fw + 32 + 'px';
-      frame.style.setProperty('--pg', d.tokens.ground);
+      // the frame is the case study page itself, so the drawing shows on the colour it will sit on
+      frame.style.setProperty('--pg', '#040405');
       const host = document.createElement('figure');
       frame.appendChild(host); fit.appendChild(frame); wrap.appendChild(fit); box.appendChild(wrap);
       const reduce = S().reduced;
-      const pl = ConceptPlayer.mount(host, d, { manual: true, reduce, force: true, width: fw, onTime: it.title === 'As it started' ? null : onTime, onEnd: () => setPlaying(false) });
+      const pl = ConceptPlayer.mount(host, d, { manual: true, reduce, force: true, width: fw, onTime: it.side ? null : onTime, onEnd: () => setPlaying(false) });
       players.push(pl); frames.push({ fit, frame, host });
       if (it.c === c) data = d;
       host.addEventListener('click', (e) => {
-        const g = e.target.closest('.ca__node'); if (!g || it.title === 'As it started') return;
+        const g = e.target.closest('.ca__node'); if (!g || it.side) return;
         const idx = [...host.querySelectorAll('.ca__node')].indexOf(g);
         if (idx >= 0) selectNode(idx, true);
       });
@@ -514,7 +520,7 @@
   function markSel() {
     const i = selIndex();
     frames.forEach((f, k) => {
-      if (S().compare && k === 0) return;
+      if (frames.length > 1 && k === 0) return;
       $$('.ca__node', f.host).forEach((g, j) => g.classList.toggle('is-sel', j === i));
     });
   }
@@ -596,7 +602,7 @@
 
   // ---------- view bar ----------
   $$('[data-w]').forEach((b) => (b.onclick = () => { st.set({ w: b.dataset.w }); render('view'); }));
-  $('#compare').addEventListener('input', () => { st.set({ compare: $('#compare').checked }); render('view'); });
+  $$('[data-cmp]').forEach((b) => (b.onclick = () => { st.set({ compare: b.dataset.cmp }); render('view'); }));
   $('#reduced').addEventListener('input', () => { st.set({ reduced: $('#reduced').checked }); setNote(); render('view'); });
 
   // ---------- export ----------
@@ -617,7 +623,8 @@
     if (kind === 'css') return `/* ${c.name}: the styles every concept snippet shares. Colours and sizes come in as custom properties on the drawing. */\n${css}\n`;
     const gf = { 'Heebo': 'Heebo:wght@400;500;700', 'IBM Plex Mono': 'IBM+Plex+Mono:wght@400;500;700', 'Instrument Sans': 'Instrument+Sans:wght@400;500;600' };
     const fams = (d.fonts || []).filter((f) => gf[f]).map((f) => 'family=' + gf[f]);
-    const fontLink = fams.length ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fams.join('&')}&display=swap">` : '';
+    // Satoshi is not on Google Fonts; it comes from Fontshare, its own free source (the portfolio already loads it)
+    const fontLink = [fams.length ? `<link rel="stylesheet" href="https://fonts.googleapis.com/css2?${fams.join('&')}&display=swap">` : '', (d.fonts || []).includes('Satoshi') ? '<link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@400,500,700&display=swap">' : ''].filter(Boolean).join('\n');
     const snippet = [
       fontLink,
       `<figure class="ca" data-ca="${id}_data" aria-label="${ConceptPlayer.esc(c.name)}">${staticMarkup(d)}</figure>`,
@@ -686,7 +693,7 @@
     if (how === 'layout' || how === 'text') { drawNodes(); if (how === 'layout') drawCountField(); }
     if (how === 'beats') drawStory();
     $$('[data-w]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.w === S().w)));
-    $('#compare').checked = S().compare;
+    $$('[data-cmp]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.cmp === (S().compare === true ? 'start' : S().compare || 'none'))));
     setNote();
     if (how === 'chrome') { fitFrames(); return; }
     setPlaying(false);
