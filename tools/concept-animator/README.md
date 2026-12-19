@@ -3,7 +3,8 @@
 An editor for the animated concept diagrams in CS3. One concept per tab; every aspect of a concept sits on a control;
 the preview is the same player that every exported snippet carries, so what plays here is what plays on the page.
 
-Open `dist/concept-animator.html` in a browser (it is one self contained file), or the published private page.
+Open `dist/concept-animator.html` in a browser (it is one self contained file), or the private page at
+https://claude.ai/artifact/DeTLb9qANkGb8YNEjSKQvk (concepts save in the browser that opens it).
 
 ## What it does
 

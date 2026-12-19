@@ -621,7 +621,7 @@
     $('#exportNote').textContent = exKind === 'css'
       ? 'The shared stylesheet on its own. The snippet already carries it; use this to move it into the site stylesheet.'
       : exKind === 'page'
-        ? 'A whole page with the drawing in it, to open on its own or check on a phone.'
+        ? 'A whole page with the drawing in it. Paste it into an empty .html file to open it on its own or check it on a phone.'
         : 'Paste the snippet where the drawing should sit. It carries its own styles and script, plays when scrolled into view and shows the finished drawing to anyone with reduced motion on.';
   }
   $('#exportBtn').onclick = () => { showExport(); dlg.showModal(); };
@@ -636,14 +636,7 @@
     catch (er) { const r = document.createRange(); r.selectNodeContents($('#exportCode')); getSelection().removeAllRanges(); getSelection().addRange(r); b.textContent = 'Selected, press copy'; }
     setTimeout(() => (b.textContent = 'Copy'), 1500);
   };
-  $('#exportDownload').onclick = () => {
-    const kind = exKind === 'css' ? 'css' : 'html';
-    const blob = new Blob([exportText(exKind === 'snippet' ? 'page' : exKind)], { type: kind === 'css' ? 'text/css' : 'text/html' });
-    const a = document.createElement('a');
-    a.href = URL.createObjectURL(blob); a.download = slug(active().name) + (kind === 'css' ? '.css' : '.html');
-    document.body.appendChild(a); a.click(); a.remove();
-    setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  };
+
 
   // ---------- send back ----------
   function describe(c) {
