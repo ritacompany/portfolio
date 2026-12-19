@@ -62,5 +62,5 @@ Run against the old hook, the same cases show it blocked a one file fix and a tu
 ## Where it stands
 
 - Portfolio hooks: changed on this branch with a new suite, `.claude/hooks/tests/first-time-cases.mjs`. Every suite in `.claude/hooks/tests` passed before and after.
-- Harness kit: this session could not push to `ritacompany/claude-harness`, so the change is `setup/token-use/harness-hooks-first-time.patch`, one commit that applies to its main branch. Its suites pass with it (`kit-cases`, `kit-relay-cases`, `turn-check-cases`, `run.sh`). Once it lands, the CS3 branches pick it up by running `node kit/install.mjs` there again, which also adds the Read hook to their settings.
+- Harness kit: draft PR ritacompany/claude-harness#18 on branch `claude/setup-hooks-first-time`. The same commit is kept here as `setup/token-use/harness-hooks-first-time.patch`. Its suites pass (`kit-cases`, `kit-relay-cases`, `turn-check-cases`, `run.sh`). Once it lands, the CS3 branches pick it up by running `node kit/install.mjs` there again, which also adds the Read hook to their settings.
 - Open point for Chadwick: the personal CLAUDE.md says agents doing building, critique and judgment run on the main model, while the portfolio cost guard refuses any agent not on Sonnet or Haiku unless his message says Opus. The hook is unchanged; the two rules disagree and only he can pick.
