@@ -23,3 +23,6 @@ go
 ## 2026-12-18T23:26Z session 69ef46c9-460
 https://nayaramarques.com/design-system this website has perfect animations and things for our case study we can basically copy and modify and fine tune. this exact style of animation presenting concepts and the overall fantastic organizaiton of concepts is our reference. have a new session deep dive and super analye how hers are built so we can replicate the same style even for different concepts. have another session analyze it for the sake of organization and create and editor with sliders that allow me to modify all aspects of them. we can create concepts there as needed as we go along. we can add new animations in separate tabs with similar controls and such have a new session start crafting that base /unlazy
 
+## 2026-12-19T04:25Z session 69ef46c9-460
+can we please exchange the colors with dark mode lke our system, use our fonts, colors, etc.
+
