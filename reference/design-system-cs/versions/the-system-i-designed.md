@@ -126,3 +126,17 @@ what the kit lacked). His A edits kept: his intro's first sentence; his headline
 "their". Versions B and C were replaced without a fresh read; his edit count pointed at A only.
 Copy in `the-system-i-designed-r6.json`. Checks: humanizer as the skill; copy check pass; guard passed after the parts were
 reworded per version; local render. Reader check not rerun on round 6.
+
+## Round 7 (19 Dec): A only, refined
+His notes, read as a list:
+1. Go with A; refine only A for now (B and C off the canvas).
+2. The intro: the brand designer started the foundation of Mondai's brand identity, a few brand elements he used as the
+   base to develop the product. Respect her work (never sound like she had little), imply little was there without saying
+   it, imply he built part of the branding without claiming it.
+3. Work the feel into that paragraph, in new words: a brutalist hint inside a modern, familiar, customer facing product.
+   Don't repeat it elsewhere (the Feel part is gone from the display).
+4. Images: a new session finds how a brand system's very beginning is shown visually (session_01NtNprtau8DMg9ZPdbYNaEv,
+   branch claude/cs3-brand-start-visuals).
+5. A new session searches the swipe repo for ways to lay out the kit image, maybe a small bento, with labels and a few
+   supporting notes (session_01NtNprtZdj9gUYWx3K6RfpU, ritacompany/Swipe branch claude/cs3-starting-kit-layouts).
+Copy in `the-system-i-designed-r7.json`. Checks: humanizer as the skill; copy check pass; local render; guard passed.

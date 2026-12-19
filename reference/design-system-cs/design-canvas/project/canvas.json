@@ -10,24 +10,10 @@
    "y": 0
   },
   "system-a.dc.html": {
-   "h": 1450,
+   "h": 1400,
    "title": "The system I designed \u00b7 A",
    "w": 1440,
    "x": -1520,
-   "y": 1100
-  },
-  "system-b.dc.html": {
-   "h": 1450,
-   "title": "The system I designed \u00b7 B",
-   "w": 1440,
-   "x": -3040,
-   "y": 1100
-  },
-  "system-c.dc.html": {
-   "h": 1450,
-   "title": "The system I designed \u00b7 C",
-   "w": 1440,
-   "x": -4560,
    "y": 1100
   }
  },
@@ -41,8 +27,6 @@
  },
  "noteOrder": [
   "title",
-  "label-C",
-  "label-B",
   "label-A",
   "s-master"
  ],
@@ -50,49 +34,31 @@
   "label-A": {
    "fill": "gray",
    "size": 40,
-   "text": "A \u00b7 Where it started\nThe kit beside today, then green and the tinted neutrals in full, colour, type and feel short.",
+   "text": "A \u00b7 refined\nNew intro: the brand designer's foundation, what you grew from it and the feel. Feel no longer repeats below.",
    "w": 640,
    "x": -1520,
-   "y": 640
-  },
-  "label-B": {
-   "fill": "gray",
-   "size": 40,
-   "text": "B \u00b7 Then and now\nTwo columns: what the brand gave on the left, what you designed on the right, row by row.",
-   "w": 640,
-   "x": -3040,
-   "y": 640
-  },
-  "label-C": {
-   "fill": "gray",
-   "size": 40,
-   "text": "C \u00b7 From the brand to the product\nA table of each piece, what the brand gave and what you designed, then the kit beside today.",
-   "w": 640,
-   "x": -4560,
    "y": 640
   },
   "s-master": {
    "fill": "gray",
    "size": 40,
-   "text": "The system I designed, round 6\nBuilt on a before and after: the kit beside today, each part from what was there to what you made. The intro only sets it up. Green and the neutrals get the most room.\nMy pick: A. On A, I read your 'as them founding designer' edit as 'their'.",
+   "text": "The system I designed, A refined\nOnly A now. The intro carries the brand foundation and the feel; the parts below are green, neutrals, colour and type. Image frames wait on the two research sessions.",
    "w": 520,
    "x": 1520,
    "y": 0
   },
   "title": {
    "kind": "title1",
-   "maxW": 4400,
-   "text": "The system I designed, round 6",
+   "maxW": 1440,
+   "text": "The system I designed, A refined",
    "w": 240,
-   "x": -4560,
+   "x": -1520,
    "y": 380
   }
  },
  "order": [
   "Main.dc.html",
-  "system-a.dc.html",
-  "system-b.dc.html",
-  "system-c.dc.html"
+  "system-a.dc.html"
  ],
  "pages": [],
  "title": "CS3 design system case study"
