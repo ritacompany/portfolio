@@ -10,7 +10,7 @@
    "y": 0
   },
   "system-a.dc.html": {
-   "h": 1300,
+   "h": 1450,
    "title": "The system I designed \u00b7 A",
    "w": 1440,
    "x": -1520,
@@ -24,7 +24,7 @@
    "y": 1100
   },
   "system-c.dc.html": {
-   "h": 1600,
+   "h": 1450,
    "title": "The system I designed \u00b7 C",
    "w": 1440,
    "x": -4560,
@@ -50,7 +50,7 @@
   "label-A": {
    "fill": "gray",
    "size": 40,
-   "text": "A \u00b7 Where it started\nOpens on you joining, then the brand's first pieces one by one: button, colour, neutrals, type, feel.",
+   "text": "A \u00b7 Where it started\nThe kit beside today, then green and the tinted neutrals in full, colour, type and feel short.",
    "w": 640,
    "x": -1520,
    "y": 640
@@ -58,7 +58,7 @@
   "label-B": {
    "fill": "gray",
    "size": 40,
-   "text": "B \u00b7 Green as the voice\nOpens on green leading the brand, then colour takes most of the room, with type and feel after.",
+   "text": "B \u00b7 Then and now\nTwo columns: what the brand gave on the left, what you designed on the right, row by row.",
    "w": 640,
    "x": -3040,
    "y": 640
@@ -66,7 +66,7 @@
   "label-C": {
    "fill": "gray",
    "size": 40,
-   "text": "C \u00b7 From the brand to the product\nOpens on the pieces as seeds, then each one beside what it became and what you added.",
+   "text": "C \u00b7 From the brand to the product\nA table of each piece, what the brand gave and what you designed, then the kit beside today.",
    "w": 640,
    "x": -4560,
    "y": 640
@@ -74,7 +74,7 @@
   "s-master": {
    "fill": "gray",
    "size": 40,
-   "text": "The system I designed, round 5\nHeadlines no longer say the idea was yours: Mondai was still an idea when you joined. Nothing else changed.\nMy pick: A.",
+   "text": "The system I designed, round 6\nBuilt on a before and after: the kit beside today, each part from what was there to what you made. The intro only sets it up. Green and the neutrals get the most room.\nMy pick: A. On A, I read your 'as them founding designer' edit as 'their'.",
    "w": 520,
    "x": 1520,
    "y": 0
@@ -82,7 +82,7 @@
   "title": {
    "kind": "title1",
    "maxW": 4400,
-   "text": "The system I designed, round 5",
+   "text": "The system I designed, round 6",
    "w": 240,
    "x": -4560,
    "y": 380

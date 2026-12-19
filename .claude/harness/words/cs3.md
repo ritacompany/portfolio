@@ -254,3 +254,6 @@ I think this is definitely like where we show exactly like what was there in the
 ## 2026-12-18T23:40Z session 29b6ff23-dc6
 the idea is michaels not my own this feels a bit off but its getting better.
 
+## 2026-12-19T00:00Z session 29b6ff23-dc6
+"turning them something a team could build every screen from" is not a thing. you are putting a non related idea in here. you should also be using the tactic and case study tactic bank in each section what happened to doing that?
+

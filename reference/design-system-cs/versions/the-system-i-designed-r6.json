@@ -1,0 +1,147 @@
+{
+ "parts": [
+  {
+   "key": "green",
+   "label": "Green",
+   "was": "A green button, already in use on social marketing.",
+   "now": "Green became the colour that drives the product. I gave it the strongest voice on a screen and kept it for the moments that matter, so it never turns into decoration.",
+   "weight": "full"
+  },
+  {
+   "key": "neutrals",
+   "label": "Neutrals",
+   "was": null,
+   "now": "Every black, grey and white carries a very soft tint of green. It ties the dark interface to the green, so a screen reads as one family.",
+   "weight": "full"
+  },
+  {
+   "key": "colour",
+   "label": "Colour",
+   "was": "Four base colours: green, magenta, teal and orange.",
+   "now": "I built out every shade from each one.",
+   "weight": "short"
+  },
+  {
+   "key": "type",
+   "label": "Type",
+   "was": "Heebo and IBM Plex Sans.",
+   "now": "I added IBM Plex Mono for labels and figures.",
+   "weight": "short"
+  },
+  {
+   "key": "feel",
+   "label": "Feel",
+   "was": null,
+   "now": "Essences of brutalism, like mono labels and one loud colour, inside a clean interface built around the product.",
+   "weight": "short"
+  }
+ ],
+ "images": {
+  "kit": "The starting kit: the green button, four base colours, four brand images, Heebo and IBM Plex Sans",
+  "today": "One Mondai screen today"
+ },
+ "A": {
+  "eyebrow": "Where it started",
+  "head": "When I joined Mondai as their founding designer, it was still an idea and the beginning of a brand.",
+  "body": [
+   "Our brand designer had given Mondai its first pieces: a button, a few colours, some imagery and a pair of typefaces. Each one pointed the product in a direction. I designed the system from there."
+  ]
+ },
+ "B": {
+  "eyebrow": "Then and now",
+  "head": "As Mondai's founding designer, I joined a product that was still an idea and the beginning of a brand.",
+  "body": [
+   "The brand came from our brand designer as a handful of first pieces. They gave Mondai a direction before there was a product to carry it, so my early design work was taking each piece further."
+  ],
+  "parts": [
+   {
+    "key": "green",
+    "label": "Green",
+    "was": "The green button, seen on social marketing.",
+    "now": "The colour that drives the product, with the loudest voice on a screen. I save it for what matters most.",
+    "weight": "full"
+   },
+   {
+    "key": "neutrals",
+    "label": "Neutrals",
+    "was": null,
+    "now": "Greys, blacks and whites with a faint green tint, so the dark screens hold together with the accent.",
+    "weight": "full"
+   },
+   {
+    "key": "colour",
+    "label": "Colour",
+    "was": "Green, magenta, teal and orange.",
+    "now": "Full ranges of shades for all four.",
+    "weight": "short"
+   },
+   {
+    "key": "type",
+    "label": "Type",
+    "was": "Heebo and IBM Plex Sans.",
+    "now": "Plus IBM Plex Mono, my addition, for labels and figures.",
+    "weight": "short"
+   },
+   {
+    "key": "feel",
+    "label": "Feel",
+    "was": null,
+    "now": "A clean product interface with traces of brutalism: mono labels and a single loud colour.",
+    "weight": "short"
+   }
+  ],
+  "images": {
+   "kit": "Where it started: the button, the palette, the brand images and the typefaces",
+   "today": "Where it is now: a Mondai screen"
+  }
+ },
+ "C": {
+  "eyebrow": "From the brand to the product",
+  "head": "I joined as founding designer while Mondai was still only an idea and the beginning of a brand.",
+  "body": [
+   "What existed was the work of our brand designer, a few first pieces that set Mondai's direction. Each row pairs one of them with what I designed from it."
+  ],
+  "parts": [
+   {
+    "key": "green",
+    "label": "Green",
+    "was": "Green button used in social marketing",
+    "now": "I made green Mondai's lead colour. It carries the most weight on any screen and shows up where something needs attention.",
+    "weight": "full"
+   },
+   {
+    "key": "neutrals",
+    "label": "Neutrals",
+    "was": null,
+    "now": "A whisper of green runs through every neutral, from the darkest black to white, which keeps the whole interface feeling like one palette.",
+    "weight": "full"
+   },
+   {
+    "key": "colour",
+    "label": "Colour",
+    "was": "Green, magenta, teal, orange",
+    "now": "Each base colour now has a complete range of shades.",
+    "weight": "short"
+   },
+   {
+    "key": "type",
+    "label": "Type",
+    "was": "Heebo, IBM Plex Sans",
+    "now": "Mono joined them: IBM Plex Mono sets the labels and numbers.",
+    "weight": "short"
+   },
+   {
+    "key": "feel",
+    "label": "Feel",
+    "was": null,
+    "now": "Brutalist touches, such as mono labels and one bold colour, sit inside an interface that stays clean and puts the product first.",
+    "weight": "short"
+   }
+  ],
+  "images": {
+   "kit": "The brand's first pieces",
+   "today": "Mondai now"
+  }
+ },
+ "sources": "Sources: Mondai design decision log; my design chats."
+}

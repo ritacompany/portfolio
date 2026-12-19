@@ -112,3 +112,17 @@ longer say he started with or owned the idea: Mondai "was still an idea" when he
 names). Open: whether to credit the idea by role (founder or CEO); Michael's role is not in the record. Copy in
 `the-system-i-designed-r5.json`. Checks: humanizer as the skill; copy check pass; three lines in a local render; guard
 passed. Reader check not rerun (headlines only).
+
+## Round 6 (19 Dec): rebuilt on the tactics walk
+His notes: "turning them something a team could build every screen from" is not a thing, an unrelated idea; and every
+section should use the tactic and case study tactic banks.
+Tactics walk: `tactics-the-system-i-designed.md` (TACTICS OK). Section pick cs-t12 Before and after asserts a cause, support
+re-t37 Show the artifact, skip the adjective; runner up cs-t33. Headline pick cs-t16 Put the decision in the stress
+position, support cs-t27 Put the agent in the sentence; runner up re-t45. Blind readers chose both picks.
+What changed: the kit beside one Mondai screen today; every part goes from what the brand gave to what he designed;
+captions say only what the image shows; green and the tinted neutrals get the fuller line (anti cs-t48); the intro only
+sets up; the unrelated line is gone; headlines end on the start state. Neutrals and feel are marked "Added" (no claim about
+what the kit lacked). His A edits kept: his intro's first sentence; his headline edit "as them founding designer" read as
+"their". Versions B and C were replaced without a fresh read; his edit count pointed at A only.
+Copy in `the-system-i-designed-r6.json`. Checks: humanizer as the skill; copy check pass; guard passed after the parts were
+reworded per version; local render. Reader check not rerun on round 6.

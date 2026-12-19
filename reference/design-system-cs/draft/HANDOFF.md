@@ -8,6 +8,7 @@ first. Nothing here quotes Mondai sources.
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 19 Dec: **the system I designed, round 6** on the canvas, built on its tactics walk (`versions/tactics-the-system-i-designed.md`). Every later section gets a walk before copy (docs/tactics/PROCESS.md); the outline walk in `asks/wave4/TACTICS-OUTLINE.md` is the starting point but a section whose job changed needs a fresh one.
 - 18 Dec, round 4: **the system I designed, round 4 on the canvas** (founding designer opener in every headline, intro only sets up, each fact named once). My pick A. Next: his notes, read back as a list.
 - 18 Dec, library done: **visual reference library** at https://claude.ai/artifact/X3ozAY9wEukp9KpQvN5RUt, `visual-library/LIBRARY.md` on branch claude/cs3-visual-library (draft PR #121, not merged here). 25 case studies, 186 visuals in 18 categories, picks per section. Gap: none shows a starting brand kit as its own image. Screenshots are private reference only.
 - 18 Dec, round 3: **the system I designed opens on what existed when he joined** (his notes, A4; `versions/the-system-i-designed.md` Round 3). My pick A. A research session is building a visual reference library from strong design system case studies (session_01NtNprrpCmrKAGE8wjDGGp8, branch claude/cs3-visual-library, `visual-library/LIBRARY.md` when done); image frames wait for it.
