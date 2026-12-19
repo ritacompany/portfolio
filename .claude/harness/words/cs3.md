@@ -289,12 +289,9 @@ Brand start visuals, my picks and notes:
 Alif Naufal (Layerice), Crevra branding (picked as a reference)
   if we really just need to show a couple of things like the colors we could do colors in the middle top box, imagery on the right top box, button style and text in the box below those or n the box below the right top box then on the left of that not have the two boxes but just text erxplaining like this is what we startee with" bsically explaining briefly exactlyw hat we were given which will connect and hlp them better underestand the purpose of the right content.
 
-<<<<<<< Updated upstream
-=======
 ## 2026-12-19T05:06Z session 7da30274-de3
 Like I said, this only has 2,700 views, and the channel put it up only has 300 subscribers. I think what we actually need is a section between these two sections. It's kind of a transition point that kind of just like explains how many components we had, how many components we had, maybe like all the different elements we had already created, started implementing things I guess before we started doing like the tokenization, like what we already had at that point, even though it wasn't tokenized, you know /unlazy  the layout thing here for the visualization
 
->>>>>>> Stashed changes
 ## 2026-12-19T05:08Z session e24b2fb7-ce4
 Very fine no, because in the middle top, that's one. Yes, for the colors. On the top right, that's pictures, but there's a smaller box underneath the top right. That's where the text types will go. And then below that, there's one that's below that, and the top center one, right? That goes horizontally, but like you know, the length of both widths, and then that's where the button information goes. Or we put the text there, maybe it was better in where we're going to put the text info because maybe there's more stuff because the button's just one button, maybe that's the only thing is. I feel like maybe we need more space for the button because we need to make sure they ended saying it's not clickable, right? So we might need to think about that, but we can figure it out in a little bit, like the details of how the layout will be later. And then I'm thinking like the supporting text that was like to the right of the header before that would copy the same layout before. So I'm going to repeat the exact same layout from the past section. So we can just like left align that plus the additional stuff we were going to put to the left that I mentioned /unlazy
 
