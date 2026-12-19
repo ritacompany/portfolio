@@ -1,0 +1,1569 @@
+{
+ "name": "Concept animation controls",
+ "version": 1,
+ "source": "nayaramarques.com/design-system, read 18 Dec 2026 with Playwright at 1440 and 390 wide",
+ "units": "Lengths are CSS px at the drawing's own size (1x). Times are real ms as the page plays them unless the note says authored; authored ms are multiplied by slowFactor.",
+ "sourceKey": {
+  "measured": "read from computed styles, page SVG or page scripts",
+  "estimate": "read off the raster cover image, not from code",
+  "inferred": "my reading, not a value on her page"
+ },
+ "requiredGroups": [
+  "story",
+  "layout",
+  "nodes",
+  "connectors",
+  "labels",
+  "type",
+  "colour",
+  "timing",
+  "easing",
+  "stagger",
+  "trigger"
+ ],
+ "groups": [
+  {
+   "id": "story",
+   "label": "Story devices",
+   "controls": [
+    {
+     "id": "ghostFirst",
+     "label": "Show the whole picture faint before it plays",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "steps not reached wait at 25% in every chapter figure",
+     "note": "The reader sees where the story ends before it starts."
+    },
+    {
+     "id": "wrongThenRight",
+     "label": "Open on the wrong version, then correct it",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "check figure: a dashed grey part is flagged, then the system part replaces it",
+     "note": ""
+    },
+    {
+     "id": "flagTheProblem",
+     "label": "Name the problem with a chip",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "check figure: a filled ink chip drops 3px into place under the wrong part",
+     "note": ""
+    },
+    {
+     "id": "scanLine",
+     "label": "A line sweeps the drawing to show something reading it",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "check figure: a 1px ink line with a 5% band travels 278 of 332 px",
+     "note": ""
+    },
+    {
+     "id": "scanDuration",
+     "label": "Sweep time",
+     "type": "range",
+     "unit": "ms",
+     "min": 500,
+     "max": 8000,
+     "step": 50,
+     "default": 3990,
+     "source": "measured",
+     "where": "scan 2100 authored ms x 1.9",
+     "note": ""
+    },
+    {
+     "id": "scanBand",
+     "label": "Sweep band strength",
+     "type": "range",
+     "unit": "%",
+     "min": 0,
+     "max": 30,
+     "step": 1,
+     "default": 5,
+     "source": "measured",
+     "where": "scan band fill-opacity 0.05",
+     "note": ""
+    },
+    {
+     "id": "travelDot",
+     "label": "A dot carries the work from one place to the next",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "where and triage figures: a dot fades in, moves along the connector, fades out",
+     "note": ""
+    },
+    {
+     "id": "travelDistance",
+     "label": "Dot travel",
+     "type": "range",
+     "unit": "px",
+     "min": 20,
+     "max": 200,
+     "step": 2,
+     "default": 84,
+     "source": "measured",
+     "where": "where figure dots travel 84 px; triage 40 px",
+     "note": ""
+    },
+    {
+     "id": "personEnters",
+     "label": "A person appears where a human decides",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "badge scales from 60% to full on triage",
+     "note": ""
+    },
+    {
+     "id": "emphasisOne",
+     "label": "Only one outcome is filled ink",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "overview: the ships card is the only filled card",
+     "note": ""
+    },
+    {
+     "id": "causeFirst",
+     "label": "Lines draw before the step they lead to",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "overview: a step fades in once 75% of its incoming lines have drawn",
+     "note": ""
+    },
+    {
+     "id": "closingPulse",
+     "label": "End by pulsing the place the story started",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "where figure: the system dims to 45% and back as the decision returns to it",
+     "note": ""
+    },
+    {
+     "id": "linkPulse",
+     "label": "Pulse a related part to tie two outcomes together",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "triage figure: a short arrow leaves the waiting part, then the becomes a component outcome dims to 45% and back",
+     "note": ""
+    },
+    {
+     "id": "restOnEnd",
+     "label": "Hold the finished picture before replaying",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "loop holds 2.5 s, then fades out and in over 0.6 s",
+     "note": ""
+    },
+    {
+     "id": "ambientFlow",
+     "label": "Keep a quiet flow running on a timeline",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "triage figure: four dots on the ship line, 3 s, 0.75 s apart",
+     "note": ""
+    },
+    {
+     "id": "beatCaption",
+     "label": "Caption for each beat",
+     "type": "select",
+     "options": [
+      "one present tense sentence, subject first",
+      "a short label",
+      "none"
+     ],
+     "default": "one present tense sentence, subject first",
+     "source": "measured",
+     "where": "every step bar sentence is one present tense sentence",
+     "note": ""
+    },
+    {
+     "id": "altStory",
+     "label": "The story written once in full",
+     "type": "select",
+     "options": [
+      "as the picture's accessible text",
+      "under the picture",
+      "off"
+     ],
+     "default": "as the picture's accessible text",
+     "source": "measured",
+     "where": "every chapter figure carries the whole story as one paragraph in its aria-label",
+     "note": ""
+    },
+    {
+     "id": "beats",
+     "label": "Beats per picture",
+     "type": "range",
+     "unit": "count",
+     "min": 2,
+     "max": 12,
+     "step": 1,
+     "default": 6,
+     "source": "measured",
+     "where": "her figures use 5, 6 and 8 beats; the overview 5",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "layout",
+   "label": "Layout",
+   "controls": [
+    {
+     "id": "frame",
+     "label": "Frame",
+     "type": "select",
+     "options": [
+      "cover (full content width, no slot)",
+      "figure (slot behind the drawing)"
+     ],
+     "default": "figure (slot behind the drawing)",
+     "source": "measured",
+     "where": ".cover and .fig",
+     "note": "Her opening diagram uses the wide frame and plays once; her chapter diagrams use the slot frame and loop."
+    },
+    {
+     "id": "canvasWidth",
+     "label": "Drawing width",
+     "type": "range",
+     "unit": "px",
+     "min": 280,
+     "max": 1040,
+     "step": 1,
+     "default": 592,
+     "source": "measured",
+     "where": "svg.dia width; cover is 1040",
+     "note": "Figure drawings are 592 wide inside a 688 column; the cover is 1040."
+    },
+    {
+     "id": "canvasHeight",
+     "label": "Drawing height",
+     "type": "range",
+     "unit": "px",
+     "min": 160,
+     "max": 700,
+     "step": 1,
+     "default": 369,
+     "source": "measured",
+     "where": "svg.dia heights 332, 468, 369",
+     "note": "Her three figures are 332, 468 and 369 tall."
+    },
+    {
+     "id": "slotPadding",
+     "label": "Slot padding",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 96,
+     "step": 4,
+     "default": 48,
+     "source": "measured",
+     "where": ".fig__picthe pad token padding",
+     "note": "24 at 640px wide and below."
+    },
+    {
+     "id": "slotPaddingPhone",
+     "label": "Slot padding on phone",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 48,
+     "step": 4,
+     "default": 24,
+     "source": "measured",
+     "where": ".fig__picthe pad token at max-width 640px",
+     "note": ""
+    },
+    {
+     "id": "slotRadius",
+     "label": "Slot corner radius",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 16,
+     "step": 1,
+     "default": 4,
+     "source": "measured",
+     "where": ".fig__pic border-radius",
+     "note": ""
+    },
+    {
+     "id": "figMarginTop",
+     "label": "Space above figure",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 96,
+     "step": 4,
+     "default": 32,
+     "source": "measured",
+     "where": ".fig margin-top (the s5 token)",
+     "note": ""
+    },
+    {
+     "id": "figMarginBottom",
+     "label": "Space below figure",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 96,
+     "step": 4,
+     "default": 48,
+     "source": "measured",
+     "where": ".fig margin-bottom (the s6 token)",
+     "note": ""
+    },
+    {
+     "id": "columns",
+     "label": "Columns of nodes",
+     "type": "range",
+     "unit": "count",
+     "min": 1,
+     "max": 8,
+     "step": 1,
+     "default": 5,
+     "source": "measured",
+     "where": "cover data-steps: five step columns",
+     "note": ""
+    },
+    {
+     "id": "columnGap",
+     "label": "Gap between columns",
+     "type": "range",
+     "unit": "px",
+     "min": 16,
+     "max": 160,
+     "step": 2,
+     "default": 60,
+     "source": "measured",
+     "where": "cover data-steps x ranges (214 to 274) at 1040 wide",
+     "note": ""
+    },
+    {
+     "id": "rowGap",
+     "label": "Gap between stacked nodes",
+     "type": "range",
+     "unit": "px",
+     "min": 8,
+     "max": 120,
+     "step": 2,
+     "default": 50,
+     "source": "estimate",
+     "where": "cover tokens, components, templates stack, from the 2x image",
+     "note": "Read off the raster cover, not CSS."
+    },
+    {
+     "id": "direction",
+     "label": "Flow direction",
+     "type": "select",
+     "options": [
+      "left to right",
+      "top to bottom"
+     ],
+     "default": "left to right",
+     "source": "measured",
+     "where": "cover and all three figures read left to right",
+     "note": ""
+    },
+    {
+     "id": "branching",
+     "label": "Branch shape",
+     "type": "select",
+     "options": [
+      "none",
+      "fan in",
+      "fan out",
+      "fan in and fan out"
+     ],
+     "default": "fan in and fan out",
+     "source": "measured",
+     "where": "cover: three parts fan into step 2; step 5 forks to ships and triage",
+     "note": ""
+    },
+    {
+     "id": "phoneBehaviour",
+     "label": "On phone",
+     "type": "select",
+     "options": [
+      "scale the drawing down",
+      "stack into a vertical version"
+     ],
+     "default": "scale the drawing down",
+     "source": "measured",
+     "where": "figures render at 294 wide on a 390 phone, so 10px labels show near 5px",
+     "note": "She scales; the stacked option is offered because her phone labels are too small to read (inferred)."
+    }
+   ]
+  },
+  {
+   "id": "nodes",
+   "label": "Nodes",
+   "controls": [
+    {
+     "id": "nodeWidth",
+     "label": "Node width",
+     "type": "range",
+     "unit": "px",
+     "min": 48,
+     "max": 320,
+     "step": 2,
+     "default": 124,
+     "source": "measured",
+     "where": "cover data-steps card x ranges, 124 wide at 1040",
+     "note": ""
+    },
+    {
+     "id": "nodeHeight",
+     "label": "Node height",
+     "type": "range",
+     "unit": "px",
+     "min": 24,
+     "max": 240,
+     "step": 2,
+     "default": 80,
+     "source": "estimate",
+     "where": "cover cards 80 to 128 tall at 1x, from the 2x image",
+     "note": "Hero node (AI builds) is the tallest; height is used for emphasis."
+    },
+    {
+     "id": "nodeRadius",
+     "label": "Node corner radius",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 16,
+     "step": 1,
+     "default": 4,
+     "source": "measured",
+     "where": "svg rect rx 4 (most common)",
+     "note": ""
+    },
+    {
+     "id": "nodeStroke",
+     "label": "Node outline weight",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 3,
+     "step": 0.25,
+     "default": 1,
+     "source": "measured",
+     "where": "svg rect stroke with no stroke-width set",
+     "note": ""
+    },
+    {
+     "id": "nodeFill",
+     "label": "Node fill",
+     "type": "select",
+     "options": [
+      "white card",
+      "slot tone",
+      "filled ink (emphasis)",
+      "none"
+     ],
+     "default": "white card",
+     "source": "measured",
+     "where": "svg fills #FFFFFF; ships card filled #111111",
+     "note": ""
+    },
+    {
+     "id": "nodeContent",
+     "label": "Node inside",
+     "type": "select",
+     "options": [
+      "icon and placeholder bars",
+      "label inside",
+      "icon only",
+      "empty"
+     ],
+     "default": "icon and placeholder bars",
+     "source": "measured",
+     "where": "cover cards and figure nodes",
+     "note": ""
+    },
+    {
+     "id": "placeholderBars",
+     "label": "Placeholder bars",
+     "type": "range",
+     "unit": "count",
+     "min": 0,
+     "max": 6,
+     "step": 1,
+     "default": 2,
+     "source": "measured",
+     "where": "cover cards hold 2 to 5 grey bars",
+     "note": ""
+    },
+    {
+     "id": "placeholderBarHeight",
+     "label": "Placeholder bar height",
+     "type": "range",
+     "unit": "px",
+     "min": 2,
+     "max": 12,
+     "step": 1,
+     "default": 5,
+     "source": "measured",
+     "where": "svg rect heights 4, 5, 6, 10",
+     "note": ""
+    },
+    {
+     "id": "iconSize",
+     "label": "Icon size",
+     "type": "range",
+     "unit": "px",
+     "min": 12,
+     "max": 40,
+     "step": 1,
+     "default": 24,
+     "source": "estimate",
+     "where": "cover icons about 24 at 1x; svg icons drawn on a 24 grid",
+     "note": ""
+    },
+    {
+     "id": "iconStroke",
+     "label": "Icon line weight",
+     "type": "range",
+     "unit": "px",
+     "min": 0.75,
+     "max": 3,
+     "step": 0.25,
+     "default": 1.5,
+     "source": "measured",
+     "where": "svg icon paths stroke-width 1.5, round caps and joins",
+     "note": ""
+    },
+    {
+     "id": "ghostState",
+     "label": "Pending node shown dashed",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "#hand: dashed 4 4 outline in #B9B4AB",
+     "note": "Used for the part that is wrong or not yet in the system."
+    },
+    {
+     "id": "personBadge",
+     "label": "Person badge on the node a human decides",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "circle r 11, white fill, ink outline, person glyph, on the node top right",
+     "note": ""
+    },
+    {
+     "id": "flagChip",
+     "label": "Flag chip under a node",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "#flag: filled ink, rx 2, white 8px caps",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "connectors",
+   "label": "Connectors",
+   "controls": [
+    {
+     "id": "route",
+     "label": "Route",
+     "type": "select",
+     "options": [
+      "orthogonal elbows",
+      "straight",
+      "curved"
+     ],
+     "default": "orthogonal elbows",
+     "source": "measured",
+     "where": "cover data-conn paths use only H and V segments",
+     "note": ""
+    },
+    {
+     "id": "connectorStroke",
+     "label": "Line weight",
+     "type": "range",
+     "unit": "px",
+     "min": 0.5,
+     "max": 3,
+     "step": 0.25,
+     "default": 1,
+     "source": "measured",
+     "where": "cover ink stroke-width 2 in the 2x drawing, so 1 at 1x; figure paths 1.5",
+     "note": "Figure drawings use 1.5."
+    },
+    {
+     "id": "connectorStyle",
+     "label": "Line style",
+     "type": "select",
+     "options": [
+      "solid",
+      "dashed",
+      "grey solid"
+     ],
+     "default": "solid",
+     "source": "measured",
+     "where": "cover__draw, cover__drawthe grey token (stroke-opacity .28), dashed via data-conn dash",
+     "note": ""
+    },
+    {
+     "id": "dashLength",
+     "label": "Dash length",
+     "type": "range",
+     "unit": "px",
+     "min": 2,
+     "max": 12,
+     "step": 1,
+     "default": 4,
+     "source": "measured",
+     "where": "svg stroke-dasharray 4 4",
+     "note": ""
+    },
+    {
+     "id": "greyOpacity",
+     "label": "Grey line strength",
+     "type": "range",
+     "unit": "%",
+     "min": 10,
+     "max": 100,
+     "step": 1,
+     "default": 28,
+     "source": "measured",
+     "where": ".cover__drawthe grey token stroke-opacity .28",
+     "note": ""
+    },
+    {
+     "id": "arrowhead",
+     "label": "Arrowhead",
+     "type": "select",
+     "options": [
+      "none",
+      "open chevron",
+      "dot"
+     ],
+     "default": "none",
+     "source": "measured",
+     "where": "cover connectors have no heads; the timeline line ends in an open chevron",
+     "note": ""
+    },
+    {
+     "id": "elbowOffset",
+     "label": "Elbow distance from source",
+     "type": "range",
+     "unit": "px",
+     "min": 8,
+     "max": 80,
+     "step": 1,
+     "default": 30,
+     "source": "measured",
+     "where": "cover path M428 145H489: 61 at 2x, about 30 at 1x",
+     "note": ""
+    },
+    {
+     "id": "travellingDot",
+     "label": "Travelling dot on a connector",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "#dot, #wd1 to #wd3: a dot moves along the line as the step passes",
+     "note": ""
+    },
+    {
+     "id": "dotRadius",
+     "label": "Dot radius",
+     "type": "range",
+     "unit": "px",
+     "min": 1,
+     "max": 6,
+     "step": 0.5,
+     "default": 2.5,
+     "source": "measured",
+     "where": "svg circle r 2.5 and 4",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "labels",
+   "label": "Labels",
+   "controls": [
+    {
+     "id": "labelPlacement",
+     "label": "Label position",
+     "type": "select",
+     "options": [
+      "under the node",
+      "inside the node",
+      "beside the node"
+     ],
+     "default": "under the node",
+     "source": "measured",
+     "where": "cover: caps label under each card; figure nodes put caps labels inside or under",
+     "note": ""
+    },
+    {
+     "id": "labelGap",
+     "label": "Gap node to label",
+     "type": "range",
+     "unit": "px",
+     "min": 4,
+     "max": 32,
+     "step": 1,
+     "default": 14,
+     "source": "estimate",
+     "where": "cover: about 14 at 1x between card bottom and label",
+     "note": ""
+    },
+    {
+     "id": "labelCase",
+     "label": "Label case",
+     "type": "select",
+     "options": [
+      "uppercase",
+      "sentence case"
+     ],
+     "default": "uppercase",
+     "source": "measured",
+     "where": "every svg text is set in caps",
+     "note": ""
+    },
+    {
+     "id": "subLabel",
+     "label": "Second line under the label",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "cover: one sentence case line in muted; figures: a second caps line in a lighter grey",
+     "note": ""
+    },
+    {
+     "id": "labelMaxLines",
+     "label": "Label lines",
+     "type": "range",
+     "unit": "count",
+     "min": 1,
+     "max": 3,
+     "step": 1,
+     "default": 2,
+     "source": "measured",
+     "where": "cover: one two word label wraps to two lines",
+     "note": ""
+    },
+    {
+     "id": "stepCaption",
+     "label": "Caption per step under the drawing",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "step bar text: n / N and the step name, changes with each step",
+     "note": "Her captions are full sentences that say what happens in the step."
+    }
+   ]
+  },
+  {
+   "id": "type",
+   "label": "Type",
+   "controls": [
+    {
+     "id": "labelFamily",
+     "label": "Label typeface",
+     "type": "select",
+     "options": [
+      "Instrument Sans",
+      "EB Garamond",
+      "system sans",
+      "mono"
+     ],
+     "default": "Instrument Sans",
+     "source": "measured",
+     "where": "svg font-family Instrument Sans",
+     "note": ""
+    },
+    {
+     "id": "labelSize",
+     "label": "Label size",
+     "type": "range",
+     "unit": "px",
+     "min": 6,
+     "max": 16,
+     "step": 0.5,
+     "default": 10,
+     "source": "measured",
+     "where": "svg font-size 10",
+     "note": ""
+    },
+    {
+     "id": "labelWeight",
+     "label": "Label weight",
+     "type": "range",
+     "unit": "",
+     "min": 400,
+     "max": 700,
+     "step": 100,
+     "default": 600,
+     "source": "measured",
+     "where": "svg font-weight 600",
+     "note": ""
+    },
+    {
+     "id": "labelTracking",
+     "label": "Label letter spacing",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 3,
+     "step": 0.1,
+     "default": 1.4,
+     "source": "measured",
+     "where": "svg letter-spacing 1.4 (0.14em)",
+     "note": ""
+    },
+    {
+     "id": "chipSize",
+     "label": "Chip text size",
+     "type": "range",
+     "unit": "px",
+     "min": 6,
+     "max": 12,
+     "step": 0.5,
+     "default": 8,
+     "source": "measured",
+     "where": "#flag text 8px, letter-spacing 1.1",
+     "note": ""
+    },
+    {
+     "id": "subLabelSize",
+     "label": "Second line size",
+     "type": "range",
+     "unit": "px",
+     "min": 8,
+     "max": 16,
+     "step": 0.5,
+     "default": 11,
+     "source": "estimate",
+     "where": "cover sentence lines about 11 at 1x",
+     "note": ""
+    },
+    {
+     "id": "captionSize",
+     "label": "Step caption size",
+     "type": "range",
+     "unit": "px",
+     "min": 11,
+     "max": 16,
+     "step": 1,
+     "default": 13,
+     "source": "measured",
+     "where": ".bar__text font the small token 13/20",
+     "note": ""
+    },
+    {
+     "id": "captionLineHeight",
+     "label": "Step caption line height",
+     "type": "range",
+     "unit": "px",
+     "min": 14,
+     "max": 28,
+     "step": 1,
+     "default": 20,
+     "source": "measured",
+     "where": ".bar__text 13/20",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "colour",
+   "label": "Colour",
+   "controls": [
+    {
+     "id": "ink",
+     "label": "Ink (lines, outlines, primary labels)",
+     "type": "color",
+     "default": "#111111",
+     "source": "measured",
+     "where": "the ink token; svg #111111",
+     "note": ""
+    },
+    {
+     "id": "nodeFillColour",
+     "label": "Node fill",
+     "type": "color",
+     "default": "#FFFFFF",
+     "source": "measured",
+     "where": "svg #FFFFFF",
+     "note": ""
+    },
+    {
+     "id": "slot",
+     "label": "Slot behind the drawing",
+     "type": "color",
+     "default": "#EFEBE4",
+     "source": "measured",
+     "where": "the slot token",
+     "note": ""
+    },
+    {
+     "id": "paper",
+     "label": "Page",
+     "type": "color",
+     "default": "#FAF8F4",
+     "source": "measured",
+     "where": "the paper token, body background",
+     "note": ""
+    },
+    {
+     "id": "line",
+     "label": "Placeholder bars and dividers",
+     "type": "color",
+     "default": "#E2DED6",
+     "source": "measured",
+     "where": "the line token; svg #E2DED6",
+     "note": ""
+    },
+    {
+     "id": "labelSecondary",
+     "label": "Secondary label",
+     "type": "color",
+     "default": "#6B6B6B",
+     "source": "measured",
+     "where": "svg #6B6B6B (page muted is #696969)",
+     "note": ""
+    },
+    {
+     "id": "labelTertiary",
+     "label": "Tertiary label",
+     "type": "color",
+     "default": "#9A958C",
+     "source": "measured",
+     "where": "svg #9A958C",
+     "note": ""
+    },
+    {
+     "id": "ghost",
+     "label": "Ghost or pending outline",
+     "type": "color",
+     "default": "#B9B4AB",
+     "source": "measured",
+     "where": "svg #B9B4AB",
+     "note": ""
+    },
+    {
+     "id": "accent",
+     "label": "Accent (unused in her diagrams)",
+     "type": "color",
+     "default": "#CA0606",
+     "source": "measured",
+     "where": "the star token, used only on the site mark and footer",
+     "note": ""
+    },
+    {
+     "id": "dimOpacity",
+     "label": "Waiting step strength",
+     "type": "range",
+     "unit": "%",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "default": 25,
+     "source": "measured",
+     "where": "HOLD0(... .25): steps not yet reached sit at 25%",
+     "note": ""
+    },
+    {
+     "id": "rowDimOpacity",
+     "label": "Waiting row strength",
+     "type": "range",
+     "unit": "%",
+     "min": 0,
+     "max": 100,
+     "step": 1,
+     "default": 35,
+     "source": "measured",
+     "where": "#row0 to #row2 start at 35%",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "timing",
+   "label": "Motion timing",
+   "controls": [
+    {
+     "id": "stepEnter",
+     "label": "Step fade and rise",
+     "type": "range",
+     "unit": "ms",
+     "min": 100,
+     "max": 2000,
+     "step": 10,
+     "default": 900,
+     "source": "measured",
+     "where": "cover: each step card opacity 0 to 1 over 0.9 s",
+     "note": ""
+    },
+    {
+     "id": "riseDistance",
+     "label": "Rise distance",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 24,
+     "step": 1,
+     "default": 8,
+     "source": "measured",
+     "where": "cover translateY 8 to 0; figures 6; page entrances 12",
+     "note": ""
+    },
+    {
+     "id": "drawBase",
+     "label": "Line draw base time",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 1000,
+     "step": 10,
+     "default": 260,
+     "source": "measured",
+     "where": "cover line duration = min(900, 260 + length x 0.55)",
+     "note": ""
+    },
+    {
+     "id": "drawPerPx",
+     "label": "Line draw time per px",
+     "type": "range",
+     "unit": "ms/px",
+     "min": 0,
+     "max": 2,
+     "step": 0.05,
+     "default": 0.55,
+     "source": "measured",
+     "where": "same formula, length in 2x px",
+     "note": ""
+    },
+    {
+     "id": "drawMax",
+     "label": "Line draw cap",
+     "type": "range",
+     "unit": "ms",
+     "min": 200,
+     "max": 2000,
+     "step": 10,
+     "default": 900,
+     "source": "measured",
+     "where": "same formula",
+     "note": ""
+    },
+    {
+     "id": "stepHoldMin",
+     "label": "Shortest step",
+     "type": "range",
+     "unit": "ms",
+     "min": 500,
+     "max": 4000,
+     "step": 50,
+     "default": 1300,
+     "source": "measured",
+     "where": "cover stepMs = max(1300, lead x .75 + 900, tail + 300)",
+     "note": ""
+    },
+    {
+     "id": "figureStepFade",
+     "label": "Figure element fade",
+     "type": "range",
+     "unit": "ms",
+     "min": 100,
+     "max": 2000,
+     "step": 10,
+     "default": 840,
+     "source": "measured",
+     "where": "timeline fades 600 x 1.4 after the slow factor",
+     "note": ""
+    },
+    {
+     "id": "slowFactor",
+     "label": "Slow factor on authored times",
+     "type": "range",
+     "unit": "x",
+     "min": 0.5,
+     "max": 3,
+     "step": 0.1,
+     "default": 1.9,
+     "source": "measured",
+     "where": "SLOW = 1.9, so each step holds about 2 s",
+     "note": ""
+    },
+    {
+     "id": "endHold",
+     "label": "Hold on the finished state",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 8000,
+     "step": 100,
+     "default": 2500,
+     "source": "measured",
+     "where": "HOLD = 2500 before the loop restarts",
+     "note": ""
+    },
+    {
+     "id": "resetFade",
+     "label": "Reset fade out and in",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 2000,
+     "step": 50,
+     "default": 600,
+     "source": "measured",
+     "where": "RESET = 600, half out and half in",
+     "note": ""
+    },
+    {
+     "id": "headFade",
+     "label": "Arrowhead fade",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 1000,
+     "step": 10,
+     "default": 240,
+     "source": "measured",
+     "where": "cover head opacity over 0.24 s, starting 60 ms before the line ends",
+     "note": ""
+    },
+    {
+     "id": "pulse",
+     "label": "Settle pulse",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 3000,
+     "step": 50,
+     "default": 1520,
+     "source": "measured",
+     "where": "opacity 1, .45, 1; 800 authored ms x 1.9 = 1520 real",
+     "note": ""
+    },
+    {
+     "id": "badgePop",
+     "label": "Badge scale in",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 1500,
+     "step": 50,
+     "default": 700,
+     "source": "measured",
+     "where": "#bd scale .6 to 1; 500 authored ms x 1.4 = 700 real",
+     "note": ""
+    },
+    {
+     "id": "ambientLoop",
+     "label": "Ambient dot loop",
+     "type": "range",
+     "unit": "ms",
+     "min": 500,
+     "max": 8000,
+     "step": 100,
+     "default": 3000,
+     "source": "measured",
+     "where": ".dia .flow: 3 s linear, infinite, 540 px travel",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "easing",
+   "label": "Easing",
+   "controls": [
+    {
+     "id": "easeStep",
+     "label": "Step card enter",
+     "type": "select",
+     "options": [
+      "cubic-bezier(.22,1,.36,1)",
+      "cubic-bezier(.4,0,.2,1)",
+      "cubic-bezier(.45,0,.2,1)",
+      "cubic-bezier(.65,0,.35,1)",
+      "linear",
+      "ease-out"
+     ],
+     "default": "cubic-bezier(.22,1,.36,1)",
+     "source": "measured",
+     "where": "site EASE [.22, 1, .36, 1]",
+     "note": ""
+    },
+    {
+     "id": "easeDraw",
+     "label": "Line draw",
+     "type": "select",
+     "options": [
+      "cubic-bezier(.22,1,.36,1)",
+      "cubic-bezier(.4,0,.2,1)",
+      "cubic-bezier(.45,0,.2,1)",
+      "cubic-bezier(.65,0,.35,1)",
+      "linear",
+      "ease-out"
+     ],
+     "default": "cubic-bezier(.45,0,.2,1)",
+     "source": "measured",
+     "where": "cover draw ease [.45, 0, .2, 1]",
+     "note": ""
+    },
+    {
+     "id": "easeFigure",
+     "label": "Figure elements",
+     "type": "select",
+     "options": [
+      "cubic-bezier(.22,1,.36,1)",
+      "cubic-bezier(.4,0,.2,1)",
+      "cubic-bezier(.45,0,.2,1)",
+      "cubic-bezier(.65,0,.35,1)",
+      "linear",
+      "ease-out"
+     ],
+     "default": "cubic-bezier(.4,0,.2,1)",
+     "source": "measured",
+     "where": "case script E = cubic-bezier(.4,0,.2,1)",
+     "note": ""
+    },
+    {
+     "id": "easeBar",
+     "label": "Step bar fill",
+     "type": "select",
+     "options": [
+      "cubic-bezier(.22,1,.36,1)",
+      "cubic-bezier(.4,0,.2,1)",
+      "cubic-bezier(.45,0,.2,1)",
+      "cubic-bezier(.65,0,.35,1)",
+      "linear",
+      "ease-out"
+     ],
+     "default": "linear",
+     "source": "measured",
+     "where": "bar.run ease linear",
+     "note": ""
+    },
+    {
+     "id": "easeAmbient",
+     "label": "Ambient dots",
+     "type": "select",
+     "options": [
+      "cubic-bezier(.22,1,.36,1)",
+      "cubic-bezier(.4,0,.2,1)",
+      "cubic-bezier(.45,0,.2,1)",
+      "cubic-bezier(.65,0,.35,1)",
+      "linear",
+      "ease-out"
+     ],
+     "default": "linear",
+     "source": "measured",
+     "where": ".dia .flow linear",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "stagger",
+   "label": "Stagger",
+   "controls": [
+    {
+     "id": "lineLeadShare",
+     "label": "Step starts after this share of its lines",
+     "type": "range",
+     "unit": "%",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "default": 75,
+     "source": "measured",
+     "where": "cover: card delay = lead x .75",
+     "note": ""
+    },
+    {
+     "id": "siblingOffset",
+     "label": "Offset between sibling lines",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 1000,
+     "step": 10,
+     "default": 120,
+     "source": "measured",
+     "where": "cover data-conn at 120 (fork) and 380 (fan in)",
+     "note": ""
+    },
+    {
+     "id": "lineToNode",
+     "label": "Line before its node",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 600,
+     "step": 10,
+     "default": 190,
+     "source": "measured",
+     "where": "triage d1 at 4000, o1 at 4100 authored; 100 x 1.9 = 190 real",
+     "note": ""
+    },
+    {
+     "id": "siblingNodes",
+     "label": "Offset between sibling outcomes",
+     "type": "range",
+     "unit": "ms",
+     "min": 200,
+     "max": 4000,
+     "step": 50,
+     "default": 2090,
+     "source": "measured",
+     "where": "triage outcomes 1100 authored ms apart; x 1.9 = 2090 real",
+     "note": ""
+    },
+    {
+     "id": "ambientOffset",
+     "label": "Ambient dot spacing",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 2000,
+     "step": 50,
+     "default": 750,
+     "source": "measured",
+     "where": "four dots, delays 0, -0.75, -1.5, -2.25 s",
+     "note": ""
+    },
+    {
+     "id": "entranceStagger",
+     "label": "Page entrance stagger",
+     "type": "range",
+     "unit": "ms",
+     "min": 0,
+     "max": 600,
+     "step": 10,
+     "default": 120,
+     "source": "measured",
+     "where": "data-enter nth-child delays 120, 240, 360 on the home page",
+     "note": ""
+    },
+    {
+     "id": "order",
+     "label": "Order",
+     "type": "select",
+     "options": [
+      "follow the arrows",
+      "all at once",
+      "reverse"
+     ],
+     "default": "follow the arrows",
+     "source": "measured",
+     "where": "cover: lines draw in the direction of their arrows, then the step arrives",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "trigger",
+   "label": "Trigger",
+   "controls": [
+    {
+     "id": "mode",
+     "label": "Plays",
+     "type": "select",
+     "options": [
+      "once on view",
+      "loops while in view",
+      "on click"
+     ],
+     "default": "once on view",
+     "source": "measured",
+     "where": "cover plays once; the three figures loop while in view",
+     "note": ""
+    },
+    {
+     "id": "threshold",
+     "label": "Share in view to start",
+     "type": "range",
+     "unit": "%",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "default": 35,
+     "source": "measured",
+     "where": "cover IntersectionObserver threshold .35; figures .5",
+     "note": ""
+    },
+    {
+     "id": "thresholdLoop",
+     "label": "Share in view to loop",
+     "type": "range",
+     "unit": "%",
+     "min": 0,
+     "max": 100,
+     "step": 5,
+     "default": 50,
+     "source": "measured",
+     "where": "timeline threshold .5",
+     "note": ""
+    },
+    {
+     "id": "pauseOffscreen",
+     "label": "Stop when it leaves view",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "figures reset when not visible",
+     "note": ""
+    },
+    {
+     "id": "stepBar",
+     "label": "Show the step bar",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "makeBar under every played drawing",
+     "note": ""
+    },
+    {
+     "id": "reducedMotion",
+     "label": "Reduced motion shows the finished state",
+     "type": "toggle",
+     "default": true,
+     "source": "measured",
+     "where": "prefers-reduced-motion: finished drawing, no bar",
+     "note": ""
+    }
+   ]
+  },
+  {
+   "id": "stepbar",
+   "label": "Step bar",
+   "controls": [
+    {
+     "id": "barTrack",
+     "label": "Track weight",
+     "type": "range",
+     "unit": "px",
+     "min": 1,
+     "max": 4,
+     "step": 0.5,
+     "default": 2,
+     "source": "measured",
+     "where": ".bar__track height 2",
+     "note": ""
+    },
+    {
+     "id": "barTrackColour",
+     "label": "Track colour",
+     "type": "color",
+     "default": "#E2DED6",
+     "source": "measured",
+     "where": ".bar__track the line token",
+     "note": ""
+    },
+    {
+     "id": "barFillColour",
+     "label": "Fill colour",
+     "type": "color",
+     "default": "#111111",
+     "source": "measured",
+     "where": ".bar__fill the ink token",
+     "note": ""
+    },
+    {
+     "id": "tickHeight",
+     "label": "Tick height",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 16,
+     "step": 1,
+     "default": 8,
+     "source": "measured",
+     "where": ".bar__tick 1 x 8, top -3",
+     "note": ""
+    },
+    {
+     "id": "tickSpacing",
+     "label": "Tick spacing",
+     "type": "select",
+     "options": [
+      "even, shows order",
+      "by time"
+     ],
+     "default": "even, shows order",
+     "source": "measured",
+     "where": "makeBar: ticks spaced evenly, the bar shows order, never time",
+     "note": ""
+    },
+    {
+     "id": "barGap",
+     "label": "Gap drawing to bar",
+     "type": "range",
+     "unit": "px",
+     "min": 0,
+     "max": 32,
+     "step": 2,
+     "default": 8,
+     "source": "measured",
+     "where": ".fig .bar margin-top 8; cover 16",
+     "note": ""
+    },
+    {
+     "id": "counterWidth",
+     "label": "Counter width",
+     "type": "range",
+     "unit": "px",
+     "min": 24,
+     "max": 64,
+     "step": 2,
+     "default": 40,
+     "source": "measured",
+     "where": ".bar__n min-width 40",
+     "note": ""
+    }
+   ]
+  }
+ ],
+ "conceptTemplate": {
+  "about": "One concept visual as the editor should hold it: a short story told in beats. It describes the picture only; where it sits in CS3 is decided by the outline, not here.",
+  "fields": {
+   "name": "what the picture shows, in plain words",
+   "story": "the whole story in one paragraph; also the picture's accessible text",
+   "beats": "list of {sentence, device, parts}: one present tense sentence per beat, the story device it uses (see the story group) and the parts that change",
+   "startsFrom": "ghost (whole picture faint), empty, or the wrong version",
+   "personBeat": "index of the beat where a person decides, or null",
+   "emphasis": "the one part drawn in full ink weight or in the signal colour, or null",
+   "ending": "rests on the result, or returns to where it started"
+  },
+  "example": {
+   "name": "example concept",
+   "story": "Placeholder to show the shape.",
+   "beats": [
+    {
+     "sentence": "Something happens to one part.",
+     "device": "wrongThenRight",
+     "parts": [
+      "part a"
+     ]
+    }
+   ],
+   "startsFrom": "ghost",
+   "personBeat": null,
+   "emphasis": null,
+   "ending": "rests on the result"
+  }
+ }
+}
