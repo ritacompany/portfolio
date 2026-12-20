@@ -16,6 +16,16 @@ Tokens saved are per block avoided. Every block also costs one extra step that r
 | `usage-checkpoint.mjs` | CS2 is checkpointed at 75% of the 5 hour limit and stopped at 90% | The ask for usage numbers names a desktop app tool. In cloud sessions, which do not have it, the ask is skipped. Where the tool exists it still asks. Thresholds still fire on any numbers that do arrive. | `first-time-cases.mjs`: high usage in a cloud session still forces the checkpoint; on a computer the ask still appears | About 110 tokens every fifth prompt, plus the step spent hunting for a tool that is not there |
 | `cs2-cost-guard.mjs` | Agents run on Sonnet or Haiku unless he asks for Opus, at most three a turn; a process doc is edited only with fix-the-process loaded | Tells the agent rules once per session at the prompt (about 50 tokens) and, on the first read of a process doc, says fix-the-process comes before editing it. The refusals are unchanged. | `first-time-cases.mjs`: an agent with no model, a fourth agent and a process doc edit without the skill are each still refused; `cost-guard-cases.mjs` | The brief resent (250 to 1,000 tokens) per refused Agent call; the findings session had four. For a process doc, the edit resent |
 
+## The one change in rule scope: needs his yes
+
+Everything above changes timing and wording only. This one changes what the agent model rule allows, so it is its own commit and does not land without Chadwick's yes.
+
+| Hook | Rule before | Rule now | How it decides | Test |
+|---|---|---|---|---|
+| `cs2-cost-guard.mjs` (pre, Agent) | Sonnet or Haiku only, unless his message says Opus (3 Nov fix) | Matches his personal CLAUDE.md: "Haiku or Sonnet for mechanical work (extraction, measuring, quote checks), the main model for building, critique and judgment" | Every Agent call names a model. Sonnet or Haiku always pass. Any other named model passes only when the brief's description or prompt has a line starting `Kind: building`, `Kind: critique` or `Kind: judgment`. No model, an unmarked brief or `Kind: mechanical` on the main model is refused. His message asking for Opus still lets any agent through, as before. The count limit per turn is unchanged. | `first-time-cases.mjs`: no model is refused even with a judgment line; Opus on mechanical or unmarked work is refused; the word judgment inside a sentence does not count; a fourth agent is still refused; building, critique and judgment agents on the main model pass |
+
+The marker is a line the session writes itself, so it holds only as honestly as the session labels the work. The label is in the brief Chadwick can read, which is the check on it.
+
 ## Hooks left as they are
 
 Each of these either never blocks, already tells its rule before the step or blocks after the change has landed so nothing big is resent.
@@ -63,4 +73,4 @@ Run against the old hook, the same cases show it blocked a one file fix and a tu
 
 - Portfolio hooks: changed on this branch with a new suite, `.claude/hooks/tests/first-time-cases.mjs`. Every suite in `.claude/hooks/tests` passed before and after.
 - Harness kit: draft PR ritacompany/claude-harness#18 on branch `claude/setup-hooks-first-time`. The same commit is kept here as `setup/token-use/harness-hooks-first-time.patch`. Its suites pass (`kit-cases`, `kit-relay-cases`, `turn-check-cases`, `run.sh`). Once it lands, the CS3 branches pick it up by running `node kit/install.mjs` there again, which also adds the Read hook to their settings.
-- Open point for Chadwick: the personal CLAUDE.md says agents doing building, critique and judgment run on the main model, while the portfolio cost guard refuses any agent not on Sonnet or Haiku unless his message says Opus. The hook is unchanged; the two rules disagree and only he can pick.
+- Agent models: the guard and his personal CLAUDE.md disagreed. The proposed alignment is the section above and needs his yes.

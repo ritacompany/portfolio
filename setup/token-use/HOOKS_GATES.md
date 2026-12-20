@@ -41,3 +41,8 @@ Scope: every hook keeps its rule and its strictness; only when and how it speaks
 
 - [x] G8: draft PR open and the parent session messaged with the link and one line per hook changed
   EVIDENCE: draft PR #129 stacked on #128; parent messaged 19 Dec (delivered)
+
+- [x] G9: the agent model rule matches his personal CLAUDE.md and still refuses what it should: no model refused, Opus on mechanical work refused, a judgment agent on the main model passes, the count cap holds
+  CHECK: node .claude/hooks/tests/first-time-cases.mjs | grep -cE "^ok   cost guard: (planted, a mechanical agent on Opus is still refused|planted, a judgment line does not excuse a missing model|a judgment agent on the main model goes through|planted, a fourth agent in a turn is still refused)"
+  EXPECT: /^4\s*$/
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=16071d0031f1/16 entries; EXPECT=matched; output-sha256=7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d; output-bytes=2

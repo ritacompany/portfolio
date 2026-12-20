@@ -2,7 +2,7 @@
 // Cost and process guards (3 Nov, his ask: rules that only live in WORKING_LOOP did not hold).
 // The 3 Nov session ran nine reader-check agents in one turn and grew to 375k tokens on Opus, with every
 // rule against it written down. Each guard below blocks instead of asking.
-//   pre:    PreToolUse. Agent: Sonnet or Haiku only, and at most three per turn (six once aggregate.py has
+//   pre:    PreToolUse. Agent: Sonnet or Haiku, or the main model on work marked Kind: building, critique or judgment; at most three per turn (six once aggregate.py has
 //           run in the turn, so one re-check round fits), unless his latest message asks for more or for Opus. Write/Edit on a process doc: fix-the-process must be loaded first.
 //   stop:   Stop. A process doc edited this session: a fix record in fixes/ written this session (by Write/Edit, or
 //           changed in git since the session began) must pass the skill's checker, from ~/.claude or the repo.
@@ -42,8 +42,17 @@ const skillLoaded = name => uses(since).some(x => x.name === 'Skill' && ((x.inpu
 if (mode === 'pre') {
   const tool = p.tool_name, inp = p.tool_input || {};
   if (tool === 'Agent' || tool === 'Task') {
-    const sonnet = /\b(sonnet|haiku)\b/i.test(inp.model || '');
-    if (!sonnet && !/\bopus\b/i.test(ask)) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Sub-agents run on Sonnet (model: "sonnet"); forks and Opus agents need him to ask for Opus. Pass model: "sonnet".' } });
+    // Models (20 Dec, aligned with his personal CLAUDE.md: "Haiku or Sonnet for mechanical work, the main model
+    // for building, critique and judgment"). Sonnet or Haiku always pass. A named main model (any other model value)
+    // passes when the brief marks its work with a line "Kind: building", "Kind: critique" or "Kind: judgment" at the
+    // start of a line in its description or prompt. His message asking for Opus still lets any agent through. Anything
+    // else is refused: no model (a fork), or the main model on unmarked or "Kind: mechanical" work.
+    const model = String(inp.model || '').trim();
+    const small = /\b(sonnet|haiku)\b/i.test(model);
+    const judgment = /(^|\n)\s*Kind:\s*(building|critique|judgment)\b/i.test([inp.description, inp.prompt].filter(Boolean).join('\n'));
+    if (!small && !/\bopus\b/i.test(ask) && !(model && judgment)) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: model
+      ? `The main model is for building, critique or judgment: add a line "Kind: building", "Kind: critique" or "Kind: judgment" to the brief, or pass model: "sonnet" for mechanical work.`
+      : 'Name a model: "sonnet" or "haiku" for mechanical work; the main model with a "Kind: building|critique|judgment" line for that work.' } });
     const before = uses(start).filter(x => (x.name === 'Agent' || x.name === 'Task') && x.id !== p.tool_use_id).length;
     const combined = uses(start).some(x => x.name === 'Bash' && /(^|[;&|(]\s*)python3?\s+(-\S+\s+)*\S*aggregate\.py\b/m.test((x.input && x.input.command) || ''));
     const cap = combined ? 6 : 3;
@@ -93,7 +102,7 @@ if (mode === 'prompt') {
   const ruleFlag = path.join(os.tmpdir(), `cs2-agent-rules-${String(p.session_id || 'x').slice(0, 40)}-${since}`);
   if (!fs.existsSync(ruleFlag)) {
     try { fs.writeFileSync(ruleFlag, ''); } catch {}
-    res.hookSpecificOutput = { hookEventName: 'UserPromptSubmit', additionalContext: 'Agent calls in this repo: pass model "sonnet" or "haiku" (Opus only when his message asks for Opus), and at most three per turn until aggregate.py has combined a round. A hook refuses anything else.' };
+    res.hookSpecificOutput = { hookEventName: 'UserPromptSubmit', additionalContext: 'Agent calls in this repo name a model: "sonnet" or "haiku" for mechanical work; the main model only with a line "Kind: building", "Kind: critique" or "Kind: judgment" in the brief (or when his message asks for Opus). At most three per turn until aggregate.py has combined a round. A hook refuses anything else.' };
   }
   const last = [...rows].reverse().find(e => e.type === 'assistant' && !e.isSidechain && e.message && e.message.model);
   const flag = path.join(os.tmpdir(), `cs2-opus-notice-${p.session_id || 'x'}`);
