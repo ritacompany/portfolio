@@ -156,3 +156,13 @@ Sources: blue, his words 19 Dec; Mondai DECISIONS.md 15 Dec (Blue 400 added to t
 for blue and magenta). INFERENCE: "from the wider palette" (his "I pulled that from the system"). Mono headers: DECISIONS.md
 26 Sep.
 Copy in `the-system-i-designed-r8.json`. Checks: humanizer as the skill; copy check pass; local render; guard passed.
+
+## Approved, 19 Dec
+His words, 04:49: "this is perfect now just need to settle the layout thing. but we can start that in a new session."
+Round 8 version A, word for word as it stood on the live canvas, with his hand edit "a soft touch of brutalism"
+(`the-system-i-designed-r8.json`). It is in the Master between the hero and "Setting it up", which moved down. The A
+artboard and its notes are off the canvas; one note above the Master says the written part is final and the layout and
+the two images wait for him. The two image slots (the starting kit, one Mondai screen today) stay placeholders.
+Open, his: the layout of this block and its images; whether "What I added" lifts out as its own short section.
+Checks: humanizer run as the skill in the publish turn (copy unchanged; the note is new); canvas guard passed on publish.
+Reader check on rounds 6 to 8 still owed.

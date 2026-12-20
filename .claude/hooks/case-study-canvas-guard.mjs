@@ -83,7 +83,11 @@ for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
     const style = (m[2].match(/style="([^"]*)"/) || [])[1] || '';
     const text = unesc(m[3]);
     if (!text) continue;
-    if (/text-transform:\s*uppercase/i.test(style) && !/^\d{2}\.\s/.test(text)) problems.push(`${name}: "${text.slice(0, 50)}" is set in capitals. Eyebrows are the topic in sentence case; only numbered sub point labels ("01. Progress") are capitals.`);
+    // Capitals belong to his label styles only (Label/14 C and Label/12 C, site/css/tokens.css: 12 or 14 px, set in
+    // capitals; his 19 Dec note: "we're supposed to be using more caps ... for the different parts and the labels for the
+    // big numbers"). Eyebrows, headlines and body stay sentence case.
+    const size = Number((style.match(/font-size:\s*(\d+)px/) || [])[1]) || 16;
+    if (/text-transform:\s*uppercase/i.test(style) && size > 14) problems.push(`${name}: "${text.slice(0, 50)}" is set in capitals at ${size}px. Capitals are for his label styles only (Label/14 C, Label/12 C); eyebrows, headlines and body are sentence case.`);
     const fs40 = /font-size:\s*40px/i.test(style);
     if (fs40) {
       const w = Number((style.match(/(?:^|;)\s*(?:max-)?width:\s*(\d+)px/) || [])[1]) || 800;
@@ -102,6 +106,15 @@ for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
     if (line && !body.includes(line.replace(/[‘’]/g, "'"))) problems.push(`${name}: the hero's left line must be the framework page's product line, word for word: "${line}".`);
     if (!/mondai-ring/.test(fs.readFileSync(f, 'utf8'))) problems.push(`${name}: the Mondai mark (site/assets/ui/mondai-mark.svg) goes above the hero's left line.`);
   }
+}
+// 5b. No hairline dividers on a version (his 19 Dec note: "you default to this weird like stroke thing ... this is not part
+//     of the system right now"). Solid 1px borders and rules are out; the dashed image slot frame stays.
+for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
+  const b = (index.boards || {})[path.basename(f)];
+  if (!b || !/·\s+[ABC]$/.test(b.title || '')) continue;
+  const src = fs.readFileSync(f, 'utf8').replace(/<(script|helmet)[\s\S]*?<\/\1>/gi, '');
+  const hits = (src.match(/border(?:-(?:top|bottom|left|right))?:\s*1px\s+solid|box-shadow:\s*inset 0 0 0 1px/gi) || []).length;
+  if (hits) problems.push(`${path.basename(f)}: ${hits} solid hairline stroke(s). Strokes are not part of his system; separate with space, his label styles or his frames instead.`);
 }
 // 6. Versions of a block differ in what they say, not only in layout (his 18 Dec: "these are all the same ... you didn't
 //    write these differently at all"). Two versions whose words overlap by more than 70% are one draft in two layouts.

@@ -1,10 +1,21 @@
 # Design system CS: handoff
 
+**19 Dec, later:** on his ask, a new section between "The system I designed" and "Setting it up" (working name already built: what existed before the tokens, 94 components). Round 1, versions A, B and C, is on the canvas left of the Master (`../versions/already-built.md`); pick C. Next: his notes, read back as a numbered list. The system I designed still waits for him on layout.
+
+**19 Dec, latest:** "The system I designed" (round 8 A, his hand edit kept) is approved and in the Master between the hero and "Setting it up". Next: his call on its layout and the two images. Canvas https://claude.ai/artifact/Nyi4rbxNHDv2oHaW3j9fY5. Then read "Read this first" below, where BRIEF.md in `../handoff-2026-12-19/` corrects it.
+
 29 Nov 2026, new CS3 lead (picked up on his ask of 29 Nov: "can you have a new session pick up where that
 left off then?"). CS3 is now written by `reference/design-system-cs/WORKING_LOOP.md` on main (his yes,
 28 Nov); where anything below or in `../outline-2/MATERIAL.md` differs, WORKING_LOOP wins. Branch
 `claude/busy-hawking-pf14c4`, draft PR #47 into `claude/design-system-cs-draft` (not merged). Read this
 first. Nothing here quotes Mondai sources.
+
+## Start here (19 Dec, 05:00): `../handoff-2026-12-19/BRIEF.md`
+
+The takeover brief for the next lead: his 19 Dec approval of "The system I designed" as written (layout open), his hand
+edit "a soft touch of brutalism", the task (into the Master, then wait for him on layout), what to read in order,
+corrections to the section below, and the read back to send before changing anything. The transcript of the child
+session is beside it.
 
 ## Read this first: CS3 at the close of the 14 to 19 Dec lead session
 
@@ -65,6 +76,7 @@ A partial clone of ritacompany/swipe may exist at /home/user/swipe in this conta
 
 ## Where it stands (14 Dec, newest first; read this before anything older below)
 
+- 19 Dec, new lead: **the system I designed is approved and in the Master** (round 8 A with his hand edit, between the hero and "Setting it up"; versions file "Approved, 19 Dec"). A artboard off the canvas. Waiting for him on the layout and the two images; nothing else started.
 - 19 Dec: **swipe layouts for the kit image done**: https://claude.ai/artifact/WBNm3tdFbokiKk3Msr8oyV (ritacompany/Swipe branch claude/cs3-starting-kit-layouts, draft PR #1, report cs3-starting-kit-layouts.md). Its pick: a small bento for the two up; a specimen strip if kit and today merge into one image. Brand start visuals session still running.
 - 19 Dec, later: **A only on the canvas**, refined (round 7). Two research sessions running for the kit image: brand start visuals (session_01NtNprtau8DMg9ZPdbYNaEv) and swipe layouts (session_01NtNprtZdj9gUYWx3K6RfpU).
 - 19 Dec: **the system I designed, round 6** on the canvas, built on its tactics walk (`versions/tactics-the-system-i-designed.md`). Every later section gets a walk before copy (docs/tactics/PROCESS.md); the outline walk in `asks/wave4/TACTICS-OUTLINE.md` is the starting point but a section whose job changed needs a fresh one.
