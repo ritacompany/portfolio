@@ -32,3 +32,6 @@ why would it take this long? also why is evry chat filling  up its tokens so muc
 ## 2026-12-19T04:51Z session 69ef46c9-460
 Yeah, but I don't want to just get rid of my hooks. Is there a way to like make that work just exactly the same without causing issues, though? /unlazy
 
+## 2026-12-20T04:43Z session 69ef46c9-460
+idk double check this hasnt been done already
+
