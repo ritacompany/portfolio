@@ -41,3 +41,6 @@ idk double check this hasnt been done already
 ## 2026-12-21T19:10Z session 69ef46c9-460
 test t
 
+## 2026-12-21T19:11Z session 69ef46c9-460
+no im sasying the strategy we created wtf? like the process
+
