@@ -52,3 +52,8 @@ Scope: every hook keeps its rule and its strictness; only when and how it speaks
   EXPECT: LABEL_CHECK_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=b1be2c42f4ce/16 entries; EXPECT=matched; output-sha256=a0164dab645c916b8a275ab57d3383467074f6a22272b2fc6dea881b5a1cf262; output-bytes=18
 
+- [x] G11: the 21 Dec live test gaps are closed: an honest "make the" build brief passes, "make sure" does not count, a judgment word in the description cannot carry a brief, a mechanical word there still catches a mislabel
+  CHECK: node .claude/hooks/tests/first-time-cases.mjs | node -e "const t=require('fs').readFileSync(0,'utf8');const names=['an honest build brief that says make passes','planted, make sure is not a request for work','planted, a judgment word in the description does not carry the brief','planted, a mechanical word in the description still catches a mislabel'];const ok=names.filter(n=>t.includes('ok   label check: '+n));console.log(ok.length===4&&/FIRST_TIME_CASES_PASS/.test(t)?'LIVE_GAPS_CLOSED':'LIVE_GAPS_OPEN '+ok.length)"
+  EXPECT: LIVE_GAPS_CLOSED
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=0bbfdf2f1e14/16 entries; EXPECT=matched; output-sha256=a2719d64bad8268ae896d43799fc1625bedd569cd3fbdd4d85d002e755fa1f89; output-bytes=17
+

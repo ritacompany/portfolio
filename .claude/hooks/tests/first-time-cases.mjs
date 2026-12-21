@@ -83,6 +83,12 @@ check('label check: planted, a mixed brief is refused with the split message', d
 check('label check: a refusal is one line', !/\n/.test(reasonOf(mixed)) && reasonOf(mixed).length < 300);
 check('label check: planted, a judgment label on a brief naming no such work is refused', denied(agentK('opus', 'Kind: judgment\nHave a look at the folder.')));
 check('label check: the same mechanical brief on Sonnet goes through', !denied(agentK('sonnet', 'Kind: judgment\n' + FX.screenshot_descriptions.text)));
+// 21 Dec live test: honest verbs with an object count; the description never carries judgment.
+check('label check: an honest build brief that says make passes', !denied(agentK('opus', 'Kind: building\nMake the story tab for the concept editor with a slider per beat.', 'Story tab')));
+check('label check: planted, make sure is not a request for work', denied(agentK('opus', 'Kind: building\nMake sure the folder is tidy.', 'Tidy')));
+const gamed = agentK('opus', 'Kind: building\nThe story tab for the concept editor, one slider per beat.', 'Story tab build');
+check('label check: planted, a judgment word in the description does not carry the brief', denied(gamed) && /names no building/.test(reasonOf(gamed)), reasonOf(gamed));
+check('label check: planted, a mechanical word in the description still catches a mislabel', denied(agentK('opus', 'Kind: critique\nReview the hero copy.', 'Screenshot each page')));
 const logRows = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
 const shotRow = logRows.find(r => r.description === 'Describe visuals');
 check('label check: every main model call is logged with time, session, description, Kind line, words matched and outcome', shotRow && shotRow.at && 'session' in shotRow && shotRow.kind === 'Kind: judgment' && shotRow.mechanical.includes('describe every visual') && shotRow.outcome === 'refuse');

@@ -47,7 +47,7 @@ if (mode === 'pre') {
     //   Sonnet or Haiku: always pass.
     //   His latest message asks for Opus: passes, as before.
     //   Any other named model: needs a line "Kind: building", "Kind: critique" or "Kind: judgment" in the brief, and
-    //   the label is checked against the brief itself with the word lists in agent-kinds.json: the brief must ask
+    //   the label is checked against the brief itself with the word lists in agent-kinds.json: the prompt must ask
     //   for judgment work and for no mechanical work. Mechanical words only: refused as mislabelled. Both: refused,
     //   split the mechanical part into a Sonnet agent. Neither: refused, the brief names no such work.
     //   No model (a fork runs on the main model): refused.
@@ -61,8 +61,11 @@ if (mode === 'pre') {
       const body = brief.replace(/(^|\n)\s*Kind:[^\n]*/gi, '\n');
       let lists = { judgment: [], mechanical: [] };
       try { lists = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'agent-kinds.json'), 'utf8')); } catch {}
-      const hits = list => [...new Set((list || []).flatMap(src => { const m = body.match(new RegExp('(?<![\\w-])(' + src + ')', 'gi')); return m ? m.map(x => x.toLowerCase()) : []; }))];
-      const j = hits(lists.judgment), m = hits(lists.mechanical);
+      // Judgment words count in the prompt only; the short description can add mechanical words (to catch a mislabel)
+      // but never judgment words, so a word there cannot carry a brief (21 Dec live test).
+      const strip = t => String(t || '').replace(/(^|\n)\s*Kind:[^\n]*/gi, '\n');
+      const hits = (list, text) => [...new Set((list || []).flatMap(src => { const m = text.match(new RegExp('(?<![\\w-])(' + src + ')', 'gi')); return m ? m.map(x => x.toLowerCase()) : []; }))];
+      const j = hits(lists.judgment, strip(inp.prompt)), m = hits(lists.mechanical, body);
       let reason = '';
       if (/\bopus\b/i.test(ask)) reason = '';
       else if (!model) reason = 'Name a model: "sonnet" or "haiku" for mechanical work, the main model only with a Kind line for building, critique or judgment.';
