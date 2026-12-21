@@ -46,3 +46,9 @@ Scope: every hook keeps its rule and its strictness; only when and how it speaks
   CHECK: node .claude/hooks/tests/first-time-cases.mjs | grep -cE "^ok   cost guard: (planted, a mechanical agent on Opus is still refused|planted, a judgment line does not excuse a missing model|a judgment agent on the main model goes through|planted, a fourth agent in a turn is still refused)"
   EXPECT: /^4\s*$/
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=16071d0031f1/16 entries; EXPECT=matched; output-sha256=7de1555df0c2700329e815b93b32c571c3ea54dc967b89e81ab73b9972b72d1d; output-bytes=2
+
+- [x] G10: the Kind label is checked against the brief: real mislabelled mechanical briefs and a mixed brief are refused, honest critique and build briefs pass, main model calls are logged, earlier catches hold
+  CHECK: node .claude/hooks/tests/first-time-cases.mjs | node -e "const t=require('fs').readFileSync(0,'utf8');const need=t.split('\n').filter(l=>/^(ok|FAIL) +(label check|cost guard)/.test(l));const bad=need.filter(l=>l.startsWith('FAIL'));console.log(need.length>=19&&!bad.length?'LABEL_CHECK_OK '+need.length:'LABEL_CHECK_BAD '+bad.join(';'))"
+  EXPECT: LABEL_CHECK_OK
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=b1be2c42f4ce/16 entries; EXPECT=matched; output-sha256=a0164dab645c916b8a275ab57d3383467074f6a22272b2fc6dea881b5a1cf262; output-bytes=18
+

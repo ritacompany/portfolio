@@ -68,6 +68,26 @@ check('cost guard: planted, the word judgment inside a sentence does not count',
 check('cost guard: a judgment agent on the main model goes through', !denied(agentK('opus', 'Kind: judgment\nCritique the outline.')));
 check('cost guard: a building agent marked in its description goes through', !denied(agentK('opus', 'Build the page.', 'Kind: building')));
 check('cost guard: a critique agent goes through', !denied(agentK('opus', 'Kind: critique\nReview it.')));
+// The Kind label is checked against the brief (21 Dec), with real briefs from this repo's history.
+const FX = JSON.parse(fs.readFileSync(path.join(hooks, 'tests/fixtures/agent-briefs.json'), 'utf8'));
+const logFile = path.join(dir, '.claude/logs/agent-models.jsonl');
+const reasonOf = r => { try { return JSON.parse(r.stdout).hookSpecificOutput.permissionDecisionReason; } catch { return ''; } };
+const shots = agentK('opus', 'Kind: judgment\n' + FX.screenshot_descriptions.text, 'Describe visuals');
+check('label check: planted, the visual library screenshot describe brief labelled judgment is refused as mechanical', denied(shots) && /Labelled Kind: judgment, but the brief asks for mechanical work/.test(reasonOf(shots)), reasonOf(shots));
+const claims = agentK('opus', 'Kind: critique\n' + FX.claim_check.text);
+check('label check: planted, the claim check brief labelled critique is refused', denied(claims) && /mechanical work/.test(reasonOf(claims)), reasonOf(claims));
+check('label check: the independent scorer brief labelled critique passes', !denied(agentK('opus', 'Kind: critique\n' + FX.independent_scorer.text)));
+check('label check: the CS2 calendar build brief labelled building passes', !denied(agentK('opus', 'Kind: building\n' + FX.calendar_build.text)));
+const mixed = agentK('opus', 'Kind: judgment\n' + FX.independent_scorer.text + '\n\n' + FX.claim_check.text);
+check('label check: planted, a mixed brief is refused with the split message', denied(mixed) && /Split the mechanical part into a Sonnet agent/.test(reasonOf(mixed)), reasonOf(mixed));
+check('label check: a refusal is one line', !/\n/.test(reasonOf(mixed)) && reasonOf(mixed).length < 300);
+check('label check: planted, a judgment label on a brief naming no such work is refused', denied(agentK('opus', 'Kind: judgment\nHave a look at the folder.')));
+check('label check: the same mechanical brief on Sonnet goes through', !denied(agentK('sonnet', 'Kind: judgment\n' + FX.screenshot_descriptions.text)));
+const logRows = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
+const shotRow = logRows.find(r => r.description === 'Describe visuals');
+check('label check: every main model call is logged with time, session, description, Kind line, words matched and outcome', shotRow && shotRow.at && 'session' in shotRow && shotRow.kind === 'Kind: judgment' && shotRow.mechanical.includes('describe every visual') && shotRow.outcome === 'refuse');
+check('label check: Sonnet calls are not logged', !logRows.some(r => r.model === 'sonnet'));
+check('label check: passes are logged too', logRows.some(r => r.outcome === 'pass' && r.judgment.length));
 check('cost guard: planted, a fourth agent in a turn is still refused', denied(agent([user('go'), tool('Agent', { model: 'sonnet' }), tool('Agent', { model: 'sonnet' }), tool('Agent', { model: 'sonnet' })], 'sonnet')));
 const psid = 'pr-' + Math.random();
 const ptr = transcript([user('hello')]);

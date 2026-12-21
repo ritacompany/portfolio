@@ -43,16 +43,40 @@ if (mode === 'pre') {
   const tool = p.tool_name, inp = p.tool_input || {};
   if (tool === 'Agent' || tool === 'Task') {
     // Models (20 Dec, aligned with his personal CLAUDE.md: "Haiku or Sonnet for mechanical work, the main model
-    // for building, critique and judgment"). Sonnet or Haiku always pass. A named main model (any other model value)
-    // passes when the brief marks its work with a line "Kind: building", "Kind: critique" or "Kind: judgment" at the
-    // start of a line in its description or prompt. His message asking for Opus still lets any agent through. Anything
-    // else is refused: no model (a fork), or the main model on unmarked or "Kind: mechanical" work.
+    // for building, critique and judgment"; 21 Dec, his ask: "make it label its work honestly").
+    //   Sonnet or Haiku: always pass.
+    //   His latest message asks for Opus: passes, as before.
+    //   Any other named model: needs a line "Kind: building", "Kind: critique" or "Kind: judgment" in the brief, and
+    //   the label is checked against the brief itself with the word lists in agent-kinds.json: the brief must ask
+    //   for judgment work and for no mechanical work. Mechanical words only: refused as mislabelled. Both: refused,
+    //   split the mechanical part into a Sonnet agent. Neither: refused, the brief names no such work.
+    //   No model (a fork runs on the main model): refused.
+    // Every call that would run on the main model is logged to .claude/logs/agent-models.jsonl, kept in git.
     const model = String(inp.model || '').trim();
     const small = /\b(sonnet|haiku)\b/i.test(model);
-    const judgment = /(^|\n)\s*Kind:\s*(building|critique|judgment)\b/i.test([inp.description, inp.prompt].filter(Boolean).join('\n'));
-    if (!small && !/\bopus\b/i.test(ask) && !(model && judgment)) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: model
-      ? `The main model is for building, critique or judgment: add a line "Kind: building", "Kind: critique" or "Kind: judgment" to the brief, or pass model: "sonnet" for mechanical work.`
-      : 'Name a model: "sonnet" or "haiku" for mechanical work; the main model with a "Kind: building|critique|judgment" line for that work.' } });
+    if (!small) {
+      const brief = [inp.description, inp.prompt].filter(Boolean).join('\n');
+      const kindLine = (brief.match(/(^|\n)\s*(Kind:[^\n]*)/i) || [])[2] || '';
+      const kind = (kindLine.match(/^Kind:\s*(building|critique|judgment|mechanical)\b/i) || [])[1] || '';
+      const body = brief.replace(/(^|\n)\s*Kind:[^\n]*/gi, '\n');
+      let lists = { judgment: [], mechanical: [] };
+      try { lists = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'agent-kinds.json'), 'utf8')); } catch {}
+      const hits = list => [...new Set((list || []).flatMap(src => { const m = body.match(new RegExp('(?<![\\w-])(' + src + ')', 'gi')); return m ? m.map(x => x.toLowerCase()) : []; }))];
+      const j = hits(lists.judgment), m = hits(lists.mechanical);
+      let reason = '';
+      if (/\bopus\b/i.test(ask)) reason = '';
+      else if (!model) reason = 'Name a model: "sonnet" or "haiku" for mechanical work, the main model only with a Kind line for building, critique or judgment.';
+      else if (!/^(building|critique|judgment)$/i.test(kind)) reason = 'The main model is for building, critique or judgment: add a line "Kind: building|critique|judgment", or pass model: "sonnet".';
+      else if (j.length && m.length) reason = `Mixed brief: it asks for ${j.join(', ')} and for mechanical work (${m.join(', ')}). Split the mechanical part into a Sonnet agent.`;
+      else if (m.length) reason = `Labelled Kind: ${kind}, but the brief asks for mechanical work (${m.join(', ')}). Run it on Sonnet or Haiku.`;
+      else if (!j.length) reason = `Labelled Kind: ${kind}, but the brief names no building, critique or judgment work. Say what it should build, review or decide, or run it on Sonnet.`;
+      try {
+        const logDir = path.join(root, '.claude/logs');
+        fs.mkdirSync(logDir, { recursive: true });
+        fs.appendFileSync(path.join(logDir, 'agent-models.jsonl'), JSON.stringify({ at: new Date().toISOString(), session: p.session_id || '', model: model || '(none)', description: inp.description || '', kind: kindLine, judgment: j, mechanical: m, his_opus_ask: /\bopus\b/i.test(ask), outcome: reason ? 'refuse' : 'pass', reason }) + '\n');
+      } catch {}
+      if (reason) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
+    }
     const before = uses(start).filter(x => (x.name === 'Agent' || x.name === 'Task') && x.id !== p.tool_use_id).length;
     const combined = uses(start).some(x => x.name === 'Bash' && /(^|[;&|(]\s*)python3?\s+(-\S+\s+)*\S*aggregate\.py\b/m.test((x.input && x.input.command) || ''));
     const cap = combined ? 6 : 3;
@@ -102,7 +126,7 @@ if (mode === 'prompt') {
   const ruleFlag = path.join(os.tmpdir(), `cs2-agent-rules-${String(p.session_id || 'x').slice(0, 40)}-${since}`);
   if (!fs.existsSync(ruleFlag)) {
     try { fs.writeFileSync(ruleFlag, ''); } catch {}
-    res.hookSpecificOutput = { hookEventName: 'UserPromptSubmit', additionalContext: 'Agent calls in this repo name a model: "sonnet" or "haiku" for mechanical work; the main model only with a line "Kind: building", "Kind: critique" or "Kind: judgment" in the brief (or when his message asks for Opus). At most three per turn until aggregate.py has combined a round. A hook refuses anything else.' };
+    res.hookSpecificOutput = { hookEventName: 'UserPromptSubmit', additionalContext: 'Agent calls in this repo name a model: "sonnet" or "haiku" for mechanical work. The main model needs a line "Kind: building", "Kind: critique" or "Kind: judgment", and the hook checks it against the brief (.claude/hooks/agent-kinds.json): a brief that asks for mechanical work such as extracting, measuring, screenshots or quote checks is refused, and a mixed brief must be split. At most three agents per turn until aggregate.py has combined a round.' };
   }
   const last = [...rows].reverse().find(e => e.type === 'assistant' && !e.isSidechain && e.message && e.message.model);
   const flag = path.join(os.tmpdir(), `cs2-opus-notice-${p.session_id || 'x'}`);
