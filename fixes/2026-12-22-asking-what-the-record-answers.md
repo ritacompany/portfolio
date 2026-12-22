@@ -3,7 +3,7 @@
 Status: not verified
 
 ## Evidence
-Bad output, the CS3 pickup session, 22 Dec: "When a design lead closes this case study, what is the one thing they should remember about you?"; "The four problem cards used to tie the whole page together, and they're gone. What should tie it together now?"; "Which of these real things could you still get your hands on for visuals later?"; "Your call: Should the harness get its own section again, right after setting it up?" His words: "yes duh? how do you not know that? ... why are you asking me shit like this without just checking the transcript data?"
+Bad output: the CS3 pickup session, 22 Dec, asked "When a design lead closes this case study, what is the one thing they should remember about you?"; "The four problem cards used to tie the whole page together, and they're gone. What should tie it together now?"; "Which of these real things could you still get your hands on for visuals later?"; "Your call: Should the harness get its own section again, right after setting it up?" His words: "yes duh? how do you not know that? ... why are you asking me shit like this without just checking the transcript data?"
 Expected: each answered from the approved outline (asks/wave4/OUTLINE.md, section 5 the harness), A4 in asks/APPROVED.md, his messages in .claude/harness/words/cs3.md, the transcripts and the Mondai repo team talk, with no question to him.
 
 ## Chain
@@ -26,16 +26,21 @@ Why not earlier layers: 1, nothing conflicts to remove; 2, the sources are right
 Replaces: no instruction text added. One hook, record-before-asking.py, on Stop and on PreToolUse for AskUserQuestion.
 
 ## Check
-Check: `python3 .claude/hooks/tests/record-before-asking-cases.py` (against the record before 22 Dec 19:00 UTC): the three bad questions must block, two new questions must pass.
-Result on bad output: before the hook existed, nothing blocked any of the four questions (no check ran); with the hook the three cases block with passages from the outline and his messages.
+Check: `python3 .claude/hooks/tests/record-before-asking-cases.py` runs the hook on the three questions he called out (the record cut at 22 Dec 19:00 UTC); each must exit 2 (blocked, with passages). Two new questions must exit 0.
+Result on bad output: FAIL before the fix. With no hook in place nothing searched the record, so all four questions reached him (exit 0 on every one; there was no check to run).
 
-## Fix
-Changed: added .claude/hooks/record-before-asking.py and its cases; wired it in .claude/settings.json (Stop, and PreToolUse matcher AskUserQuestion). It searches his messages, the transcripts and the approved outline and change log for the question's rarer words and blocks with the matching passages; a session that still needs to ask adds "record: checked, <why>".
-Instruction lines: +0 / -0. Net 0.
-Known limits: keyword matching. It missed "Which of these real things could you still get your hands on for visuals later?" (his answer lives in a later message and the animation work, not in matching words), and it blocked a new question about the blue tint (a false positive, cleared by the waiver line). It cannot read the Mondai repo.
+## Change
+Files changed: .claude/hooks/record-before-asking.py (new), .claude/hooks/tests/record-before-asking-cases.py (new), .claude/settings.json (Stop hook and PreToolUse on AskUserQuestion).
+Instruction lines: +0 / -0
+Net growth reason: n/a
 
-## Verify
-Fresh run: not done. Needed: a fresh CS3 session on this branch, given the pickup prompt, asked to continue; record whether any question it sends him was settled by the record, and whether the hook blocked it.
-Second case: not done. Needed: the same on the CS2 workstream (words log site.md or the CS2 record).
+## Verification
+Fresh run: not done. A fresh CS3 session on this branch, given the pickup prompt and asked to continue, has not been run.
 Before: four record-answered questions reached him in one sitting.
-After: three of the four block in the case test; not yet seen in a live session.
+After: in the case test, three of the four block with passages from the approved outline and his messages; not yet seen in a live session.
+Check result after: PASS on the case file ("CASES OK"); the AskUserQuestion path blocked the harness question (exit 2).
+Second case: not done (CS2 record, words log site.md).
+Enforcement test: the hook blocks a reply ending in "Your call:" about the harness section, and blocks the same text sent as a question card.
+
+## Report
+Unverified: whether a live session now stops asking. Known gaps: it missed the visuals question ("Which of these real things could you still get your hands on for visuals later?"), it blocked a new question about the blue tint (false positive, cleared with a "record: checked" waiver line) and it cannot read the Mondai repo. Needed: one fresh CS3 session run, watched for questions that reach Chadwick.
