@@ -1,6 +1,6 @@
 # Message index: everything Chadwick wrote about CS3
 
-Built by `index.mjs`; never edited by hand. 134 messages in time order (UTC), from the words file, the two transcripts
+Built by `index.mjs`; never edited by hand. 135 messages in time order (UTC), from the words file, the two transcripts
 and the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry
 no clock time, so their order is the order the words file gives them.
 
@@ -821,6 +821,12 @@ Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 7
 Topics: harness-section
 
 yes duh? how do you not know that? ther is a lot of detail there. what is the problem? seriously? i have put so much work into this conversation setting up. i have told you multiple times in that previous conversaiton about the harness it was discussed to. decent extent if you actually knew what you were doing that would be a non issue you results are clearly going to be shit still what is happening literally you need to be able to work in this conversation like you are from the other convo because you have full historical concept stop cutting importance from things because you should have easily been able to identify this. why are you asking me shit like this without just checking the transcript data?
+
+## W135 · 2026-12-22T19:22 · 29b6ff23-dc6
+Sources: words
+Topics: none
+
+this chat has been so bad im still not there
 
 ## Left out
 
