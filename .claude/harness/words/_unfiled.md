@@ -44,3 +44,6 @@ test t
 ## 2026-12-21T19:11Z session 69ef46c9-460
 no im sasying the strategy we created wtf? like the process
 
+## 2026-12-22T20:25Z session 69ef46c9-460
+im so confused at this ssession rn what is this
+
