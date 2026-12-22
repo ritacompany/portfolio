@@ -90,9 +90,40 @@
     const w = 4.744 / T; return { stiffness: w * w, damping: 2 * zeta * w, mass: 1, zeta };
   }
 
+  // ---- liquify: a soft brush that pushes the drawn word around, after the stretch. Works in page pixels at the
+  // 1461 design width. Every tool fades to nothing at the brush edge, so nothing outside it moves.
+  const REF = 1432.6;       // the word's width at the design width
+  // blobs: [{ x, y, w, vx, vy }] with the centre in pixels, w its share of the strength and v the travel, -1 to 1
+  function liquify(c, blobs, time) {
+    const R = c.liqSize / 2, o = Math.pow(2, c.liqOval / 100), rx = R * o, ry = R / o;
+    const n = mix(1.5, 4, c.liqSoft / 100), b = 0.9 * (c.liqBloat / 100), ax = c.liqAxis < 0 ? 1 + c.liqAxis / 100 : 1, ay = c.liqAxis > 0 ? 1 - c.liqAxis / 100 : 1;
+    const twirl = (c.liqTwirl / 100) * 2.1, push = (c.liqPush / 100) * 0.46, wave = (c.liqRipple / 100) * 0.3 * Math.min(ry, 260);
+    const k = (2 * Math.PI) / Math.max(10, c.liqWave), phase = 2 * Math.PI * c.liqRate * time;
+    return (x, y) => {
+      let mx = 0, my = 0;
+      for (const p of blobs) {
+        const dx = x - p.x, dy = y - p.y, s = (dx * dx) / (rx * rx) + (dy * dy) / (ry * ry);
+        if (s >= 1) continue;
+        const g = Math.pow(1 - s, n) * p.w;
+        mx += dx * b * g * ax; my += dy * b * g * ay;
+        if (twirl) { const t = twirl * g, C = Math.cos(t) - 1, Q = Math.sin(t), u = dx / rx, w = dy / ry; mx += (u * C - w * Q) * rx; my += (u * Q + w * C) * ry; }
+        if (push) { mx += push * rx * p.vx * g; my += push * ry * p.vy * g; }
+        if (wave) my += wave * Math.sin(k * x - phase) * g;
+      }
+      return [mx, my];
+    };
+  }
+  // keep the outer ends where they are: a point on the margin never moves and none crosses it
+  const pin = (d, m) => { const a = Math.abs(m); return a < 1e-6 ? d : d <= 0 ? d : d + m * (1 - Math.exp(-d / a)); };
+  function place(c, f, X, Y, W) {
+    const [mx, my] = f(X, Y); let x = X + mx;
+    if (c.liqHold) x = X < W / 2 ? pin(X, mx) : W - pin(W - X, -mx);
+    return [x, Y + my];
+  }
+
   function create(cfg, letters) {
     let c = cfg;
-    const st = { x: 0.5, vx: 0, y: 0.5, vy: 0, a: 0, idle: 0, t: 0, out: 0, speed: 0, lastX: 0.5, p: null, intro: Infinity };
+    const st = { x: 0.5, vx: 0, y: 0.5, vy: 0, a: 0, idle: 0, t: 0, out: 0, speed: 0, lastX: 0.5, p: null, intro: Infinity, bx: 0.5, bvx: 0, by: 0.5, bvy: 0, la: 0, lva: 0, lspeed: 0, trail: [] };
     const D = new Float64Array(N), F = new Float64Array(N + 1), DY = new Float64Array(N), FY = new Float64Array(N + 1);
     const shapeP = (p) => {
       // edge margin, then the pointer curve. 1 follows evenly, 3 lingers in the middle and hurries at the ends
@@ -100,8 +131,7 @@
       const s = (p - 0.5) * 2; const q = Math.sign(s) * Math.pow(Math.abs(s), c.curve) / 2 + 0.5;
       return mix(e, 1 - e, q);
     };
-    function toward(k, vk, target, dt) {
-      const f = followConstants(c);
+    function toward(k, vk, target, dt, f = followConstants(c)) {
       if (f.rate) { const n = target + (st[k] - target) * Math.exp(-f.rate * dt); st[vk] = (n - st[k]) / dt; st[k] = n; return; }
       const h = dt / 4;
       for (let i = 0; i < 4; i++) { st[vk] += (f.stiffness * (target - st[k]) - f.damping * st[vk]) * h; st[k] += st[vk] * h; }
@@ -126,6 +156,34 @@
       const idleGoal = c.idle === 'always' ? 1 : c.idle === 'away' && !on && !waiting && !keep ? 1 : 0;
       const Ti = Math.max(0.001, (idleGoal > st.idle ? c.enter : c.exit) / 1000 / 3);
       st.idle += (idleGoal - st.idle) * (1 - Math.exp(-dt / Ti));
+      brush(dt, on, waiting, keep, idleGoal);
+    }
+    // the brush has its own follow and its own strength, so it can run ahead of the stretch or lag behind it
+    function brush(dt, on, waiting, keep, idleGoal) {
+      const sweep = 0.5 + (Math.sin((Math.PI * st.t) / Math.max(0.2, c.sweep)) * c.range) / 200;
+      const here = on || waiting || keep, p = here && st.p ? st.p : idleGoal ? { x: sweep, y: 0.5 } : null;
+      const wob = { follow: 'spring', past: c.liqWobble };
+      if (p) {
+        const ty = c.liqPath === 'across' ? c.liqLevel / 100 : clamp(p.y, -0.3, 1.3);
+        if (Math.abs(st.la) < 0.004 && Math.abs(st.lva) < 0.02) { st.bx = p.x; st.by = ty; st.bvx = st.bvy = 0; st.trail.length = 0; }
+        const f = followConstants({ ...wob, time: c.liqTime });
+        toward('bx', 'bvx', p.x, dt, f); toward('by', 'bvy', ty, dt, f);
+      } else { st.bvx *= Math.exp(-dt / 0.1); st.bvy *= Math.exp(-dt / 0.1); }
+      st.lspeed += (Math.min(1, Math.hypot(st.bvx, st.bvy * 0.25) / 0.8) - st.lspeed) * (1 - Math.exp(-dt / 0.12));
+      let goal = c.liq && p ? (here ? 1 : c.idleAmount / 100) : 0; goal *= mix(1, st.lspeed, c.liqMove / 100);
+      toward('la', 'lva', goal, dt, followConstants({ ...wob, time: goal > st.la ? c.liqIn : c.liqOut }));
+      if (!goal && Math.abs(st.la) < 0.002 && Math.abs(st.lva) < 0.02) { st.la = 0; st.lva = 0; }
+      st.trail.push([st.t, st.bx, st.by, st.bvx, st.bvy]); while (st.trail.length > 1 && st.trail[1][0] < st.t - c.liqTrail / 1000) st.trail.shift();
+    }
+    function blobs(H, a) {
+      const T = c.liqTrail / 1000, K = T > 0.02 && st.trail.length > 1 ? 7 : 1, out = []; let sum = 0, j = st.trail.length - 1;
+      const soft = (v) => v / Math.sqrt(1 + v * v);
+      for (let i = 0; i < K; i++) {
+        const when = st.t - (T * i) / Math.max(1, K - 1); while (j > 0 && st.trail[j][0] > when + 1e-9) j--;
+        const q = st.trail[Math.max(0, j)] || [0, st.bx, st.by, st.bvx, st.bvy], w = 1 - i / K; sum += w;
+        out.push({ x: q[1] * REF, y: q[2] * H, w: w * a, vx: soft(q[3] * 1.6), vy: soft(q[4] * 0.5) });
+      }
+      for (const b of out) b.w /= sum; return out;
     }
     function spots() {
       const list = [];
@@ -152,15 +210,19 @@
       if (v > 0 && st.a > 0) total(density({ ...c, stretch: c.stretch * v, steps: 0, bend: 100, lean: 0, reach: Math.max(c.reach, 12) }, [{ at: clamp(st.y, 0, 1), a: st.a }], null, N, DY), N, FY);
       let hi = 0, lo = Infinity; for (let i = 0; i < N; i++) { if (D[i] > hi) hi = D[i]; if (D[i] < lo) lo = D[i]; }
       const introT = st.intro - c.introWait / 1000;
+      const la = st.la * (c.intro && st.intro < Infinity ? clamp(introT / (c.introTime / 1000), 0, 1) : 1);
+      // liquid(H): the brush for a word H pixels tall at the design width, or null when there is nothing to do
+      const liquid = c.liq && Math.abs(la) > 0.0005 ? (H) => { const f = liquify(c, blobs(H, la), st.t); return (X, Y) => place(c, f, X, Y, REF); } : null;
       return {
+        liquid, brush: { x: st.bx, y: st.by, a: la },
         x: (u) => at(F, N, u), y: v > 0 && st.a > 0 ? (u) => at(FY, N, u) : (u) => u,
-        density: D, widest: hi, narrowest: lo, still: st.a < 0.001 && st.idle < 0.003 && !(c.intro && introT < c.introTime / 1000),
+        density: D, widest: hi, narrowest: lo, still: st.a < 0.001 && !st.la && st.idle < 0.003 && !(c.intro && introT < c.introTime / 1000),
         opacity: c.intro && st.intro < Infinity ? clamp(c.introFade <= 0 ? (introT >= 0 ? 1 : 0) : introT / (c.introFade / 1000), 0, 1) : 1
       };
     }
     return {
       state: st, step, frame, set: (n) => { c = n; },
-      reset: () => Object.assign(st, { x: 0.5, vx: 0, y: 0.5, vy: 0, a: 0, idle: 0, t: 0, out: 0, speed: 0, p: null, intro: Infinity }),
+      reset: () => Object.assign(st, { bx: 0.5, bvx: 0, by: 0.5, bvy: 0, la: 0, lva: 0, lspeed: 0, trail: [], x: 0.5, vx: 0, y: 0.5, vy: 0, a: 0, idle: 0, t: 0, out: 0, speed: 0, p: null, intro: Infinity }),
       load: () => { st.intro = 0; }
     };
   }
@@ -189,7 +251,7 @@
     const out = []; let cur = null, x = 0, y = 0, sx = 0, sy = 0;
     const re = /([MLHVQZ])([^MLHVQZ]*)/g; let m;
     const line = (nx, ny) => {
-      const n = nx === x || ny === y ? (ny === y ? Math.ceil(Math.abs(nx - x) / 60) || 1 : Math.ceil(Math.abs(ny - y) / 40) || 1) : Math.ceil(Math.hypot(nx - x, ny - y) / 5);
+      const n = Math.ceil(Math.hypot(nx - x, ny - y) / (nx === x || ny === y ? 10 : 5)) || 1;
       for (let i = 1; i <= n; i++) cur.push([x + ((nx - x) * i) / n, y + ((ny - y) * i) / n]); x = nx; y = ny;
     };
     while ((m = re.exec(d))) {
@@ -209,15 +271,18 @@
   }
   // draw into a canvas context. box: { x, y, w, h } in the context's units; squash 1 is full height, held at the bottom
   function draw(ctx, w, fr, box, squash) {
+    const k = REF / box.w, liq = fr.liquid && fr.liquid(box.h * k);
     ctx.beginPath();
     for (const g of w.glyphs) for (const ct of g) {
       for (let i = 0; i < ct.length; i++) {
-        const X = box.x + box.w * fr.x(ct[i][0]), Y = box.y + box.h * (1 - (1 - fr.y(ct[i][1])) * squash);
+        let u = box.w * fr.x(ct[i][0]), q = box.h * fr.y(ct[i][1]);
+        if (liq) { const m = liq(u * k, q * k); u = m[0] / k; q = m[1] / k; }
+        const X = box.x + u, Y = box.y + box.h - (box.h - q) * squash;
         if (i) ctx.lineTo(X, Y); else ctx.moveTo(X, Y);
       }
       ctx.closePath();
     }
     ctx.fill('nonzero');
   }
-  root.Stretch = { create, word, draw, density, total, pull, followConstants, bezier, EASES, N };
+  root.Stretch = { create, word, draw, density, total, pull, followConstants, bezier, EASES, N, REF, liquify };
 })(typeof window === 'undefined' ? globalThis : window);

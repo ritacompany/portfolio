@@ -3,9 +3,10 @@
   const el = (t, a = {}, ...kids) => { const n = document.createElement(t); for (const k in a) if (k === 'class') n.className = a[k]; else if (k in n && k !== 'list') n[k] = a[k]; else n.setAttribute(k, a[k]); n.append(...kids); return n; };
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
-  // ---------- values. HERO is the Figma frame; motion starts on "For CDWK"
+  // ---------- values. HERO is the Figma frame. BASE is the first pass, kept because the start points build on it.
+  // SENT is what he sent back on 22 Dec and is where the tuner opens; LIQ is the liquify brush on top.
   const HERO = { weight: '500', side: 14.2, top: 79.8, height: 378.5, tracking: 0, ink: '#f2f1f8', ground: '#040405' };
-  const MOTION = {
+  const BASE = {
     way: 'wide', stretch: 80, reach: 13, peak: 1.6, lean: 0, bend: 100, steps: 0, vertical: 0,
     area: 'hero', track: 100, curve: 1, margin: 6, speed: 0,
     follow: 'spring', time: 650, past: 0,
@@ -14,19 +15,36 @@
     intro: true, introFrom: 'left', introAmount: 95, introTime: 1400, introWait: 100, introFade: 300, introEase: 'slow',
     squash: 0, squashOver: 380
   };
+  const SENT = {
+    ...BASE, stretch: 72, reach: 29.7, peak: 1.7, lean: -16, area: 'page', margin: 0, speed: 39,
+    time: 1480, past: 4, enter: 1030, introAmount: 56, introTime: 2550, introWait: 720, introFade: 360
+  };
+  const LIQ = {
+    liq: true, liqBloat: 30, liqPush: 0, liqTwirl: 0, liqRipple: 0,
+    liqSize: 640, liqOval: 0, liqSoft: 40, liqAxis: 0,
+    liqPath: 'across', liqLevel: 50, liqTime: 900, liqWobble: 15, liqTrail: 200, liqMove: 0, liqIn: 700, liqOut: 1200, liqHold: true,
+    liqWave: 180, liqRate: 0.6
+  };
+  const MOTION = { ...SENT, ...LIQ };
   const START = { ...MOTION, ...HERO };
   const FIGMA_RIGHT = 1424.4; // where the K ends in the Figma frame, kept only for the Figma comparison
   // versions saved before the margins matched held a left and a right edge: the left one now sets both
   const load = (s) => { const { left, right, ...rest } = s || {}; return { ...START, ...(left === undefined ? {} : { side: clamp(left, 0, 200) }), ...rest }; };
+  // a version he saved before liquify existed comes back as he saw it
+  const loadOld = (s) => load(s && 'liq' in s ? s : { ...s, liq: false });
   const PRESETS = [
-    ['cdwk', 'For CDWK', {}],
+    ['yours', 'Yours', {}],
     ['omse', 'OMSE', { stretch: 100, reach: 7.2, peak: 1.15, track: 0, curve: 3, margin: 0, area: 'page', follow: 'glide', time: 1000, enter: 300, exit: 600, leave: 'hold', idle: 'always', sweep: 7.85, range: 100, idleAmount: 100, intro: false, squash: 100, squashOver: 380 }],
     ['quiet', 'Quiet', { stretch: 38, reach: 22, peak: 2, time: 900, exit: 1200 }],
     ['blocks', 'Whole letters', { stretch: 78, reach: 14, peak: 2, bend: 0, time: 550 }],
     ['pinch', 'Pinch', { way: 'narrow', stretch: 100, reach: 13, peak: 2.4, time: 500 }],
     ['moving', 'When moving', { stretch: 90, reach: 14, speed: 100, enter: 250, exit: 1100, time: 420 }]
   ];
+  PRESETS.forEach((p) => { if (p[0] !== 'yours') p[2] = { ...BASE, liq: false, ...p[2] }; });
   const full = (p) => ({ ...START, ...p });
+  // brush picks: one tool on its own. The sliders under them mix tools
+  const TOOLS = [['bloat', 'Bloat', { liqBloat: 30 }], ['pinch', 'Pinch', { liqBloat: -45 }], ['push', 'Push', { liqPush: 70 }], ['twirl', 'Twirl', { liqTwirl: 35 }], ['ripple', 'Ripple', { liqRipple: 40 }], ['jelly', 'Jelly', { liqBloat: 25, liqPush: -35, liqRipple: 15 }]];
+  const toolOf = (p) => ({ liqBloat: 0, liqPush: 0, liqTwirl: 0, liqRipple: 0, ...p });
 
   const st = Tool.store('stretch-wordmark-v1', { v: START, ui: { page: 'desktop', rate: '1', compare: 'none' }, mine: [], notes: '', open: { start: true, shape: true, follow: true } });
   let v = load(st.get().v);
@@ -35,6 +53,7 @@
   // ---------- controls. [key, label, min, max, step, unit, low end, high end]
   const range = (k, name, min, max, step, unit = '', lo, hi, when, why) => ({ t: 'range', k, name, min, max, step, unit, lo, hi, when, why });
   const pick = (k, name, opts, when) => ({ t: 'pick', k, name, opts, when });
+  const LQ = (c) => c.liq;
   const GROUPS = {
     paneMotion: [
       ['start', 'Start from', 'starts'],
@@ -88,6 +107,36 @@
         { t: 'scroll' },
         range('squash', 'Word flattens', 0, 100, 1, '%', 'Scrolls away whole', 'Flat to a line'),
         range('squashOver', 'Flat after scrolling', 100, 800, 10, 'px', null, null, (c) => c.squash > 0, 'Raise Word flattens to use this.')
+      ]]
+    ],
+    paneLiquify: [
+      ['brush', 'Brush', [
+        { t: 'switch', k: 'liq', name: 'Liquify the word' },
+        { t: 'tools', when: LQ },
+        { t: 'graph', id: 'gMesh' },
+        range('liqBloat', 'Bloat or pinch', -100, 100, 1, '%', 'Pinch', 'Bloat', LQ, 'Turn liquify on to use these.'),
+        range('liqPush', 'Push', -100, 100, 1, '%', 'Drags behind you', 'Shoves ahead of you', LQ),
+        range('liqTwirl', 'Twirl', -100, 100, 1, '%', 'Turns left', 'Turns right', LQ),
+        range('liqRipple', 'Ripple', 0, 100, 1, '%', 'Still', 'Choppy', LQ),
+        range('liqWave', 'Ripple length', 30, 800, 1, 'px', 'Tight', 'Long swells', (c) => c.liq && c.liqRipple > 0, 'Raise Ripple to use these two.'),
+        range('liqRate', 'Ripple speed', -3, 3, 0.05, 'a sec', 'Runs left', 'Runs right', (c) => c.liq && c.liqRipple > 0)
+      ]],
+      ['brushShape', 'Brush shape', [
+        range('liqSize', 'Size', 80, 1800, 1, 'px', 'One stroke', 'Most of the word', LQ),
+        range('liqSoft', 'Softness', 0, 100, 1, '%', 'Firm edge', 'Soft edge', LQ),
+        range('liqOval', 'Oval', -100, 100, 1, '%', 'Tall', 'Wide', LQ),
+        range('liqAxis', 'Bloat direction', -100, 100, 1, '%', 'Up and down only', 'Sideways only', LQ)
+      ]],
+      ['brushMove', 'How it moves', [
+        pick('liqPath', 'Travels', [['across', 'Side to side'], ['pointer', 'With the pointer']], LQ),
+        range('liqLevel', 'Sits at', 0, 100, 1, '%', 'Top of the letters', 'Bottom', (c) => c.liq && c.liqPath === 'across', 'Only used when it travels side to side.'),
+        range('liqTime', 'Catches up in', 60, 3000, 10, 'ms', null, null, LQ),
+        range('liqWobble', 'Wobble', 0, 100, 1, '%', 'Settles straight away', 'Like jelly', LQ),
+        range('liqTrail', 'Trail', 0, 1500, 10, 'ms', 'One spot', 'Long smear', LQ),
+        range('liqMove', 'Needs movement', 0, 100, 1, '%', 'Works when still', 'Only while moving', LQ),
+        range('liqIn', 'Swells in', 60, 3000, 10, 'ms', null, null, LQ),
+        range('liqOut', 'Melts back in', 60, 4000, 10, 'ms', null, null, LQ),
+        { t: 'switch', k: 'liqHold', name: 'Keep the side margins', when: LQ }
       ]]
     ],
     paneWord: [
@@ -144,7 +193,7 @@
     }
     if (c.t === 'switch') {
       const i = el('input', { type: 'checkbox' }), n = el('label', { class: 'sw' }, c.name, i); i.onchange = () => change({ [c.k]: i.checked });
-      refresh.push(() => { i.checked = v[c.k]; moved(n); }); return n;
+      refresh.push(() => { i.checked = v[c.k]; moved(n); gate(n); }); return n;
     }
     if (c.t === 'colour') {
       const sw = el('input', { type: 'color' }), hx = el('input', { type: 'text', maxLength: 7 }); sw.setAttribute('aria-label', c.name + ' colour'); hx.setAttribute('aria-label', c.name + ' hex');
@@ -155,6 +204,15 @@
       refresh.push((skip) => { sw.value = v[c.k]; if (skip !== hx) hx.value = v[c.k]; }); return n;
     }
     if (c.t === 'button') { const b = el('button', { type: 'button', class: 'ghost', textContent: c.name, id: c.id }); refresh.push(() => (b.disabled = c.when && !c.when(v))); return b; }
+    if (c.t === 'tools') {
+      const n = el('div', { class: 'starts', role: 'group', 'aria-label': 'Brush' });
+      for (const [id, name, p] of TOOLS) {
+        const cv = el('canvas'), b = el('button', { type: 'button', class: 'start' }, cv, el('b', { textContent: name })); b.dataset.tool = id;
+        b.onclick = () => { change(toolOf(p), null, true); showAlone(); }; n.append(b);
+        refresh.push(() => { b.setAttribute('aria-pressed', String(Object.entries(toolOf(p)).every(([k, x]) => v[k] === x))); if (cv.offsetParent) mesh(fit(cv), { ...START, ...Object.fromEntries(Object.entries(toolOf(p)).map(([k, x]) => [k, clamp(x * 2, -95, 95)])), liqWave: 260, liqSoft: 10 }, 7.5, 24); });
+      }
+      refresh.push(() => gate(n)); return n;
+    }
     if (c.t === 'graph') { return el('div', { class: 'graph', id: c.id }, el('canvas'), el('div', { class: 'cap' }, el('span'), el('span', { class: 'n' }))); }
     if (c.t === 'scroll') {
       const r = el('input', { type: 'range', min: 0, max: 800, step: 'any', value: 0, id: 'scroll' }); r.setAttribute('aria-label', 'Scroll the preview');
@@ -166,7 +224,7 @@
   }
   for (const [pane, groups] of Object.entries(GROUPS)) for (const [id, name, items] of groups) {
     const d = el('details', { class: 'group' }); d.innerHTML = `<summary>${name} ${chev}</summary>`; d.dataset.g = id;
-    d.open = pane === 'paneWord' || !!(st.get().open || {})[id];
+    d.open = pane !== 'paneMotion' && (st.get().open || {})[id] === undefined || !!(st.get().open || {})[id];
     d.addEventListener('toggle', () => { st.set({ open: { ...st.get().open, [id]: d.open } }); drawGraphs(); });
     const box = el('div', { class: 'rows' }); d.append(box);
     if (items === 'starts') starts(box); else items.forEach((c) => box.append(control(c)));
@@ -188,8 +246,8 @@
     refresh.push(() => {
       mine.textContent = '';
       for (const m of st.get().mine) {
-        const on = ALL.every((c) => load(m.v)[c.k] === v[c.k]);
-        const a = el('button', { type: 'button', class: 'row' }, el('span', { textContent: m.name }), el('i', { textContent: on ? 'showing' : '' })); a.setAttribute('aria-current', String(on)); a.onclick = () => change(load(m.v), null, true);
+        const on = ALL.every((c) => loadOld(m.v)[c.k] === v[c.k]);
+        const a = el('button', { type: 'button', class: 'row' }, el('span', { textContent: m.name }), el('i', { textContent: on ? 'showing' : '' })); a.setAttribute('aria-current', String(on)); a.onclick = () => change(loadOld(m.v), null, true);
         const x = el('button', { type: 'button', class: 'ib', title: 'Delete ' + m.name }); x.setAttribute('aria-label', 'Delete ' + m.name); x.innerHTML = '<svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 8 8m0-8-8 8"/></svg>';
         x.onclick = () => { snap(); st.set({ mine: st.get().mine.filter((q) => q.id !== m.id) }); if (ui().compare === m.id) setUi({ compare: 'none' }); sync(); };
         mine.append(el('div', {}, a, x));
@@ -289,6 +347,10 @@
         f.x.save(); if (ui().page !== 'desktop') { f.x.beginPath(); f.x.rect(me.ox, 0, P.w * k, f.h); f.x.clip(); }
         f.x.globalAlpha = fr.opacity; f.x.fillStyle = c.ink;
         S.draw(f.x, me.word, fr, { x: me.ox + b.x * k, y: (b.y - scroll) * k, w: b.w * k, h: b.h * k }, sq); f.x.restore();
+        if (ring > performance.now() && c.liq && me === cells[0]) {
+          const q = b.w / S.REF, o = Math.pow(2, c.liqOval / 100), r = (c.liqSize / 2) * q * k; f.x.beginPath();
+          f.x.ellipse(me.ox + (b.x + b.w * fr.brush.x) * k, (b.y - scroll + b.h * fr.brush.y) * k, r * o, r / o, 0, 0, 7); f.x.strokeStyle = 'rgba(0,0,0,.6)'; f.x.lineWidth = 3; f.x.stroke(); f.x.strokeStyle = '#fff'; f.x.lineWidth = 1; f.x.stroke();
+        }
       }
       ptr.style.display = ghost ? '' : 'none'; if (ghost) ptr.style.transform = `translate(${me.ox + ghost.x * k - 4}px,${ghost.y * k - 2}px)`;
     };
@@ -297,11 +359,12 @@
   let cells = [];
   function compareCfg() {
     const id = ui().compare, p = PRESETS.find((x) => x[0] === id), m = st.get().mine.find((x) => x.id === id);
+    if (id === 'dry') return [{ ...v, liq: false }, 'Without liquify'];
     if (id === 'still') return [{ ...START, figmaRight: FIGMA_RIGHT, stretch: 0, intro: false, idle: 'off', squash: 0 }, 'Figma, at rest'];
-    if (p) return [full(p[2]), p[1] === 'For CDWK' ? 'For CDWK, as it started' : p[1]]; if (m) return [load(m.v), m.name]; return null;
+    if (p) return [full(p[2]), p[0] === 'yours' ? 'Yours, as you sent it' : p[1]]; if (m) return [loadOld(m.v), m.name]; return null;
   }
   function compareList() {
-    const s = $('#compare'), o = [['none', 'Nothing'], ['still', 'Figma, at rest'], ...PRESETS.map((p) => [p[0], p[1]]), ...st.get().mine.map((m) => [m.id, m.name])];
+    const s = $('#compare'), o = [['none', 'Nothing'], ['dry', 'Yours without liquify'], ['still', 'Figma, at rest'], ...PRESETS.map((p) => [p[0], p[0] === 'yours' ? 'Yours, as you sent it' : p[1]]), ...st.get().mine.map((m) => [m.id, m.name])];
     const key = JSON.stringify(o); if (s.dataset.key !== key) { s.dataset.key = key; s.textContent = ''; for (const [k, t] of o) s.append(el('option', { value: k, textContent: t })); }
     s.value = ui().compare; if (s.selectedIndex < 0) s.value = 'none';
   }
@@ -320,9 +383,13 @@
 
   // ---------- pointer: his own, or the played pass
   let mouse = null, playing = false, t = 0, scroll = 0, calm = false, reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  // while he works a control the pointer is on the panel, so the preview keeps showing the effect where he last pointed
+  let demo = 0, ring = 0, lastAt = null;
+  function showAlone(k) { if (still()) return; const n = performance.now(); if (!playing) { if (held || t) stop(); held = false; demo = n + 2200; } if (/^liq(Size|Oval|Soft|Level|Path)$/.test(k || '')) ring = n + 1200; calm = false; }
+  const spot = () => { const P = PAGES[ui().page], w = boxOf(v, ui().page); return lastAt && lastAt.x < P.w && lastAt.x > 0 ? lastAt : { x: P.w * 0.6, y: w.y + w.h / 2 - scroll }; };
   const PASS = 9;
   function wire(c) {
-    const put = (e) => { const r = c.root.getBoundingClientRect(); mouse = { x: (e.clientX - r.left - c.ox) / c.scale, y: (e.clientY - r.top) / c.scale }; if (playing || t) stop(); calm = false; };
+    const put = (e) => { const r = c.root.getBoundingClientRect(); mouse = lastAt = { x: (e.clientX - r.left - c.ox) / c.scale, y: (e.clientY - r.top) / c.scale }; demo = 0; if (playing || t) stop(); calm = false; };
     c.root.addEventListener('pointermove', put); c.root.addEventListener('pointerdown', put);
     for (const n of ['pointerleave', 'pointercancel']) c.root.addEventListener(n, () => { mouse = null; calm = false; });
     c.root.addEventListener('pointerup', (e) => { if (e.pointerType !== 'mouse') mouse = null; });
@@ -365,7 +432,7 @@
     if (held && !playing) { if (mouse) { held = false; stop(); } else { if (!calm) { paint(); calm = true; } return; } }
     if (still()) { if (!calm) { ghost = null; paint(); calm = true; } return; }
     if (playing) { t += dt; if (t >= PASS) { stop(); } else { ghost = script(t); } advance(dt, playing ? ghost : null); }
-    else { ghost = null; if (calm) return; advance(dt, mouse); }
+    else { ghost = null; if (calm) return; const own = !mouse && demo > now; advance(dt, mouse || (own ? spot() : null)); if (own || ring > now) { paint(); return; } }
     paint();
     // sleep once nothing is moving
     if (!playing && !mouse && cells.every((c) => c.last && c.last.still && (c.cfg.idle === 'off') && c.engine.state.a < 0.001)) calm = true;
@@ -394,9 +461,23 @@
     const iy = r[Math.min(300, Math.round((v.time / 3000) * 300))]; f.x.beginPath(); f.x.arc(tx, Y(iy), 5, 0, 7); f.x.fillStyle = '#fafaf9'; f.x.fill();
     const cap = g.querySelectorAll('.cap span'); cap[0].textContent = v.follow === 'spring' ? 'Drag: right is slower, up goes past' : 'Drag: right is slower'; cap[1].textContent = '3 s';
   }
-  function drawGraphs() { if (!cells.length) return; liveGraph(); drawFollow(); }
+  // the brush on a plain grid, so each tool reads at a glance
+  function mesh(f, c, cell, r) { // cell and r, the brush radius, in pixels of the picture
+    if (!f) return; const k = r / (c.liqSize / 2), W = f.w / k, H = f.h / k, nx = Math.round(f.w / cell), ny = Math.round(f.h / cell);
+    const g = S.liquify(c, [{ x: W / 2, y: H / 2, w: 1, vx: 0.85, vy: 0 }], 0.1), at = (x, y) => { const m = c.liq ? g(x, y) : [0, 0]; return [(x + m[0]) * k, (y + m[1]) * k]; };
+    f.x.strokeStyle = 'rgba(255,255,255,.5)'; f.x.lineWidth = 1; f.x.beginPath();
+    for (let i = 0; i <= nx; i++) for (let j = 0; j <= 60; j++) f.x[j ? 'lineTo' : 'moveTo'](...at((i / nx) * W, (j / 60) * H));
+    for (let i = 0; i <= ny; i++) for (let j = 0; j <= 120; j++) f.x[j ? 'lineTo' : 'moveTo'](...at((j / 120) * W, (i / ny) * H));
+    f.x.stroke();
+  }
+  function drawMesh() {
+    const g = $('#gMesh'); if (!g || !g.offsetParent) return; const cv = $('canvas', g), f = fit(cv); if (!f) return;
+    mesh(f, v, 13.5, 14 + 76 * Math.sqrt(v.liqSize / 1800)); g.querySelector('.cap span').textContent = 'Drag: up bloats, down pinches, out grows'; g.classList.toggle('off', !v.liq);
+  }
+  function drawGraphs() { if (!cells.length) return; liveGraph(); drawFollow(); drawMesh(); }
   function dragger(id, fn) { const g = $(id); g.addEventListener('pointerdown', (e) => { e.preventDefault(); g.setPointerCapture(e.pointerId); const s = { x: e.clientX, y: e.clientY, v: { ...v }, w: g.clientWidth, h: g.clientHeight, side: e.clientX < g.getBoundingClientRect().left + g.clientWidth / 2 ? -1 : 1 }; const mv = (m) => fn(m.clientX - s.x, m.clientY - s.y, s), up = () => { g.removeEventListener('pointermove', mv); g.removeEventListener('pointerup', up); g.removeEventListener('pointercancel', up); }; g.addEventListener('pointermove', mv); g.addEventListener('pointerup', up); g.addEventListener('pointercancel', up); }); }
   dragger('#gShape', (dx, dy, s) => change({ reach: +clamp(s.v.reach + ((dx * s.side) / s.w) * 100, 2, 45).toFixed(1), stretch: Math.round(clamp(s.v.stretch - dy, 0, 100)) }));
+  dragger('#gMesh', (dx, dy, s) => { if (!v.liq) return; change({ liqBloat: Math.round(clamp(s.v.liqBloat - dy, -100, 100)), liqSize: Math.round(clamp(s.v.liqSize + ((dx * s.side) / s.w) * 1800, 80, 1800)) }); showAlone('liqSize'); });
   dragger('#gFollow', (dx, dy, s) => change({ time: Math.round(clamp(s.v.time + (dx / s.w) * 3000, 60, 3000) / 10) * 10, ...(v.follow === 'spring' ? { past: Math.round(clamp(s.v.past - dy, 0, 100)) } : {}) }));
 
   // ---------- notes, send back
@@ -414,12 +495,13 @@
     Tool.send('Send back to the chat', `Wordmark stretch, Hero option 4\n\n${ch.length ? 'Changed\n' + ch.join('\n') : 'Nothing changed. These are the starting values.'}${n ? '\n\nNotes\n' + n : ''}\n\nAll values\nconst WORDMARK_STRETCH = ${JSON.stringify(shipped(), null, 2)};`);
   };
 
+  $('.panel').addEventListener('input', (e) => { if (e.target.closest('.pane') && !/^(notes|keepName|scroll)$/.test(e.target.id)) showAlone(e.target.dataset.k); });
   $('[data-grip]').addEventListener('dblclick', () => { $('[data-part=panel]').style.width = ''; st.set({ panelW: 0 }); });
   Tool.shell(st); Tool.tabs(st);
-  document.addEventListener('click', (e) => { if (e.target.closest('[role=tab],[data-collapse],[data-open]')) drawGraphs(); });
+  document.addEventListener('click', (e) => { if (e.target.closest('[role=tab],[data-collapse],[data-open]')) sync(); });
   layout(); sync(); showPlay(); $('#calmNote').hidden = !still();
   new ResizeObserver(() => { cells.forEach((c) => c.size()); calm = false; drawGraphs(); }).observe($('#view'));
-  new ResizeObserver(() => drawGraphs()).observe($('#paneMotion'));
+  for (const p of ['#paneMotion', '#paneLiquify']) new ResizeObserver(() => drawGraphs()).observe($(p));
   document.fonts && document.fonts.ready.then(() => (calm = false));
   if (v.intro) loadIn();
   requestAnimationFrame((n) => { prev = n; tick(n); });

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Wordmark stretch tuner</title>
-<meta name="claude:search" content="A tuner for a website hero where a giant four letter wordmark, CDWK, stretches like rubber toward the pointer while its total width stays fixed. Move over the dark page preview to feel it, then change stretch, reach, follow, idle and load in values with sliders and draggable graphs. Presets, compare, undo, saved versions and a copyable list of values. Also known as a kinetic typography playground or variable width type tester.">
+<meta name="claude:search" content="A tuner for a website hero where a giant four letter wordmark, CDWK, stretches like rubber toward the pointer while its total width stays fixed, with a liquify brush that bloats, pinches, pushes, twirls or ripples the letters. Move over the dark page preview to feel it, then change stretch, reach, follow, idle and load in values with sliders and draggable graphs. Presets, compare, undo, saved versions and a copyable list of values. Also known as a kinetic typography playground or variable width type tester.">
 <link rel="stylesheet" href="tool.css">
 <link rel="stylesheet" href="tuner.css">
 </head>
@@ -20,6 +20,7 @@
   <aside class="panel" data-part="panel" aria-label="Controls">
     <div class="tabs" role="tablist" id="paneTabs" aria-label="Controls">
       <button role="tab" id="tabMotion" aria-controls="paneMotion" aria-selected="true">Motion</button>
+      <button role="tab" id="tabLiquify" aria-controls="paneLiquify" aria-selected="false">Liquify</button>
       <button role="tab" id="tabWord" aria-controls="paneWord" aria-selected="false">Word</button>
       <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
       <span class="tools">
@@ -42,6 +43,7 @@
         <select id="compare"></select></label>
     </div>
     <div class="pane" id="paneMotion" role="tabpanel" aria-labelledby="tabMotion"></div>
+    <div class="pane" id="paneLiquify" role="tabpanel" aria-labelledby="tabLiquify" hidden></div>
     <div class="pane" id="paneWord" role="tabpanel" aria-labelledby="tabWord" hidden></div>
     <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
       <label class="label" for="notes">Notes to send back with the values</label>

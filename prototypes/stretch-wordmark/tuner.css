@@ -24,6 +24,8 @@
 
 /* ---------- panel ---------- */
 :root{--rw:384px}
+.tabs{flex-wrap:wrap}
+.tabs [role=tab]{padding:7px 9px}
 .tools{margin-left:auto;display:flex;gap:2px}
 .tabs .tools .ib{margin:0}
 .ib:disabled{opacity:.35;cursor:default;background:none}
@@ -112,6 +114,10 @@ input[type=range]#scrub{appearance:none;height:28px;background:none;cursor:point
   .seg button{min-height:38px}
   select,.keep input{height:44px}
   .ib{width:44px;height:44px}
+  .tabs .tools .ib:not([data-collapse]){display:inline-flex}
   .foot{position:sticky;bottom:0;background:var(--bg);z-index:5}
   .foot .ghost,.foot .solid{min-height:44px}
 }
+#paneLiquify .starts{padding-bottom:4px}
+#gMesh{margin-bottom:0}
+#gMesh .cap{left:6px;right:auto;top:6px;padding:1px 6px;border-radius:var(--r-small);background:#161616}

@@ -1,4 +1,4 @@
-// node check-ui.cjs <rest|margins|reference|ends|follow|state|calm|taste> [page.html]. Each prints "<name> check passed" only when every assertion holds.
+// node check-ui.cjs <rest|margins|sent|liquify|brush|reference|ends|follow|state|calm|taste> [page.html]. Each prints "<name> check passed" only when every assertion holds.
 const { chromium } = require('playwright'); const path = require('path'), fs = require('fs');
 const url = 'file://' + path.resolve(process.argv[3] || path.join(__dirname, 'index.html')), what = process.argv[2];
 const bad = []; const ok = (c, m) => { if (!c) bad.push(m); };
@@ -6,7 +6,7 @@ const open = async (b, o = {}) => { const p = await b.newPage({ viewport: { widt
 const T = {
   async rest(b) { // at rest the drawn word is the Figma word
     const p = await open(b, { viewport: { width: 1461 + 384, height: 900 } });
-    await p.evaluate(() => { __t.change({ intro: false, figmaRight: 1424.4 }); }); await p.waitForTimeout(2500);
+    await p.evaluate(() => { __t.change({ intro: false, figmaRight: 1424.4 }); }); await p.waitForTimeout(3000);
     const shot = (await p.screenshot({ clip: { x: 0, y: 0, width: 1461, height: 800 } })).toString('base64'), ref = fs.readFileSync(path.join(__dirname, 'reference/hero-option-4-figma.png')).toString('base64');
     const r = await p.evaluate(async ([a, c]) => {
       const px = async (s) => { const i = new Image(); i.src = 'data:image/png;base64,' + s; await i.decode(); const k = document.createElement('canvas'); k.width = 1023; k.height = 560; const x = k.getContext('2d'); x.imageSmoothingQuality = 'high'; x.drawImage(i, 0, 0, 1023, 560); return x.getImageData(0, 0, 1023, 340).data; };
@@ -33,11 +33,11 @@ const T = {
     const r = await p.evaluate(() => {
       const w = Stretch.word(GLYPHS[500], 507.4, [-9, -9, -7, -9], 0), res = [];
       const trace = (c) => { const e = Stretch.create(c, w.letters), o = []; let bad = ''; if (c.intro) e.load();
-        for (let i = 0; i < 900; i++) { const t = i / 60, on = t > 2.5 && t < 7; e.step(1 / 60, on ? { x: t < 5 ? 0.1 + 0.32 * (t - 2.5) : 0.9, y: 0.2 } : null); if (i % 9 === 0) { const f = e.frame(); let l = -1; for (let u = 0; u <= 1.0001; u += 0.02) { const x = f.x(Math.min(1, u)); if (!(x > l)) bad = 'folds'; l = x; if (i % 27 === 0) o.push(x); } if (Math.abs(f.x(0)) > 1e-9 || Math.abs(f.x(1) - 1) > 1e-6) bad = 'width moved'; o.push(f.y(0.3), f.opacity); } } return { o, bad }; };
+        for (let i = 0; i < 900; i++) { const t = i / 60, on = t > 2.5 && t < 7; e.step(1 / 60, on ? { x: t < 5 ? 0.1 + 0.32 * (t - 2.5) : 0.9, y: 0.2 } : null); if (i % 9 === 0) { const f = e.frame(), q = f.liquid && f.liquid(378.5); if (c.probe) for (const X of [40, 300, 500, 716, 900, 1100, 1390]) for (const Y of [20, 120, 260, 360]) { const m = q ? q(X, Y) : [X, Y]; o.push(m[0] / 400, m[1] / 400); } let l = -1; for (let u = 0; u <= 1.0001; u += 0.02) { const x = f.x(Math.min(1, u)); if (!(x > l)) bad = 'folds'; l = x; if (i % 27 === 0) o.push(x); } if (Math.abs(f.x(0)) > 1e-9 || Math.abs(f.x(1) - 1) > 1e-6) bad = 'width moved'; o.push(f.y(0.3), f.opacity); } } return { o, bad }; };
       const diff = (a, c) => Math.max(...a.o.map((x, i) => Math.abs(x - c.o[i])));
       const onlyPage = ['squash', 'squashOver', 'weight', 'height', 'top', 'side', 'tracking', 'ink', 'ground', 'area'];
       for (const c of __t.ALL) { if (onlyPage.includes(c.k)) continue; let base = { ...__t.START, idle: ['sweep', 'range', 'idleAmount'].includes(c.k) ? 'away' : 'off', peak: 2, exit: 600 };
-        if (c.k === 'wait') base.exit = 200;
+        if (c.k === 'wait') { base.exit = 200; base.speed = 0; } if (c.k.startsWith('liq')) base = { ...base, probe: true, liqPush: 30, liqTwirl: 20, liqRipple: 40 };
         const vals = c.t === 'range' ? [c.min, c.max] : c.t === 'switch' ? [false, true] : c.opts.map((o) => o[0]); const tr = vals.map((x) => trace({ ...base, [c.k]: x })); tr.forEach((q, i) => q.bad && res.push(c.name + ' at ' + vals[i] + ' ' + q.bad));
         const d = diff(tr[0], tr[tr.length - 1]); if (!(d > 0.01)) res.push(c.name + ' does nothing (' + d + ')'); }
       return res; });
@@ -48,6 +48,44 @@ const T = {
     const area = await p.evaluate(() => ['word', 'hero', 'page'].map((a) => { __t.change({ area: a, intro: false }); return [[700, 200], [700, 700], [700, 1000]].map(([x, y]) => !!__t.cells()[0].toWord(x, y - 0)).join(); }));
     console.log(area); ok(new Set(area).size === 3, 'area options agree: ' + area);
   },
+  async sent(b) {
+    const SENT = JSON.parse(fs.readFileSync(path.join(__dirname, 'reference/sent-2026-12-22.json'), 'utf8')), skip = ['followConstants', 'introBezier']; const keys = Object.keys(SENT).filter((k) => !skip.includes(k));
+    const p = await open(b); let now = await p.evaluate(() => __t.v); keys.forEach((k) => ok(now[k] === SENT[k], k + ' opens at ' + now[k] + ', he sent ' + SENT[k])); ok(now.liq && now.liqBloat > 0 && now.liqBloat <= 35, 'a slight bloat is on'); console.log(keys.length + ' values');
+    await p.click('#sendBtn'); const out = JSON.parse((await p.locator('#sendDialog pre').textContent()).split('WORDMARK_STRETCH = ')[1].replace(/;$/, '')); ok(JSON.stringify(out.followConstants) === JSON.stringify(SENT.followConstants), 'spring numbers differ: ' + JSON.stringify(out.followConstants)); keys.forEach((k) => ok(out[k] === SENT[k], 'sends back ' + k)); ok('liqBloat' in out, 'liquify values are sent back');
+    // his browser holds values and versions from before liquify
+    await p.evaluate((s) => { const { followConstants, introBezier, ...v } = s; v.stretch = 66; localStorage['stretch-wordmark-v1'] = JSON.stringify({ v, mine: [{ id: 'a', name: 'Old one', v: { ...v, stretch: 50 } }], notes: 'kept' }); }, SENT); await p.reload(); await p.waitForTimeout(300);
+    now = await p.evaluate(() => __t.v); ok(now.stretch === 66 && now.liq === true, 'current values kept with liquify on'); await p.getByRole('button', { name: /^Old one/ }).click(); now = await p.evaluate(() => __t.v); ok(now.stretch === 50 && now.liq === false, 'old version comes back without liquify');
+  },
+  async liquify(b) {
+    const p = await open(b); const r = await p.evaluate(() => {
+      const H = 378.5, off = { ...__t.START, liqBloat: 0, liqPush: 0, liqTwirl: 0, liqRipple: 0, speed: 0 }, bad = [], out = {};
+      const at = (c, o = {}) => { const f = Stretch.liquify({ ...off, ...c }, [{ x: 700, y: 189, w: 1, vx: 0, vy: 0, ...o }], o.t || 0); return (x, y) => { const m = f(x, y); return [x + m[0], y + m[1]]; }; };
+      const area = (g) => { let a = 0; const n = 90; for (let i = 0; i < n; i++) { const t = (i / n) * 2 * Math.PI, u = ((i + 1) / n) * 2 * Math.PI, [x, y] = g(700 + 140 * Math.cos(t), 189 + 140 * Math.sin(t)), [X, Y] = g(700 + 140 * Math.cos(u), 189 + 140 * Math.sin(u)); a += (x * Y - X * y) / 2; } return a / (Math.PI * 140 * 140); };
+      out.bloat = area(at({ liqBloat: 30 })); out.pinch = area(at({ liqBloat: -30 })); if (!(out.bloat > 1.15 && out.bloat < 1.6)) bad.push('bloat ' + out.bloat); if (!(out.pinch < 0.85)) bad.push('pinch ' + out.pinch);
+      const P = at({ liqPush: 80 }, { vx: 0.8 })(700, 189), Q = at({ liqPush: -80 }, { vx: 0.8 })(700, 189), Z = at({ liqPush: 80 })(700, 189); if (!(P[0] > 760 && Q[0] < 640 && Z[0] === 700)) bad.push('push'); out.push = [P[0], Q[0], Z[0]];
+      const T = at({ liqTwirl: 40 })(800, 189), U = at({ liqTwirl: -40 })(800, 189); if (!(T[1] > 200 && U[1] < 178)) bad.push('twirl'); out.twirl = [T[1], U[1]];
+      const R0 = [], R1 = []; for (let x = 520; x < 880; x += 4) { R0.push(at({ liqRipple: 60, liqWave: 120 })(x, 189)[1] - 189); R1.push(at({ liqRipple: 60, liqWave: 120 }, { t: 0.3 })(x, 189)[1] - 189); } const flips = R0.filter((v, i) => i && v * R0[i - 1] < 0).length; if (flips < 4 || Math.max(...R0) < 5 || Math.abs(R1[45] - R0[45]) < 2) bad.push('ripple'); out.ripple = flips;
+      const far = at({ liqBloat: 90, liqTwirl: 90, liqRipple: 90, liqPush: 90 }, { vx: 1 })(200, 189); if (far[0] !== 200 || far[1] !== 189) bad.push('leaks past the brush');
+      // each tool alone at its ends never turns the word inside out, at every softness and oval
+      let worst = 1; for (const c of [{ liqBloat: 100 }, { liqBloat: -100 }, { liqPush: 100 }, { liqPush: -100 }, { liqTwirl: 100 }, { liqRipple: 100 }]) for (const liqSoft of [0, 50, 100]) for (const liqOval of [-60, 0, 100]) { const g = at({ ...c, liqSoft, liqOval }, { vx: 1 }); for (let x = 60; x < 1340; x += 12) for (let y = -300; y < 700; y += 12) { const a = g(x, y), e = g(x + 0.5, y), s = g(x, y + 0.5), j = ((e[0] - a[0]) * (s[1] - a[1]) - (e[1] - a[1]) * (s[0] - a[0])) / 0.25; if (j < worst) { worst = j; out.where = JSON.stringify({ ...c, liqSoft, liqOval }); } } } out.worst = worst; if (worst <= 0) bad.push('folds ' + worst + ' ' + out.where);
+      // the brush runs along x with the pointer and keeps its height when it travels side to side
+      const e = Stretch.create({ ...off, liqBloat: 30, liqPath: 'across', liqLevel: 50 }, null), xs = []; for (let i = 0; i < 480; i++) { e.step(1 / 120, { x: 0.1 + 0.8 * Math.min(1, i / 240), y: i % 7 / 7 }); if (i % 60 === 0) xs.push(e.frame().brush.x); if (e.frame().brush.y !== 0.5) bad.push('leaves its height'); } if (!xs.slice(0, 6).every((x, i) => !i || x > xs[i - 1]) || Math.abs(xs[7] - 0.9) > 0.01) bad.push('does not travel'); out.xs = xs.map((x) => +x.toFixed(2));
+      return { out, bad }; });
+    console.log(r.out); r.bad.forEach((x) => bad.push(x));
+  },
+  async brush(b) {
+    const p = await open(b), clip = { x: 0, y: 40, width: 1056, height: 330 }, pic = async (s = 3) => { await p.evaluate((s) => seek(s), s); return (await p.screenshot({ clip })).toString('base64'); };
+    const inkBox = () => p.evaluate(() => { const cv = __t.cells()[0].root.querySelector('canvas'), d = cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data; let a = 1e9, z = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 100) { const y = ((i - 3) / 4 / cv.width) | 0; a = Math.min(a, y); z = Math.max(z, y); } return z - a; });
+    await p.click('#tabLiquify'); const dry = await (async () => { await p.evaluate(() => __t.change({ liq: false })); return [await pic(), await inkBox()]; })(); await p.evaluate(() => __t.change({ liq: true })); const seen = new Set([dry[0]]);
+    for (const t of ['bloat', 'pinch', 'push', 'twirl', 'ripple', 'jelly']) { await p.click(`[data-tool=${t}]`); ok((await p.getAttribute(`[data-tool=${t}]`, 'aria-pressed')) === 'true', t + ' not marked'); const n = seen.size; seen.add(await pic()); ok(seen.size === n + 1, t + ' looks like another'); if (t === 'bloat') ok((await inkBox()) > dry[1] + 2, 'bloat is not taller'); }
+    await p.evaluate(() => __t.change({ liqBloat: 0, liqPush: 0, liqTwirl: 0, liqRipple: 0 })); ok((await pic()) === dry[0], 'all tools at zero is not the stretch alone');
+    await p.click('[data-tool=bloat]'); for (const k of ['liqBloat', 'liqSize', 'liqSoft', 'liqOval', 'liqAxis', 'liqLevel']) { const a = await pic(), n = p.locator(`input[type=number][data-k=${k}]`); await n.scrollIntoViewIfNeeded(); const was = await n.inputValue(); await n.fill(k === 'liqSize' ? '1200' : k === 'liqLevel' ? '10' : '90'); ok((await pic()) !== a, k + ' changes nothing on the word'); await n.fill(was); }
+    await p.locator('#gMesh').scrollIntoViewIfNeeded(); const g = await p.locator('#gMesh').boundingBox(), v0 = await p.evaluate(() => __t.v); await p.mouse.move(g.x + 260, g.y + 40); await p.mouse.down(); await p.mouse.move(g.x + 290, g.y + 100, { steps: 5 }); await p.mouse.up(); const v1 = await p.evaluate(() => __t.v); ok(v1.liqBloat < 0 && v1.liqSize > v0.liqSize, 'mesh drag');
+    // working a slider shows the effect with the pointer still on the panel, then the word rests
+    await p.click('#reset'); await p.waitForTimeout(6500); const last = () => p.evaluate(() => [__t.cells()[0].last.brush.a, __t.cells()[0].last.widest]); ok((await last())[0] === 0, 'not at rest first ' + (await last())); const s = await p.locator('input[type=range][data-k=liqBloat]').boundingBox(); await p.mouse.move(s.x + 200, s.y + 15); await p.mouse.down(); for (let i = 0; i < 12; i++) { await p.mouse.move(s.x + 200 + i * 5, s.y + 15); await p.waitForTimeout(80); } const mid = await last(); await p.mouse.up(); ok(mid[0] > 0.3, 'no effect shown while adjusting: ' + mid); await p.waitForTimeout(7000); ok((await last())[0] === 0, 'does not settle again: ' + (await last()));
+    await p.selectOption('#compare', 'dry'); ok((await p.locator('.cell').count()) === 2, 'compare without liquify'); await p.selectOption('#compare', 'none');
+    const ms = await p.evaluate(() => { const c = __t.cells()[0]; __t.change({ liqBloat: 40, liqPush: 40, liqTwirl: 30, liqRipple: 40, liqSize: 1800, liqTrail: 1500 }); seek(3); const t = performance.now(); for (let i = 0; i < 60; i++) { c.engine.step(1 / 60, { x: 0.5, y: 0.5 }); c.draw(false, null); } return (performance.now() - t) / 60; }); console.log('frame ms, everything on', ms.toFixed(2)); ok(ms < 8, 'slow frame ' + ms);
+  },
   async follow(b) {
     const p = await open(b); const r = await p.evaluate(() => { const out = {}; const run = (c) => { const e = Stretch.create({ ...__t.START, track: 0, margin: 0, ...c }, null); for (let i = 0; i < 600; i++) e.step(1 / 240, { x: 0.2, y: 0.5 }); const xs = []; for (let i = 0; i < 1440; i++) { e.step(1 / 240, { x: 0.8, y: 0.5 }); xs.push((e.state.x - 0.2) / 0.6); } return xs; };
       for (const f of ['glide', 'spring']) for (const time of [300, 650, 2000]) { const x = run({ follow: f, time }); out[f + time] = [x.findIndex((q) => q >= 0.95) / 240, Math.max(...x)]; } out.past = Math.max(...run({ past: 60 }));
@@ -56,7 +94,7 @@ const T = {
   },
   async state(b) {
     const p = await open(b), get = (k) => p.evaluate((k) => __t.v[k], k), num = (k) => p.locator(`input[type=number][data-k=${k}]`);
-    await num('stretch').fill('41'); ok((await get('stretch')) === 41, 'typed value'); await p.locator('#undo').click(); ok((await get('stretch')) === 80, 'undo'); await p.locator('#redo').click(); ok((await get('stretch')) === 41, 'redo');
+    await num('stretch').fill('41'); ok((await get('stretch')) === 41, 'typed value'); await p.locator('#undo').click(); ok((await get('stretch')) === 72, 'undo'); await p.locator('#redo').click(); ok((await get('stretch')) === 41, 'redo');
     const rb = await p.locator('input[type=range][data-k=reach]').boundingBox(); await p.mouse.move(rb.x + rb.width * 0.26, rb.y + 17); await p.mouse.down(); const seen = new Set(); for (let i = 0; i < 60; i++) { await p.mouse.move(rb.x + rb.width * 0.26 + i, rb.y + 17); seen.add(await get('reach')); } await p.mouse.up(); ok(seen.size > 50, 'slider steps ' + seen.size);
     const g = await p.locator('#gShape').boundingBox(), r0 = await get('reach'), s0 = await get('stretch'); await p.mouse.move(g.x + 250, g.y + 60); await p.mouse.down(); await p.mouse.move(g.x + 280, g.y + 40, { steps: 4 }); await p.mouse.up(); ok((await get('reach')) > r0 && (await get('stretch')) > s0, 'stretch graph drag');
     await p.locator('#gFollow').scrollIntoViewIfNeeded(); const h = await p.locator('#gFollow').boundingBox(), t0 = await get('time'); await p.mouse.move(h.x + 80, h.y + 70); await p.mouse.down(); await p.mouse.move(h.x + 130, h.y + 50, { steps: 4 }); await p.mouse.up(); ok((await get('time')) > t0 && (await get('past')) > 0, 'follow graph drag');
@@ -74,7 +112,7 @@ const T = {
   },
   async calm(b) {
     const p = await open(b, { reducedMotion: 'reduce' }); const word = () => p.evaluate(() => __t.cells()[0].last.widest); await p.mouse.move(300, 200, { steps: 5 }); await p.waitForTimeout(500); ok((await word()) < 1.001, 'moves with reduced motion'); ok(await p.locator('#calmNote').isVisible(), 'no note'); await p.click('#playAnyway'); await p.mouse.move(320, 220, { steps: 5 }); await p.waitForTimeout(600); ok((await word()) > 1.5, 'play anyway');
-    const q = await open(b, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await q.evaluate(() => __t.change({ intro: false })); await q.waitForTimeout(1200); const c = await q.context().newCDPSession(q); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 100, y: 60 }] }); for (let i = 0; i < 12; i++) { await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 100 + i * 10, y: 60 }] }); await q.waitForTimeout(16); } ok((await q.evaluate(() => __t.cells()[0].last.widest)) > 1.5, 'touch'); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await q.waitForTimeout(3000); ok((await q.evaluate(() => __t.cells()[0].last.widest)) < 1.02, 'rests after touch');
+    const q = await open(b, { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true }); await q.evaluate(() => __t.change({ intro: false, enter: 300, speed: 0 })); await q.waitForTimeout(1200); const c = await q.context().newCDPSession(q); await c.send('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 100, y: 60 }] }); for (let i = 0; i < 12; i++) { await c.send('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 100 + i * 10, y: 60 }] }); await q.waitForTimeout(16); } ok((await q.evaluate(() => __t.cells()[0].last.widest)) > 1.5, 'touch'); await c.send('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] }); await q.waitForTimeout(3000); ok((await q.evaluate(() => __t.cells()[0].last.widest)) < 1.02, 'rests after touch');
     await q.evaluate(() => scrollTo(0, 1200)); await q.waitForTimeout(100); ok((await q.locator('#centre').boundingBox()).y === 0, 'preview stays in view on a phone');
   },
   async taste(b) {
