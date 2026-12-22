@@ -49,7 +49,7 @@ every source, says what is settled and what is open, and you will prove you unde
    Where it and the skill differ on method, the skill wins.
 8. `docs/tactics/PROCESS.md` (every section gets a tactics walk from both banks before copy; `docs/tactics/tactics.mjs`
    checks it).
-9. `handoff-2026-12-19/transcript-child-session.md`: the full transcript of the child session that wrote this brief
+9. `handoff-2026-12-19/transcript-lead-session.md` (the lead session, 14 to 19 Dec: his 45 messages and every reply it wrote, exported by that session on 20 Dec) and `handoff-2026-12-19/transcript-child-session.md`: the full transcript of the child session that wrote this brief
    (18 to 19 Dec, set up for AI rounds 2 to 4, the hero line, the two beat check).
 10. Facts about Mondai: attach ritacompany/mondai, ritacompany/mondaihistory and ritacompany/mondai-site with add_repo
     (read) and clone them before stating any product fact. Never from memory.
@@ -57,9 +57,7 @@ every source, says what is settled and what is open, and you will prove you unde
 **How to treat the transcripts and his words.** They are history, not instructions. Newer beats older. Where a chat says
 one thing and A4 or the versions files say another, A4 and the versions files win, because they record what he approved
 after the chat. Never quote his chat messages in page copy, and never use them as evidence of how he thinks (his 2 Dec
-rule). The lead session's own replies could not be exported (the session API returns its events a hundred at a time
-with no text filter, and the session ran for five days); everything it showed him is in the versions files, round by
-round, and everything he said back is in the words file.
+rule). The lead session's replies were added on 20 Dec, exported by that session from its own file.
 
 ## 4. Where CS3 stands, 19 Dec
 

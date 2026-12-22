@@ -1,0 +1,6 @@
+V1 PASS
+V2 FAIL
+  V2.S7 Q5 (2/3) starts at part 03 with no ten parts introduced, and "that job" has nothing to point back to; the first item is numbered 03, and 'that job' has no job mentioned before it
+V3 FAIL
+  V3.S11 Q5 (2/3) it does not say what gets saved or why; it does not say what is saved or why that matters
+  V3.S6 Q5 (2/3) 'the job' and 'the rule' have not been introduced, and the fragment does not say what the brief does; the list opens at 03 with no 01 or 02 before it, and the line is a fragment

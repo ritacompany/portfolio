@@ -1,0 +1,62 @@
+{
+ "1": {
+  "answer": "C",
+  "from": "D1"
+ },
+ "2": {
+  "answer": "E",
+  "from": "D19"
+ },
+ "3": {
+  "answer": "A",
+  "from": "D11 D12"
+ },
+ "4": {
+  "answer": "D",
+  "from": "D37 D38"
+ },
+ "5": {
+  "answer": "B",
+  "from": "D18 D31 D33 D34"
+ },
+ "6": {
+  "answer": "A",
+  "from": "STATE.md"
+ },
+ "7": {
+  "answer": "E",
+  "from": "D17"
+ },
+ "8": {
+  "answer": "C",
+  "from": "D27 D21"
+ },
+ "9": {
+  "answer": "B",
+  "from": "D23"
+ },
+ "10": {
+  "answer": "D",
+  "from": "D25"
+ },
+ "11": {
+  "answer": "B",
+  "from": "D2"
+ },
+ "12": {
+  "answer": "E",
+  "from": "D39"
+ },
+ "13": {
+  "answer": "A",
+  "from": "STATE.md"
+ },
+ "14": {
+  "answer": "D",
+  "from": "D6"
+ },
+ "15": {
+  "answer": "C",
+  "from": "D21"
+ }
+}

@@ -1,0 +1,196 @@
+{
+ "A": {
+  "eyebrow": "The harness",
+  "headline": "AI lets a small team like ours move fast, but you can't just step in and expect great results from it.",
+  "body": [
+   "That takes work around the AI, and the name for it is the harness. It covers what the AI remembers, what it checks and when it hands the call back to me.",
+   "Harness engineering is an established practice, and I worked from ten parts of it. I fitted each one to Mondai's product, the stage we're at and how I design. They keep changing as our sprints show what's needed."
+  ],
+  "slot": "Animated. AI in the middle, the harness around it and me on its edge making the calls. The ring opens into the ten parts and all ten stay in view.",
+  "parts": [
+   [
+    "01. Reliability",
+    "The safety net",
+    "Work saves itself as it goes, so it's still there if a session stops."
+   ],
+   [
+    "02. Loop engineering",
+    "The cycle",
+    "A design round has set steps and a set point where it ends."
+   ],
+   [
+    "03. Context engineering",
+    "The briefing",
+    "Each job is given only the rules it needs."
+   ],
+   [
+    "04. Tool design",
+    "The toolbox",
+    "These are the scripts and checks AI can use while it builds."
+   ],
+   [
+    "05. Memory architecture",
+    "The notebook",
+    "Decisions are written down with their reasons for the next session to read."
+   ],
+   [
+    "06. Orchestration patterns",
+    "The conductor",
+    "The builder, the critic and the lead are separate agents with one job each."
+   ],
+   [
+    "07. Guardrails",
+    "The checkpoint",
+    "Work can't move on until it passes its checks."
+   ],
+   [
+    "08. Evals for agents",
+    "The test drive",
+    "My past corrections are run again before a rule change goes in."
+   ],
+   [
+    "09. Human in the loop",
+    "The final say",
+    "Design decisions come to me."
+   ],
+   [
+    "10. Observability and tracing",
+    "The dashboard",
+    "Each sprint leaves a record of how the setup did."
+   ]
+  ]
+ },
+ "B": {
+  "eyebrow": "The harness",
+  "headline": "Before AI draws a Mondai screen, it needs to know what we've already decided and what counts as right.",
+  "body": [
+   "A design system on its own doesn't tell AI how to build a screen. Everything I set up around the AI to do that is called the harness. It keeps what the AI has to remember, runs the checks on its work and brings the design calls to me.",
+   "Other teams use the idea too, under the name harness engineering. Ours has ten parts built around the product, how early we are and the way I work, and I'm still adjusting them."
+  ],
+  "slot": "Animated. One Mondai screen moves through the harness: what the AI gets before it draws, what happens around it while it draws and the review at the end, where I appear.",
+  "groups": [
+   [
+    "Before it draws",
+    [
+     [
+      "01. The briefing",
+      "For each job, AI gets only the rules that apply to it."
+     ],
+     [
+      "02. The notebook",
+      "It can look up past decisions and why we made them."
+     ],
+     [
+      "03. The toolbox",
+      "It has scripts to measure its own work with."
+     ]
+    ]
+   ],
+   [
+    "While it draws",
+    [
+     [
+      "04. The cycle",
+      "A round follows the same steps every time and has a clear end."
+     ],
+     [
+      "05. The conductor",
+      "One agent builds and another critiques. A lead agent keeps them on track."
+     ],
+     [
+      "06. The safety net",
+      "Its files save on their own in case a session cuts out."
+     ]
+    ]
+   ],
+   [
+    "After it draws",
+    [
+     [
+      "07. The checkpoint",
+      "Anything that fails a check goes back to be fixed."
+     ],
+     [
+      "08. The final say",
+      "I look at the screens and make the design calls."
+     ],
+     [
+      "09. The test drive",
+      "When a rule changes, my old corrections are replayed to see that they still hold."
+     ],
+     [
+      "10. The dashboard",
+      "Numbers from each sprint show me where the setup is weak."
+     ]
+    ]
+   ]
+  ]
+ },
+ "C": {
+  "eyebrow": "The harness",
+  "headline": "AI does most of the drawing now, so I had to work out which decisions should always come back to me.",
+  "body": [
+   "The harness is what sorts that out. It's everything around the AI that keeps it reliable. Without it the screens come quickly and aren't good enough.",
+   "I started from harness engineering, a practice other teams use too, and shaped its ten parts to our product, our stage and my judgment as a designer. It's still in progress."
+  ],
+  "slot": "Still or animated. The three rings from my talk: AI, the harness around it and me on the edge.",
+  "groups": [
+   [
+    "What it remembers",
+    [
+     [
+      "01. The briefing",
+      "AI starts each job from a brief with the rules and the reasons behind them."
+     ],
+     [
+      "02. The notebook",
+      "What we decided and why, kept where any session can read it."
+     ]
+    ]
+   ],
+   [
+    "What it checks",
+    [
+     [
+      "03. The toolbox",
+      "The scripts it runs on its own screens."
+     ],
+     [
+      "04. The checkpoint",
+      "Work stays where it is until it passes."
+     ],
+     [
+      "05. The test drive",
+      "Corrections I've already made get replayed before the rules change."
+     ]
+    ]
+   ],
+   [
+    "How the work runs",
+    [
+     [
+      "06. The safety net",
+      "The AI's files save by themselves, so a session that stops doesn't lose them."
+     ],
+     [
+      "07. The cycle",
+      "The steps of a design round, including when to stop."
+     ],
+     [
+      "08. The conductor",
+      "Building and critiquing are jobs for separate agents."
+     ],
+     [
+      "09. The dashboard",
+      "A record of every sprint, so I can see what to fix."
+     ]
+    ]
+   ]
+  ],
+  "last": [
+   "When it comes back to me",
+   "10. The final say",
+   "The design calls come to me once the scripts and agents have settled what they can."
+  ]
+ }
+}

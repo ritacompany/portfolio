@@ -1,0 +1,230 @@
+{
+ "F1": {
+  "row": "D37",
+  "message": "W107",
+  "outcome": "accepted",
+  "answer": "D37, D17: one pick, confirmed in BRAND-START.md on the brand start branch, where Crevra branding is by Alif Naufal (Layerice)."
+ },
+ "F2": {
+  "row": "D23",
+  "message": "W86",
+  "outcome": "accepted",
+  "answer": "D23 lists the order changes and flags the line; OPEN.md holds the read of the join."
+ },
+ "F3": {
+  "row": "D3",
+  "message": "W22",
+  "outcome": "accepted",
+  "answer": "D3 reworded or added from this message."
+ },
+ "F4": {
+  "row": "D3",
+  "message": "W12",
+  "outcome": "accepted",
+  "answer": "D3 reworded or added from this message."
+ },
+ "F5": {
+  "row": "D3",
+  "message": "W51",
+  "outcome": "accepted",
+  "answer": "D3 reworded or added from this message."
+ },
+ "F6": {
+  "row": "D4",
+  "message": "W1",
+  "outcome": "accepted",
+  "answer": "D4 reworded or added from this message."
+ },
+ "F7": {
+  "row": "D5",
+  "message": "W78",
+  "outcome": "accepted",
+  "answer": "D5 reworded or added from this message."
+ },
+ "F8": {
+  "row": "D14",
+  "message": "W87",
+  "outcome": "accepted",
+  "answer": "D14 reworded or added from this message."
+ },
+ "F9": {
+  "row": "D14",
+  "message": "W87",
+  "outcome": "accepted",
+  "answer": "D14 reworded or added from this message."
+ },
+ "F10": {
+  "row": "D14",
+  "message": "W97",
+  "outcome": "accepted",
+  "answer": "D14 reworded or added from this message."
+ },
+ "F11": {
+  "row": "D25",
+  "message": "W78",
+  "outcome": "accepted",
+  "answer": "D25 reworded or added from this message."
+ },
+ "F12": {
+  "row": "D33",
+  "message": "W118",
+  "outcome": "accepted",
+  "answer": "D33 reworded or added from this message."
+ },
+ "F13": {
+  "row": "D34",
+  "message": "W120",
+  "outcome": "accepted",
+  "answer": "D34 reworded or added from this message."
+ },
+ "F14": {
+  "row": "D39",
+  "message": "W81",
+  "outcome": "accepted",
+  "answer": "D39 reworded or added from this message."
+ },
+ "F15": {
+  "row": "D21",
+  "message": "W114",
+  "outcome": "accepted",
+  "answer": "D21 reworded or added from this message."
+ },
+ "F16": {
+  "row": "D22",
+  "message": "W81",
+  "outcome": "accepted",
+  "answer": "D22 reworded or added from this message."
+ },
+ "F17": {
+  "row": "missing",
+  "message": "W2",
+  "outcome": "accepted",
+  "answer": "D46 reworded or added from this message."
+ },
+ "F18": {
+  "row": "missing",
+  "message": "W2",
+  "outcome": "accepted",
+  "answer": "D47 reworded or added from this message."
+ },
+ "F19": {
+  "row": "missing",
+  "message": "W89",
+  "outcome": "accepted",
+  "answer": "D48 reworded or added from this message."
+ },
+ "F20": {
+  "row": "D15",
+  "message": "W96",
+  "outcome": "accepted",
+  "answer": "D15 reworded or added from this message."
+ },
+ "F21": {
+  "row": "D15",
+  "message": "W87",
+  "outcome": "accepted",
+  "answer": "D15 reworded or added from this message."
+ },
+ "F22": {
+  "row": "D17",
+  "message": "W109",
+  "outcome": "accepted",
+  "answer": "D17 reworded or added from this message."
+ },
+ "F23": {
+  "row": "D17",
+  "message": "W96",
+  "outcome": "accepted",
+  "answer": "D17 reworded or added from this message."
+ },
+ "F24": {
+  "row": "D22",
+  "message": "W79",
+  "outcome": "accepted",
+  "answer": "D22 reworded or added from this message."
+ },
+ "F25": {
+  "row": "D19",
+  "message": "W112",
+  "outcome": "accepted",
+  "answer": "D19 and D20 are now open."
+ },
+ "F26": {
+  "row": "D44",
+  "message": "W85",
+  "outcome": "accepted",
+  "answer": "D44 reworded or added from this message."
+ },
+ "F27": {
+  "row": "D43",
+  "message": "W73",
+  "outcome": "accepted",
+  "answer": "D43 reworded or added from this message."
+ },
+ "F28": {
+  "row": "D43",
+  "message": "W68",
+  "outcome": "accepted",
+  "answer": "D43 reworded or added from this message."
+ },
+ "F29": {
+  "row": "D38",
+  "message": "W120",
+  "outcome": "accepted",
+  "answer": "D38 reworded or added from this message."
+ },
+ "F30": {
+  "row": "D11",
+  "message": "W92",
+  "outcome": "accepted",
+  "answer": "D11 reworded or added from this message."
+ },
+ "F31": {
+  "row": "D1",
+  "message": "W49",
+  "outcome": "accepted",
+  "answer": "D1 lists W49 as the first call for a section on the starting point."
+ },
+ "F32": {
+  "row": "D35",
+  "message": "W101",
+  "outcome": "accepted",
+  "answer": "D35 reworded or added from this message."
+ },
+ "F33": {
+  "row": "missing",
+  "message": "W42",
+  "outcome": "accepted",
+  "answer": "D49 reworded or added from this message."
+ },
+ "F34": {
+  "row": "missing",
+  "message": "W71",
+  "outcome": "accepted",
+  "answer": "D45 reworded or added from this message."
+ },
+ "R1": {
+  "row": "D46",
+  "message": "W78",
+  "outcome": "accepted",
+  "answer": "D46 now allows the transcripts and project history."
+ },
+ "R2": {
+  "row": "D46",
+  "message": "W2",
+  "outcome": "accepted",
+  "answer": "D46 now says the page never states it outright."
+ },
+ "R3": {
+  "row": "D22",
+  "message": "W80",
+  "outcome": "accepted",
+  "answer": "D22 now says emphasis is the problem, not the fact."
+ },
+ "R4": {
+  "row": "D23",
+  "message": "W82",
+  "outcome": "accepted",
+  "answer": "D23 lists the order changes and flags the line for a fresh read."
+ }
+}

@@ -1,0 +1,93 @@
+VERSION V1: The harness A
+  (label) The harness
+V1.S1 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S2 It takes work around the AI first, and that work is called the harness.
+V1.S3 It's everything that keeps the AI reliable: what it remembers, what it checks and when it hands the call back to me.
+V1.S4 Harness engineering is an established practice, and I worked from ten parts of it.
+V1.S5 I fitted each one to Mondai's product, the stage we're at and how I design.
+V1.S6 They keep changing as our sprints show what's needed.
+  (label) 01. Harness engineering: The safety net
+V1.S7 Work saves itself as it goes, so it's still there if a session stops.
+  (label) 02. Loop engineering: The cycle
+V1.S8 A design round has set steps and a set point where it ends.
+  (label) 03. Context engineering: The briefing
+V1.S9 Each job is given only the rules it needs.
+  (label) 04. Tool design: The toolbox
+V1.S10 These are the scripts and checks AI can use while it builds.
+  (label) 05. Memory architecture: The notebook
+V1.S11 Decisions are written down with their reasons for the next session to read.
+  (label) 06. Orchestration patterns: The conductor
+V1.S12 The builder, the critic and the lead are separate agents with one job each.
+  (label) 07. Guardrails: The checkpoint
+V1.S13 Work can't move on until it passes its checks.
+  (label) 08. Evals for agents: The test drive
+V1.S14 My past corrections are run again before a rule change goes in.
+  (label) 09. Human in the loop: The final say
+V1.S15 Design decisions come to me.
+  (label) 10. Observability and tracing: The dashboard
+V1.S16 Each sprint leaves a record of how the setup did.
+
+VERSION V2: The harness B
+  (label) The harness
+V2.S1 Before AI draws a Mondai screen, it needs to know what we've already decided and what counts as right.
+V2.S2 A design system on its own doesn't tell AI how to build a screen.
+V2.S3 Everything I set up around the AI to do that is called the harness.
+V2.S4 It keeps what the AI has to remember, runs the checks on its work and brings the design calls to me.
+V2.S5 It comes from harness engineering, which teams use to make AI dependable.
+V2.S6 Ours is built around the product, how early we are and the way I work, and I'm still adjusting it.
+  (label) Before it draws
+  (label) 03. The briefing
+V2.S7 It gets the rules for that job and leaves the rest out.
+  (label) 05. The notebook
+V2.S8 It can look up past decisions and why we made them.
+  (label) 04. The toolbox
+V2.S9 It has scripts to measure its own work with.
+  (label) While it draws
+  (label) 02. The cycle
+V2.S10 A round follows the same steps every time and has a clear end.
+  (label) 06. The conductor
+V2.S11 One agent builds and another critiques.
+V2.S12 A lead keeps them on track.
+  (label) 01. The safety net
+V2.S13 Files save on their own in case a session cuts out.
+  (label) After it draws
+  (label) 07. The checkpoint
+V2.S14 Anything that fails a check goes back to be fixed.
+  (label) 09. The final say
+V2.S15 I look at the screens and make the design calls.
+  (label) 08. The test drive
+V2.S16 When a rule changes, my old corrections are replayed to see that they still hold.
+  (label) 10. The dashboard
+V2.S17 Numbers from each sprint show me where the setup is weak.
+
+VERSION V3: The harness C
+  (label) The harness
+V3.S1 AI does most of the drawing now, so I had to work out which decisions should always come back to me.
+V3.S2 AI is fast on its own.
+V3.S3 Getting good screens out of it took a harness, which is the name for everything around the AI that keeps it reliable.
+V3.S4 I started from harness engineering, a practice other teams use too, and shaped its ten parts to our product, our stage and my judgment as a designer.
+V3.S5 It's still in progress.
+  (label) What it remembers
+  (label) 03. The briefing
+V3.S6 The brief for the job, with a reason beside each rule.
+  (label) 05. The notebook
+V3.S7 What we decided and why, kept where any session can read it.
+  (label) What it checks
+  (label) 04. The toolbox
+V3.S8 The scripts it runs on its own screens.
+  (label) 07. The checkpoint
+V3.S9 Work stays where it is until it passes.
+  (label) 08. The test drive
+V3.S10 Corrections I've already made get replayed before the rules change.
+  (label) How the work runs
+  (label) 01. The safety net
+V3.S11 Saving happens by itself.
+  (label) 02. The cycle
+V3.S12 The steps of a design round, including when to stop.
+  (label) 06. The conductor
+V3.S13 Building and critiquing are jobs for separate agents.
+  (label) 10. The dashboard
+V3.S14 A record of every sprint, so I can see what to fix.
+  (label) When it comes back to me / 09. The final say
+V3.S15 Scripts and agents settle what they can.
+V3.S16 The design calls are mine.

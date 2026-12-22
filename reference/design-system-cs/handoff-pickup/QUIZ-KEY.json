@@ -1,0 +1,92 @@
+[
+ {
+  "n": 1,
+  "answer": "C",
+  "why": "The system I designed moved above setting it up on 18 Dec, and on 19 Dec Chadwick asked for a new section between those two.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-19T05:06Z: \"I think what we actually need is a section between these two sections\"; .claude/harness/words/cs3.md, 2026-12-18T21:18Z: \"I think this should be the first section\""
+ },
+ {
+  "n": 2,
+  "answer": "E",
+  "why": "The earlier line carried the count and a two beat shape; Chadwick's comment on it led to one clause with no number.",
+  "source": "reference/design-system-cs/design-canvas/project/built-c.dc.html, published 19 Dec: \"Before the tokens work began, our first features were already being built from the library I'd designed for Mondai.\"; .claude/harness/words/cs3.md, 2026-12-19T05:24Z: \"its weird to say 94 components here when that is in the body\""
+ },
+ {
+  "n": 3,
+  "answer": "A",
+  "why": "Chadwick corrected the framing on 18 Dec, so the opener that could read as their own idea was replaced by one that names nobody.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-18T23:40Z: \"the idea is michaels not my own this feels a bit off but its getting better.\"; reference/design-system-cs/design-canvas/project/Main.dc.html, published 19 Dec: \"it was still an idea and the beginning of a brand.\""
+ },
+ {
+  "n": 4,
+  "answer": "D",
+  "why": "The swipe repo examples had nothing to do with the task; Chadwick expected design system or branding case studies.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-19T04:20Z: \"These are really random examples. This is like nothing to do with what we're trying to do.\"; .claude/harness/words/cs3.md, 2026-12-19T04:20Z: \"I thought we were looking at like design system case studies or branding case studies for the layouts?\""
+ },
+ {
+  "n": 5,
+  "answer": "B",
+  "why": "05:44 says the copy was only playing around; 05:47 asks for caps on labels, no source line, layout exploration and an end to the stroke default.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-19T05:44Z: \"Are you talking about the copy I made below that I was playing around with? No.\"; .claude/harness/words/cs3.md, 2026-12-19T05:47Z: \"we also need to try different ways of like exploring this based on our other layouts\"; .claude/harness/words/cs3.md, 2026-12-19T05:47Z: \"you default to this weird like stroke thing\""
+ },
+ {
+  "n": 6,
+  "answer": "A",
+  "why": "The system I designed was approved in writing on 19 Dec and joined the two earlier blocks, with its layout still to settle.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-19T04:49Z: \"this is perfect now just need to settle the layout thing\"; .claude/harness/words/cs3.md, 2026-12-18T16:12Z: \"We can confirm that one and move on to the next section\"; reference/design-system-cs/design-canvas/project/canvas.json, published 19 Dec: \"The system I designed: written part final, layout waits for you.\""
+ },
+ {
+  "n": 7,
+  "answer": "E",
+  "why": "Chadwick adapted the Crevra reference: boxes in the middle and right, with plain explaining text in place of the left boxes. The finer details stay open.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-19T05:06Z: \"on the left of that not have the two boxes but just text\"; .claude/harness/words/cs3.md, 2026-12-19T05:08Z: \"there's a smaller box underneath the top right\"; .claude/harness/words/cs3.md, 2026-12-19T05:08Z: \"That goes horizontally, but like you know, the length of both widths\""
+ },
+ {
+  "n": 8,
+  "answer": "C",
+  "why": "The 18 Dec note was on setting it up; on 19 Dec Chadwick asked for how many components there were in the new section, then objected to the count in its headline.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-18T18:44Z: \"don't use specific amounts for numbers, please\"; .claude/harness/words/cs3.md, 2026-12-19T05:06Z: \"explains how many components we had\"; .claude/harness/words/cs3.md, 2026-12-19T05:24Z: \"its weird to say 94 components here when that is in the body\""
+ },
+ {
+  "n": 9,
+  "answer": "B",
+  "why": "Round 8 C was approved with changes: framed as the first thing to do, and polish in place of rebuild.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-18T18:48Z: \"why don't we just say I use Claude to polish the token system\"; .claude/harness/words/cs3.md, 2026-12-18T18:48Z: \"so the first thing I had to do\"; reference/design-system-cs/design-canvas/project/Main.dc.html, published 19 Dec: \"The first thing I had to do was polish the token system, and I used Claude to do it across the whole library.\""
+ },
+ {
+  "n": 10,
+  "answer": "D",
+  "why": "The 18 Dec merge gave way to one short token section that same day, and the rules went to the next section.",
+  "source": "reference/design-system-cs/draft/HANDOFF.md, 18 Dec, late: \"The rules AI builds by move to the next section,\"; .claude/harness/words/cs3.md, 2026-12-18T17:53Z: \"this was supposed to be about the tokens\"; .claude/harness/words/cs3.md, 2026-12-18T18:00Z: \"This is like a very unimportant part, I think. It's mostly over the setup for the rest of the project\""
+ },
+ {
+  "n": 11,
+  "answer": "B",
+  "why": "Chadwick agreed on 18 Dec to drop the overview and left the door open to adding one at the end.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-18T16:34Z: \"we can go back at the end and like add a section if we really needed it yes to both\""
+ },
+ {
+  "n": 12,
+  "answer": "E",
+  "why": "The three version method opens a section; after picking A Chadwick asked to refine it alone, then asked for different layout explorations on the newer section.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-19T04:09Z: \"keep creating multiples for each output let's just refine a right now\"; .claude/harness/words/cs3.md, 2026-12-19T05:47Z: \"we also need to try different ways of like exploring this\"; .claude/harness/words/cs3.md, 2026-12-14T22:29Z: \"is where we create our three variations and then we discuss and we revise until I'm satisfied\""
+ },
+ {
+  "n": 13,
+  "answer": "A",
+  "why": "The canvas file lists the Master and three round 1 boards; round 2 was built in the repo and not published.",
+  "source": "reference/design-system-cs/versions/already-built.md, Round 2, 19 Dec: \"C three ways, built, not yet on the canvas\"; reference/design-system-cs/design-canvas/project/canvas.json, published 19 Dec: \"Already built, round 1\""
+ },
+ {
+  "n": 14,
+  "answer": "D",
+  "why": "Earlier rounds described the design system; Chadwick said the line describes the product and must match the other Mondai page exactly.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-16T01:14Z: \"That is to describe the product, not the project, the line. And then the Monday logo goes there. It should be the exact same text from the other Monday one\""
+ },
+ {
+  "n": 15,
+  "answer": "C",
+  "why": "Comments moved the row to the end, made the components number the lead, swapped the third figure to colours and sent the grid into the list.",
+  "source": ".claude/harness/words/cs3.md, 2026-12-19T05:24Z: \"grid system should be part of the list nd this should be abut colors.\"; .claude/harness/words/cs3.md, 2026-12-19T05:41Z: \"we could make this and colors smaller than components number\"; .claude/harness/words/cs3.md, 2026-12-19T05:41Z: \"so thtis is like at the end somehow?\""
+ }
+]
