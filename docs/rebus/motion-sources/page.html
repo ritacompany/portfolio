@@ -1,6 +1,7 @@
 <title>Rebus motion sources</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="claude:search" content="A dark reference page of websites and posters that mix words with pictures. Each entry plays a short looping clip of the original's animation beside who made it, a link, what moves, the trigger and the timing. Similar to a motion swipe file or an animation reference board.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;600&display=swap">
 <link rel="stylesheet" href="tool.css">
 <style>
 html,body{height:auto}body{overflow:visible;overflow-x:clip}
@@ -38,6 +39,36 @@ dt{font-size:13px;color:var(--dim)}dd{color:var(--text);overflow-wrap:anywhere}
  .side,.side[hidden]{display:none!important}
  h2{margin-top:52px}
 }
+
+/* GASS rebuild: 1 unit is 1 px of the 1440 wide original */
+@font-face{font-family:"Satoshi";src:url(fonts/satoshi-500.woff2) format("woff2");font-weight:500}
+.gwrap{container-type:inline-size;border-radius:12px;overflow:hidden;margin-top:14px}
+.g{--u:calc(100cqw/1440);position:relative;overflow:hidden;text-transform:uppercase;--a:#00220b;--at:#afcdda;--b:#f00;--bt:#00220b;--hv:#d2bad8;--ht:#00220b;--tile:#ffbb90;--ff:"Inter Tight","Helvetica Neue",Arial,sans-serif;--fw:300;font-family:var(--ff);background:var(--a)}
+.g.me{--a:#040405;--at:#9090f7;--b:#d2142a;--bt:#040405;--hv:#9090f7;--ht:#040405;--tile:#f47f97;--ff:"Satoshi","Aspekta",sans-serif;--fw:500}
+.gh{height:calc(77*var(--u));background:#d2bad8;display:flex}.me .gh{background:#9090f7}
+.gh img{height:100%;width:auto}.gh i{flex:1;margin:calc(12*var(--u)) 0;background:repeating-conic-gradient(var(--a) 0 25%,#f2f1f8 0 50%) 0 0/calc(12*var(--u)) calc(12*var(--u))}
+.gb{background:var(--b);color:var(--bt);overflow:hidden;cursor:pointer;transition:background .2s,color .2s}.gb.o{background:var(--a);color:var(--at)}.gb:hover{background:var(--hv);color:var(--ht)}
+.gl{height:max(20px,calc(30*var(--u)));display:flex;align-items:center;font-size:max(11px,calc(11*var(--u)));font-weight:600;border-bottom:1px solid currentColor;overflow:hidden;white-space:nowrap}
+.me .gl{font-weight:500}.gl b{font:inherit;width:max(56px,calc(118*var(--u)));flex:none;padding-left:calc(8*var(--u))}.gl span{border-left:1px solid;padding-left:calc(9*var(--u));line-height:1.3}
+.gm{height:calc(121*var(--u));overflow:hidden}
+.gt{display:flex;width:max-content;height:100%;align-items:flex-end;animation:gs var(--d,12s) linear infinite}.r .gt{animation-direction:reverse}
+.gp{display:flex;align-items:flex-end;flex:none;height:100%;font-weight:var(--fw);font-size:calc(135*var(--u));line-height:.76;letter-spacing:-.05em;white-space:nowrap;padding-bottom:calc(1*var(--u))}
+.me .gp{font-size:calc(130*var(--u))}
+.gp>span{margin-left:calc(70*var(--u))}.me .gp>span{margin-left:calc(24*var(--u))}
+.gp u{display:inline-block;width:.8em;height:.05em;background:currentColor;margin:0 .1em .26em;vertical-align:baseline}
+.gp em{flex:none;display:flex;align-items:flex-end;justify-content:center;height:calc(112*var(--u));margin-left:calc(70*var(--u));margin-bottom:calc(-1*var(--u));background:var(--tile);border-radius:calc(30*var(--u)) calc(30*var(--u)) 0 0}
+.gp em img{height:calc(100*var(--u));width:auto;max-width:none;margin:0 calc(36*var(--u))}.me .gp em{width:calc(600*var(--u));margin-left:calc(24*var(--u))}
+.in .gl>*,.in .gm>*{animation:none}
+.g .up{animation:gu 1.75s cubic-bezier(.6,0,.01,.99) both;animation-delay:calc(var(--i)*.05s)}
+.g .wait{opacity:0}
+@keyframes gs{to{transform:translateX(-50%)}}
+@keyframes gu{from{opacity:0;transform:translateY(calc(600*var(--u))) skewY(6deg)}to{opacity:1;transform:none}}
+.gc{position:absolute;right:calc(38*var(--u));top:calc(139*var(--u));width:calc(36*var(--u));pointer-events:none}
+.gc div{height:calc(174*var(--u));overflow:hidden}.gc img{display:block;width:100%;max-width:none;border-radius:0}
+.gc div>*{transform:translateY(calc(var(--n,0)*70%))}
+.me .gc span{display:block;height:100%;background:#f2f1f8;border-radius:99px 99px 0 0}.me .gc p{height:calc(157*var(--u));background:linear-gradient(#f2f1f8 27%,#dfec90 0)}
+.gbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:20px}.gbar p{color:var(--dim);font-size:13px}
+@media(max-width:900px){.seg button{min-height:38px}}
 </style>
 <div class="app">
  <aside class="side" data-part="side" aria-label="References">
@@ -48,7 +79,7 @@ dt{font-size:13px;color:var(--dim)}dd{color:var(--text);overflow-wrap:anywhere}
  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
  <main class="centre"><div class="in">
   <h1>Rebus motion sources</h1>
-  <p class="lede">Your boards and web picks trace back to 20 references. <span id="counts"></span> Every clip is the original site, recorded on 22 December 2026 from the section before to the section after.</p>
+  <p class="lede">Your boards and web picks trace back to 20 references. <span id="counts"></span> GASS is a live rebuild. The other clips are the original sites, recorded on 22 December 2026 from the section before to the section after.</p>
   <p class="lede">Confirmed means I compared the live site with the still you picked. Likely means the name and other clues match, but I have not seen your image.</p>
   <button class="ghost play" type="button" id="play" aria-pressed="false">Pause all clips</button>
   <div id="out"></div>
@@ -58,7 +89,8 @@ dt{font-size:13px;color:var(--dim)}dd{color:var(--text);overflow-wrap:anywhere}
 <script>
 {
 const D=/*DATA*/[];
-const G=[["pick","The two I would use","Together they suit board 58.5, which already mixes these two references. The pictures would wobble by themselves, and a click would swap them. If you choose 52 or 52b, use the Possible Monuments rows instead."],
+const G=[["fav","Your favourite, moving","Switch between your board 51 and the GASS words. Point at a band to change its colour, and keep scrolling to burn the cigarette down."],
+["pick","The two I would use on 58.5","If you go with 58.5 instead of 51, these fit it best, because it already mixes them. The pictures would wobble by themselves, and a click would swap them. If you choose 52 or 52b, use the Possible Monuments rows instead."],
 ["moves","These move too",""],
 ["still","A still","This one never moved, as far as I can find."],
 ["maker","Maker found, piece not found","The names point to these people. Your images from the zip would settle all three."],
@@ -74,10 +106,11 @@ for(const [g,title,sub] of G){
  const items=D.filter(d=>d.group===g);
  out.append(el("h2","",title));if(sub)out.append(el("p","sub",sub));
  nav.append(el("span","label",title));
+ if(g==="fav"){const b=el("div","gbar");b.innerHTML='<div class="seg" role="group" aria-label="Which words"><button type="button" data-gv="me">Your board 51</button><button type="button" data-gv="gass">GASS words</button></div><button class="ghost" type="button" id="greplay">Play the entrance again</button><p>Live rebuild, not a recording</p>';const w=el("div","gwrap");w.id="gwrap";out.append(b,w)}
  const list=el("div","list");out.append(list);
  for(const d of items){
   const a=el("a","row");a.href="#"+d.id;a.append(el("span","",d.name));nav.append(a);
-  const e=el("article","e"+(d.clips||d.image?"":" small"));e.id=d.id;
+  const e=el("article","e"+(d.clips||d.image||d.stage?"":" small"));e.id=d.id;
   const t=el("div","txt"),head=el("div");
   head.append(el("h3","",d.name));
   head.append(el("p","meta",cap(d.status)+". "+(d.boards.length?`Board${d.boards.length>1?"s":""} ${d.boards.join(", ")}.`:"Picked, but not on a board yet.")));
@@ -85,6 +118,7 @@ for(const [g,title,sub] of G){
    const m=el("div","media");
    (d.clips||[]).forEach((c,i)=>{const v=el("video");v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.poster=`clips/${c}.jpg`;v.src=`clips/${c}.mp4`;v.setAttribute("aria-label",`${d.name}: ${d.what}`);m.append(fig(v,d.clipNames&&d.clipNames[i]))});
    if(d.image){const i=el("img");i.src=`refs/${d.image}.jpg`;i.alt=d.name;m.append(fig(i,d.group==="still"?"The flyer on the event listing":"The still you picked"))}
+   if(d.stage){const i=el("img");i.src="gass/top.png";i.alt="The top of the real GASS page";m.append(fig(i,"The top of the real page, from the one visit that got through","saved-still"))}
    if(d.still){const i=el("img");i.src=`refs/${d.still}.jpg`;i.alt="The still you picked from "+d.name;m.append(fig(i,"The still you picked","saved-still"))}
    head.className='hd';e.append(head,m);
   }else e.append(head);
@@ -105,6 +139,25 @@ for(const [g,title,sub] of G){
 }
 {const p=el("p","sub","Boards 21 to 30 have no named reference. Four images in your zip were never tied to a board: three from a site called Internet Gems and one called Camp on Vacation.");p.style.marginTop="28px";out.append(p)}
 const st=Tool.store("rebus-motion-sources",{paused:matchMedia("(prefers-reduced-motion: reduce)").matches});Tool.shell(st);
+const T={me:["Systems thinker","Collaborative","Occasional idiot","Future-minded","Cat dad","Impact-driven","People-focused","Nuance-led","Intentional design","Verbal processor","Pattern finder"].map((t,i)=>[String(i+1).padStart(2,"0"),t]),
+gass:[["Link","Mamiko Motto|Kiosk residency"],["Link","Mamiko Motto|HÖR|Audra festival"],["Release","Goodnight|Tangent"],["Link","Goodnight|Resident Advisor review"],["Link","Goodnight|Inverted audio premiere"],["Link","Premiere: Goodnight's howl"],["Release","Chevel|Glass bridge"]]};
+const wrap=document.getElementById("gwrap");
+const words=t=>{const f=document.createDocumentFragment();t.split("|").forEach((x,i)=>{if(i)f.append(el("u"));f.append(x)});return f};
+let up=false;
+const size=()=>{const k=wrap.clientWidth/1440;wrap.querySelectorAll(".gt").forEach(t=>t.style.setProperty("--d",(t.scrollWidth/2/(t._v*k)).toFixed(2)+"s"))};
+const stage=()=>{const v=st.get().gv||"me",g=el("div","g "+(v==="me"?"me":""));
+ const h=el("div","gh");if(v==="gass"){const i=el("img");i.src="gass/head.jpg";i.alt="GASS header";h.append(i)}else h.style.paddingLeft="26.7%";h.append(el("i"));g.append(h);
+ T[v].forEach(([a,t],i)=>{const odd=v==="me"?i%2===1:i%2===0,b=el("div","gb"+(odd?" o":"")+(i%2?" r":""));b.style.setProperty("--i",i);
+  const l=el("div","gl"),li=el("div","up");li.style.cssText="display:flex;align-items:center";li.append(el("b","",a));const s=el("span");s.textContent=t.replaceAll("|"," / ");li.append(s);l.append(li);
+  const m=el("div","gm"),mu=el("div","up");mu.style.height="100%";const tr=el("div","gt");tr._v=150+100*Math.random();
+  const part=()=>{const p=el("div","gp"),w=el("span"),e=el("em");w.append(words(t));if(v==="gass"){const im=el("img");im.src=`gass/${a.toLowerCase()}.jpg`;im.alt=a;e.append(im)}p.append(w,e);return p};
+  const n=4;for(let q=0;q<n;q++)tr.append(part());mu.append(tr);m.append(mu);b.append(l,m);g.append(b)});
+ const c=el("div","gc"),d=el("div");if(v==="gass"){const x=el("img"),y=el("img");x.src="gass/cig1.jpg";y.src="gass/cig2.jpg";x.alt=y.alt="";d.append(x);c.append(d,y)}else{d.append(el("span"));c.append(d,el("p"))}g.append(c);
+ wrap.replaceChildren(g);document.querySelectorAll("[data-gv]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.gv===v)));if(!up)wrap.querySelectorAll(".up").forEach(x=>x.className="wait");size();burn()};
+const burn=()=>{const r=wrap.getBoundingClientRect(),n=Math.max(0,Math.min(1,-r.top/(r.height*.6)));wrap.style.setProperty("--n",n)};
+stage();document.querySelectorAll("[data-gv]").forEach(b=>b.onclick=()=>{st.set({gv:b.dataset.gv});stage()});document.getElementById("greplay").onclick=stage;
+addEventListener("scroll",burn,{passive:true});addEventListener("resize",size);document.fonts&&document.fonts.ready.then(size);wrap.querySelectorAll("img").forEach(i=>i.onload=size);
+new IntersectionObserver((e,o)=>{if(e.some(x=>x.isIntersecting)){up=true;wrap.querySelectorAll(".wait").forEach(x=>x.className="up");o.disconnect()}},{threshold:.05}).observe(wrap);
 const vs=[...document.querySelectorAll("video")],b=document.getElementById("play");
 const seen=new Set();
 const run=()=>{const p=st.get().paused;b.textContent=p?"Play all clips":"Pause all clips";b.setAttribute("aria-pressed",String(p));for(const v of vs){if(p||!seen.has(v))v.pause();else v.play().catch(()=>{})}};

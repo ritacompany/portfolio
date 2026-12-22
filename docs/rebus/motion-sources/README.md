@@ -13,4 +13,4 @@ The clips are other people's work, recorded for reference. They live with the pr
 
 Open: the images in Chadwick's Rebus.zip are still in the session "Portfolio: home rebus section layout". That session is waiting for his yes before it pushes them to `claude/rebus-zip-refs`. Nothing from the zip has been compared by eye yet.
 
-GASS Records has no clip: the site's bot check blocks the recorder. A screen recording from a normal browser would fill it.
+GASS Records is a live rebuild inside `page.html`, using the values in its code, with board 51's words or its own. There is no recording: the site's bot check blocks the recorder. A screen recording from a normal browser would fill it.
