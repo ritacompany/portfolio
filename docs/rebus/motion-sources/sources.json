@@ -10,18 +10,20 @@
   "maker": "Eric Hu made the site, for the label run by Mamiko Motto.",
   "makerUrl": "https://onepagelove.com/gass-records",
   "url": "https://www.gass.zone/",
-  "what": "Each band of titles slides sideways, and neighbouring bands go in opposite directions. On load the bands rise from below with a slight slant. A band turns lilac under the cursor. The cigarette burns down as you scroll.",
-  "trigger": "The sliding never stops. Load starts the rise, the cursor changes the colour and scrolling burns the cigarette.",
+  "what": "Each band of titles slides sideways, and neighbouring bands go in opposite directions. On load the logo panel and bands rise from below with a slight slant. A band fades to lilac under the cursor. The header sticks and the cigarette burns down as you scroll.",
+  "trigger": "The sliding never stops. Load starts the rise, the cursor changes the colour and scrolling burns the cigarette. The titles are links that open the release or article.",
   "timing": "Sliding: steady, at a random speed between 150 and 250 pixels a second for each band. Rise: 1.75 seconds from 600 pixels below with a 6 degree slant.",
   "from": "Read from the site's script. The cigarette comes from One Page Love's note.",
   "suits": "51.",
   "evidence": "The logo, colours and bands match the still you picked.",
-  "note": "This is not a recording. The site's bot check blocks my recorder, so open gass.zone to see the original run.",
-  "before": "A red panel with the GASS logo. The bands rise in below it as the page loads.",
-  "after": "I did not get to see the bottom of the page.",
-  "image": "gass",
-  "stage": true,
-  "why": "Your favourite, so 51 is the board I would take forward. The version above is a live rebuild. Its speeds, directions, entrance and colours are the numbers in GASS's own code. The lettering, header and cigarette are cut from the still you picked, and the headline font is a near match."
+  "note": "GASS needs a click because every band leads somewhere. Your tags do not, so a click on 51 has to do something in place or not exist.",
+  "before": "A red panel with the GASS logo beside a striped sphere.",
+  "after": "Checks, then a flat pale blue strip with the email address. There is no transition. The bands just end.",
+  "why": "Your favourite, so 51 is the board I would take forward. The clip is your own recording. The stage above is my live rebuild, using the speeds, directions, entrance and colours in GASS's code, with a near match for the headline font.",
+  "clips": [
+   "gass"
+  ],
+  "still": "gass"
  },
  {
   "id": "rechabite",
