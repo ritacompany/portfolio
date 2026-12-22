@@ -42,7 +42,7 @@ Scope: prove the current state of CS3 and the chain behind every decision, from 
 - [x] G8: nothing outside this folder changed on the branch, apart from the words log the prompt hook writes, the 22 Dec messages and the harness points
   CHECK: node check-untouched.mjs
   EXPECT: UNTOUCHED_PASS
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5be4609ee741/16 entries; EXPECT=matched; output-sha256=f8ead4849dfd7e1645163234fdbf5440acc2125daf9d7ba9455790050aafae59; output-bytes=50
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5be4609ee741/16 entries; EXPECT=matched; output-sha256=ca16ae0f864c80bd3dc4c448f51b314f3fe69f185e06cf4b8f3b263f7501a625; output-bytes=50
 
 - [x] G9: the visual plan gives every section of the page a verdict, and the tactics check covers every part that has a pick on record
   CHECK: node check-plan.mjs
