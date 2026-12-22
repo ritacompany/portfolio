@@ -1,0 +1,42 @@
+# Gates: three interactions for each moving rebus board
+
+OWNS: docs/rebus/interactions/**
+
+Scope: one private page where Chadwick can feel three alternative behaviours on boards 51, 52b, 58, 58.5 and 59, each traced to a 21st.dev component.
+
+- [x] G1: 15 alternatives, three per board, each with a name, trigger, click meaning, phone line, less motion line and a 21st link; one pick per board; at least one per board needs no click; no 21st component used twice
+  CHECK: node docs/rebus/interactions/check.mjs data
+  EXPECT: data ok
+  EVIDENCE: data ok: 15 alternatives, 15 different 21st components
+
+- [x] G2: at rest every board matches the canvas board (same words, same positions within 2 px at 1440)
+  CHECK: node docs/rebus/interactions/check.mjs rest
+  EXPECT: rest ok
+  EVIDENCE: rest ok on all five boards, 486 comparisons
+
+- [x] G3: every alternative responds to its own trigger with a mouse at 1440 and 768 and with touch at 768 and 390, throws no error and never scrolls sideways; with less motion on, nothing moves by itself
+  CHECK: node docs/rebus/interactions/check.mjs use
+  EXPECT: use ok
+  EVIDENCE: use ok on all five boards, 75 runs (mouse 1440 and 768, touch 768 and 390, phone preview) and 15 with less motion
+
+- [x] G4: the frame rate holds while each alternative moves (median frame under 20 ms, worst 5% under 40 ms in headless Chromium)
+  CHECK: node docs/rebus/interactions/check.mjs smooth
+  EXPECT: smooth ok
+  EVIDENCE: smooth ok, 17 ms median and 95th on all 15, headless Chromium in the cloud, not a real phone
+
+- [x] G5: favourites, notes and the last view survive a reload and the send button gives them back as plain text; arrow keys step through all 15
+  CHECK: node docs/rebus/interactions/check.mjs keep
+  EXPECT: keep ok
+  EVIDENCE: keep ok
+
+- [x] G6: the harness tool-check passes on the built page (manual, output noted)
+  EVIDENCE: tool-check passed at 390, 768, 1280, 1440 and 1920
+
+- [x] G7: screenshots of all 15 in motion at 1440 and 390 looked at one by one: words readable, nothing spilled, the idea is visible in a still (manual)
+  EVIDENCE: all 15 viewed at 1440 and 390 on 22 Dec. Fixed from the looks: starter styles leaking into boards, words under shapes and cut pictures on the 58.5 phone layout, no room to scroll on phones, the bar scrolling away
+
+- [x] G8: the page copy had the humanizer skill's full pass (manual)
+  EVIDENCE: copy written and audited against the humanizer list before the build
+
+- [ ] G9: Chadwick has felt it and sent favourites back (manual, his)
+  EVIDENCE: pending

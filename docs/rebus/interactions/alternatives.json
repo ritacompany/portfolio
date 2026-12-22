@@ -1,0 +1,232 @@
+[
+ {
+  "id": "51",
+  "name": "Bands",
+  "cls": "b51",
+  "W": 1270,
+  "pick": "A",
+  "why": "It keeps the constant sideways motion from GASS and drops the part that makes a band look like a link. The words hold still, each one shows once and your pictures do the moving.",
+  "alts": [
+   {
+    "k": "A",
+    "name": "Pictures slide behind",
+    "does": "The words hold still. The pictures slide past behind them, and neighbouring bands run in opposite directions.",
+    "start": "It runs by itself.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The same.",
+    "still": "The board as you drew it. Because it never stops by itself, the live site would need a pause button.",
+    "src": "Marquee",
+    "url": "https://21st.dev/@tom_ui/components/marquee",
+    "took": "The looping track. I put the pictures on it and kept the words off."
+   },
+   {
+    "k": "B",
+    "name": "Scroll pulls it sideways",
+    "does": "Scrolling drags the bands apart, left and right in turn, with a slant that grows with your speed. Stop and every word slides back to its mark.",
+    "start": "Scroll the board. Fast is best.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "Your thumb does it. This one is at its best on a phone.",
+    "still": "The board as you drew it.",
+    "src": "Scroll Velocity Text",
+    "url": "https://21st.dev/@cnippet-dev/components/scroll-velocity-text",
+    "took": "The way it reads scroll speed. The original loops forever, and mine comes home."
+   },
+   {
+    "k": "C",
+    "name": "Spin a band",
+    "does": "Throw a band sideways and it runs, then lands with the word back on its mark. Each lap brings in another picture. The word repeats while the band is spinning.",
+    "start": "Drag or flick a band left or right.",
+    "click": "Spins that band once and brings in the next picture.",
+    "phone": "Swipe a band sideways or tap it. Swiping up and down still scrolls.",
+    "still": "A tap changes the picture with no spin.",
+    "src": "Infinite Drag + Scroll Gallery",
+    "url": "https://21st.dev/@rylenlobo/components/infinite-drag-scroll",
+    "took": "Dragging with momentum on a track that wraps around."
+   }
+  ]
+ },
+ {
+  "id": "52b",
+  "name": "Names, dark",
+  "cls": "b52b",
+  "W": 1200,
+  "pick": "C",
+  "why": "Rows with rules between them look like they open, so this one opens. A click gets people a proper look at the picture, which the narrow cells never give.",
+  "alts": [
+   {
+    "k": "A",
+    "name": "Flip board",
+    "does": "Letters fold over like an old departures board until each tag is spelled out. Then one row at a time turns over again with a new picture. That row is unreadable for about a second.",
+    "start": "It runs by itself, first when a row comes on screen.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The same.",
+    "still": "The board as you drew it. The live site would need a pause button.",
+    "src": "Flap Board",
+    "url": "https://21st.dev/@reacthive/components/flap-board",
+    "took": "The folding halves and the ripple from left to right. I left out the grey tiles, since you ruled out chips."
+   },
+   {
+    "k": "B",
+    "name": "Light lens",
+    "does": "A circle shows board 52, the light one, lying exactly under 52b.",
+    "start": "Move the cursor. The circle waits near the middle until you do.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The circle stays near the middle while the rows scroll through it. It follows your finger while you touch.",
+    "still": "The circle still follows you, without the lag.",
+    "src": "Lens reveal",
+    "url": "https://21st.dev/@xevrion/components/xevrion-lens-reveal",
+    "took": "The hard edged circle that trails the cursor by a hair."
+   },
+   {
+    "k": "C",
+    "name": "Open a row",
+    "does": "The picture leaves its cell and grows across the full width under the tag. The rows below move down, and only one row is open at a time.",
+    "start": "Click a row.",
+    "click": "Opens that row. Click it again to close it. The small plus says so before you click.",
+    "phone": "Tap a row.",
+    "still": "It opens at once.",
+    "src": "Row Expand",
+    "url": "https://21st.dev/@f0rextasy/components/row-expand",
+    "took": "The row that opens in place. The travelling picture is mine."
+   }
+  ]
+ },
+ {
+  "id": "58",
+  "name": "Things",
+  "cls": "b58",
+  "W": 1210,
+  "pick": "C",
+  "why": "Here a click means something on a rebus: lift the picture and you get the answer. It also gives people a reason to touch all four words that have a picture for a letter.",
+  "alts": [
+   {
+    "k": "A",
+    "name": "Pictures trade places",
+    "does": "Every couple of seconds two pictures swap seats, curving over the words and changing size to fit.",
+    "start": "It runs by itself.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The same.",
+    "still": "The board as you drew it. The live site would need a pause button.",
+    "src": "Reorder items",
+    "url": "https://21st.dev/@motiondotdev/components/motion-reorder-items",
+    "took": "Things that keep changing seats on a timer. The curved path is mine."
+   },
+   {
+    "k": "B",
+    "name": "Pictures lean to you",
+    "does": "Every picture leans from its feet toward the cursor. The eye in Collaborative looks at you, and so does the ball in People-focused.",
+    "start": "Move the cursor.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "They lean toward your finger while you touch. The rest of the time they look at the middle of the screen as it scrolls.",
+    "still": "Only the eye and the ball move.",
+    "src": "Mouse Following Eyes",
+    "url": "https://21st.dev/@preetsuthar17/components/mouse-following-eyes",
+    "took": "The angle to the cursor. The original has two eyes, and here the whole board gets it."
+   },
+   {
+    "k": "C",
+    "name": "Pull a picture out",
+    "does": "Pictures come off the board on a spring and snap back when you let go. Where a picture stands in for a letter, the letter is waiting underneath.",
+    "start": "Drag any picture.",
+    "click": "The picture hops up, shows what is behind it and drops back. The words do nothing.",
+    "phone": "Drag or tap a picture. Touch anywhere else to scroll.",
+    "still": "A tap lifts the picture and puts it back with no bounce.",
+    "src": "Spring Element",
+    "url": "https://21st.dev/@arhamkhnz/components/spring-element",
+    "took": "The drag, the snap back and the drawn spring. The hidden letters are mine."
+   }
+  ]
+ },
+ {
+  "id": "58.5",
+  "name": "Hybrid",
+  "cls": "b585",
+  "W": 1260,
+  "pick": "B",
+  "why": "The big shapes are what this board has that the others do not, and this gives them a job. It needs only a scroll, so it works the same on a phone.",
+  "alts": [
+   {
+    "k": "A",
+    "name": "Shapes change shape",
+    "does": "The shapes turn into other shapes in a wave down the board. The ones standing in for letters stay close to that letter, so an O stays roundish.",
+    "start": "It runs by itself.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The same.",
+    "still": "The board as you drew it. The live site would need a pause button.",
+    "src": "Path morphing",
+    "url": "https://21st.dev/@itsankitverma/components/path-morphing",
+    "took": "One outline turning into the next, with a hold between."
+   },
+   {
+    "k": "B",
+    "name": "A shape fills the screen",
+    "does": "Each big grey shape grows until it covers everything. The board goes from black to white, back to black and ends white. The words flip colour as the edge crosses them.",
+    "start": "Scroll slowly.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The same, with your thumb.",
+    "still": "The board as you drew it.",
+    "src": "Scroll Image Reveal: Circle hero",
+    "url": "https://21st.dev/@cnippet-dev/components/cnippet-m-scroll-image-reveal-2",
+    "took": "A shape that opens with the scroll. The original does it once, over a photo."
+   },
+   {
+    "k": "C",
+    "name": "Move a row to the top",
+    "does": "The rows can be put in any order. Pick one up and the others make room.",
+    "start": "Drag a row up or down.",
+    "click": "Sends that row to the top.",
+    "phone": "Tap a row to send it to the top. Hold it for a moment to drag it, so scrolling still works.",
+    "still": "Rows change places at once.",
+    "src": "Sortable List",
+    "url": "https://21st.dev/@ebnsina/components/sortable",
+    "took": "Rows that make room as you drag, and the short hold on touch."
+   }
+  ]
+ },
+ {
+  "id": "59",
+  "name": "Stamps",
+  "cls": "b59",
+  "W": 1290,
+  "pick": "C",
+  "why": "Geoform reshuffles on a click, and this gives a click a better result: the pictures fall off and the whole wall can be read as plain words. The next click puts them back.",
+  "alts": [
+   {
+    "k": "A",
+    "name": "One stamp at a time",
+    "does": "Each shape in turn lifts off the wall and is stamped down again in a new colour, a little crooked. The words give slightly as it lands.",
+    "start": "It runs by itself, in reading order.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The same.",
+    "still": "The board as you drew it. The live site would need a pause button.",
+    "src": "Rubber stamp",
+    "url": "https://21st.dev/@xevrion/components/xevrion-rubber-stamp",
+    "took": "The lift, the press, the crooked landing and the page giving way."
+   },
+   {
+    "k": "B",
+    "name": "Trail of shapes",
+    "does": "The cursor leaves big shapes behind it. They pass under the words and shrink away.",
+    "start": "Move the cursor. One trail crosses by itself at the start to show you.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "Your finger leaves the trail, also while you scroll.",
+    "still": "The shapes appear and go without growing or shrinking, and the opening trail is off.",
+    "src": "Image Trail",
+    "url": "https://21st.dev/@danielpetho/components/image-trail",
+    "took": "Pictures dropped along the cursor. I moved them behind the words."
+   },
+   {
+    "k": "C",
+    "name": "Drop the pictures",
+    "does": "Every picture on screen falls and piles up along the bottom. The missing letters show in the gaps. The pile covers the lowest line until it goes back up.",
+    "start": "Click anywhere. Then push the pile with the cursor.",
+    "click": "Drops the pictures. The next click sends them home, and so does scrolling away.",
+    "phone": "Tap anywhere.",
+    "still": "The pictures switch to letters and back with no fall.",
+    "src": "Gravity Tags",
+    "url": "https://21st.dev/@klyv-ui/components/gravity-tags",
+    "took": "The fall, the pile and the cursor that pushes it."
+   }
+  ]
+ }
+]
