@@ -126,3 +126,43 @@ Picture: Still or animated. The three rings from my talk: AI, the harness around
   - 08. The conductor: Building and critiquing are jobs for separate agents.
   - 09. The dashboard: A record of every sprint, so I can see what to fix.
 - When it comes back to me, 10. The final say: The design calls come to me once the scripts and agents have settled what they can.
+
+
+## Round 2, 22 Dec: version A, refined
+
+Chadwick picked A. Notes acted on: humanizer on every line; the picture rebuilt as our own animation; the reasons rewritten; how it was really built, a layer at a time from what was already there; less about me; the changing given its own part; no line saying what it is called; part 01 stays Reliability so the harness means the whole; tactics answered in chat.
+
+Sources (Mondai repo): the ten part reference, the 4 Nov review and the build that followed, `process/harness-engineering/`; rules split by job, DECISIONS 9 Oct; critique before the round reaches Chadwick and corrections as test cases, `process/CHADWICK-ASKS.md` and `ops/replay/`. AI reading its values from the design file, CLAUDE.md, Truth. The aim line in the second paragraph is an aim and claims no result.
+
+Reader check: two rounds of three runs. Round one flagged an unexplained word and repeats between the ten parts and the changes, all rewritten. Round two flagged one line that named an unexplained reference, since cut, and "At first every rule loaded for every job" as process history, kept because Chadwick asked for the changes to be told. Three lines were reworded after round two and have not been read again.
+
+Kept off the page: where the ten part reference came from, since an unnamed reference stopped all three readers.
+
+**AI lets a small team like ours move fast, but you can't just step in and expect great results from it.**
+
+We built a harness around it, meaning the rules, memory and checks it works inside. The point was for new features to look just as much like Mondai as everything we'd made up to then. I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+
+The harness has ten parts, built up a layer at a time from what we were already doing. A screen should be consistent before anyone reviews it, so the review can be about the design.
+
+Picture captions: AI on its own / Ten parts go around it, one at a time / The design calls come to me / Every sprint we go around again, and some of the parts change
+
+- 01. Reliability, The safety net: Work saves itself as it goes. If a session stops, the next one picks it up from there.
+- 02. Loop engineering, The cycle: A design round follows set steps and ends at a point where I can look at it.
+- 03. Context engineering, The briefing: AI gets the brief, the sources and the rules for the job in front of it.
+- 04. Tool design, The toolbox: AI reads its values from the design file, so it doesn't have to guess a colour or a size.
+- 05. Memory architecture, The notebook: Decisions are written down with their reasons. A new session can see why a screen looks the way it does.
+- 06. Orchestration patterns, The conductor: The work is split between agents, so no single session has to hold all of it.
+- 07. Guardrails, The checkpoint: Work can't move on until its checks pass, even when we're short on time.
+- 08. Evals for agents, The test drive: A change to the setup is tried on real cases before we rely on it.
+- 09. Human in the loop, The final say: Questions of taste come to me with a recommendation attached.
+- 10. Observability and tracing, The dashboard: Each sprint leaves a record of how the setup did, and that's where the next changes start.
+
+### How it changes
+
+**The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.**
+
+When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.
+
+- 03. Context engineering, Fewer rules at a time: At first every rule loaded for every job. As the list grew, AI began applying some of them to work they weren't written for, so we split them up by job.
+- 06. Orchestration patterns, A critique before mine: My review was the only close look a new screen got. We added an agent whose only job is to critique, and each round goes through it before it reaches me.
+- 08. Evals for agents, Corrections as test cases: Changing one rule could bring back something I'd already corrected. We turned my past corrections into test cases, and a rule change is run against them before it goes in.

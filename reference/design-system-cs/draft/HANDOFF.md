@@ -1,5 +1,7 @@
 # Design system CS: handoff
 
+**22 Dec, later:** Chadwick picked harness A and gave notes. Round 2 is on the canvas: A alone, rewritten, with the ten parts as a moving ring (`../../../docs/motion/harness/`) and its own part on how the harness changes. B and C are off. Next: notes on round 2, then how it holds my standard.
+
 **22 Dec:** the harness, round 1, versions A, B and C, is on the canvas left of the Master (`../versions/the-harness.md`); pick A. Already built C went into the Master when Chadwick said to move on. Next: Chadwick's notes on the harness, read back as a numbered list. Then how it holds my standard. The full record of decisions is in `../handoff-pickup/`.
 
 **19 Dec, later:** on his ask, a new section between "The system I designed" and "Setting it up" (working name already built: what existed before the tokens, 94 components). Round 1, versions A, B and C, is on the canvas left of the Master (`../versions/already-built.md`); pick C. Next: his notes, read back as a numbered list. The system I designed still waits for him on layout.

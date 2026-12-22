@@ -41,6 +41,7 @@ Changed: W13 "Yes" The revised core idea was approved and frozen.
 Changed: W22 "built the AI version of the design system, the AI scalable version" The authorship under it was corrected: the system is theirs, the AI version is what Claude built with them (D7).
 Changed: W51 "it really became necessary when the speed of productivity relied on that stuff" The why now was added.
 Changed: W130 "designing an ai scaleable system is a primary part but it's larger than that" AI scalable is a primary part and not the whole.
+Read, no change: W140
 Sweep: core idea|AI scalable|lack of people
 Evidence: `../asks/APPROVED.md` A2
 
@@ -221,6 +222,7 @@ Topic: built-headline
 Status: open
 Now: "Before the tokens work began, our first features were already being built from the library I'd designed for Mondai." The count sits in the body only. Rewritten after the note; no reply on the new line yet.
 First: W112 "not the worst but dont love that it gives a bit fo that Ai two beats thing"
+Read, no change: W140
 Sweep: headline|two beat
 Evidence: live canvas `project/built-c.dc.html`; `../versions/already-built.md`
 
@@ -231,6 +233,7 @@ Now: Rewritten after the notes, no reply yet. Eleven kinds of part with the grid
 First: W110 "grid system should be part of the list nd this should be abut colors."
 Changed: W111 "dont need this section" The paragraph went.
 Changed: W113 "write something like that but brtter using humanier" The label was rewritten from their line.
+Read, no change: W140
 Sweep: categor|the list|dont need
 Evidence: live canvas `project/built-c.dc.html`
 
@@ -328,6 +331,7 @@ First: W15 "like run humanizer because the text is just like"
 Changed: W49 "did you not use humanizer like you're supposed to always do for these" It is always used.
 Changed: W66 "okay humanier should always be used i thought we already had tht set up" It became a check, not a reminder.
 Changed: W70 "Can we like update the humanizer skill and like add the extra stuff" Reversals were added to the skill.
+Changed: W140 "ake sure u are writing with humanizer" Asked for again on the harness.
 Read, no change: W65, W68, W91, W97, W113
 Sweep: humani|sounds (very )?AI
 Evidence: `../../../.claude/hooks/case-study-canvas-guard.mjs`
@@ -349,6 +353,7 @@ Changed: W69 "it's already on my rejected list, a reversal sent." The copy check
 Changed: W74 "It's like that beat thing that sounds so stupid and fake." Two beat sentences were added to the check.
 Changed: W81 "It's almost written like a book, in a sense, like a but like a novel" Melodic headlines are out too.
 Changed: W112 "that Ai two beats thing" Still slipping through in headlines on 19 Dec, so it needs eyes as well as the check.
+Changed: W140 "feels like AI slop following that two beat shit" Found again in the harness body, which had passed the check.
 Sweep: beat|reversal|but this
 Evidence: `../../cs2/check-copy.mjs`; `../../../fixes/2026-12-18-two-beat-sentences.md`
 
@@ -411,6 +416,7 @@ Now: Nayara Marques's design system page is the reference for animation style an
 First: W89 "this exact style of animation presenting concepts and the overall fantastic organizaiton of concepts is our reference"
 Changed: W93 "We're not following its case study, right?" Only the visual language carries over.
 Changed: W133 "i already have had us build a concept for a lot of the visuals for this case study" The animation work based on it is where many of the visuals start.
+Changed: W140 "dig into the animation sstuff and inspiration convo because we did work so we can rebuild our own version" The harness picture is the first one rebuilt from it.
 Read, no change: W94
 Sweep: marques|her page|animation
 Evidence: branches `claude/cs3-marques-organization` and `claude/cs3-marques-motion`; not in `../draft/HANDOFF.md`
@@ -426,6 +432,7 @@ Changed: W96 "find specific examples of like a display of a brand system's like 
 Changed: W98 "These are really random examples." The swipe one was rejected: they expected design system or branding case studies.
 Changed: W106 "I thought we were supposed to have a session go out and do research on that stuff" The brand start page had not reached them.
 Changed: W107 "Alif Naufal (Layerice), Crevra branding (picked as a reference)" Their pick from it: one example, the Crevra branding bento by Alif Naufal.
+Changed: W140 "didnt we build this from the instagram reference?" The ten harness parts came from an Instagram post, built up layer by layer.
 Read, no change: W88, W94, W127
 Sweep: research|reference|example
 Evidence: draft PRs 121, 122, 123 and 126; `../draft/HANDOFF.md`
@@ -475,6 +482,7 @@ Changed: W38 "we need to build a process separately" It became its own process. 
 Changed: W78 "Are we not using the tactics bank at all?" It had been skipped.
 Changed: W95 "you should also be using the tactic and case study tactic bank in each section what happened to doing that?" Every section, no exceptions.
 Changed: W129 "do you have the info to make sure you are using the case study tactics and tactics documents effectively?" Using them well is asked for again.
+Changed: W140 "how aer you deciding what ones to use?" Asked how the choice is made; answered in chat with the round.
 Read, no change: W35, W37
 Sweep: tactic
 Evidence: `../../../docs/tactics/PROCESS.md`
@@ -552,6 +560,7 @@ Now: Asked for as an editor with sliders for every aspect of the animations, eac
 First: W89 "create and editor with sliders that allow me to modify all aspects of them"
 Changed: W118 "I am thinking about bringing in a mono text for certain things still, but we can do that at the end" Styling notes on it, the last being the black page (D35).
 Changed: W133 "there was animation inspiration work i did" It counts as concept work for this page's visuals; the details come at the end.
+Changed: W140 "it mayhave ended on a weird place tho with me not finalizing the modifie style" Chadwick is not sure the style was finished. The last message on it settled the ground as page black and nothing after that signs off the style.
 Sweep: slider|editor
 Evidence: draft PR 124; not in `../draft/HANDOFF.md`
 
@@ -569,6 +578,7 @@ Status: current
 Now: The picture leads, with the headline and a line or two beside it. Knowing which ideas need a picture is part of the writing. Making them comes at the end.
 First: W129 "the importance of visual communication to deliver some of the oncepts and that can not be overlooked"
 Changed: W132 "Picture leads" The answer to how the two share the work.
+Changed: W140 "i also think this will be a visual thing." Said of the harness, so its picture is built now and not left for the end.
 Sweep: picture leads|visual communication
 Evidence: `../asks/source/2026-12-22-messages.md`; `VISUALS.md`
 
@@ -584,9 +594,10 @@ Evidence: `../asks/source/2026-12-22-messages.md`; `NARRATIVE.md`
 ### D52 · The harness is its own section
 Topic: harness-section
 Status: current
-Now: Yes, after setting it up and before how it holds my standard. It introduces the harness as a whole and shows all ten parts, using what Chadwick already said and designed for the November team talk. This is never asked again.
+Now: Yes, after setting it up and before how it holds my standard. It introduces the harness as a whole and shows all ten parts, using what Chadwick already said and designed for the November team talk. This is never asked again. Version A is the pick; round 2 of it carries the moving picture and a part on how it changes.
 First: W62 "this has nothing to do with like building a harness and stuff and why that would be needed" Said of a draft that left it out.
 Changed: W63 "this has nothing to do with like building a harness and stuff and why that would be needed" The same message, sent again.
 Changed: W134 "i have told you multiple times in that previous conversaiton about the harness" Confirmed.
+Changed: W140 "I like A the best" Version A leads. The copy says how it was built and why, away from "me", and its changing each sprint gets its own part.
 Sweep: harness (it was|and stuff)|about the harness
 Evidence: `../versions/the-harness.md`; `../asks/wave4/OUTLINE.md`

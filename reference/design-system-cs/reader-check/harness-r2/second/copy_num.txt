@@ -1,0 +1,43 @@
+VERSION V1: The harness A
+  (label) The harness
+V1.S1 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S2 We built a harness around it, the rules, memory and checks it works inside, so that new features would look just as much like Mondai as everything we'd made up to that point.
+V1.S3 I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+V1.S4 The harness has ten parts.
+V1.S5 We based them on a reference and built them up a layer at a time from what we were already doing.
+V1.S6 The aim is for a screen to be consistent before anyone reviews it, so the review can be about the design.
+  (label) 01. Reliability: The safety net
+V1.S7 Work saves itself as it goes.
+V1.S8 If a session stops, the next one picks it up from there.
+  (label) 02. Loop engineering: The cycle
+V1.S9 A design round follows set steps and ends at a point where I can look at it.
+  (label) 03. Context engineering: The briefing
+V1.S10 AI gets the brief, the sources and the rules for the job in front of it.
+  (label) 04. Tool design: The toolbox
+V1.S11 AI reads its values from the design file, so it doesn't have to guess a colour or a size.
+  (label) 05. Memory architecture: The notebook
+V1.S12 Decisions are written down with their reasons.
+V1.S13 A new session can see why a screen looks the way it does.
+  (label) 06. Orchestration patterns: The conductor
+V1.S14 The work is split between agents, so no single session has to hold all of it.
+  (label) 07. Guardrails: The checkpoint
+V1.S15 Work can't move on until its checks pass, even when we're short on time.
+  (label) 08. Evals for agents: The test drive
+V1.S16 A change to the setup is tried on real cases before we rely on it.
+  (label) 09. Human in the loop: The final say
+V1.S17 Questions of taste come to me with a recommendation attached.
+  (label) 10. Observability and tracing: The dashboard
+V1.S18 Each sprint leaves a record of how the setup did, and that's where the next changes start.
+  (label) How it changes
+V1.S19 The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+V1.S20 When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice.
+V1.S21 Those are the parts we adjust before the next one starts.
+  (label) 03. Context engineering: Fewer rules at a time
+V1.S22 At first every rule loaded for every job.
+V1.S23 As the list grew, AI began applying some of them to work they weren't written for, so we split them up by job.
+  (label) 06. Orchestration patterns: A critique before mine
+V1.S24 My review was the only close look a new screen got.
+V1.S25 We added an agent that never builds, only critiques, and each round goes through it before it reaches me.
+  (label) 08. Evals for agents: Corrections as test cases
+V1.S26 Changing one rule could bring back something I'd already corrected.
+V1.S27 We turned my past corrections into test cases, and a rule change is run against them before it goes in.

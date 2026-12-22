@@ -1,6 +1,6 @@
 # Message index: everything Chadwick wrote about CS3
 
-Built by `index.mjs`; never edited by hand. 139 messages in time order (UTC), from the words file, the two transcripts
+Built by `index.mjs`; never edited by hand. 140 messages in time order (UTC), from the words file, the two transcripts
 and the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry
 no clock time, so their order is the order the words file gives them.
 
@@ -851,6 +851,19 @@ Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 9
 Topics: none
 
 okay lets start working from where we left off. if we settled a sectin move onto the next
+
+## W140 · 2026-12-22T20:23 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 10
+Topics: humanizer, tactics, core-idea
+
+I like A the best tho Id like to ake sure u are writing with humanizer.  i also think this will be a visual thing. see if you can dig into the animation sstuff and inspiration convo because we did work so we can rebuild our own version.  it mayhave ended on a weird place tho with me not finalizing the modifie style after it made me the tool so lmk. I also need us to think about  the body text here. i think the reasons can be way better or improved and added to.  "i fitted oen to mondai products" like what? didnt we build this from the instagram reference? like we built out each layer and shit? you need to dig into tht more because this could sound way better. "i fitted each oen to mondai's product" sounds like AI slop.  "the stage where t and how i design" hmmm no it should be not concentrated on me like that. it can say something for isntnce "the visual product identity that i had previously built. ensuring new features look just as mondai as everything we had built up to that point. 
+
+"They keep changing as our sprints show what's needed." this is actually good content for a section. we dont have to be SUPER transparent since I was really learning as I went along but I do think it is good to talk about the iterative nature and how we are making changes etc. 
+
+"That takes work around the AI, and the name for it is the harness. It covers what the AI remembers, what it checks and when it hands the call back to me." also feels like AI slop following that two beat shit. "1. takes takes work around the ai 2. and the name for it is the harness" which bwt u need to distinguish between the harness part and the harness as a whole. also saying "the name for it is the harness" we dont need to explaint hat we just explain that we built a harness this is not thinking about the viewer being who they are at all.
+
+
+also what did you use from the tactics and or case study banks and how aer you deciding what ones to use? /unlazy
 
 ## Left out
 

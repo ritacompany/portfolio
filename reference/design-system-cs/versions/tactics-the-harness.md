@@ -243,6 +243,121 @@ Risk: The line reads as a truism about AI. Guard: it says a small team like ours
 Runner up: cs-t16 Put the decision in the stress position. Version C ends on the call coming back to him, which is the stress move, and it is offered to him as an alternative; as the lead line it is nearer to the ending shaped headline he turned down.
 Blind reader: A re-t45, B cs-t16; chose re-t45. It states only the problem, while the other moves into what he did and sounds more composed.
 
+## Unit: changes headline
+Level: line
+Within: section 5
+Job: The headline of the part on how the harness changes, exactly three lines: it says the harness keeps changing and why, and names no solution. Ask ids: E13, E18; his 22 Dec note that the changing deserves its own section.
+
+### Screen
+- cs-t01 The deep issue: FIT Setting what the harness does now against work that keeps moving past it would open the part on its problem.
+- cs-t02 State the warrant: NO The one reason fits in the line, and a warrant with backing does not.
+- cs-t03 Qualify the scope, keep the commitment: CARRY
+- cs-t04 Grade the decision on the day it was made: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic dates the harness choices by what was known then.
+- cs-t05 Name the standard of review: CARRY
+- cs-t06 Answer first: NO The answer is the three changes underneath, and naming one in the headline states a solution, which his headline rule bars.
+- cs-t07 Greever's third question: CARRY
+- cs-t08 Cite the record: NO The changes are sourced in the versions file, and a headline cites nothing.
+- cs-t09 Date and author on every artifact: NO The sprints are not dated on the page, so the line carries no date.
+- cs-t10 Only evidence that tells the options apart: CARRY
+- cs-t11 Precision with its derivation: CARRY
+- cs-t12 Before and after asserts a cause: CARRY
+- cs-t13 Concrete wording is not proof: CARRY
+- cs-t14 Clues before the reveal: CARRY
+- cs-t15 Order by cause, not by deliverable: NO The cause then change order is carried by the three examples, and one sentence has no steps to order.
+- cs-t16 Put the decision in the stress position: NO Ending on the work not handled before is where the plain sentence already ends, so the move adds nothing.
+- cs-t17 The nut graf: CARRY
+- cs-t18 Chekhov's rifle: CARRY
+- cs-t19 The howcatchem: CARRY
+- cs-t20 Complication, then resolution by your own hand: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic casts problem 3 as a complication and the harness as his resolution.
+- cs-t21 Name what it cost: CARRY
+- cs-t22 The call you lost: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no verdict spine; this entry's mechanic tells a harness call he lost.
+- cs-t23 Scene at the hardest moment: CARRY
+- cs-t24 Refute the rejected option: RULE reference/design-system-cs/asks/ELEMENTS.md E17: no decided and rejected record; this entry's mechanic refutes a rejected harness design.
+- cs-t25 Steal the thunder: CARRY
+- cs-t26 Inoculate against the interview question: CARRY
+- cs-t27 Put the agent in the sentence: NO Naming who changes the harness here would turn a line about the setup toward the designer, which he asked us to avoid.
+- cs-t28 The limitations paragraph: CARRY
+- cs-t29 The wrong turn and the signal you missed: RULE reference/design-system-cs/asks/ELEMENTS.md E13: never a fault being fixed; this entry's mechanic is a harness mistake and the signal he missed.
+- cs-t30 Cut between decisions, never inside one: CARRY
+- cs-t31 Scene for minutes, summary for months: CARRY
+- cs-t32 Cut for the emotion: CARRY
+- cs-t33 One instance, flagged as typical: NO Three changes sit under the line, so no single instance leads it.
+- cs-t34 Fewer, stronger: CARRY
+- cs-t35 Two readers, two budgets: CARRY
+- cs-t36 Headings that argue: RULE reference/cs2/HANDOFF.md: a headline introduces the screen or the problem and never states the solution or decision; this entry's mechanic is a heading that states a decision
+- cs-t37 The six-second number is folklore: CARRY
+- cs-t38 The curse of knowledge: NO The word harness is explained in the block above by the time this line is read.
+- cs-t39 Announce the count: NO Announcing three changes would claim a full count when these are examples.
+- cs-t40 The inevitable decision: CARRY
+- cs-t41 The seductive artifact: CARRY
+- cs-t42 The truthiness screenshot: CARRY
+- cs-t43 The humblebrag: CARRY
+- cs-t44 Metric theatre: CARRY
+- cs-t45 Erudite vernacular: CARRY
+- cs-t46 The textbook process diagram: CARRY
+- cs-t47 The villain stakeholder: CARRY
+- cs-t48 The rationale recital: CARRY
+- cs-t49 The frankenbite: CARRY
+- re-t01 Name the unnamed feeling: CARRY
+- re-t02 The specificity paradox: NO A specific change belongs in the examples and would narrow the line to one part.
+- re-t03 The competence-adjacent admission: CARRY
+- re-t03b The false-consensus trap: CARRY
+- re-t03c The false-uniqueness trap: CARRY
+- re-t03d Trust their read, not yours: CARRY
+- re-t04 The private ritual: CARRY
+- re-t05 The thing you assumed was just you: CARRY
+- re-t06 Rule of three, broken: CARRY
+- re-t07 Misdirection / the turn: NO A turn inside the sentence is the AI beat he keeps turning down.
+- re-t08 Bathos, deliberate anticlimax: CARRY
+- re-t09 Literalise the figurative: CARRY
+- re-t10 Interrupt your own sentence: CARRY
+- re-t11 Register clash: NO Sprint and harness are the only working terms and neither needs a clash.
+- re-t12 Metanoia, correct yourself in-line: CARRY
+- re-t13 Pratfall effect: CARRY
+- re-t14 The costly admission: CARRY
+- re-t15 Preempt the objection: CARRY
+- re-t16 Refuse a claim you could make: CARRY
+- re-t17 Isolation effect: CARRY
+- re-t18 Zeigarnik effect: CARRY
+- re-t19 Peak-end rule: CARRY
+- re-t20 The portable phrase: CARRY
+- re-t21 Break the container: CARRY
+- re-t22 Reward the second look: CARRY
+- re-t23 The overheard register: CARRY
+- re-t30 Scene, not summary: CARRY
+- re-t31 The deliberate snapshot: CARRY
+- re-t32 Constraint as form: CARRY
+- re-t33 The wrong document type: CARRY
+- re-t34 Two lengths, both live: CARRY
+- re-t35 Let someone else make the claim: RULE reference/design-system-cs/ANSWERS.md: no one is named in a case study and no quote does the bragging; this entry's mechanic is a colleague's quote
+- re-t36 The self-interview: CARRY
+- re-t37 Show the artifact, skip the adjective: NO The artifact is the moving picture above, where the changed parts light up.
+- re-t38 The oddly precise number: NO No count of changes is on record in a form worth printing.
+- re-t39 Name the actual thing: NO Naming the changed parts is done by the labels under the line.
+- re-t40 The one-line paragraph: NO The line is already set apart as a headline.
+- re-t41 Vary sentence length hard: NO There is one sentence, so no run of lengths to vary.
+- re-t42 It is a website, not a page: CARRY
+- re-t43 The unexplained reference: CARRY
+- re-t44 Omit the expected thing: CARRY
+- re-t45 Serious content, casual delivery: FIT Saying it flatly with its cause makes constant change read as normal work and not as a confession.
+- re-t46 Be useful, not impressive: CARRY
+- re-t24 Say the quiet part about the format: CARRY
+
+### Weigh
+- cs-t01 The deep issue: Would set the harness against work that outgrows it, so the part opens on a question. Fails here if: the gap reads as the setup failing, which E13 bars, or two headlines in a row pose a problem the same way.
+- re-t45 Serious content, casual delivery: Would say the harness keeps changing and why, as he would say it out loud. Fails here if: it is so flat that it says only that things change.
+
+### Pick
+Pick: re-t45 Serious content, casual delivery
+Support: none
+Why it's here: Change is the normal state of the harness, and a flat sentence with its cause says so without a confession.
+Reader: A skimmer learns the setup is looked after sprint by sprint, which reads as ownership of a living system.
+Asks: E13, E18
+Plain: It is nearly plain on purpose; the move is the casual wording with the cause kept in the same line.
+Risk: The line says only that things change. Guard: it names the cause, and three real changes sit directly under it.
+Runner up: cs-t01 The deep issue. The headline above already opens on the problem, and a second one would repeat the shape.
+Blind reader: A cs-t01, B re-t45; chose re-t45. A skimming reader gets the point and its cause in one pass.
+
 ## Anti pass
 - cs-t40 The inevitable decision: CLEAR No line says the harness had to happen; it is described as chosen and still changing.
 - cs-t41 The seductive artifact: CLEAR The picture is the structure of the harness itself, with no photo of process.
@@ -254,6 +369,10 @@ Blind reader: A re-t45, B cs-t16; chose re-t45. It states only the problem, whil
 - cs-t47 The villain stakeholder: CLEAR Nobody is cast as an obstacle and no colleague is named.
 - cs-t48 The rationale recital: CLEAR The ten lines say what each part does and none argues for itself.
 - cs-t49 The frankenbite: CLEAR No sentence joins two separate events into one.
+
+## Round 2, 22 Dec
+
+Round 1 A kept the order of the slide, so its pick, order by cause, was only named and not carried out. Round 2 carries it: the block goes from why a harness was needed, to the ten parts, to what each sprint shows and what changes because of it.
 
 ## Review
 Separate reviewer (Sonnet), 22 Dec. Both picks strongest, nothing screened out that should be weighed. It noted that version B is the only one that shows the parts in the path a screen takes; A keeps the order of his slide and C groups by what the harness does. Its line notes were acted on: part 01 no longer carries the name of the whole, the harness is defined once, harness engineering is not used to explain itself and the lead is called an agent.

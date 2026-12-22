@@ -1,0 +1,109 @@
+V1 Q1 yes | V1.S2, V1.S22, V1.S23, V1.S24, V1.S25, V1.S26, V1.S27
+V1.S1 Q2 no |
+V1.S1 Q3 no
+V1.S1 Q4 no |
+V1.S1 Q5 no | opens on AI speed and leads into the harness
+V1.S2 Q2 no |
+V1.S2 Q3 no
+V1.S2 Q4 no |
+V1.S2 Q5 no | answers the problem in the sentence before
+V1.S3 Q2 no |
+V1.S3 Q3 no
+V1.S3 Q4 no |
+V1.S3 Q5 no | gives why AI needs the harness
+V1.S4 Q2 no |
+V1.S4 Q3 no
+V1.S4 Q4 no |
+V1.S4 Q5 no | introduces the list that follows
+V1.S5 Q2 no |
+V1.S5 Q3 yes
+V1.S5 Q4 no |
+V1.S5 Q5 yes | "a reference" is never named or explained, so the reader stops to ask what it is and how it bears on the ten parts
+V1.S6 Q2 no |
+V1.S6 Q3 no
+V1.S6 Q4 no |
+V1.S6 Q5 no | states the aim and adds what review is then for
+V1.S7 Q2 no |
+V1.S7 Q3 no
+V1.S7 Q4 no |
+V1.S7 Q5 no | fits its safety net label
+V1.S8 Q2 no |
+V1.S8 Q3 no
+V1.S8 Q4 no |
+V1.S8 Q5 no | continues from saving work
+V1.S9 Q2 no |
+V1.S9 Q3 no
+V1.S9 Q4 no |
+V1.S9 Q5 no | fits its cycle label
+V1.S10 Q2 no |
+V1.S10 Q3 no
+V1.S10 Q4 no |
+V1.S10 Q5 no | fits its briefing label
+V1.S11 Q2 no |
+V1.S11 Q3 no
+V1.S11 Q4 no |
+V1.S11 Q5 no | adds where values come from
+V1.S12 Q2 no |
+V1.S12 Q3 no
+V1.S12 Q4 no |
+V1.S12 Q5 no | fits its notebook label
+V1.S13 Q2 no |
+V1.S13 Q3 no
+V1.S13 Q4 no |
+V1.S13 Q5 no | gives the payoff of writing reasons down
+V1.S14 Q2 no |
+V1.S14 Q3 no
+V1.S14 Q4 no |
+V1.S14 Q5 no | fits its conductor label
+V1.S15 Q2 no |
+V1.S15 Q3 no
+V1.S15 Q4 no |
+V1.S15 Q5 no | fits its checkpoint label
+V1.S16 Q2 no |
+V1.S16 Q3 no
+V1.S16 Q4 no |
+V1.S16 Q5 no | fits its test drive label
+V1.S17 Q2 no |
+V1.S17 Q3 no
+V1.S17 Q4 no |
+V1.S17 Q5 no | fits its final say label
+V1.S18 Q2 no |
+V1.S18 Q3 no
+V1.S18 Q4 no |
+V1.S18 Q5 no | fits its dashboard label and leads to changes
+V1.S19 Q2 no |
+V1.S19 Q3 no
+V1.S19 Q4 no |
+V1.S19 Q5 no | introduces how the harness changes
+V1.S20 Q2 no |
+V1.S20 Q3 no
+V1.S20 Q4 no |
+V1.S20 Q5 no | says what gets reviewed after a sprint
+V1.S21 Q2 no |
+V1.S21 Q3 no
+V1.S21 Q4 no |
+V1.S21 Q5 no | says what happens to the findings
+V1.S22 Q2 no |
+V1.S22 Q3 yes
+V1.S22 Q4 no |
+V1.S22 Q5 no | sets up the problem under its label
+V1.S23 Q2 no |
+V1.S23 Q3 no
+V1.S23 Q4 no |
+V1.S23 Q5 no | gives the problem and the fix
+V1.S24 Q2 no |
+V1.S24 Q3 no
+V1.S24 Q4 no |
+V1.S24 Q5 no | sets up the gap the critic fills
+V1.S25 Q2 no |
+V1.S25 Q3 no
+V1.S25 Q4 no |
+V1.S25 Q5 no | answers that gap
+V1.S26 Q2 no |
+V1.S26 Q3 no
+V1.S26 Q4 no |
+V1.S26 Q5 no | sets up the problem under its label
+V1.S27 Q2 no |
+V1.S27 Q3 no
+V1.S27 Q4 no |
+V1.S27 Q5 no | answers that problem and adds that past corrections are the cases
