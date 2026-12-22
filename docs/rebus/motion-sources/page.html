@@ -1,0 +1,112 @@
+<title>Rebus motion sources</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A dark reference page of websites and posters that mix words with pictures. Each entry plays a short looping clip of the original's animation beside who made it, a link, what moves, the trigger and the timing. Similar to a motion swipe file or an animation reference board.">
+<link rel="stylesheet" href="tool.css">
+<style>
+html,body{height:auto}body{overflow:visible;overflow-x:clip}
+.app{height:auto;min-height:100vh;align-items:flex-start}
+.side,.rail{position:sticky;top:0;height:100vh;height:100dvh}
+.centre{background:var(--bg);padding:48px max(32px,env(safe-area-inset-right,0px)) 96px max(32px,env(safe-area-inset-left,0px))}
+.in{width:100%;max-width:1180px;margin:0 auto}
+.row{text-decoration:none}
+.side .label{margin-top:4px}
+h1{font-size:var(--fs-title);letter-spacing:-.03em;line-height:1.05}
+.lede{max-width:66ch;margin-top:14px;font-size:var(--fs-l);color:var(--muted)}
+h2{font-size:28px;letter-spacing:-.02em;line-height:1.15;margin-top:72px}
+.sub{max-width:66ch;margin-top:8px;color:var(--muted)}
+.e{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:20px 36px;padding:28px 0;border-top:1px solid var(--line);scroll-margin-top:16px;margin-top:0}
+h2+.sub+.list,h2+.list{margin-top:20px}
+.e h3{font-size:var(--fs-xl);letter-spacing:-.015em;line-height:1.2}
+.media{display:grid;gap:14px;align-content:start}
+figure video,figure img{display:block;width:100%;height:auto;border-radius:12px;background:var(--panel)}
+figcaption{margin-top:7px;font-size:13px;color:var(--dim)}
+.txt{display:grid;gap:12px;align-content:start}
+.meta{color:var(--muted);font-size:13px}
+.why{color:var(--text)}
+dl{display:grid;gap:10px}
+dt{font-size:13px;color:var(--dim)}dd{color:var(--text);overflow-wrap:anywhere}
+.saved-still img{width:min(230px,100%)}
+
+.media{grid-column:1;grid-row:1/3}.hd{grid-column:2;grid-row:1}.hd~.txt{grid-column:2;grid-row:2}.e:not(.small){grid-template-rows:auto 1fr;row-gap:14px}
+.small{grid-template-columns:minmax(0,1fr) minmax(0,1.9fr);padding:20px 0}
+.play{margin-top:20px}
+@media(max-width:900px){
+ .side,.rail{position:static;height:auto}
+ .centre{padding:24px max(16px,env(safe-area-inset-right,0px)) 64px max(16px,env(safe-area-inset-left,0px))}
+ .e,.small,.e:not(.small){grid-template-columns:minmax(0,1fr);grid-template-rows:none}.media,.hd,.hd~.txt{grid-column:1;grid-row:auto}
+ .side nav{display:none}.side{border-bottom:0;padding:0}.brandrow{display:none}
+ .side,.side[hidden]{display:none!important}
+ h2{margin-top:52px}
+}
+</style>
+<div class="app">
+ <aside class="side" data-part="side" aria-label="References">
+  <div class="brandrow"><span class="brand">References</span>
+  <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <nav class="nav" id="nav" aria-label="References"></nav>
+ </aside>
+ <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+ <main class="centre"><div class="in">
+  <h1>Rebus motion sources</h1>
+  <p class="lede">Your boards and web picks trace back to 20 references. <span id="counts"></span> Every clip is a recording of the original site, made on 22 December 2026.</p>
+  <p class="lede">Confirmed means I compared the live site with the still you picked. Likely means the name and other clues match, but I have not seen your image.</p>
+  <button class="ghost play" type="button" id="play" aria-pressed="false">Pause all clips</button>
+  <div id="out"></div>
+ </div></main>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+const D=/*DATA*/[];
+const G=[["pick","The two I would use","Together they suit board 58.5, which already mixes these two references. The pictures would wobble by themselves, and a click would swap them. If you choose 52 or 52b, use the Possible Monuments rows instead."],
+["moves","These move too",""],
+["still","A still","This one never moved, as far as I can find."],
+["maker","Maker found, piece not found","The names point to these people. Your images from the zip would settle all three."],
+["missing","Not found","The names were not enough. An image search with your originals is the next step."]];
+const cap=s=>s[0].toUpperCase()+s.slice(1);
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const link=(u,x)=>{const a=el("a","",x);a.href=u;a.target="_blank";a.rel="noopener";return a};
+const n=s=>D.filter(d=>d.status===s).length, mv=D.filter(d=>d.clips).length;
+document.getElementById("counts").textContent=`${n("confirmed")} are confirmed, ${n("likely")} are likely and ${n("not found")} are not found. ${mv} of them move.`;
+const out=document.getElementById("out"),nav=document.getElementById("nav");
+const fig=(node,c,cls)=>{const f=el("figure",cls);f.append(node);if(c)f.append(el("figcaption","",c));return f};
+for(const [g,title,sub] of G){
+ const items=D.filter(d=>d.group===g);
+ out.append(el("h2","",title));if(sub)out.append(el("p","sub",sub));
+ nav.append(el("span","label",title));
+ const list=el("div","list");out.append(list);
+ for(const d of items){
+  const a=el("a","row");a.href="#"+d.id;a.append(el("span","",d.name));nav.append(a);
+  const e=el("article","e"+(d.clips||d.image?"":" small"));e.id=d.id;
+  const t=el("div","txt"),head=el("div");
+  head.append(el("h3","",d.name));
+  head.append(el("p","meta",cap(d.status)+". "+(d.boards.length?`Board${d.boards.length>1?"s":""} ${d.boards.join(", ")}.`:"Picked, but not on a board yet.")));
+  if(d.clips||d.image){
+   const m=el("div","media");
+   (d.clips||[]).forEach((c,i)=>{const v=el("video");v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.poster=`clips/${c}.jpg`;v.src=`clips/${c}.mp4`;v.setAttribute("aria-label",`${d.name}: ${d.what}`);m.append(fig(v,d.clipNames&&d.clipNames[i]))});
+   if(d.image){const i=el("img");i.src=`refs/${d.image}.jpg`;i.alt=d.name;m.append(fig(i,"The flyer on the event listing"))}
+   if(d.still){const i=el("img");i.src=`refs/${d.still}.jpg`;i.alt="The still you picked from "+d.name;m.append(fig(i,"The still you picked","saved-still"))}
+   head.className='hd';e.append(head,m);
+  }else e.append(head);
+  if(d.why)t.append(el("p","why",d.why));
+  const dl=el("dl");const add=(k,v)=>{if(!v)return;const b=el("div");b.append(el("dt","",k));const dd=el("dd");dd.append(...[].concat(v));b.append(dd);dl.append(b)};
+  add(d.clips?"What moves":"Motion",d.group==="missing"?null:d.what);
+  if(d.group==="missing")t.append(el("p","",d.what));
+  add("What sets it off",d.trigger);
+  add("Timing",d.timing&&d.timing+" "+d.from.replace(/\.?$/,"."));
+  add("Would suit",d.suits);
+  if(d.maker)add("Made by",d.makerUrl?[d.maker+" ",link(d.makerUrl,"Source")]:d.maker);
+  if(d.url)add(d.linkName?"See":"Original",link(d.clipUrl||d.url,d.linkName||(d.clipUrl||d.url).replace(/^https?:\/\/(www\.)?/,"").replace(/\/$/,"")));
+  add("How I matched it",d.evidence);add("Note",d.note);
+  t.append(dl);e.append(t);list.append(e);
+ }
+}
+{const p=el("p","sub","Boards 21 to 30 have no named reference. Four images in your zip were never tied to a board: three from a site called Internet Gems and one called Camp on Vacation.");p.style.marginTop="28px";out.append(p)}
+const st=Tool.store("rebus-motion-sources",{paused:matchMedia("(prefers-reduced-motion: reduce)").matches});Tool.shell(st);
+const vs=[...document.querySelectorAll("video")],b=document.getElementById("play");
+const seen=new Set();
+const run=()=>{const p=st.get().paused;b.textContent=p?"Play all clips":"Pause all clips";b.setAttribute("aria-pressed",String(p));for(const v of vs){if(p||!seen.has(v))v.pause();else v.play().catch(()=>{})}};
+const io=new IntersectionObserver(es=>{for(const x of es)x.isIntersecting?seen.add(x.target):seen.delete(x.target);run()},{rootMargin:"200px"});vs.forEach(v=>io.observe(v));
+b.onclick=()=>{st.set({paused:!st.get().paused});run()};run();
+}
+</script>
