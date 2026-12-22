@@ -134,7 +134,11 @@
   };
   const out = (e) => { if (!e.relatedTarget) { shown = false; root.classList.remove("is-shown"); up(); } };
   // Scrolling moves the page under a still pointer, so look again at what is under it.
-  const scroll = () => { if (shown) resolve(document.elementFromPoint(tx, ty)); };
+  // At most every 100 ms while the page moves, plus once after it stops: a hit test every frame cost more than the
+  // cursor gains from it (17 Dec).
+  let looked = 0, lookT = 0;
+  const look = () => { lookT = 0; if (!shown) return; looked = performance.now(); resolve(document.elementFromPoint(tx, ty)); };
+  const scroll = () => { if (shown && !lookT) lookT = setTimeout(look, Math.max(0, 100 - (performance.now() - looked))); };
   const motion = () => root && root.classList.toggle("is-reduced", reduce.matches);
 
   const start = () => {
