@@ -16,7 +16,10 @@ The OMSE start point follows the sum that site used on 22 Dec 2026: 200 strips w
 power 10, a pointer pulled to the middle by a cube, a slow glide, a sweep that never stops and a word that
 flattens on scroll. It is our own code, within 0.8 percent of the word's width at five pointer places.
 
+Side margins (his ask, 22 Dec): both ends of the word sit 14.2 px in, the Figma left margin. The Figma frame has the
+K ending 36.6 px in, so the word is 22.4 px wider here at the same height.
+
 Tablet and phone previews are a stand in, since the Figma file has the hero at desktop width only.
 
 Build one file: `node build.mjs <claude-harness>/skills/tool-defaults/starter/inline.mjs <out.html>`.
-Check: `node check-ui.cjs <rest|reference|ends|follow|state|calm|taste>`; gates are in `GATES.md`.
+Check: `node check-ui.cjs <rest|margins|reference|ends|follow|state|calm|taste>`; gates are in `GATES.md`.

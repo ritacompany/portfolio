@@ -4,7 +4,7 @@
   const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 
   // ---------- values. HERO is the Figma frame; motion starts on "For CDWK"
-  const HERO = { weight: '500', left: 14.2, right: 1424.4, top: 79.8, height: 378.5, tracking: 0, ink: '#f2f1f8', ground: '#040405' };
+  const HERO = { weight: '500', side: 14.2, top: 79.8, height: 378.5, tracking: 0, ink: '#f2f1f8', ground: '#040405' };
   const MOTION = {
     way: 'wide', stretch: 80, reach: 13, peak: 1.6, lean: 0, bend: 100, steps: 0, vertical: 0,
     area: 'hero', track: 100, curve: 1, margin: 6, speed: 0,
@@ -15,6 +15,9 @@
     squash: 0, squashOver: 380
   };
   const START = { ...MOTION, ...HERO };
+  const FIGMA_RIGHT = 1424.4; // where the K ends in the Figma frame, kept only for the Figma comparison
+  // versions saved before the margins matched held a left and a right edge: the left one now sets both
+  const load = (s) => { const { left, right, ...rest } = s || {}; return { ...START, ...(left === undefined ? {} : { side: clamp(left, 0, 200) }), ...rest }; };
   const PRESETS = [
     ['cdwk', 'For CDWK', {}],
     ['omse', 'OMSE', { stretch: 100, reach: 7.2, peak: 1.15, track: 0, curve: 3, margin: 0, area: 'page', follow: 'glide', time: 1000, enter: 300, exit: 600, leave: 'hold', idle: 'always', sweep: 7.85, range: 100, idleAmount: 100, intro: false, squash: 100, squashOver: 380 }],
@@ -26,7 +29,7 @@
   const full = (p) => ({ ...START, ...p });
 
   const st = Tool.store('stretch-wordmark-v1', { v: START, ui: { page: 'desktop', rate: '1', compare: 'none' }, mine: [], notes: '', open: { start: true, shape: true, follow: true } });
-  let v = { ...START, ...st.get().v };
+  let v = load(st.get().v);
   const ui = () => st.get().ui;
 
   // ---------- controls. [key, label, min, max, step, unit, low end, high end]
@@ -92,8 +95,7 @@
         pick('weight', 'Weight', [['400', 'Regular'], ['500', 'Medium'], ['700', 'Bold']]),
         range('height', 'Height', 80, 700, 0.1, 'px'),
         range('top', 'From the top', 40, 300, 0.1, 'px'),
-        range('left', 'Left edge', -60, 400, 0.1, 'px'),
-        range('right', 'Right edge', 900, 1521, 0.1, 'px'),
+        range('side', 'Side margins', 0, 200, 0.1, 'px'),
         range('tracking', 'Letter gap', -6, 20, 0.1, '%', 'Overlapping', 'Open')
       ]],
       ['colour', 'Colour', [{ t: 'colour', k: 'ink', name: 'Word' }, { t: 'colour', k: 'ground', name: 'Background' }]]
@@ -186,8 +188,8 @@
     refresh.push(() => {
       mine.textContent = '';
       for (const m of st.get().mine) {
-        const on = ALL.every((c) => ({ ...START, ...m.v })[c.k] === v[c.k]);
-        const a = el('button', { type: 'button', class: 'row' }, el('span', { textContent: m.name }), el('i', { textContent: on ? 'showing' : '' })); a.setAttribute('aria-current', String(on)); a.onclick = () => change({ ...START, ...m.v }, null, true);
+        const on = ALL.every((c) => load(m.v)[c.k] === v[c.k]);
+        const a = el('button', { type: 'button', class: 'row' }, el('span', { textContent: m.name }), el('i', { textContent: on ? 'showing' : '' })); a.setAttribute('aria-current', String(on)); a.onclick = () => change(load(m.v), null, true);
         const x = el('button', { type: 'button', class: 'ib', title: 'Delete ' + m.name }); x.setAttribute('aria-label', 'Delete ' + m.name); x.innerHTML = '<svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="m6 6 8 8m0-8-8 8"/></svg>';
         x.onclick = () => { snap(); st.set({ mine: st.get().mine.filter((q) => q.id !== m.id) }); if (ui().compare === m.id) setUi({ compare: 'none' }); sync(); };
         mine.append(el('div', {}, a, x));
@@ -208,7 +210,7 @@
     v = { ...v, ...p }; st.set({ v }); sync(skip);
     if (whole && v.intro) loadIn();
   }
-  function travel(from, to) { if (!from.length) return; to.push(pack()); const s = JSON.parse(from.pop()); v = s.v; lastSnap = 0; st.set({ v, mine: s.mine }); sync(); }
+  function travel(from, to) { if (!from.length) return; to.push(pack()); const s = JSON.parse(from.pop()); v = load(s.v); lastSnap = 0; st.set({ v, mine: s.mine }); sync(); }
   $('#undo').onclick = () => travel(past, next); $('#redo').onclick = () => travel(next, past);
   addEventListener('keydown', (e) => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || /^(textarea|text)$/.test(e.target.type || '')) return; e.preventDefault(); e.shiftKey ? travel(next, past) : travel(past, next); });
   $('#reset').onclick = () => change({ ...START }, null, true);
@@ -227,8 +229,8 @@
   const PAGES = { desktop: { w: 1461, hero: 800 }, tablet: { w: 768, hero: 640 }, phone: { w: 390, hero: 520 } };
   // the word's box at each width. Desktop is his; the narrower two keep the same proportions, as a stand in
   function boxOf(c, page) {
-    const k = PAGES[page].w / 1461, x = Math.min(c.left, c.right - 40);
-    return page === 'desktop' ? { x, y: c.top, w: c.right - x, h: c.height } : { x: x * k, y: 72 + (c.top - HERO.top) * k, w: (c.right - x) * k, h: c.height * k * (page === 'phone' ? 1.5 : 1.2) };
+    const k = PAGES[page].w / 1461, x = c.side, right = c.figmaRight || 1461 - x;
+    return page === 'desktop' ? { x, y: c.top, w: right - x, h: c.height } : { x: x * k, y: 72 + (c.top - HERO.top) * k, w: (right - x) * k, h: c.height * k * (page === 'phone' ? 1.5 : 1.2) };
   }
   function buildPage(root, page) {
     root.textContent = '';
@@ -295,8 +297,8 @@
   let cells = [];
   function compareCfg() {
     const id = ui().compare, p = PRESETS.find((x) => x[0] === id), m = st.get().mine.find((x) => x.id === id);
-    if (id === 'still') return [{ ...START, stretch: 0, intro: false, idle: 'off', squash: 0 }, 'Figma, at rest'];
-    if (p) return [full(p[2]), p[1] === 'For CDWK' ? 'For CDWK, as it started' : p[1]]; if (m) return [{ ...START, ...m.v }, m.name]; return null;
+    if (id === 'still') return [{ ...START, figmaRight: FIGMA_RIGHT, stretch: 0, intro: false, idle: 'off', squash: 0 }, 'Figma, at rest'];
+    if (p) return [full(p[2]), p[1] === 'For CDWK' ? 'For CDWK, as it started' : p[1]]; if (m) return [load(m.v), m.name]; return null;
   }
   function compareList() {
     const s = $('#compare'), o = [['none', 'Nothing'], ['still', 'Figma, at rest'], ...PRESETS.map((p) => [p[0], p[1]]), ...st.get().mine.map((m) => [m.id, m.name])];
