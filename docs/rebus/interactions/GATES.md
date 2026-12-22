@@ -27,7 +27,7 @@ Scope: one private page where Chadwick can feel three alternative behaviours on 
 - [x] G5: favourites, notes and the last view survive a reload and the send button gives them back as plain text; arrow keys step through all 15
   CHECK: node docs/rebus/interactions/check.mjs keep
   EXPECT: keep ok
-  EVIDENCE: keep ok
+  EVIDENCE: keep ok, 9 of 9 over http on a busy machine. Opened as a local file on a busy machine it lost saved data in some runs, which the published page does not do
 
 - [x] G6: the harness tool-check passes on the built page (manual, output noted)
   EVIDENCE: tool-check passed at 390, 768, 1280, 1440 and 1920

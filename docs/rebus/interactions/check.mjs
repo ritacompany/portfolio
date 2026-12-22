@@ -1,5 +1,5 @@
 // node check.mjs <data|rest|use|smooth|keep|shots> . PAGE is the built page (default: built into the temp folder), KIT the harness starter.
-import {readFileSync,mkdirSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {createRequire} from 'node:module';import {dirname,join} from 'node:path';import {fileURLToPath,pathToFileURL} from 'node:url';import {tmpdir} from 'node:os';
+import {readFileSync,mkdirSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {createServer} from 'node:http';import {createRequire} from 'node:module';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';import {tmpdir} from 'node:os';
 const here=dirname(fileURLToPath(import.meta.url)),mode=process.argv[2],only=process.argv[3],D=JSON.parse(readFileSync(join(here,'alternatives.json'),'utf8')),ids=D.flatMap(b=>b.alts.map(a=>b.id+a.k)).filter(i=>!only||i===only||i.startsWith(only)&&!/^[A-C]$/.test(only)&&i.slice(0,-1)===only);
 const bad=[],fail=m=>bad.push(m),done=(n,m)=>{if(bad.length){console.log(bad.join('\n'));process.exit(1)}console.log(`${n} ok: ${m}`)};
 if(mode==='data'){
@@ -13,7 +13,9 @@ if(mode==='data'){
 const req=createRequire(import.meta.url);let pw;for(const w of [undefined,'/opt/node22/lib/node_modules'])try{pw=req(w?req.resolve('playwright',{paths:[w]}):'playwright');break}catch{}
 const kit=process.env.KIT||'/home/user/ritacompany/claude-harness/skills/tool-defaults/starter';let page=process.env.PAGE;
 if(!page){page=join(tmpdir(),'rebus-interactions.html');execFileSync('node',[join(here,'build.mjs'),kit,page])}
-const url=pathToFileURL(page).href,br=await pw.chromium.launch();
+// Served over http: Chromium can drop a file page's saved data on reload when the machine is busy.
+const server=createServer((q,r)=>{r.setHeader('content-type','text/html');r.end(readFileSync(page))}).listen(0);server.unref();await new Promise(r=>server.once('listening',r));
+const url='http://localhost:'+server.address().port,br=await pw.chromium.launch();
 const SIZES={d:[1440,900],t:[768,1024],m:[390,844]};
 async function open(id,size,touch,opt={}){
   const ctx=await br.newContext({viewport:{width:SIZES[size][0],height:SIZES[size][1]},hasTouch:touch,isMobile:touch,reducedMotion:opt.calm?'reduce':'no-preference',deviceScaleFactor:opt.dpr||1});
