@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebus 30 grid of words and pictures</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";src:url("/_blob/a7a05ede7089ef4927f19af1bd87070c") format("woff2");font-weight:500}
+@font-face{font-family:"Satoshi";src:url("/_blob/173a78441da44ff5b5d28d24afe2ff98") format("woff2");font-weight:700}
+body{margin:0}
+.t{display:flex;align-items:flex-end;padding:14px;box-sizing:border-box;border:1px solid #28282b;font-size:21px;line-height:1.15;letter-spacing:-0.01em}
+.p{background:#2a2a2f}
+</style>
+</helmet>
+<div style="width: 1440px; height: 800px; box-sizing: border-box; overflow: hidden; padding: 40px; background: #040405; color: #f2f1f8; font-family: Satoshi, sans-serif; font-weight: 500;">
+<div style="display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); grid-template-rows: repeat(4, minmax(0, 1fr)); gap: 8px; height: 100%;">
+<div class="t">Systems thinker</div>
+<div data-picture-slot class="p"></div>
+<div class="t">Collaborative</div>
+<div data-picture-slot class="p" style="border-radius: 50%;"></div>
+<div class="t">Occasional idiot</div>
+<div data-picture-slot class="p"></div>
+<div class="t">Future-minded</div>
+<div data-picture-slot class="p" style="border-radius: 999px;"></div>
+<div class="t">Cat dad</div>
+<div data-picture-slot class="p" style="background: #d2142a;"></div>
+<div class="t">Impact-driven</div>
+<div data-picture-slot class="p" style="border-radius: 50%;"></div>
+<div class="t">People-focused</div>
+<div data-picture-slot class="p"></div>
+<div class="t">An eye for what's quietly moving the needle</div>
+<div data-picture-slot class="p"></div>
+<div class="t">Nuance-led</div>
+<div data-picture-slot class="p" style="border-radius: 50%;"></div>
+<div class="t">Intentional design</div>
+<div data-picture-slot class="p" style="border-radius: 80px 80px 12px 12px;"></div>
+<div class="t">Verbal processor</div>
+<div data-picture-slot class="p"></div>
+<div class="t">A proclivity for pattern recognition</div>
+<div data-picture-slot class="p" style="border-radius: 50%;"></div>
+<div class="t">Homosexual</div>
+<div data-picture-slot class="p" style="background: #9090f7;"></div>
+<div class="t">The kind of energy that pulls people in</div>
+<div data-picture-slot class="p"></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>

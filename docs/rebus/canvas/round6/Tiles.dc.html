@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebus 39 big word and tiles</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<style>
+@font-face{font-family:"Satoshi";src:url("/_blob/a7a05ede7089ef4927f19af1bd87070c") format("woff2");font-weight:500}
+@font-face{font-family:"Satoshi";src:url("/_blob/173a78441da44ff5b5d28d24afe2ff98") format("woff2");font-weight:700}
+body{margin:0}
+.t{display:flex;flex-direction:column;gap:9px}
+.p{background:#2a2a2f}
+.c{font-size:12px;font-weight:500;letter-spacing:0.1em;line-height:1.2;text-transform:uppercase;white-space:nowrap}
+</style>
+</helmet>
+<div style="position: relative; width: 1440px; height: 800px; overflow: hidden; background: #040405; color: #f2f1f8; font-family: Satoshi, sans-serif;">
+<div style="position: absolute; left: 34px; top: 18px; font-size: 232px; font-weight: 700; line-height: 0.82; letter-spacing: -0.07em; text-transform: uppercase; white-space: nowrap;">Systems<br>thinker</div>
+<div style="position: absolute; left: 40px; right: 40px; bottom: 30px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); column-gap: 10px; row-gap: 14px; align-items: start;">
+<div class="t"><div data-picture-slot class="p" style="height: 112px;"></div><span class="c">Collaborative</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px; background: #d2142a;"></div><span class="c">Occasional idiot</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px;"></div><span class="c">Future-minded</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px; background: #9090f7;"></div><span class="c">Cat dad</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px;"></div><span class="c">Impact-driven</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px; background: #dfec90;"></div><span class="c">People-focused</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px;"></div><span class="c">Nuance-led</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px;"></div><span class="c">Intentional design</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px; background: #01f76c;"></div><span class="c">Verbal processor</span></div>
+<div class="t"><div data-picture-slot class="p" style="height: 112px;"></div><span class="c">Pattern finder</span></div>
+</div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":800}}'>
+class Component extends DCLogic {
+renderVals() { return {}; }
+}
+</script>
+</body>
+</html>
