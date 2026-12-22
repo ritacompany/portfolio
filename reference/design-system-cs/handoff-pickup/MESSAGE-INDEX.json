@@ -1,5 +1,5 @@
 {
- "count": 137,
+ "count": 139,
  "skipped": [
   {
    "at": "2026-12-14T22:31",
@@ -1769,6 +1769,28 @@
    ],
    "text": "so i have to start over? are you serious",
    "id": "W137",
+   "topics": []
+  },
+  {
+   "at": "2026-12-22T19:53",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 8"
+   ],
+   "text": "the past chat updated info idk what they did",
+   "outside": "CS3 pickup session",
+   "id": "W138",
+   "topics": []
+  },
+  {
+   "at": "2026-12-22T20:00",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 9"
+   ],
+   "text": "okay lets start working from where we left off. if we settled a sectin move onto the next",
+   "outside": "CS3 pickup session",
+   "id": "W139",
    "topics": []
   }
  ]

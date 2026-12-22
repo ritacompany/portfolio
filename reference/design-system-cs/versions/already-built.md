@@ -101,3 +101,6 @@ three; the layouts differ. Canvas guard changes in this round: capitals allowed 
 new refusal for solid hairline strokes on versions (tests in `.claude/hooks/tests/case-study-canvas-guard-cases.mjs`,
 CASES_OK). Not published: the guard's word overlap rule refuses three versions that keep the same approved words,
 and loosening it for a layout round needs his go.
+
+## 22 Dec: into the Master
+Version C's words went into the Master between "The system I designed" and "Setting it up" on Chadwick's message "okay lets start working from where we left off. if we settled a sectin move onto the next". It was not approved in so many words: every note given on it was in, and the next section was asked for. The hairlines came out and the labels went to capitals, as the 19 Dec notes asked. The height Chadwick set by hand on the canvas is kept. The sources line under "The system I designed" came out of the Master too. Layout stays for the end. The three round 1 artboards came off the canvas and are kept in `already-built-r1/`.

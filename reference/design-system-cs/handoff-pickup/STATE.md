@@ -1,5 +1,7 @@
 # Where CS3 stands, 22 Dec 2026
 
+**Later on 22 Dec:** the rest of this file is the state at pickup. Since then already built C went into the Master and the harness, round 1, went on the canvas. The current files are mirrored in `../design-canvas/project/`, the copy is in `../versions/the-harness.md` and the running state is in `../draft/HANDOFF.md`.
+
 Read from the live canvas (last published 19 Dec 05:47 UTC, unchanged since) and the ledger. Copies of the live files are in `live-canvas/`.
 
 ## Page order
@@ -29,7 +31,7 @@ Read from the live canvas (last published 19 Dec 05:47 UTC, unchanged since) and
 
 ## Where sources and the live canvas disagree
 - `../versions/already-built.md` says the sources line is out of the Master; only the unpublished round 2 copy has that. The live canvas wins. [D31, `live-canvas/Main.dc.html`]
-- The repo mirror of already built C is older than the live one. The live one wins, hand edits included. [`../design-canvas/project/built-c.dc.html`, `live-canvas/built-c.dc.html`]
+- The repo mirror of already built C was older than the live one at pickup. The live one wins, hand edits included, and is now the copy kept. [`../versions/already-built-r1/built-c.dc.html`, `live-canvas/built-c.dc.html`]
 - `../handoff-2026-12-19/BRIEF.md` leaves already built out of the page order and has two blocks in the Master. Its newer approvals win. [D1, `../asks/APPROVED.md`]
 - `../draft/HANDOFF.md` says already built waits for first notes; seven came on 19 Dec. The words file wins. [D18]
 - `../draft/HANDOFF.md` and `../asks/APPROVED.md` say the layout research waits for Chadwick; the pick and a layout came on 19 Dec at 05:06 and 05:08. The words file wins. [D17, D37]

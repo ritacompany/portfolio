@@ -3,32 +3,32 @@
   "attachments": {},
   "boards": {
     "Main.dc.html": {
-      "h": 3700,
+      "h": 4443,
       "title": "Master",
       "w": 1440,
       "x": 0,
       "y": 0
     },
-    "built-a.dc.html": {
-      "h": 1300,
-      "title": "Already built · A",
+    "harness-a.dc.html": {
+      "h": 1445,
+      "title": "The harness · A",
       "w": 1440,
       "x": -1520,
-      "y": 2440
+      "y": 4443
     },
-    "built-b.dc.html": {
-      "h": 1150,
-      "title": "Already built · B",
+    "harness-b.dc.html": {
+      "h": 1340,
+      "title": "The harness · B",
       "w": 1440,
       "x": -3040,
-      "y": 2440
+      "y": 4443
     },
-    "built-c.dc.html": {
-      "h": 1100,
-      "title": "Already built · C",
+    "harness-c.dc.html": {
+      "h": 1284,
+      "title": "The harness · C",
       "w": 1440,
       "x": -4560,
-      "y": 2440
+      "y": 4443
     }
   },
   "createdOnFiles": {
@@ -41,58 +41,58 @@
   },
   "noteOrder": [
     "s-master",
-    "built-title",
-    "built-A",
-    "built-B",
-    "built-C"
+    "harness-title",
+    "harness-A",
+    "harness-B",
+    "harness-C"
   ],
   "notes": {
-    "built-A": {
-      "fill": "gray",
-      "size": 40,
-      "text": "A · the library pages\nOpens on when and how big. One wide picture of the library pages carries the range.",
-      "w": 640,
-      "x": -1520,
-      "y": 1980
-    },
-    "built-B": {
-      "fill": "gray",
-      "size": 40,
-      "text": "B · one screen built from it\nOpens on the first features. One real screen shows the parts in use.",
-      "w": 640,
-      "x": -3040,
-      "y": 1980
-    },
-    "built-C": {
-      "fill": "gray",
-      "size": 40,
-      "text": "C · the count drawn in type\nOpens on before any of it was tokenized. The numbers are the visual, so it needs no image.",
-      "w": 640,
-      "x": -4560,
-      "y": 1980
-    },
-    "built-title": {
-      "kind": "title1",
-      "maxW": 4480,
-      "text": "Already built, round 1",
-      "w": 240,
-      "x": -4560,
-      "y": 1720
-    },
     "s-master": {
       "fill": "gray",
       "size": 40,
-      "text": "The system I designed: written part final, layout waits for you.\nAlready built, round 1: my pick is C. The count is the visual, so the section works before any image exists.",
+      "text": "Already built is in the Master with your notes applied.\nThe harness, round 1: my pick is A. It opens on your line from the talk and shows all ten parts at one glance.",
       "w": 520,
       "x": 1520,
       "y": 0
+    },
+    "harness-title": {
+      "kind": "title1",
+      "maxW": 4480,
+      "text": "The harness, round 1",
+      "w": 240,
+      "x": -4560,
+      "y": 3723
+    },
+    "harness-A": {
+      "fill": "gray",
+      "size": 40,
+      "text": "A · all ten at once\nOpens on your line from the talk. One wide picture, then the ten parts with the names from your slide. 01 says Reliability here, because Harness engineering is also the name of the whole.",
+      "w": 640,
+      "x": -1520,
+      "y": 3983
+    },
+    "harness-B": {
+      "fill": "gray",
+      "size": 40,
+      "text": "B · one screen going through it\nOpens on what AI needs to know. The ten parts sit before, while and after a screen is drawn.",
+      "w": 640,
+      "x": -3040,
+      "y": 3983
+    },
+    "harness-C": {
+      "fill": "gray",
+      "size": 40,
+      "text": "C · what comes back to me\nOpens on your role. The ten parts are grouped by what the harness does and end on your final say.",
+      "w": 640,
+      "x": -4560,
+      "y": 3983
     }
   },
   "order": [
     "Main.dc.html",
-    "built-a.dc.html",
-    "built-b.dc.html",
-    "built-c.dc.html"
+    "harness-a.dc.html",
+    "harness-b.dc.html",
+    "harness-c.dc.html"
   ],
   "pages": [],
   "title": "CS3 design system case study"

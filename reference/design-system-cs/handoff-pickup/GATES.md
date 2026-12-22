@@ -63,3 +63,5 @@ Scope: prove the current state of CS3 and the chain behind every decision, from 
   CHECK: node check-harness.mjs
   EXPECT: HARNESS_PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5be4609ee741/16 entries; EXPECT=matched; output-sha256=c99ef2f0acc5d9856db77d4e4fe453a899ba725460866b602fd4cd1f1717374c; output-bytes=34
+
+Note, 22 Dec: G8 held while the pickup was being built and it met. Drafting started that evening, so files outside this folder change from here on and G8 no longer applies. Its evidence is left as it was recorded.

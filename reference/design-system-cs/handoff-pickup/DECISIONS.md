@@ -355,7 +355,7 @@ Evidence: `../../cs2/check-copy.mjs`; `../../../fixes/2026-12-18-two-beat-senten
 ### D31 · No sources line
 Topic: sources-line
 Status: current
-Now: Out. It is gone from already built C on the live canvas but still shows under the system I designed in the Master.
+Now: Out. It came out of the Master on 22 Dec.
 First: W120 "I don't need to source myself"
 Sweep: source myself|say source
 Evidence: live canvas `project/Main.dc.html`; `../versions/already-built.md` round 2

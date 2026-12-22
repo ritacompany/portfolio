@@ -1,7 +1,8 @@
 # Open, 22 Dec 2026
 
 ## Waiting on Chadwick
-- Already built: the new headline, list label and figures have had no reply. [D19, D20, D21]
+- The harness: notes on round 1, versions A, B and C. [D52, `../versions/the-harness.md`]
+- Already built: the headline, list label and figures are in the Master and have had no reply of their own. [D19, D20, D21]
 - The system I designed: finer layout detail, chiefly whether type and button swap boxes. It can be answered on a drawn version. [D17]
 - The system I designed: two images to make. [D17]
 - Setting it up: layout changes Chadwick said they would make. [D24]
@@ -18,11 +19,9 @@
 - The problems overview stays off the page, because the sections carry the problems. [D2, `NARRATIVE.md`]
 
 ## Ours to do
-- Write the harness versions from its points once already built is settled. [D52, `../versions/the-harness.md`]
 - Keep the picture for each section current while its copy is written. [D50, `VISUALS.md`, `../asks/source/2026-12-22-messages.md`]
 - Walk the tactics again for the whole page once the order is settled, then already built. [D41, `TACTICS-NOW.md`]
-- Give already built the line that turns it toward setting it up. [D18, `NARRATIVE.md`]
-- Take the sources line out of the Master, and look at the strokes in setting it up. [D31, D34]
+- Look at the strokes in setting it up with the rest of the layout. [D34]
 - Read the join from already built into setting it up: its headline was written to follow the hero. [D23]
 - Record the 19 Dec layout direction and the Crevra pick in the approvals and the handoff. [D17, D37, `../asks/APPROVED.md`]
 - Write the fix record owed for the rejected swipe research. [D37, `../draft/HANDOFF.md`]
