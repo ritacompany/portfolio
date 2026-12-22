@@ -27,7 +27,9 @@ const isBrief = t => /^Workstream: /.test(t);
 
 function build() {
   const raw = [], skipped = [];
-  const add = (at, session, source, body, extra = {}) => { const c = clean(body); c.text = c.text.replace(PERSONAL, '[personal detail left out here; it is in the words file, 19 Dec 04:15]'); if (!c.text) { skipped.push({ at, source, why: 'empty' }); return; } raw.push({ at: at.replace(/Z$/, ''), session, sources: [source], ...c, ...extra }); };
+  // On 22 Dec Chadwick pasted this chat into the old lead chat. Only the words before the paste are new; the rest is an assistant's text or messages indexed already.
+  const PASTED = /^(this chat has been so bad im still not there) "oh, let's do most of that[\s\S]*$/;
+  const add = (at, session, source, body, extra = {}) => { const c = clean(body.trim().replace(PASTED, '$1')); c.text = c.text.replace(PERSONAL, '[personal detail left out here; it is in the words file, 19 Dec 04:15]'); if (!c.text) { skipped.push({ at, source, why: 'empty' }); return; } raw.push({ at: at.replace(/Z$/, ''), session, sources: [source], ...c, ...extra }); };
   for (const [file, label] of [[WORDS, 'words'], [UNF, 'unfiled']]) {
     for (const part of rd(file).split(/^## (?=\S+ session )/m).slice(1)) {
       const nl = part.indexOf('\n'); const [, t, s] = part.slice(0, nl).match(/^(\S+) session (\S+)/); const body = part.slice(nl + 1).trim();
