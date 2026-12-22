@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Rebus composer</title>
+<meta name="claude:search" content="A full screen editor for posters made of words and pictures. Pick a board, then move, scale and rotate words, letters, pictures or groups, set line spacing, sizes, colours and how many pictures appear, upload images and see three tablet and three phone layouts. Dark interface with the board in the middle and controls on the right. Also called a rebus maker, layout editor or free transform tool.">
+<meta name="claude:search" content="Free transform tool for the rebus section boards: move, stretch, group, type, picture count and frequency, image upload, colours, tablet and phone takes">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo+Black&family=Instrument+Serif&family=Playfair+Display:wght@400;500;700&family=Space+Grotesk:wght@400;500;700&family=UnifrakturMaguntia&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Boards and layers">
+    <div class="tabs" role="tablist" id="leftTabs" aria-label="Left panel">
+      <button role="tab" id="tabBoards" aria-controls="paneBoards" aria-selected="true" type="button">Boards</button>
+      <button role="tab" id="tabLayers" aria-controls="paneLayers" type="button">Layers</button>
+      <button class="ib" data-collapse="side" aria-label="Hide this panel" title="Hide this panel" type="button" data-ic="panelL"></button>
+    </div>
+    <div class="list" id="paneBoards" role="tabpanel" aria-labelledby="tabBoards" data-scroll-ok></div>
+    <div class="list" id="paneLayers" role="tabpanel" aria-labelledby="tabLayers" data-scroll-ok hidden></div>
+    <p class="saved" data-saved>All changes saved</p>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" data-open="side" aria-label="Show boards and layers" title="Show boards and layers" type="button" data-ic="panelL"></button></div>
+
+  <main class="centre">
+    <header class="top">
+      <button class="tb only-small" id="showSide" type="button">Boards</button>
+      <button class="tb name" id="boardMenu" type="button" aria-haspopup="menu"><b id="boardNo"></b><span id="boardName"></span><i data-ic="down"></i></button>
+      <div class="pair">
+        <button class="ib" id="undo" aria-label="Undo" title="Undo (Ctrl Z)" type="button" data-ic="undo"></button>
+        <button class="ib" id="redo" aria-label="Redo" title="Redo (Ctrl Shift Z)" type="button" data-ic="redo"></button>
+      </div>
+      <div class="devs">
+        <div class="seg" id="devSeg" role="group" aria-label="Screen size">
+          <button type="button" data-dev="D">Desktop</button><button type="button" data-dev="T">Tablet</button><button type="button" data-dev="P">Phone</button>
+        </div>
+      </div>
+      <button class="tb" id="tagsBtn" type="button" aria-expanded="false" aria-controls="tray" title="One chip per piece of text (T)">Tags <span class="n" id="tagsN"></span></button>
+      <button class="tb" id="addMenu" type="button" aria-haspopup="menu"><i data-ic="plus"></i><span class="lbl">Add</span></button>
+      <button class="tb" id="viewMenu" type="button" aria-haspopup="menu"><span class="n" id="zoomPct">100%</span><i data-ic="down"></i></button>
+      <button class="ib" id="fullBtn" type="button" aria-label="Full screen" title="See it at your own screen size (F)" data-ic="full"></button>
+      <button class="solid" id="sendBtn" type="button">Send</button>
+    </header>
+    <div class="tray" id="tray" aria-label="Tags" hidden></div>
+    <section class="stage" id="stage" tabindex="0" aria-label="Board">
+      <div id="world"></div>
+      <div id="ov"></div>
+      <div id="float" hidden></div>
+    </section>
+  </main>
+
+  <div class="grip" data-grip tabindex="0" role="separator" aria-label="Drag to resize the panel"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="scope" id="scope"></div>
+    <div class="tabs" role="tablist" id="mainTabs" aria-label="Controls">
+      <button role="tab" id="tabLayout" aria-controls="paneLayout" aria-selected="true" type="button" title="Layout (1)">Layout</button>
+      <button role="tab" id="tabType" aria-controls="paneType" type="button" title="Type (2)">Type</button>
+      <button role="tab" id="tabPics" aria-controls="panePics" type="button" title="Pictures (3)">Pictures</button>
+      <button role="tab" id="tabColour" aria-controls="paneColour" type="button" title="Colour (4)">Colour</button>
+      <button class="ib" data-collapse="panel" aria-label="Hide controls" title="Hide controls" type="button" data-ic="panelR"></button>
+    </div>
+    <div class="pane" id="paneLayout" role="tabpanel" aria-labelledby="tabLayout"></div>
+    <div class="pane" id="paneType" role="tabpanel" aria-labelledby="tabType" hidden></div>
+    <div class="pane" id="panePics" role="tabpanel" aria-labelledby="tabPics" hidden></div>
+    <div class="pane" id="paneColour" role="tabpanel" aria-labelledby="tabColour" hidden></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" data-open="panel" aria-label="Show controls" title="Show controls" type="button" data-ic="panelR"></button></div>
+</div>
+<div id="full" hidden><div id="fullScroll" data-scroll-ok><div id="fullPage"><div id="fullBoard"></div></div></div><button class="solid" id="fullExit" type="button">Close</button></div>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<input type="file" id="file" accept="image/*" hidden>
+<input type="file" id="files" accept="image/*" multiple hidden>
+<script src="boards.js"></script>
+<script src="tool.js"></script>
+<script src="engine.js"></script>
+<script src="model.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
