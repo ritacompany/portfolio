@@ -433,17 +433,15 @@ I don't know what you're asking me Are you talking about the copy I made below t
 ## 2026-12-19T05:47Z session 7da30274-de3
 Can we like utilize like all caps more like we've changed this the type system a little bit so we're supposed to be using more caps so like you could use all caps for like the different parts and the like the labels for the big numbers you don't need to say source that like stupid you don't need to source myself I don't need to source myself we also need to try different ways of like exploring this based on our other layouts like maybe we use some of those like rounded like white quarter frames or like maybe we do something different but like you default to this weird like stroke thing and I like don't design anything like this like this is not part of the system right now so I don't know why you keep doing that either /unlazy
 
+## 2026-12-22T20:25Z session 7da30274-de3
+Permission granted for this exact command only, as one whole string: "python3 - <<'EOF'\np='.claude/hooks/case-study-canvas-guard.mjs'\nt=open(p).read()\nold=\"\"\"  const sets = versionFiles.map(f => [path.basename(f), words(f)]);\"\"\"\nassert old in t\nnew=\"\"\"  // A layout round (his 19 Dec ask: \"try different ways of exploring this based on our other layouts\") keeps the\n  // approved words and changes only the layout, so the index marks it \"csRound\": \"layout\" and the overlap rule stands down.\n  const sets = index.csRound === 'layout' ? [] : versionFiles.map(f => [path.basename(f), words(f)]);\"\"\"\nt=t.replace(old,new); open(p,'w').write(t)\np2='.claude/hooks/tests/case-study-canvas-guard-cases.mjs'\nu=open(p2).read()\nu=u.replace(\"\"\"  fs.writeFileSync(path.join(dir, 'project', 'canvas.json'), JSON.stringify({ v: 3, title, boards: b, order: boards.map(x => x[0]) }));\"\"\",\"\"\"  fs.writeFileSync(path.join(dir, 'project', 'canvas.json'), JSON.stringify({ v: 3, title, boards: b, order: boards.map(x => x[0]), ...(extra || {}) }));\"\"\")\nu=u.replace(\"function canvas(title, boards, files) {\",\"function canvas(title, boards, files, extra) {\")\nu=u.replace(\"const cases = [\",\"\"\"const same = art(EYE, 'Where it started', OK_HEAD);\nconst twins = canvas('CS3 design system case study', [['Main.dc.html', 'Master'], ['t-a.dc.html', 'The system · A'], ['t-b.dc.html', 'The system · B']], { 't-a.dc.html': same, 't-b.dc.html': same });\nconst twinsLayout = canvas('CS3 design system case study', [['Main.dc.html', 'Master'], ['t-a.dc.html', 'The system · A'], ['t-b.dc.html', 'The system · B']], { 't-a.dc.html': same, 't-b.dc.html': same }, { csRound: 'layout' });\nfunction runAll(dir, files) {\n  const input = { tool_name: 'Artifact', tool_input: { url: 'https://claude.ai/artifact/x', root: dir, file_path: path.join(dir, 'project', 'canvas.json'), files: Object.fromEntries(files.map(f => ['project/' + f, 'project/' + f])) }, transcript_path: transcript(true), cwd: project };\n  const r = spawnSync('node', [guard], { input: JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: project } });\n  return { code: r.status, err: r.stderr };\n}\nconst cases = [\n  ['same words in two versions, copy round', runAll(twins, ['t-a.dc.html', 't-b.dc.html']), 2],\n  ['same words in two versions, layout round', runAll(twinsLayout, ['t-a.dc.html', 't-b.dc.html']), 0],\"\"\")\nopen(p2,'w').write(u)\nEOF\nnode .claude/hooks/tests/case-study-canvas-guard-cases.mjs | grep -v \"^ok\\|^     \"; R=/tmp/claude-0/s/475307914332/scratchpad/claude-0/a/00000000-0000-0000-0000-000000000000/scratchpad/artifact-files/b1fadeff-cc5d-411c-8ade-93b7bacb5342/project; python3 -c \"\nimport json;p='$R/canvas.json';c=json.load(open(p));c['csRound']='layout';json.dump(c,open(p,'w'),indent=1)\"". This does not approve any other command, any part of this one, or running it with added options such as turning off the sandbox, extra network access, or running in the background. You may now retry this exact command if you would like. This covers one run.
 ## 2026-12-22T15:38Z session 29b6ff23-dc6
 can you give me a prompt that i can give to a new session that ensures that is thoroughly understands where we aree and thoroughly examines the transcript so that it knows everything we have done to get to this point nd where we currently stand? for example if we decided something in message 3 but it changed in message 46 it would know that change. make sure the process includes ensuring the new agent creates a process for putting and or utilizing all the necessarly elements of a harness inclding checks etc to make sure their analysis is solid enough that we can pick up where we left off./unlazy
-
 ## 2026-12-22T19:22Z session 29b6ff23-dc6
 this chat has been so bad im still not there "oh, let's do most of that at the end for now because you dont have access to those layouts when I'm doing work on the cloud. That's on a diffferent figma account than the one you have access to here so I can work on that with my other account later. By that I mean the layout part. But, that also isn't fully a separate thing so I want to be really clear here. Part of thsi work is thinking about the importance of visual communication to deliver some of the oncepts and that can not be overlooked. not that you need to build them but you need to at least have an idea if certain concepts would benefit from visuals. also do you have the info to make sure you are using the case study tactics and tactics documents effectively? why dont you make sure you ask some questions to make sure we are doing this properly 
 /unlazy
-
 I've checked both tactics documents against the current page, and several choices no longer fit it. I'm writing up the visual plan and that check now, then I'll ask you the questions.
-
 Tactics are ready to work through, but two of the page's sections no longer fit since you removed the problem cards and the sources line. I'll fix the whole-page tactic first and flag the visuals I'd use once we have the images.
-
 When a design lead closes this case study, what is the one thing they should remember about you?
 One thing here that I think is a bit of an issue. You keep getting too pigeon holed on certain things. It's good to have a focus case study but that should be done through clear messaging, problem solving and consistent narrative. So for instance something like my eye and craft would be shown in the case study but that doesnt mean that is what i want them to take away. its not one thing i want them to take away from it. designing an ai scaleable system is a primary part but it's larger than that. all product design case studies are focused on solving problems. so what are the problems and whst did we do to solve them. that is what they need to know as well so I can not answer this with one response. /unlazy
 The four problem cards used to tie the whole page together, and they're gone. What should tie it together now?
@@ -453,36 +451,22 @@ Picture leads (Recommended)
 Which of these real things could you still get your hands on for visuals later?
 i already have had us build a concept for a lot of the visuals for this case study. there was animation inspiration work i did. it was based on Nayara Marque
 but of course i can get the stuff for the palette and what branding stuff existed from the start that is obvious lol. i just havent designed that yet because the important part is getting the cse study together and those details will happen at the end. /unlazy
-
 You're right, and I've found my first miss: on 18 Dec you'd already agreed that problems sit next to the work that answers them. I'm rereading the full transcript, your notes on the problems, and then the animation work.
-
 I've read both transcripts and the problem files, and I'm looking at the animated concepts now. The narrative comes next.
-
 The problems, what joins them and the picture for each section are written up. An independent reader is now testing them against your own messages.
-
 The work is pushed. I'm rerunning the last proof checks before I give you the story.
-
 You were right: the answers were already in your messages. I went back through them, both transcripts and the outline you approved on 14 Dec. The case study solves three problems, and AI scalable is a primary part of a larger story.
-
 1. Mondai had the beginning of a brand and no product system.
-
 What we did: you grew the green button, four colours, four images and two typefaces into a full system. You added the blue because teal and green read alike.
 Where it lives: the system I designed, then already built.
-
 2. The system was built at a small team's pace, and working with AI needed more from it.
-
 What we did: you set the token structure from what established systems share, and Claude moved the library onto it. Tokens are named for their job, so people and AI choose from the same set.
 Where it lives: setting it up, which stays short.
-
 3. AI can draw the screens, but the standard was mostly in your judgment. This is the biggest one.
-
 What we did: before AI draws, it gets a brief and rules with their reasons. Afterwards, checks run, you review, and your corrections become lasting rules or checks.
 Where it lives: neither part is written yet.
-
 Studio then shows it all on one real feature, and the ending says what isn't solved. What ties it together is one system asked to do more each time: give Mondai its look, become something AI can build from, then carry your standard.
-
 The picture that leads each section
-
 Section	Picture
 The system I designed	The starting kit with a real Mondai screen
 Already built	The components together in one frame
@@ -491,36 +475,24 @@ The harness (everything AI works inside)	Your animated "Centre and parts": what 
 How it holds my standard	Your animated "Work moves and comes back": a screen reaches you and your correction travels back
 The system at work	The Studio screens
 What's still open	Words only
-
 The animated concepts I can see still have placeholder labels, so they need Mondai's real words.
-
 What would change on the page: your approved copy stays as it is. Already built gets one line leading into the token work. Competitors being ahead becomes background, because this work didn't solve it. I haven't changed the canvas or any copy.
-
 The harness was its own section in the outline you approved. On 18 Dec you suggested telling the rules together with the tokens, and they dropped out when that section was cut back.
-
 Your call: Should the harness get its own section again, right after setting it up?
 Why it matters: Yes means one section on what AI gets before it draws, then one on how the result is judged. No means a single shorter section that has to introduce the harness and prove it works.
 My pick: Yes. You called what comes after the token setup the real meat of the project, and one section would be too crowded.
-
 [skills: none]
-
 Changed 15 files
 View changes
 2026-12-22-messages.md
 VISUALS.md
 TACTICS-NOW.md
 Show 12 more
-
 Should the harness get its own section after setting it up?
-
 yes duh? how do you not know that? ther is a lot of detail there. what is the problem? seriously? i have put so much work into this conversation setting up. i have told you multiple times in that previous conversaiton about the harness it was discussed to. decent extent if you actually knew what you were doing that would be a non issue you results are clearly going to be shit still what is happening literally you need to be able to work in this conversation like you are from the other convo because you have full historical concept stop cutting importance from things because you should have easily been able to identify this. why are you asking me shit like this without just checking the transcript data?
-
 I've found it: the harness you designed for the team talk, with all ten parts. I'm reading those slides now and writing the section up from them.
-
 You're right, and I shouldn't have asked. The outline you approved already had the harness section. I had also only searched the portfolio chats, so I missed the November team talk in the Mondai repo, where you'd already explained and designed the harness. I've read that work now, and the section is confirmed and starts from it.
-
 What the harness section says
-
 Why it's there: AI lets a small team move fast, but you can't just step in and expect great results. It takes work around it.
 What it is: everything around the AI that keeps it reliable: what it remembers, what it checks and when it hands the call back to you. That's the wording on your slide.
 How much is involved: all ten parts stay. When a lead tried to cut them, you said "The whole point is to show them how much it's actually involved in it".
@@ -537,24 +509,17 @@ Part	What it does at Mondai
 10 The dashboard	Keeps a record of how each sprint went
 The thinking: you fitted it to Mondai, the stage it's at and how you design, and it kept changing as you learned. The page will treat harness engineering as a known practice you applied, since the ten names came from the slides you shared.
 The picture: your two slides, animated. AI sits in the middle, the harness around it and you on the edge making the calls. Then the ring opens into all ten parts.
-
 This also gives the next section a clear job. How it holds my standard goes close on three of the ten: the checkpoint, the test drive and your final say.
-
 I also closed five other questions I had listed as waiting on you, because your messages and approvals already settle them:
-
 Your role stays founding designer.
 Nobody is credited for the idea of Mondai.
 What I added stays inside the system I designed.
 Eyebrows stay in sentence case.
 The problems overview stays off the page.
-
 The harness section has its points but no copy yet, and nothing on the canvas has changed. Already built comes next: I'll add the line that leads into the token work, then write the harness.
-
 [skills: case-study-canvas, humanizer]"
-
 ## 2026-12-22T19:52Z session 29b6ff23-dc6
 so i have to start over? what the hell really are you serious
-
 ## 2026-12-22T19:53Z session 29b6ff23-dc6
 so i have to start over? are you serious
 
