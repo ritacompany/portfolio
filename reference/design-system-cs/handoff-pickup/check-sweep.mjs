@@ -8,7 +8,8 @@ const row = new Map(L.map(b => [b.match(/^D\d+/)[0], b]));
 for (const [id, b] of row) if (!/^Sweep: \S/m.test(b)) bad.push(`${id} has no search terms`);
 for (let i = 1; i <= 45; i++) if (!F.rows_checked.includes(`D${i}`)) bad.push(`the reviewer skipped D${i}`);
 const R2 = J('SWEEP-ROUND2.json');
-for (const id of row.keys()) if (!R2.rows_checked.includes(id)) bad.push(`the second pass skipped ${id}`);
+const R3 = J('NARRATIVE-REVIEW.json').rows_checked || []; // the third reading covered the rows added for 22 Dec
+for (const id of row.keys()) if (!R2.rows_checked.includes(id) && !R3.includes(id)) bad.push(`the second pass skipped ${id}`);
 if (!F.findings.length) bad.push('no findings: the reviewer did not try');
 for (const f of [...F.findings, ...R2.findings]) {
   const m = idx.find(x => x.id === f.message); if (!m || !m.text.includes(f.quote)) bad.push(`${f.id}: its own quote is not in ${f.message}`);

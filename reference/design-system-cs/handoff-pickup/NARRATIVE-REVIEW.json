@@ -1,0 +1,220 @@
+{
+ "findings": [
+  {
+   "id": "N1",
+   "where": "NARRATIVE.md, problem 3 and \"What would change on the page\" item 3",
+   "kind": "4",
+   "severity": "high",
+   "message": "W59",
+   "quote": "I feel like this could be communicated together, right??",
+   "problem": "Problem 3 quotes the sentence of W59 about the rules as support for a separate harness section. The same message ends by asking for the rules and the tokens to be told together, and W60 says yes. The narrative never tells Chadwick this. It says only that the last lead moved the rules and never asked, which leaves out half the history on the one decision it asks Chadwick to make.",
+   "fix": "Tell the sequence: asked for on 11 Dec, a section of its own in the outline approved on 14 Dec, joined with the tokens on 18 Dec at Chadwick's suggestion, then left behind when setting it up was cut to tokens. Present a separate section as going back on W59 and say why.",
+   "answer": "Fixed. The harness part tells the whole sequence, W59 and W60 included, and says the separate section goes back on it."
+  },
+  {
+   "id": "N2",
+   "where": "NARRATIVE.md, problem 4, the quote after \"every correction turned into something lasting\"",
+   "kind": "4",
+   "severity": "high",
+   "message": "W2",
+   "quote": "how these new sessions that go out get builds, what gets separated, what goes together",
+   "problem": "The W2 line about the loop where the human comes in is about how these case study sessions should be set up and checked. It is not about Mondai's design system or its review. Using it as evidence for what was done in the case study takes it out of context, and W2 itself objects to notes being mined for support.",
+   "fix": "Remove the quote. Source the correction loop from the approved outline, section 6, or the Mondai record.",
+   "answer": "Fixed. The W2 quote is out; the correction loop is sourced from the approved outline."
+  },
+  {
+   "id": "N3",
+   "where": "NARRATIVE.md, every problem: \"What was true\" and \"What was done\"",
+   "kind": "2",
+   "severity": "high",
+   "message": "../asks/wave4/review/NOTES-r1.md",
+   "quote": "explaining how we solved it, the thinking that went into it etc.",
+   "problem": "Chadwick asked for the thinking behind each answer, and W1 asked for a less black and white telling of it. The approved outline answered with a thinking line in sections 3 to 7. This version drops it, so each problem is a state and a fix with no judgment between them. That is thin for a design lead and close to the problem then fix pattern the project already rejected.",
+   "fix": "Add the thinking to each problem, taken from the approved outline: why the system is Mondai's own, why names say the job, why a rule keeps its reason, why a check has to prove itself.",
+   "answer": "Fixed. Every problem has a thinking line, and the check now fails without one."
+  },
+  {
+   "id": "N4",
+   "where": "VISUALS.md, Setting it up, the picture marked Leads",
+   "kind": "1",
+   "severity": "high",
+   "message": "W79",
+   "quote": "That's too specific. We did a lot more than color for tokens",
+   "problem": "The leading picture is the colour picker before and after, so it makes the section about colour. Chadwick rejected exactly that narrowing in this section, and W81 repeats it. With the picture leading, the mistake would be louder than it was in the copy.",
+   "fix": "Lead with something that shows the range, such as one real component with its colour, spacing, type and radius all chosen by name. Keep the colour picker as support at most.",
+   "answer": "Fixed. The leading picture is one component with colour, space, corner and type by name; the picker is a small support."
+  },
+  {
+   "id": "N5",
+   "where": "NARRATIVE.md, problem 4 title, and \"A small team isn't the cause\"",
+   "kind": "1",
+   "severity": "medium",
+   "message": "W12",
+   "quote": "it's not the lack of people themselves that drove us to do this like this",
+   "problem": "The title \"More gets made than one person can look at\" makes a shortage of reviewers the cause of a whole problem, while a later line says a small team is not the cause. The approved outline does carry one person's eye as a problem, so the subject is fine, but this wording leans on the reason Chadwick asked to play down.",
+   "fix": "Name it by the standard: when AI builds screens too, the standard has to live somewhere other than one person's eye.",
+   "answer": "Fixed. The problem is named by where the standard lives, with nothing about how many people there are."
+  },
+  {
+   "id": "N6",
+   "where": "NARRATIVE.md, problem 4, \"a screen could pass a check and still use a button Mondai never had\"",
+   "kind": "1",
+   "severity": "medium",
+   "message": "W68",
+   "quote": "Why are we talking about checks that we haven't even explained like any of that at all?",
+   "problem": "This is the same incident, in nearly the same shape, that Chadwick turned down as an opening on 18 Dec. It uses checks before they are explained, it is a reversal, and it makes a failure the reason for the section, which the narrative says it never does.",
+   "fix": "State the condition plainly, that AI can now draw many screens and each still has to look like Mondai. Keep the incident as evidence inside the section after a check has been explained.",
+   "answer": "Fixed. The line is out; the incident may appear only inside a section, after checks are explained."
+  },
+  {
+   "id": "N7",
+   "where": "NARRATIVE.md, the split between problems 3 and 4; VISUALS.md, The harness, Leads",
+   "kind": "6",
+   "severity": "medium",
+   "message": "../asks/wave4/OUTLINE.md",
+   "quote": "its brief, its rules, the checks and my review",
+   "problem": "The approved outline defines the harness as including the checks and the review, and treats it and the standard as one problem in two sections. The narrative calls them different problems with different answers, yet its own harness picture includes the checks and the review. The new section would show the next section's answer first. The case for introducing the harness is strong (NOTES-r1, and W62 asks why a harness would be needed). The case for a full section of its own is only moderate.",
+   "fix": "Treat it as one problem told in two steps, whole then close up, or open how it holds my standard by introducing the harness. Give Chadwick both, with the overlap stated.",
+   "answer": "Taken. Problems 3 and 4 are one problem in two sections, split at the drawing, with the one section alternative and what would make it right."
+  },
+  {
+   "id": "N8",
+   "where": "NARRATIVE.md, join from The system I designed to Already built",
+   "kind": "6",
+   "severity": "medium",
+   "message": "W108",
+   "quote": "explains how many components we had",
+   "problem": "The join says the next thing is how much was built from the system. The section on the canvas counts what is in the library: 94 components, 18 text styles and 89 colours. Only its headline mentions features, and Chadwick cut the paragraph about them (W111). So the reason does not describe the section it leads to.",
+   "fix": "Say what the section does: the look has been shown, so next is how much of a system it had become before the tokens.",
+   "answer": "Fixed. The join now says how much of a system it had become."
+  },
+  {
+   "id": "N9",
+   "where": "NARRATIVE.md, \"What would change\" item 2, \"never says what the system still lacked\"",
+   "kind": "4",
+   "severity": "medium",
+   "message": "W82",
+   "quote": "so we don't have to say like what",
+   "problem": "W108 asks for what already existed, \"even though it wasn't tokenized\". The narrative uses it to justify a line on what the system lacked. In W82 Chadwick chose the word polish so the page would not have to say what the system wasn't before. The approved hero also already says that tokens could wait, so the line would repeat it.",
+   "fix": "Turn toward the next section from what existed, for example that this is the library the token work started from. Do not add a line about a lack.",
+   "answer": "Fixed. The turning line starts from what existed and names nothing missing."
+  },
+  {
+   "id": "N10",
+   "where": "NARRATIVE.md, In short, \"opened a third problem\", and problem 3, \"AI could reach the right part and still not know\"",
+   "kind": "3",
+   "severity": "medium",
+   "message": "../restart/PROBLEMS.md",
+   "quote": "On 20 Sep an agent",
+   "problem": "Both are written as fact with no source and no My reading mark. The record puts AI building with the wrong buttons on 20 Sep, before the 1 Oct audit and the October token decisions, so token work did not open the problem of AI not knowing how Mondai is designed. The order works as a way to tell it, not as what caused what.",
+   "fix": "Mark both as My reading and say the order is a telling order. Write the join as what the reader needs next.",
+   "answer": "Fixed. The order is called a telling order, marked as my reading, with the overlap in dates stated."
+  },
+  {
+   "id": "N11",
+   "where": "NARRATIVE.md, problem 2, \"left because nobody needed them yet\"",
+   "kind": "3",
+   "severity": "medium",
+   "message": "W51",
+   "quote": "we didn't have that because we didn't have time for it",
+   "problem": "Chadwick gave two reasons, time first and then a small team where it was less necessary. The narrative keeps only the second and states it as the whole reason.",
+   "fix": "Say the pace left no time for details like tokens, and a small team could work without them.",
+   "answer": "Fixed. Both reasons are given, time first."
+  },
+  {
+   "id": "N12",
+   "where": "NARRATIVE.md, \"The count of other systems AI can read was problem four in the outline, and here it is at most one line\"",
+   "kind": "2",
+   "severity": "medium",
+   "message": "W49",
+   "quote": "it was time to build a system that was scalable so we could keep up with the competition kind of thing",
+   "problem": "Chadwick raised competitors on 1 Dec and again in W49, and the approved outline made it the fourth problem. The narrative cuts it to a line on the strength of W51, which says it is not all about that, not that it goes. W49 is not mentioned. Dropping an approved problem is a change Chadwick should see, and it is not in the list of changes.",
+   "fix": "List it under what would change, with W49 and W51 side by side and the reason for the cut.",
+   "answer": "Fixed. The cut is listed as change 4 with W49, W51 and the reason."
+  },
+  {
+   "id": "N13",
+   "where": "VISUALS.md, How it holds my standard, Leads",
+   "kind": "3",
+   "severity": "medium",
+   "message": "../NUMBERS.md",
+   "quote": "unbound tokens, fixed text, missing text styles, off ladder spacing, two primary buttons",
+   "problem": "The picture shows a check flagging a wrong button and the system's button taking its place. The design check behind the page's counts looks for the five faults quoted here, not a button that isn't Mondai's, and it reports a fault without replacing anything. Problem 4 says a wrong button got through a check. The picture would show something the record does not hold.",
+   "fix": "Use a fault the check really catches, such as a colour not tied to the system, and show the fix as a separate step.",
+   "answer": "Fixed. The check marks a colour not tied to the system and fixes nothing."
+  },
+  {
+   "id": "N14",
+   "where": "VISUALS.md, What's still open, Leads",
+   "kind": "7",
+   "severity": "medium",
+   "message": "W93",
+   "quote": "her page is one diagram told chapter by temper",
+   "problem": "Bringing the harness diagram back moves toward one diagram carrying the story, the reading of the Marques page Chadwick warned about. It also does not fit the content: only the direct connection is a part not yet built. That AI does no better without the harness, and that the review has not shrunk, cannot be drawn as dashed boxes.",
+   "fix": "Make this section words, or draw only the missing connection as a small support.",
+   "answer": "Fixed. What is still open is words only."
+  },
+  {
+   "id": "N15",
+   "where": "NARRATIVE.md, joins into The system I designed, The system at work and What's still open",
+   "kind": "6",
+   "severity": "low",
+   "message": "W86",
+   "quote": "explaining like the foundation",
+   "problem": "Three of the seven reasons only say what comes next on a page: it was claimed so show it, the parts were shown so show the whole, it works and it isn't finished. TACTICS-NOW.md rests its lead tactic on every join having a real because. The first has a better reason in Chadwick's own words, that the foundation has to be understood first.",
+   "fix": "Use the foundation reason for the first join. Rewrite the other two or call them presentation order.",
+   "answer": "Fixed. The first join uses W86 and the last two give a reason."
+  },
+  {
+   "id": "N16",
+   "where": "NARRATIVE.md, \"AI scalable is the biggest part\"; DECISIONS.md D3, \"AI scalable is the main part\"",
+   "kind": "8",
+   "severity": "low",
+   "message": "W130",
+   "quote": "designing an ai scaleable system is a primary part but it's larger than that",
+   "problem": "A primary part became the biggest part and the main part. The message was a complaint about narrowing the case study, so raising the rank of one part misreads it. The D3 Now line itself is right.",
+   "fix": "Write \"a primary part\" in both places.",
+   "answer": "Fixed in the narrative and in D3: a primary part."
+  },
+  {
+   "id": "N17",
+   "where": "NARRATIVE.md, \"Problems 1 to 4 answered on one real feature\"",
+   "kind": "3",
+   "severity": "low",
+   "message": "../asks/wave4/OUTLINE.md",
+   "quote": "My review is still the last step.",
+   "problem": "The next bullet says parts of 3 and 4 are still open, and the approved outline marks them half held. Answered is too strong.",
+   "fix": "Say the feature shows all four at work, with 3 and 4 partly answered.",
+   "answer": "Fixed. The feature shows the answers at work and problem 3 is called partly answered."
+  },
+  {
+   "id": "N18",
+   "where": "VISUALS.md, The system I designed, Leads, \"in the arrangement Chadwick gave from the Crevra example\"",
+   "kind": "3",
+   "severity": "low",
+   "message": "W107",
+   "quote": "explaining briefly exactlyw hat we were given",
+   "problem": "The arrangement in W107 and W109 covers only what the brand gave: colours, images, type and the button. The Mondai screen beside it comes from the approved copy, not from that arrangement.",
+   "fix": "Say the kit follows Chadwick's arrangement and where the screen sits is still open.",
+   "answer": "Fixed. The arrangement covers the kit; where the screen sits is stated as open."
+  },
+  {
+   "id": "N19",
+   "where": "DECISIONS.md D48, Now line",
+   "kind": "8",
+   "severity": "low",
+   "message": "W133",
+   "quote": "i already have had us build a concept for a lot of the visuals for this case study",
+   "problem": "The Now line still describes only an editor with a base on a draft PR. It leaves out what W133 changed: Chadwick counts that work as the concept for many of this page's visuals. The Now lines of D47, D50 and D51 and of the rows changed for W129 and W130 read correctly.",
+   "fix": "Add to the Now line that its concepts are the starting point for the page's visuals.",
+   "answer": "Fixed. The D48 line now says its concepts are the start of many visuals."
+  }
+ ],
+ "rows_checked": [
+  "D47",
+  "D48",
+  "D49",
+  "D50",
+  "D51"
+ ]
+}

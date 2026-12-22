@@ -17,14 +17,18 @@
 | What's still open | The costly admission (re-t14), Chekhov's rifle | Half. The admission holds. The cards it brings back are gone. |
 
 ## What this changes
-1. The whole page pick comes first, because the others hang from it.
+1. The whole page pick comes first, because the others hang from it. The proposal is below.
 2. Then already built, since it is the block in work.
 3. Each later section is walked before its copy.
 4. Approved copy stays as it is unless a walk finds something worth bringing to Chadwick.
 5. Each walk answers one more question: is this move carried by words or by a picture? `VISUALS.md` holds the answers.
 
 ## My proposal for the whole page
-Keep Chekhov's rifle and plant one thing in place of four cards. The hero already says it: people and AI build Mondai's screens from the system and get the same result. Each section then has to earn part of that sentence, and what's still open says which part isn't true yet. This is a proposal and has not been through the full walk or a blind reader.
+**Order by cause, not by deliverable (cs-t15) leads.** Its test is that each step needs a "because" linking it to the last, and that is what `NARRATIVE.md` sets out section by section. Chekhov's rifle (cs-t18) stays as the support: whatever the hero or a section names has to be used later, and one named constraint should never get resolved. What's still open does that.
+
+One caution. The bank's own example of cs-t15 runs what broke, what we tried, why it failed. That is the shape Chadwick turned down, so only the order is taken from it.
+
+This replaces my earlier proposal to plant a single claim in the hero, which narrowed the page to one takeaway. The full walk and the blind readers haven't been run on it. They run once the page order is settled, since the walk depends on it.
 
 ## Sources
-`../asks/wave4/TACTICS-OUTLINE.md`, `../versions/tactics-already-built.md`, `../versions/tactics-the-system-i-designed.md`, `../versions/hero.md`, `../versions/set-up-for-ai.md`, `../../../docs/tactics/PROCESS.md`. Rows D1, D2, D9, D19, D31, D41, D47 in `DECISIONS.md`.
+`../asks/wave4/TACTICS-OUTLINE.md`, `../versions/tactics-already-built.md`, `../versions/tactics-the-system-i-designed.md`, `../versions/hero.md`, `../versions/set-up-for-ai.md`, `../../../docs/tactics/PROCESS.md`. Rows D1, D2, D9, D19, D31, D41, D47 in `DECISIONS.md`. The narrative it rests on is `NARRATIVE.md`.

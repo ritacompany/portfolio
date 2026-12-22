@@ -16,5 +16,7 @@ const drop = f => t => { const d = JSON.parse(t); f(d); return JSON.stringify(d)
 plant('message dropped from the index', 'MESSAGE-INDEX.json', drop(d => d.messages.splice(85, 1)), 'index.mjs', ind, /the sources give/);
 plant('message text changed in the index', 'MESSAGE-INDEX.json', drop(d => { d.messages[85].text += ' x'; }), 'index.mjs', ind, /differs from a fresh build/);
 plant('one wrong quiz answer', 'QUIZ-ANSWERS.json', drop(d => { d[7].answer = 'Z'; }), 'score-quiz.mjs', led, /14\/15, missed 7/);
+plant('narrative quote altered', 'NARRATIVE.md', t => t.replace('all that existed was an idea', 'all we had was an idea'), 'check-narrative.mjs', led, /not verbatim/);
+plant('narrative join dropped', 'NARRATIVE.md', t => t.replace(/^\| .*\| The system at work \|.*\n/m, '').replace(/^\| The system at work \|.*\n/m, ''), 'check-narrative.mjs', led, /no join names the system at work/);
 fs.rmSync(tmp, { recursive: true });
 console.log(bad.length ? 'PLANTS_FAIL\n' + bad.join('\n') : `PLANTS_PASS ${n} planted mistakes caught`); process.exit(bad.length ? 1 : 0);

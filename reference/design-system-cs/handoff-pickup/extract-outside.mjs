@@ -41,5 +41,8 @@ if (dir) for (const f of fs.readdirSync(dir).filter(f => f.endsWith('.txt'))) {
     out.push({ at: e.created_at, session: o.session_id, source: `session events ${o.session_id} ${e.user.uuid}`, why: NAMES[o.session_id] || '', text: c.trim() });
   }
 }
+// The pickup chat's own messages come from their verbatim copy in asks/source and are kept as they are.
+const keep = JSON.parse(fs.readFileSync(path.join(here, 'outside-messages.json'), 'utf8')).filter(x => x.why === 'CS3 pickup session');
+out.push(...keep);
 fs.writeFileSync(path.join(here, 'outside-messages.json'), JSON.stringify(out, null, 1) + '\n');
 console.log(`${out.length} outside messages`);

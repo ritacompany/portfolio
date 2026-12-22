@@ -1,6 +1,6 @@
 # Message index: everything Chadwick wrote about CS3
 
-Built by `index.mjs`; never edited by hand. 127 messages in time order (UTC), from the words file, the two transcripts
+Built by `index.mjs`; never edited by hand. 133 messages in time order (UTC), from the words file, the two transcripts
 and the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry
 no clock time, so their order is the order the words file gives them.
 
@@ -12,7 +12,7 @@ So, I haven't read these yet, and I want to, but I will say just listening to th
 
 ## W2 · 2026-12-02T00:01 · seed:2026-12-02-message
 Sources: words
-Topics: notes-mining, many-problems
+Topics: notes-mining, many-problems, takeaway
 
 So the following is my are my notes, but before you read those, I want you to make sure that you have a good system set up with all the proper checks. So you can create a list of everything I said here, and you can evaluate all of this so that when you are deciding how these new sessions that go out get builds, what gets separated, what goes together, etc., etc. That you're doing so with a logical perspective that takes in all the things that I said here doesn't get let any of them get lost, has a proper system, cuts structure into place that's going to allow doing that, utilizing a harness, etc. So you need to make sure none of this below is missed: So I think it was good up until one point that I got nervous, and it feels like we're walking back into another loop of writing issues. The intent behind the work. So you do this thing where you like have these access to certain notes I've used and stuff, and you'll like try to use that as support, and it feels like that's what you're doing there. And I don't want any of that, like that's just unacceptable. You don't go through my nails to try to get my thinking at all. Like, thinking is disgust. Some of this thinking is actually done by you at times, too, and then I build on it and confirm it, right? So you wouldn't say it like that because that would sound bad, but that's the realistic part of a lot of building nowadays, right? So I think you're searching for some of that reasoning because you state a lot of it, but it's led by me to get you there, you know what I mean? So I think that there's a way of framing that. So it was like it doesn't sound as much like that, you know? Because I think that could be the part of the flaw as well. So I just wanted to say that. Alright, I'm going to resume listening now.   Yeah, so it definitely sounds like a structural thing and this needs a really smart cleanup because I don't want a process of going over and over and over and roofing. I've had that experience in the past and just it's a waste of time and a huge waste of energy in terms of getting things done. So you have to make sure, like, you know, utilizing our harness that we build for things specifically like this, right? Like we use that, we have that harness built across the board so that we have a good pattern built. And you know, you sometimes the harness has to be adapted, but you know that that's there, and so we need to have this kind of strong analysis, you know, like things are properly set up in the right way to work together, integrated, all the right checks with the human loop so that I, you know, this is the loop we're talking about where the human comes in, etc., etc. When you have the, this is part of the job, and so I think everything you touched on there is fantastic, but I think a lot of times things sound fantastic, but they don't actually end up resulting in anything. So, not only do you need to think about this in this context of all the things we're talking about here at the end, but you need to think about  How we solve those problems, right? And again, remember, a product's not case that you should have multiple problems throughout, so it should be written in that way, too. So I just want to put that out there, too, in case that matters at all. I mean, it does, obviously, but like in the context that we're doing, it'd be useful to have that information now. That's not to say that, like, I worry saying that because I want you to get like overly structural in a weird way, where you don't even just get too pigeonholed. This is what you do quite often: you get like one focus and you lose track of all the other elements. So, that's part of building the system as well.   /unlazy Before you send out any sessions, bro's game plan for me, let me know if there's any limits to the way you did it. Like, if you're trying to limit it to, like, you know, only a few agents or like anything like that that may change how we do it. like, you know, some of your reasoning, things like that, that may affect, like, there could be potential barriers, etc.
 
@@ -777,6 +777,44 @@ Sources: words; session events session_01NtNprqy6nDjUp7gUL92tjW 053d4ddc-0dee-4b
 Topics: handoff
 
 can you give me a prompt that i can give to a new session that ensures that is thoroughly understands where we aree and thoroughly examines the transcript so that it knows everything we have done to get to this point nd where we currently stand? for example if we decided something in message 3 but it changed in message 46 it would know that change. make sure the process includes ensuring the new agent creates a process for putting and or utilizing all the necessarly elements of a harness inclding checks etc to make sure their analysis is solid enough that we can pick up where we left off./unlazy
+
+## W128 · 2026-12-22T16:31 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 1
+Topics: none
+
+what do you mean by a layout round?
+
+## W129 · 2026-12-22T16:35 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 2
+Topics: designed-layout, setup-layout, tactics, visuals-lead
+
+oh, let's do most of that at the end for now because you dont have access to those layouts when I'm doing work on the cloud. That's on a diffferent figma account than the one you have access to here so I can work on that with my other account later. By that I mean the layout part. But, that also isn't fully a separate thing so I want to be really clear here. Part of thsi work is thinking about the importance of visual communication to deliver some of the oncepts and that can not be overlooked. not that you need to build them but you need to at least have an idea if certain concepts would benefit from visuals. also do you have the info to make sure you are using the case study tactics and tactics documents effectively? why dont you make sure you ask some questions to make sure we are doing this properly /unlazy
+
+## W130 · 2026-12-22T16:42 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 3
+Topics: many-problems, takeaway
+
+One thing here that I think is a bit of an issue. You keep getting too pigeon holed on certain things. It's good to have a focus case study but that should be done through clear messaging, problem solving and consistent narrative. So for instance something like my eye and craft would be shown in the case study but that doesnt mean that is what i want them to take away. its not one thing i want them to take away from it. designing an ai scaleable system is a primary part but it's larger than that. all product design case studies are focused on solving problems. so what are the problems and whst did we do to solve them. that is what they need to know as well so I can not answer this with one response. /unlazy
+
+## W131 · 2026-12-22T16:42 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 4
+Topics: none
+
+this si really frusterating. you have the entire transcript from the last convo. you need to spend way way more time understandin everything we have done nd how we got to this point this is not acceptable /unlazy
+
+## W132 · 2026-12-22T16:42 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 5
+Topics: visuals-lead
+
+Picture leads (Recommended)
+
+## W133 · 2026-12-22T16:42 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 6
+Topics: marques, animation-editor
+
+i already have had us build a concept for a lot of the visuals for this case study. there was animation inspiration work i did. it was based on Nayara Marque
+
+but of course i can get the stuff for the palette and what branding stuff existed from the start that is obvious lol. i just havent designed that yet because the important part is getting the cse study together and those details will happen at the end. /unlazy
 
 ## Left out
 

@@ -27,18 +27,19 @@ Changed: W24 "we'll use these as like temporary placeholder problems" The four p
 Changed: W61 "there's like way too much context here" The four cards were too heavy.
 Changed: W62 "this feels like an introduction to all the problems we're going to be talking about" The section confused more than it set up.
 Changed: W64 "previews the problems we can do that at the like we can go back at the end" Dropped, with the door left open for the end.
-Read, no change: W23, W63, W72
+Read, no change: W130, W23, W63, W72
 Sweep: problem|overview|preview
 Evidence: `../versions/what-to-expect.md`; `../asks/APPROVED.md` A4
 
 ### D3 · Core idea
 Topic: core-idea
 Status: current
-Now: Chadwick designed and built Mondai's design system, then planned the AI scalable version of it that Claude helped build. It became necessary when the pace started to rely on it. The reason leans on using what a startup has; a small team can be mentioned but is never the driver, and a tight timeline is not the main point. "AI product" stays out.
+Now: Chadwick designed and built Mondai's design system, then planned the AI scalable version of it that Claude helped build. It became necessary when the pace started to rely on it. The reason leans on using what a startup has; a small team can be mentioned but is never the driver, and a tight timeline is not the main point. "AI product" stays out. AI scalable is a primary part of the case study, which is larger than that.
 First: W12 "it's more about using the resources we have available because we're literally a startup representing a product like this is the expectation, right?"
 Changed: W13 "Yes" The revised core idea was approved and frozen.
 Changed: W22 "built the AI version of the design system, the AI scalable version" The authorship under it was corrected: the system is theirs, the AI version is what Claude built with them (D7).
 Changed: W51 "it really became necessary when the speed of productivity relied on that stuff" The why now was added.
+Changed: W130 "designing an ai scaleable system is a primary part but it's larger than that" AI scalable is a primary part and not the whole.
 Sweep: core idea|AI scalable|lack of people
 Evidence: `../asks/APPROVED.md` A2
 
@@ -59,7 +60,7 @@ Changed: W47 "I believe this is how it was on my original case study" The hero's
 Changed: W67 "if you look at the case studies that we've done so far, they're both like that" Headline length follows them too.
 Changed: W76 "you need to go look at the other two case studies" The writing follows them as well.
 Changed: W78 "this is a whole different kind of case study" The match has a limit: setting up is framed as setup, not as a feature story.
-Read, no change: W77
+Read, no change: W133, W77
 Sweep: other (two )?case stud|haven|original case
 Evidence: `../../../.claude/skills/case-study-canvas/SKILL.md`
 
@@ -192,6 +193,7 @@ Changed: W104 "wait for like the layout stuff thing to get figured out" The layo
 Changed: W106 "that was just like you running with bento boxes for some odd reason" A bento was not a firm ask.
 Changed: W107 "colors in the middle top box, imagery on the right top box" The first real direction, from the Crevra example on the brand start page.
 Changed: W109 "there's a smaller box underneath the top right. That's where the text types will go." The boxes were settled further, the rest left for later.
+Changed: W129 "let's do most of that at the end for now" Layout waits for the end, on the other Figma account.
 Sweep: bento|\bbox\b|top right|layout thing
 Evidence: not recorded in `../asks/APPROVED.md` A4 or `../draft/HANDOFF.md`; only in the words file
 
@@ -278,8 +280,9 @@ Evidence: `../versions/set-up-for-ai.md` Approved (18 Dec)
 ### D24 · Its layout
 Topic: setup-layout
 Status: open
-Now: Chadwick adjusts it themselves, later.
+Now: Chadwick adjusts it themselves, at the end with the other layout work.
 First: W82 "I'll do layout updates to that one later on"
+Changed: W129 "let's do most of that at the end for now" Same.
 Sweep: layout updates|setting it up.*layout
 Evidence: `../asks/APPROVED.md` A4
 
@@ -406,6 +409,7 @@ Status: current
 Now: Nayara Marques's design system page is the reference for animation style and visual weight. Its story structure is not to be copied.
 First: W89 "this exact style of animation presenting concepts and the overall fantastic organizaiton of concepts is our reference"
 Changed: W93 "We're not following its case study, right?" Only the visual language carries over.
+Changed: W133 "i already have had us build a concept for a lot of the visuals for this case study" The animation work based on it is where many of the visuals start.
 Read, no change: W94
 Sweep: marques|her page|animation
 Evidence: branches `claude/cs3-marques-organization` and `claude/cs3-marques-motion`; not in `../draft/HANDOFF.md`
@@ -431,6 +435,7 @@ Status: current
 Now: Their own preset layouts are a source, the rounded white quarter frames among them, and something different is welcome too. The asymmetric layout from the swipe report, images under the header, is to be added to the presets in Figma later. Not done.
 First: W98 "this would be a good addition to that"
 Changed: W120 "maybe we use some of those like rounded like white quarter frames or like maybe we do something different" The presets are named as one way to explore.
+Read, no change: W129
 Sweep: preset|layouts
 Evidence: `../draft/HANDOFF.md`
 
@@ -468,6 +473,7 @@ Changed: W36 "okay how does it choose WHICH tactics to use?" The choice needed a
 Changed: W38 "we need to build a process separately" It became its own process. This message uses no search word in full, so it is listed by reading.
 Changed: W78 "Are we not using the tactics bank at all?" It had been skipped.
 Changed: W95 "you should also be using the tactic and case study tactic bank in each section what happened to doing that?" Every section, no exceptions.
+Changed: W129 "do you have the info to make sure you are using the case study tactics and tactics documents effectively?" Using them well is asked for again.
 Read, no change: W35, W37
 Sweep: tactic
 Evidence: `../../../docs/tactics/PROCESS.md`
@@ -516,7 +522,7 @@ Changed: W99 "Everything else here needs to be closed up and like passed on with
 Changed: W102 "cant you just start the new session tho" The next one was started for them.
 Changed: W104 "we cant lose our process" Full transcripts and checks were asked for.
 Changed: W127 "if we decided something in message 3 but it changed in message 46 it would know that change" This pickup.
-Read, no change: W45, W70, W100
+Read, no change: W131, W45, W70, W100
 Sweep: hand ?off|new session|transcript
 Evidence: `../handoff-2026-12-19/`
 
@@ -532,17 +538,19 @@ Evidence: `../asks/source/2026-12-02-message.md`
 ### D47 · Several problems through the page
 Topic: many-problems
 Status: current
-Now: The page works through more than one problem as it goes. Dropping the overview section (D2) did not drop this.
+Now: The page works through more than one problem as it goes. The reader has to know what the problems are and what was done to solve them. Dropping the overview section (D2) did not drop this.
 First: W2 "you should have multiple problems throughout, so it should be written in that way, too"
+Changed: W130 "what are the problems and whst did we do to solve them" The problems and their answers are what the reader has to know.
 Sweep: multiple problems|problems throughout
 Evidence: `../asks/wave4/OUTLINE.md`
 
 ### D48 · The animation editor
 Topic: animation-editor
 Status: open
-Now: Asked for as an editor with sliders for every aspect of the animations, each new concept in its own tab. A base is built on a draft PR and nothing from it is on the page.
+Now: Asked for as an editor with sliders for every aspect of the animations, each new concept in its own tab. A base is built on a draft PR and nothing from it is on the page. Chadwick counts its concepts as the start of many of this page's visuals.
 First: W89 "create and editor with sliders that allow me to modify all aspects of them"
 Changed: W118 "I am thinking about bringing in a mono text for certain things still, but we can do that at the end" Styling notes on it, the last being the black page (D35).
+Changed: W133 "there was animation inspiration work i did" It counts as concept work for this page's visuals; the details come at the end.
 Sweep: slider|editor
 Evidence: draft PR 124; not in `../draft/HANDOFF.md`
 
@@ -553,3 +561,21 @@ Now: Notes on one version hold strategy for the versions and sections after it, 
 First: W42 "I laid out strategy and stuff that you should have been looking at too"
 Sweep: laid out strategy|full context of what I said
 Evidence: `../../../.claude/skills/case-study-canvas/SKILL.md` step 2
+
+### D50 · How pictures and words share the work
+Topic: visuals-lead
+Status: current
+Now: The picture leads, with the headline and a line or two beside it. Knowing which ideas need a picture is part of the writing. Making them comes at the end.
+First: W129 "the importance of visual communication to deliver some of the oncepts and that can not be overlooked"
+Changed: W132 "Picture leads" The answer to how the two share the work.
+Sweep: picture leads|visual communication
+Evidence: `../asks/source/2026-12-22-messages.md`; `VISUALS.md`
+
+### D51 · What the reader leaves with
+Topic: takeaway
+Status: current
+Now: Not one thing. Focus comes from clear messaging, problem solving and a consistent narrative. Eye and craft are shown and are not the takeaway.
+First: W2 "where you don't even just get too pigeonholed" The same warning, three weeks earlier.
+Changed: W130 "its not one thing i want them to take away from it"
+Sweep: take away|pigeon
+Evidence: `../asks/source/2026-12-22-messages.md`; `NARRATIVE.md`
