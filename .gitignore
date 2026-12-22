@@ -35,3 +35,6 @@ site/motion-lab/growth-journey/*.png
 # Cloudflare local settings and secrets, never shared
 .dev.vars
 .wrangler/
+
+# HyperFrames checks and previews, rebuilt on demand
+.hyperframes/
