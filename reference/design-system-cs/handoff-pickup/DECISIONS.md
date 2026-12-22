@@ -7,13 +7,14 @@ One row per decision that shapes CS3. Message ids (W1 to W127) point at `MESSAGE
 ### D1 · Page order
 Topic: order
 Status: current
-Now: Hero, the system I designed, already built (working name), setting it up, how it holds my standard, the system at work, what's still open, next case study.
+Now: Hero, the system I designed, already built (working name), setting it up, the harness, how it holds my standard, the system at work, what's still open, next case study.
 First: W44 "Yes, this is good. Confirm the outline." The approved outline: hero, what to expect, the system I designed, how the system explains itself, the harness, how it holds my standard, the system at work, what's still open, next case study.
 Changed: W49 "I thought this was almost going to be a section itself to show what we started with" The first call for a section on the starting point.
 Changed: W59 "I feel like this could be communicated together" Two sections, the system explaining itself and the harness, became one, confirmed by the yes in W60.
 Changed: W64 "we can go back at the end and like add a section if we really needed it" The problems section came off the page.
 Changed: W86 "I think this should be the first section" The system I designed moved up to sit straight under the hero.
 Changed: W108 "I think what we actually need is a section between these two sections" Already built went in between the system I designed and setting it up.
+Changed: W134 "yes duh? how do you not know that?" The harness has its own section again, after setting it up.
 Read, no change: W15, W34, W57, W74
 Sweep: first section|between these|before the other|next section|order now
 Evidence: `../asks/APPROVED.md` A4; `../asks/wave4/OUTLINE.md`
@@ -27,7 +28,7 @@ Changed: W24 "we'll use these as like temporary placeholder problems" The four p
 Changed: W61 "there's like way too much context here" The four cards were too heavy.
 Changed: W62 "this feels like an introduction to all the problems we're going to be talking about" The section confused more than it set up.
 Changed: W64 "previews the problems we can do that at the like we can go back at the end" Dropped, with the door left open for the end.
-Read, no change: W130, W23, W63, W72
+Read, no change: W23, W63, W72, W130, W134
 Sweep: problem|overview|preview
 Evidence: `../versions/what-to-expect.md`; `../asks/APPROVED.md` A4
 
@@ -60,7 +61,7 @@ Changed: W47 "I believe this is how it was on my original case study" The hero's
 Changed: W67 "if you look at the case studies that we've done so far, they're both like that" Headline length follows them too.
 Changed: W76 "you need to go look at the other two case studies" The writing follows them as well.
 Changed: W78 "this is a whole different kind of case study" The match has a limit: setting up is framed as setup, not as a feature story.
-Read, no change: W133, W77
+Read, no change: W77, W133
 Sweep: other (two )?case stud|haven|original case
 Evidence: `../../../.claude/skills/case-study-canvas/SKILL.md`
 
@@ -125,7 +126,7 @@ Evidence: `../asks/APPROVED.md` A4
 ### D11 · Whose idea Mondai was
 Topic: idea-owner
 Status: current
-Now: Not Chadwick's. The copy never says or implies it was. It names nobody, which was the lead's choice, not an instruction. Whether to credit the idea by role was asked and never answered (OPEN.md).
+Now: Not Chadwick's. The copy never says or implies it was. It names nobody, which was the lead's choice, not an instruction. Whether to credit it by role was asked, and Chadwick then called the neutral text "perfect", so it stays neutral.
 First: W87 "all that existed was an idea and the beginning of a brand"
 Changed: W91 "I joined as founding designer when Mondai was an idea and the start of a brand" Quoted back as the opener needing adjusting.
 Changed: W92 "the idea is michaels not my own this feels a bit off but its getting better." Headlines were reworded so the idea has no owner.
@@ -159,7 +160,7 @@ Evidence: `../versions/the-system-i-designed.md` rounds 7 and 8
 ### D14 · What it shows
 Topic: designed-content
 Status: current
-Now: From the brand: the green button, four base colours, two typefaces. Theirs: every shade built from those colours, the green tinted neutrals, the mono, a blue. The page groups the last three under What I added. Whether those become a section of their own is open (OPEN.md).
+Now: From the brand: the green button, four base colours, two typefaces. Theirs: every shade built from those colours, the green tinted neutrals, the mono, a blue. The page groups the last three under What I added. They stay inside this section, which is how Chadwick approved the text.
 First: W87 "the green button was actually one thing we did have"
 Changed: W97 "I added those myself" Mono labels moved out of the brand's part and into a place for additions, floated as "maybe an in-between section", with the blue and its accessibility reason.
 Sweep: mono (font|label)|teal|added a|tint
@@ -289,7 +290,7 @@ Evidence: `../asks/APPROVED.md` A4
 ### D25 · Tokens and the AI rules in one section
 Topic: rules-with-tokens
 Status: superseded
-Now: Not in force. The merge held for a few hours on 18 Dec. Setting it up was then narrowed to tokens and approved that way. Placing the rules in how it holds my standard was the previous lead's call, never put to Chadwick as a question.
+Now: Not in force. The merge held for a few hours on 18 Dec. Setting it up was then narrowed to tokens and approved that way. The previous lead then moved the rules to how it holds my standard. On 22 Dec Chadwick confirmed the harness as its own section (D52).
 First: W59 "I feel like this could be communicated together, right??"
 Changed: W78 "it's just too much, I think, for what we're saying here" Cut back to the token setup. The same message mentions "defining roles".
 Changed: W79 "we need to make sure that our token system was set up properly" The message is the token system.
@@ -498,7 +499,7 @@ Changed: W43 "I don't know why you keep asking me to stop." Said again.
 Changed: W68 "can you identify what I'm talking about before rebuilding?" The exception.
 Changed: W73 "so why wouldn't you just fix it?" Said about the hero's paragraph two, an approved block.
 Sweep: just fix|asking me
-Read, no change: W84, W119
+Read, no change: W84, W119, W134
 Evidence: `../asks/APPROVED.md` A4
 
 ### D44 · The canvas
@@ -522,7 +523,7 @@ Changed: W99 "Everything else here needs to be closed up and like passed on with
 Changed: W102 "cant you just start the new session tho" The next one was started for them.
 Changed: W104 "we cant lose our process" Full transcripts and checks were asked for.
 Changed: W127 "if we decided something in message 3 but it changed in message 46 it would know that change" This pickup.
-Read, no change: W131, W45, W70, W100
+Read, no change: W45, W70, W100, W131, W134
 Sweep: hand ?off|new session|transcript
 Evidence: `../handoff-2026-12-19/`
 
@@ -579,3 +580,13 @@ First: W2 "where you don't even just get too pigeonholed" The same warning, thre
 Changed: W130 "its not one thing i want them to take away from it"
 Sweep: take away|pigeon
 Evidence: `../asks/source/2026-12-22-messages.md`; `NARRATIVE.md`
+
+### D52 · The harness is its own section
+Topic: harness-section
+Status: current
+Now: Yes, after setting it up and before how it holds my standard. It introduces the harness as a whole and shows all ten parts, using what Chadwick already said and designed for the November team talk. This is never asked again.
+First: W62 "this has nothing to do with like building a harness and stuff and why that would be needed" Said of a draft that left it out.
+Changed: W63 "this has nothing to do with like building a harness and stuff and why that would be needed" The same message, sent again.
+Changed: W134 "i have told you multiple times in that previous conversaiton about the harness" Confirmed.
+Sweep: harness (it was|and stuff)|about the harness
+Evidence: `../versions/the-harness.md`; `../asks/wave4/OUTLINE.md`

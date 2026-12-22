@@ -5,7 +5,7 @@ import fs from 'node:fs'; import { execFileSync } from 'node:child_process'; imp
 const h = path.dirname(new URL(import.meta.url).pathname), rd = f => fs.readFileSync(path.join(h, f), 'utf8'), bad = [];
 const V = rd('VISUALS.md').toLowerCase(), T = rd('TACTICS-NOW.md');
 const order = rd('DECISIONS.md').match(/### D1 [\s\S]*?^Now: (.*)$/m)[1].replace(' (working name)', '').replace(/\.$/, '').split(', ').map(x => x.toLowerCase());
-if (order.length !== 8) bad.push(`page order has ${order.length} parts`);
+if (order.length !== 9) bad.push(`page order has ${order.length} parts`);
 const heads = V.match(/^## .*$/gm).join('\n'); for (const s of order) if (!heads.includes(s)) bad.push(`VISUALS.md has no heading for: ${s}`);
 const rows = rd('VISUALS.md').split('\n').filter(l => /^\| (?!Idea|---)/.test(l) && !l.startsWith('|---')); if (rows.length < 14) bad.push('too few ideas judged');
 for (const r of rows) { const c = r.split('|').map(x => x.trim()); if (!/^(Leads|Supports|Words)$/.test(c[2]) || c[3].length < 20) bad.push(`no verdict or no reason: ${c[1]}`); }

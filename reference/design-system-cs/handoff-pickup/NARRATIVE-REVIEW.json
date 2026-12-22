@@ -75,7 +75,7 @@
    "quote": "its brief, its rules, the checks and my review",
    "problem": "The approved outline defines the harness as including the checks and the review, and treats it and the standard as one problem in two sections. The narrative calls them different problems with different answers, yet its own harness picture includes the checks and the review. The new section would show the next section's answer first. The case for introducing the harness is strong (NOTES-r1, and W62 asks why a harness would be needed). The case for a full section of its own is only moderate.",
    "fix": "Treat it as one problem told in two steps, whole then close up, or open how it holds my standard by introducing the harness. Give Chadwick both, with the overlap stated.",
-   "answer": "Taken. Problems 3 and 4 are one problem in two sections, split at the drawing, with the one section alternative and what would make it right."
+   "answer": "Superseded on 22 Dec: Chadwick confirmed the section. It shows the whole harness, and how it holds my standard goes close on three of its ten parts."
   },
   {
    "id": "N8",
@@ -215,6 +215,7 @@
   "D48",
   "D49",
   "D50",
-  "D51"
+  "D51",
+  "D52"
  ]
 }

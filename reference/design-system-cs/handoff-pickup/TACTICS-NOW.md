@@ -12,7 +12,8 @@
 | Already built, section | Precision with its derivation (cs-t11) | No. The pick leans on a source line, and Chadwick took source lines out. |
 | Already built, headline | Serious content, casual delivery (re-t45), The oddly precise number (re-t38) | No. The number left the headline after Chadwick's note. |
 | Setting it up | Scene for minutes, summary for months (cs-t31), named in a note | Not walked in its approved form. |
-| How it holds my standard | State the warrant (cs-t02), Show the artifact (re-t37) | Needs a new walk. It has taken in the harness and the AI rules since. |
+| The harness | Order by cause (cs-t15), Announce the count (cs-t39), in the outline approved on 14 Dec | Kept. It suits ten counted parts. The section gets its own walk before copy. |
+| How it holds my standard | State the warrant (cs-t02), Show the artifact (re-t37) | Needs a new walk, on the three parts it now goes close on. |
 | The system at work | Precision with its derivation, Only evidence that tells the options apart (cs-t10) | Likely. Walk again with its copy, since its source has to sit in the sentence now. |
 | What's still open | The costly admission (re-t14), Chekhov's rifle | Half. The admission holds. The cards it brings back are gone. |
 

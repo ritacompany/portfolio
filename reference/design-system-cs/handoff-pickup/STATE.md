@@ -3,8 +3,8 @@
 Read from the live canvas (last published 19 Dec 05:47 UTC, unchanged since) and the ledger. Copies of the live files are in `live-canvas/`.
 
 ## Page order
-- Hero, the system I designed, already built (working name), setting it up, how it holds my standard, the system at work, what's still open, next case study. [D1]
-- Proposed and not decided: a harness section before how it holds my standard, and a narrative that runs problem by problem. [D47, D51, `NARRATIVE.md`]
+- Hero, the system I designed, already built (working name), setting it up, the harness, how it holds my standard, the system at work, what's still open, next case study. [D1]
+- The harness has its own section, after setting it up. Its points are written and it has no copy yet. The narrative that runs problem by problem is still a proposal. [D52, D47, `NARRATIVE.md`, `../versions/the-harness.md`]
 
 ## Block by block
 - Hero: approved, in the Master. Round 5 version A, then paragraph two rewritten as planned work. "That changed once I planned for AI to build our screens inside the design file." No images. [D8, D9, `live-canvas/Main.dc.html`]

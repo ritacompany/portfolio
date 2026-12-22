@@ -30,16 +30,16 @@
 | The pickers offer only named jobs | Supports | Real. The picker as it is now, cropped small beside the component. |
 | Every component moved onto the tokens | Words | The screen looks the same before and after. |
 
-## The harness (proposed section)
+## The harness
 | Idea | Verdict | What the picture has to show |
 |---|---|---|
-| What AI is given before it draws | Leads | Animated, from the ready concept `Centre and parts`. The Mondai screen being built sits in the middle. The library, the brief, the rules and their reasons arrive one at a time and connect to it. Checks and review stay out, since the next section shows them. |
+| Everything that goes in around the AI | Leads | Animated, from the ready concept `Centre and parts`. It starts from the two slides Chadwick already designed. AI sits in the middle, the harness around it and Chadwick on its edge making the calls. The ring opens into the ten parts, and all ten stay in view at the end. |
 | A rule carries its reason | Supports | Real. One rule as it is written, with its reason under it. The rule on dialog buttons is the example in the approved outline. |
 
 ## How it holds my standard
 | Idea | Verdict | What the picture has to show |
 |---|---|---|
-| What happens to a screen after it is drawn | Leads | Animated, from `Work moves and comes back`. A screen passes the check, reaches Chadwick, and a correction travels back to the rules the last section showed. The person mark appears only at the review. |
+| What happens to a screen after it is drawn | Leads | Animated, from `Work moves and comes back`. A screen passes the check, reaches Chadwick, and a correction travels back into the harness the last section showed. The person mark appears only at the review. |
 | What a check really does | Supports | Animated, from `A check reads a surface`. A line passes down a real screen and marks a colour that isn't tied to the system, one of the five faults the check looks for. It marks the fault and doesn't fix it. |
 | Where a correction goes | Words | One sentence: a hook, a check or a written rule. |
 

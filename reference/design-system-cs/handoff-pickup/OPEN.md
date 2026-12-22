@@ -1,21 +1,24 @@
 # Open, 22 Dec 2026
 
 ## Waiting on Chadwick
-- Whether the harness gets its own section before how it holds my standard. [D25, D47, `NARRATIVE.md`]
 - Already built: the new headline, list label and figures have had no reply. [D19, D20, D21]
 - The system I designed: finer layout detail, chiefly whether type and button swap boxes. It can be answered on a drawn version. [D17]
 - The system I designed: two images to make. [D17]
 - Setting it up: layout changes Chadwick said they would make. [D24]
-- Hero Role field: founding designer now, lead designer was the other choice. [`../draft/HANDOFF.md`]
-- Credit for the idea of Mondai by role, or left neutral as it is now. [D11, `../draft/HANDOFF.md`]
-- Whether What I added becomes a section of its own. [D14, `../draft/HANDOFF.md`]
-- Whether eyebrows go in capitals with the other labels. [D33]
-- Whether the problems section returns, asked once the page is full. [D2]
 
 ## Parked for the end by Chadwick, 22 Dec
 - Layout for every block, done from the other Figma account. Round 2 of already built stays in the repo and the canvas guard stays as it is. [D17, D24, D39, `../asks/source/2026-12-22-messages.md`]
 
+## Settled from the record on 22 Dec, not to be asked
+- The harness has its own section. [D52]
+- The hero Role stays founding designer: Chadwick's own words use it and the other pages already carry it. [D11, `../draft/HANDOFF.md`]
+- The idea of Mondai stays credited to nobody. [D11]
+- What I added stays inside the system I designed. [D14]
+- Eyebrows stay in sentence case, since the capitals note was about the mono labels. [D33]
+- The problems overview stays off the page, because the sections carry the problems. [D2, `NARRATIVE.md`]
+
 ## Ours to do
+- Write the harness versions from its points once already built is settled. [D52, `../versions/the-harness.md`]
 - Keep the picture for each section current while its copy is written. [D50, `VISUALS.md`, `../asks/source/2026-12-22-messages.md`]
 - Walk the tactics again for the whole page once the order is settled, then already built. [D41, `TACTICS-NOW.md`]
 - Give already built the line that turns it toward setting it up. [D18, `NARRATIVE.md`]

@@ -1,6 +1,6 @@
 # Message index: everything Chadwick wrote about CS3
 
-Built by `index.mjs`; never edited by hand. 133 messages in time order (UTC), from the words file, the two transcripts
+Built by `index.mjs`; never edited by hand. 134 messages in time order (UTC), from the words file, the two transcripts
 and the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry
 no clock time, so their order is the order the words file gives them.
 
@@ -374,13 +374,13 @@ I'm really confused by the way you're writing this. Don't you have the informati
 
 ## W62 · 2026-12-18T16:30 · 29b6ff23-dc6
 Sources: words; transcript lead
-Topics: problems-overview
+Topics: problems-overview, harness-section
 
 Isn't not set up into can't ask like very similar like we're just talking about the tokens basically twice in two different ways it doesn't like sorry I'm looking at just the what to expect a version when I'm saying that three makes sense but I don't know if that's the best way to write it and I don't understand for things to have between the system I had and the screens AI could build my standard why four applies to that to me oh I see I don't know that seems like a weird thing like that's not a problem you're saying those that's one of the problems I'm confused by this I thought you were talking about this specific section now this feels like an introduction to all the problems we're going to be talking about so I feel like we're reviewing two different things here I'm a little confused at where we're at to me this doesn't connect with what we're just talking about I'm a little lost I thought we were talking about these specific introductory things like this has nothing to do with like building a harness and stuff and why that would be needed and everything I feel like it's very poorly I don't know I'm confused by this /unlazy
 
 ## W63 · 2026-12-18T16:30 · 29b6ff23-dc6
 Sources: words; transcript lead
-Topics: problems-overview
+Topics: problems-overview, harness-section
 
 Isn't not set up into can't ask like very similar like we're just talking about the tokens basically twice in two different ways it doesn't like sorry I'm looking at just the what to expect a version when I'm saying that three makes sense but I don't know if that's the best way to write it and I don't understand for things to have between the system I had and the screens AI could build my standard why four applies to that to me oh I see I don't know that seems like a weird thing like that's not a problem you're saying those that's one of the problems I'm confused by this I thought you were talking about this specific section now this feels like an introduction to all the problems we're going to be talking about so I feel like we're reviewing two different things here I'm a little confused at where we're at to me this doesn't connect with what we're just talking about I'm a little lost I thought we were talking about these specific introductory things like this has nothing to do with like building a harness and stuff and why that would be needed and everything I feel like it's very poorly I don't know I'm confused by this /unlazy Maybe now that you have the Monday history chat attached That will help inform this better like what these problems need to be because I feel like you're off base And I still don't know like exactly what you're trying to do here now. Again, in relation to what we just talked about, as I said
 
@@ -815,6 +815,12 @@ Topics: marques, animation-editor
 i already have had us build a concept for a lot of the visuals for this case study. there was animation inspiration work i did. it was based on Nayara Marque
 
 but of course i can get the stuff for the palette and what branding stuff existed from the start that is obvious lol. i just havent designed that yet because the important part is getting the cse study together and those details will happen at the end. /unlazy
+
+## W134 · 2026-12-22T16:59 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (CS3 pickup session)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 7
+Topics: harness-section
+
+yes duh? how do you not know that? ther is a lot of detail there. what is the problem? seriously? i have put so much work into this conversation setting up. i have told you multiple times in that previous conversaiton about the harness it was discussed to. decent extent if you actually knew what you were doing that would be a non issue you results are clearly going to be shit still what is happening literally you need to be able to work in this conversation like you are from the other convo because you have full historical concept stop cutting importance from things because you should have easily been able to identify this. why are you asking me shit like this without just checking the transcript data?
 
 ## Left out
 
