@@ -1,0 +1,36 @@
+# Open, 22 Dec 2026
+
+## Waiting on Chadwick
+- May a layout round keep the same words? The canvas guard refuses it, so round 2 of already built can't be shown. The last lead stopped here. [D39, `../versions/already-built.md`]
+- Already built: the new headline, list label and figures have had no reply. [D19, D20, D21]
+- The system I designed: finer layout detail, chiefly whether type and button swap boxes. It can be answered on a drawn version. [D17]
+- The system I designed: two images to make. [D17]
+- Setting it up: layout changes Chadwick said they would make. [D24]
+- Hero Role field: founding designer now, lead designer was the other choice. [`../draft/HANDOFF.md`]
+- Credit for the idea of Mondai by role, or left neutral as it is now. [D11, `../draft/HANDOFF.md`]
+- Whether What I added becomes a section of its own. [D14, `../draft/HANDOFF.md`]
+- Whether eyebrows go in capitals with the other labels. [D33]
+- Whether the problems section returns, asked once the page is full. [D2]
+
+## Ours to do, held until Chadwick answers this pickup
+- Take the sources line out of the Master, and look at the strokes in setting it up. [D31, D34]
+- Read the join from already built into setting it up: its headline was written to follow the hero. [D23]
+- Record the 19 Dec layout direction and the Crevra pick in the approvals and the handoff. [D17, D37, `../asks/APPROVED.md`]
+- Write the fix record owed for the rejected swipe research. [D37, `../draft/HANDOFF.md`]
+- Add the editorial layout to the Figma presets. [D38, `../draft/HANDOFF.md`]
+- Rerun the reader check on the approved text of the hero, the system I designed and setting it up. [D32, `../draft/HANDOFF.md`]
+- Correct the retired canvas link in the working loop file on main. [D44, `../../../CLAUDE.md`]
+- Three hook gaps: nothing refuses a sources line, the words log misses messages, and the copy check reads "Already built" as a person's name. [`EXISTING-CHECKS.md`, `outside-messages.json`]
+
+## Research Chadwick has not said anything on
+- The visual library: 25 case studies, 186 visuals, draft PR 121, https://claude.ai/artifact/X3ozAY9wEukp9KpQvN5RUt. They commented on its look only. [D37, `outside-messages.json`]
+- The Marques page, how it is organized, draft PR 122, and how it moves, draft PR 123. [D36]
+- The animation editor, draft PR 124. Their last word on it was the black page. [D48, `outside-messages.json`]
+- The brand start page, draft PR 126, is reviewed: they picked Crevra. [D37]
+- The swipe layouts are reviewed and rejected. [D37]
+
+## Sessions still open
+- "Portfolio: CS3 takeover, the system I designed into the Master" has sat on an approval prompt since 19 Dec 05:52. It should be closed so there is one lead. [D45, `outside-messages.json`]
+- No other CS3 session was running in the newest page of the session list, read 22 Dec; older pages were not read for this. [D45]
+- None of the CS3 research branches is merged. This branch is draft PR 47. [`../draft/HANDOFF.md`]
+- The repository is public, so all of this folder is too. [`EXISTING-CHECKS.md`]

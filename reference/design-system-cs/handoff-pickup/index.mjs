@@ -21,11 +21,13 @@ const clean = t => {
   const loc = (t.match(/^Location: (.*)$/m) || [])[1] || '';
   return { text: c[1].split('\n').map(l => l.replace(/^>\s?/, '')).join('\n').trim(), comment: loc.replace(/&quot;/g, '"').replace(/&#39;/g, "'") };
 };
+// This folder is public. One personal passage in the 19 Dec 04:15 message stays only in the words file.
+const PERSONAL = /a lot of times for human eye[\s\S]*?so I brought it up initially\./;
 const isBrief = t => /^Workstream: /.test(t);
 
 function build() {
   const raw = [], skipped = [];
-  const add = (at, session, source, body, extra = {}) => { const c = clean(body); if (!c.text) { skipped.push({ at, source, why: 'empty' }); return; } raw.push({ at: at.replace(/Z$/, ''), session, sources: [source], ...c, ...extra }); };
+  const add = (at, session, source, body, extra = {}) => { const c = clean(body); c.text = c.text.replace(PERSONAL, '[personal detail left out here; it is in the words file, 19 Dec 04:15]'); if (!c.text) { skipped.push({ at, source, why: 'empty' }); return; } raw.push({ at: at.replace(/Z$/, ''), session, sources: [source], ...c, ...extra }); };
   for (const [file, label] of [[WORDS, 'words'], [UNF, 'unfiled']]) {
     for (const part of rd(file).split(/^## (?=\S+ session )/m).slice(1)) {
       const nl = part.indexOf('\n'); const [, t, s] = part.slice(0, nl).match(/^(\S+) session (\S+)/); const body = part.slice(nl + 1).trim();
@@ -76,6 +78,8 @@ const count = () => {
   const o = JSON.parse(fs.readFileSync(path.join(here, 'outside-messages.json'), 'utf8')).length;
   return { n: n + o };
 };
+// The planted tests point the check at a damaged copy of the index.
+const disk0 = process.argv[3] || path.join(here, 'MESSAGE-INDEX.json');
 const json = JSON.stringify({ count: list.length, skipped, messages: list }, null, 1) + '\n';
 const md = `# Message index: everything Chadwick wrote about CS3\n\nBuilt by \`index.mjs\`; never edited by hand. ${list.length} messages in time order (UTC), from the words file, the two transcripts\nand the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry\nno clock time, so their order is the order the words file gives them.\n\n` +
   list.map(x => `## ${x.id} · ${x.at} · ${x.session}${x.outside && !x.sources.includes('words') ? ' · **outside the words file** (' + x.outside + ')' : ''}\nSources: ${x.sources.join('; ')}\nTopics: ${x.topics.join(', ') || 'none'}${x.comment ? `\nComment on: ${x.comment}` : ''}\n\n${x.text.replace(/^#/gm, '\\#')}\n`).join('\n') +
@@ -85,7 +89,7 @@ if (process.argv.includes('check')) {
   const bad = []; const { n } = count(); const briefs = skipped.filter(s => /brief/.test(s.why) && !/child/.test(s.source)).length; const empties = skipped.filter(s => s.why === 'empty').length;
   if (rawCount + briefs + empties !== n) bad.push(`the sources hold ${n} entries by header count, the builder read ${rawCount} plus ${briefs} briefs and ${empties} empty`);
   const merged = list.reduce((a, x) => a + x.sources.length, 0); if (merged !== rawCount) bad.push(`${rawCount} entries read but ${merged} accounted for in the index`);
-  const disk = JSON.parse(fs.readFileSync(path.join(here, 'MESSAGE-INDEX.json'), 'utf8'));
+  const disk = JSON.parse(fs.readFileSync(disk0, 'utf8'));
   if (disk.messages.length !== list.length) bad.push(`index on disk has ${disk.messages.length} messages, the sources give ${list.length}`);
   if (JSON.stringify(disk) !== JSON.stringify(JSON.parse(json))) bad.push('index on disk differs from a fresh build');
   const heads = (fs.readFileSync(path.join(here, 'MESSAGE-INDEX.md'), 'utf8').match(/^## W\d+ /gm) || []).length; if (heads !== list.length) bad.push(`MESSAGE-INDEX.md lists ${heads}`);

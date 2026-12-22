@@ -1,0 +1,357 @@
+{
+ "rows_checked": [
+  "D1",
+  "D2",
+  "D3",
+  "D4",
+  "D5",
+  "D6",
+  "D7",
+  "D8",
+  "D9",
+  "D10",
+  "D11",
+  "D12",
+  "D13",
+  "D14",
+  "D15",
+  "D16",
+  "D17",
+  "D18",
+  "D19",
+  "D20",
+  "D21",
+  "D22",
+  "D23",
+  "D24",
+  "D25",
+  "D26",
+  "D27",
+  "D28",
+  "D29",
+  "D30",
+  "D31",
+  "D32",
+  "D33",
+  "D34",
+  "D35",
+  "D36",
+  "D37",
+  "D38",
+  "D39",
+  "D40",
+  "D41",
+  "D42",
+  "D43",
+  "D44",
+  "D45"
+ ],
+ "findings": [
+  {
+   "id": "F1",
+   "row": "D37",
+   "message": "W107",
+   "quote": "Alif Naufal (Layerice), Crevra branding (picked as a reference)",
+   "kind": "misread",
+   "problem": "The row counts two picks, but the line reads as one entry: the maker, then the title of the work, then the singular 'a reference'. Their layout note describes one thing. Confirm on the brand start page before looking for a second pick.",
+   "severity": "high"
+  },
+  {
+   "id": "F2",
+   "row": "D23",
+   "message": "W86",
+   "quote": "I think this should be the first section",
+   "kind": "later change",
+   "problem": "The headline 'The first thing I had to do was polish the token system' was written in W82 for a section that came straight after the introduction. W86 and W108 later put two sections in front of it, so the line no longer fits its place, and the row lists neither message.",
+   "severity": "high"
+  },
+  {
+   "id": "F3",
+   "row": "D3",
+   "message": "W22",
+   "quote": "built the AI version of the design system, the AI scalable version. That's what you built. I built the design system",
+   "kind": "overclaim",
+   "problem": "Now says Chadwick designed and built the AI scalable system. W22 separates the two: they built the design system, and Claude built the AI scalable version of it. The row lists W22 as the correction but does not carry it into Now.",
+   "severity": "high"
+  },
+  {
+   "id": "F4",
+   "row": "D3",
+   "message": "W12",
+   "quote": "it can be mentioned, but I think it's less about that",
+   "kind": "overclaim",
+   "problem": "Now says 'never a lack of people'. The message allows it to be mentioned, just not as the driver, and W51 itself brings up small teams as part of the reason.",
+   "severity": "high"
+  },
+  {
+   "id": "F5",
+   "row": "D3",
+   "message": "W51",
+   "quote": "it really became necessary when the speed of productivity relied on that stuff",
+   "kind": "later change",
+   "problem": "The reason was developed after the core idea froze. W49 and W51 give it as needing a scalable system to keep pace, with small teams having made it less necessary before. The row stops at W22 and leaves only the startup resources reason.",
+   "severity": "high"
+  },
+  {
+   "id": "F6",
+   "row": "D4",
+   "message": "W1",
+   "quote": "That's not how you explain how I think or how I work, right? Like, there's a lot bigger things to think about when we're talking about that.",
+   "kind": "misread",
+   "problem": "Now bans any explanation of how Chadwick thinks. The message rejects the decided and rejected format as a way of explaining it and asks for something bigger, so the ban would remove what they want told better.",
+   "severity": "high"
+  },
+  {
+   "id": "F7",
+   "row": "D5",
+   "message": "W78",
+   "quote": "this is a whole different kind of case study",
+   "kind": "later change",
+   "problem": "After asking for the other two case studies to be followed, Chadwick limits the comparison: this one is a different kind, so its sections can be framed differently. The row does not list W78 and states full matching.",
+   "severity": "high"
+  },
+  {
+   "id": "F8",
+   "row": "D14",
+   "message": "W87",
+   "quote": "just the base colors, you know, I created the rest of the system, I got all the different shades and stuff",
+   "kind": "misread",
+   "problem": "Now lists 'the four base colours built out' as coming from the brand. Only the base colours came from the brand; the shades are Chadwick's own work, so the row credits it to someone else.",
+   "severity": "high"
+  },
+  {
+   "id": "F9",
+   "row": "D14",
+   "message": "W87",
+   "quote": "we had the button actually already the green button was actually one thing we did have",
+   "kind": "overclaim",
+   "problem": "The inherited list in Now leaves out the green button, though the row's own first quote is about it and D17 gives it a box. Someone drawing from this row would drop it.",
+   "severity": "high"
+  },
+  {
+   "id": "F10",
+   "row": "D14",
+   "message": "W97",
+   "quote": "Like it's maybe an in-between section or something.",
+   "kind": "overclaim",
+   "problem": "Where the additions (mono, blue and the accessibility reason) go was only floated, possibly as a separate section. The row states them as settled content of this section, while D1 and D17 give them no place. This is an open question.",
+   "severity": "high"
+  },
+  {
+   "id": "F11",
+   "row": "D25",
+   "message": "W78",
+   "quote": "start tokenizing our system and defining roles, and then briefly saying through that work, this is what we define",
+   "kind": "status",
+   "problem": "The message cited as ending the merge still puts 'defining roles' beside the token work, and that may be dictation for rules. The row itself says the previous lead moved the rules, so Chadwick never clearly reversed W59 and W60. Treat it as a lead's call to confirm, not as superseded by them.",
+   "severity": "high"
+  },
+  {
+   "id": "F12",
+   "row": "D33",
+   "message": "W118",
+   "quote": "all the labels that are mono now should be all caps",
+   "kind": "overclaim",
+   "problem": "Now says eyebrows stay in sentence case, but no message says so. W117 and W118 put every label that was mono in capitals, which would include an eyebrow set in mono. The exception needs a source or a question.",
+   "severity": "high"
+  },
+  {
+   "id": "F13",
+   "row": "D34",
+   "message": "W120",
+   "quote": "you default to this weird like stroke thing and I like don't design anything like this like this is not part of the system right now",
+   "kind": "misread",
+   "problem": "Now narrows the note to thin divider lines. Chadwick rejects the stroke treatment in general and offers filled rounded frames instead, so outlined boxes could pass this row and still be wrong.",
+   "severity": "high"
+  },
+  {
+   "id": "F14",
+   "row": "D39",
+   "message": "W81",
+   "quote": "let's just start with eight and just use that and then make this better and give three new versions based on that",
+   "kind": "overclaim",
+   "problem": "Now says that once one is picked only that one is refined. Here they pick A and ask for three new versions of it. The single version request in W96 was 'for the time being', so it is not a standing rule.",
+   "severity": "high"
+  },
+  {
+   "id": "F15",
+   "row": "D21",
+   "message": "W114",
+   "quote": "i feel like we should fix up this seciton so thtis is like at the end somehow? thoughts?",
+   "kind": "status",
+   "problem": "The figures' place and sizes are marked current, but W114 asks for thoughts and W115 says 'we could' and 'maybe'. W120 then asks for different layouts of this section, so the arrangement is open like D18.",
+   "severity": "high"
+  },
+  {
+   "id": "F16",
+   "row": "D22",
+   "message": "W81",
+   "quote": "It focuses too much on like using other people's assign system, which I specifically was against emphasizing too much in my last message.",
+   "kind": "later change",
+   "problem": "Now leads with the structure coming from established design systems and does not carry the limit set in W80 and repeated here. Anyone rewriting from the row could bring back the emphasis Chadwick rejected twice.",
+   "severity": "high"
+  },
+  {
+   "id": "F17",
+   "row": "missing",
+   "message": "W2",
+   "quote": "You don't go through my nails to try to get my thinking at all.",
+   "kind": "missing row",
+   "problem": "No row holds this rule: do not mine Chadwick's notes ('nails' is dictation) to support or reconstruct their thinking. The same message says some thinking began with the AI and was led and confirmed by them, and that the page should be framed with that in mind.",
+   "severity": "high"
+  },
+  {
+   "id": "F18",
+   "row": "missing",
+   "message": "W2",
+   "quote": "you should have multiple problems throughout, so it should be written in that way, too",
+   "kind": "missing row",
+   "problem": "No row holds the instruction that the case study works through several problems across the page. D2 only records that the overview section went, which could be read as the problems going too.",
+   "severity": "high"
+  },
+  {
+   "id": "F19",
+   "row": "missing",
+   "message": "W89",
+   "quote": "create and editor with sliders that allow me to modify all aspects of them",
+   "kind": "missing row",
+   "problem": "The animation editor is an explicit ask, with concepts added as needed and new animations in separate tabs. D35 and D36 cover only its look and reference, so the tool and its state are not recorded.",
+   "severity": "high"
+  },
+  {
+   "id": "F20",
+   "row": "D15",
+   "message": "W96",
+   "quote": "so that's don't really want to repeat it again",
+   "kind": "misread",
+   "problem": "The gloss says brutalism is not repeated on the page. Chadwick is saying they do not want to repeat the instruction to Claude. The limit of one mention is therefore not theirs, and W87 also ties brutalism to how the green is used.",
+   "severity": "low"
+  },
+  {
+   "id": "F21",
+   "row": "D15",
+   "message": "W87",
+   "quote": "I would essences of brutalism, but in a modern clean product forward interface style",
+   "kind": "overclaim",
+   "problem": "Now drops the other half of the idea. In both W87 and W96 the brutalist hint is paired with a modern, familiar product feel.",
+   "severity": "low"
+  },
+  {
+   "id": "F22",
+   "row": "D17",
+   "message": "W109",
+   "quote": "Or we put the text there, maybe it was better in where we're going to put the text info because maybe there's more stuff",
+   "kind": "overclaim",
+   "problem": "Now fixes the button in the wide box and the type in the small one. The message goes back and forth on swapping them, then leans to more space for the button. The swap should be noted as open.",
+   "severity": "low"
+  },
+  {
+   "id": "F23",
+   "row": "D17",
+   "message": "W96",
+   "quote": "there's gonna be supporting text for some of it right not every like color needs supporting text",
+   "kind": "overclaim",
+   "problem": "The layout direction leaves out the labelling need: some items carry supporting text or small notes, and not every colour does.",
+   "severity": "low"
+  },
+  {
+   "id": "F24",
+   "row": "D22",
+   "message": "W79",
+   "quote": "with the cards mention the kind of tokens that we created",
+   "kind": "overclaim",
+   "problem": "The row does not record that cards should briefly name the kinds of token made, or that the reader should get some idea of how the system is set up and why.",
+   "severity": "low"
+  },
+  {
+   "id": "F25",
+   "row": "D19",
+   "message": "W112",
+   "quote": "not the worst but dont love that it gives a bit fo that Ai two beats thing",
+   "kind": "status",
+   "problem": "The only message on this headline is a complaint about the old one. The new line has had no reply, as Now admits, so its status should be open. The rewritten list label in D20 is in the same position.",
+   "severity": "low"
+  },
+  {
+   "id": "F26",
+   "row": "D44",
+   "message": "W85",
+   "quote": "I see the current, but I don't see like the new proposals or whatever",
+   "kind": "misread",
+   "problem": "The gloss says the new link works, but the quote was cut before the complaint that the proposals did not show. Later comments on versions suggest it was solved, but this message does not say so.",
+   "severity": "low"
+  },
+  {
+   "id": "F27",
+   "row": "D43",
+   "message": "W73",
+   "quote": "I just told you it was wrong, so why wouldn't you just fix it?",
+   "kind": "overclaim",
+   "problem": "The message says to fix what they called wrong. It does not mention approved blocks or every place the framing appears; that reach comes from the gloss.",
+   "severity": "low"
+  },
+  {
+   "id": "F28",
+   "row": "D43",
+   "message": "W68",
+   "quote": "can you identify what I'm talking about before rebuilding?",
+   "kind": "later change",
+   "problem": "Chadwick sometimes wants a reply before any work, here and in W50. The row reads as always fix first and should carry that exception.",
+   "severity": "low"
+  },
+  {
+   "id": "F29",
+   "row": "D38",
+   "message": "W120",
+   "quote": "or like maybe we do something different",
+   "kind": "overclaim",
+   "problem": "The gloss says the presets come first. The message offers them as one option beside doing something different.",
+   "severity": "low"
+  },
+  {
+   "id": "F30",
+   "row": "D11",
+   "message": "W92",
+   "quote": "the idea is michaels not my own",
+   "kind": "overclaim",
+   "problem": "Now says the copy names nobody. The message only corrects whose idea it was and gives no instruction on naming, so that part is the lead's choice.",
+   "severity": "low"
+  },
+  {
+   "id": "F31",
+   "row": "D1",
+   "message": "W49",
+   "quote": "I thought this was almost going to be a section itself to show what we started with",
+   "kind": "misread",
+   "problem": "Listed as read with no change, yet it is the first call for a section on the starting point, a day before W87. The rows on the system I designed miss this origin too.",
+   "severity": "low"
+  },
+  {
+   "id": "F32",
+   "row": "D35",
+   "message": "W101",
+   "quote": "use our fonts, colors, etc.",
+   "kind": "overclaim",
+   "problem": "The font part was later replaced by Satoshi, but the request to use the system's own dark mode colours was not. Now mentions only a black page.",
+   "severity": "low"
+  },
+  {
+   "id": "F33",
+   "row": "missing",
+   "message": "W42",
+   "quote": "It wasn't just about the version, it was more about how, like, I laid out strategy and stuff that you should have been looking at too.",
+   "kind": "missing row",
+   "problem": "No row says that feedback on one version carries strategy that applies to later ones. W26 likewise asks that checks cover everything discussed, not only the research.",
+   "severity": "low"
+  },
+  {
+   "id": "F34",
+   "row": "missing",
+   "message": "W71",
+   "quote": "I can't monitor how many token uses we have in the UI now that I can't see when it's time to compress",
+   "kind": "missing row",
+   "problem": "No row holds the worry that a long session compresses itself and loses important context. W12 asks for no compression at that point, and D45 lists W71 as no change.",
+   "severity": "low"
+  }
+ ]
+}

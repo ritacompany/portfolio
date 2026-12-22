@@ -9,11 +9,12 @@ Topic: order
 Status: current
 Now: Hero, the system I designed, already built (working name), setting it up, how it holds my standard, the system at work, what's still open, next case study.
 First: W44 "Yes, this is good. Confirm the outline." The approved outline: hero, what to expect, the system I designed, how the system explains itself, the harness, how it holds my standard, the system at work, what's still open, next case study.
+Changed: W49 "I thought this was almost going to be a section itself to show what we started with" The first call for a section on the starting point.
 Changed: W59 "I feel like this could be communicated together" Two sections, the system explaining itself and the harness, became one, confirmed by the yes in W60.
 Changed: W64 "we can go back at the end and like add a section if we really needed it" The problems section came off the page.
 Changed: W86 "I think this should be the first section" The system I designed moved up to sit straight under the hero.
 Changed: W108 "I think what we actually need is a section between these two sections" Already built went in between the system I designed and setting it up.
-Read, no change: W15, W34, W49, W57, W74
+Read, no change: W15, W34, W57, W74
 Sweep: first section|between these|before the other|next section|order now
 Evidence: `../asks/APPROVED.md` A4; `../asks/wave4/OUTLINE.md`
 
@@ -33,17 +34,18 @@ Evidence: `../versions/what-to-expect.md`; `../asks/APPROVED.md` A4
 ### D3 · Core idea
 Topic: core-idea
 Status: current
-Now: An AI scalable design system that Chadwick designed and built for Mondai. The reason is using what a startup has, never a lack of people, and the tight timeline is not the main point. "AI product" stays out.
+Now: Chadwick designed and built Mondai's design system, then planned the AI scalable version of it that Claude helped build. It became necessary when the pace started to rely on it. The reason leans on using what a startup has; a small team can be mentioned but is never the driver, and a tight timeline is not the main point. "AI product" stays out.
 First: W12 "it's more about using the resources we have available because we're literally a startup representing a product like this is the expectation, right?"
 Changed: W13 "Yes" The revised core idea was approved and frozen.
-Changed: W22 "the AI scalable version" The authorship under it was corrected (D7).
+Changed: W22 "built the AI version of the design system, the AI scalable version" The authorship under it was corrected: the system is theirs, the AI version is what Claude built with them (D7).
+Changed: W51 "it really became necessary when the speed of productivity relied on that stuff" The why now was added.
 Sweep: core idea|AI scalable|lack of people
 Evidence: `../asks/APPROVED.md` A2
 
 ### D4 · How the thinking is told
 Topic: decided-rejected
 Status: current
-Now: Never told as decided against rejected in black and white, and never as an explanation of how Chadwick thinks.
+Now: Never told as decided against rejected in black and white, a format that misses how Chadwick thinks and works. Something with more nuance is wanted, not silence on the thinking.
 First: W1 "It's very black and white, and it's very unnuanced."
 Sweep: rejected and|nuance|black and white
 Evidence: `../asks/source/2026-12-02-later-messages.md`
@@ -51,11 +53,12 @@ Evidence: `../asks/source/2026-12-02-later-messages.md`
 ### D5 · Match the other two case studies
 Topic: other-case-studies
 Status: current
-Now: The page follows the built framework and Haven pages: same introduction shape, same headline style, same way of working.
+Now: The page follows the built framework and Haven pages in its introduction, headline style and way of working. It is still a different kind of case study, so its sections can be framed their own way.
 First: W44 "the introduction section for instance on the Haven CS"
 Changed: W47 "I believe this is how it was on my original case study" The hero's left and right columns follow the built page.
 Changed: W67 "if you look at the case studies that we've done so far, they're both like that" Headline length follows them too.
 Changed: W76 "you need to go look at the other two case studies" The writing follows them as well.
+Changed: W78 "this is a whole different kind of case study" The match has a limit: setting up is framed as setup, not as a feature story.
 Read, no change: W77
 Sweep: other (two )?case stud|haven|original case
 Evidence: `../../../.claude/skills/case-study-canvas/SKILL.md`
@@ -121,7 +124,7 @@ Evidence: `../asks/APPROVED.md` A4
 ### D11 · Whose idea Mondai was
 Topic: idea-owner
 Status: current
-Now: Not Chadwick's. The copy never says or implies it was, and names nobody. Whether to credit the idea by role was asked and never answered (OPEN.md).
+Now: Not Chadwick's. The copy never says or implies it was. It names nobody, which was the lead's choice, not an instruction. Whether to credit the idea by role was asked and never answered (OPEN.md).
 First: W87 "all that existed was an idea and the beginning of a brand"
 Changed: W91 "I joined as founding designer when Mondai was an idea and the start of a brand" Quoted back as the opener needing adjusting.
 Changed: W92 "the idea is michaels not my own this feels a bit off but its getting better." Headlines were reworded so the idea has no owner.
@@ -155,18 +158,18 @@ Evidence: `../versions/the-system-i-designed.md` rounds 7 and 8
 ### D14 · What it shows
 Topic: designed-content
 Status: current
-Now: From the brand: green, the four base colours built out, type. What I added: green tinted neutrals, the mono, a blue.
+Now: From the brand: the green button, four base colours, two typefaces. Theirs: every shade built from those colours, the green tinted neutrals, the mono, a blue. The page groups the last three under What I added. Whether those become a section of their own is open (OPEN.md).
 First: W87 "the green button was actually one thing we did have"
-Changed: W97 "I added those myself" Mono labels moved out of the brand's part and into a place for additions, with the blue and its accessibility reason.
+Changed: W97 "I added those myself" Mono labels moved out of the brand's part and into a place for additions, floated as "maybe an in-between section", with the blue and its accessibility reason.
 Sweep: mono (font|label)|teal|added a|tint
 Evidence: `../versions/the-system-i-designed-r8.json`
 
 ### D15 · Brutalism
 Topic: brutalism
 Status: current
-Now: One light mention, in the intro paragraph. The wording on the page is their own hand edit, "a soft touch of brutalism". Mondai is never called a brutalist system.
+Now: One light mention, in the intro paragraph, paired with a modern and familiar product feel. The wording on the page is their own hand edit, "a soft touch of brutalism". Mondai is never called a brutalist system.
 First: W87 "it's not a brutal system necessarily"
-Changed: W96 "working that all in to that paragraph" It moved into the intro and is not repeated.
+Changed: W96 "working that all in to that paragraph" It moved into the intro.
 Sweep: brutal
 Evidence: `../versions/the-system-i-designed.md` Approved; live canvas `project/Main.dc.html`
 
@@ -182,12 +185,12 @@ Evidence: `../versions/the-system-i-designed.md` round 7
 ### D17 · Its layout
 Topic: designed-layout
 Status: open
-Now: Direction given, nothing drawn. Colours in the middle top box, pictures top right, a smaller box under the pictures for the type, one wide box below both for the button, with room to say it isn't clickable. On the left, no boxes: the text, left aligned like the section above, plus a short line on what was given. The finer detail was left for later.
+Now: Direction given, nothing drawn. Colours in the middle top box, pictures top right, a smaller box under the pictures for the type, one wide box below both for the button, with room to say it isn't clickable. Type and button may swap places; that was left undecided. Some items get a small label, not every colour. On the left, no boxes: the text, left aligned like the section above, plus a short line on what was given. The finer detail was left for later.
 First: W96 "we could do a small like bento or something"
 Changed: W98 "the examples here make no sense to me" The swipe layouts were turned down for this.
 Changed: W104 "wait for like the layout stuff thing to get figured out" The layout was parked until the brand research.
 Changed: W106 "that was just like you running with bento boxes for some odd reason" A bento was not a firm ask.
-Changed: W107 "colors in the middle top box, imagery on the right top box" The first real direction, from the brand start page.
+Changed: W107 "colors in the middle top box, imagery on the right top box" The first real direction, from the Crevra example on the brand start page.
 Changed: W109 "there's a smaller box underneath the top right. That's where the text types will go." The boxes were settled further, the rest left for later.
 Sweep: bento|\bbox\b|top right|layout thing
 Evidence: not recorded in `../asks/APPROVED.md` A4 or `../draft/HANDOFF.md`; only in the words file
@@ -212,7 +215,7 @@ Evidence: `../versions/already-built.md`; `../versions/already-built-r2/`
 
 ### D19 · Its headline
 Topic: built-headline
-Status: current
+Status: open
 Now: "Before the tokens work began, our first features were already being built from the library I'd designed for Mondai." The count sits in the body only. Rewritten after the note; no reply on the new line yet.
 First: W112 "not the worst but dont love that it gives a bit fo that Ai two beats thing"
 Sweep: headline|two beat
@@ -220,8 +223,8 @@ Evidence: live canvas `project/built-c.dc.html`; `../versions/already-built.md`
 
 ### D20 · Its list, label and body
 Topic: built-list
-Status: current
-Now: Eleven kinds of part with the grid system among them, under "The components cover many kinds of parts". No paragraph about the first features.
+Status: open
+Now: Rewritten after the notes, no reply yet. Eleven kinds of part with the grid system among them, under "The components cover many kinds of parts". No paragraph about the first features.
 First: W110 "grid system should be part of the list nd this should be abut colors."
 Changed: W111 "dont need this section" The paragraph went.
 Changed: W113 "write something like that but brtter using humanier" The label was rewritten from their line.
@@ -230,8 +233,8 @@ Evidence: live canvas `project/built-c.dc.html`
 
 ### D21 · Its figures
 Topic: built-figures
-Status: current
-Now: At the end of the section: 94 components largest, with 18 text styles and 89 colours smaller beside it.
+Status: open
+Now: Built and on the canvas, not confirmed: the figures sit at the end, 94 components largest, 18 text styles and 89 colours smaller beside it. The note asked for thoughts, so the place and sizes are still theirs to settle.
 First: W110 "this should be abut colors" The grid's 12 became a colour count.
 Changed: W114 "i feel like we should fix up this seciton so thtis is like at the end somehow? thoughts?" Figures moved to the end.
 Changed: W115 "we could make this and colors smaller than components number" The component count leads.
@@ -244,14 +247,15 @@ Evidence: live canvas `project/built-c.dc.html`
 ### D22 · What it says
 Topic: setup-content
 Status: current
-Now: One short section on polishing the token system with Claude: the structure came from what established design systems share, every component moved onto the new tokens, and the pickers offer only tokens named for their job. Approved from round 8 C with changes. In the Master.
+Now: One short section on polishing the token system with Claude: the structure is based on what established design systems share, kept to one line because Chadwick is against emphasizing other people's systems, though the page can say they were used, cards name the kinds of token, every component moved onto the new tokens, and the pickers offer only tokens named for their job. Approved from round 8 C with changes. In the Master.
 First: W22 "You tokenized it"
 Changed: W51 "a pace that didn't allow for certain details like tokens" Tokens are what was left for later.
 Changed: W58 "I don't think we need to go in crazy detail about it" Tokens are mentioned, not taught.
 Changed: W75 "this was supposed to be about the tokens" The section starts on tokens.
 Changed: W78 "This is like a very unimportant part, I think. It's mostly over the setup for the rest of the project" Cut to one short setup section.
 Changed: W79 "We did a lot more than color for tokens" The whole token system, not colour alone.
-Changed: W81 "every really previously existing component was updated with the proper tokens" The component update was added.
+Changed: W80 "We used other sign systems to make sure that we had a proper like structure set up." True, and fine to say briefly.
+Changed: W81 "It focuses too much on like using other people's assign system, which I specifically was against emphasizing too much in my last message." Other systems stay in the background, and the component update was added.
 Changed: W82 "C is definitely the best, I would say." Approved with a new opening, no line about the values and a heavier paragraph.
 Read, no change: W99, W100, W103, W108
 Sweep: token
@@ -260,12 +264,14 @@ Evidence: `../versions/set-up-for-ai.md` Approved (18 Dec); live canvas `project
 ### D23 · Its headline
 Topic: setup-headline
 Status: current
-Now: "The first thing I had to do was polish the token system, and I used Claude to do it across the whole library."
+Now: "The first thing I had to do was polish the token system, and I used Claude to do it across the whole library." Approved when the section came right after the hero. Two sections now sit before it, so it needs a fresh read in its new place (OPEN.md).
 First: W74 "every plan I had to say what it's for, and every rule had to give its reason. It's like that beat thing"
 Changed: W75 "This isn't a headline." The big line is the first sentence of an introduction to the topic.
 Changed: W79 "That's too specific." Colour roles came out of it.
 Changed: W81 "it's like very melodic, I guess, in the way it's read" The rhythm had to go.
 Changed: W82 "the first thing I had to do, blah, blah, blah, like, and this is how I did it" The line in force.
+Changed: W86 "I think this should be the first section" The system I designed moved in front of it.
+Changed: W108 "I think what we actually need is a section between these two sections" Already built did too. No message asks for the line to change.
 Sweep: melodic|first thing|opener in setting
 Evidence: `../versions/set-up-for-ai.md` Approved (18 Dec)
 
@@ -280,9 +286,10 @@ Evidence: `../asks/APPROVED.md` A4
 ### D25 · Tokens and the AI rules in one section
 Topic: rules-with-tokens
 Status: superseded
-Now: Not in force. The merge held for a few hours on 18 Dec. Setting it up now covers tokens only, and the rules AI builds by move to how it holds my standard.
+Now: Not in force. The merge held for a few hours on 18 Dec. Setting it up was then narrowed to tokens and approved that way. Placing the rules in how it holds my standard was the previous lead's call, never put to Chadwick as a question.
 First: W59 "I feel like this could be communicated together, right??"
-Changed: W78 "it's just too much, I think, for what we're saying here" Cut back to the token setup; the previous lead then placed the rules in the next section.
+Changed: W78 "it's just too much, I think, for what we're saying here" Cut back to the token setup. The same message mentions "defining roles".
+Changed: W79 "we need to make sure that our token system was set up properly" The message is the token system.
 Sweep: \brules\b
 Evidence: `../versions/set-up-for-ai.md` round 5
 
@@ -365,7 +372,7 @@ Evidence: `../restart/AUDIENCE.md`
 ### D33 · Capitals
 Topic: caps
 Status: current
-Now: All caps for labels: the names of parts and the labels under big figures. Eyebrows, headlines and body stay in sentence case.
+Now: All caps for labels: the names of parts and the labels under big figures. Headlines and body stay in sentence case. Eyebrows are in sentence case by the skill; no message settles whether they count as labels.
 First: W117 "all caps for labels where mono is"
 Changed: W118 "all the labels that are mono now should be all caps" Said again for the animation tool, with mono kept for some things later.
 Changed: W120 "we're supposed to be using more caps" Carried to the case study page itself.
@@ -375,7 +382,7 @@ Evidence: `../../../.claude/hooks/case-study-canvas-guard.mjs`
 ### D34 · No hairline strokes
 Topic: strokes
 Status: current
-Now: No thin divider lines. The guard refuses them on versions. Setting it up in the Master still has them.
+Now: No stroke treatment, neither thin dividers nor outlined boxes. The guard refuses solid 1px strokes on versions only. Setting it up in the Master still has them.
 First: W120 "you default to this weird like stroke thing"
 Sweep: stroke|hairline|divider
 Evidence: `../../../.claude/hooks/case-study-canvas-guard.mjs`; live canvas `project/Main.dc.html`
@@ -383,7 +390,7 @@ Evidence: `../../../.claude/hooks/case-study-canvas-guard.mjs`; live canvas `pro
 ### D35 · Type and colour of the animated visuals
 Topic: case-study-look
 Status: current
-Now: Satoshi, all caps labels, a black page. Mono may come back for a few things at the end.
+Now: Satoshi, all caps labels, the system's dark mode colours, a black page. Mono may come back for a few things at the end.
 First: W101 "can we please exchange the colors with dark mode lke our system, use our fonts, colors, etc."
 Changed: W116 "use satoshi not mondai text styles please" Mondai's own typefaces came out.
 Changed: W117 "all caps for labels where mono is" Mono labels became Satoshi capitals.
@@ -406,14 +413,14 @@ Evidence: branches `claude/cs3-marques-organization` and `claude/cs3-marques-mot
 ### D37 · Image and layout research
 Topic: visual-research
 Status: current
-Now: The library of design system case studies is the reference collection. The swipe layouts were rejected. From the brand start page Chadwick picked two: Alif Naufal (Layerice) and Crevra. Marques is the animation reference (D36).
+Now: The library of design system case studies is the reference collection. The swipe layouts were rejected. From the brand start page Chadwick picked one: Crevra branding, by Alif Naufal (Layerice). Marques is the animation reference (D36).
 First: W87 "we need to create a library of all the imagery"
 Changed: W89 "is our reference" Marques was added.
 Changed: W93 "build a visual language that accompanies our case study" And bounded to visuals.
 Changed: W96 "find specific examples of like a display of a brand system's like very beginning" Two searches went out, brand start and swipe.
 Changed: W98 "These are really random examples." The swipe one was rejected: they expected design system or branding case studies.
 Changed: W106 "I thought we were supposed to have a session go out and do research on that stuff" The brand start page had not reached them.
-Changed: W107 "Alif Naufal (Layerice), Crevra branding (picked as a reference)" Their picks from it.
+Changed: W107 "Alif Naufal (Layerice), Crevra branding (picked as a reference)" Their pick from it: one example, the Crevra branding bento by Alif Naufal.
 Read, no change: W88, W94, W127
 Sweep: research|reference|example
 Evidence: draft PRs 121, 122, 123 and 126; `../draft/HANDOFF.md`
@@ -421,9 +428,9 @@ Evidence: draft PRs 121, 122, 123 and 126; `../draft/HANDOFF.md`
 ### D38 · Layouts to draw from
 Topic: editorial-layout
 Status: current
-Now: Their own preset layouts, including the rounded white quarter frames. The asymmetric layout from the swipe report, images under the header, is to be added to the presets in Figma later. Not done.
+Now: Their own preset layouts are a source, the rounded white quarter frames among them, and something different is welcome too. The asymmetric layout from the swipe report, images under the header, is to be added to the presets in Figma later. Not done.
 First: W98 "this would be a good addition to that"
-Changed: W120 "maybe we use some of those like rounded like white quarter frames or like maybe we do something different" The presets come first when exploring.
+Changed: W120 "maybe we use some of those like rounded like white quarter frames or like maybe we do something different" The presets are named as one way to explore.
 Sweep: preset|layouts
 Evidence: `../draft/HANDOFF.md`
 
@@ -432,11 +439,11 @@ Evidence: `../draft/HANDOFF.md`
 ### D39 · Versions
 Topic: versions-differ
 Status: current
-Now: Three versions that say different things when the copy is open. Once one is picked, only that one is refined. When the words are settled, the versions explore layout.
+Now: Three versions that say different things when the copy is open. Once one is picked, refine only that one unless new versions of it are asked for. When the words are settled, the versions explore layout.
 First: W44 "to the left of it, like we always do, is where we create our three variations"
 Changed: W80 "you didn't write these differently at all, or try to, like, talk about different topics" Versions must differ in what they say.
 Changed: W81 "give three new versions based on that" Start from the picked one, then vary.
-Changed: W96 "you don't need to create keep creating multiples for each output let's just refine a right now" One version only, once picked.
+Changed: W96 "you don't need to create keep creating multiples for each output let's just refine a right now" One version only, "for the time being".
 Changed: W120 "we also need to try different ways of like exploring this based on our other layouts" Layout versions of one settled text, which the guard's shared words rule blocks.
 Read, no change: W56, W76, W77
 Sweep: versions|variation|multiples
@@ -478,11 +485,12 @@ Evidence: `../../../.claude/portfolio-rules.md`
 ### D43 · Fix it without asking
 Topic: just-fix
 Status: current
-Now: When Chadwick says a line is wrong, it gets fixed everywhere the same line or framing appears, approved blocks included. Work doesn't stop to ask for a go it already has.
+Now: When Chadwick says a line is wrong, it gets fixed. The previous lead's rule extends that to the same line or framing in approved blocks. The exception: when Chadwick asks for the problem to be named first, name it before rebuilding. Work doesn't stop to ask for a go it already has.
 First: W19 "why didn't you continue working on them?"
 Changed: W33 "if something's not working right, fix it" Said for the outline.
 Changed: W43 "I don't know why you keep asking me to stop." Said again.
-Changed: W73 "so why wouldn't you just fix it?" Reaches approved blocks.
+Changed: W68 "can you identify what I'm talking about before rebuilding?" The exception.
+Changed: W73 "so why wouldn't you just fix it?" Said about the hero's paragraph two, an approved block.
 Sweep: just fix|asking me
 Read, no change: W84, W119
 Evidence: `../asks/APPROVED.md` A4
@@ -493,7 +501,7 @@ Status: current
 Now: https://claude.ai/artifact/Nyi4rbxNHDv2oHaW3j9fY5. The older link opened blank for them and is retired.
 First: W83 "When I open this, I can't see anything"
 Changed: W84 "don't point blame, just fix it" A fresh canvas was made.
-Changed: W85 "Okay, when I click that, now I see the design system case study." The new link works.
+Changed: W85 "I see the current, but I don't see like the new proposals or whatever" The new link opens. The missing versions were a separate problem; six comments on the versions on 19 Dec show they can be seen now.
 Sweep: when I open|can't see anything
 Evidence: `../draft/HANDOFF.md`
 
@@ -503,10 +511,45 @@ Status: current
 Now: One lead at a time, handed over with the full transcript and a proven read back. This session is the pickup.
 First: W10 "a lot of times handoffs that you create are bullshit"
 Changed: W44 "I need a new session to now take over" A new lead started the page.
+Changed: W71 "I can't monitor how many token uses we have in the UI now that I can't see when it's time to compress" A long chat losing context is a standing worry.
 Changed: W99 "Everything else here needs to be closed up and like passed on with full information" That lead closed.
 Changed: W102 "cant you just start the new session tho" The next one was started for them.
 Changed: W104 "we cant lose our process" Full transcripts and checks were asked for.
 Changed: W127 "if we decided something in message 3 but it changed in message 46 it would know that change" This pickup.
-Read, no change: W45, W70, W71, W100
+Read, no change: W45, W70, W100
 Sweep: hand ?off|new session|transcript
 Evidence: `../handoff-2026-12-19/`
+
+### D46 · Notes are not evidence of thinking
+Topic: notes-mining
+Status: current
+Now: Never go through Chadwick's notes to reconstruct their thinking. The transcripts and project history are fair sources for what was done and decided. Some reasoning came from the AI, led and confirmed by them; the page never says that outright.
+First: W2 "You don't go through my nails to try to get my thinking at all."
+Changed: W78 "look at all the work that we did, right, at that point, and like taking out the transcripts" Project history is a source for what was done.
+Sweep: my notes to|my thinking
+Evidence: `../asks/source/2026-12-02-message.md`
+
+### D47 · Several problems through the page
+Topic: many-problems
+Status: current
+Now: The page works through more than one problem as it goes. Dropping the overview section (D2) did not drop this.
+First: W2 "you should have multiple problems throughout, so it should be written in that way, too"
+Sweep: multiple problems|problems throughout
+Evidence: `../asks/wave4/OUTLINE.md`
+
+### D48 · The animation editor
+Topic: animation-editor
+Status: open
+Now: Asked for as an editor with sliders for every aspect of the animations, each new concept in its own tab. A base is built on a draft PR and nothing from it is on the page.
+First: W89 "create and editor with sliders that allow me to modify all aspects of them"
+Changed: W118 "I am thinking about bringing in a mono text for certain things still, but we can do that at the end" Styling notes on it, the last being the black page (D35).
+Sweep: slider|editor
+Evidence: draft PR 124; not in `../draft/HANDOFF.md`
+
+### D49 · Feedback carries strategy
+Topic: feedback-carries
+Status: current
+Now: Notes on one version hold strategy for the versions and sections after it, so earlier feedback is read again before each new one.
+First: W42 "I laid out strategy and stuff that you should have been looking at too"
+Sweep: laid out strategy|full context of what I said
+Evidence: `../../../.claude/skills/case-study-canvas/SKILL.md` step 2

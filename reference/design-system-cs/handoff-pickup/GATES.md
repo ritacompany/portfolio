@@ -2,44 +2,44 @@
 
 OWNS: reference/design-system-cs/handoff-pickup/**
 
-Scope: prove the current state of CS3 and the chain behind every decision, from Chadwick's own words, git and the live canvas, before anything on the canvas, in the copy or in the rules changes. All checks run from the repo root.
+Scope: prove the current state of CS3 and the chain behind every decision, from Chadwick's own words, git and the live canvas, before anything on the canvas, in the copy or in the rules changes. All checks run from this folder.
 
-- [ ] G1: every Chadwick message in the sources is in the message index, none skipped, numbered in time order
-  CHECK: node reference/design-system-cs/handoff-pickup/index.mjs check
+- [x] G1: every Chadwick message in the sources is in the message index, none skipped, numbered in time order
+  CHECK: node index.mjs check
   EXPECT: INDEX_PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=095a02fad1d3f3cd72cb5ee296095719ed8e8993c669011884c5466945ed25db; output-bytes=48
 
-- [ ] G2: every ledger row has a message id, its quotes are verbatim in Chadwick's words, and no row is called current while a later message on its topic is missing from it
-  CHECK: node reference/design-system-cs/handoff-pickup/check-ledger.mjs
+- [x] G2: every ledger row has a message id, its quotes are verbatim in Chadwick's words, and no row is called current while a later message on its topic is missing from it
+  CHECK: node check-ledger.mjs
   EXPECT: LEDGER_PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=9717decbc65490c2f75538e40fa09e7737f865426a152cec7af6b9191594df3d; output-bytes=32
 
-- [ ] G3: the ledger check itself catches planted mistakes (missing id, altered quote, hidden later message, dropped index entry, wrong quiz answer)
-  CHECK: node reference/design-system-cs/handoff-pickup/plant-tests.mjs
+- [x] G3: the ledger check itself catches planted mistakes (missing id, altered quote, hidden later message, dropped index entry, wrong quiz answer)
+  CHECK: node plant-tests.mjs
   EXPECT: PLANTS_PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=9d7eaca47b1d1ec7a073218afa8908dde1475c406bcbf638b7f76e8d791eacdd; output-bytes=38
 
-- [ ] G4: the supersession sweep names its search terms for every row, and a separate agent given only the index and the ledger found nothing left unanswered
-  CHECK: node reference/design-system-cs/handoff-pickup/check-sweep.mjs
+- [x] G4: the supersession sweep names its search terms for every row, and a separate agent given only the index and the ledger found nothing left unanswered
+  CHECK: node check-sweep.mjs
   EXPECT: SWEEP_PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=d4c855dc47cb843dcfd4be26c1ecf4ffd0466a7a55551d0beba42c8a8efd6147; output-bytes=41
 
-- [ ] G5: STATE.md, PROCESS-NOW.md and OPEN.md cite a ledger row or an existing file on every line, and STATE.md matches the live canvas copy that was read
-  CHECK: node reference/design-system-cs/handoff-pickup/check-state.mjs
+- [x] G5: STATE.md, PROCESS-NOW.md and OPEN.md cite a ledger row or an existing file on every line, and STATE.md matches the live canvas copy that was read
+  CHECK: node check-state.mjs
   EXPECT: STATE_PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=8f566babf960d552f9c825c775be678f795dadbb7c0b9ef1743f0ab683ae4356; output-bytes=28
 
-- [ ] G6: the blind quiz, written by an agent that never saw the ledger, is answered from the ledger and state files alone at 15 out of 15
-  CHECK: node reference/design-system-cs/handoff-pickup/score-quiz.mjs
+- [x] G6: the blind quiz, written by an agent that never saw the ledger, is answered from the ledger and state files alone at 15 out of 15
+  CHECK: node score-quiz.mjs
   EXPECT: QUIZ_PASS 15/15
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=7862ac84234e3761cd23ea678f760183a023fb8b2aae22250363c2a4535f17f5; output-bytes=16
 
-- [ ] G7: the gates that already existed were run and their results are recorded, failures included
-  CHECK: node reference/design-system-cs/handoff-pickup/check-existing.mjs
+- [x] G7: the gates that already existed were run and their results are recorded, failures included
+  CHECK: node check-existing.mjs
   EXPECT: EXISTING_RECORDED
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=e09e254cc80e07a43b2686578b911529eb09109042479b5585c78b88697dc9ee; output-bytes=203
 
-- [ ] G8: nothing outside this folder changed on the branch, apart from the words log the prompt hook writes
-  CHECK: node reference/design-system-cs/handoff-pickup/check-untouched.mjs
+- [x] G8: nothing outside this folder changed on the branch, apart from the words log the prompt hook writes
+  CHECK: node check-untouched.mjs
   EXPECT: UNTOUCHED_PASS
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=b75d34373a722e49e8568a6b3bcfb6dea856c58e096d48f2afa7461163324eeb; output-bytes=50

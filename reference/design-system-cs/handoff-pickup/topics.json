@@ -43,5 +43,9 @@
  "handoff": {"search": "hand ?off|last session we need|start the new session|take over|archive this session|new session that ensures", "about": "handing over"},
  "core-idea": {"search": "AI product|AI scalable|core idea", "about": "the core idea"},
  "decided-rejected": {"search": "decided and rejected|black and white", "about": "how the thinking is told"},
- "other-case-studies": {"search": "other two case studies|both like that|original case study|Haven CS|how we did the other", "about": "matching the other case studies"}
+ "other-case-studies": {"search": "other two case studies|both like that|original case study|Haven CS|how we did the other", "about": "matching the other case studies"},
+ "notes-mining": {"search": "go through my nails", "about": "mining notes"},
+ "many-problems": {"search": "multiple problems throughout", "about": "several problems"},
+ "animation-editor": {"search": "editor with sliders|bringing in a mono text", "about": "animation editor"},
+ "feedback-carries": {"search": "laid out strategy", "about": "feedback carries"}
 }

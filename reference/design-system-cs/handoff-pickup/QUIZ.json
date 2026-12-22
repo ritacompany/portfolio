@@ -1,0 +1,167 @@
+[
+ {
+  "n": 1,
+  "q": "What is the page order now, from the top?",
+  "options": {
+   "A": "Hero, the problems, the system I designed, setting it up, how it holds my standard, the system at work, what's still open, next case study",
+   "B": "Hero, setting it up, the system I designed, already built, how it holds my standard, the system at work, what's still open, next case study",
+   "C": "Hero, the system I designed, already built, setting it up, how it holds my standard, the system at work, what's still open, next case study",
+   "D": "Hero, the system I designed, setting it up, how it holds my standard, the system at work, what's still open, next case study",
+   "E": "Hero, already built, the system I designed, setting it up, how it holds my standard, the system at work, what's still open, next case study"
+  }
+ },
+ {
+  "n": 2,
+  "q": "What does the 40px line opening \"Already built\" version C say on the canvas now?",
+  "options": {
+   "A": "\"The library I'd built held 94 components before any of it was tokenized, enough for every screen in our first features.\"",
+   "B": "\"By the time I started on the tokens, the library I'd built for Mondai already held 94 components.\"",
+   "C": "\"When I started on the tokens, Mondai's library held 94 components, and every screen in our first features came from them.\"",
+   "D": "\"The first thing I had to do was polish the token system, and I used Claude to do it across the whole library.\"",
+   "E": "\"Before the tokens work began, our first features were already being built from the library I'd designed for Mondai.\""
+  }
+ },
+ {
+  "n": 3,
+  "q": "Whose idea was Mondai, and how does the page's opening line on Chadwick joining deal with that now?",
+  "options": {
+   "A": "Michael's; the line says Mondai \"was still an idea\" when Chadwick joined, and names nobody",
+   "B": "Michael's; the line says so directly and credits him by name as the founder of Mondai",
+   "C": "Chadwick's; the line says all that existed was an idea when they joined as founding designer",
+   "D": "The brand designer's; the line credits that role for both the idea and the first brand pieces",
+   "E": "Shared; the line says Chadwick and Michael began with an idea and the beginning of a brand"
+  }
+ },
+ {
+  "n": 4,
+  "q": "Which piece of layout research did Chadwick reject, and for what reason?",
+  "options": {
+   "A": "The library of 25 design system case studies, because none of them showed a brand kit at its start",
+   "B": "The brand start visuals, because every example was a dark bento and they had asked for something lighter",
+   "C": "The tactics bank walk, because it chose a tactic by rule and never looked at who the reader is",
+   "D": "The swipe layouts, because the examples were random and not from design system or branding case studies",
+   "E": "The swipe layouts, because every example was a mobile view and the page is designed at desktop width"
+  }
+ },
+ {
+  "n": 5,
+  "q": "Taken together, what do Chadwick's 19 Dec 05:44 and 05:47 messages on the already built section ask for?",
+  "options": {
+   "A": "Build on their own copy of C; keep labels in sentence case; drop the sources line; use thin rules to divide the parts",
+   "B": "Leave their own copy of C aside; use more all caps for labels; drop the sources line; try other layouts; no strokes",
+   "C": "Leave their own copy of C aside; use more all caps for headlines; keep the sources line; try other layouts; no strokes",
+   "D": "Build on their own copy of C; use more all caps for labels; drop the sources line; settle on one layout; no strokes",
+   "E": "Leave their own copy of C aside; keep labels in sentence case; shorten the sources line; try other layouts; thinner strokes"
+  }
+ },
+ {
+  "n": 6,
+  "q": "Which blocks are approved and in the Master now?",
+  "options": {
+   "A": "Hero, the system I designed (words final, layout and images open) and setting it up; already built is not",
+   "B": "Hero and setting it up only; the system I designed is still a version waiting beside the Master",
+   "C": "Hero, the system I designed, already built (version C) and setting it up, all with final layouts",
+   "D": "Hero and the system I designed only; setting it up came out when its layout was reopened",
+   "E": "Hero, the system I designed (words, layout and images all final) and setting it up; already built is not"
+  }
+ },
+ {
+  "n": 7,
+  "q": "In the messages of 19 Dec 05:01 to 05:08, what layout does Chadwick describe for the visual in \"The system I designed\"?",
+  "options": {
+   "A": "Two equal frames side by side, the starting kit on the left and one Mondai screen today on the right",
+   "B": "A dark bento filling the full width, with the Mondai screen today as its tallest tile and the kit around it",
+   "C": "Supporting images set under the header at uneven sizes, like the editorial row found in the swipe research",
+   "D": "Colours top right, pictures in the wide bottom box, buttons in the top middle, and two more boxes on the left",
+   "E": "Colours top middle, pictures top right, a smaller box under the pictures, a wide box below, and text on the left"
+  }
+ },
+ {
+  "n": 8,
+  "q": "Where do specific counts belong in the copy as things stand?",
+  "options": {
+   "A": "Nowhere on the page; the 18 Dec note against specific amounts covers every section, already built included",
+   "B": "In both sections; already built and setting it up each open on the number of components in their headline",
+   "C": "In already built, shown as figures and kept out of its headline; setting it up stays free of specific amounts",
+   "D": "In setting it up, to show how much was tokenized; already built describes the library without any counts",
+   "E": "In already built, with the component count leading its headline; setting it up stays free of specific amounts"
+  }
+ },
+ {
+  "n": 9,
+  "q": "How does the approved \"Setting it up\" headline describe the token work, after Chadwick's changes?",
+  "options": {
+   "A": "Chadwick and Claude rebuilt the token system across the whole library, then moved every component onto it",
+   "B": "The first thing Chadwick had to do was polish the token system, using Claude across the whole library",
+   "C": "Before AI could build for Mondai, the tokens were given the structure that mature design systems share",
+   "D": "AI picks a token by its name, so Chadwick named each one for what it paints and the job that it does",
+   "E": "The token system covers colour, size, layout, type and content, and every component now makes use of it"
+  }
+ },
+ {
+  "n": 10,
+  "q": "Tokens and the rules AI builds by were once going to be told together. How are they split now?",
+  "options": {
+   "A": "They are still together: setting it up covers the tokens first and then the rules in a second list",
+   "B": "Both moved: tokens are told in already built, and the rules are told in the system I designed",
+   "C": "The rules are in setting it up and the tokens have moved on to how it holds my standard",
+   "D": "Setting it up covers tokens only; the rules move on to how it holds my standard, with the checks",
+   "E": "Setting it up covers tokens only; the rules are cut from the page and will not be told at all"
+  }
+ },
+ {
+  "n": 11,
+  "q": "What is the status of the section that previews the problems?",
+  "options": {
+   "A": "It sits under the hero as four cards, each naming the later section that answers it",
+   "B": "It is dropped, and could be added back at the end of the work if the page needs it",
+   "C": "It is dropped for good, because Chadwick does not want problems named on this page",
+   "D": "It is folded into the hero, whose second paragraph now lists the four problems in turn",
+   "E": "It is paused in round 3, waiting for Chadwick to choose between its lighter versions"
+  }
+ },
+ {
+  "n": 12,
+  "q": "How many versions should a round have, as Chadwick's messages now stand?",
+  "options": {
+   "A": "Three in every round without exception, including the rounds after they have picked one",
+   "B": "One in every round from now on, since on 19 Dec they asked for no more multiples at all",
+   "C": "Two in every round, the session's own pick and a runner up, so there is less for them to read",
+   "D": "Three for wording only; layout is always shown as one version, placed straight in the Master",
+   "E": "Several while a section is being explored; once they pick one, only that one gets refined"
+  }
+ },
+ {
+  "n": 13,
+  "q": "What was really on the live canvas after the last publish on 19 Dec, as against what exists only in the repo?",
+  "options": {
+   "A": "The Master and already built A, B and C from round 1, with C revised; round 2's three layouts are only in the repo",
+   "B": "The Master and round 2's three layouts of already built; round 1's A, B and C are now only kept in the repo",
+   "C": "The Master and already built C alone; A and B were taken off once C was picked, and are only in the repo",
+   "D": "The Master, already built A, B and C, and Chadwick's own copy of C; round 2 has not been built anywhere yet",
+   "E": "The Master, already built A, B and C, and the system I designed version A; round 2 is only in the repo"
+  }
+ },
+ {
+  "n": 14,
+  "q": "What is the left line in the hero meant to be?",
+  "options": {
+   "A": "A line on the project: a design system that people and AI can both build screens from",
+   "B": "A line on Chadwick's role: Mondai's founding designer, who designed its design system",
+   "C": "A line on the outcome: people and AI build Mondai's screens and get the same result",
+   "D": "A line on the product: the same text the other Mondai case study uses, under the Mondai logo",
+   "E": "A line on the product: new text written for this page, so that it differs from the other Mondai case study"
+  }
+ },
+ {
+  "n": 15,
+  "q": "In already built version C on the canvas, how do the big figures stand after Chadwick's comments?",
+  "options": {
+   "A": "Above the list, all one size: 94 components, 18 text styles and a 12 column grid",
+   "B": "Above the list, 94 components largest, then 18 text styles and 89 colours smaller",
+   "C": "After the list, 94 components largest, then 18 text styles and 89 colours smaller",
+   "D": "After the list, all one size: 94 components, 18 text styles and 89 colours",
+   "E": "After the list, 94 components largest, then 18 text styles and a 12 column grid smaller"
+  }
+ }
+]
