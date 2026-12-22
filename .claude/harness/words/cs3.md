@@ -552,3 +552,9 @@ The harness section has its points but no copy yet, and nothing on the canvas ha
 
 [skills: case-study-canvas, humanizer]"
 
+## 2026-12-22T19:52Z session 29b6ff23-dc6
+so i have to start over? what the hell really are you serious
+
+## 2026-12-22T19:53Z session 29b6ff23-dc6
+so i have to start over? are you serious
+
