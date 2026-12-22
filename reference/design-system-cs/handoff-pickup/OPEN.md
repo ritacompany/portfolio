@@ -1,7 +1,6 @@
 # Open, 22 Dec 2026
 
 ## Waiting on Chadwick
-- May a layout round keep the same words? The canvas guard refuses it, so round 2 of already built can't be shown. The last lead stopped here. [D39, `../versions/already-built.md`]
 - Already built: the new headline, list label and figures have had no reply. [D19, D20, D21]
 - The system I designed: finer layout detail, chiefly whether type and button swap boxes. It can be answered on a drawn version. [D17]
 - The system I designed: two images to make. [D17]
@@ -12,7 +11,12 @@
 - Whether eyebrows go in capitals with the other labels. [D33]
 - Whether the problems section returns, asked once the page is full. [D2]
 
-## Ours to do, held until Chadwick answers this pickup
+## Parked for the end by Chadwick, 22 Dec
+- Layout for every block, done from the other Figma account. Round 2 of already built stays in the repo and the canvas guard stays as it is. [D17, D24, D39, `../asks/source/2026-12-22-messages.md`]
+
+## Ours to do
+- Name which concepts need a visual while the copy is written, section by section. [`VISUALS.md`, `../asks/source/2026-12-22-messages.md`]
+- Walk the tactics again for the whole page, then already built. [D41, `TACTICS-NOW.md`]
 - Take the sources line out of the Master, and look at the strokes in setting it up. [D31, D34]
 - Read the join from already built into setting it up: its headline was written to follow the hero. [D23]
 - Record the 19 Dec layout direction and the Crevra pick in the approvals and the handoff. [D17, D37, `../asks/APPROVED.md`]

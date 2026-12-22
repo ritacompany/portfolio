@@ -10,7 +10,7 @@ Read from the live canvas (last published 19 Dec 05:47 UTC, unchanged since) and
 - The system I designed: words approved, in the Master, round 8 version A with one hand edit. "When I joined Mondai as their founding designer, it was still an idea and the beginning of a brand." [D12, D13, D15, `live-canvas/Main.dc.html`]
 - The system I designed, layout: directed, not drawn. Its two images are placeholders. [D17]
 - Already built: in work, not approved. Round 1 A, B and C are on the canvas and version C is the one being worked. "Before the tokens work began, our first features were already being built from the library I'd designed for Mondai." [D18, D19, `live-canvas/built-c.dc.html`]
-- Already built, round 2: three layouts of C (quarter frames, dark panels, type only) are built in the repo and are not on the canvas. [D18, D39, `../versions/already-built-r2/`]
+- Already built, round 2: three layouts of C (quarter frames, dark panels, type only) are built in the repo and are not on the canvas. Parked with the rest of the layout work until the end. [D18, D39, `../asks/source/2026-12-22-messages.md`, `../versions/already-built-r2/`]
 - Setting it up: approved, in the Master, round 8 version C with changes. "The first thing I had to do was polish the token system, and I used Claude to do it across the whole library." [D22, D23, `live-canvas/Main.dc.html`]
 - Setting it up, layout: Chadwick will adjust it. [D24]
 - How it holds my standard: not started. The rules AI builds by and the first tests are parked for it. [D1, D25, `../versions/set-up-for-ai.md`]

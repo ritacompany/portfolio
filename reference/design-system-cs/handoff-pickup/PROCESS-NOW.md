@@ -10,7 +10,7 @@
 - Write the points the block must make into its versions file before drafting. **Me**. [`../../../.claude/skills/case-study-canvas/SKILL.md`]
 - Three versions that say different things while the copy is open. **Guard**: more than 70% shared words is refused. [D39, `../../../.claude/hooks/case-study-canvas-guard.mjs`]
 - Once one is picked, refine only that one unless new versions are asked for. **Me**. [D39]
-- When the words are settled, versions explore layout with the same words. **The guard refuses this today**; changing it needs Chadwick's yes. [D39, `OPEN.md`]
+- Layout waits for the end, on Chadwick's other Figma account. While the copy is written, say which ideas need a visual and what it must show. **Me**. [D39, `VISUALS.md`, `../asks/source/2026-12-22-messages.md`]
 - On approval the version moves into the Master and the versions come off. **Me**. [D40]
 - Save each round in the versions file, commit and push. **Guard** for unpushed work. [`../../../.claude/hooks/cs2-unpushed-guard.mjs`]
 

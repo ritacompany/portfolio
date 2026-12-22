@@ -43,3 +43,8 @@ Scope: prove the current state of CS3 and the chain behind every decision, from 
   CHECK: node check-untouched.mjs
   EXPECT: UNTOUCHED_PASS
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=f9fe954489af/16 entries; EXPECT=matched; output-sha256=b75d34373a722e49e8568a6b3bcfb6dea856c58e096d48f2afa7461163324eeb; output-bytes=50
+
+- [x] G9: the visual plan gives every section of the page a verdict, and the tactics check covers every part that has a pick on record
+  CHECK: node check-plan.mjs
+  EXPECT: PLAN_PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5399eedac7e6/16 entries; EXPECT=matched; output-sha256=c7114cf11d8e21e1778e8e3688de2fa8d8f62e9273b52246968db4dbd4855cc9; output-bytes=38
