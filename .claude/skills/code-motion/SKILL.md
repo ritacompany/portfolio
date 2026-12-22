@@ -9,6 +9,8 @@ Rules: .claude/motion-rules.md. Patterns and principles: .claude/motion-patterns
 wins over both.
 
 1. Pick live or clip (motion-rules.md, "Two kinds of motion"). Live is the default on a page.
+   A produced video (teaser, social cut, captioned or narrated walkthrough, launch film) is built in HyperFrames:
+   follow motion-rules.md, "Which tool makes it", then come back here for steps 4 to 7.
 2. Reference: write docs/motion/<piece>/style_guide.md, naming live or clip and the patterns it uses from
    motion-patterns.md, then state_list.md. Real Figma exports only.
 3. Build.
