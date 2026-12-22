@@ -47,12 +47,14 @@ Scope: prove the current state of CS3 and the chain behind every decision, from 
 - [x] G9: the visual plan gives every section of the page a verdict, and the tactics check covers every part that has a pick on record
   CHECK: node check-plan.mjs
   EXPECT: PLAN_PASS
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5399eedac7e6/16 entries; EXPECT=matched; output-sha256=c7114cf11d8e21e1778e8e3688de2fa8d8f62e9273b52246968db4dbd4855cc9; output-bytes=38
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5399eedac7e6/16 entries; EXPECT=matched; output-sha256=038c5578039adb5879c336a4df2f17152d419b2033ce8c09ba8c84c7da94b15a; output-bytes=38
 
-- [ ] G10: the narrative sets out the problems, what was done about each, where each lives and why each section leads to the next, with every quote verbatim where it is cited and every finding of an independent reading answered
+- [x] G10: the narrative sets out the problems, what was done about each, where each lives and why each section leads to the next, with every quote verbatim where it is cited and every finding of an independent reading answered
   CHECK: node check-narrative.mjs
   EXPECT: NARRATIVE_PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5399eedac7e6/16 entries; EXPECT=matched; output-sha256=911a7f8f33f7d7326b6f2bc187170010cb3e54e653f478afe2504ffbdbfbd6fa; output-bytes=75
 
-- [ ] G11: Chadwick's 22 Dec messages and card answers are in the index and the ledger, and every section with pictures has one leading picture, with each animated one naming a concept that is really in the animator
+- [x] G11: Chadwick's 22 Dec messages and card answers are in the index and the ledger, and every section with pictures has one leading picture, with each animated one naming a concept that is really in the animator
   CHECK: node check-ledger.mjs && node index.mjs check && node check-plan.mjs
   EXPECT: PLAN_PASS
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reference/design-system-cs/handoff-pickup; path=5399eedac7e6/16 entries; EXPECT=matched; output-sha256=6d6e463928486a29b205c1089a5c8416434a48b71c7af29e5c9cbfba1b1ef386; output-bytes=118
