@@ -2,11 +2,13 @@
 // Cost and process guards (3 Nov, his ask: rules that only live in WORKING_LOOP did not hold).
 // The 3 Nov session ran nine reader-check agents in one turn and grew to 375k tokens on Opus, with every
 // rule against it written down. Each guard below blocks instead of asking.
-//   pre:    PreToolUse. Agent: Sonnet or Haiku only, and at most three per turn (six once aggregate.py has
+//   pre:    PreToolUse. Agent: Sonnet or Haiku, or the main model on work marked Kind: building, critique or judgment; at most three per turn (six once aggregate.py has
 //           run in the turn, so one re-check round fits), unless his latest message asks for more or for Opus. Write/Edit on a process doc: fix-the-process must be loaded first.
 //   stop:   Stop. A process doc edited this session: a fix record in fixes/ written this session (by Write/Edit, or
 //           changed in git since the session began) must pass the skill's checker, from ~/.claude or the repo.
-//   prompt: UserPromptSubmit. Shows him (not me) a one time notice when the session runs on Opus.
+//   prompt: UserPromptSubmit. Shows him (not me) a one time notice when the session runs on Opus, and tells
+//           the model the agent rules once per session, before any Agent call can be refused (19 Dec).
+//   read:   PostToolUse on Read. The first read of a process doc says fix-the-process comes before editing it.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -40,8 +42,44 @@ const skillLoaded = name => uses(since).some(x => x.name === 'Skill' && ((x.inpu
 if (mode === 'pre') {
   const tool = p.tool_name, inp = p.tool_input || {};
   if (tool === 'Agent' || tool === 'Task') {
-    const sonnet = /\b(sonnet|haiku)\b/i.test(inp.model || '');
-    if (!sonnet && !/\bopus\b/i.test(ask)) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: 'Sub-agents run on Sonnet (model: "sonnet"); forks and Opus agents need him to ask for Opus. Pass model: "sonnet".' } });
+    // Models (20 Dec, aligned with his personal CLAUDE.md: "Haiku or Sonnet for mechanical work, the main model
+    // for building, critique and judgment"; 21 Dec, his ask: "make it label its work honestly").
+    //   Sonnet or Haiku: always pass.
+    //   His latest message asks for Opus: passes, as before.
+    //   Any other named model: needs a line "Kind: building", "Kind: critique" or "Kind: judgment" in the brief, and
+    //   the label is checked against the brief itself with the word lists in agent-kinds.json: the prompt must ask
+    //   for judgment work and for no mechanical work. Mechanical words only: refused as mislabelled. Both: refused,
+    //   split the mechanical part into a Sonnet agent. Neither: refused, the brief names no such work.
+    //   No model (a fork runs on the main model): refused.
+    // Every call that would run on the main model is logged to .claude/logs/agent-models.jsonl, kept in git.
+    const model = String(inp.model || '').trim();
+    const small = /\b(sonnet|haiku)\b/i.test(model);
+    if (!small) {
+      const brief = [inp.description, inp.prompt].filter(Boolean).join('\n');
+      const kindLine = (brief.match(/(^|\n)\s*(Kind:[^\n]*)/i) || [])[2] || '';
+      const kind = (kindLine.match(/^Kind:\s*(building|critique|judgment|mechanical)\b/i) || [])[1] || '';
+      const body = brief.replace(/(^|\n)\s*Kind:[^\n]*/gi, '\n');
+      let lists = { judgment: [], mechanical: [] };
+      try { lists = JSON.parse(fs.readFileSync(path.join(path.dirname(new URL(import.meta.url).pathname), 'agent-kinds.json'), 'utf8')); } catch {}
+      // Judgment words count in the prompt only; the short description can add mechanical words (to catch a mislabel)
+      // but never judgment words, so a word there cannot carry a brief (21 Dec live test).
+      const strip = t => String(t || '').replace(/(^|\n)\s*Kind:[^\n]*/gi, '\n');
+      const hits = (list, text) => [...new Set((list || []).flatMap(src => { const m = text.match(new RegExp('(?<![\\w-])(' + src + ')', 'gi')); return m ? m.map(x => x.toLowerCase()) : []; }))];
+      const j = hits(lists.judgment, strip(inp.prompt)), m = hits(lists.mechanical, body);
+      let reason = '';
+      if (/\bopus\b/i.test(ask)) reason = '';
+      else if (!model) reason = 'Name a model: "sonnet" or "haiku" for mechanical work, the main model only with a Kind line for building, critique or judgment.';
+      else if (!/^(building|critique|judgment)$/i.test(kind)) reason = 'The main model is for building, critique or judgment: add a line "Kind: building|critique|judgment", or pass model: "sonnet".';
+      else if (j.length && m.length) reason = `Mixed brief: it asks for ${j.join(', ')} and for mechanical work (${m.join(', ')}). Split the mechanical part into a Sonnet agent.`;
+      else if (m.length) reason = `Labelled Kind: ${kind}, but the brief asks for mechanical work (${m.join(', ')}). Run it on Sonnet or Haiku.`;
+      else if (!j.length) reason = `Labelled Kind: ${kind}, but the brief names no building, critique or judgment work. Say what it should build, review or decide, or run it on Sonnet.`;
+      try {
+        const logDir = path.join(root, '.claude/logs');
+        fs.mkdirSync(logDir, { recursive: true });
+        fs.appendFileSync(path.join(logDir, 'agent-models.jsonl'), JSON.stringify({ at: new Date().toISOString(), session: p.session_id || '', model: model || '(none)', description: inp.description || '', kind: kindLine, judgment: j, mechanical: m, his_opus_ask: /\bopus\b/i.test(ask), outcome: reason ? 'refuse' : 'pass', reason }) + '\n');
+      } catch {}
+      if (reason) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
+    }
     const before = uses(start).filter(x => (x.name === 'Agent' || x.name === 'Task') && x.id !== p.tool_use_id).length;
     const combined = uses(start).some(x => x.name === 'Bash' && /(^|[;&|(]\s*)python3?\s+(-\S+\s+)*\S*aggregate\.py\b/m.test((x.input && x.input.command) || ''));
     const cap = combined ? 6 : 3;
@@ -73,12 +111,32 @@ if (mode === 'stop') {
   process.exit(0);
 }
 
-if (mode === 'prompt') {
-  const last = [...rows].reverse().find(e => e.type === 'assistant' && !e.isSidechain && e.message && e.message.model);
-  if (!last || !/opus/i.test(last.message.model)) process.exit(0);
-  const flag = path.join(os.tmpdir(), `cs2-opus-notice-${p.session_id || 'x'}`);
+if (mode === 'read') {
+  // Tell before the block: the first read of a process doc says what an edit to it needs, so the edit
+  // goes through the first time. Once per file per session (and again after compaction).
+  const f = rel((p.tool_input || {}).file_path);
+  if (!PROCESS_DOCS.test(f) || skillLoaded('fix-the-process')) process.exit(0);
+  const flag = path.join(os.tmpdir(), `cs2-procdoc-${String(p.session_id || 'x').slice(0, 40)}-${since}-${f.replace(/[^\w.-]/g, '_')}`);
   if (fs.existsSync(flag)) process.exit(0);
-  fs.writeFileSync(flag, '');
-  out({ systemMessage: 'This session runs on Opus, which uses your limit several times faster than Sonnet. Switch to Sonnet in the model picker unless you are drafting a new section.' });
+  try { fs.writeFileSync(flag, ''); } catch {}
+  out({ hookSpecificOutput: { hookEventName: 'PostToolUse', additionalContext: `${f} is a process doc. Before editing it, load the fix-the-process skill; the turn then needs a fix record in fixes/ that passes its checker.` } });
+}
+
+if (mode === 'prompt') {
+  const res = {};
+  // Tell before the block: the agent rules reach the model once per session (and again after compaction),
+  // before it writes a brief, so an Agent call is not refused and re-sent for a missing model.
+  const ruleFlag = path.join(os.tmpdir(), `cs2-agent-rules-${String(p.session_id || 'x').slice(0, 40)}-${since}`);
+  if (!fs.existsSync(ruleFlag)) {
+    try { fs.writeFileSync(ruleFlag, ''); } catch {}
+    res.hookSpecificOutput = { hookEventName: 'UserPromptSubmit', additionalContext: 'Agent calls in this repo name a model: "sonnet" or "haiku" for mechanical work. The main model needs a line "Kind: building", "Kind: critique" or "Kind: judgment", and the hook checks it against the brief (.claude/hooks/agent-kinds.json): a brief that asks for mechanical work such as extracting, measuring, screenshots or quote checks is refused, and a mixed brief must be split. At most three agents per turn until aggregate.py has combined a round.' };
+  }
+  const last = [...rows].reverse().find(e => e.type === 'assistant' && !e.isSidechain && e.message && e.message.model);
+  const flag = path.join(os.tmpdir(), `cs2-opus-notice-${p.session_id || 'x'}`);
+  if (last && /opus/i.test(last.message.model) && !fs.existsSync(flag)) {
+    fs.writeFileSync(flag, '');
+    res.systemMessage = 'This session runs on Opus, which uses your limit several times faster than Sonnet. Switch to Sonnet in the model picker unless you are drafting a new section.';
+  }
+  if (Object.keys(res).length) out(res);
 }
 process.exit(0);
