@@ -10,11 +10,11 @@ if(process.argv[2]==='data'){
   if(no==='58.5'){if((listed.get(no)||[]).length!==2)bad.push('58.5');continue}
   const id=Object.keys(key).find(k=>key[k].test(t));named++;if(!id||!(listed.get(no)||[]).some(d=>d.id===id))bad.push('board '+t)}
  for(const id of ['replicate','editorial','videotext','uxerflow','rove'])if(!D.find(d=>d.id===id))bad.push('missing '+id);
- for(const d of D){if(!['confirmed','likely','not found'].includes(d.status)||!d.what)bad.push(d.id);if(d.status!=='not found'&&!(d.url&&d.maker&&d.evidence))bad.push(d.id+' lacks link, maker or evidence');if(d.clips&&!(d.trigger&&d.timing&&d.from&&d.suits))bad.push(d.id+' lacks a motion note')}
+ for(const d of D){if(!['confirmed','likely','not found'].includes(d.status)||!d.what)bad.push(d.id);if(d.status!=='not found'&&!(d.url&&d.maker&&d.evidence))bad.push(d.id+' lacks link, maker or evidence');if(d.trigger&&!(d.before&&d.after&&d.timing&&d.from&&d.suits))bad.push(d.id+' lacks a motion note')}
  console.log(bad.length?bad.join('\n'):`data ok: ${D.length} references, ${titles.length} boards, ${named} named`);
 }else{
  const P=process.env.PAGE_DIR;
- for(const c of D.flatMap(d=>d.clips||[])){const f=join(P,'clips',c+'.mp4');if(!existsSync(f)||statSync(f).size>3e6){bad.push('clip '+c);continue}
+ for(const c of D.flatMap(d=>d.clips||[])){const f=join(P,'clips',c+'.mp4');if(!existsSync(f)||statSync(f).size>6e6){bad.push('clip '+c);continue}
   const o=execFileSync('sh',['-c',`ffmpeg -v error -i "${f}" -vf fps=4,scale=320:-2 -f framemd5 - | grep -v '^#' | awk '{print $NF}' | sort -u | wc -l`]).toString().trim();if(+o<5)bad.push(`clip ${c} has ${o} different frames`)}
  const {chromium}=createRequire(import.meta.url)('/opt/node22/lib/node_modules/playwright');const b=await chromium.launch({channel:undefined});
  for(const w of [390,1440]){const p=await b.newPage({viewport:{width:w,height:900}});await p.goto(process.env.PAGE_URL||pathToFileURL(join(P,'index.html')).href);

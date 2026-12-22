@@ -48,7 +48,7 @@ dt{font-size:13px;color:var(--dim)}dd{color:var(--text);overflow-wrap:anywhere}
  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
  <main class="centre"><div class="in">
   <h1>Rebus motion sources</h1>
-  <p class="lede">Your boards and web picks trace back to 20 references. <span id="counts"></span> Every clip is a recording of the original site, made on 22 December 2026.</p>
+  <p class="lede">Your boards and web picks trace back to 20 references. <span id="counts"></span> Every clip is the original site, recorded on 22 December 2026 from the section before to the section after.</p>
   <p class="lede">Confirmed means I compared the live site with the still you picked. Likely means the name and other clues match, but I have not seen your image.</p>
   <button class="ghost play" type="button" id="play" aria-pressed="false">Pause all clips</button>
   <div id="out"></div>
@@ -66,7 +66,7 @@ const G=[["pick","The two I would use","Together they suit board 58.5, which alr
 const cap=s=>s[0].toUpperCase()+s.slice(1);
 const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const link=(u,x)=>{const a=el("a","",x);a.href=u;a.target="_blank";a.rel="noopener";return a};
-const n=s=>D.filter(d=>d.status===s).length, mv=D.filter(d=>d.clips).length;
+const n=s=>D.filter(d=>d.status===s).length, mv=D.filter(d=>d.trigger).length;
 document.getElementById("counts").textContent=`${n("confirmed")} are confirmed, ${n("likely")} are likely and ${n("not found")} are not found. ${mv} of them move.`;
 const out=document.getElementById("out"),nav=document.getElementById("nav");
 const fig=(node,c,cls)=>{const f=el("figure",cls);f.append(node);if(c)f.append(el("figcaption","",c));return f};
@@ -84,14 +84,16 @@ for(const [g,title,sub] of G){
   if(d.clips||d.image){
    const m=el("div","media");
    (d.clips||[]).forEach((c,i)=>{const v=el("video");v.muted=true;v.loop=true;v.autoplay=true;v.playsInline=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.preload="auto";v.poster=`clips/${c}.jpg`;v.src=`clips/${c}.mp4`;v.setAttribute("aria-label",`${d.name}: ${d.what}`);m.append(fig(v,d.clipNames&&d.clipNames[i]))});
-   if(d.image){const i=el("img");i.src=`refs/${d.image}.jpg`;i.alt=d.name;m.append(fig(i,"The flyer on the event listing"))}
+   if(d.image){const i=el("img");i.src=`refs/${d.image}.jpg`;i.alt=d.name;m.append(fig(i,d.group==="still"?"The flyer on the event listing":"The still you picked"))}
    if(d.still){const i=el("img");i.src=`refs/${d.still}.jpg`;i.alt="The still you picked from "+d.name;m.append(fig(i,"The still you picked","saved-still"))}
    head.className='hd';e.append(head,m);
   }else e.append(head);
   if(d.why)t.append(el("p","why",d.why));
   const dl=el("dl");const add=(k,v)=>{if(!v)return;const b=el("div");b.append(el("dt","",k));const dd=el("dd");dd.append(...[].concat(v));b.append(dd);dl.append(b)};
-  add(d.clips?"What moves":"Motion",d.group==="missing"?null:d.what);
+  add(d.trigger?"What moves":"Motion",d.group==="missing"?null:d.what);
   if(d.group==="missing")t.append(el("p","",d.what));
+  add("Section before",d.before);
+  add("Section after",d.after);
   add("What sets it off",d.trigger);
   add("Timing",d.timing&&d.timing+" "+d.from.replace(/\.?$/,"."));
   add("Would suit",d.suits);
