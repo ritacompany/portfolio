@@ -28,7 +28,7 @@ Changed: W24 "we'll use these as like temporary placeholder problems" The four p
 Changed: W61 "there's like way too much context here" The four cards were too heavy.
 Changed: W62 "this feels like an introduction to all the problems we're going to be talking about" The section confused more than it set up.
 Changed: W64 "previews the problems we can do that at the like we can go back at the end" Dropped, with the door left open for the end.
-Read, no change: W23, W63, W72, W130, W134
+Read, no change: W23, W63, W72, W130, W134, W143
 Sweep: problem|overview|preview
 Evidence: `../versions/what-to-expect.md`; `../asks/APPROVED.md` A4
 
@@ -233,7 +233,7 @@ Now: Rewritten after the notes, no reply yet. Eleven kinds of part with the grid
 First: W110 "grid system should be part of the list nd this should be abut colors."
 Changed: W111 "dont need this section" The paragraph went.
 Changed: W113 "write something like that but brtter using humanier" The label was rewritten from their line.
-Read, no change: W140
+Read, no change: W140, W143
 Sweep: categor|the list|dont need
 Evidence: live canvas `project/built-c.dc.html`
 
@@ -563,6 +563,7 @@ Changed: W118 "I am thinking about bringing in a mono text for certain things st
 Changed: W133 "there was animation inspiration work i did" It counts as concept work for this page's visuals; the details come at the end.
 Changed: W140 "it mayhave ended on a weird place tho with me not finalizing the modifie style" Chadwick is not sure the style was finished. The last message on it settled the ground as page black and nothing after that signs off the style.
 Changed: W142 "whatever we have been setting up" The animator's look is the style the page's pictures start from; the ring that ignored it was rejected.
+Changed: W143 "it is supposed to be integrated together" A picture holds its own words; no list beside it says the same thing.
 Sweep: slider|editor
 Evidence: draft PR 124; not in `../draft/HANDOFF.md`
 
@@ -601,5 +602,6 @@ First: W62 "this has nothing to do with like building a harness and stuff and wh
 Changed: W63 "this has nothing to do with like building a harness and stuff and why that would be needed" The same message, sent again.
 Changed: W134 "i have told you multiple times in that previous conversaiton about the harness" Confirmed.
 Changed: W140 "I like A the best" Version A leads. The copy says how it was built and why, away from "me", and its changing each sprint gets its own part.
+Changed: W143 "we dont need the text on the bottom AND the disply" The ten parts are written inside the picture and the list under it is gone.
 Sweep: harness (it was|and stuff)|about the harness
 Evidence: `../versions/the-harness.md`; `../asks/wave4/OUTLINE.md`

@@ -14,3 +14,8 @@ Fresh eyes: same style as the tool's presets, no wrong states and no overlaps.
 - P1: the waiting cards were too faint. Fixed: raised from 25 to 35 percent.
 - P1: top labels flush to the frame. Not a defect: the still was cropped to the picture, and the page has 64px above it.
 - P2: lines stopping short of a card were mid draw. Badge size and step text are the tool's own; the caption names the badge's moment.
+
+## Round 3, the words inside the cards
+Chadwick: the list under the picture and the picture said the same thing twice. The words moved into the cards; the list, the
+caption bar and the pulse went. Own look at four moments and the full page: labels that wrapped and single leftover words
+fixed, and a dot that showed before its turn hidden.

@@ -10,7 +10,7 @@
       "y": 0
     },
     "harness-a.dc.html": {
-      "h": 1982,
+      "h": 1700,
       "title": "The harness · A",
       "w": 1440,
       "x": -1520,
@@ -34,7 +34,7 @@
     "s-master": {
       "fill": "gray",
       "size": 40,
-      "text": "The harness, round 3, is to the left. B and C are off the canvas.",
+      "text": "The harness, round 4, is to the left. B and C are off the canvas.",
       "w": 520,
       "x": 1520,
       "y": 0
@@ -42,7 +42,7 @@
     "harness-title": {
       "kind": "title1",
       "maxW": 1440,
-      "text": "The harness, round 3",
+      "text": "The harness, round 4",
       "w": 240,
       "x": -1520,
       "y": 3723
@@ -50,7 +50,7 @@
     "harness-A": {
       "fill": "gray",
       "size": 40,
-      "text": "A, picture redone\nThe picture is redone in the animator style: a new feature goes into AI, the ten parts build up around it and it comes out in Mondai green. The words have not changed.",
+      "text": "A, words and picture as one\nEach card now holds its own part, words included. The list underneath and the caption bar are gone. It builds once and stays, so nobody loses their place while reading.",
       "w": 640,
       "x": -1520,
       "y": 3983

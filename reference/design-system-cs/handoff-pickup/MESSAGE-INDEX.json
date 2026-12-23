@@ -1,5 +1,5 @@
 {
- "count": 142,
+ "count": 143,
  "skipped": [
   {
    "at": "2026-12-14T22:31",
@@ -1827,6 +1827,17 @@
    "text": "im so sorry where did this look come from? this is not the animation style or whatever we have been setting up what the heck?",
    "outside": "CS3 pickup session",
    "id": "W142",
+   "topics": []
+  },
+  {
+   "at": "2026-12-23T01:20",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 12"
+   ],
+   "text": "but we dont need the text on the bottom AND the disply. thats too busy the point is that it is supposed to be integrated together that is the problem ???",
+   "outside": "CS3 pickup session",
+   "id": "W143",
    "topics": []
   }
  ]

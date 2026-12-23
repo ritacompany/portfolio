@@ -173,3 +173,8 @@ When a sprint ends we go back over the ten parts and look at where the work slow
 Chadwick asked where the ring's look came from, since it was not the animation style that had been set up. It had been drawn from scratch from a talk slide. It is replaced by a picture drawn with the concept animator's own code: a new feature goes into AI, the ten parts are added around it, the feature goes through again and comes out in Mondai green. The words of the section have not changed.
 
 Picture captions: AI starts on a new feature / All ten parts are in place / The feature goes through again / This time it looks like the rest of Mondai / Questions of taste come to me / Every sprint, some of the parts change
+
+
+## Round 4: words and picture as one
+
+Chadwick: "we dont need the text on the bottom AND the disply", it is "supposed to be integrated together". Each card now holds its own part with its number, name, title and line. The list under the picture and the caption bar are gone. The words themselves have not changed. The picture builds once and stays, so nothing is taken away while it is being read.

@@ -1,6 +1,8 @@
 # Design system CS: handoff
 
-**22 Dec, latest:** Chadwick rejected the ring as not the animation style that had been set up. Round 3 is on the canvas with the picture redrawn by the concept animator's own code (`../versions/harness-r3/`); the words are unchanged. Every picture on this page starts from that tool. Next: notes on round 3, then how it holds my standard.
+**Latest:** round 4 of the harness is on the canvas. The ten parts are written inside the picture's cards (`../versions/harness-r4/`), and the list under it is gone: words and picture are one thing, on every picture for this page. Next: notes on round 4, then how it holds my standard.
+
+**22 Dec, later still:** Chadwick rejected the ring as not the animation style that had been set up. Round 3 is on the canvas with the picture redrawn by the concept animator's own code (`../versions/harness-r3/`); the words are unchanged. Every picture on this page starts from that tool. Next: notes on round 3, then how it holds my standard.
 
 **22 Dec, later:** Chadwick picked harness A and gave notes. Round 2 is on the canvas: A alone, rewritten, with the ten parts as a moving ring (`../../../docs/motion/harness/`) and its own part on how the harness changes. B and C are off. Next: notes on round 2, then how it holds my standard.
 
