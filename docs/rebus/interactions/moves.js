@@ -82,6 +82,8 @@ const MOVES = {
   '51E': c => wake(c, true),
   // His second note, 23 Dec: green first, black once you have left, and it stays black.
   '51G': c => wake(c, false, true),
+  // F and G in one, his yes on 23 Dec. The cutouts go first, so the pink bars are gone before the bands are copied.
+  '51H'(c) { MOVES['51F'](c); wake(c, false, true); },
 
   // 21st: Marquee. The looping track, with the pictures on it and the words held still.
   '51A'(c) {

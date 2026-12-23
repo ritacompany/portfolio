@@ -4,8 +4,8 @@
   "name": "Bands",
   "cls": "b51",
   "W": 1270,
-  "pick": "F",
-  "why": "It is the first version that is about you. The cats, the boots and the zebra scoop say more in a second than the pink bars could. Your colour idea in D would sit well on top of it, since one moves the pictures and the other only changes the bands.",
+  "pick": "H",
+  "why": "The cutouts give people something to look at before they touch anything, and the bands answer when they do. White text also reads better beside the cutouts than the black on red did.",
   "alts": [
    {
     "k": "A",
@@ -90,6 +90,18 @@
     "src": null,
     "url": null,
     "took": "Your note on D. The green is #077938, already on your site. The bright green from your boards is too light for white text to read. Reloading or pressing Start again brings the green back."
+   },
+   {
+    "k": "H",
+    "name": "Cutouts on green",
+    "does": "F and G together. Your magazine cutouts slide across green bands with white text. Each band you leave sweeps to black and stays black, while the cutouts keep moving.",
+    "start": "The cutouts run by themselves. Move the cursor up and down the bands, or keep it still and scroll, to turn them black.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The cutouts run by themselves. Each band turns black as it passes the middle of the screen.",
+    "still": "The cutouts rest beside the words and a band turns black at once. The live site would need a pause button for the cutouts.",
+    "src": null,
+    "url": null,
+    "took": "Your two notes, on A and on D. The cutouts use the same 21st marquee track as A and F."
    }
   ]
  },

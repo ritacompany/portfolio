@@ -96,7 +96,7 @@ dd a{text-underline-offset:3px}
       </div>
       <dl id="facts"></dl>
       <div class="pickbox"><span class="label" id="pickt"></span><p id="why"></p></div>
-      <p class="hint" style="margin-top:20px">The left and right arrow keys step through every alternative. Outside of 51 F the pictures are still blank placeholders. The boards only exist at desktop width, so the phone layouts are mine.</p>
+      <p class="hint" style="margin-top:20px">The left and right arrow keys step through every alternative. Outside of 51 F and H the pictures are still blank placeholders. The boards only exist at desktop width, so the phone layouts are mine.</p>
     </div>
   </aside>
   <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
@@ -138,7 +138,7 @@ function mount() {
   const root = fit.appendChild(draw(b.cls, W, phone)); if (phone) settle(b.cls, root, W);
   const scroller = frame ? host : page ? null : stage, ac = new AbortController(), loops = []; let k = 1, raf = 0, t0 = 0, last = 0;
   // Scroll driven ones need something above and below to scroll through when the board is shorter than the screen.
-  const scrolls = ['51B', '51D', '51E', '51G', '58.5B'].includes(id) && (frame || page), gaps = scrolls ? ['above', 'below'].map(w => Object.assign(document.createElement('div'), { className: 'gap', textContent: `The section ${w}` })) : [];
+  const scrolls = ['51B', '51D', '51E', '51G', '51H', '58.5B'].includes(id) && (frame || page), gaps = scrolls ? ['above', 'below'].map(w => Object.assign(document.createElement('div'), { className: 'gap', textContent: `The section ${w}` })) : [];
   if (scrolls) { fit.before(gaps[0]); fit.after(gaps[1]); }
   const size = () => { k = fit.clientWidth / W; root.style.transform = `scale(${k})`; fit.style.height = root.offsetHeight * k + 'px'; }; size();
   const ro = new ResizeObserver(size); ro.observe(root); ro.observe(fit);

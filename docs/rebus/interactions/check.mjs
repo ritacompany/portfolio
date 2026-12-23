@@ -1,11 +1,11 @@
 // node check.mjs <data|rest|use|smooth|keep|shots> . PAGE is the built page (default: built into the temp folder), KIT the harness starter.
 import {readFileSync,mkdirSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {createServer} from 'node:http';import {createRequire} from 'node:module';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';import {tmpdir} from 'node:os';
-const here=dirname(fileURLToPath(import.meta.url)),mode=process.argv[2],only=process.argv[3],D=JSON.parse(readFileSync(join(here,'alternatives.json'),'utf8')),ids=D.flatMap(b=>b.alts.map(a=>b.id+a.k)).filter(i=>!only||i===only||i.startsWith(only)&&!/^[A-G]$/.test(only)&&i.slice(0,-1)===only);
+const here=dirname(fileURLToPath(import.meta.url)),mode=process.argv[2],only=process.argv[3],D=JSON.parse(readFileSync(join(here,'alternatives.json'),'utf8')),ids=D.flatMap(b=>b.alts.map(a=>b.id+a.k)).filter(i=>!only||i===only||i.startsWith(only)&&!/^[A-H]$/.test(only)&&i.slice(0,-1)===only);
 const bad=[],fail=m=>bad.push(m),done=(n,m)=>{if(bad.length){console.log(bad.join('\n'));process.exit(1)}console.log(`${n} ok: ${m}`)};
 if(mode==='data'){
   const urls=new Set();
   if(D.length!==5)fail('not 5 boards');
-  for(const b of D){if(b.alts.length!==(b.id==='51'?7:3))fail(b.id+' has the wrong count');if(!b.alts.some(a=>a.k===b.pick)||!b.why)fail(b.id+' has no pick');if(!b.alts.some(a=>a.click.startsWith('Nothing')))fail(b.id+' has no alternative without a click');
+  for(const b of D){if(b.alts.length!==(b.id==='51'?8:3))fail(b.id+' has the wrong count');if(!b.alts.some(a=>a.k===b.pick)||!b.why)fail(b.id+' has no pick');if(!b.alts.some(a=>a.click.startsWith('Nothing')))fail(b.id+' has no alternative without a click');
     for(const a of b.alts){for(const f of ['name','does','start','click','phone','still','src','url','took'])if(!a[f]&&!(a.url===null&&/^(src|url)$/.test(f)))fail(b.id+a.k+' lacks '+f);if(a.url===null)continue;if(!/^https:\/\/21st\.dev\/@/.test(a.url))fail(b.id+a.k+' link');if(urls.has(a.url)&&b.id+a.k!=='51F')fail('reused '+a.url);urls.add(a.url)}}
   const t=JSON.stringify(D);if(/[\u2013\u2014]|--/.test(t))fail('dash in copy');
   done('data',`${ids.length} alternatives, ${urls.size} different 21st components`);process.exit()
@@ -33,8 +33,8 @@ async function scrollBy(p,dy,touch){if(!touch){await p.mouse.move(p.frame?540:40
 // Uses an alternative the way a person would. Returns while it is still moving.
 async function act(p,id,touch,k=1){
   if(/A$|51F/.test(id)){await p.waitForTimeout(700);return}
-  if(id==='51B'||id==='58.5B'||(/51[DEG]/.test(id)&&(touch||p.frame))){await scrollBy(p,id==='51B'?300:420,touch);await p.waitForTimeout(id==='51B'?60:350);return}
-  if(/51[DEG]/.test(id)){await p.mouse.move(300,250);await p.waitForTimeout(80);await p.mouse.move(420,700,{steps:20});await p.waitForTimeout(330);return}
+  if(id==='51B'||id==='58.5B'||(/51[DEGH]/.test(id)&&(touch||p.frame))){await scrollBy(p,id==='51B'?300:420,touch);await p.waitForTimeout(id==='51B'?60:350);return}
+  if(/51[DEGH]/.test(id)){await p.mouse.move(300,250);await p.waitForTimeout(80);await p.mouse.move(420,700,{steps:20});await p.waitForTimeout(330);return}
   if(id==='52bB'||id==='58B'||id==='59B'){const w=p.viewportSize().width,x1=touch?w*.8:w*.55;if(p.frame){await p.mouse.move(400,400);await p.mouse.down();await p.mouse.move(640,520,{steps:14});p.held=true}else if(!touch){await p.mouse.move(120,300);await p.mouse.move(x1,520,{steps:14})}else{await p.touch('touchStart',[[60,400]]);for(let i=1;i<=10;i++){await p.touch('touchMove',[[60+(x1-60)*i/10,400+i]]);await p.waitForTimeout(16)}}await p.waitForTimeout(200);return}
   const [x,y]=await mid(p,target[id],1);
   if(id==='58C'||id==='51C'){const dx=(x>p.viewportSize().width/2?-1:1)*(touch?120:260),dy=id==='58C'?70:0;if(!touch){await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y+dy,{steps:10})}else{await p.touch('touchStart',[[x,y]]);for(let i=1;i<=10;i++){await p.touch('touchMove',[[x+dx*i/10,y+dy*i/10]]);await p.waitForTimeout(16)}}await p.waitForTimeout(120);p.held=true;return}
@@ -48,9 +48,9 @@ if(mode==='rest'){
     const ref=await br.newPage({viewport:{width:1440,height:900}}),f=w=>'data:font/woff2;base64,'+readFileSync(join(here,`fonts/satoshi-${w}.woff2`)).toString('base64');
     await ref.setContent(readFileSync(join(here,'../canvas/project',files[b.id]+'.dc.html'),'utf8').replace(/<script[\s\S]*?<\/script>/g,'').replace(/url\("\/_blob\/a7[^"]*"\)/,`url(${f(500)})`).replace(/url\("\/_blob\/17[^"]*"\)/,`url(${f(700)})`));await ref.evaluate(()=>document.fonts.ready);await ref.waitForTimeout(200);
     const R=await read('x-dc>div')(ref);
-    for(const a of b.alts){const id=b.id+a.k;if(!ids.includes(id))continue;const p=await open(id,'d',false,{calm:/[AF]/.test(a.k),hide:true,wait:500}),P=await read('.bd')(p);
+    for(const a of b.alts){const id=b.id+a.k;if(!ids.includes(id))continue;const p=await open(id,'d',false,{calm:/[AFH]/.test(a.k),hide:true,wait:500}),P=await read('.bd')(p);
       // Every word and picture on the canvas board has a match in the live one. Off screen spares do not count.
-      for(const r of R){const vis=q=>[Math.max(0,q[1]),Math.min(1440,q[1]+q[3])];const [l,z]=vis(r);if(z-l<1||id==='51F'&&r[0]==='tile')continue;const hit=P.some(q=>{const [l2,z2]=vis(q);return q[0]===r[0]&&Math.abs(l-l2)<2&&Math.abs(z-z2)<2&&Math.abs(q[2]-r[2])<2&&Math.abs(q[4]-r[4])<2});n++;if(!hit)fail(`${id}: ${r[0]} at ${r.slice(1).map(Math.round)} has moved`)}
+      for(const r of R){const vis=q=>[Math.max(0,q[1]),Math.min(1440,q[1]+q[3])];const [l,z]=vis(r);if(z-l<1||/51[FH]/.test(id)&&r[0]==='tile')continue;const hit=P.some(q=>{const [l2,z2]=vis(q);return q[0]===r[0]&&Math.abs(l-l2)<2&&Math.abs(z-z2)<2&&Math.abs(q[2]-r[2])<2&&Math.abs(q[4]-r[4])<2});n++;if(!hit)fail(`${id}: ${r[0]} at ${r.slice(1).map(Math.round)} has moved`)}
       await p.context().close()}
     await ref.close()}
   await br.close();done('rest',n+' words and pictures in place')}
@@ -83,13 +83,13 @@ if(mode==='smooth'){
 
 if(mode==='keep'){
   const p=await open('51A','d',false);await p.click('#fav');await p.fill('#note','Test note one');await p.click('h2');const seen=[];
-  for(let i=0;i<19;i++){seen.push(await p.textContent('#where'));await p.keyboard.press('ArrowRight');await p.waitForTimeout(60)}
-  if(new Set(seen).size!==19)fail('arrow keys reach '+new Set(seen).size);
+  for(let i=0;i<20;i++){seen.push(await p.textContent('#where'));await p.keyboard.press('ArrowRight');await p.waitForTimeout(60)}
+  if(new Set(seen).size!==20)fail('arrow keys reach '+new Set(seen).size);
   await p.keyboard.press('ArrowLeft');await p.waitForTimeout(80);const at=await p.textContent('#where');await p.reload();await p.waitForSelector('.bd');if(await p.textContent('#where')!==at)fail('view not kept');
   await p.keyboard.press('ArrowRight');if(await p.inputValue('#note')!=='Test note one')fail('note not kept');if(await p.getAttribute('#fav','aria-pressed')!=='true')fail('favourite not kept');
   await p.click('#sendBtn');const t=await p.textContent('#sendDialog pre');if(!/Board 51 Bands: favourite A/.test(t)||!/Test note one/.test(t))fail('send text wrong: '+t);await p.click('[data-close]');
   await p.click('[data-size=phone]');await p.waitForTimeout(200);if(!await p.$('.screen .bd.mob'))fail('phone preview missing');
-  await br.close();done('keep','19 by arrow keys, favourite, note, view and send text')}
+  await br.close();done('keep','20 by arrow keys, favourite, note, view and send text')}
 
 if(mode==='shots'){
   const out=process.env.OUT||join(tmpdir(),'rebus-shots');mkdirSync(out,{recursive:true});

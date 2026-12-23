@@ -49,3 +49,6 @@ Scope: one private page where Chadwick can feel three alternative behaviours on 
 
 - [x] G12: 51 G (his second note, 23 Dec, relayed from the chat that started this one): green bands with white text turn black with white text once left, stay black, D untouched
   EVIDENCE: sweep read on 23 Dec: green at the start and while on a band, black after leaving by cursor and by scrolling under a still cursor, still black on the way back. use, rest, smooth and keep rerun
+
+- [x] G13: 51 H joins F and G (his yes, 23 Dec): cutouts slide over green bands, a band turns black once left, F and G still work alone
+  EVIDENCE: band colours read through a sweep and a scroll under a still cursor, cutout positions read moving in the same run, screenshots at 1440 and 390 looked at. use, rest, smooth and keep rerun
