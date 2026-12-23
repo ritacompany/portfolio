@@ -106,14 +106,15 @@ const T = {
       await p.evaluate(() => { const c = RC.B().cut[0]; RC.edit((b) => RM.uncut(b, c.u, c.s)); }); await clean('tag back'); ok(await p.evaluate(() => RM.cellsOf(RC.B()).length) === n, id + ': row did not come back'); await p.evaluate(() => RC.edit((b) => RM.addPiece(b, 'NEW'))); await clean('new tag'); ok(await p.evaluate(() => RM.cellsOf(RC.B()).length) === n + 1, id + ': new tag has no row');
     } return p;
   },
-  async G22(f) { // hold the lines, or one piece, to the top or bottom of the frame with a margin that can be changed (23 Dec)
-    const p = await open(f), m = () => p.evaluate(() => { const b = RC.B(); return { t: RM.topMargin(b), b: RM.botMargin(b), H: b.H, p: RM.pitch(b), pics: RM.pictures(b).map((x) => x.it.h) }; }), pick = async (v) => { await p.click(`[data-c=down] [data-v=${v}]`); await p.settle(); return m(); };
-    for (const id of ['Hybrid', 'Stamps', 'NamesDark', 'Bands', 'Rows', 'Card', 'Things']) {
-      await p.evaluate((id) => RC.open(id), id); await p.settle(); await p.type_('height', 3400); const n = (a, v, w) => near(a, v, 1, id + ' ' + w);
-      let a = await pick('top'); n(a.H, 3400, 'frame kept its height'); await p.type_('top', 90); a = await m(); n(a.t, 90, 'top margin 90'); n(a.H, 3400, 'frame at top'); const p0 = a.p;
-      a = await pick('bottom'); n(a.H, 3400, 'frame at bottom'); await p.type_('bottom', 70); a = await m(); n(a.b, 70, 'bottom margin 70'); await p.type_('bottom', 15); a = await m(); n(a.b, 15, 'bottom margin 15'); n(a.H, 3400, 'frame at bottom'); n(a.p, p0, 'line spacing');
-      await p.type_('height', 3600); a = await m(); n(a.b, 15, 'bottom margin after a taller frame'); a = await pick('mid'); n(a.t, a.b, 'middle');
-      await pick('both'); await p.type_('top', 60); await p.type_('bottom', 30); a = await m(); n(a.t, 60, 'both, top'); n(a.b, 30, 'both, bottom'); n(a.H, 3600, 'both, frame'); await p.type_('height', 900); await p.type_('height', 3600); const z = await m(); n(z.t, 60, 'top held'); n(z.b, 30, 'bottom held'); ok(z.pics.every((h, k) => Math.abs(h - a.pics[k]) < 2), id + ': pictures did not come back to size');
+  async G22(f) { // the main text alone goes to the top, middle or bottom, with a margin that can be changed (23 Dec, corrected the same day)
+    const p = await open(f), m = () => p.evaluate(() => { const b = RC.B(), C = RM.cellsOf(b), R = RM.pitchRows(b), cap = RM.capOf; return { H: b.H, rest: JSON.stringify([b.free, C && C.map((c) => [c.top, c.h])]).replace(/,"cell":1/g, ''), t: C ? C.map((c) => c.row.y - cap(c.row) - RM.roomOf(b, c).t) : [R[0].y - cap(R[0])], b: C ? C.map((c) => c.top + c.h - c.row.y) : [b.H - R[R.length - 1].y] }; });
+    const pick = async (v) => { await p.click(`[data-c=down] [data-v=${v}]`); await p.settle(); };
+    for (const id of ['NamesDark', 'Names', 'Bands', 'Rows', 'Hybrid', 'Stamps', 'Things', 'Card']) {
+      await p.evaluate((id) => RC.open(id), id); await p.settle(); const o = await m(), all = (l, v, w) => l.forEach((x, k) => near(x, v, 0.6, id + ' ' + w + ', line ' + (k + 1))), alone = async (w) => { const a = await m(); ok(a.rest === o.rest && a.H === o.H, id + ' ' + w + ': something other than the main text moved'); return a; };
+      await pick('top'); await p.type_('textm', 21); all((await alone('top')).t, 21, 'top margin'); await p.type_('textm', 9); all((await alone('top')).t, 9, 'top margin changed');
+      await pick('bottom'); await p.type_('textm', 29); all((await alone('bottom')).b, 29, 'bottom margin'); await p.type_('textm', 6); all((await alone('bottom')).b, 6, 'bottom margin changed');
+      await pick('mid'); const c = await alone('middle'); c.t.forEach((x, k) => near(x, c.b[k], 0.6, id + ' middle')); await pick('bottom'); await p.type_('textm', 12); await p.type_('pitch', 170); all((await m()).b, 12, 'margin after a new line spacing'); await p.type_('height', 3300); all((await m()).b, 12, 'margin after a new height');
+      if (await p.locator('[data-c=down] [data-v=both]').count()) { await pick('both'); await p.type_('textm', 50); const a = await m(); all(a.t, 50, 'both, top'); all(a.b, 50, 'both, bottom'); }
     }
     await p.evaluate(() => { RC.open('NamesDark'); RC.select(RC.B().rows.slice().sort((a, b) => a.y - b.y)[2].items.map((i) => i.id)); RC.act.frame('b'); }); await p.settle(); const cells = () => p.evaluate(() => { const C = RM.cellsOf(RC.B()); return C ? [C.length, Math.max(...C.map((c, k) => Math.abs((C[k + 1] ? C[k + 1].top : C.end) - c.top - c.h)))] : [0]; });
     await p.evaluate(() => RC.edit((b) => RM.setPitch(b, 180))); const q = await cells(); ok(q[0] === 11 && q[1] < 0.6, 'moving one line away broke the ruled rows: ' + q);
@@ -166,7 +167,7 @@ const T = {
 const PLANTS = { // one wrong line each: the test named must fail
   G2: ['app.js', "[['nw', 0, 0]", "[].concat([['nw', 0, 0]]).slice(9), ...[['nw', 0, 0]"], G3: ['model.js', 'function setPitch(b, v) {', 'function setPitch(b, v) { return;'], G4: ['model.js', 'const mine = isPic(i) && (i.let ? us.has(i.u) : keep)', 'const mine = false'], G5: ['app.js', '(g ? i.gid === g : i.u === f.it.u && !i.gid)', '(i.id === id)'], G6: ['app.js', "const setImg = (it, id) => { it.img = id;", "const setImg = (it, id) => { "],
   G7: ['model.js', 'const want = i % every === 0 ? each : 0', 'const want = each'], G8: ['model.js', 'function setWord(row, u, next) {', "function setWord(row, u, next) { row.items = row.items.filter((i) => i.k === 't');"], G9: ['engine.js', 'cap: m.actualBoundingBoxAscent / 100', 'cap: m.fontBoundingBoxAscent / 100'], G10: ['app.css', '.sl{display:grid;', '.sl{margin:14px 0;display:grid;'], G11: ['app.js', "w < 600 ? 'P' : w < 1024 ? 'T' : 'D'", "'D'"], G12: ['model.js', 'const one = Math.min(use / widest', 'const one = 1.2 * Math.min(use / widest'], G13: ['model.js', "const PAINT = ['c', 'bg', 'bd', 'svg']", "const PAINT = ['c']"],
-  G22: ['model.js', 'botMargin(b) - mb); else if', 'botMargin(b) - 40); else if'],
+  G22: ['model.js', 'z.b - m :', 'z.b - 40 :'],
   G21: ['model.js', 'stack(b, C, (c) => c.h * v / p); return;', 'C.tail.length;'],
   G20: ['app.css', '@container (max-width:660px)', '@container (max-width:1px)'],
   G19: ['app.js', 'if (r.t > t) {', 'if (r.t < t) {'],

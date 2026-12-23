@@ -278,9 +278,11 @@
     b.free.forEach((i) => { if (ids.has(i.id)) { [i.cx, i.cy] = mv(i.cx, i.cy); i.rot = nr((i.rot || 0) + d); } });
   }
   function move(b, ids, dx, dy) { // call loosen first when part of a line should come away
+    if (dy) delete b.down;
     ids = new Set(ids); b.rows.forEach((r) => { if (wholeRow(r, ids)) { r.x += dx; r.y += dy; } }); b.free.forEach((i) => { if (ids.has(i.id)) { i.cx += dx; i.cy += dy; } });
   }
   function nudge(b, ids, dx, dy) { // arrow keys: a piece slides inside its line and the rest stay put
+    if (dy) delete b.down;
     ids = new Set(ids);
     b.rows.forEach((r) => {
       if (wholeRow(r, ids)) { r.x += dx; r.y += dy; return; }
@@ -362,7 +364,6 @@
   const footOf = (b, C) => (C.tail.length ? Math.max(C.end, Math.min(b.H, ...C.tail.map((i) => (isText(i) ? i.cy - i.fs / 2 : topOf(i))))) : b.H);
   const topMargin = (b) => { const C = cellsOf(b); return C ? C[0].top - headEnd(b, C) : topSpace(b); };
   const botMargin = (b) => { const C = cellsOf(b), r = pitchRows(b); return C ? footOf(b, C) - C.end : r.length ? b.H - r[r.length - 1].y : 0; };
-  const edgeOf = (b) => (cellsOf(b) ? 0 : cols(b.W).m);
   function grow(b, d) { // the frame gets taller or shorter from the bottom; a footer strip goes with it
     const C = cellsOf(b), R = rests(b); d = Math.max(120, Math.round(b.H + d)) - b.H; if (C) C.tail.forEach((i) => { if (!R.includes(i)) i.cy += d; }); b.H += d; R.forEach((i) => { i.cy += d / 2; i.h += d; });
   }
@@ -370,28 +371,22 @@
     const C = cellsOf(b); if (C) { C.forEach((c) => fitCell(c, c.top + d, c.h)); return; }
     const R = rests(b); b.rows.forEach((r) => { r.y += d; }); b.free.forEach((i) => { if (!R.includes(i)) i.cy += d; });
   }
-  function holdLines(b, how, mt, mb) {
-    const C = cellsOf(b), r = pitchRows(b); if (!r.length) return;
-    if (C && how !== 'both') { const short = (how === 'mid' ? 0 : how === 'top' ? mt : mb) - topMargin(b) - botMargin(b); if (short > 0) grow(b, short); }
-    if (how === 'top') slideLines(b, mt - topMargin(b)); else if (how === 'bottom') slideLines(b, botMargin(b) - mb); else if (how === 'mid') slideLines(b, (botMargin(b) - topMargin(b)) / 2);
-    else if (C) { const T = C.end - C[0].top, k = Math.max(0.1, (T + topMargin(b) + botMargin(b) - mt - mb) / T); let y = headEnd(b, C) + mt; C.forEach((c) => { const h = c.h * k; fitCell(c, y, h); y += h; }); if (y > footOf(b, cellsOf(b)) + 0.5) grow(b, y - footOf(b, C) + mb); }
-    else {
-      const R = rests(b).map((i) => [i, i.cy, i.h]), H = b.H, span = r[r.length - 1].y - r[0].y, p = pitch(b), k = span > 4 && p ? Math.max(0.05, (H - mb - mt - capOf(r[0])) / span) : 1;
-      if (k !== 1) setPitch(b, p * k); b.H = H; R.forEach(([i, cy, h]) => { i.cy = cy; i.h = h; }); slideLines(b, mt - topSpace(b));
-    }
+  function setTop(b, v) { const d = v - topMargin(b); if (!cellsOf(b)) delete b.down; if (d > 0) grow(b, d); slideLines(b, d); if (d < 0) grow(b, d); }
+  function setBottom(b, v) { if (!cellsOf(b)) delete b.down; grow(b, v - botMargin(b)); }
+  function setHeight(b, v) { const d = v - b.H; grow(b, cellsOf(b) ? Math.max(d, -botMargin(b)) : d); } // a frame never cuts through ruled rows
+  // ---------- the main text up and down: inside its own row on a ruled board, inside the frame on the others. Nothing else moves
+  function roomOf(b, c) { // the part of a row the words can use: below a label strip if the row has one
+    const s = b.free.filter((i) => i.k === 'b' && !i.off && i !== c.band && i.w >= b.W * 0.6 && i.h > 4 && i.h < c.h * 0.5 && Math.abs(topOf(i) - c.top) < 1.5)[0]; return { t: s ? endOf(s) : c.top, b: c.top + c.h };
   }
-  function placeDown(b, how) { const m = edgeOf(b); if (b.mt == null) b.mt = m; if (b.mb == null) b.mb = m; b.down = how; holdLines(b, how, b.mt, b.mb); }
-  function moveTop(b, v) { const d = v - topMargin(b); if (d > 0) grow(b, d); slideLines(b, d); if (d < 0) grow(b, d); } // the frame changes with it, so the bottom margin stays
-  const moveBottom = (b, v) => grow(b, v - botMargin(b));
-  function setTop(b, v) { // the edge the lines are held to moves them; the other edge moves the frame
-    b.mt = v; if (b.down === 'top' || b.down === 'both') { holdLines(b, b.down, v, botMargin(b)); return; } moveTop(b, v); if (b.down === 'mid') moveBottom(b, v);
+  function holdText(b) {
+    const how = b.down, m = b.tm || 0, C = cellsOf(b); if (!how) return;
+    const at = (r, z) => (how === 'top' ? z.t + m + capOf(r) : how === 'bottom' ? z.b - m : (z.t + z.b + capOf(r)) / 2);
+    if (C) { C.forEach((c) => { if (c.row) c.row.y = at(c.row, roomOf(b, c)); }); return; }
+    const R = pitchRows(b); if (!R.length) return; const f = R[0], l = R[R.length - 1], t = f.y - capOf(f);
+    if (how === 'both' && l.y - f.y > 4) { const y0 = f.y, k = Math.max(0.05, (b.H - 2 * m - capOf(f)) / (l.y - y0)); R.forEach((r) => { r.y = m + capOf(f) + (r.y - y0) * k; }); return; }
+    const d = how === 'bottom' ? b.H - m - l.y : how === 'mid' ? (b.H - l.y - t) / 2 : m - t; R.forEach((r) => { r.y += d; });
   }
-  function setBottom(b, v) { b.mb = v; if (b.down === 'bottom' || b.down === 'both') { holdLines(b, b.down, topMargin(b), v); return; } if (b.down === 'mid') moveTop(b, v); moveBottom(b, v); }
-  function setHeight(b, v) {
-    const t = topMargin(b), m = botMargin(b), C = cellsOf(b); let d = v - b.H;
-    if (C && d < 0) { if (b.down === 'both') holdLines(b, 'both', t, m - d); else if (b.down === 'bottom' || b.down === 'mid') { d = Math.max(d, -(t + m)); slideLines(b, -Math.min(t, -d)); } else d = Math.max(d, -m); } // a frame never cuts through ruled rows
-    grow(b, d); if (b.down) holdLines(b, b.down, t, m);
-  }
+  function placeText(b, how) { const C = cellsOf(b); b.down = how; if (b.tm == null) b.tm = C ? Math.round(med(C.map((c) => c.h)) * 0.1) : cols(b.W).m; holdText(b); }
   const bottom = (b) => Math.max(0, ...E.layout(b).filter((n) => !n.it.dec).map((n) => flat(n).b));
   function fitHeight(b) {
     const C = cellsOf(b); if (C) { b.H = Math.round(Math.max(C.end, ...C.tail.map((i) => (isText(i) ? i.cy + i.fs + 8 : endOf(i))))); return; }
@@ -403,7 +398,7 @@
       if (i.cx != null) { i.cx *= k; i.cy *= k; } if (i.gap) i.gap *= k; if (i.oy) i.oy *= k;
       ['br', 'bd', 'cp'].forEach((p) => { if (typeof i[p] === 'string') i[p] = i[p].replace(/(\d*\.?\d+)px/g, (m, v) => (+v > 400 ? m : +(v * k).toFixed(2) + 'px')); });
     });
-    b.W = W || Math.round(b.W * k); b.H = Math.round(b.H * k); delete b.mt; delete b.mb;
+    b.W = W || Math.round(b.W * k); b.H = Math.round(b.H * k); if (b.tm != null) b.tm *= k;
   }
   const gaps = (b) => b.rows.flatMap((r) => live(r).slice(1).map((i, n) => ({ i, p: live(r)[n] }))).filter(({ i, p }) => i.u !== p.u).map((x) => x.i);
   const gap = (b) => mean(gaps(b).map((i) => i.gap || 0));
@@ -529,7 +524,7 @@
     b.rows = rows; b.free = free; b.W = W; b.H = Math.round(y + g.m * 1.5); delete b.made; return b;
   }
   function derive(src, dev, take) {
-    const b = clone(src), W = dev === 'T' ? 768 : 390; delete b.bin; delete b.place; delete b.down; delete b.mt; delete b.mb; delete b.cut;
+    const b = clone(src), W = dev === 'T' ? 768 : 390; delete b.bin; delete b.place; delete b.down; delete b.tm; delete b.cut;
     if (dev === 'T' && take === 'A') { scaleAll(b, W / src.W, W); return b; }
     const g = cols(W), use = W - 2 * g.m, mode = dev === 'T' ? (take === 'B' ? 'stag' : 'edge') : ({ A: 'stag', B: 'edge', C: 'airy' })[take];
     const caps0 = med(b.rows.map(capOf).filter(Boolean)) || 60, p0 = pitch(b) || caps0 * 1.5, ratio = clamp(p0 / caps0, 1.28, 2.1), k0 = W / src.W;
@@ -582,5 +577,5 @@
     b.rows = rows; b.free = free; b.W = W; b.H = Math.round(Math.max(y, bottom(b)) + Math.max(g.m, 24)); delete b.made; return b;
   }
 
-  root.RM = { cellsOf, markCells, mend, topMargin, botMargin, placeDown, setBottom, setHeight, pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
+  root.RM = { cellsOf, markCells, mend, topMargin, botMargin, placeText, holdText, roomOf, setBottom, setHeight, pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
 })(window);

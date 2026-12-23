@@ -29,9 +29,9 @@
   // ---------- documents: one per board, with a version for each screen size and take
   const docs = new Map(), LS = 'rebus:doc:';
   const ls = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }, del(k) { try { localStorage.removeItem(k); } catch (e) {} }, keys() { try { return Object.keys(localStorage); } catch (e) { return []; } } };
-  ORIG.forEach((b) => docs.set(b.id, { id: b.id, no: b.no, name: b.name, base: b.id, fmt: 2, t: 0, v: {} }));
+  ORIG.forEach((b) => docs.set(b.id, { id: b.id, no: b.no, name: b.name, base: b.id, fmt: 3, t: 0, v: {} }));
   const adopt = (d) => { if (d && d.id && (d.v || d.del)) { if (d.del) { if (ORIG.has(d.id)) docs.set(d.id, { ...docs.get(d.id), t: d.t, v: {} }); else docs.delete(d.id); gone.set(d.id, d.t); } else docs.set(d.id, mended(d)); } };
-  const mended = (d) => { if (!d.fmt) { const o = ORIG.get(d.base); if (o && d.v.D) M.mend(d.v.D, o); d.fmt = 2; } return d; }; // ruled boards saved before 23 Dec could have gaps between their cells
+  const mended = (d) => { if (d.fmt === 3) return d; if (d.fmt === 2 || (d.v.D && d.v.D.down)) Object.values(d.v).forEach((b) => { if (!b.down) return; const m = b.down === 'top' ? b.mt : b.mb, o = ORIG.get(d.base); if (M.cellsOf(b)) { if (o && M.cellsOf(o)) M.setBottom(b, M.botMargin(o)); if (b.down === 'both') b.down = 'mid'; } b.tm = m; delete b.mt; delete b.mb; M.holdText(b); }); if (!d.fmt) { const o = ORIG.get(d.base); if (o && d.v.D) M.mend(d.v.D, o); } d.fmt = 3; return d; }; // ruled boards saved before 23 Dec could have gaps between their cells
   const gone = new Map();
   ls.keys().filter((k) => k.startsWith(LS)).forEach((k) => adopt(ls.get(k)));
   if (!docs.has(S().board)) st.set({ board: 'Hybrid' });
@@ -58,12 +58,12 @@
     let b;
     if (same && !inc) b = JSON.parse(last.list[0].before); else b = clone(board(id, v));
     if (!same) { past.push({ key, sel: [...sel], list: [{ K, had: !!docs.get(id).v[v], before: JSON.stringify(b) }] }); if (past.length > 120) past.shift(); }
-    M.markCells(b); fn(b); seqKey = key || null; seqT = now; future.length = 0; put(id, v, b); draw(); return b;
+    M.markCells(b); fn(b); M.holdText(b); seqKey = key || null; seqT = now; future.length = 0; put(id, v, b); draw(); return b;
   }
   function editAll(fn, key) { // words belong to every version, so a change in the chips reaches the edited tablet and phone takes too
     const id = S().board, vs = ['D', ...Object.keys(docs.get(id).v).filter((v) => v !== 'D')], last = past[past.length - 1], Ks = vs.map((v) => id + '/' + v).join(), same = key && last && last.key === key && last.list.map((l) => l.K).join() === Ks && seqKey === key;
     if (!same) past.push({ key, sel: [...sel], list: vs.map((v) => ({ K: id + '/' + v, had: !!docs.get(id).v[v], before: JSON.stringify(board(id, v)) })) });
-    const list = past[past.length - 1].list; vs.map((v, n) => { const b = JSON.parse(list[n].before); fn(b); return [v, b]; }).forEach(([v, b]) => put(id, v, b)); seqKey = key || null; future.length = 0; draw();
+    const list = past[past.length - 1].list; vs.map((v, n) => { const b = JSON.parse(list[n].before); M.markCells(b); fn(b); M.holdText(b); return [v, b]; }).forEach(([v, b]) => put(id, v, b)); seqKey = key || null; future.length = 0; draw();
   }
   const settle = () => { seqKey = null; };
   function flip(from, to) {
@@ -419,7 +419,7 @@
   // ---------- the panel: four groups, always in the same place, acting on the selection or the whole board
   let sig = '';
   function panel(force) {
-    const b = B(), P = picked(b), s = [S().board, ver(), curTab(), [...sel].sort().join(), M.canPutBack(b, sel), P.map((i) => [i.gid, i.lock, i.img, i.let].join()).join(), M.pictures(b).length, editing && editing.id, b.free.some((i) => i.lab), P.map((i) => i.f + i.s).join().length, S().labels].join('|');
+    const b = B(), P = picked(b), s = [S().board, ver(), curTab(), [...sel].sort().join(), M.canPutBack(b, sel), P.map((i) => [i.gid, i.lock, i.img, i.let].join()).join(), M.pictures(b).length, b.down, editing && editing.id, b.free.some((i) => i.lab), P.map((i) => i.f + i.s).join().length, S().labels].join('|');
     if (!force && s === sig) { refresh(); return; } if (!force && panels.busy) { refresh(); return; } sig = s; live = []; scope(b, P); const t = curTab(), pane = q('#pane' + t), y = pane.scrollTop; pane.textContent = ''; pane.append(...panels[t](b, P).filter(Boolean)); refresh(); pane.scrollTop = y;
   }
   function scope(b, P) {
@@ -442,15 +442,15 @@
         return [
           sec('Lines',
             seg({ l: 'Across', id: 'place', opts: [['drawn', 'As drawn', 'drawn'], ['left', 'Left', 'tl'], ['centre', 'Centred', 'tc'], ['right', 'Right', 'tr'], ['stagger', 'Staggered', 'stag']], get: () => B().place || (B().rows.some((r) => r.x0 != null) ? '' : 'drawn'), set: (v) => edit((b) => M.placeLines(b, v, b.seed || 1)) }),
-            seg({ l: 'Up and down', id: 'down', opts: [['top', 'Top', 'at'], ['mid', 'Middle', 'am'], ['bottom', 'Bottom', 'ab'], ['both', 'Top and bottom', 'dv']], tips: { top: 'Hold the lines to the top margin', mid: 'Centre the lines in the frame', bottom: 'Hold the lines to the bottom margin', both: 'Spread the lines from the top margin to the bottom margin' }, get: () => B().down || '', set: (v) => edit((b) => M.placeDown(b, v)) }),
+            seg({ l: 'Up and down', id: 'down', opts: [['top', 'Top', 'at'], ['mid', 'Middle', 'am'], ['bottom', 'Bottom', 'ab'], !M.cellsOf(b) && ['both', 'Top and bottom', 'dv']].filter(Boolean), get: () => B().down || '', set: (v) => { edit((b) => M.placeText(b, v)); panel(true); } }),
+            b.down && b.down !== 'mid' && slider({ l: 'Text margin', t: M.cellsOf(b) ? 'Space between the text and the edge of its row' : 'Space between the text and the edge of the frame', id: 'textm', lo: 0, hi: n0(M.cellsOf(b) ? Math.max(40, M.pitch(b) * 0.7) : b.H * 0.4), min: -400, u: 'px', get: () => B().tm || 0, set: E1((b, v) => { b.tm = v; }) }),
             btns([['Shuffle the stagger', () => edit((b) => M.placeLines(b, 'stagger', (b.seed || 0) + 1))], ['Line up to columns', () => edit((b) => M.toColumns(b))], ['Even out spacing', () => edit((b) => M.evenLines(b))]]),
             slider({ l: 'Line spacing', id: 'pitch', lo: 10, hi: Math.max(400, n0(M.pitch(b) * 1.6)), min: 2, u: 'px', get: () => M.pitch(B()), set: E1((b, v) => M.setPitch(b, Math.max(2, v))) }),
             slider({ l: 'Gap in line', t: 'Space between the words and pictures on a line', id: 'gap', lo: -40, hi: 200, u: 'px', get: () => M.gap(B()), set: E1(M.setGap) }),
-            slider({ l: 'Side margin', id: 'margin', lo: 0, hi: n0(b.W * 0.4), min: 0, max: b.W * 0.45, u: 'px', get: () => M.margin(B()), set: E1(M.setMargin) }),
-            slider({ l: 'Top margin', id: 'top', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.topMargin(B()), set: E1(M.setTop) }),
-            slider({ l: 'Bottom margin', id: 'bottom', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.botMargin(B()), set: E1(M.setBottom) })),
+            slider({ l: 'Side margin', id: 'margin', lo: 0, hi: n0(b.W * 0.4), min: 0, max: b.W * 0.45, u: 'px', get: () => M.margin(B()), set: E1(M.setMargin) })),
           sec('Frame', slider({ l: 'Everything', t: 'Scale everything on the board', id: 'all', lo: 40, hi: 200, min: 5, max: 600, u: '%', get: () => 100 * (B().k || 1), set: E1((b, v) => { const f = v / 100 / (b.k || 1), W = b.W, H = b.H; M.scaleAll(b, f, W); const d = W / 2 * (1 - f); b.rows.forEach((r) => { r.x += d; }); b.free.forEach((i) => { i.cx += d; }); b.H = n0(H * f); b.k = v / 100; }) }),
-            slider({ l: 'Height', id: 'height', lo: 200, hi: 4000, min: 100, max: 12000, u: 'px', get: () => B().H, set: E1(M.setHeight) }), btns([['Fit height to the content', () => edit((b) => M.fitHeight(b))]])),
+            slider({ l: 'Height', id: 'height', lo: 200, hi: 4000, min: 100, max: 12000, u: 'px', get: () => B().H, set: E1(M.setHeight) }), slider({ l: 'Space above', t: 'Space above everything on the board', id: 'top', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.topMargin(B()), set: E1(M.setTop) }),
+            slider({ l: 'Space below', t: 'Space below everything on the board', id: 'bottom', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.botMargin(B()), set: E1(M.setBottom) }), btns([['Fit height to the content', () => edit((b) => M.fitHeight(b))]])),
           sec('Harmony', har, sw({ l: 'Line up letter edges with the margin', id: 'optical', get: () => B().optical, set: (v) => edit((b) => { b.optical = v; }) })),
           S().dev !== 'D' && sec(['This version', docs.get(S().board).v[ver()] ? 'Edited on its own' : 'Follows the desktop'], btns([['Redraw from the desktop', act.redraw]])),
         ];
