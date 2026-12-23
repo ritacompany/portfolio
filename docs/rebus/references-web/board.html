@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rebus web references</title>
+<meta name="claude:search" content="A review board of website references where a run of big words has pictures set into the flow between them, like a rebus: bands of titles with picture stamps, sentences with photos between the words and pictures standing in for letters. Each reference shows a full screenshot, the layout move in one line and why it differs, with keep, maybe or drop picks and a note. Like a mood board or a design reference library.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="tool.css">
+<style>
+.shot{display:block;margin:0 auto;border-radius:var(--r-card);border:1px solid var(--line);max-width:100%;height:auto;cursor:zoom-in;background:var(--panel)}
+.stage.actual .shot{max-width:none;cursor:zoom-out}
+.stage.actual>.wrap{max-width:none}
+.gh{padding:10px 8px 4px;color:var(--muted);font-size:var(--fs-s)}
+.row i.k{color:var(--text)}
+.meta{display:grid;gap:14px}
+.meta h2{font-size:var(--fs-xl);font-weight:500;line-height:1.15;letter-spacing:-.01em}
+.meta .move{font-size:var(--fs-l);line-height:1.45}
+.meta dl{display:grid;gap:10px;margin:0}
+.meta dt{color:var(--dim);font-size:var(--fs-s)}
+.meta dd{margin:2px 0 0;font-size:var(--fs-m);line-height:1.45;overflow-wrap:anywhere}
+.flag{display:inline-block;font-size:var(--fs-s);color:var(--muted);border:1px solid var(--line2);border-radius:var(--r-small);padding:2px 7px;margin-right:6px}
+.pick{display:grid;gap:10px;padding-top:16px;border-top:1px solid var(--line)}
+.pick .seg{width:100%}.pick .seg button{flex:1}
+textarea{width:100%;min-height:96px;resize:vertical}
+.count{color:var(--dim);font-size:var(--fs-s);white-space:nowrap}
+.empty{color:var(--muted);padding:40px;text-align:center}
+@media (max-width:900px){
+  .side .nav{flex-wrap:nowrap;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px}
+  .side .nav .row{flex:none;scroll-snap-align:start}
+  .side .nav .gh{display:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="References by layout move">
+    <div class="brandrow">
+      <span class="brand">Rebus references</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the list" title="Hide the list"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+    </div>
+    <div class="seg" role="group" aria-label="Show">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="open" aria-pressed="false">Not picked</button>
+      <button type="button" data-filter="keep" aria-pressed="false">Use</button>
+    </div>
+    <nav class="nav" id="list" aria-label="References"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the list" title="Show the list"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+
+  <main class="centre">
+    <div class="top">
+      <button class="ib" type="button" id="prev" aria-label="Previous reference" title="Previous (left arrow)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5l-5 5 5 5"/></svg></button>
+      <button class="ib" type="button" id="next" aria-label="Next reference" title="Next (right arrow)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5l5 5-5 5"/></svg></button>
+      <span class="what" id="what"></span>
+      <div class="seg" role="group" aria-label="Screenshot size">
+        <button type="button" data-z="fit" aria-pressed="true">Fit</button>
+        <button type="button" data-z="actual" aria-pressed="false">Actual size</button>
+      </div>
+      <span class="count" id="count"></span>
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="ghost" type="button" id="takeMine">Start from my calls</button>
+      <button class="solid" type="button" id="sendBtn">Send back</button>
+    </div>
+    <div class="stage" id="stage"><div class="wrap" id="view"><p class="empty">Loading the references.</p></div></div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="About this reference">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Panel">
+      <button role="tab" id="tabRef" aria-controls="paneRef" aria-selected="true">This reference</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="paneRef" role="tabpanel" aria-labelledby="tabRef">
+      <div class="meta" id="meta"></div>
+      <div class="pick">
+        <span class="label" style="padding:0">Is this a rebus we can use?</span>
+        <div class="seg" role="group" aria-label="Your pick" id="verdict">
+          <button type="button" data-v="keep" aria-pressed="false">Rebus, use it</button>
+          <button type="button" data-v="maybe" aria-pressed="false">Maybe</button>
+          <button type="button" data-v="drop" aria-pressed="false">Not a rebus</button>
+        </div>
+        <label class="label" for="note" style="padding:0">Note</label>
+        <textarea id="note" placeholder="What you like or don't, in your words"></textarea>
+        <p class="hint">Picks and notes save here as you go. Send back puts them in a box to paste into the chat.</p>
+      </div>
+    </div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<script src="tool.js"></script>
+<script>
+{
+const GROUPS = {
+  A: 'Pictures set between words', B: 'A picture for a letter', C: 'Pictures inside the letters',
+  D: 'Word stacks with picture rows', E: 'Words and pictures scattered down the page', F: 'One word per row, picture opposite',
+  G: 'A headline split by a picture', H: 'Pictures that appear on scroll or hover', I: 'Small glyphs in the type',
+  J: 'Letters and photos in a grid', K: 'Other ways words and pictures combine',
+  L: 'Bands of words with a picture in every row'
+};
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const st = Tool.store('rebus-refs-v1', { cur: 0, z: 'fit', filter: 'all', picks: {} });
+let F = [];
+
+const key = (f) => f.screenshot;
+const pick = (f) => st.get().picks[key(f)] || {};
+const setPick = (patch) => { const f = F[st.get().cur]; const p = { ...st.get().picks }; p[key(f)] = { ...pick(f), ...patch }; st.set({ picks: p }); };
+const shown = () => F.map((f, i) => i).filter((i) => { const v = pick(F[i]).v, m = st.get().filter; return m === 'all' || (m === 'open' ? !v : v === 'keep'); });
+const WORD = { keep: 'Use', maybe: 'Maybe', drop: 'No' };
+const CALL = { yes: 'a rebus', maybe: 'maybe', no: 'not a rebus' };
+
+function list() {
+  const ids = shown(); let html = '', g = '';
+  for (const i of ids) {
+    const f = F[i];
+    if (f.group !== g) { g = f.group; html += `<div class="gh">${esc(GROUPS[g] || g)}</div>`; }
+    const v = pick(f).v;
+    html += `<button type="button" class="row" data-i="${i}" aria-current="${i === st.get().cur}"><span>${esc(f.site)}</span><i class="${v === 'keep' ? 'k' : ''}">${v ? WORD[v] : 'Mine: ' + esc(CALL[f.call] || '')}</i></button>`;
+  }
+  const nav = document.getElementById('list');
+  nav.innerHTML = html || '<p class="hint" style="padding:8px">Nothing here yet.</p>';
+  nav.querySelector('[aria-current=true]')?.scrollIntoView({ block: 'nearest' });
+}
+function view() {
+  const i = st.get().cur, f = F[i]; if (!f) return;
+  document.getElementById('view').innerHTML = `<img class="shot" id="shot" src="${esc(f.screenshot)}" alt="${esc('Screenshot of ' + f.site + ': ' + f.move)}">`;
+  document.getElementById('shot').onclick = () => zoom(st.get().z === 'fit' ? 'actual' : 'fit');
+  document.getElementById('what').textContent = (GROUPS[f.group] || f.group) + ', ' + f.site;
+  const flags = [f.chips ? '<span class="flag">Photo chips</span>' : '', f.shot_from && f.shot_from !== 'live' ? '<span class="flag">Shot from a gallery copy</span>' : ''].join('');
+  document.getElementById('meta').innerHTML =
+    `<h2>${esc(f.site)}</h2><p class="move">${esc(f.move)}</p>${flags ? '<div>' + flags + '</div>' : ''}
+     <dl><div><dt>Why it is different</dt><dd>${esc(f.why)}</dd></div>
+     ${f.take ? `<div><dt>My call: ${esc(CALL[f.call] || '')}</dt><dd>${esc(f.take)}</dd></div>` : ''}
+     ${f.notes ? `<div><dt>Note</dt><dd>${esc(f.notes)}</dd></div>` : ''}
+     <div><dt>Page</dt><dd><a href="${esc(f.url)}" target="_blank" rel="noopener">${esc(f.url.replace(/^https?:\/\/(www\.)?/, ''))}</a></dd></div>
+     <div><dt>Found on</dt><dd>${esc(f.source)}${f.shot_from && f.shot_from !== 'live' ? '. Screenshot from ' + esc(f.shot_from) : ''}</dd></div></dl>`;
+  const p = pick(f);
+  document.querySelectorAll('#verdict button').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === p.v)));
+  document.getElementById('note').value = p.note || '';
+  const done = F.filter((x) => pick(x).v).length;
+  document.getElementById('count').textContent = done === F.length ? `All ${F.length} picked` : `${i + 1} of ${F.length}, ${F.length - done} not picked`;
+  document.getElementById('stage').scrollTo(0, 0);
+}
+function zoom(z) {
+  st.set({ z }); document.getElementById('stage').classList.toggle('actual', z === 'actual');
+  document.querySelectorAll('[data-z]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.z === z)));
+}
+function go(d) {
+  const ids = shown(); if (!ids.length) return;
+  const at = ids.indexOf(st.get().cur);
+  st.set({ cur: ids[at < 0 ? 0 : (at + d + ids.length) % ids.length] }); list(); view();
+}
+function all() { list(); view(); }
+
+document.getElementById('list').addEventListener('click', (e) => { const r = e.target.closest('[data-i]'); if (r) { st.set({ cur: +r.dataset.i }); all(); } });
+document.getElementById('prev').onclick = () => go(-1);
+document.getElementById('next').onclick = () => go(1);
+document.addEventListener('keydown', (e) => {
+  if (e.target.closest('textarea,input,select')) return;
+  if (e.key === 'ArrowLeft') { e.preventDefault(); go(-1); }
+  if (e.key === 'ArrowRight') { e.preventDefault(); go(1); }
+});
+document.querySelectorAll('[data-z]').forEach((b) => (b.onclick = () => zoom(b.dataset.z)));
+document.querySelectorAll('[data-filter]').forEach((b) => (b.onclick = () => {
+  st.set({ filter: b.dataset.filter });
+  document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  list();
+}));
+document.querySelectorAll('#verdict button').forEach((b) => (b.onclick = () => { const same = pick(F[st.get().cur]).v === b.dataset.v; setPick({ v: same ? '' : b.dataset.v }); all(); }));
+document.getElementById('note').addEventListener('input', (e) => { setPick({ note: e.target.value }); });
+document.getElementById('takeMine').onclick = () => {
+  const p = { ...st.get().picks }; const M = { yes: 'keep', maybe: 'maybe', no: 'drop' };
+  for (const f of F) if (!(p[key(f)] || {}).v) p[key(f)] = { ...(p[key(f)] || {}), v: M[f.call] };
+  st.set({ picks: p }); all();
+};
+document.getElementById('sendBtn').onclick = () => {
+  const rows = F.filter((f) => pick(f).v || pick(f).note).map((f) => {
+    const p = pick(f); return `${WORD[p.v] || 'No pick'}: ${f.site} (${f.url})` + (p.note ? `\n  ${p.note}` : '');
+  });
+  Tool.send('Send back to the chat', rows.length ? 'Rebus web references, my review:\n' + rows.join('\n') : 'No picks yet.');
+};
+
+Tool.shell(st); Tool.tabs(st);
+document.querySelectorAll('[data-filter]').forEach((x) => x.setAttribute('aria-pressed', String(x.dataset.filter === st.get().filter)));
+fetch('finds.json').then((r) => r.json()).then((d) => {
+  const ORDER = 'LABDCEFGHIJK'; F = d.slice().sort((a, b) => ORDER.indexOf(a.group) - ORDER.indexOf(b.group));
+  if (st.get().cur >= F.length) st.set({ cur: 0 });
+  zoom(st.get().z); all();
+}).catch(() => { document.getElementById('view').innerHTML = '<p class="empty">The reference list could not load.</p>'; });
+}
+</script>
+</body>
+</html>
