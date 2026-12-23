@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CS3: the greys lean green</title>
+<script src="assets/gsap.min.js"></script>
+<style>
+  @font-face { font-family: "Satoshi"; src: url("assets/fonts/satoshi-500.woff2") format("woff2"); font-weight: 500; }
+  body { margin: 0; background: #000; }
+  #root { position: relative; width: 1440px; height: 1080px; overflow: hidden; background: #000; }
+  #plot { position: absolute; inset: 0; width: 1440px; height: 1080px; }
+  #captions { position: absolute; inset: 0; }
+  .line { position: absolute; left: 62px; bottom: 62px; width: 1220px; margin: 0; font: 500 60px/68px "Satoshi"; letter-spacing: -0.03em; color: #f2f2f2; text-wrap: balance; opacity: 0; }
+  #line-1 { opacity: 1; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="19.9" data-width="1440" data-height="1080">
+  <video id="plot" class="clip" src="assets/greys-manim.mp4" data-start="0" data-duration="19.9" data-track-index="0" muted playsinline></video>
+  <div id="captions" class="clip" data-start="0" data-duration="19.9" data-track-index="1" data-track-kind="captions">
+    <p class="line" id="line-1" data-layout-allow-overlap>These are Mondai's greys.</p>
+    <p class="line" id="line-2" data-layout-allow-overlap>The middle of this wheel has no colour. The greys sit close to it.</p>
+    <p class="line" id="line-3" data-layout-allow-overlap>Up close, every one of them is off to the same side.</p>
+    <p class="line" id="line-4" data-layout-allow-overlap>That side is Mondai's green.</p>
+  </div>
+</div>
+<script>
+  // Times follow the marks the Manim scene prints: dots 1.8, in 6.53, ray 10.53, out 12.63, home 17.53.
+  const tl = gsap.timeline({ paused: true });
+  const swap = (from, to, at) => {
+    tl.to(from, { opacity: 0, duration: 0.3, ease: "power1.in" }, at);
+    tl.to(to, { opacity: 1, duration: 0.45, ease: "power2.out" }, at + 0.32);
+  };
+  swap("#line-1", "#line-2", 2.6);
+  swap("#line-2", "#line-3", 7.3);
+  swap("#line-3", "#line-4", 13.2);
+  swap("#line-4", "#line-1", 17.6);
+  tl.set({}, {}, 19.9);
+  window.__timelines = window.__timelines || {};
+  window.__timelines["main"] = tl;
+</script>
+</body>
+</html>

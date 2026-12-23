@@ -1,0 +1,14 @@
+# The greys lean green: review log
+
+## Round 1
+Fresh eyes: a stranger would read it as greys tinted slightly toward the brand green; the loop closes cleanly.
+- P0: 2.5 s to 18 s the labels had cuts in their letters. Fixed: a plain black plate sits behind each label.
+- P0: the green and the orange were off, because the clip had no colour tags. Fixed: encoded as BT.709, within one step of the source values.
+- P1: 13.5 s to 18 s the greys closed into one blob, so the lean was lost at the end. Fixed: the dots are smaller in the wide view.
+- P1: 3 s to 6.6 s the middle had no mark. Fixed: a cross marks it from the start.
+- P1: outlines and labels were a violet grey, wrong beside green greys. Fixed: true greys.
+- P2: labels and rings cross the frame edge during the two moves. Kept: that is the view moving.
+
+## Round 2
+Checked by the building session only, on frames at full size, at 350 wide and across both moves. No second fresh eyes pass and no second render for a matching hash.
+No problems found.
