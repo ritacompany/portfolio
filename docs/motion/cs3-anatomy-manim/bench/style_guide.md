@@ -1,6 +1,6 @@
 # The proving bench: style guide
 
-Clip, rendered in HyperFrames. A proposal: Chadwick has not picked it. The figure is built with the Anatomy kit; captions are HTML over it.
+Clip, rendered in HyperFrames. Picked by Chadwick on 23 Dec 2026 for this section (his "yeah" to sending it to the CS3 lead). The figure is built with the Anatomy kit; captions are HTML over it.
 
 Section: How it holds my standard. It shows the reason the section rests on: a check is relied on only after it has caught
 mistakes planted on purpose, and the design call still comes to Chadwick.
