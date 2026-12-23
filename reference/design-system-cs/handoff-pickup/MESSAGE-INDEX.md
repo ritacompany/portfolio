@@ -1,6 +1,6 @@
 # Message index: everything Chadwick wrote about CS3
 
-Built by `index.mjs`; never edited by hand. 150 messages in time order (UTC), from the words file, the two transcripts
+Built by `index.mjs`; never edited by hand. 151 messages in time order (UTC), from the words file, the two transcripts
 and the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry
 no clock time, so their order is the order the words file gives them.
 
@@ -924,6 +924,12 @@ Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 19
 Topics: humanizer
 
 the writing overall is awful. what the heck did you even use humanizer? its giving AI mcslopslop
+
+## W151 · 2026-12-23T19:49 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (typed in this chat, time approximate)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 20
+Topics: none
+
+why would you skip the reader check?  i literally called that out why did that happen? how is that possible at this point? /unlazy
 
 ## Left out
 

@@ -113,7 +113,7 @@
         ]
       },
       {
-        "matcher": "Artifact",
+        "matcher": "Artifact|mcp__.*__(publish_files|edit_version)",
         "hooks": [
           {
             "type": "command",

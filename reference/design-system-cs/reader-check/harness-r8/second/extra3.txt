@@ -1,0 +1,7 @@
+V1.S3 | A | generic opener, 'you can't just step in and expect great results' sounds like stock AI advice
+V1.S4 | A | 'what's called a harness' is stiff, followed by two matching clauses ('tells it how we work and checks what it makes')
+V1.S5 | A | 'look just as Mondai as everything' is a phrase nobody would say aloud
+V1.S6 | B | explains what the AI holds at the start of a session rather than what the designer had to deal with
+V1.S7 | A | 'built it up in layers from what we were already doing' is stiff and vague
+V1.S25 | A | 'gives me more time with the design' is a tidy, stiff payoff line
+V1.S33 | A | 'So I had us add a check' is not how anyone would say it

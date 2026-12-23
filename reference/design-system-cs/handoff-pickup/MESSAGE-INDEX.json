@@ -1,5 +1,5 @@
 {
- "count": 150,
+ "count": 151,
  "skipped": [
   {
    "at": "2026-12-14T22:31",
@@ -1918,6 +1918,17 @@
    "topics": [
     "humanizer"
    ]
+  },
+  {
+   "at": "2026-12-23T19:49",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 20"
+   ],
+   "text": "why would you skip the reader check?  i literally called that out why did that happen? how is that possible at this point? /unlazy",
+   "outside": "typed in this chat, time approximate",
+   "id": "W151",
+   "topics": []
   }
  ]
 }

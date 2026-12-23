@@ -1,0 +1,4 @@
+V1.S3 | A | "you can't just step in and expect great results from it" is a stiff phrase, and "step in" is not what anyone would say here
+V1.S6 | C | the count of parts does not help a stranger understand the idea
+V1.S16 | C | how one change carries across screens is an inner detail, and it is unclear without knowing the setup
+V1.S39 | C | going back over "the ten parts" is internal upkeep detail that depends on the part count

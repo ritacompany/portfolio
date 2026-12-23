@@ -1,0 +1,3 @@
+V1.S3 | A | "you can't just step in and expect great results" is a stiff phrase; "step in" is not how anyone would say it
+V1.S16 | B, C | describes how the file propagates an edit across screens, a tool mechanic a stranger does not need to get the idea of the review
+V1.S38 | B | the harness is the actor that changes and "handles" work; it could be told as what we change when a sprint brings something new

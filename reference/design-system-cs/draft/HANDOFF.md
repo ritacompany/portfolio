@@ -1,6 +1,8 @@
 # Design system CS: handoff
 
-**Latest:** round 7 of the harness is on the canvas: the three part sections are rewritten in plain words (`../versions/harness-r7/`) after Chadwick said round 6 read like AI and explained the system instead of the ideas. Next: notes on the voice, then the other seven parts in it.
+**Latest:** round 8 of the harness is on the canvas (`../versions/harness-r8/`), the first since round 2 to pass the reader check on its exact words. The canvas guard now refuses a version that has not (`../../../fixes/2026-12-23-reader-check-skipped.md`). Its hooks load only in a chat opened on the portfolio repo by itself. Next: notes on the voice, then the other seven parts in it.
+
+**Before that:** round 7 of the harness is on the canvas: the three part sections are rewritten in plain words (`../versions/harness-r7/`) after Chadwick said round 6 read like AI and explained the system instead of the ideas. Next: notes on the voice, then the other seven parts in it.
 
 **Before that:** round 6 of the harness is on the canvas: 02, 07 and 09 are full sections now (`../versions/harness-r6/`), since one line beside a picture was not what Chadwick meant. Next: notes on it, then the other seven at the same depth.
 

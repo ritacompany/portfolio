@@ -1,0 +1,136 @@
+{
+ "eyebrow": "The harness",
+ "headline": "AI lets a small team like ours move fast, but you can't just step in and expect great results from it.",
+ "body": [
+  "We want new features to look like they belong with everything I'd already designed, and AI doesn't know what that is unless we tell it. So we set up a harness, which gives AI our rules and checks what it makes.",
+  "There are ten parts to it."
+ ],
+ "parts": [
+  [
+   "01. Reliability",
+   "The safety net",
+   "Work saves itself as it goes. If a session stops, the next one picks it up from there."
+  ],
+  [
+   "02. Loop engineering",
+   "The cycle",
+   "A design round follows set steps and ends at a point where I can look at it."
+  ],
+  [
+   "03. Context engineering",
+   "The briefing",
+   "AI gets the brief, the sources and the rules for the job in front of it."
+  ],
+  [
+   "04. Tool design",
+   "The toolbox",
+   "AI reads its values from the design file, so it doesn't have to guess a colour or a size."
+  ],
+  [
+   "05. Memory architecture",
+   "The notebook",
+   "Decisions are written down with their reasons. A new session can see why a screen looks the way it does."
+  ],
+  [
+   "06. Orchestration patterns",
+   "The conductor",
+   "The work is split between agents, so no single session has to hold all of it."
+  ],
+  [
+   "07. Guardrails",
+   "The checkpoint",
+   "Work can't move on until its checks pass, even when we're short on time."
+  ],
+  [
+   "08. Evals for agents",
+   "The test drive",
+   "A change to the setup is tried on real cases before we rely on it."
+  ],
+  [
+   "09. Human in the loop",
+   "The final say",
+   "Questions of taste come to me with a recommendation attached."
+  ],
+  [
+   "10. Observability and tracing",
+   "The dashboard",
+   "Each sprint leaves a record of how the setup did, and that's where the next changes start."
+  ]
+ ],
+ "loop": {
+  "eyebrow": "How it changes",
+  "headline": "The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.",
+  "body": [
+   "When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts."
+  ],
+  "changes": []
+ },
+ "centre": "The harness",
+ "full": {
+  "02": {
+   "eyebrow": "The cycle",
+   "headline": "When AI designs a screen, the work goes through a few rounds before it's finished, like it would on any team.",
+   "body": [
+    "AI would hand me its first version as if it were finished, and there was usually more to do. Now every screen gets a critique before it comes to me. I give my feedback, AI works on the next version, and we keep going until I'm happy with it."
+   ],
+   "items": [
+    [
+     "",
+     "The critique",
+     "A second AI catches the obvious problems first, which gives me more time with the design."
+    ],
+    [
+     "",
+     "My review",
+     "I check that the screen makes sense to use and feels like Mondai. If I change something there, it changes on every other screen that has it too, unless I say otherwise."
+    ]
+   ]
+  },
+  "07": {
+   "eyebrow": "The checkpoint",
+   "headline": "AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.",
+   "body": [
+    "A made up button is easy to miss when the colours and type around it are right.",
+    "So we check for it, and by the time a screen gets to me its parts should all be from our design system."
+   ],
+   "items": [
+    [
+     "",
+     "What we check",
+     "The basics that make a screen look like Mondai: the buttons, the spacing and the text styles."
+    ],
+    [
+     "",
+     "Adding new checks",
+     "If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it."
+    ]
+   ]
+  },
+  "09": {
+   "eyebrow": "The final say",
+   "headline": "There are decisions I always want to make myself, so AI has to know which ones to bring to me.",
+   "body": [
+    "If it's a question of taste, I get a few options and I choose from those.",
+    "A lot of other questions don't need me, because we've already settled them in past work."
+   ],
+   "lists": [
+    [
+     "Decisions I make",
+     [
+      "How a screen looks and feels",
+      "How the product works",
+      "Anything that's hard to undo"
+     ]
+    ],
+    [
+     "Decisions AI makes",
+     [
+      "Small choices once I've set a direction",
+      "Fixes for small mistakes",
+      "Facts it can look up"
+     ]
+    ]
+   ]
+  }
+ }
+}

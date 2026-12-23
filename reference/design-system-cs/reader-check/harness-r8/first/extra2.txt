@@ -1,0 +1,13 @@
+V1.S3 | A | 'you can't just step in and expect great results' is a stiff, vague setup line
+V1.S4 | A | 'the rules, memory and checks it works inside' is a packaged triplet, and nobody says 'works inside' rules and memory aloud
+V1.S5 | A | 'look just as much like Mondai as everything we'd made up to then' is a stiff comparison
+V1.S7 | A | 'built up a layer at a time from what we were already doing' sounds polished and says little
+V1.S19 | A | 'like it would on any team' is a tacked-on comparison
+V1.S28 | A | passive 'the same change is made' with a contract-style rider, 'unless I say otherwise'
+V1.S28 | C | the exception is fine print a stranger does not need
+V1.S31 | A | reads as a neat general observation, not something said about this work
+V1.S32 | A | 'I get it once anything that isn't ours has been fixed' is a convoluted phrase nobody would say
+V1.S32 | B | told as the steps the screen goes through (compared, fixed, delivered)
+V1.S39 | A | 'the decisions that need me' reads as a slogan
+V1.S40 | B | told as what the AI has to do first, not what the designer wants
+V1.S51 | A | tidy claim plus 'because' clause in a stiff, generic register ('design work it hasn't handled before')

@@ -34,7 +34,7 @@
     "s-master": {
       "fill": "gray",
       "size": 40,
-      "text": "The harness, round 7, is to the left. B and C are off the canvas.",
+      "text": "The harness, round 8, is to the left. B and C are off the canvas.",
       "w": 520,
       "x": 1520,
       "y": 0
@@ -42,7 +42,7 @@
     "harness-title": {
       "kind": "title1",
       "maxW": 1440,
-      "text": "The harness, round 7",
+      "text": "The harness, round 8",
       "w": 240,
       "x": -1520,
       "y": 3723
@@ -50,7 +50,7 @@
     "harness-A": {
       "fill": "gray",
       "size": 40,
-      "text": "A, in plain words\nThe cycle, the checkpoint and the final say are rewritten to explain the idea behind each part. Most of the system detail is gone. Look at whether they sound like you.",
+      "text": "A, in plain words\nThe intro, the cycle, the checkpoint and the final say, reworded until three cold readers passed them. Look at whether they sound like you.",
       "w": 640,
       "x": -1520,
       "y": 3983

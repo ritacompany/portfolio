@@ -1,0 +1,5 @@
+V1.S3 | A | 'lets a small team move fast, but you can't just' is a stock turn
+V1.S5 | A | ', and that's what the harness is for' is a neat wrap-up line
+V1.S7 | A | 'built out each layer from how we were already working' is stiff, nobody would say it aloud
+V1.S24 | B | the second AI is the actor; it could be told as the designer having the screen checked first
+V1.S28 | C | 'unless I say otherwise' and how feedback carries across screens is an inner rule of the setup

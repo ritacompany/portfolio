@@ -1,0 +1,3 @@
+V1.S7 | A | built out each layer from how we were already working is stiff, nobody would say it aloud
+V1.S24 | B | tells what a second agent does as a step, when it could be said as what the designer gets before looking
+V1.S28 | A | carries over to the others it applies to is a stiff, knotted phrase

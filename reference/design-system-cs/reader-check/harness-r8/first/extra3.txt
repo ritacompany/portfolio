@@ -1,0 +1,12 @@
+V1.S3 | A | "you can't just step in and expect great results from it" is a stiff phrase, and "step in" has no clear meaning here
+V1.S4 | A | "the rules, memory and checks it works inside" is a neat set of three, and nobody would say memory and checks are something AI works inside
+V1.S5 | A | "look just as much like Mondai as everything we'd made up to then" is a stiff construction nobody would say aloud
+V1.S6 | B | the reason is told as what AI's session does and does not hold, not as what the designer would have to repeat or catch
+V1.S7 | A | "built up a layer at a time from what we were already doing" is vague, stiff phrasing
+V1.S28 | B | passive account of what gets changed across screens, when it could be what the designer no longer has to do
+V1.S28 | C | "unless I say otherwise" is a setup exception a stranger does not need
+V1.S32 | A | "I get it once anything that isn't ours has been fixed" is a convoluted phrase nobody would say aloud
+V1.S32 | B | told as the steps a screen goes through in the check before it arrives
+V1.S38 | A | two matching clauses: "which decisions AI could make on its own and which ones it should bring to me"
+V1.S39 | A | "the decisions that need me" reads as a slogan that echoes the sentence before
+V1.S40 | B | told as where the AI has to look first

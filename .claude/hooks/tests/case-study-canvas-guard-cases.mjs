@@ -7,13 +7,32 @@ import path from 'node:path';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const guard = path.join(here, '..', 'case-study-canvas-guard.mjs');
-const project = path.resolve(here, '..', '..', '..');
+const repo = path.resolve(here, '..', '..', '..');
+// A small project with one reader run in it. `how` plants the ways a run can fail to cover what is being sent.
+function projectWith(how = 'pass') {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'csgp-')), rc = path.join(dir, 'reference/test-cs/reader-check/r1');
+  fs.mkdirSync(rc, { recursive: true }); fs.mkdirSync(path.join(dir, 'reference/test-cs/asks/source'), { recursive: true });
+  fs.symlinkSync(path.join(repo, 'reference/cs2'), path.join(dir, 'reference/cs2')); fs.symlinkSync(path.join(repo, 'site'), path.join(dir, 'site'));
+  if (how === 'none') return dir;
+  const L = ['The system', OK_HEAD, how === 'reworded' ? 'The page is built from containers the AI fills.' : BODY];
+  fs.writeFileSync(path.join(rc, 'copy_num.txt'), L.map((x, i) => `V1.S${i + 1} ${x}`).join('\n'));
+  const flag = ['flagged', 'kept', 'fakekept'].includes(how);
+  for (const n of [1, 2, 3]) {
+    if (how === 'tworuns' && n === 3) continue;
+    fs.writeFileSync(path.join(rc, `run${n}.txt`), 'V1 Q1 yes | S2\n' + L.map((_, i) => (how === 'halfread' && i === 2 ? '' : [2, 3, 4, 5].map(q => `V1.S${i + 1} Q${q} ${flag && i === 2 && q === 5 ? 'yes | stops' : 'no'}`).join('\n'))).join('\n'));
+    fs.writeFileSync(path.join(rc, `extra${n}.txt`), how === 'ai' ? 'V1.S3 | A | reads as AI' : 'NONE');
+  }
+  if (how === 'kept' || how === 'fakekept') fs.writeFileSync(path.join(rc, 'kept.txt'), 'V1.S3 | small set of plain containers');
+  if (how === 'kept') fs.writeFileSync(path.join(dir, 'reference/test-cs/asks/source/m.md'), '> its a small set of plain containers right');
+  return dir;
+}
 
+const BODY = 'The page is built from a small set of plain containers the AI fills.';
 const art = (eyebrowStyle, eyebrow, headline, width = 800) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>x</title><script src="./support.js"></script></head><body><x-dc><helmet><style>body{margin:0}</style></helmet>
 <div style="width: 1440px; height: 900px; background: #000000">
 <h2 style="margin: 0; ${eyebrowStyle}">${eyebrow}</h2>
 <p style="margin: 0; font-size: 40px; line-height: 46px; width: ${width}px">${headline}</p>
-<p style="margin: 0; font-size: 16px">The page is built from a small set of plain containers the AI fills.</p>
+<p style="margin: 0; font-size: 16px">${BODY}</p>
 </div></x-dc><script type="text/x-dc" data-dc-script data-props='{}'>class Component extends DCLogic { renderVals(){ return {}; } }</script></body></html>`;
 const OK_HEAD = 'Every Action Item is a piece of work the AI writes for one user, and when I designed its page the AI was still being built.';
 const EYE = 'font-size: 20px; color: #90909d';
@@ -35,8 +54,10 @@ function transcript(withSkill) {
   fs.writeFileSync(f, rows.map(r => JSON.stringify(r)).join('\n'));
   return f;
 }
-function run(dir, file, withSkill) {
+function run(dir, file, withSkill, how, tool) {
+  const project = projectWith(how);
   const input = { tool_name: 'Artifact', tool_input: { url: 'https://claude.ai/artifact/x', root: dir, file_path: path.join(dir, 'project', file) }, transcript_path: transcript(withSkill), cwd: project };
+  if (tool) { input.tool_name = 'mcp__claude-artifacts__' + tool; input.tool_input = tool === 'edit_version' ? { slug: 'b1fadeff-cc5d-411c-8ade-93b7bacb5342', path: 'project/' + file, edits: [] } : { slug: 'x', files: [{ as: 'project/' + file, path: path.join(dir, 'project', file) }] }; }
   const r = spawnSync('node', [guard], { input: JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: project } });
   return { code: r.status, err: r.stderr };
 }
@@ -66,6 +87,17 @@ const cases = [
   ['good canvas, skill file read instead of loaded', run(good, 'sys-a.dc.html', 'read'), 0],
   ['headline over three lines', run(long, 'sys-a.dc.html', true), 2],
   ['versions of two blocks', run(two, 'a.dc.html', true), 2],
+  ['reader check: never run', run(good, 'sys-a.dc.html', true, 'none'), 2],
+  ['reader check: a line reworded after the run', run(good, 'sys-a.dc.html', true, 'reworded'), 2],
+  ['reader check: only two runs', run(good, 'sys-a.dc.html', true, 'tworuns'), 2],
+  ['reader check: a run that skipped a sentence', run(good, 'sys-a.dc.html', true, 'halfread'), 2],
+  ['reader check: a standing flag', run(good, 'sys-a.dc.html', true, 'flagged'), 2],
+  ['reader check: all three say it reads like AI', run(good, 'sys-a.dc.html', true, 'ai'), 2],
+  ['reader check: flagged line is in his own words', run(good, 'sys-a.dc.html', true, 'kept'), 0],
+  ['reader check: kept line with no such words on record', run(good, 'sys-a.dc.html', true, 'fakekept'), 2],
+  ['publish_files: skipped reader check is refused too', run(good, 'sys-a.dc.html', true, 'none', 'publish_files'), 2],
+  ['publish_files: a passing version goes through', run(good, 'sys-a.dc.html', true, 'pass', 'publish_files'), 0],
+  ['edit_version: copy edited in place', run(good, 'sys-a.dc.html', true, 'pass', 'edit_version'), 2],
   ['not a case study canvas', run(other, 'b.dc.html', false), 0],
 ];
 let ok = true;

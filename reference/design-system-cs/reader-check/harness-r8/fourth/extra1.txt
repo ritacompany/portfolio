@@ -1,0 +1,5 @@
+V1.S3 | A | "you can't just step in and expect great results from it" is stiff, and "step in" is not how anyone would say it
+V1.S6 | C | that the ten parts were added one at a time is setup history a stranger does not need
+V1.S16 | C | how an edit carries across screens is a working detail of the setup, not needed to understand the review
+V1.S22 | A | a verbless "The basics that ...:" followed by a list reads like spec copy, not something said aloud
+V1.S35 | C | who decides how to fix a check finding is an inner detail of the setup

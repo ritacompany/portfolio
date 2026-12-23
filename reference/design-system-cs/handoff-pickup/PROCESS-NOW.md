@@ -25,7 +25,7 @@
 - Planned work, never a repair. **Me**. [D10]
 - The system is Chadwick's; the idea of Mondai is not. **Me**. [D7, D11]
 - Chadwick's notes are never mined for their thinking. **Me**. [D46]
-- The reader check runs three cold readers before a round is shown. **Me**. [D32, `../../cs2/reader-check/README.md`]
+- The reader check runs three cold readers on the exact words before a round is shown. **Hook** in a chat opened on this repo, **me** by hand anywhere else. [D32, `../../cs2/reader-check/README.md`]
 
 ## The look
 - Capitals on labels only. **Guard**: capitals above 14px are refused. [D33]

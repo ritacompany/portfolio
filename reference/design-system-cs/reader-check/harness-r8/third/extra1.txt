@@ -1,0 +1,13 @@
+V1.S5 | A | neat setup and payoff ending on a tagline, 'and that's what the harness is for'
+V1.S7 | A | 'built out each layer from how we were already working' is stiff, nobody would say it aloud
+V1.S8 | A | metaphor part name that reads as generated branding
+V1.S9 | A | metaphor part name that reads as generated branding
+V1.S10 | A | metaphor part name that reads as generated branding
+V1.S11 | A | metaphor part name that reads as generated branding
+V1.S12 | A | metaphor part name that reads as generated branding
+V1.S13 | A | metaphor part name that reads as generated branding
+V1.S14 | A | metaphor part name that reads as generated branding
+V1.S15 | A | metaphor part name that reads as generated branding
+V1.S28 | A | stiff, legal sounding wording: 'the others it applies to, unless I say otherwise'
+V1.S28 | B | describes how the setup propagates feedback, not what the designer does
+V1.S28 | C | the carry over rule and its exception are inner setup detail

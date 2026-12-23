@@ -1,0 +1,7 @@
+V1.S3 | A | "step in and expect great results from it" is stiff, stock phrasing
+V1.S5 | B | the setup is the actor giving rules and checking; could be "we give AI our rules and check what it makes"
+V1.S13 | A | "gives me more time with the design" is a polished benefit clause nobody would quite say
+V1.S16 | B | describes how the design file behaves when edited, not what I decide or do
+V1.S16 | C | component changes spreading across screens is file mechanics a stranger does not need here
+V1.S26 | B | turns to what AI has to know, when it could say which decisions I keep
+V1.S38 | B | told as what the harness does and has not handled, not what we meet each sprint

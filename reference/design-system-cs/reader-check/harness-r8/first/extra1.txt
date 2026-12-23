@@ -1,0 +1,11 @@
+V1.S3 | A | a set piece setup and turn, and "you can't just step in" is not how anyone would say it
+V1.S4 | A | tidy three part definition ending on the stiff "checks it works inside"
+V1.S5 | A | stiff, long way round: "just as much like Mondai as everything we'd made up to then"
+V1.S6 | B | explains the problem through what the AI holds at the start of each session
+V1.S7 | A | "built up a layer at a time" is a stock metaphor that says little
+V1.S28 | B | passive account of what gets changed by the setup, not what the designer does
+V1.S28 | C | the carry across rule and its "unless I say otherwise" exception are inner detail
+V1.S32 | B | told as the process step a screen goes through before it reaches the designer
+V1.S32 | A | stiff: "anything that isn't ours has been fixed"
+V1.S39 | A | circular, slogan like line: asked only about the decisions that need me
+V1.S40 | B | told as the step the AI has to take first

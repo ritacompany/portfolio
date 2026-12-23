@@ -377,6 +377,7 @@ Changed: W80 "you keep adding these things in that sound very junior" Nothing th
 Changed: W81 "Here's the junior" Token explanations are the example.
 Changed: W147 "We need more plain language" Explain the idea, never the workings.
 Changed: W148 "this can not be read by someone who doesnt get it" Every line has to make sense to someone who has not used AI this way.
+Changed: W151 "why would you skip the reader check?" The canvas guard now refuses a version the cold readers have not passed word for word.
 Sweep: junior|reader|audience
 Evidence: `../restart/AUDIENCE.md`
 

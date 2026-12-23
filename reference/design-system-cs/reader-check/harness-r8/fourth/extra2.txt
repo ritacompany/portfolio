@@ -1,0 +1,4 @@
+V1.S3 | A | "you can't just step in and expect great results from it" is a stiff, vague phrase nobody would say aloud
+V1.S6 | C | the order the ten parts were added does not help a stranger understand the idea
+V1.S16 | C | how edits carry across screens is an inner detail of the setup
+V1.S35 | C | who fixes check findings is setup detail a stranger does not need

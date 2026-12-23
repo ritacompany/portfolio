@@ -1,0 +1,54 @@
+V1.S2 The harness
+V1.S3 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S4 So we built what's called a harness, which is the setup around AI that tells it how we work and checks what it makes.
+V1.S5 We wanted new features to look just as Mondai as everything we had built up to that point.
+V1.S6 I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+V1.S7 It has ten parts, and we built it up in layers from what we were already doing.
+V1.S8 The safety net
+V1.S9 The cycle
+V1.S10 The briefing
+V1.S11 The toolbox
+V1.S12 The notebook
+V1.S13 The conductor
+V1.S14 The checkpoint
+V1.S15 The test drive
+V1.S16 The final say
+V1.S17 The dashboard
+V1.S18 The cycle
+V1.S19 When AI designs a screen, the work goes through a few rounds before it's finished, like it would on any team.
+V1.S20 AI would hand me its first version as if it were finished, and there was usually more to do.
+V1.S21 Now every screen gets a critique before it comes to me.
+V1.S22 I give my feedback, AI works on the next version, and we keep going until I'm happy with it.
+V1.S23 The critique
+V1.S24 A second AI looks over the screen before I do.
+V1.S25 It catches the obvious problems first, which gives me more time with the design.
+V1.S26 My review
+V1.S27 I check that the screen makes sense to use and feels like Mondai.
+V1.S28 If I change something on one screen, I don't have to ask for it on the others.
+V1.S29 They're changed too, unless I say otherwise.
+V1.S30 The checkpoint
+V1.S31 AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
+V1.S32 A made up button is easy to miss when the colours and type around it are right.
+V1.S33 So I had us add a check for it.
+V1.S34 By the time a screen gets to me, its parts should all be from our design system.
+V1.S35 What we check
+V1.S36 The basics that make a screen look like Mondai: the buttons, the spacing and the text styles.
+V1.S37 Adding new checks
+V1.S38 If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it.
+V1.S39 The final say
+V1.S40 I had to work out which decisions AI could make on its own and which ones it should bring to me.
+V1.S41 A lot of questions don't need me, because we've already settled them in past work.
+V1.S42 I'd rather spend my time on the design.
+V1.S43 If it's a question of taste, I get a few options and I choose from those.
+V1.S44 Decisions I make
+V1.S45 How a screen looks and feels
+V1.S46 How the product works
+V1.S47 Anything that's hard to undo
+V1.S48 Decisions AI makes
+V1.S49 Things we've already settled
+V1.S50 Small choices once I've set a direction
+V1.S51 Facts it can look up
+V1.S52 How it changes
+V1.S53 The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+V1.S54 When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice.
+V1.S55 Those are the parts we adjust before the next one starts.

@@ -1,0 +1,7 @@
+V1.S3 | A | stock opener built as a neat "fast, but" reversal; "you can't just step in" is not how anyone would say it
+V1.S5 | A | long stiff sentence ending on two matching clauses, "gives AI our rules and checks what it makes"
+V1.S13 | A | "gives me more time with the design" is a stiff, vague payoff line
+V1.S16 | B | says how the file behaves when edited ("it changes on the others too") instead of what the designer does or gets
+V1.S16 | C | how edits carry across screens is a setup detail a stranger does not need for the review step
+V1.S19 | A | reads as a general maxim rather than something the designer would say about their own screens
+V1.S35 | C | fixing what a check finds is internal workflow that means little to a stranger

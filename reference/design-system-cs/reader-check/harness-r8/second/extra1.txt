@@ -1,0 +1,5 @@
+V1.S3 | A | 'you can't just step in and expect great results from it' is stiff, generic AI framing that nobody would say aloud
+V1.S4 | A | 'So we built what's called a harness, which is the setup around AI that...' is a stiff textbook definition
+V1.S4 | B | described by what the setup tells the AI and checks, not by what the designer gets
+V1.S7 | C | how it was built up in layers is internal history a stranger does not need
+V1.S29 | A | 'They're changed too, unless I say otherwise' is a clipped, legalistic tail that restates S28

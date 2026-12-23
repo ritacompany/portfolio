@@ -1,0 +1,4 @@
+V1.S3 | A | "you can't just step in and expect great results" is a stock set-up line, and "step in" is not something anyone would say here
+V1.S16 | B | says what the file does ("it changes on the others too") instead of what I do or get
+V1.S16 | C | how edits spread between screens is a setup detail a stranger does not need to follow the review step
+V1.S38 | B | frames the change around what the harness has or has not "handled" instead of the new design work we meet

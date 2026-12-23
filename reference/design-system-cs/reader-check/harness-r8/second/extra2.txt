@@ -1,0 +1,11 @@
+V1.S4 | A | 'what's called a harness' plus the paired 'tells it how we work and checks what it makes' reads as a written definition
+V1.S5 | A | 'look just as Mondai' is a stiff brand-as-adjective phrase
+V1.S6 | B | half the sentence is about what AI knows at the start of a session, not what I had to do about it
+V1.S7 | A | 'built it up in layers from what we were already doing' is abstract and not how someone would say it aloud
+V1.S28 | C | how changes carry across screens is a working detail the idea does not need
+V1.S29 | A | 'They're changed too, unless I say otherwise' is a clipped, passive tag on S28
+V1.S29 | C | the exception rule is inner detail a stranger does not need
+V1.S33 | A | 'So I had us add a check for it' is stiff, nobody says 'had us add' naturally
+V1.S42 | A | a tidy closing line that adds little and sounds like a sign-off
+V1.S53 | B | told as what the harness has or has not handled rather than what we run into
+V1.S55 | A | 'Those are the parts we adjust' is a neat wrap-up clause

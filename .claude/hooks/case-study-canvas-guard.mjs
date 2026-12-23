@@ -6,6 +6,7 @@
 //   2. the canvas holds only the Master artboard and the versions of one block ("<Block> · A" to "· C");
 //   3. every artboard sent keeps his block anatomy: no capitals except numbered sub point labels ("01. Progress"),
 //      headlines (40px) at exactly three lines at their width;
+//   7. three cold readers passed the exact words of the version being sent (his 23 Dec: "why would you skip the reader check?");
 //   4. its copy passes reference/cs2/check-copy.mjs (dashes, Oxford commas, quotes, AI vocabulary, colleague names).
 // Headline lines are estimated at 0.42em a character, calibrated on his built framework headlines (121 characters at 719px
 // and 135 at 842px are three lines each). The method itself lives in .claude/skills/case-study-canvas/SKILL.md. Tests: .claude/hooks/tests/case-study-canvas-guard-cases.mjs
@@ -13,10 +14,17 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { readerCheck } from './lib-reader-check.mjs';
 
 let p; try { p = JSON.parse(fs.readFileSync(0, 'utf8')); } catch { process.exit(0); }
 const input = p.tool_input || {};
-if (p.tool_name !== 'Artifact' || input.asset || (input.action && input.action !== 'publish') || input.type_url) process.exit(0);
+// The canvas is also sent with the claude-artifacts server's own tools, which the Artifact matcher never saw.
+const served = /^mcp__.*__(publish_files|edit_version)$/.exec(p.tool_name || '');
+if (served && served[1] === 'edit_version') {
+  if (input.slug === 'b1fadeff-cc5d-411c-8ade-93b7bacb5342' && /\.dc\.html$/.test(input.path || '')) { console.error('Case study canvas copy is sent as a file with publish_files, so the checks can read it. An inline edit cannot be checked.'); process.exit(2); }
+  process.exit(0);
+}
+if ((p.tool_name !== 'Artifact' && !served) || input.asset || (input.action && input.action !== 'publish') || input.type_url) process.exit(0);
 const root = input.root;
 const sent = [];
 if (input.file_path) sent.push(input.file_path);
@@ -28,7 +36,8 @@ if (input.files && typeof input.files === 'object' && !Array.isArray(input.files
     else if (root) sent.push(path.join(root, k));
   }
 }
-const indexPath = [root && path.join(root, 'project', 'canvas.json'), ...sent.filter(f => /canvas\.json$/.test(f))].find(f => f && fs.existsSync(f));
+if (served) for (const x of Array.isArray(input.files) ? input.files : []) if (x && x.path) sent.push(x.path);
+const indexPath = [root && path.join(root, 'project', 'canvas.json'), ...sent.filter(f => /canvas\.json$/.test(f)), ...sent.filter(f => /\.dc\.html$/.test(f)).map(f => path.join(path.dirname(f), 'canvas.json'))].find(f => f && fs.existsSync(f));
 if (!indexPath) process.exit(0);
 let index; try { index = JSON.parse(fs.readFileSync(indexPath, 'utf8')); } catch { process.exit(0); }
 if (!/\bcs\s?\d|case stud/i.test(index.title || '')) process.exit(0);
@@ -95,6 +104,12 @@ for (const f of sent.filter(f => /\.dc\.html$/.test(f) && fs.existsSync(f))) {
       if (lines !== 3) problems.push(`${name}: the headline "${text.slice(0, 50)}" runs about ${lines} lines at ${w}px. His headlines run exactly three lines at their width (his 18 Dec note); resize the message to fit.`);
     }
     if (/^(p|h[1-6]|li)$/i.test(m[1])) pieces.push(text);
+  }
+  // 7. The reader check passed on these exact words, on every version he is about to read
+  if (/·\s+[ABC]$/.test(((index.boards || {})[name] || {}).title || '')) {
+    const mine = [...html.matchAll(/<(p|h[1-6]|li)\b[^>]*>([\s\S]*?)<\/\1>/gi)].map(m => unesc(m[2])).filter(Boolean);
+    const r = readerCheck(process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd(), mine);
+    if (r) problems.push(`${name}: ${r}`);
   }
   // 5. A Mondai case study's hero says what the product is: the framework page's own line, under the Mondai mark
   //    (his 15 and 16 Dec notes: "It should be the exact same text from the other Mondai one").
