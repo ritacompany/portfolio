@@ -6,6 +6,9 @@ shapes the composition and keeps a desktop version plus three tablet and three p
 - What he asked for, one row each: `ASKS.md`. What proves each row: `GATES.md`.
 - `boards.js` is made from the canvas boards in `docs/rebus/canvas/project` by `node import/import.mjs`. Bring those files up to date from the live canvas before running it.
 - `engine.js` draws a board, `model.js` changes one, `app.js` is the screen. `tool.css` and `tool.js` are the tool starter, unchanged.
+- `now.js` holds the three boards he settled on 23 Dec (51, 52b and 58), made by `node import/now.mjs`. Everything earlier stays in the tool under Earlier rounds.
+- `art/` holds his cutouts without a white edge. `edge.js` traces an image so its border can follow the outline: smooth, scissors or torn.
+- `play.js` holds the interactions for 52b and 58. They run in full screen on the edited board; 51 stays still until he picks one.
 - The live tool: https://claude.ai/artifact/JfbJUbRAUQtdgmkmwFF92G (private). Publish a new build over it with the same slug; saved work lives in its database and stays.
 - `node build.mjs` makes the one file to publish, `dist/rebus-composer.html`.
 
@@ -15,6 +18,7 @@ Run from this folder. Each finishes in well under a minute.
 
 - `node check/fidelity.mjs`: every board against the canvas board it came from. `--plant` breaks them on purpose.
 - `node check/asks.mjs`: one real browser test per ask. Name some to run only those (`G5 G7`). `--plant` breaks the tool one way per test and wants each one noticed.
+- `node check/saved.mjs <boards dump> <older build>`: his saved boards still open exactly as he left them.
 - The tool defaults checker from the harness repo, on the built file.
 
 ## Taking a finished board back to the canvas

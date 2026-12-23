@@ -16,7 +16,7 @@
     for (const row of b.rows) { const i = row.items.findIndex((x) => x.id === id); if (i >= 0) return { it: row.items[i], row, i }; }
     const i = b.free.findIndex((x) => x.id === id); return i >= 0 ? { it: b.free[i], row: null, i } : null;
   }
-  const isPic = (i) => i.k === 'p', isText = (i) => i.k === 't';
+  const isPic = (i) => i.k === 'p', isText = (i) => i.k === 't', isCut = E.isCut;
   const live = (row) => row.items.filter((i) => !i.off);
   const capOf = (row) => Math.max(0, ...live(row).filter(isText).map((i) => E.size(i).h));
   function cols(W) { // the site grid: 12 columns, then 8, then 4
@@ -41,7 +41,8 @@
   function pictures(b) { // reading order
     const pos = new Map(E.layout(b).map((n) => [n.it.id, n])), out = [];
     b.rows.forEach((row) => live(row).filter(isPic).forEach((it) => out.push({ it, row, u: ownerOf(row, it) })));
-    b.free.filter((i) => isPic(i) && !i.off).forEach((it) => out.push({ it, row: null, u: null }));
+    const F = b.free.filter((i) => isPic(i) && !i.off), C = F.some(isCut) ? cellsOf(b) : null, home = (i) => { const c = C && isCut(i) && C.find((c) => c.row && c.mem.includes(i)), t = c && live(c.row).find(isText); return t ? t.u : null; }; // a cutout belongs to the tag whose row it lies in
+    F.forEach((it) => out.push({ it, row: null, u: home(it) }));
     return out.sort((p, q) => { const a = pos.get(p.it.id), c = pos.get(q.it.id); return Math.abs(a.cy - c.cy) > 30 ? a.cy - c.cy : a.cx - c.cx; });
   }
 
@@ -158,7 +159,7 @@
   function fitCell(c, top, h) { // everything in a cell keeps its place in it; small labels keep their distance from the nearer rule
     const k = h / c.h, at = (y) => top + (y - c.top) * k;
     [c.row, ...c.loose].filter(Boolean).forEach((r) => { r.y = at(midOf(r)) + capOf(r) / 2; });
-    c.mem.forEach((i) => { if (isText(i)) { i.cy = i.cy - c.top < c.h / 2 ? top + i.cy - c.top : top + h - (c.top + c.h - i.cy); return; } i.cy = at(i.cy); if (isPic(i) || i.h > 4) i.h = Math.max(2, i.h * k); });
+    c.mem.forEach((i) => { if (isText(i)) { i.cy = i.cy - c.top < c.h / 2 ? top + i.cy - c.top : top + h - (c.top + c.h - i.cy); return; } i.cy = at(i.cy); if (isCut(i)) return; if (isPic(i) || i.h > 4) i.h = Math.max(2, i.h * k); });
     c.band.cy = top + h / 2; c.band.h = h; c.top = top; c.h = h;
   }
   function stack(b, C, hOf, top = C[0].top) { // cells one under the other with no space between
@@ -262,6 +263,7 @@
     const rs = (i, rot) => {
       const q = Math.abs(((rot - r) % 180 + 180) % 180 - 90) < 45, X = q ? fy : fx, Y = q ? fx : fy;
       if (isText(i)) { if (uniform) i.fs = clamp(i.fs * fx, 4, 2000); else { i.sx = clamp(i.sx * X, 0.05, 20); i.sy = clamp(i.sy * Y, 0.05, 20); } }
+      else if (isCut(i)) { const k = Math.abs(X - 1) < 1e-9 ? Y : Math.abs(Y - 1) < 1e-9 ? X : Math.sqrt(X * Y); i.w = Math.max(2, i.w * k); i.h = Math.max(2, i.h * k); } // a cutout never stretches
       else { i.w = Math.max(2, i.w * X); i.h = Math.max(2, i.h * Y); }
     };
     b.rows.forEach((row) => {
@@ -333,7 +335,7 @@
 
   // ---------- where lines start
   function hits(b, row, x, w) { // loose pictures a line would run over at x
-    const cap = capOf(row) || 60; return b.free.some((i) => isPic(i) && !i.off && i.cx + i.w / 2 > x - 12 && i.cx - i.w / 2 < x + w + 12 && i.cy + i.h / 2 > row.y - cap && i.cy - i.h / 2 < row.y);
+    const cap = capOf(row) || 60; return b.free.some((i) => isPic(i) && !isCut(i) && !i.off && i.cx + i.w / 2 > x - 12 && i.cx - i.w / 2 < x + w + 12 && i.cy + i.h / 2 > row.y - cap && i.cy - i.h / 2 < row.y);
   }
   const rowW = (row) => { let w = 0; live(row).forEach((i, n) => { w += E.size(i).w + (n ? i.gap || 0 : 0); }); return w; };
   function rowBox(b, row) { const w = rowW(row); return { w, l: row.al === 'c' ? row.x - w / 2 : row.al === 'r' ? row.x - w : row.x }; }
@@ -395,7 +397,7 @@
     b.rows.forEach((r) => { r.x *= k; r.y *= k; if (r.x0 != null) r.x0 *= k; if (r.home) { r.home.x *= k; r.home.y *= k; } });
     all(b).forEach((i) => {
       if (isText(i)) i.fs *= k; else { i.w *= k; i.h *= k; }
-      if (i.cx != null) { i.cx *= k; i.cy *= k; } if (i.gap) i.gap *= k; if (i.oy) i.oy *= k;
+      if (i.cx != null) { i.cx *= k; i.cy *= k; } if (i.gap) i.gap *= k; if (i.oy) i.oy *= k; if (i.ew) i.ew *= k;
       ['br', 'bd', 'cp'].forEach((p) => { if (typeof i[p] === 'string') i[p] = i[p].replace(/(\d*\.?\d+)px/g, (m, v) => (+v > 400 ? m : +(v * k).toFixed(2) + 'px')); });
     });
     b.W = W || Math.round(b.W * k); b.H = Math.round(b.H * k); if (b.tm != null) b.tm *= k;
@@ -412,6 +414,12 @@
     if (like) { const f = cap / like.h; p.h = +cap.toFixed(2); p.w = +clamp(like.w * f, cap * 0.5, cap * 1.8).toFixed(2); if (like.shape) p.shape = like.shape; else { if (like.br) p.br = like.br; if (like.cp) p.cp = like.cp; } } else p.shape = names[b.made % names.length];
     return p;
   }
+  function addCut(b, u, row) { // one more cutout on a board of cutouts: the next one not used yet, in the wider space beside the words
+    const all = pictures(b).map((p) => p.it), like = all.filter(isCut), art = root.REBUS_ART || {}, names = Object.keys(art), used = new Set(all.map((i) => i.img)); if (!like.length || !names.length) return null;
+    const key = names.find((n) => !used.has(n)) || names[(b.made || 0) % names.length], a = art[key], h = med(like.map((i) => i.h)), k = Math.sqrt(h * h * 1.1 / (a.w * a.h)), w = a.w * k, q0 = rowBox(b, row), sp = [[q0.l / 2, q0.l], [(q0.l + q0.w + b.W) / 2, b.W - q0.l - q0.w]].sort((p, q) => q[1] - p[1])[0];
+    b.made = (b.made || 0) + 1; const { fit, clear, ew, ec, es, sh } = like[0], near = all.some((i) => Math.abs(i.cx - sp[0]) < w * 0.7 && Math.abs(i.cy - midOf(row)) < h * 0.5);
+    const p = { k: 'p', id: uid('e'), z: Math.max(...like.map((i) => i.z || 0)), cx: near ? q0.l + q0.w * (0.25 + 0.17 * (b.made % 4)) : sp[0], cy: midOf(row), w, h: a.h * k, rot: (b.made * 5 % 13 - 6) * 1.7, img: key, fit, clear, ew, ec, es, sh, u: uid('u') }; b.free.push(p); return p;
+  }
   const between = (b, row) => { const g = gaps(b).map((i) => i.gap || 0).filter((v) => v > 2); return g.length ? med(g) : capOf(row) * 0.18; };
   function fitRow(b, row, was) { // a line that sat inside the margins stays inside them
     const m = cols(b.W).m; if (was > b.W - m + 1 || row.rot) return; const q = rowBox(b, row), over = q.l + q.w - (b.W - m); if (over <= 0) return;
@@ -422,6 +430,7 @@
     b.bin = b.bin || []; const t = tags(b).find((x) => x.u === u); if (!t) return null; const row = t.rows[t.rows.length - 1], q0 = rowBox(b, row), was = q0.l + q0.w;
     const n = b.bin.map((x, i) => (x.u === u && (where === 'both' || (where === 'letters') === !!x.pic.let) ? i : -1)).filter((i) => i >= 0).pop();
     if (n != null) return restore(b, b.bin.splice(n, 1)[0]);
+    if (where !== 'letters') { const c = addCut(b, u, row); if (c) return c; }
     const lets = cells(row, u).filter((c) => c.pic).length, outs = live(row).filter((i) => isPic(i) && !i.let && ownerOf(row, i) === u).length;
     if (where === 'letters' || (where === 'both' && lets <= outs)) {
       const cs = cells(row, u), order = 'OACIUEDTSNL'; let k = -1;
@@ -440,7 +449,7 @@
   }
   function dropPic(b, id) {
     b.bin = b.bin || []; const f = find(b, id); if (!f) return;
-    if (!f.row) { b.free.splice(f.i, 1); b.bin.push({ free: 1, pic: f.it }); return; }
+    if (!f.row) { const own = isCut(f.it) ? pictures(b).find((p) => p.it === f.it) : null; b.free.splice(f.i, 1); b.bin.push({ free: 1, u: (own && own.u) || undefined, pic: f.it }); return; }
     const u = ownerOf(f.row, f.it);
     if (f.it.let && f.it.u === u) { const next = f.row.items[f.i + 1], r = picToLetter(f.row, u, id); if (r) { b.bin.push({ u, row: f.row.id, n: r.n, pic: r.pic, next: next ? next.gap : null }); return; } }
     f.row.items.splice(f.i, 1); b.bin.push({ u: u || undefined, row: f.row.id, at: f.i, pic: f.it, x: f.row.x });
@@ -477,11 +486,11 @@
 
   // ---------- colour
   const HEX = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi, norm = (h) => { h = h.toLowerCase(); return h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h; };
-  const PAINT = ['c', 'bg', 'bd', 'svg'];
+  const PAINT = ['c', 'bg', 'bd', 'svg', 'ec'];
   function colours(b, ids) {
     const m = new Map(), add = (s, role) => { new Set((String(s).match(HEX) || []).map(norm)).forEach((h) => { const e = m.get(h) || { hex: h, n: 0, roles: new Set() }; e.n++; e.roles.add(role); m.set(h, e); }); };
     if (!ids || !ids.size) add(b.bg, 'Background');
-    all(b).forEach((i) => { if (i.off || (ids && ids.size && !ids.has(i.id))) return; PAINT.forEach((p) => { if (typeof i[p] === 'string' && !(p === 'c' && !isText(i))) add(i[p], isText(i) ? (i.lab ? 'Labels' : 'Words') : isPic(i) ? 'Pictures' : 'Lines and shapes'); }); });
+    all(b).forEach((i) => { if (i.off || (ids && ids.size && !ids.has(i.id))) return; PAINT.forEach((p) => { if (typeof i[p] === 'string' && !(p === 'c' && !isText(i)) && !(p === 'ec' && !(i.ew > 0)) && !(p === 'bg' && isCut(i))) add(i[p], isText(i) ? (i.lab ? 'Labels' : 'Words') : isPic(i) ? 'Pictures' : 'Lines and shapes'); }); });
     return [...m.values()].sort((p, q) => (q.roles.has('Background') - p.roles.has('Background')) || q.n - p.n);
   }
   function recolour(b, from, to, ids) {
@@ -514,14 +523,17 @@
       its.forEach((i, m) => { if (isText(i)) { i.fs *= k; if (mode === 'edge') i.sy *= kw / k; } else { i.w *= k; i.h *= kw; } i.gap = m ? (i.gap || 0) * k : 0; i.oy = (i.oy || 0) * kw; });
       const w = rowW({ items: its }), pos = E.layout(src).filter((q) => q.row && q.row.id === r.id && isText(q.it)), left = pos.length ? mean(pos.map((q) => q.cx)) < src.W * 0.5 : true, x = mode === 'edge' || left ? g.m : W - g.m - w;
       const mid = y + (mode === 'edge' ? cap * 0.85 : H / 2); rows.push({ id: uid('r'), rot: 0, al: 'l', x, y: mid + cap / 2, items: its });
-      const inl = live(r).filter((i) => isPic(i) && !i.let), loose = b.free.filter((i) => isPic(i) && !i.off && i.cy > t0 && i.cy < t0 + p0 && i.h <= p0 * 1.3); loose.forEach((i) => used.add(i.id));
+      const inl = live(r).filter((i) => isPic(i) && !i.let), loose = b.free.filter((i) => isPic(i) && !isCut(i) && !i.off && i.cy > t0 && i.cy < t0 + p0 && i.h <= p0 * 1.3); loose.forEach((i) => used.add(i.id));
+      const cuts = b.free.filter((i) => isCut(i) && !i.off && i.cy > t0 && i.cy < t0 + p0); cuts.forEach((i) => used.add(i.id));
+      const at0 = pos.length ? Math.min(...pos.map((q) => q.cx - q.w / 2)) : 0, wide0 = pos.length ? Math.max(...pos.map((q) => q.cx + q.w / 2)) - at0 : 1;
+      cuts.sort((p, q) => q.w * q.h - p.w * p.h).slice(0, W < 500 ? 1 : 2).forEach((i) => { const s = mode === 'edge' ? strip * 1.35 / p0 : Math.min(H / p0, kw * 1.25), iw = i.w * s, share = (i.cx - at0) / wide0, over = share >= 0 && share <= 1, L = x - g.m, R = W - g.m - x - w, side = L > R ? x / 2 : (x + w + W) / 2; free.push({ ...clone(i), w: iw, h: i.h * s, ew: (i.ew || 0) * Math.max(s, 0.4), cx: clamp(over ? x + share * w : Math.max(L, R) > iw * 0.6 ? side : share < 0 ? iw / 2 : W - iw / 2, iw * 0.4, W - iw * 0.4), cy: y + (i.cy - t0) / p0 * H }); });
       const pic = [...inl, ...loose].sort((p, q) => q.w * q.h - p.w * p.h).slice(0, 1)[0];
       if (pic) { const sp = cap * 0.35, room = mode === 'edge' ? use : use - w - sp, h = mode === 'edge' ? strip : Math.min(H * 0.86, H * clamp(pic.h / p0, 0.5, 1)), pw = mode === 'edge' ? use : Math.max(room, 0); if (pw >= h * 0.25) { const it = { ...clone(pic), w: pw, h, rot: 0, cx: mode === 'edge' ? W / 2 : left ? W - g.m - pw / 2 : g.m + pw / 2, cy: mode === 'edge' ? y + cap * 1.65 + strip / 2 : mid }; if (typeof it.br === 'string') it.br = it.br.replace(/(\d*\.?\d+)px/g, (m, v) => (+v > 400 ? m : +(v * Math.min(1, h / pic.h)).toFixed(1) + 'px')); delete it.gap; delete it.oy; free.push(it); } }
       b.free.forEach((i) => { if (i.k !== 'b' || i.off || used.has(i.id) || i.w < src.W * 0.6 || i.cy < t0 - 1 || i.cy >= t0 + p0 - 1) return; used.add(i.id); free.push({ ...i, cx: W / 2, w: i.w >= src.W ? W : use, h: i.h > 6 ? i.h / p0 * H : i.h, cy: y + (i.cy - t0) / p0 * H }); });
       y += H;
     });
     b.free.forEach((i) => { if (i.k !== 'b' || i.off || used.has(i.id) || i.w < src.W * 0.6) return; const up = i.cy < top0(R[0]); free.push({ ...i, cx: W / 2, w: i.w >= src.W ? W : use, h: i.h > 6 ? i.h * k0 : i.h, cy: up ? first - (top0(R[0]) - i.cy) * k0 : y + (i.cy - top0(R[R.length - 1]) - p0) * k0 }); });
-    b.rows = rows; b.free = free; b.W = W; b.H = Math.round(y + g.m * 1.5); delete b.made; return b;
+    b.rows = rows; b.free = free; b.W = W; b.H = Math.round(free.some(isCut) ? y + Math.max(0, src.H - Math.max(...src.free.filter((i) => i.k === 'b' && i.w >= src.W && i.h > 30).map((i) => i.cy + i.h / 2))) * k0 : y + g.m * 1.5); delete b.made; return b;
   }
   function derive(src, dev, take) {
     const b = clone(src), W = dev === 'T' ? 768 : 390; delete b.bin; delete b.place; delete b.down; delete b.tm; delete b.cut;
@@ -577,5 +589,5 @@
     b.rows = rows; b.free = free; b.W = W; b.H = Math.round(Math.max(y, bottom(b)) + Math.max(g.m, 24)); delete b.made; return b;
   }
 
-  root.RM = { cellsOf, markCells, mend, topMargin, botMargin, placeText, holdText, roomOf, setBottom, setHeight, pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
+  root.RM = { cellsOf, markCells, mend, topMargin, botMargin, placeText, holdText, roomOf, setBottom, setHeight, pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isCut, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
 })(window);

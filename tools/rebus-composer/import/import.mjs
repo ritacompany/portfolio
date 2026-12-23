@@ -1,19 +1,19 @@
 // Reads the boards on the Rebus section canvas (docs/rebus/canvas/project) and writes boards.js: the same boards as data.
 // It renders each board in Chromium, measures every word, picture and shape, and files them into lines.
 import { createRequire } from 'node:module';
-import { readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const here = dirname(fileURLToPath(import.meta.url)), tool = join(here, '..'), src = join(tool, '../../docs/rebus/canvas/project');
 const canvas = JSON.parse(readFileSync(join(src, 'canvas.json'), 'utf8'));
 const b64 = (w) => `url(data:font/woff2;base64,${readFileSync(join(tool, `fonts/satoshi-${w}.woff2`)).toString('base64')})`;
-export const page = (name) => readFileSync(join(src, name), 'utf8')
+export const page = (name) => readFileSync(existsSync(join(src, name)) ? join(src, name) : join(here, name), 'utf8')
   .replace('url("/_blob/a7a05ede7089ef4927f19af1bd87070c")', b64(500)).replace('url("/_blob/173a78441da44ff5b5d28d24afe2ff98")', b64(700))
   .replace(/<script src="[^"]*"><\/script>/, '');
-const engine = readFileSync(join(tool, 'engine.js'), 'utf8');
+export const engine = readFileSync(join(tool, 'engine.js'), 'utf8');
 
-function extract(TAGS) {
+export function extract(TAGS) {
   const rootEl = document.querySelector('x-dc > div'), R = rootEl.getBoundingClientRect();
   const hex = (s) => s.replace(/rgba?\(([^)]+)\)/g, (m, a) => {
     const p = a.split(/[ ,/]+/).filter(Boolean).map(Number), h = (v) => Math.round(v).toString(16).padStart(2, '0');
@@ -188,7 +188,7 @@ function extract(TAGS) {
   return { W, H, bg: hex(cs0.backgroundImage === 'none' ? cs0.backgroundColor : cs0.backgroundImage), rows, free };
 }
 
-const TAGS = ['systems thinker', 'collaborative', 'occasional idiot', 'future-minded', 'cat dad', 'impact-driven', 'people-focused', 'nuance-led', 'intentional design', 'verbal processor', 'pattern finder', 'homosexual', "an eye for what's quietly moving the needle", 'a proclivity for pattern recognition', 'the kind of energy that pulls people in'];
+export const TAGS = ['systems thinker', 'collaborative', 'occasional idiot', 'future-minded', 'cat dad', 'impact-driven', 'people-focused', 'nuance-led', 'intentional design', 'verbal processor', 'pattern finder', 'homosexual', "an eye for what's quietly moving the needle", 'a proclivity for pattern recognition', 'the kind of energy that pulls people in'];
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const b = await chromium.launch(), out = [];
   const names = Object.keys(canvas.boards);

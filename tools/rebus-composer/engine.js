@@ -66,10 +66,14 @@
     star: { cp: 'polygon(50% 2%,57% 20%,75% 9%,73% 29%,95% 28%,81% 43%,99% 55%,78% 61%,88% 80%,67% 77%,65% 98%,51% 83%,38% 98%,34% 78%,13% 84%,22% 65%,2% 56%,20% 45%,7% 28%,28% 29%,26% 9%,44% 20%)' },
     blob: { br: '40% 60% 50% 50%' },
   };
+  // a cutout is an image shown whole with nothing behind it: its border follows the image, not the box
+  const isCut = (i) => i.k === 'p' && !!i.img && !!i.clear && i.fit === 'contain';
+  const shadowOf = (v) => `filter:drop-shadow(${n2(v * 0.012)}px ${n2(v * 0.03)}px ${n2(v * 0.045)}px rgba(0,0,0,${n2(0.12 + v * 0.0042)}));`;
   // css for the box itself; img(id) gives a url for an uploaded picture
   function boxCss(n) {
     const i = n.it; let s = '';
     if (i.op != null && i.op !== 1) s += `opacity:${n2(i.op)};`;
+    if (isCut(i)) return s + (i.sh ? shadowOf(i.sh) : '');
     if (i.k === 'p' || i.k === 'b') {
       const sh = i.shape && SHAPES[i.shape];
       const br = sh ? sh.br : i.br, cp = sh ? sh.cp : i.cp;
@@ -79,6 +83,21 @@
     }
     return s;
   }
+  function cutout(n, img) {
+    const i = n.it, u = img && img(i.img), flip = i.flip ? 'transform:scaleX(-1);' : ''; if (!u) return '';
+    const e = i.ew > 0 && img.edge ? img.edge(i.img) : null; let line = '';
+    if (e) { // twice the thickness, because the image covers the inner half of the line
+      const k = Math.max(e.w / n.w, e.h / n.h), how = RE_EDGE.includes(i.es) ? i.es : 'smooth', join = how === 'smooth' ? 'round' : how === 'cut' ? 'miter' : 'bevel', c = esc(i.ec || '#fcfbf7');
+      line = `<svg aria-hidden="true" data-edge="${how}" viewBox="0 0 ${e.w} ${e.h}" style="position:absolute;inset:0;width:100%;height:100%;display:block;overflow:visible;${flip}"><path d="${e[how]}" fill="${c}" fill-rule="evenodd" stroke="${c}" stroke-width="${n2(i.ew * 2 * k)}" stroke-linejoin="${join}" stroke-miterlimit="3"/></svg>`;
+    }
+    return line + `<img alt="" draggable="false" src="${u}" style="position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;${flip}">`;
+  }
+  const RE_EDGE = ['smooth', 'cut', 'torn'];
+  function boxEdge(n) { // a picture box keeps its border inside its own shape
+    const i = n.it; if (i.k !== 'p' || !(i.ew > 0)) return ''; const sh = i.shape && SHAPES[i.shape], cp = sh ? sh.cp : i.cp, c = esc(i.ec || '#fcfbf7'), poly = /^polygon\((.*)\)$/.exec(cp || '');
+    if (poly) { const px = (v, s) => (v.endsWith('%') ? parseFloat(v) / 100 * s : parseFloat(v)), pts = poly[1].split(',').map((p) => { const [a, b] = p.trim().split(/\s+/); return `${n2(px(a, n.w))},${n2(px(b, n.h))}`; }).join(' '); return `<svg aria-hidden="true" data-edge="box" viewBox="0 0 ${n2(n.w)} ${n2(n.h)}" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;display:block"><polygon points="${pts}" fill="none" stroke="${c}" stroke-width="${n2(i.ew * 2)}"/></svg>`; }
+    return `<i data-edge="box" style="position:absolute;inset:0;box-sizing:border-box;border:${n2(Math.min(i.ew, n.w / 2, n.h / 2))}px solid ${c};border-radius:inherit"></i>`;
+  }
   function inner(n, img) {
     const i = n.it;
     if (i.k === 't') {
@@ -87,19 +106,20 @@
       return `<span style="position:absolute;left:0;bottom:0;height:${n2(c.cap * i.fs)}px;transform:${tf};transform-origin:0 100%"><span style="display:block;margin-top:${n2(c.cap * i.fs - base)}px;font:${i.wt} ${n2(i.fs)}px/1 ${esc(fam(i.f))};letter-spacing:${+i.tr.toFixed(4)}em;color:${i.c};white-space:pre;text-transform:none">${esc(i.s)}</span></span>`;
     }
     if (i.k === 's') return i.svg;
+    if (isCut(i)) return cutout(n, img);
     if (i.k === 'p' && i.img) {
-      const u = img && img(i.img); if (!u) return '';
-      return `<img alt="" draggable="false" src="${u}" style="position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:${i.fit || 'cover'};object-position:${n2(i.px ?? 50)}% ${n2(i.py ?? 50)}%;transform:scale(${n2(i.zoom || 1)}) ${i.flip ? 'scaleX(-1)' : ''};transform-origin:${n2(i.px ?? 50)}% ${n2(i.py ?? 50)}%">`;
+      const u = img && img(i.img); if (!u) return boxEdge(n);
+      return `<img alt="" draggable="false" src="${u}" style="position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:${i.fit || 'cover'};object-position:${n2(i.px ?? 50)}% ${n2(i.py ?? 50)}%;transform:scale(${n2(i.zoom || 1)}) ${i.flip ? 'scaleX(-1)' : ''};transform-origin:${n2(i.px ?? 50)}% ${n2(i.py ?? 50)}%">` + boxEdge(n);
     }
-    return '';
+    return boxEdge(n);
   }
   const place = (n) => `left:${n2(n.cx - n.w / 2)}px;top:${n2(n.cy - n.h / 2)}px;width:${n2(n.w)}px;height:${n2(n.h)}px;${n.rot ? `transform:rotate(${n2(n.rot)}deg);` : ''}`;
-  const clip = (n) => (n.it.k === 'p' ? 'overflow:hidden;' : '');
+  const clip = (n) => (n.it.k === 'p' && !isCut(n.it) ? 'overflow:hidden;' : '');
   function html(b, img) {
     return layout(b).map((n) => {
       const i = n.it, a = i.k === 'p' ? ' data-picture-slot' + (i.let ? ` data-letter="${esc(i.let.toLowerCase())}"` : '') : i.k === 't' && i.lab ? ' data-label' : '';
-      return `<div${a} style="position:absolute;box-sizing:border-box;${place(n)}${boxCss(n)}${clip(n)}">${inner(n, img)}</div>`;
+      return `<div${a} data-i="${esc(i.id)}" style="position:absolute;box-sizing:border-box;${place(n)}${boxCss(n)}${clip(n)}">${inner(n, img)}</div>`;
     }).join('\n');
   }
-  root.RE = { layout, size, face, run, html, inner, boxCss, place, clip, fam, SHAPES, reset, n2, esc };
+  root.RE = { layout, size, face, run, html, inner, boxCss, place, clip, isCut, fam, SHAPES, reset, n2, esc };
 })(window);

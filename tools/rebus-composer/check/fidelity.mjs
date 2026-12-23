@@ -7,6 +7,7 @@ import { page as source } from '../import/import.mjs';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const tool = join(dirname(fileURLToPath(import.meta.url)), '..'), out = process.env.SHOTS; if (out) mkdirSync(out, { recursive: true });
 const boards = JSON.parse(readFileSync(join(tool, 'boards.js'), 'utf8').replace(/^[\s\S]*?window\.REBUS_BOARDS = /, '').replace(/;\s*$/, ''));
+const now = (await import('node:vm')).default.runInNewContext(`const window = {}; ${readFileSync(join(tool, 'now.js'), 'utf8')}; JSON.stringify(window.REBUS_NOW)`); boards.push(JSON.parse(now).find((b) => b.id === 'Now58')); const FROM = { Now58: 'ThingsLines' };
 const b64 = (w) => `url(data:font/woff2;base64,${readFileSync(join(tool, `fonts/satoshi-${w}.woff2`)).toString('base64')})`;
 const css = [400, 500, 700].map((w) => `@font-face{font-family:Satoshi;src:${b64(w)};font-weight:${w}}`).join('');
 const engine = readFileSync(join(tool, 'engine.js'), 'utf8');
@@ -16,7 +17,7 @@ await Promise.all(Array.from({ length: 6 }, async () => {
   const p = await b.newPage({ viewport: { width: 1440, height: 900 }, ignoreHTTPSErrors: true }), c = await b.newPage();
   while (q.length) {
     const bd = q.shift(), clip = { x: 0, y: 0, width: bd.W, height: bd.H };
-    await p.setContent(source(bd.id + '.dc.html'), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+    await p.setContent(source((FROM[bd.id] || bd.id) + '.dc.html'), { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     const A = await p.screenshot({ clip, fullPage: true });
     if (plant && bd.rows[0]) bd.rows[0].items[0].tr = (bd.rows[0].items[0].tr || 0) + 0.04, bd.rows.forEach((r) => { r.y += 6; });
     await p.setContent(`<style>${css}body{margin:0}</style><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=UnifrakturMaguntia&display=swap"><div id=o style="position:relative;overflow:hidden;width:${bd.W}px;height:${bd.H}px;background:${bd.bg}"></div>`, { waitUntil: 'load' });

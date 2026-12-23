@@ -2,11 +2,12 @@
 // this file is selection, handles, panels, pictures, saving and hand back.
 (function () {
   const q = (s, r = document) => r.querySelector(s), qa = (s, r = document) => [...r.querySelectorAll(s)];
-  const M = window.RM, E = window.RE, { clone, clamp, isText, isPic } = M;
-  const ORIG = new Map(window.REBUS_BOARDS.map((b) => [b.id, b]));
-  const RECENT = ['58.5', '58', '59', '52b', '52', '51', '44'];
-  const st = Tool.store('rebus-composer', { board: 'Hybrid', dev: 'D', takeT: 'A', takeP: 'A', snap: true, grid: false, keep: true, where: 'both' });
+  const M = window.RM, E = window.RE, { clone, clamp, isText, isPic, isCut } = M;
+  const ORIG = new Map([...window.REBUS_BOARDS, ...window.REBUS_NOW].map((b) => [b.id, b])), ART = window.REBUS_ART;
+  const NOW = window.REBUS_NOW.map((b) => b.id), FIRST = NOW[0]; // the boards he picked on 23 Dec; everything else is an earlier round
+  const st = Tool.store('rebus-composer', { board: FIRST, dev: 'D', takeT: 'A', takeP: 'A', snap: true, grid: false, keep: true, where: 'both' });
   const S = () => st.get();
+  if (S().round !== NOW.join()) st.set({ round: NOW.join(), board: FIRST, dev: 'D', oldOpen: false });
   const n0 = (v) => Math.round(v), n1 = (v) => +(+v).toFixed(1);
 
   // ---------- icons, one stroke weight
@@ -34,17 +35,17 @@
   const mended = (d) => { if (d.fmt === 3) return d; if (d.fmt === 2 || (d.v.D && d.v.D.down)) Object.values(d.v).forEach((b) => { if (!b.down) return; const m = b.down === 'top' ? b.mt : b.mb, o = ORIG.get(d.base); if (M.cellsOf(b)) { if (o && M.cellsOf(o)) M.setBottom(b, M.botMargin(o)); if (b.down === 'both') b.down = 'mid'; } b.tm = m; delete b.mt; delete b.mb; M.holdText(b); }); if (!d.fmt) { const o = ORIG.get(d.base); if (o && d.v.D) M.mend(d.v.D, o); } d.fmt = 3; return d; }; // ruled boards saved before 23 Dec could have gaps between their cells
   const gone = new Map();
   ls.keys().filter((k) => k.startsWith(LS)).forEach((k) => adopt(ls.get(k)));
-  if (!docs.has(S().board)) st.set({ board: 'Hybrid' });
+  if (!docs.has(S().board)) st.set({ board: FIRST });
   const doc = (id = S().board) => docs.get(id);
   const ver = (dev = S().dev) => (dev === 'D' ? 'D' : dev + S()['take' + dev]);
   const cache = new Map(); // versions never edited are made on demand, not stored
   function board(id, v) {
     const d = docs.get(id); if (d.v[v]) return d.v[v];
     const k = id + '/' + v; if (cache.has(k)) return cache.get(k);
-    const b = v === 'D' ? strip(ORIG.get(d.base) || ORIG.get('Hybrid')) : M.derive(board(id, 'D'), v[0], v[1]);
+    const b = v === 'D' ? strip(ORIG.get(d.base) || ORIG.get(FIRST)) : M.derive(board(id, 'D'), v[0], v[1]);
     cache.set(k, b); return b;
   }
-  const strip = (o) => ({ W: o.W, H: o.H, bg: o.bg, rows: clone(o.rows), free: clone(o.free) });
+  const strip = (o) => ({ W: o.W, H: o.H, bg: o.bg, rows: clone(o.rows), free: clone(o.free), ...(o.down ? { down: o.down, tm: o.tm } : {}) });
   const B = () => board(S().board, ver());
   function put(id, v, b) { const d = docs.get(id); d.v[v] = b; d.t = Date.now(); if (v === 'D') [...cache.keys()].filter((k) => k.startsWith(id + '/')).forEach((k) => cache.delete(k)); dirty(id); }
 
@@ -101,45 +102,63 @@
       snap.docs.forEach((s) => { const r = s.data(); if (!r || !r.id) return; seen.add(r.id); const mine = docs.get(r.id); if (mine && !r.del && mine.t !== (at0.get(r.id) || 0) && r.t > (at0.get(r.id) || 0) && r.t !== mine.t) { try { const o = JSON.parse(r.json), id = 'x' + M.uid(''); docs.set(id, { ...o, id, no: o.no + ' copy', made: Date.now(), t: Date.now(), base: o.base, v: { D: board(o.id, 'D'), ...o.v } }); dirty(id); later.add(r.id); toast('This board was also changed on another device. That version is kept as a copy.'); } catch (e) {} return; } const t = Math.max(mine ? mine.t : 0, gone.get(r.id) || 0); if (r.t > t) { try { const d = r.del ? r : JSON.parse(r.json); adopt(d); [...cache.keys()].filter((k) => k.startsWith(r.id + '/')).forEach((k) => cache.delete(k)); ls.set(LS + r.id, d); if (r.id === S().board) hit = true; } catch (e) {} } else if (t > r.t) later.add(r.id); });
       docs.forEach((d) => { if (d.t && !seen.has(d.id)) later.add(d.id); });
       const im = await db.collection('images').get(); im.docs.forEach((s) => { const r = s.data(); if (r && r.id && !pics.has(r.id)) pics.set(r.id, { ...r }); }); savePics();
-      dbReady = true; if (!docs.has(S().board)) st.set({ board: 'Hybrid' }); if (hit) { past.length = future.length = 0; sel.clear(); } lists(); draw(); syncPics(); if (later.size) flushDb(); else say('All changes saved');
+      dbReady = true; if (!docs.has(S().board)) st.set({ board: FIRST }); if (hit) { past.length = future.length = 0; sel.clear(); } lists(); draw(); syncPics(); if (later.size) flushDb(); else say('All changes saved');
     } catch (e) { say('Saved in this browser only'); }
   }
 
   // ---------- pictures he uploads: kept in this browser, and in his account when it is there
   const pics = new Map((ls.get('rebus:images') || []).map((p) => [p.id, p])), urls = new Map();
-  const savePics = () => ls.set('rebus:images', [...pics.values()].map(({ id, name, w, h, asset, t }) => ({ id, name, w, h, asset, t })));
+  const savePics = () => ls.set('rebus:images', [...pics.values()].map(({ id, name, w, h, asset, t, a }) => ({ id, name, w, h, asset, t, a })));
   const idb = new Promise((ok) => { try { const r = indexedDB.open('rebus-composer', 1); r.onupgradeneeded = () => r.result.createObjectStore('img'); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } });
   const idbDo = async (mode, f) => { const d = await idb; if (!d) return null; return new Promise((ok) => { try { const r = f(d.transaction('img', mode).objectStore('img')); r.onsuccess = () => ok(r.result); r.onerror = () => ok(null); } catch (e) { ok(null); } }); };
   const blobs = new Map();
+  const picOf = (id) => ART[id] || pics.get(id);
   function url(id) {
+    if (ART[id]) return ART[id].src;
     if (urls.has(id)) return urls.get(id); const p = pics.get(id); if (!p) return ''; urls.set(id, '');
     idbDo('readonly', (s) => s.get(id)).then((bl) => { if (bl) { blobs.set(id, bl); urls.set(id, URL.createObjectURL(bl)); } else if (p.asset) urls.set(id, '/_blob/' + p.asset); else { urls.delete(id); return; } redrawPics(); });
     return '';
   }
+  const edges = new Map(); // the outline of each image, read once
+  url.edge = (id) => {
+    if (edges.has(id)) return edges.get(id); const u = url(id); if (!u) return null; edges.set(id, null);
+    const i = new Image(); i.onload = () => { try { edges.set(id, window.RX.trace(i, i.naturalWidth || 1000, i.naturalHeight || 1000)); redrawPics(); } catch (e) {} }; i.src = u; return null;
+  };
+  const readArt = () => Promise.all(Object.keys(ART).map(async (k) => { const i = new Image(); i.src = ART[k].src; try { await i.decode(); edges.set(k, window.RX.trace(i, i.naturalWidth, i.naturalHeight)); } catch (e) {} }));
   const redrawPics = () => { qa('.frame').forEach((f) => { f._m = null; }); draw(); thumbs(); };
+  function seeThrough(im, w, h) { // where the picture itself sits when the file has a see through background; null when it is solid
+    const k = Math.min(1, 500 / Math.max(w, h)), c = document.createElement('canvas'), W = c.width = Math.max(1, n0(w * k)), H = c.height = Math.max(1, n0(h * k)), x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(im, 0, 0, W, H);
+    const D = x.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1, n = 0; for (let y = 0; y < H; y++) for (let q0 = 0; q0 < W; q0++) { const v = D[(y * W + q0) * 4 + 3]; if (v < 200) n++; if (v > 12) { x0 = Math.min(x0, q0); x1 = Math.max(x1, q0); y0 = Math.min(y0, y); y1 = Math.max(y1, y); } }
+    if (n < W * H * 0.01 || x1 < 0) return null; const X = Math.max(0, Math.floor((x0 - 1) / k)), Y = Math.max(0, Math.floor((y0 - 1) / k)); return { x: X, y: Y, w: Math.min(w, Math.ceil((x1 + 2) / k)) - X, h: Math.min(h, Math.ceil((y1 + 2) / k)) - Y };
+  }
   async function addFile(file) {
-    if (!file || !/^image\//.test(file.type)) return null; let bl = file, w = 0, h = 0;
+    if (!file || !/^image\//.test(file.type)) return null; let bl = file, w = 0, h = 0, a = false;
     try {
-      const im = await loadImg(file); w = im.naturalWidth || 1000; h = im.naturalHeight || 1000; const k = Math.min(1, 2400 / Math.max(w, h));
-      if (file.type !== 'image/svg+xml' && file.type !== 'image/gif' && (k < 1 || file.size > 3e6)) { const c = document.createElement('canvas'); c.width = n0(w * k); c.height = n0(h * k); c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); const o = await new Promise((r) => c.toBlob(r, 'image/webp', 0.9)); if (o) { bl = o; w = c.width; h = c.height; } }
+      const im = await loadImg(file); w = im.naturalWidth || 1000; h = im.naturalHeight || 1000; const flat = file.type === 'image/svg+xml' || file.type === 'image/gif', cut = seeThrough(im, w, h); a = !!cut;
+      const box = cut && !flat ? cut : { x: 0, y: 0, w, h }, k = Math.min(1, 2400 / Math.max(box.w, box.h)); // empty space round a PNG would make it hard to place, so it goes
+      if (!flat && (k < 1 || file.size > 3e6 || box.w < w - 2 || box.h < h - 2)) { const c = document.createElement('canvas'); c.width = n0(box.w * k); c.height = n0(box.h * k); c.getContext('2d').drawImage(im, box.x, box.y, box.w, box.h, 0, 0, c.width, c.height); const o = await new Promise((r) => c.toBlob(r, 'image/webp', 0.92)); if (o) { bl = o; w = c.width; h = c.height; } }
     } catch (e) { toast(`${file.name || 'That file'} could not be read as an image. Try a JPG, PNG, WebP or SVG.`); return null; }
-    const id = M.uid('img'); pics.set(id, { id, name: file.name || 'Pasted image', w, h, t: Date.now() }); blobs.set(id, bl); urls.set(id, URL.createObjectURL(bl)); savePics(); idbDo('readwrite', (s) => s.put(bl, id)); syncPics(); return id;
+    const id = M.uid('img'); pics.set(id, { id, name: file.name || 'Pasted image', w, h, a, t: Date.now() }); blobs.set(id, bl); urls.set(id, URL.createObjectURL(bl)); savePics(); idbDo('readwrite', (s) => s.put(bl, id)); syncPics(); return id;
   }
   const loadImg = (f) => new Promise((ok, no) => { const u = URL.createObjectURL(f), i = new Image(); i.onload = () => { ok(i); setTimeout(() => URL.revokeObjectURL(u), 2000); }; i.onerror = no; i.src = u; });
   let sending = false;
   async function syncPics() {
     if (!assets || sending) return; sending = true;
     for (const p of pics.values()) { if (p.asset || p.bad) continue; try { const bl = blobs.get(p.id) || await idbDo('readonly', (s) => s.get(p.id)); if (!bl) continue; const a = await assets.upload(bl); p.asset = a.id; savePics(); } catch (e) { p.bad = true; } }
-    if (db && dbReady) for (const p of pics.values()) if (p.asset && !p.sent) { try { await db.doc('images/' + p.id).set({ id: p.id, name: p.name, w: p.w, h: p.h, asset: p.asset, t: p.t }); p.sent = true; } catch (e) {} }
+    if (db && dbReady) for (const p of pics.values()) if (p.asset && !p.sent) { try { await db.doc('images/' + p.id).set({ id: p.id, name: p.name, w: p.w, h: p.h, asset: p.asset, t: p.t, a: !!p.a }); p.sent = true; } catch (e) {} }
     sending = false;
   }
   async function fill(files, targets) { // targets first, then empty pictures in reading order, then as new loose pictures
     const ids = []; for (const f of files) { const id = await addFile(f); if (id) ids.push(id); } if (!ids.length) return;
     const b = B(), P = M.pictures(b).map((p) => p.it), t = targets && targets.length ? targets : [], rest = P.filter((p) => !p.img && !t.includes(p.id)).map((p) => p.id), order = [...t, ...(ids.length > t.length ? rest : [])]; let put = 0, extra = 0;
-    edit((b) => { ids.forEach((id, n) => { const f = order[n] && M.find(b, order[n]); if (f) { setImg(f.it, id); put++; } else { const p = pics.get(id), w = b.W * 0.22, c = centreOf(b); b.free.push({ k: 'p', id: M.uid('e'), z: top(b), cx: c.x + extra * 24, cy: c.y + extra * 24, w, h: w * p.h / p.w, rot: 0, bg: '#38383d', u: M.uid('u'), img: id }); extra++; } }); });
+    edit((b) => { ids.forEach((id, n) => { const f = order[n] && M.find(b, order[n]); if (f) { setImg(f.it, id); put++; } else { const p = pics.get(id), w = b.W * 0.22, c = centreOf(b); b.free.push({ k: 'p', id: M.uid('e'), z: top(b), cx: c.x + extra * 24, cy: c.y + extra * 24, w, h: w * p.h / p.w, rot: 0, bg: '#38383d', u: M.uid('u'), img: id, ...(p.a ? { fit: 'contain', clear: true, ...lineOf(b) } : {}) }); extra++; } }); });
     panel(true); toast(extra ? `${put} filled, ${extra} added as loose pictures` : put === 1 ? 'Image placed' : `${put} images placed`, 'Undo', undo);
   }
-  const setImg = (it, id) => { it.img = id; it.zoom = 1; it.px = 50; it.py = 50; };
+  const setImg = (it, id) => { // a see through image becomes a cutout, and a cutout stays one: same centre, same area, same border
+    const was = isCut(it), p = picOf(id); it.img = id; it.zoom = 1; it.px = 50; it.py = 50; if (p && (was || (p.a || ART[id]) && !it.let)) toCut(it, p, was);
+  };
+  const lineOf = (b) => { const c = M.pictures(b).map((p) => p.it).find(isCut); return c ? { ew: c.ew, ec: c.ec, es: c.es, sh: c.sh } : {}; }; // a new cutout gets the border the others have
+  const toCut = (it, p, same) => { it.fit = 'contain'; it.clear = true; if (!p) return; const k = same ? Math.sqrt(it.w * it.h / (p.w * p.h)) : it.h / p.h; it.w = p.w * k; it.h = p.h * k; };
   const top = (b) => Math.max(0, ...M.all(b).map((i) => i.z || 0)) + 1;
 
   // ---------- selection
@@ -272,7 +291,7 @@
       if (!drag.on) { if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return; drag.on = true; settle(); dragging = 'move'; drag.key = 'move' + Date.now(); if (drag.alt) { act.dup(true); settle(); drag.key2 = true; } drag.box = M.box(B(), sel); drag.sn = snapSet(B()); hover = null; }
       let dx = p.x - drag.p.x, dy = p.y - drag.p.y; if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; } guides = [];
       if (!free && drag.box.r === 0) { const bx = drag.box, g12 = new Set(M.cols(B().W).at), L = bx.cx - bx.w / 2, T = bx.cy - bx.h / 2; const sx = [L, L + bx.w, L + bx.w / 2].map((v) => near(v + dx, drag.sn.xs, tol)).filter(Boolean).sort((a, c) => (Math.abs(a.d) - (g12.has(a.at) ? tol / 2 : 0)) - (Math.abs(c.d) - (g12.has(c.at) ? tol / 2 : 0)))[0], sy = [T + bx.h, T].map((v) => near(v + dy, drag.sn.ys, tol)).filter(Boolean).sort((a, c) => Math.abs(a.d) - Math.abs(c.d))[0]; if (sx && dx) { dx += sx.d; guides.push({ x: sx.at }); } if (sy && dy) { dy += sy.d; guides.push({ y: sy.at }); } }
-      seqT = Date.now(); edit((b) => { M.loosen(b, sel); M.move(b, sel, dx, dy); delete b.place; delete b.down; }, drag.key); return;
+      seqT = Date.now(); edit((b) => { M.loosen(b, sel); M.move(b, sel, dx, dy); if (!picked(b).every(isPic)) { delete b.place; delete b.down; } }, drag.key); return;
     }
     if (drag.k === 'rot') { let d = (Math.atan2(p.y - drag.c[1], p.x - drag.c[0]) - drag.a0) * 180 / Math.PI, t = drag.r0 + d; if (e.shiftKey) t = Math.round(t / 15) * 15; else { const z = Math.round(t / 90) * 90; if (Math.abs(t - z) < 2.5) t = z; } seqT = Date.now(); edit((b) => M.rotate(b, sel, t - drag.r0, ...drag.c), drag.key); return; }
     if (drag.k === 'size') {
@@ -417,10 +436,10 @@
   const same = (list, f) => { if (!list.length) return null; const v = f(list[0]); return list.every((i) => f(i) === v) ? v : null; };
 
   // ---------- the panel: four groups, always in the same place, acting on the selection or the whole board
-  let sig = '';
+  let sig = '', lastRow = ''; const whichRow = (b, P) => { if (!dragging && !/updown/.test(seqKey || '')) { const i = curTab() === 'Pics' && P.find(isPic), n = i && M.placed(b, i.id), c = n && rowAt(b, n.cy); lastRow = c ? n0(c.top) + 'h' + n0(c.h) : ''; } return lastRow; };
   function panel(force) {
-    const b = B(), P = picked(b), s = [S().board, ver(), curTab(), [...sel].sort().join(), M.canPutBack(b, sel), P.map((i) => [i.gid, i.lock, i.img, i.let].join()).join(), M.pictures(b).length, b.down, editing && editing.id, b.free.some((i) => i.lab), P.map((i) => i.f + i.s).join().length, S().labels].join('|');
-    if (!force && s === sig) { refresh(); return; } if (!force && panels.busy) { refresh(); return; } sig = s; live = []; scope(b, P); const t = curTab(), pane = q('#pane' + t), y = pane.scrollTop; pane.textContent = ''; pane.append(...panels[t](b, P).filter(Boolean)); refresh(); pane.scrollTop = y;
+    const b = B(), P = picked(b), s = [S().board, ver(), curTab(), [...sel].sort().join(), M.canPutBack(b, sel), P.map((i) => [i.gid, i.lock, i.img, i.let, isCut(i), i.ew > 0].join()).join(), whichRow(b, P), M.pictures(b).some((p) => p.it.ew > 0), M.pictures(b).length, b.down, editing && editing.id, b.free.some((i) => i.lab), P.map((i) => i.f + i.s).join().length, S().labels].join('|');
+    if (!force && s === sig) { refresh(); return; } if (!force && panels.busy) { refresh(); return; } sig = s; live = []; scope(b, P); const t = curTab(), pane = q('#pane' + t), y = pane.scrollTop; pane.textContent = ''; pane.append(...panels[t](b, P).flat().filter(Boolean)); refresh(); pane.scrollTop = y;
   }
   function scope(b, P) {
     const s = q('#scope'), T = S().dev === 'D' ? 'Desktop' : (S().dev === 'T' ? 'Tablet ' : 'Phone ') + S()['take' + S().dev]; s.textContent = '';
@@ -430,6 +449,22 @@
   }
   const nameOf = (b, ids) => { const its = ids.map((i) => M.find(b, i)).filter(Boolean), seen = new Set(), t = its.map((f) => { if (!isText(f.it) && !f.it.let) return ''; if (!f.row) return f.it.s || ''; const k = f.row.id + f.it.u; if (seen.has(k)) return ''; seen.add(k); return ids.length === 1 && isText(f.it) ? f.it.s : ids.length === 1 ? f.it.let : M.word(f.row, f.it.u); }).filter(Boolean).join(new Set(its.map((f) => f.it.u)).size > 1 ? ', ' : ' ').trim(); if (t) return t; const p = its[0] && its[0].it; if (!p) return ''; if (isPic(p)) { const n = M.pictures(b).findIndex((x) => x.it.id === p.id) + 1; return n ? `Picture ${n}` : 'Picture'; } return p.k === 's' ? 'Drawing' : p.h < 8 || p.w < 8 ? 'Line' : 'Shape'; };
   const E1 = (fn) => (v, key) => edit((b) => fn(b, v), key);
+  function colourRow(o) { // a colour picker, its hex value and a few quick ones
+    const r = el('div', 'crow line'); r.dataset.c = o.id; r.innerHTML = `<input type="color" aria-label="${esc(o.l)}"><input type="text" aria-label="${esc(o.l)} as a hex value" spellcheck="false" maxlength="7">`; const [c, h] = qa('input', r), go = (v) => { c.value = h.value = v; o.set(v, 'c:' + o.id); };
+    c.onpointerdown = () => settle(); c.oninput = () => { seqT = Date.now(); go(c.value); }; c.onchange = () => settle(); h.onkeydown = (e) => { if (e.key === 'Enter') h.blur(); };
+    h.onchange = () => { let v = h.value.trim().toLowerCase(); if (!v.startsWith('#')) v = '#' + v; if (/^#[0-9a-f]{3}$/.test(v)) v = '#' + [...v.slice(1)].map((x) => x + x).join(''); settle(); if (/^#[0-9a-f]{6}$/.test(v)) go(v); else { h.value = o.get(); toast('Type a colour as six characters, like #f47f97'); } };
+    [['#fcfbf7', 'Paper'], ['#040405', 'Black'], ['#dfec90', 'Juice'], ['#f47f97', 'Pink'], ['#9090f7', 'Bloom'], ['#01f76c', 'Bright green']].forEach(([v, n]) => { const b = el('button', 'dot'); b.style.background = v; b.title = n; b.setAttribute('aria-label', n); b.onclick = () => { settle(); go(v); settle(); }; r.append(b); });
+    const f = () => { const v = o.get(); if (document.activeElement !== h) h.value = v; c.value = v; }; live.push(f); f(); return r;
+  }
+  const rowAt = (b, y) => { const C = M.cellsOf(b); return C ? C.find((c) => y >= c.top && y < c.top + c.h) || (y < C[0].top ? C[0] : C[C.length - 1]) : null; };
+  function spot(b, pl, ...more) { // where a picture lies: across the frame, and up or down from the middle of its row
+    const at = () => { const i = picked().find(isPic); return i ? M.placed(B(), i.id) : null; }, mid = (b, n) => { const c = rowAt(b, n.cy); return c ? c.top + c.h / 2 : b.H / 2; }, c0 = at() && rowAt(b, at().cy), half = n0(c0 ? c0.h : b.H / 2), y0 = at() ? mid(b, at()) : 0;
+    const go = (ax) => (v, key) => edit((b) => { const i = picked(b).find(isPic), n = i && M.placed(b, i.id); if (!n) return; const d = ax === 'x' ? v / 100 * b.W - n.cx : y0 - v - n.cy; M.loosen(b, sel); M.move(b, sel, ax === 'x' ? d : 0, ax === 'y' ? d : 0); }, key);
+    return sec([c0 ? 'Place in its row' : 'Place in the frame', pl.length > 1 ? 'They move together' : 'Or drag it on the board'],
+      slider({ l: 'Across', id: 'across', t: 'From the left edge to the right edge', lo: 0, hi: 100, min: -100, max: 200, step: 0.5, u: '%', get: () => { const n = at(); return n ? n.cx / B().W * 100 : 0; }, set: go('x') }),
+      slider({ l: 'Up and down', id: 'updown', t: 'From the middle of the row', lo: -half, hi: half, min: -9999, max: 9999, u: 'px', get: () => { const n = at(); return n ? y0 - n.cy : 0; }, set: go('y') }),
+      slider({ l: 'Angle', id: 'angle', lo: -180, hi: 180, min: -180, max: 180, step: 0.5, u: '°', get: () => { const n = at(); return n ? ((n.rot + 540) % 360) - 180 : 0; }, set: E1((b, v) => { const i = picked(b).find(isPic), n = i && M.placed(b, i.id); if (n) { const x = M.box(b, sel); M.rotate(b, sel, v - n.rot, x.cx, x.cy); } }) }), ...more);
+  }
   const SHAPE = Object.keys(E.SHAPES);
   function shapeChips(list, set) { const c = el('div', 'chips'); c.dataset.c = 'shape'; SHAPE.forEach((s) => { const d = E.SHAPES[s], b = el('button', '', `<i style="${d.br ? 'border-radius:' + d.br.replace(/999px/g, '9px') : ''};${d.cp ? 'clip-path:' + d.cp : ''}"></i>`); if (s === 'half') q('i', b).style.height = '8px'; if (s === 'pill') q('i', b).style.width = '9px'; b.title = s[0].toUpperCase() + s.slice(1); b.setAttribute('aria-label', b.title); b.onclick = () => { settle(); set(s); refresh(); }; live.push(() => { b.setAttribute('aria-pressed', String(same(list(B()), (i) => i.shape || '') === s)); }); c.append(b); }); return c; }
   const applyShape = (it, s) => { it.shape = s; delete it.br; delete it.cp; if (s === 'half') it.h = it.w / 2; };
@@ -451,6 +486,7 @@
           sec('Frame', slider({ l: 'Everything', t: 'Scale everything on the board', id: 'all', lo: 40, hi: 200, min: 5, max: 600, u: '%', get: () => 100 * (B().k || 1), set: E1((b, v) => { const f = v / 100 / (b.k || 1), W = b.W, H = b.H; M.scaleAll(b, f, W); const d = W / 2 * (1 - f); b.rows.forEach((r) => { r.x += d; }); b.free.forEach((i) => { i.cx += d; }); b.H = n0(H * f); b.k = v / 100; }) }),
             slider({ l: 'Height', id: 'height', lo: 200, hi: 4000, min: 100, max: 12000, u: 'px', get: () => B().H, set: E1(M.setHeight) }), slider({ l: 'Space above', t: 'Space above everything on the board', id: 'top', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.topMargin(B()), set: E1(M.setTop) }),
             slider({ l: 'Space below', t: 'Space below everything on the board', id: 'bottom', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.botMargin(B()), set: E1(M.setBottom) }), btns([['Fit height to the content', () => edit((b) => M.fitHeight(b))]])),
+          playable() && sec(['Interaction', 'Plays in full screen'], (() => { const g = el('div', 'plays'); g.dataset.c = 'play'; [['', 'Still', 'Nothing moves', 'Still'], ...RP.list(doc().base).map((x) => [x.k, x.name, x.say, x.short])].forEach(([k, n, say, short]) => { const x = el('button', 'play', `<b data-short="${short}">${esc(n)}</b><span>${esc(say)}</span>`); x.dataset.v = k; x.title = n + '. ' + say; x.setAttribute('aria-label', n); x.onclick = () => { setPlay(k); if (k) enterFull(); }; live.push(() => x.setAttribute('aria-pressed', String((doc().play || '') === k))); g.append(x); }); return g; })()),
           sec('Harmony', har, sw({ l: 'Line up letter edges with the margin', id: 'optical', get: () => B().optical, set: (v) => edit((b) => { b.optical = v; }) })),
           S().dev !== 'D' && sec(['This version', docs.get(S().board).v[ver()] ? 'Edited on its own' : 'Follows the desktop'], btns([['Redraw from the desktop', act.redraw]])),
         ];
@@ -517,28 +553,35 @@
     Pics(b, P) {
       const pl = P.filter(isPic), all = M.pictures(b);
       if (P.length && !pl.length) return [sec('Pictures', el('p', 'hint', 'There is no picture in this selection.'), btns([['Add a picture after these words', act.addPic, 'plus']]))];
-      const bulk = (b) => { if (sel.size) return picked(b).filter(isPic); const a = M.pictures(b).map((p) => p.it), o = a.filter((i) => !i.let); return o.length ? o : a; };
-      const size = (p) => slider({ l: p === 'w' ? 'Width' : 'Height', id: 'pic' + p, lo: 6, hi: 1440, min: 2, max: 6000, u: 'px', log: true, get: () => { const l = bulk(B()); return l.length ? M.med(l.map((i) => i[p])) : 0; }, set: E1((b, v) => { const l = bulk(b), k = v / M.med(l.map((i) => i[p])); l.forEach((i) => { i[p] = Math.max(2, i[p] * k); if (S().ratio) i[p === 'w' ? 'h' : 'w'] = Math.max(2, i[p === 'w' ? 'h' : 'w'] * k); }); }) });
-      const shapeSec = sec('Size and shape', size('w'), size('h'), sw({ l: 'Keep proportions', id: 'ratio', get: () => S().ratio, set: (v) => st.set({ ratio: v }) }), btns([['As tall as the capitals', () => edit((b) => M.picHeight(b, bulk(b), 'cap'))], ['Two lines tall', () => edit((b) => M.picHeight(b, bulk(b), 'two'))]]), shapeChips(bulk, (s) => edit((b) => bulk(b).forEach((i) => applyShape(i, s)))),
-        slider({ l: 'Corners', id: 'corners', lo: 0, hi: 200, min: 0, max: 999, u: 'px', get: () => { const i = bulk(B())[0]; return i ? parseFloat(i.br) || 0 : 0; }, set: E1((b, v) => bulk(b).forEach((i) => { delete i.shape; delete i.cp; i.br = v + 'px'; })) }));
+      const bulk = (b) => { if (sel.size) return picked(b).filter(isPic); const a = M.pictures(b).map((p) => p.it), o = a.filter((i) => !i.let), k = a.filter(isCut); return k.length ? k : o.length ? o : a; };
+      const size = (p) => slider({ l: bulk(b).length && bulk(b).every(isCut) ? 'Size' : p === 'w' ? 'Width' : 'Height', id: 'pic' + p, lo: 6, hi: 1440, min: 2, max: 6000, u: 'px', log: true, get: () => { const l = bulk(B()); return l.length ? M.med(l.map((i) => i[p])) : 0; }, set: E1((b, v) => { const l = bulk(b), k = v / M.med(l.map((i) => i[p])); l.forEach((i) => { i[p] = Math.max(2, i[p] * k); if (S().ratio || isCut(i)) i[p === 'w' ? 'h' : 'w'] = Math.max(2, i[p === 'w' ? 'h' : 'w'] * k); }); }) });
+      const cuts = bulk(b).some(isCut), edgeOf = (k, d) => () => { const i = bulk(B())[0]; return i ? i[k] ?? d : d; }, line = (i) => { if (i.ec == null) i.ec = '#fcfbf7'; };
+      const thick = slider({ l: cuts ? 'Thickness' : 'Border', t: 'Thickness of the border', id: 'edgew', lo: 0, hi: 40, min: 0, max: 400, step: 0.5, u: 'px', get: edgeOf('ew', 0), set: E1((b, v) => bulk(b).forEach((i) => { i.ew = v; line(i); })) });
+      const tint = () => colourRow({ id: 'edgec', l: 'Border colour', get: edgeOf('ec', '#fcfbf7'), set: E1((b, v) => bulk(b).forEach((i) => { i.ec = v; if (!i.ew) i.ew = 6; })) });
+      const shapeSec = sec(bulk(b).length && bulk(b).every(isCut) ? 'Size' : 'Size and shape', size('w'), !bulk(b).every(isCut) && size('h'), !bulk(b).every(isCut) && sw({ l: 'Keep proportions', id: 'ratio', get: () => S().ratio, set: (v) => st.set({ ratio: v }) }), !bulk(b).every(isCut) && btns([['As tall as the capitals', () => edit((b) => M.picHeight(b, bulk(b), 'cap'))], ['Two lines tall', () => edit((b) => M.picHeight(b, bulk(b), 'two'))]]), !bulk(b).every(isCut) && shapeChips(bulk, (s) => edit((b) => bulk(b).forEach((i) => applyShape(i, s)))),
+        !bulk(b).every(isCut) && slider({ l: 'Corners', id: 'corners', lo: 0, hi: 200, min: 0, max: 999, u: 'px', get: () => { const i = bulk(B())[0]; return i ? parseFloat(i.br) || 0 : 0; }, set: E1((b, v) => bulk(b).forEach((i) => { delete i.shape; delete i.cp; i.br = v + 'px'; })) }), !cuts && bulk(b).length > 0 && thick, !cuts && edgeOf('ew', 0)() > 0 && tint());
+      const border = cuts && sec(['Border', sel.size ? (pl.length > 1 ? `${pl.length} pictures` : 'This picture') : 'Every picture'],
+        thick, tint(),
+        cuts && seg({ l: 'Edge', id: 'edges', opts: [['smooth', 'Smooth'], ['cut', 'Scissors'], ['torn', 'Torn']], tips: { smooth: 'Follows the image closely', cut: 'Straight cuts, like a magazine clipping', torn: 'A ragged paper edge' }, get: edgeOf('es', 'smooth'), set: (v) => edit((b) => bulk(b).forEach((i) => { i.es = v; if (!i.ew) i.ew = 6; line(i); })) }),
+        cuts && slider({ l: 'Shadow', id: 'shadow', lo: 0, hi: 100, min: 0, max: 100, u: '%', get: edgeOf('sh', 0), set: E1((b, v) => bulk(b).filter(isCut).forEach((i) => { i.sh = v; })) }),
+        sel.size > 0 && all.length > pl.length && btns([['Use this border on every picture', () => { const s = picked().find(isPic); edit((b) => M.pictures(b).forEach(({ it }) => ['ew', 'ec', 'es', 'sh'].forEach((k) => { if (s[k] == null) delete it[k]; else it[k] = s[k]; }))); toast('Every picture has this border now', 'Undo', undo); }]]));
       if (!P.length) {
-        const slots = el('div', 'slots' + (all.length > 14 ? ' many' : '')); slots.dataset.c = 'slots'; slots.dataset.scrollOk = ''; all.forEach((p, n) => { const s = el('button', 'slot' + (p.it.img ? '' : ' empty'), p.it.img ? '' : String(n + 1)); s.dataset.id = p.it.id; if (p.it.img) s.style.cssText = thumbBg(p.it.img); s.title = `Picture ${n + 1}${p.it.img ? '' : ', empty'}. Click to open it, or drop an image here.`; s.setAttribute('aria-label', `Picture ${n + 1}`); s.onclick = () => { select([p.it.id]); goTab('Pics'); reveal(); }; slots.append(s); });
+        const slots = el('div', 'slots' + (all.length > 8 ? ' many' : '')); slots.dataset.c = 'slots'; slots.dataset.scrollOk = ''; all.forEach((p, n) => { const s = el('button', 'slot' + (p.it.img ? '' : ' empty'), p.it.img ? '' : String(n + 1)); s.dataset.id = p.it.id; if (isCut(p.it)) s.classList.add('whole'); if (p.it.img) s.style.cssText = thumbBg(p.it.img); s.title = `Picture ${n + 1}${p.it.img ? '' : ', empty'}. Click to open it, or drop an image here.`; s.setAttribute('aria-label', `Picture ${n + 1}`); s.onclick = () => { select([p.it.id]); goTab('Pics'); reveal(); }; slots.append(s); });
         const nt = M.tags(b).length, cap = Math.max(12, nt * 3, all.length + 6), where = () => S().where;
         const freq = () => { const b = B(), t = M.tags(b), h = t.map((x) => M.pictures(b).filter((p) => p.u === x.u).length), on = h.filter(Boolean).length; return on ? clamp(n0(t.length / on), 1, 6) : 6; };
-        return [
-          sec('How many', slider({ l: 'Pictures', t: 'How many on the whole board', id: 'count', lo: 0, hi: cap, min: 0, max: 80, get: () => M.pictures(B()).length, set: E1((b, v) => M.setCount(b, n0(v), where())) }),
+        const many = sec('How many', slider({ l: 'Pictures', t: 'How many on the whole board', id: 'count', lo: 0, hi: cap, min: 0, max: 80, get: () => M.pictures(B()).length, set: E1((b, v) => M.setCount(b, n0(v), where())) }),
             slider({ l: 'One every', t: 'How often a tag gets a picture', id: 'every', lo: 1, hi: 6, min: 1, max: 12, u: 'tags', get: () => B().every || freq(), set: E1((b, v) => M.setEvery(b, n0(v), b.each || 1, where())) }),
             seg({ l: 'Each time', id: 'each', opts: [[1, '1'], [2, '2'], [3, '3']], get: () => B().each || 1, set: (v) => edit((b) => M.setEvery(b, b.every || freq(), v, where())) }),
-            seg({ l: 'Where', id: 'where', opts: [['between', 'After'], ['letters', 'Inside'], ['both', 'Both']], tips: { between: 'After the words', letters: 'Inside the words, in place of a letter', both: 'After the words and inside them' }, get: where, set: (v) => { st.set({ where: v }); edit((b) => M.setEvery(b, b.every || freq(), b.each || 1, v)); } })),
-          sec(['Images', all.length ? `${all.filter((p) => p.it.img).length} of ${all.length} filled` : ''], all.length ? slots : el('p', 'hint', 'No pictures on this board yet. Raise the count above to add some.'), btns([['Upload images', () => { q('#files').value = ''; q('#files').click(); }, 'plus']]), shelf(b, null)), all.length > 0 && shapeSec];
+            seg({ l: 'Where', id: 'where', opts: [['between', 'After'], ['letters', 'Inside'], ['both', 'Both']], tips: { between: 'After the words', letters: 'Inside the words, in place of a letter', both: 'After the words and inside them' }, get: where, set: (v) => { st.set({ where: v }); edit((b) => M.setEvery(b, b.every || freq(), b.each || 1, v)); } })), images = sec(['Images', all.length ? `${all.filter((p) => p.it.img).length} of ${all.length} filled` : ''], all.length ? slots : el('p', 'hint', 'No pictures on this board yet. Raise the count above to add some.'), btns([['Upload images', () => { q('#files').value = ''; q('#files').click(); }, 'plus']]), shelf(b, null));
+        return cuts ? [border, images, shapeSec, many] : [many, images, all.length > 0 && shapeSec];
       }
-      const i0 = pl[0], ids = pl.map((i) => i.id), well = el('div', 'well'), pad = el('div', 'pad' + (i0.img ? ' has' : ''), i0.img ? '' : 'Drop an image here'); well.dataset.c = 'well'; if (i0.img) { pad.style.cssText = thumbBg(i0.img) + `;--x:${i0.px ?? 50}%;--y:${i0.py ?? 50}%`; pad.title = 'Drag to choose what stays in view'; pad.onpointerdown = (e) => { e.preventDefault(); settle(); pad.setPointerCapture(e.pointerId); const go = (m) => { const r = pad.getBoundingClientRect(), x = clamp((m.clientX - r.left) / r.width * 100, 0, 100), y = clamp((m.clientY - r.top) / r.height * 100, 0, 100); pad.style.setProperty('--x', x + '%'); pad.style.setProperty('--y', y + '%'); seqT = Date.now(); edit((b) => ids.forEach((id) => { const f = M.find(b, id); if (f) { f.it.px = x; f.it.py = y; } }), 'focus'); }; go(e); pad.onpointermove = go; pad.onpointerup = () => { pad.onpointermove = null; settle(); }; }; } else pad.onclick = () => pickFile(ids);
+      const i0 = pl[0], ids = pl.map((i) => i.id), well = el('div', 'well'), pad = el('div', 'pad' + (i0.img ? ' has' : '') + (isCut(i0) ? ' whole' : ''), i0.img ? '' : 'Drop an image here'); well.dataset.c = 'well'; if (i0.img) { pad.style.cssText = thumbBg(i0.img) + `;--x:${i0.px ?? 50}%;--y:${i0.py ?? 50}%`; if (!isCut(i0)) pad.title = 'Drag to choose what stays in view'; if (!isCut(i0)) pad.onpointerdown = (e) => { e.preventDefault(); settle(); pad.setPointerCapture(e.pointerId); const go = (m) => { const r = pad.getBoundingClientRect(), x = clamp((m.clientX - r.left) / r.width * 100, 0, 100), y = clamp((m.clientY - r.top) / r.height * 100, 0, 100); pad.style.setProperty('--x', x + '%'); pad.style.setProperty('--y', y + '%'); seqT = Date.now(); edit((b) => ids.forEach((id) => { const f = M.find(b, id); if (f) { f.it.px = x; f.it.py = y; } }), 'focus'); }; go(e); pad.onpointermove = go; pad.onpointerup = () => { pad.onpointermove = null; settle(); }; }; } else pad.onclick = () => pickFile(ids);
       const on = (fn) => E1((b, v) => picked(b).filter(isPic).forEach((i) => fn(i, v))), g = (p, d) => () => { const i = picked().find(isPic); return i ? i[p] ?? d : d; };
-      well.append(pad, btns([[i0.img ? 'Replace image' : 'Upload image', () => pickFile(ids)], i0.img && ['Match its shape', () => edit((b) => picked(b).filter(isPic).forEach((i) => { const p = pics.get(i.img); if (p) i.w = i.h * p.w / p.h; }))], i0.img && ['Remove image', () => { edit((b) => picked(b).filter(isPic).forEach((i) => { delete i.img; })); panel(true); }]]));
-      return [sec(['Image', pl.length > 1 ? `${pl.length} pictures` : i0.img && pics.get(i0.img) ? pics.get(i0.img).name.slice(0, 22) : ''], well,
-        i0.img && slider({ l: 'Zoom', id: 'zoom', lo: 100, hi: 500, min: 10, max: 2000, u: '%', get: () => g('zoom', 1)() * 100, set: on((i, v) => { i.zoom = v / 100; }) }),
-        i0.img && seg({ l: 'Fit', id: 'fit', opts: [['cover', 'Fill'], ['contain', 'Whole image']], get: g('fit', 'cover'), set: (v) => on((i) => { i.fit = v; })(v) }),
-        i0.img && sw({ l: 'Flip', id: 'flip', get: g('flip', false), set: (v) => on((i) => { i.flip = v; })(v) }), i0.img && sw({ l: 'No colour behind it', id: 'clear', get: g('clear', false), set: (v) => on((i) => { i.clear = v; })(v) }), shelf(b, ids)), shapeSec,
+      well.append(pad, btns([[i0.img ? 'Replace image' : 'Upload image', () => pickFile(ids)], i0.img && !isCut(i0) && ['Match its shape', () => edit((b) => picked(b).filter(isPic).forEach((i) => { const p = picOf(i.img); if (p) i.w = i.h * p.w / p.h; }))], i0.img && isCut(i0) && ['Flip it over', () => edit((b) => picked(b).filter(isPic).forEach((i) => { i.flip = !i.flip; }))], i0.img && ['Remove image', () => { edit((b) => picked(b).filter(isPic).forEach((i) => { delete i.img; })); panel(true); }]]));
+      return [sec(['Image', pl.length > 1 ? `${pl.length} pictures` : i0.img && picOf(i0.img) ? picOf(i0.img).name.slice(0, 26) : ''], well,
+        i0.img && !isCut(i0) && slider({ l: 'Zoom', id: 'zoom', lo: 100, hi: 500, min: 10, max: 2000, u: '%', get: () => g('zoom', 1)() * 100, set: on((i, v) => { i.zoom = v / 100; }) }),
+        i0.img && seg({ l: 'Fit', id: 'fit', opts: [['cut', 'Cutout'], ['cover', 'Fill'], ['contain', 'Whole']], tips: { cut: 'The image on its own, with the border following its outline', cover: 'Fills the picture box', contain: 'The whole image inside the picture box' }, get: () => { const i = picked().find(isPic); return !i ? '' : isCut(i) ? 'cut' : i.fit || 'cover'; }, set: (v) => { edit((b) => picked(b).filter((i) => isPic(i) && i.img).forEach((i) => { if (v === 'cut') { if (!isCut(i)) toCut(i, picOf(i.img)); i.zoom = 1; } else { i.fit = v; i.clear = false; } })); panel(true); } }),
+        i0.img && !isCut(i0) && sw({ l: 'Flip', id: 'flip', get: g('flip', false), set: (v) => on((i) => { i.flip = v; })(v) }), i0.img && !isCut(i0) && i0.fit !== 'contain' && sw({ l: 'No colour behind it', id: 'clear', get: g('clear', false), set: (v) => on((i) => { i.clear = v; })(v) }), shelf(b, ids)), border, cuts && bulk(b).every(isCut) ? spot(b, pl, size('w')) : [cuts && spot(b, pl), shapeSec],
         i0.let && sec(null, btns([[`Turn back into the letter ${i0.let}`, () => { const f = M.find(b, i0.id), u = i0.u; edit((b) => { const x = M.find(b, i0.id); M.picToLetter(x.row, u, i0.id); }); sel = new Set(M.all(B()).filter((i) => i.u === u).map((i) => i.id)); panel(true); }]]))];
     },
     Colour(b, P) {
@@ -552,13 +595,20 @@
         P.length > 0 && sec(null, slider({ l: 'Opacity', id: 'opacity', lo: 0, hi: 100, min: 0, max: 100, u: '%', get: () => { const i = picked()[0]; return i ? (i.op ?? 1) * 100 : 100; }, set: E1((b, v) => picked(b).forEach((i) => { i.op = v / 100; })) }))];
     },
   };
-  function shelf(b, ids) { const list = [...pics.values()].sort((p, c) => (c.t || 0) - (p.t || 0)); if (!list.length) return null; const w = el('div'), s = el('div', 'slots'); s.dataset.c = 'shelf'; s.dataset.scrollOk = ''; w.append(el('span', 'hint', ids ? 'Your uploads: click one to use it here' : 'Your uploads: drag one on to a picture')); s.style.marginTop = '6px'; list.forEach((p) => { const x = el('button', 'slot'); x.style.cssText = thumbBg(p.id); x.title = p.name; x.setAttribute('aria-label', p.name); x.draggable = true; x.ondragstart = (e) => { shelfDrag = p.id; e.dataTransfer.setData('text/plain', p.name); }; x.onclick = () => { if (ids) { edit((b) => ids.forEach((i) => { const f = M.find(b, i); if (f) setImg(f.it, p.id); })); panel(true); } else { const e = M.pictures(B()).find((q0) => !q0.it.img); if (e) { edit((b) => setImg(M.find(b, e.it.id).it, p.id)); panel(true); } else toast('Every picture is filled. Drag this on to one to replace it.'); } }; s.append(x); }); w.append(s); return w; }
+  function shelf(b, ids) {
+    const use = (id) => { if (ids) { edit((b) => ids.forEach((i) => { const f = M.find(b, i); if (f) setImg(f.it, id); })); panel(true); } else { const e = M.pictures(B()).find((q0) => !q0.it.img); if (e) { edit((b) => setImg(M.find(b, e.it.id).it, id)); panel(true); } else toast('Every picture is filled. Drag this on to one to replace it.'); } };
+    const own = [...pics.values()].sort((p, c) => (c.t || 0) - (p.t || 0)), cut = ids || M.pictures(b).some((p) => isCut(p.it)) ? Object.entries(ART).map(([id, a]) => ({ id, name: a.name, a: true })) : []; if (!own.length && !cut.length) return null;
+    const row = (list, key) => { const s = el('div', 'part'); s.dataset.c = key; list.forEach((p) => { const x = el('button', 'slot'); x.style.cssText = thumbBg(p.id); x.dataset.img = p.id; if (p.a) x.classList.add('whole'); x.title = p.name; x.setAttribute('aria-label', p.name); x.draggable = true; x.ondragstart = (e) => { shelfDrag = p.id; e.dataTransfer.setData('text/plain', p.name); }; x.onclick = () => use(p.id); s.append(x); }); return s; };
+    const w = el('div', ids ? 'shelf' : 'shelf all'), strip = el('div', 'slots strip'); strip.dataset.scrollOk = ''; strip.tabIndex = -1; strip.style.marginTop = '6px'; strip.onscroll = () => { shelfAt = strip.scrollLeft; }; if (own.length) strip.append(row(own, 'shelf')); if (cut.length) strip.append(row(cut, 'art'));
+    w.append(el('span', 'hint', `${own.length && cut.length ? 'Uploads and cutouts' : own.length ? 'Your uploads' : 'Cutouts'}: ${ids ? 'click one to use it here' : 'drag one on to a picture'}`), strip); requestAnimationFrame(() => { strip.scrollLeft = shelfAt; }); return w;
+  }
+  let shelfAt = 0;
 
   // ---------- left: boards and layers
   function lists() {
     const h = q('#paneBoards'), y = h.scrollTop; h.textContent = ''; const item = (d) => { const r = el('button', 'bd', `<span class="th"><div></div></span><span class="tx"><b>${esc(d.no)}</b>${esc(d.name)}</span>`); r.dataset.b = d.id; r.setAttribute('aria-current', String(d.id === S().board)); r.onclick = () => { open(d.id); document.body.classList.remove('showside'); }; return r; };
-    const D = [...docs.values()], copies = D.filter((d) => !ORIG.has(d.id)).sort((p, c) => (c.made || 0) - (p.made || 0)), rec = RECENT.map((n) => D.find((d) => ORIG.has(d.id) && d.no === n)).filter(Boolean), old = D.filter((d) => ORIG.has(d.id) && !RECENT.includes(d.no)).reverse();
-    if (copies.length) h.append(el('h3', '', 'Your copies'), ...copies.map(item)); h.append(el('h3', '', 'Latest boards'), ...rec.map(item)); const o = el('details', '', `<summary>Earlier rounds (${old.length})${ic('down')}</summary>`); o.append(...old.map(item)); o.open = !!S().oldOpen || old.some((d) => d.id === S().board); o.ontoggle = () => { st.set({ oldOpen: o.open }); }; h.append(o); h.scrollTop = y; thumbs();
+    const D = [...docs.values()], copies = D.filter((d) => !ORIG.has(d.id)).sort((p, c) => (c.made || 0) - (p.made || 0)), rec = NOW.map((n) => docs.get(n)).filter(Boolean), old = D.filter((d) => ORIG.has(d.id) && !NOW.includes(d.id)).reverse();
+    if (copies.length) h.append(el('h3', '', 'Your copies'), ...copies.map(item)); h.append(el('h3', '', 'Current boards'), ...rec.map(item)); const o = el('details', '', `<summary>Earlier rounds (${old.length})${ic('down')}</summary>`); o.append(...old.map(item)); o.open = !!S().oldOpen || old.some((d) => d.id === S().board); o.ontoggle = () => { st.set({ oldOpen: o.open }); }; h.append(o); h.scrollTop = y; thumbs();
   }
   let io = null;
   function thumbs() { if (io) io.disconnect(); io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { io.unobserve(e.target); thumb(e.target); } }), { root: null, rootMargin: '200px' }); qa('.bd').forEach((r) => io.observe(r)); }
@@ -623,24 +673,26 @@
 
   // ---------- full screen: the board alone at the size of his window, scrolling like the page
   const full = q('#full');
-  function fullDraw() { const w = q('#fullScroll').clientWidth || innerWidth, dev = w < 600 ? 'P' : w < 1024 ? 'T' : 'D', b = board(S().board, dev === 'D' ? 'D' : dev + S()['take' + dev]), k = w / b.W, f = q('#fullBoard'); full.dataset.v = dev; q('#fullPage').style.height = b.H * k + 'px'; q('#fullPage').style.minHeight = '100%'; q('#fullPage').style.background = full.style.background = b.bg; f.style.cssText = `width:${b.W}px;height:${b.H}px;transform:scale(${k})`; f.innerHTML = E.html(b, url); }
+  function fullDraw() { const w = q('#fullScroll').clientWidth || innerWidth, dev = w < 600 ? 'P' : w < 1024 ? 'T' : 'D', b = board(S().board, dev === 'D' ? 'D' : dev + S()['take' + dev]), k = w / b.W, f = q('#fullBoard'); full.dataset.v = dev; q('#fullPage').style.height = b.H * k + 'px'; q('#fullPage').style.minHeight = '100%'; q('#fullPage').style.background = full.style.background = b.bg; f.style.cssText = `width:${b.W}px;height:${b.H}px;transform:scale(${k})`; f.innerHTML = E.html(b, url); if (stopPlay) { stopPlay(); stopPlay = null; } if (playable() && doc().play) stopPlay = RP.start({ root: f, page: q('#fullPage'), scroll: q('#fullScroll'), b: clone(b), k, key: doc().play, img: url }); playBar(); }
+  let stopPlay = null; const playable = () => RP.list(doc().base).length > 0, setPlay = (k) => { const d = doc(); if (k) d.play = k; else delete d.play; d.t = Date.now(); dirty(d.id); refresh(); };
+  function playBar() { const r = q('#fullPlay'); r.hidden = !playable(); r.textContent = ''; if (r.hidden) return; [{ k: '', name: 'Still' }, ...RP.list(doc().base)].forEach((x) => { const e = el('button', '', esc(x.name)); e.dataset.v = x.k; e.setAttribute('aria-pressed', String((doc().play || '') === x.k)); e.onclick = () => { setPlay(x.k); fullDraw(); q(`#fullPlay [data-v="${x.k}"]`).focus({ preventScroll: true }); }; r.append(e); }); }
   function enterFull() { endText(); closeMenu(); full.hidden = false; fullDraw(); q('#fullScroll').scrollTop = 0; quiet(); q('#fullExit').focus({ preventScroll: true }); try { const p = full.requestFullscreen && full.requestFullscreen(); if (p) p.then(fullDraw).catch(() => {}); } catch (e) {} }
-  function exitFull() { full.hidden = true; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); q('#fullBtn').focus({ preventScroll: true }); }
+  function exitFull() { full.hidden = true; if (stopPlay) { stopPlay(); stopPlay = null; } q('#fullBoard').textContent = ''; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); q('#fullBtn').focus({ preventScroll: true }); }
   let qt; const quiet = () => { full.classList.remove('quiet'); clearTimeout(qt); qt = setTimeout(() => { full.classList.add('quiet'); if (document.activeElement === q('#fullExit')) document.activeElement.blur(); }, 2200); }; full.onpointermove = quiet;
   q('#fullBtn').onclick = enterFull; q('#fullExit').onclick = exitFull; document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !full.hidden) exitFull(); }); addEventListener('resize', () => { if (!full.hidden) fullDraw(); });
 
   // ---------- send back: the finished board goes in the outbox, the note is what he pastes in the chat
   const NM = { D: 'desktop', TA: 'tablet A', TB: 'tablet B', TC: 'tablet C', PA: 'phone A', PB: 'phone B', PC: 'phone C' };
-  const pack = () => { const d = doc(), vs = [...new Set(['D', ...Object.keys(d.v)])], used = new Set(); const out = vs.map((v) => { const b = board(d.id, v); M.all(b).forEach((i) => i.img && used.add(i.img)); return { v, name: NM[v], W: b.W, H: b.H, bg: b.bg, html: E.html(b, (i) => 'image:' + i), board: b }; }); return { id: d.id, base: d.base, no: d.no, name: d.name, t: Date.now(), versions: out, images: [...used].map((i) => { const p = pics.get(i) || {}; return { id: i, name: p.name, asset: p.asset || null }; }) }; };
+  const pack = () => { const d = doc(), vs = [...new Set(['D', ...Object.keys(d.v)])], used = new Set(); const out = vs.map((v) => { const b = board(d.id, v); M.all(b).forEach((i) => i.img && used.add(i.img)); return { v, name: NM[v], W: b.W, H: b.H, bg: b.bg, html: E.html(b, Object.assign((i) => 'image:' + i, { edge: url.edge })), board: b }; }); return { id: d.id, base: d.base, no: d.no, name: d.name, play: d.play || null, t: Date.now(), versions: out, images: [...used].map((i) => { const p = picOf(i) || {}; return { id: i, name: p.name, asset: p.asset || null, art: !!ART[i] }; }) }; };
   q('#sendBtn').onclick = async () => {
     endText(); flushLocal(); const p = pack(), names = p.versions.map((v) => v.name).join(', '), changed = Object.keys(doc().v).length; let ok = false; const btn = q('#sendBtn'); btn.disabled = true; btn.textContent = 'Sending';
     if (db && dbReady) { try { await syncPics(); await db.doc('outbox/' + p.id).set({ id: p.id, no: p.no, t: p.t, json: JSON.stringify(pack()) }); ok = true; } catch (e) {} } btn.disabled = false; btn.textContent = 'Send';
-    const note = `Rebus composer: put board ${p.no} on the Rebus section canvas.\nVersions: ${names}.${changed ? '' : ' Nothing on it has changed from the canvas yet.'}${p.images.length ? `\nImages used: ${p.images.length}.` : ''}`; Tool.send('Send board ' + p.no, ok ? note + `\nSaved in the tool as outbox/${p.id}.` : note + `\n\n${JSON.stringify({ id: p.id, base: p.base, no: p.no, versions: p.versions.map(({ v, board }) => ({ v, board })) })}`);
+    const note = `Rebus composer: put board ${p.no} on the Rebus section canvas.\nVersions: ${names}.${changed ? '' : ' Nothing on it has changed yet.'}${doc().play ? `\nInteraction: ${RP.list(doc().base).find((x) => x.k === doc().play).name}.` : ''}${p.images.length ? `\nImages used: ${p.images.length}.` : ''}`; Tool.send('Send board ' + p.no, ok ? note + `\nSaved in the tool as outbox/${p.id}.` : note + `\n\n${JSON.stringify({ id: p.id, base: p.base, no: p.no, play: p.play, versions: p.versions.map(({ v, board }) => ({ v, board })) })}`);
   };
 
   // ---------- start
   Tool.shell(st); Tool.tabs(st); q('#mainTabs').addEventListener('click', () => { settle(); setTimeout(() => panel(true)); }); q('#leftTabs').addEventListener('click', () => setTimeout(() => { laySig = ''; layers(); }));
-  window.RC = { S, st, docs, B, board, edit, open, select, act, get sel() { return sel; }, view, frames: () => frames, toS, undo, redo, fit, fill, pics, past, drawNow, derive: M.derive, startText, pack, ver };
+  window.RC = { S, st, docs, B, board, edit, open, select, act, get sel() { return sel; }, view, frames: () => frames, toS, undo, redo, fit, fill, pics, past, edges, drawNow, derive: M.derive, startText, pack, ver };
   chrome(); const go = () => { E.reset(); cache.clear(); lists(); fit('width'); frames.forEach((f) => { f._m = null; }); drawNow(); panel(true); document.body.dataset.ready = '1'; };
-  Promise.race([Promise.all(['400 40px Satoshi', '500 40px Satoshi', '700 40px Satoshi', '400 40px "Instrument Serif"', '400 40px UnifrakturMaguntia', '400 40px Anton'].map((f) => document.fonts.load(f))), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}).then(() => { go(); document.fonts.addEventListener('loadingdone', () => { E.reset(); cache.clear(); draw(); }); connect(); });
+  Promise.race([Promise.all(['400 40px Satoshi', '500 40px Satoshi', '700 40px Satoshi', '400 40px "Instrument Serif"', '400 40px UnifrakturMaguntia', '400 40px Anton'].map((f) => document.fonts.load(f)).concat(readArt())), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}).then(() => { go(); document.fonts.addEventListener('loadingdone', () => { E.reset(); cache.clear(); draw(); }); connect(); });
 })();
