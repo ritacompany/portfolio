@@ -42,11 +42,11 @@ async function act(p,id,touch,k=1){
 const release=async(p,touch)=>{if(p.held){if(touch)await p.touch('touchEnd',[]);else await p.mouse.up();p.held=false}};
 
 if(mode==='rest'){
-  const files={'51':'Bands','52b':'NamesDark','58':'Things','58.5':'Hybrid','59':'Stamps'},sel='.big,.nm,.t,.k,.tile,.ph,.ob,.x,.e,.two,.s1,.birds,.obj,.nav,.hd,.lab,.lc,.btns,.sd,.wm,.lg,.ft,.check,.mid';let n=0;
+  const files={'51':'Bands','52b':'NamesDark','58':'ThingsLines','58.5':'Hybrid','59':'Stamps'},sel='.big,.nm,.t,.k,.tile,.ph,.ob,.x,.e,.two,.s1,.birds,.obj,.nav,.hd,.lab,.lc,.btns,.sd,.wm,.lg,.ft,.check,.mid';let n=0;
   const read=(root,skip)=>p=>p.evaluate(([root,sel])=>{const b=document.querySelector(root),o=b.getBoundingClientRect(),k=o.width/1440;return [...b.querySelectorAll(sel)].filter(e=>!e.closest('[aria-hidden]')).concat([...b.querySelectorAll('.grow')]).map(e=>{if(e.className==='grow'){const [t,x,m,l]=getComputedStyle(e).clipPath.match(/[\d.-]+/g).map(Number);return ['two',l,t,1440-l-x,b.offsetHeight-t-m]}const r=e.getBoundingClientRect();return [e.className.split(' ')[0],...[r.left-o.left,r.top-o.top,r.width,r.height].map(v=>v/k)]})},[root,sel]);
   for(const b of D){
     const ref=await br.newPage({viewport:{width:1440,height:900}}),f=w=>'data:font/woff2;base64,'+readFileSync(join(here,`fonts/satoshi-${w}.woff2`)).toString('base64');
-    await ref.setContent(readFileSync(join(here,'../canvas/project',files[b.id]+'.dc.html'),'utf8').replace(/<script[\s\S]*?<\/script>/g,'').replace(/url\("\/_blob\/a7[^"]*"\)/,`url(${f(500)})`).replace(/url\("\/_blob\/17[^"]*"\)/,`url(${f(700)})`));await ref.evaluate(()=>document.fonts.ready);await ref.waitForTimeout(200);
+    await ref.setContent(readFileSync(join(here,b.id==='58'?'boards':'../canvas/project',files[b.id]+'.dc.html'),'utf8').replace(/<script[\s\S]*?<\/script>/g,'').replace(/url\("\/_blob\/a7[^"]*"\)/,`url(${f(500)})`).replace(/url\("\/_blob\/17[^"]*"\)/,`url(${f(700)})`));await ref.evaluate(()=>document.fonts.ready);await ref.waitForTimeout(200);
     const R=await read('x-dc>div')(ref);
     for(const a of b.alts){const id=b.id+a.k;if(!ids.includes(id))continue;const p=await open(id,'d',false,{calm:/[AFH]/.test(a.k),hide:true,wait:500}),P=await read('.bd')(p);
       // Every word and picture on the canvas board has a match in the live one. Off screen spares do not count.

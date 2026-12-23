@@ -52,3 +52,6 @@ Scope: one private page where Chadwick can feel three alternative behaviours on 
 
 - [x] G13: 51 H joins F and G (his yes, 23 Dec): cutouts slide over green bands, a band turns black once left, F and G still work alone
   EVIDENCE: band colours read through a sweep and a scroll under a still cursor, cutout positions read moving in the same run, screenshots at 1440 and 390 looked at. use, rest, smooth and keep rerun
+
+- [x] G14: 58 has one tag and one picture per line, one type size, inside 40 px margins at 1440, with A, B and C working (his ask, 23 Dec, relayed)
+  EVIDENCE: measured 23 Dec: 11 lines, one picture each, all 160 px type, widest line x 53 to 1358. use (15 runs), rest, smooth and keep pass; looked at 1440 and 390

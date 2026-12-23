@@ -17,3 +17,5 @@ The phone layouts were made here, because the boards only exist at 1440. "Each" 
 51 G (23 Dec) is his second note: bands start in the site green #077938 with white text and turn black for good once left.
 
 51 H (23 Dec) is F and G in one, after his yes. It is the pick for 51.
+
+Board 58 (23 Dec, his ask "one thing per line"): the page builds from `boards/ThingsLines.dc.html`, with one tag and one picture on each of 11 lines. The earlier layout is untouched in `../canvas/project/Things.dc.html`; to bring it back, set `b58` to `Things` in `build.mjs` and `check.mjs`.

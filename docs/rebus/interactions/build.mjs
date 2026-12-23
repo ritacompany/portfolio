@@ -2,10 +2,10 @@
 // Pulls the five boards straight from the canvas files, so the layouts are never redrawn here.
 import {readFileSync,writeFileSync,readdirSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';
 const [,,kit,out]=process.argv,here=dirname(fileURLToPath(import.meta.url)),canvas=join(here,'../canvas/project');
-const files={b51:'Bands',b52b:'NamesDark',b52:'Names',b58:'Things',b585:'Hybrid',b59:'Stamps'};
+const files={b51:'Bands',b52b:'NamesDark',b52:'Names',b58:'ThingsLines',b585:'Hybrid',b59:'Stamps'};
 let css='';const boards={};
 for(const [cls,f] of Object.entries(files)){
-  const h=readFileSync(join(canvas,f+'.dc.html'),'utf8');
+  const h=readFileSync(f==='ThingsLines'?join(here,'boards',f+'.dc.html'):join(canvas,f+'.dc.html'),'utf8');
   const style=h.match(/<style>([\s\S]*?)<\/style>/)[1].replace(/@font-face\{[^}]*\}/g,'').replace(/body\{[^}]*\}/g,'');
   css+=style.replace(/([^{}]+)\{([^}]*)\}/g,(m,sel,body)=>sel.trim().split(',').map(s=>`.${cls} ${s.trim()}`).join(',')+`{${body}}\n`);
   const body=h.match(/<\/helmet>([\s\S]*?)<\/x-dc>/)[1].trim();
