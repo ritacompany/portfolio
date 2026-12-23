@@ -1,0 +1,11 @@
+V1.S20 | A | two matching clauses built on 'first version', a neat line more than speech
+V1.S25 | A | tidy closing analogy to designers, tacked on to round off the point
+V1.S30 | A | neat reversal: looks like Mondai until you notice it isn't
+V1.S33 | A, B | 'which is what we call a check' is stiff; the screen being compared is told as a system step, not what I get or do
+V1.S34 | B | step by step account of what the AI does on a mismatch
+V1.S40 | A | two balanced clauses, AI takes the small ones and the big ones come to me
+V1.S42 | B | tells what the AI reads before it asks, not what changes for me
+V1.S58 | B, C | about which rules get loaded into the AI, an inner detail of the setup
+V1.S59 | B, C | rule splitting by job is setup detail a stranger does not need
+V1.S62 | C | rules undoing earlier fixes is upkeep of the setup, not needed to get the idea
+V1.S63 | C | testing rule changes against past feedback is an inner detail of the setup

@@ -1,0 +1,5 @@
+V1.S24 | B | the sentence is about what a second AI does, not about what the designer gets from it
+V1.S25 | A | "so my review isn't spent on them" is a stiff phrase nobody would say aloud
+V1.S33 | B | a passive step by step account of what the check does to the screen
+V1.S41 | B | narrates the agent's own step of looking through past work before asking
+V1.S49 | A | "within a direction I've set" is stiff, written-rule wording

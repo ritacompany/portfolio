@@ -1,5 +1,5 @@
 {
- "count": 146,
+ "count": 150,
  "skipped": [
   {
    "at": "2026-12-14T22:31",
@@ -1872,6 +1872,52 @@
    "outside": "canvas comment on When I repeat myself",
    "id": "W146",
    "topics": []
+  },
+  {
+   "at": "2026-12-23T19:40",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 16"
+   ],
+   "text": "this reads like ai big time and im guessing the rest are going to be like this too but this feels like AI's perspective i am not sure how this passed the reader check. We need more plain language we re explaining concepts not the details of the system. The only details we need to mention are the most important ones.",
+   "outside": "canvas comment on the cycle's four steps",
+   "id": "W147",
+   "topics": []
+  },
+  {
+   "at": "2026-12-23T19:42",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 17"
+   ],
+   "text": "AI slop writing. this can not be read by someone who doesnt get it and ake sense cleanly. we are going to confuse the hell out of the reader.",
+   "outside": "canvas comment on the critique step",
+   "id": "W148",
+   "topics": []
+  },
+  {
+   "at": "2026-12-23T19:42",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 18"
+   ],
+   "text": "\"unless i say otherwise\"",
+   "outside": "canvas comment on the review step",
+   "id": "W149",
+   "topics": []
+  },
+  {
+   "at": "2026-12-23T19:44",
+   "session": "session_01NtNprt7x9WqQAFCYqUBMNU",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 19"
+   ],
+   "text": "the writing overall is awful. what the heck did you even use humanizer? its giving AI mcslopslop",
+   "outside": "typed in this chat, time approximate",
+   "id": "W150",
+   "topics": [
+    "humanizer"
+   ]
   }
  ]
 }

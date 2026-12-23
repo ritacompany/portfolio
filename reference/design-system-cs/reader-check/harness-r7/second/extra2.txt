@@ -1,0 +1,12 @@
+V1.S19 | A | "in rounds ... in rounds too" is two matching clauses
+V1.S20 | A | punchy line set up to be knocked down ("draw a screen and call it done")
+V1.S31 | A | first half of a neat before and after reversal with S32
+V1.S32 | A | "Now I check ... too" completes the reversal
+V1.S33 | A | label reads as a slogan
+V1.S37 | A | aphorism
+V1.S54 | B | the harness is the one "handling" design work, not the designer
+V1.S58 | B | label is told from what the AI needs
+V1.S60 | A | tidy "We used to ... Now we ..." reversal with S59
+V1.S62 | C | upkeep of the setup's own rules
+V1.S63 | C | rule changes undoing fixes is an inner maintenance detail
+V1.S64 | C | testing changes to the setup is not needed to get the idea

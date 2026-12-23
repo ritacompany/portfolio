@@ -1,0 +1,50 @@
+V1
+
+The harness
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+We built a harness around it, meaning the rules, memory and checks it works inside. The point was for new features to look just as much like Mondai as everything we'd made up to then. I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+The harness has ten parts, built up a layer at a time from what we were already doing.
+The safety net
+The cycle
+The briefing
+The toolbox
+The notebook
+The conductor
+The checkpoint
+The test drive
+The final say
+The dashboard
+
+The cycle
+When AI designs a screen, the work goes through a few rounds before it's finished, like it would on any team.
+AI would hand me its first version as if it were finished, and there was usually more to do. Now every screen gets a critique before it comes to me. I give my feedback, AI works on the next version, and we keep going until I'm happy with it.
+The critique
+A second AI looks over the screen before I do. It catches the obvious problems first, which gives me more time with the design.
+My review
+I check that the screen makes sense to use and feels like Mondai. When I change something, the same change is made on every other screen that needs it, unless I say otherwise.
+
+The checkpoint
+AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
+One time it was the buttons. AI had the colours and type right, and then it drew its own buttons.
+So we added a check that compares each screen with our design system, and anything that doesn't belong gets fixed before I review it.
+What we check
+The basics that make a screen look like Mondai: the buttons, the spacing and the text styles.
+Adding new checks
+If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it.
+
+The final say
+I had to work out which decisions AI could make on its own and which ones it should bring to me.
+At first it asked me about too much, including things we'd already settled. Now it looks through our past work before it asks.
+If it's a question of taste, I get a few options and I choose from those.
+Decisions I make
+How a screen looks and feels
+How the product works
+Anything that's hard to undo
+Decisions AI makes
+Things we've already settled
+Small choices once I've set a direction
+Facts it can look up
+
+How it changes
+The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.

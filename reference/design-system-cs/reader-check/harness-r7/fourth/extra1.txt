@@ -1,0 +1,11 @@
+V1.S20 | A | two matching clauses built around "first version", reads like a slogan
+V1.S25 | A | tacked on lesson about designers that wraps the point up too neatly
+V1.S27 | A | "the design itself" is stiff and not how someone would say it
+V1.S28 | B | "the same change is made everywhere it applies" describes what the setup does, with nobody doing it
+V1.S33 | A, B | "which is what we call a check" is stiff, and "a screen is compared" is a system step
+V1.S34 | B | step by step rule of what AI does when a part fails to match
+V1.S40 | A | two balanced clauses, small decisions to AI and big ones to me
+V1.S42 | B | narrates what AI goes through before it asks
+V1.S58 | B | told as what AI was fed, not what the designer changed or wanted
+V1.S59 | C | splitting rules by job is internal setup
+V1.S63 | C | testing a rule change against past feedback is an inner detail of the setup

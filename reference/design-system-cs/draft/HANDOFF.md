@@ -1,6 +1,8 @@
 # Design system CS: handoff
 
-**Latest:** round 6 of the harness is on the canvas: 02, 07 and 09 are full sections now (`../versions/harness-r6/`), since one line beside a picture was not what Chadwick meant. Next: notes on it, then the other seven at the same depth.
+**Latest:** round 7 of the harness is on the canvas: the three part sections are rewritten in plain words (`../versions/harness-r7/`) after Chadwick said round 6 read like AI and explained the system instead of the ideas. Next: notes on the voice, then the other seven parts in it.
+
+**Before that:** round 6 of the harness is on the canvas: 02, 07 and 09 are full sections now (`../versions/harness-r6/`), since one line beside a picture was not what Chadwick meant. Next: notes on it, then the other seven at the same depth.
 
 **Before that:** round 5 of the harness is on the canvas: a light hub with the harness in the middle and names only, then a section per part with its own picture (02, 07 and 09 drawn, `../versions/harness-r5/`). Next: notes on it, then the other seven parts. After that, how it holds my standard, planned around the proving bench (`../handoff-pickup/OPEN.md`).
 

@@ -1,0 +1,10 @@
+V1.S20 | A | two matching clauses built on "first version", reads as a neat line
+V1.S25 | A | tidy closing analogy with a stiff "which is the same reason"
+V1.S30 | A | "looks like Mondai until you notice" is a set-up and reversal
+V1.S33 | A, B | passive process step with a stiff definition tacked on, "which is what we call a check"
+V1.S34 | B | narrates what the AI does next, step by step
+V1.S40 | A | two balanced clauses, AI's small decisions against mine
+V1.S42 | B | told as what the AI reads before asking
+V1.S58 | B, C | what rules the AI was loaded with is setup detail told from its side
+V1.S59 | C | how the rule files are split is not needed to grasp the idea
+V1.S63 | C | testing rules against past feedback is inner setup, and a stranger can't picture it

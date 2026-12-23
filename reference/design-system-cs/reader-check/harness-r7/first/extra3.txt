@@ -1,0 +1,17 @@
+V1.S22 | A | "draw a screen and call it done" is a punchy setup line
+V1.S24 | A | "Each round ends with me." is a slogan
+V1.S27 | A | neat reversal between the one that critiques and the one that made it
+V1.S32 | C | the part number means nothing to a stranger, and it skips from 02
+V1.S37 | B | told as what the checks look at, not what the designer now wants to catch
+V1.S39 | B | label frames the passage around what the check does
+V1.S40 | B | describes the check's operation step
+V1.S48 | C | part number a stranger does not need
+V1.S53 | B | told as the AI's step before asking
+V1.S67 | C | part number a stranger does not need, and it is out of order
+V1.S68 | C | "Context engineering" is setup jargon
+V1.S69 | B | the label is about how much the AI reads
+V1.S71 | B | told as what the AI is handed per job
+V1.S72 | C | part number a stranger does not need
+V1.S73 | C | "Evals for agents" is setup jargon
+V1.S74 | A | "Old mistakes as tests" is a compressed, slogan-like label
+V1.S76 | A | "try a change on my old corrections" is a stiff phrase nobody would say aloud

@@ -1,0 +1,5 @@
+V1.S25 | A | "so my review isn't spent on them" is stiff, not how someone would say it aloud
+V1.S27 | A | two matching "whether" clauses, a balanced pair (mild)
+V1.S31 | A | "at a glance" set against "it took me a second look" is a neat reversal
+V1.S33 | B | says step by step what the check does to the screen, in the passive, instead of what the designer now gets
+V1.S41 | B | told as what the AI does before asking, not what changes for the designer

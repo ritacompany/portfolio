@@ -1,6 +1,6 @@
 # Message index: everything Chadwick wrote about CS3
 
-Built by `index.mjs`; never edited by hand. 146 messages in time order (UTC), from the words file, the two transcripts
+Built by `index.mjs`; never edited by hand. 150 messages in time order (UTC), from the words file, the two transcripts
 and the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry
 no clock time, so their order is the order the words file gives them.
 
@@ -900,6 +900,30 @@ Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 15
 Topics: none
 
 this section is dumb.
+
+## W147 · 2026-12-23T19:40 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (canvas comment on the cycle's four steps)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 16
+Topics: none
+
+this reads like ai big time and im guessing the rest are going to be like this too but this feels like AI's perspective i am not sure how this passed the reader check. We need more plain language we re explaining concepts not the details of the system. The only details we need to mention are the most important ones.
+
+## W148 · 2026-12-23T19:42 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (canvas comment on the critique step)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 17
+Topics: none
+
+AI slop writing. this can not be read by someone who doesnt get it and ake sense cleanly. we are going to confuse the hell out of the reader.
+
+## W149 · 2026-12-23T19:42 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (canvas comment on the review step)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 18
+Topics: none
+
+"unless i say otherwise"
+
+## W150 · 2026-12-23T19:44 · session_01NtNprt7x9WqQAFCYqUBMNU · **outside the words file** (typed in this chat, time approximate)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 19
+Topics: humanizer
+
+the writing overall is awful. what the heck did you even use humanizer? its giving AI mcslopslop
 
 ## Left out
 

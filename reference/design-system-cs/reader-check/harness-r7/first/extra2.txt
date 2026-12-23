@@ -1,0 +1,12 @@
+V1.S24 | A | short slogan-like closer
+V1.S27 | A | stated as a neat rule with a "never the one" turn
+V1.S28 | A | two matched clauses that land like a maxim
+V1.S29 | A | stiff heading nobody would say aloud
+V1.S37 | B | says what the checks look at rather than what the designer now gets
+V1.S40 | B | describes what the check does, step from the machine's side
+V1.S47 | A | neat "can only" reversal that echoes S46
+V1.S53 | B | narrates the agent's step before asking
+V1.S68 | C | "Context engineering" is setup jargon a stranger does not need
+V1.S69 | B | framed as how much the AI reads
+V1.S73 | C | "Evals for agents" is setup jargon a stranger does not need
+V1.S76 | A | "try a change on my old corrections" is a stiff phrase that is hard to picture

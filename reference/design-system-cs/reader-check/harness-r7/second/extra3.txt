@@ -1,0 +1,3 @@
+V1.S19 | A | matching clauses ("design in rounds, so ... work in rounds too")
+V1.S33 | A | reads as a slogan-style headline more than something said aloud
+V1.S37 | A | aphorism ("Passing a check doesn't make a design good")

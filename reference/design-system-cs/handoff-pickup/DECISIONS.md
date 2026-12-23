@@ -332,6 +332,7 @@ Changed: W49 "did you not use humanizer like you're supposed to always do for th
 Changed: W66 "okay humanier should always be used i thought we already had tht set up" It became a check, not a reminder.
 Changed: W70 "Can we like update the humanizer skill and like add the extra stuff" Reversals were added to the skill.
 Changed: W140 "ake sure u are writing with humanizer" Asked for again on the harness.
+Changed: W150 "what the heck did you even use humanizer?" It had run and the copy still read as AI, so running it is not enough: the reader check runs on every round too.
 Read, no change: W65, W68, W91, W97, W113
 Sweep: humani|sounds (very )?AI
 Evidence: `../../../.claude/hooks/case-study-canvas-guard.mjs`
@@ -354,6 +355,7 @@ Changed: W74 "It's like that beat thing that sounds so stupid and fake." Two bea
 Changed: W81 "It's almost written like a book, in a sense, like a but like a novel" Melodic headlines are out too.
 Changed: W112 "that Ai two beats thing" Still slipping through in headlines on 19 Dec, so it needs eyes as well as the check.
 Changed: W140 "feels like AI slop following that two beat shit" Found again in the harness body, which had passed the check.
+Read, no change: W147
 Sweep: beat|reversal|but this
 Evidence: `../../cs2/check-copy.mjs`; `../../../fixes/2026-12-18-two-beat-sentences.md`
 
@@ -373,6 +375,8 @@ First: W16 "Did you forget about who the reader should be?"
 Changed: W68 "maybe someone's not familiar with AI" Words such as checks need explaining before they are used.
 Changed: W80 "you keep adding these things in that sound very junior" Nothing that sounds as if they started with no knowledge.
 Changed: W81 "Here's the junior" Token explanations are the example.
+Changed: W147 "We need more plain language" Explain the idea, never the workings.
+Changed: W148 "this can not be read by someone who doesnt get it" Every line has to make sense to someone who has not used AI this way.
 Sweep: junior|reader|audience
 Evidence: `../restart/AUDIENCE.md`
 
@@ -607,5 +611,9 @@ Changed: W143 "we dont need the text on the bottom AND the disply" The ten parts
 Changed: W144 "we should do a section per each section" The hub has names only with the harness in the middle, and each part gets its own section and picture.
 Changed: W145 "full sections not just short explanations" Each part is written as a whole section of the page, with a headline, its story, a picture and the detail.
 Changed: W146 "this section is dumb." When I repeat myself is off the cycle, which ends on the four steps.
+Changed: W147 "we re explaining concepts not the details of the system" Every part is explained in plain words, with only the details that matter most.
+Changed: W148 "we are going to confuse the hell out of the reader" The critique step is rewritten for someone who has never seen this.
+Changed: W149 "unless i say otherwise" Added to the line on carrying one change to the other screens.
+Changed: W150 "the writing overall is awful" All three sections are rewritten, and the reader check runs before a round goes on the canvas.
 Sweep: harness (it was|and stuff)|about the harness
 Evidence: `../versions/the-harness.md`; `../asks/wave4/OUTLINE.md`

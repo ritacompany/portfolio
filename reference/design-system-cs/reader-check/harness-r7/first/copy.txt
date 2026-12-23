@@ -1,0 +1,59 @@
+V1
+
+The harness
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+We built a harness around it, meaning the rules, memory and checks it works inside. The point was for new features to look just as much like Mondai as everything we'd made up to then. I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+The harness has ten parts, built up a layer at a time from what we were already doing. A screen should be consistent before anyone reviews it, so the review can be about the design.
+The safety net
+The cycle
+The briefing
+The toolbox
+The notebook
+The conductor
+The checkpoint
+The test drive
+The final say
+The dashboard
+
+02. The cycle
+I design in rounds, so I set AI up to work in rounds too, with a point where it stops and I take a look.
+Left alone, AI will draw a screen and call it done. I wanted it to work more like a design team, where someone makes a first version, someone else critiques it and it gets better from there.
+Each round ends with me. I look at the work and say what I'd change, and the next round starts from that.
+A second opinion
+The AI that critiques a screen is never the one that made it. It's hard to see the problems in your own work, and AI has the same trouble.
+Room to think about the design
+The critique is there to clear up the obvious problems first. That leaves me more time for whether the design works for the people using it.
+
+07. The checkpoint
+AI once gave me a screen that looked like Mondai at first, with buttons on it that we'd never designed.
+It had used our colours and our type, so the screen passed the checks I had then. I noticed the buttons because I know what ours look like.
+Now the checks also look at the parts a screen is made from. If something isn't ours, AI has to fix it before the screen comes to me.
+What it checks
+It compares a screen with our design system. The buttons, type and spacing should be the ones we've already designed.
+Where new checks come from
+A lot of them start as my notes. If I keep correcting the same thing, we can turn that into a check so it's caught earlier.
+What it leaves to me
+Whether the design is any good is still my call. A check can only tell me if a screen is consistent.
+
+09. The final say
+AI can make a lot of decisions on its own, and I had to work out which ones should still be mine.
+At first it brought me too many questions, and some of them were things we'd already settled. The ones that needed me got lost in there.
+Now it looks through our past work before it asks. When a question comes down to taste, it shows me a few options and tells me which one it would pick.
+My call
+How a screen looks and feels
+How the product works
+Anything that's hard to undo
+AI can decide
+Things we've already settled
+Small choices within a direction I've set
+Facts it can look up
+
+How it changes
+The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.
+03. Context engineering
+Less to read at once
+We used to give AI every rule we had, and it would use some of them in the wrong place. Now it only gets the ones for the job it's doing.
+08. Evals for agents
+Old mistakes as tests
+Changing one rule could bring back a mistake I'd already corrected. Now we try a change on my old corrections before we keep it.

@@ -1,0 +1,6 @@
+V1.S19 | A | two matching clauses ('I design in rounds, so ... work in rounds too')
+V1.S26 | A | stiff phrase, nobody says reviews 'were going to' mistakes
+V1.S33 | A | label reads as a slogan about one thing turning into another
+V1.S34 | A | 'we can make it a check' is stiff, and it slips from 'I' to 'we'
+V1.S37 | A | slogan-like maxim
+V1.S58 | A | slogan-style label ('Only the rules it needs')

@@ -1,0 +1,75 @@
+V1.S2 The harness
+V1.S3 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S4 We built a harness around it, meaning the rules, memory and checks it works inside.
+V1.S5 The point was for new features to look just as much like Mondai as everything we'd made up to then.
+V1.S6 I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+V1.S7 The harness has ten parts, built up a layer at a time from what we were already doing.
+V1.S8 A screen should be consistent before anyone reviews it, so the review can be about the design.
+V1.S9 The safety net
+V1.S10 The cycle
+V1.S11 The briefing
+V1.S12 The toolbox
+V1.S13 The notebook
+V1.S14 The conductor
+V1.S15 The checkpoint
+V1.S16 The test drive
+V1.S17 The final say
+V1.S18 The dashboard
+V1.S19 02.
+V1.S20 The cycle
+V1.S21 I design in rounds, so I set AI up to work in rounds too, with a point where it stops and I take a look.
+V1.S22 Left alone, AI will draw a screen and call it done.
+V1.S23 I wanted it to work more like a design team, where someone makes a first version, someone else critiques it and it gets better from there.
+V1.S24 Each round ends with me.
+V1.S25 I look at the work and say what I'd change, and the next round starts from that.
+V1.S26 A second opinion
+V1.S27 The AI that critiques a screen is never the one that made it.
+V1.S28 It's hard to see the problems in your own work, and AI has the same trouble.
+V1.S29 Room to think about the design
+V1.S30 The critique is there to clear up the obvious problems first.
+V1.S31 That leaves me more time for whether the design works for the people using it.
+V1.S32 07.
+V1.S33 The checkpoint
+V1.S34 AI once gave me a screen that looked like Mondai at first, with buttons on it that we'd never designed.
+V1.S35 It had used our colours and our type, so the screen passed the checks I had then.
+V1.S36 I noticed the buttons because I know what ours look like.
+V1.S37 Now the checks also look at the parts a screen is made from.
+V1.S38 If something isn't ours, AI has to fix it before the screen comes to me.
+V1.S39 What it checks
+V1.S40 It compares a screen with our design system.
+V1.S41 The buttons, type and spacing should be the ones we've already designed.
+V1.S42 Where new checks come from
+V1.S43 A lot of them start as my notes.
+V1.S44 If I keep correcting the same thing, we can turn that into a check so it's caught earlier.
+V1.S45 What it leaves to me
+V1.S46 Whether the design is any good is still my call.
+V1.S47 A check can only tell me if a screen is consistent.
+V1.S48 09.
+V1.S49 The final say
+V1.S50 AI can make a lot of decisions on its own, and I had to work out which ones should still be mine.
+V1.S51 At first it brought me too many questions, and some of them were things we'd already settled.
+V1.S52 The ones that needed me got lost in there.
+V1.S53 Now it looks through our past work before it asks.
+V1.S54 When a question comes down to taste, it shows me a few options and tells me which one it would pick.
+V1.S55 My call
+V1.S56 How a screen looks and feels
+V1.S57 How the product works
+V1.S58 Anything that's hard to undo
+V1.S59 AI can decide
+V1.S60 Things we've already settled
+V1.S61 Small choices within a direction I've set
+V1.S62 Facts it can look up
+V1.S63 How it changes
+V1.S64 The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+V1.S65 When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice.
+V1.S66 Those are the parts we adjust before the next one starts.
+V1.S67 03.
+V1.S68 Context engineering
+V1.S69 Less to read at once
+V1.S70 We used to give AI every rule we had, and it would use some of them in the wrong place.
+V1.S71 Now it only gets the ones for the job it's doing.
+V1.S72 08.
+V1.S73 Evals for agents
+V1.S74 Old mistakes as tests
+V1.S75 Changing one rule could bring back a mistake I'd already corrected.
+V1.S76 Now we try a change on my old corrections before we keep it.

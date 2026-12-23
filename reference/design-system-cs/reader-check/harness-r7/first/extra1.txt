@@ -1,0 +1,19 @@
+V1.S19 | C | part number that means nothing to a stranger
+V1.S24 | A | slogan line
+V1.S27 | A | neat reversal between the one that critiques and the one that made it
+V1.S30 | B | told as what the critique is there to do, not what the designer gets
+V1.S31 | A | "more time for whether the design works" is stiff and nobody would say it aloud
+V1.S32 | C | part number that means nothing to a stranger
+V1.S37 | B | told as what the checks look at
+V1.S40 | B | step by step account of what the check does
+V1.S45 | B | label is told from the check's side
+V1.S47 | B | told as what a check can tell, not what the designer judges
+V1.S48 | C | part number that means nothing to a stranger
+V1.S53 | B | told as the machine's step before it asks
+V1.S65 | C | going back over "the ten parts" is setup detail
+V1.S67 | C | part number that means nothing to a stranger
+V1.S68 | C | jargon name for an inner mechanism
+V1.S71 | B | told as what the AI is fed
+V1.S72 | C | part number that means nothing to a stranger
+V1.S73 | C | jargon name for an inner mechanism
+V1.S76 | A | "try a change on my old corrections" is stiff and unclear
