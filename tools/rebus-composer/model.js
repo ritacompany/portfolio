@@ -525,6 +525,9 @@
     P: { A: 'Staggered', B: 'Edge to edge', C: 'Small and airy' },
   };
   // boards built from ruled rows or colour bands keep one band per tag: words and pictures share it, rules and fills stay where they sat
+  function lowest(b) { // where the last full width band ends; bands he pulled in from the edges still count
+    const at = (w) => b.free.filter((i) => i.k === 'b' && i.w >= w && i.h > 30).map((i) => i.cy + i.h / 2), full = at(b.W), near = full.length ? full : at(b.W * 0.6); return near.length ? Math.max(...near) : b.H;
+  }
   function bands(b, src, W, g, use, mode, p0, k0) {
     const R = [...b.rows].filter((r) => live(r).some(isText)).sort((p, q) => p.y - q.y), cap0 = med(R.map(capOf)), top0 = (r) => r.y - cap0 / 2 - p0 / 2, used = new Set(), rows = [], free = [];
     const words = R.map((r) => { const its = clone(live(r)).filter((i) => isText(i) || i.let); its[0].gap = 0; return its; }), widest = Math.max(...words.map((w) => rowW({ items: w })));
@@ -545,7 +548,7 @@
       y += H;
     });
     b.free.forEach((i) => { if (i.k !== 'b' || i.off || used.has(i.id) || i.w < src.W * 0.6) return; const up = i.cy < top0(R[0]); free.push({ ...i, cx: W / 2, w: i.w >= src.W ? W : use, h: i.h > 6 ? i.h * k0 : i.h, cy: up ? first - (top0(R[0]) - i.cy) * k0 : y + (i.cy - top0(R[R.length - 1]) - p0) * k0 }); });
-    b.rows = rows; b.free = free; b.W = W; b.H = Math.round(free.some(isCut) ? y + Math.max(0, src.H - Math.max(...src.free.filter((i) => i.k === 'b' && i.w >= src.W && i.h > 30).map((i) => i.cy + i.h / 2))) * k0 : y + g.m * 1.5); delete b.made; return b;
+    b.rows = rows; b.free = free; b.W = W; b.H = Math.round(free.some(isCut) ? y + Math.max(0, src.H - lowest(src)) * k0 : y + g.m * 1.5); delete b.made; return b;
   }
   function derive(src, dev, take) {
     const b = clone(src), W = dev === 'T' ? 768 : 390; delete b.bin; delete b.place; delete b.down; delete b.tm; delete b.cut;
