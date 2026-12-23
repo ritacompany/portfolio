@@ -523,3 +523,6 @@ so i have to start over? what the hell really are you serious
 ## 2026-12-22T19:53Z session 29b6ff23-dc6
 so i have to start over? are you serious
 
+## 2026-12-23T01:25Z session 7da30274-de3
+look up the concept animator.you could use centre look and put "harness" in the middle but we would hve to have soem way to differentiate the harness overall category vs indivual elements. i also think we should do a section per each section the check flow is a great example of different visualizaiton we could do i LOVE this.  for ur output  is this an animation? im confused.  its so heavy..... it doesnt need to be as complex as u made it. we can get rid of the descriptions i think because we can clarify those in each of their individual sections
+
