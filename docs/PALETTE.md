@@ -1,18 +1,18 @@
 # Portfolio color palette
 
-Set by Chadwick on 23 December 2026, from a swatch screenshot: "mark these down as my color palette for my
-portfolio. we will define rolls and stuff later."
+Set by Chadwick on 23 December 2026. He showed the five named swatches, then gave these hex values himself.
+They match the "Palette" frame in his Figma (Desktop 1 (MVP), CS page, node 6738:7095).
 
-| Name | Hex | How sure |
-|---|---|---|
-| Babylon | `#1CD66C` | Fits the screenshot and is already used in his Figma |
-| Barney | `#CD40FB` | Read from the screenshot, within a step or so per channel |
-| Bloom | `#4B46FF` | Read from the screenshot, within a step or so per channel |
-| xoxo | `#F74626` | Read from the screenshot, within a step or so per channel |
-| Juice | `#DCFE62` | Fits the screenshot and is already used in his Figma |
+| Name | Hex |
+|---|---|
+| Babylon | `#02CC5A` |
+| Barney | `#DD57FD` |
+| Bloom | `#5A5AF4` |
+| xoxo | `#F85620` |
+| Juice | `#DCFE62` |
 
-The screenshot was saved in his monitor's color profile, so picking colors straight off it gives duller, wrong
-values (Babylon reads `#65D377`). These are converted to sRGB. If he gives a hex, his wins.
+He listed the values without names, so each was matched to its name by hue. An earlier version of this file held
+values read from his screenshot; these replace them.
 
 ## Neutrals
 
