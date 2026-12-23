@@ -1,6 +1,6 @@
 # Design system CS: handoff
 
-**Latest:** round 5 of the harness is on the canvas: a light hub with the harness in the middle and names only, then a section per part with its own picture (02, 07 and 09 drawn, `../versions/harness-r5/`). Next: notes on it, then the other seven parts.
+**Latest:** round 5 of the harness is on the canvas: a light hub with the harness in the middle and names only, then a section per part with its own picture (02, 07 and 09 drawn, `../versions/harness-r5/`). Next: notes on it, then the other seven parts. After that, how it holds my standard, planned around the proving bench (`../handoff-pickup/OPEN.md`).
 
 **Before that:** round 4 of the harness is on the canvas. The ten parts are written inside the picture's cards (`../versions/harness-r4/`), and the list under it is gone: words and picture are one thing, on every picture for this page. Next: notes on round 4, then how it holds my standard.
 
