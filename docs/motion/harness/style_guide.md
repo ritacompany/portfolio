@@ -1,19 +1,16 @@
 # The harness picture: style guide
 
-Live, not a clip. One 24 second loop. On the canvas it runs as CSS; on the site it moves to site/js/motion.js.
+Live, not a clip. One 26 second loop. On the canvas it runs as CSS; on the site the animator's player can run it as is.
 
-Reference: Chadwick's two talk slides (the ring with AI inside it, and the ten named parts) and the storytelling
-grammar studied for the concept animator. None of the reference page's drawings, layouts or words are used.
+Style: the concept animator (branch `claude/cs3-concept-animator`, `tools/concept-animator/`), which came out of the study
+of the reference page. The picture is drawn by the tool's own `player.js` and `schema.js`, copied unchanged into
+`reference/design-system-cs/versions/harness-r3/`. `picture.cjs` there places the cards and writes the timeline as CSS.
 
-Take:
-- The whole shape waits faint from the first frame, so the reader sees where it is going.
-- One idea at a time, each named by one short line under the picture.
-- A dot carries the work, and a part answers as the dot passes it.
-- The person arrives at the moment they decide, and is the only filled colour.
-- The finished picture holds, then the story starts again.
+Use, all from the tool: small outlined cards with an icon and grey bars, thin lines that draw toward the card they feed,
+titles in capitals, the green dot that carries work, one filled green card, the person badge in magenta, the step bar.
+Story beats: faint, dot, heavy, person, pulse, rest.
 
-Leave: cards and grey bars, spokes from a centre, cursors, sound.
+Do not draw a picture for this page from scratch. The first version was a thick ring made that way, and Chadwick rejected
+it on 22 Dec as not the style that had been set up.
 
-Look: page black, Satoshi, Mondai's bright green for me and for what a sprint changes, greys for the rest.
-Patterns: stagger with one fixed gap, a fade with no more than 8px of travel, slow out settling, one thing moving at a time.
-Reduced motion: the finished ring, all ten parts named, nothing moving.
+Reduced motion: the finished drawing, nothing moving.

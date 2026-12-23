@@ -417,6 +417,7 @@ First: W89 "this exact style of animation presenting concepts and the overall fa
 Changed: W93 "We're not following its case study, right?" Only the visual language carries over.
 Changed: W133 "i already have had us build a concept for a lot of the visuals for this case study" The animation work based on it is where many of the visuals start.
 Changed: W140 "dig into the animation sstuff and inspiration convo because we did work so we can rebuild our own version" The harness picture is the first one rebuilt from it.
+Changed: W142 "this is not the animation style" Said of the ring, which was drawn from scratch. The picture now uses the concept animator, the style made from this page.
 Read, no change: W94
 Sweep: marques|her page|animation
 Evidence: branches `claude/cs3-marques-organization` and `claude/cs3-marques-motion`; not in `../draft/HANDOFF.md`
@@ -443,7 +444,7 @@ Status: current
 Now: Their own preset layouts are a source, the rounded white quarter frames among them, and something different is welcome too. The asymmetric layout from the swipe report, images under the header, is to be added to the presets in Figma later. Not done.
 First: W98 "this would be a good addition to that"
 Changed: W120 "maybe we use some of those like rounded like white quarter frames or like maybe we do something different" The presets are named as one way to explore.
-Read, no change: W129
+Read, no change: W129, W141
 Sweep: preset|layouts
 Evidence: `../draft/HANDOFF.md`
 
@@ -458,7 +459,7 @@ Changed: W80 "you didn't write these differently at all, or try to, like, talk a
 Changed: W81 "give three new versions based on that" Start from the picked one, then vary.
 Changed: W96 "you don't need to create keep creating multiples for each output let's just refine a right now" One version only, "for the time being".
 Changed: W120 "we also need to try different ways of like exploring this based on our other layouts" Layout versions of one settled text, which the guard's shared words rule blocks.
-Read, no change: W56, W76, W77
+Read, no change: W56, W76, W77, W141
 Sweep: versions|variation|multiples
 Evidence: `../../../.claude/hooks/case-study-canvas-guard.mjs`
 
@@ -531,7 +532,7 @@ Changed: W99 "Everything else here needs to be closed up and like passed on with
 Changed: W102 "cant you just start the new session tho" The next one was started for them.
 Changed: W104 "we cant lose our process" Full transcripts and checks were asked for.
 Changed: W127 "if we decided something in message 3 but it changed in message 46 it would know that change" This pickup.
-Read, no change: W45, W70, W100, W131, W134
+Read, no change: W45, W70, W100, W131, W134, W141
 Sweep: hand ?off|new session|transcript
 Evidence: `../handoff-2026-12-19/`
 
@@ -556,11 +557,12 @@ Evidence: `../asks/wave4/OUTLINE.md`
 ### D48 · The animation editor
 Topic: animation-editor
 Status: open
-Now: Asked for as an editor with sliders for every aspect of the animations, each new concept in its own tab. A base is built on a draft PR and nothing from it is on the page. Chadwick counts its concepts as the start of many of this page's visuals.
+Now: Asked for as an editor with sliders for every aspect of the animations, each new concept in its own tab. A base is built on a draft PR and the harness picture is the first thing drawn with it. Chadwick counts its concepts as the start of many of this page's visuals.
 First: W89 "create and editor with sliders that allow me to modify all aspects of them"
 Changed: W118 "I am thinking about bringing in a mono text for certain things still, but we can do that at the end" Styling notes on it, the last being the black page (D35).
 Changed: W133 "there was animation inspiration work i did" It counts as concept work for this page's visuals; the details come at the end.
 Changed: W140 "it mayhave ended on a weird place tho with me not finalizing the modifie style" Chadwick is not sure the style was finished. The last message on it settled the ground as page black and nothing after that signs off the style.
+Changed: W142 "whatever we have been setting up" The animator's look is the style the page's pictures start from; the ring that ignored it was rejected.
 Sweep: slider|editor
 Evidence: draft PR 124; not in `../draft/HANDOFF.md`
 

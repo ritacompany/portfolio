@@ -166,3 +166,10 @@ When a sprint ends we go back over the ten parts and look at where the work slow
 - 03. Context engineering, Fewer rules at a time: At first every rule loaded for every job. As the list grew, AI began applying some of them to work they weren't written for, so we split them up by job.
 - 06. Orchestration patterns, A critique before mine: My review was the only close look a new screen got. We added an agent whose only job is to critique, and each round goes through it before it reaches me.
 - 08. Evals for agents, Corrections as test cases: Changing one rule could bring back something I'd already corrected. We turned my past corrections into test cases, and a rule change is run against them before it goes in.
+
+
+## Round 3, 22 Dec: the picture in the animator style
+
+Chadwick asked where the ring's look came from, since it was not the animation style that had been set up. It had been drawn from scratch from a talk slide. It is replaced by a picture drawn with the concept animator's own code: a new feature goes into AI, the ten parts are added around it, the feature goes through again and comes out in Mondai green. The words of the section have not changed.
+
+Picture captions: AI starts on a new feature / All ten parts are in place / The feature goes through again / This time it looks like the rest of Mondai / Questions of taste come to me / Every sprint, some of the parts change

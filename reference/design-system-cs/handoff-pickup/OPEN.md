@@ -1,7 +1,7 @@
 # Open, 22 Dec 2026
 
 ## Waiting on Chadwick
-- The harness: notes on round 2, version A alone with its moving picture. The picture also stands as the first use of the animation style, so a yes to its look settles the style. [D52, D48, `../versions/the-harness.md`]
+- The harness: notes on round 3, version A with its picture redrawn in the concept animator style. The ring in round 2 was rejected as not our style. [D52, D48, `../versions/the-harness.md`]
 - Already built: the headline, list label and figures are in the Master and have had no reply of their own. [D19, D20, D21]
 - The system I designed: finer layout detail, chiefly whether type and button swap boxes. It can be answered on a drawn version. [D17]
 - The system I designed: two images to make. [D17]

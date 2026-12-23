@@ -1,8 +1,10 @@
 # The harness picture: states
 
-1. 0 to 2 s. AI on its own. The ring waits faint with its numbers.
-2. 2 to 13.4 s. Ten parts land one at a time, clockwise from the bottom left, each with a light flash and its name.
-3. 13.4 to 16 s. Me arrives in the gap at the bottom and closes the ring.
-4. 16 to 20.8 s. A dot goes round from me and back to me. Parts 03, 06 and 08 flash and keep a green edge.
-5. 20.8 to 23.3 s. The finished picture holds: all ten parts named, me, three green edges.
-6. 23.3 to 24 s. It fades back to the faint ring and starts again.
+1. 0 to 1.4 s. The whole picture waits faint. A new feature reaches AI.
+2. 1.4 to 15.6 s. Ten cards arrive one at a time as their lines draw, 01 to 05 above and 06 to 10 below.
+3. 15.6 to 17 s. The line out of AI draws. All ten are in place.
+4. 17 to 18.8 s. The green dot carries the feature through AI to the result.
+5. 18.8 to 19.8 s. The result fills green.
+6. 19.8 to 20.8 s. The person badge arrives on 09, the final say.
+7. 20.8 to 22.9 s. 03, 06 and 08 dim and come back. They are the three in How it changes.
+8. The finished picture holds for 3 s, fades and starts again.
