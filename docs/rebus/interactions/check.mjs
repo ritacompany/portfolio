@@ -5,8 +5,8 @@ const bad=[],fail=m=>bad.push(m),done=(n,m)=>{if(bad.length){console.log(bad.joi
 if(mode==='data'){
   const urls=new Set();
   if(D.length!==5)fail('not 5 boards');
-  for(const b of D){if(b.alts.length!==3)fail(b.id+' has not 3');if(!b.alts.some(a=>a.k===b.pick)||!b.why)fail(b.id+' has no pick');if(!b.alts.some(a=>a.click.startsWith('Nothing')))fail(b.id+' has no alternative without a click');
-    for(const a of b.alts){for(const f of ['name','does','start','click','phone','still','src','url','took'])if(!a[f])fail(b.id+a.k+' lacks '+f);if(!/^https:\/\/21st\.dev\/@/.test(a.url))fail(b.id+a.k+' link');if(urls.has(a.url))fail('reused '+a.url);urls.add(a.url)}}
+  for(const b of D){if(b.alts.length!==(b.id==='51'?5:3))fail(b.id+' has the wrong count');if(!b.alts.some(a=>a.k===b.pick)||!b.why)fail(b.id+' has no pick');if(!b.alts.some(a=>a.click.startsWith('Nothing')))fail(b.id+' has no alternative without a click');
+    for(const a of b.alts){for(const f of ['name','does','start','click','phone','still','src','url','took'])if(!a[f]&&!(a.url===null&&/^(src|url)$/.test(f)))fail(b.id+a.k+' lacks '+f);if(a.url===null)continue;if(!/^https:\/\/21st\.dev\/@/.test(a.url))fail(b.id+a.k+' link');if(urls.has(a.url))fail('reused '+a.url);urls.add(a.url)}}
   const t=JSON.stringify(D);if(/[\u2013\u2014]|--/.test(t))fail('dash in copy');
   done('data',`${ids.length} alternatives, ${urls.size} different 21st components`);process.exit()
 }
@@ -33,7 +33,8 @@ async function scrollBy(p,dy,touch){if(!touch){await p.mouse.move(p.frame?540:40
 // Uses an alternative the way a person would. Returns while it is still moving.
 async function act(p,id,touch,k=1){
   if(/A$/.test(id)&&id!=='x'){await p.waitForTimeout(700);return}
-  if(id==='51B'||id==='58.5B'){await scrollBy(p,id==='51B'?300:420,touch);await p.waitForTimeout(id==='51B'?60:350);return}
+  if(id==='51B'||id==='58.5B'||(/51[DE]/.test(id)&&(touch||p.frame))){await scrollBy(p,id==='51B'?300:420,touch);await p.waitForTimeout(id==='51B'?60:350);return}
+  if(/51[DE]/.test(id)){await p.mouse.move(300,250);await p.waitForTimeout(80);await p.mouse.move(420,700,{steps:20});await p.waitForTimeout(330);return}
   if(id==='52bB'||id==='58B'||id==='59B'){const w=p.viewportSize().width,x1=touch?w*.8:w*.55;if(p.frame){await p.mouse.move(400,400);await p.mouse.down();await p.mouse.move(640,520,{steps:14});p.held=true}else if(!touch){await p.mouse.move(120,300);await p.mouse.move(x1,520,{steps:14})}else{await p.touch('touchStart',[[60,400]]);for(let i=1;i<=10;i++){await p.touch('touchMove',[[60+(x1-60)*i/10,400+i]]);await p.waitForTimeout(16)}}await p.waitForTimeout(200);return}
   const [x,y]=await mid(p,target[id],1);
   if(id==='58C'||id==='51C'){const dx=(x>p.viewportSize().width/2?-1:1)*(touch?120:260),dy=id==='58C'?70:0;if(!touch){await p.mouse.move(x,y);await p.mouse.down();await p.mouse.move(x+dx,y+dy,{steps:10})}else{await p.touch('touchStart',[[x,y]]);for(let i=1;i<=10;i++){await p.touch('touchMove',[[x+dx*i/10,y+dy*i/10]]);await p.waitForTimeout(16)}}await p.waitForTimeout(120);p.held=true;return}
@@ -82,13 +83,13 @@ if(mode==='smooth'){
 
 if(mode==='keep'){
   const p=await open('51A','d',false);await p.click('#fav');await p.fill('#note','Test note one');await p.click('h2');const seen=[];
-  for(let i=0;i<15;i++){seen.push(await p.textContent('#where'));await p.keyboard.press('ArrowRight');await p.waitForTimeout(60)}
-  if(new Set(seen).size!==15)fail('arrow keys reach '+new Set(seen).size);
+  for(let i=0;i<17;i++){seen.push(await p.textContent('#where'));await p.keyboard.press('ArrowRight');await p.waitForTimeout(60)}
+  if(new Set(seen).size!==17)fail('arrow keys reach '+new Set(seen).size);
   await p.keyboard.press('ArrowLeft');await p.waitForTimeout(80);const at=await p.textContent('#where');await p.reload();await p.waitForSelector('.bd');if(await p.textContent('#where')!==at)fail('view not kept');
   await p.keyboard.press('ArrowRight');if(await p.inputValue('#note')!=='Test note one')fail('note not kept');if(await p.getAttribute('#fav','aria-pressed')!=='true')fail('favourite not kept');
   await p.click('#sendBtn');const t=await p.textContent('#sendDialog pre');if(!/Board 51 Bands: favourite A/.test(t)||!/Test note one/.test(t))fail('send text wrong: '+t);await p.click('[data-close]');
   await p.click('[data-size=phone]');await p.waitForTimeout(200);if(!await p.$('.screen .bd.mob'))fail('phone preview missing');
-  await br.close();done('keep','15 by arrow keys, favourite, note, view and send text')}
+  await br.close();done('keep','17 by arrow keys, favourite, note, view and send text')}
 
 if(mode==='shots'){
   const out=process.env.OUT||join(tmpdir(),'rebus-shots');mkdirSync(out,{recursive:true});

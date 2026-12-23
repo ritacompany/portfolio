@@ -40,3 +40,6 @@ Scope: one private page where Chadwick can feel three alternative behaviours on 
 
 - [ ] G9: Chadwick has felt it and sent favourites back (manual, his)
   EVIDENCE: pending
+
+- [x] G10: 51 D and E (his idea, 23 Dec): nothing changes while on a band, colour follows the exit up or down, D stays and E goes home
+  EVIDENCE: scripted sweep down then up on 23 Dec read the band colours at each step; no change while on the first band, D kept both passes, E was back to the originals. check.mjs data now expects 17 alternatives, 15 of them from 21st

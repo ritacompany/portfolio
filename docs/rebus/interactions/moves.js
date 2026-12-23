@@ -41,7 +41,44 @@ function under(c, el) {
   return { wrap, letter };
 }
 
+// His idea, 23 Dec: a band changes colour after you leave it, in the direction you left. fade sends it home again.
+function wake(c, fade) {
+  const SETS = [null, [['#dfec90', '#040405'], ['#9090f7', '#040405']], [['#01f76c', '#040405'], ['#301687', '#f2f1f8']]];
+  const rows = bands(c).map(b => { const r = c.rect(b.entry), s = b.entry.style; return { ...b, top: r.y, bot: r.y + r.h, home: [s.background, s.color], set: 0, wipes: [], due: 0, dir: 1 }; });
+  const dye = (el, [bg, ink]) => { el.style.background = bg; el.style.color = ink; el.querySelector('.lab').style.borderBottomColor = ink; el.querySelector('.vr').style.background = ink; };
+  const paint = (r, set, dir, delay) => {
+    r.set = set; const col = set ? SETS[set][r.i % 2] : r.home; if (c.reduce) { dye(r.entry, col); return; }
+    const el = r.entry.cloneNode(true); el.querySelectorAll('.coat').forEach(x => x.remove()); el.setAttribute('aria-hidden', 'true'); el.classList.add('coat');
+    el.style.cssText = 'position:absolute;inset:0;pointer-events:none;will-change:clip-path;clip-path:inset(0 0 100% 0)'; dye(el, col); r.entry.append(el); r.wipes.push({ el, col, dir, t: -delay });
+  };
+  const leave = (r, dir, delay) => { r.dir = dir; if (!fade) paint(r, (r.set + 1) % SETS.length, dir, delay); else { if (!r.set) paint(r, 1, dir, delay); r.due = 0.95 + delay; } };
+  // The cursor is kept in screen pixels, so scrolling under a still cursor counts as leaving a band too.
+  let at = null, was = null, last = 0;
+  if (!c.touch) { c.on(c.root, 'pointermove', e => { at = e; }); c.on(c.root, 'pointerleave', e => { at = null; const y = c.at(e).y; last = y > was ? 1 : y < was ? -1 : last; }); }
+  c.loop(dt => {
+    const v = c.view(), y = c.touch ? (v.line - c.top()) : at ? c.at(at).y : null;
+    if (y == null) { if (was != null) { const r = rows.find(r => was >= r.top && was < r.bot); if (r) leave(r, last || 1, 0); was = null; } }
+    else {
+      if (was != null && y !== was) {
+        last = y > was ? 1 : -1; let n = 0;
+        // A fast move can jump several bands in one frame. Each one still gets its turn, in order.
+        for (const r of last > 0 ? rows : [...rows].reverse()) { const gone = last > 0 ? was < r.bot && y >= r.bot : was >= r.top && y < r.top; if (gone) leave(r, last, n++ * 0.045); }
+      }
+      was = y;
+    }
+    for (const r of rows) {
+      const on = was != null && was >= r.top && was < r.bot;
+      if (r.due && !on && (r.due -= dt) <= 0) { r.due = 0; paint(r, 0, r.dir, 0); }
+      for (const w of r.wipes) { w.t += dt; const left = 100 * (1 - out(w.t / 0.5)); w.el.style.clipPath = w.dir > 0 ? `inset(0 0 ${left}% 0)` : `inset(${left}% 0 0 0)`; }
+      while (r.wipes.length && r.wipes[0].t >= 0.5) { const w = r.wipes.shift(); dye(r.entry, w.col); w.el.remove(); }
+    }
+  });
+}
+
 const MOVES = {
+  '51D': c => wake(c, false),
+  '51E': c => wake(c, true),
+
   // 21st: Marquee. The looping track, with the pictures on it and the words held still.
   '51A'(c) {
     if (c.reduce) return;

@@ -4,8 +4,8 @@
   "name": "Bands",
   "cls": "b51",
   "W": 1270,
-  "pick": "A",
-  "why": "It keeps the constant sideways motion from GASS and drops the part that makes a band look like a link. The words hold still, each one shows once and your pictures do the moving.",
+  "pick": "D",
+  "why": "Yours beats my earlier pick, A. The colour comes after you leave, so a band never looks like a link. It holds still until someone moves, so it needs no pause button, and people leave the board looking different from how they found it.",
   "alts": [
    {
     "k": "A",
@@ -42,6 +42,30 @@
     "src": "Infinite Drag + Scroll Gallery",
     "url": "https://21st.dev/@rylenlobo/components/infinite-drag-scroll",
     "took": "Dragging with momentum on a track that wraps around."
+   },
+   {
+    "k": "D",
+    "name": "Colour stays",
+    "does": "Nothing happens while you are on a band. As you leave, a new colour chases you out the way you went, down if you went down, and it stays. A second pass gives a second set of colours and a third brings back the originals.",
+    "start": "Move the cursor up and down the bands.",
+    "phone": "Scroll. Each band changes as it passes the middle of the screen.",
+    "still": "The colour changes at once, with no sweep.",
+    "took": "Your idea, built on the GASS hover. Nothing here is from 21st.",
+    "click": "Nothing, and nothing looks clickable.",
+    "src": null,
+    "url": null
+   },
+   {
+    "k": "E",
+    "name": "Colour fades",
+    "does": "The same exit, but the band goes back to its own colour about a second later. A short tail of colour follows you up and down.",
+    "start": "Move the cursor up and down the bands.",
+    "phone": "Scroll. The tail follows the middle of the screen.",
+    "still": "The colour changes and goes back at once, with no sweep.",
+    "took": "Your idea again, with the colours going home. Nothing here is from 21st.",
+    "click": "Nothing, and nothing looks clickable.",
+    "src": null,
+    "url": null
    }
   ]
  },

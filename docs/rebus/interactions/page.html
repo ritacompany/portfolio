@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Rebus interactions</title>
-<meta name="claude:search" content="A dark review page for trying interactions on typographic word and picture boards. Tabs switch between five boards and a switch picks one of three live behaviours for each, such as sliding, dragging, flipping or dropping pictures. A side panel says how each works and takes a favourite and a note. Similar to a motion prototype viewer or an interaction playground.">
+<meta name="claude:search" content="A dark review page for trying interactions on typographic word and picture boards. Tabs switch between five boards and a switch picks a live behaviour for each, such as sliding, dragging, flipping or dropping pictures. A side panel says how each works and takes a favourite and a note. Similar to a motion prototype viewer or an interaction playground.">
 <link rel="stylesheet" href="tool.css">
 <style>
 @font-face{font-family:"Satoshi";src:url(fonts/satoshi-500.woff2) format("woff2");font-weight:500}
@@ -96,7 +96,7 @@ dd a{text-underline-offset:3px}
       </div>
       <dl id="facts"></dl>
       <div class="pickbox"><span class="label" id="pickt"></span><p id="why"></p></div>
-      <p class="hint" style="margin-top:20px">The left and right arrow keys step through all 15. The pictures are still blank placeholders. The boards only exist at desktop width, so the phone layouts are mine.</p>
+      <p class="hint" style="margin-top:20px">The left and right arrow keys step through every alternative. The pictures are still blank placeholders. The boards only exist at desktop width, so the phone layouts are mine.</p>
     </div>
   </aside>
   <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
@@ -137,7 +137,7 @@ function mount() {
   const root = fit.appendChild(draw(b.cls, W, phone)); if (phone) settle(b.cls, root, W);
   const scroller = frame ? host : page ? null : stage, ac = new AbortController(), loops = []; let k = 1, raf = 0, t0 = 0, last = 0;
   // Scroll driven ones need something above and below to scroll through when the board is shorter than the screen.
-  const scrolls = (id === '51B' || id === '58.5B') && (frame || page), gaps = scrolls ? ['above', 'below'].map(w => Object.assign(document.createElement('div'), { className: 'gap', textContent: `The section ${w}` })) : [];
+  const scrolls = ['51B', '51D', '51E', '58.5B'].includes(id) && (frame || page), gaps = scrolls ? ['above', 'below'].map(w => Object.assign(document.createElement('div'), { className: 'gap', textContent: `The section ${w}` })) : [];
   if (scrolls) { fit.before(gaps[0]); fit.after(gaps[1]); }
   const size = () => { k = fit.clientWidth / W; root.style.transform = `scale(${k})`; fit.style.height = root.offsetHeight * k + 'px'; }; size();
   const ro = new ResizeObserver(size); ro.observe(root); ro.observe(fit);
@@ -149,7 +149,7 @@ function mount() {
     box: r => { const o = root.getBoundingClientRect(); return { x: (r.left - o.left) / k, y: (r.top - o.top) / k, w: r.width / k, h: r.height / k }; },
     rect: el => c.box(el.getBoundingClientRect()),
     at: e => { const o = root.getBoundingClientRect(); return { x: (e.clientX - o.left) / k, y: (e.clientY - o.top) / k }; },
-    view: () => { const p = port(), o = root.getBoundingClientRect(), top = Math.max(0, (p.y - o.top) / k); return { top, h: Math.min(root.offsetHeight, (p.y + p.h - o.top) / k) - top }; },
+    view: () => { const p = port(), o = root.getBoundingClientRect(), top = Math.max(0, (p.y - o.top) / k); return { top, line: (p.y + p.h * 0.45) / k, h: Math.min(root.offsetHeight, (p.y + p.h - o.top) / k) - top }; },
     progress: H => { if (scrolls) { const h = port().h; return Math.max(0, Math.min(1, (scroller ? scroller.scrollTop : scrollY) / Math.max(1, gaps[0].offsetHeight + H * k - h * 0.6))); } const go = scroller ? scroller.scrollTop : scrollY, most = scroller ? scroller.scrollHeight - scroller.clientHeight : document.documentElement.scrollHeight - innerHeight; return Math.max(0, Math.min(1, go / Math.max(1, Math.min(most, H * k * 0.85)))); },
     copy: cls => { const e = draw(cls, W, phone); return e; },
     on: (el, ev, fn, o) => el.addEventListener(ev, fn, { ...o, signal: ac.signal }),
@@ -174,7 +174,7 @@ const words = () => {
   $('alts').innerHTML = b.alts.map(x => `<button type="button" data-a="${b.id + x.k}" aria-pressed="${x === a}"><b>${x.k}</b><span>${x.name}</span>${s.favs[b.id + x.k] ? '<i class="dotf" title="Your favourite"></i>' : ''}</button>`).join('');
   $('where').textContent = `Board ${b.id}, alternative ${a.k}`; $('name').textContent = a.name; $('does').textContent = a.does;
   const f = !!s.favs[id]; $('fav').setAttribute('aria-pressed', f); $('fav').querySelector('span').textContent = f ? 'Favourite' : 'Mark as favourite'; $('note').value = s.notes[id] || '';
-  $('facts').replaceChildren(...[['Set it off', a.start], ['What a click does', a.click], ['On a phone', a.phone], ['With less motion', a.still], ['From 21st', a.took]].map(([t, d]) => { const x = document.createElement('div'), h = document.createElement('dt'), p = document.createElement('dd'); h.textContent = t; if (t === 'From 21st') { const l = document.createElement('a'); l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a.src; p.append(l, '. ' + d); } else p.textContent = d; x.append(h, p); return x; }));
+  $('facts').replaceChildren(...[['Set it off', a.start], ['What a click does', a.click], ['On a phone', a.phone], ['With less motion', a.still], [a.url ? 'From 21st' : 'Where it came from', a.took]].map(([t, d]) => { const x = document.createElement('div'), h = document.createElement('dt'), p = document.createElement('dd'); h.textContent = t; if (t === 'From 21st') { const l = document.createElement('a'); l.href = a.url; l.target = '_blank'; l.rel = 'noopener'; l.textContent = a.src; p.append(l, '. ' + d); } else p.textContent = d; x.append(h, p); return x; }));
   const p = b.alts.find(x => x.k === b.pick); $('pickt').textContent = `My pick for ${b.id}: ${p.k}, ${p.name.toLowerCase()}`; $('why').textContent = b.why;
   $('less').setAttribute('aria-pressed', calm()); document.querySelectorAll('[data-size]').forEach(x => x.setAttribute('aria-pressed', x.dataset.size === s.size));
 };
