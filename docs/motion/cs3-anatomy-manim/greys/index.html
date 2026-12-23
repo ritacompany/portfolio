@@ -10,6 +10,8 @@
   #root { position: relative; width: 1440px; height: 1080px; overflow: hidden; background: #000; }
   #plot { position: absolute; inset: 0; width: 1440px; height: 1080px; }
   #captions { position: absolute; inset: 0; }
+  /* Rings sweep past here while the view moves; they fade out above the caption. */
+  #band { position: absolute; left: 0; right: 0; bottom: 0; height: 270px; background: linear-gradient(to bottom, transparent, #000 60px); }
   .line { position: absolute; left: 62px; bottom: 62px; width: 1220px; margin: 0; font: 500 60px/68px "Satoshi"; letter-spacing: -0.03em; color: #f2f2f2; text-wrap: balance; opacity: 0; }
   #line-1 { opacity: 1; }
 </style>
@@ -18,6 +20,7 @@
 <div id="root" data-composition-id="main" data-start="0" data-duration="19.9" data-width="1440" data-height="1080">
   <video id="plot" class="clip" src="assets/greys-manim.mp4" data-start="0" data-duration="19.9" data-track-index="0" muted playsinline></video>
   <div id="captions" class="clip" data-start="0" data-duration="19.9" data-track-index="1" data-track-kind="captions">
+    <div id="band"></div>
     <p class="line" id="line-1" data-layout-allow-overlap>These are Mondai's greys.</p>
     <p class="line" id="line-2" data-layout-allow-overlap>The middle of this wheel has no colour. The greys sit close to it.</p>
     <p class="line" id="line-3" data-layout-allow-overlap>Up close, every one of them is off to the same side.</p>
