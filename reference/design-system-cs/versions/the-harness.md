@@ -187,3 +187,79 @@ Chadwick, typed in the old lead chat: use the tool's centre look with the harnes
 The harness is the one green card in the middle and the ten parts are names only. Three part sections are drawn to agree the style: 02, 07 and 09. Their lines are the same as before. The other seven lines are kept in `the-harness-r5.json` for their own sections, and their pictures are picked in `../../../docs/motion/harness/state_list.md`.
 In the 07 picture the checks named are real ones (colour, spacing, copy). The button that is not in the system is an example, not a record of one.
 How it holds my standard, the next block on the page, was going to look closely at 07, 08 and 09. With a section for each part it needs a different job or it repeats them.
+
+
+## Round 6: full sections
+
+Chadwick on round 5: "no im talking full sections not just short explanations". The check flow comes from a page where the checks are a chapter of their own: a headline, several headed passages, an example and the moving picture. Round 5 had put one line beside each picture.
+
+Each part drawn is now a section with a headline, its story, a full width picture, the detail and a closing point. The rest of the round is unchanged. All text is in `the-harness-r6.json`.
+
+**02. The cycle**
+- My reviews kept going to problems that should have been caught before the screens ever reached me.
+- Now every round runs through the same four steps. AI gets a brief and builds the screens in the design file. A separate agent critiques them, and then they come to me.
+- I review in the design file too, editing as I go and talking through what I see. My notes get turned into a list, and the next round starts from it.
+- When I repeat myself
+- Sometimes I give the same note twice. Fixing the screen doesn't close that note anymore. A rule or a check has to be holding it before it counts as done.
+- Brief
+- Something of ours to match
+- The brief holds the job, the words for the screen and the closest screen we've already shipped. AI reads all of it before it draws.
+- Build
+- Base screens first
+- AI builds the main version of each screen from our own components. Empty, waiting and error versions come after I've approved it.
+- Critique
+- A second pair of eyes
+- An agent that didn't build the screens goes through them. It can't change anything. It also checks that my earlier notes still hold.
+- My review
+- Time for the design
+- I look at whether the screen is clear and feels like Mondai. When I fix something, the fix goes to every other screen it applies to.
+
+**07. The checkpoint**
+- An AI screen had the right colours, spacing and type, so it passed its checks with buttons we'd never made.
+- Those checks only compared values. Every colour and size on the screen was one of ours, so nothing was flagged. I caught the buttons by eye. After that, a button had to come from our library to pass.
+- The checks have grown that way ever since. They read each screen in the design file before I see it. When something's wrong they name the exact layer, AI fixes it and the check runs again.
+- What it can't tell me
+- A check can measure a gap, but it can't say whether a layout is clear or whether the right thing stands out. I still have to look at the screen for that.
+- Components
+- The size we designed
+- Buttons and inputs keep the size they have in our system. If AI stretches one to fit a space, the check finds it.
+- Spacing
+- Groups that read as groups
+- Gaps come from our spacing tokens. The space between two groups has to be bigger than the space inside them.
+- Type
+- Our text styles, unchanged
+- All the text on a screen uses one of our styles, with no size or weight changed on top of it.
+- Actions
+- One main button
+- A page gets one main button, and so does a dialog. With two, people have to work out which one matters.
+- Copy
+- Sentence case
+- Titles, buttons and links are all written in sentence case. Names keep their capitals.
+- My corrections
+- Notes that became checks
+- Some of my review notes are checks now. One of them stops a line of text from running too wide to read comfortably.
+
+**09. The final say**
+- AI kept bringing me questions it could have answered by looking at the work we'd already done.
+- The few decisions that needed me were getting buried. So AI looks for the answer first, in our past decisions and in the design file. If it finds one, it carries on.
+- A lot of what's left is taste. I see the options drawn side by side, along with the one AI would pick and why. Then I choose.
+- After I decide
+- My answer is written down with the reason behind it. The next session can find it, so I shouldn't have to answer it twice.
+- Comes to me
+- How a screen should look and feel
+- A change to how the product works
+- Anything that's hard to undo
+- One of our patterns going against good UX practice
+- AI settles it
+- Anything we've already decided
+- Facts it can look up in the design file
+- Choices inside a direction I've set
+- Whether a fix worked
+
+Where the claims come from (Mondai repo):
+- 07 headline and first paragraph: `design-system-ai/EVIDENCE.md`, Act two, 20 Sep; the button gate that followed is in `ops/check-ledger.md`, the cohort audit row of 2 Oct. CONFIRMED. The picture's flagged button is now this real case. "Colour" came out of the picture because the current screen check does not read colour; it reads components, spacing and type.
+- 07 details: `ops/screen-check/README.md` (resized, group-gap, text-style, two-primaries, case), `ops/craft/core.mjs` (spacing tokens), `mondai/RULINGS.json` R15 (text width). CONFIRMED.
+- 02: `.claude/skills/new-work/SKILL.md` stage 4, `mondai-design` steps 5 to 7, `.claude/agents/screen-critic.md`; the headline is the 4 Nov lever review and NUMBERS N11; the repeat rule is `process/harness-engineering/README.md`. CONFIRMED.
+- 09: `CLAUDE.md` Deciding and Truth; the headline is the 4 Nov lever review, Human in the loop. CONFIRMED. "A lot of what's left is taste" is PARAPHRASE, not counted.
+
+Open: How it changes repeats the critique step of 02. When all ten sections exist, its three changes move into 03, 06 and 08 or it goes.

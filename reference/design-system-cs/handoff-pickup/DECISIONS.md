@@ -434,7 +434,7 @@ Changed: W98 "These are really random examples." The swipe one was rejected: the
 Changed: W106 "I thought we were supposed to have a session go out and do research on that stuff" The brand start page had not reached them.
 Changed: W107 "Alif Naufal (Layerice), Crevra branding (picked as a reference)" Their pick from it: one example, the Crevra branding bento by Alif Naufal.
 Changed: W140 "didnt we build this from the instagram reference?" The ten harness parts came from an Instagram post, built up layer by layer.
-Read, no change: W88, W94, W127, W144
+Read, no change: W88, W94, W127, W144, W145
 Sweep: research|reference|example
 Evidence: draft PRs 121, 122, 123 and 126; `../draft/HANDOFF.md`
 
@@ -605,5 +605,6 @@ Changed: W134 "i have told you multiple times in that previous conversaiton abou
 Changed: W140 "I like A the best" Version A leads. The copy says how it was built and why, away from "me", and its changing each sprint gets its own part.
 Changed: W143 "we dont need the text on the bottom AND the disply" The ten parts are written inside the picture and the list under it is gone.
 Changed: W144 "we should do a section per each section" The hub has names only with the harness in the middle, and each part gets its own section and picture.
+Changed: W145 "full sections not just short explanations" Each part is written as a whole section of the page, with a headline, its story, a picture and the detail.
 Sweep: harness (it was|and stuff)|about the harness
 Evidence: `../versions/the-harness.md`; `../asks/wave4/OUTLINE.md`

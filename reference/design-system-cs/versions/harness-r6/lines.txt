@@ -1,0 +1,93 @@
+The harness
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+We built a harness around it, meaning the rules, memory and checks it works inside. The point was for new features to look just as much like Mondai as everything we'd made up to then. I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+The harness has ten parts, built up a layer at a time from what we were already doing. A screen should be consistent before anyone reviews it, so the review can be about the design.
+The safety net
+The cycle
+The briefing
+The toolbox
+The notebook
+The conductor
+The checkpoint
+The test drive
+The final say
+The dashboard
+How it changes
+The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.
+03. Context engineering
+Fewer rules at a time
+At first every rule loaded for every job. As the list grew, AI began applying some of them to work they weren't written for, so we split them up by job.
+06. Orchestration patterns
+A critique before mine
+My review was the only close look a new screen got. We added an agent whose only job is to critique, and each round goes through it before it reaches me.
+08. Evals for agents
+Corrections as test cases
+Changing one rule could bring back something I'd already corrected. We turned my past corrections into test cases, and a rule change is run against them before it goes in.
+02. The cycle
+My reviews kept going to problems that should have been caught before the screens ever reached me.
+Now every round runs through the same four steps. AI gets a brief and builds the screens in the design file. A separate agent critiques them, and then they come to me.
+I review in the design file too, editing as I go and talking through what I see. My notes get turned into a list, and the next round starts from it.
+When I repeat myself
+Sometimes I give the same note twice. Fixing the screen doesn't close that note anymore. A rule or a check has to be holding it before it counts as done.
+Brief
+Something of ours to match
+The brief holds the job, the words for the screen and the closest screen we've already shipped. AI reads all of it before it draws.
+Build
+Base screens first
+AI builds the main version of each screen from our own components. Empty, waiting and error versions come after I've approved it.
+Critique
+A second pair of eyes
+An agent that didn't build the screens goes through them. It can't change anything. It also checks that my earlier notes still hold.
+My review
+Time for the design
+I look at whether the screen is clear and feels like Mondai. When I fix something, the fix goes to every other screen it applies to.
+07. The checkpoint
+An AI screen had the right colours, spacing and type, so it passed its checks with buttons we'd never made.
+Those checks only compared values. Every colour and size on the screen was one of ours, so nothing was flagged. I caught the buttons by eye. After that, a button had to come from our library to pass.
+The checks have grown that way ever since. They read each screen in the design file before I see it. When something's wrong they name the exact layer, AI fixes it and the check runs again.
+What it can't tell me
+A check can measure a gap, but it can't say whether a layout is clear or whether the right thing stands out. I still have to look at the screen for that.
+Components
+The size we designed
+Buttons and inputs keep the size they have in our system. If AI stretches one to fit a space, the check finds it.
+Spacing
+Groups that read as groups
+Gaps come from our spacing tokens. The space between two groups has to be bigger than the space inside them.
+Type
+Our text styles, unchanged
+All the text on a screen uses one of our styles, with no size or weight changed on top of it.
+Actions
+One main button
+A page gets one main button, and so does a dialog. With two, people have to work out which one matters.
+Copy
+Sentence case
+Titles, buttons and links are all written in sentence case. Names keep their capitals.
+My corrections
+Notes that became checks
+Some of my review notes are checks now. One of them stops a line of text from running too wide to read comfortably.
+09. The final say
+AI kept bringing me questions it could have answered by looking at the work we'd already done.
+The few decisions that needed me were getting buried. So AI looks for the answer first, in our past decisions and in the design file. If it finds one, it carries on.
+A lot of what's left is taste. I see the options drawn side by side, along with the one AI would pick and why. Then I choose.
+After I decide
+My answer is written down with the reason behind it. The next session can find it, so I shouldn't have to answer it twice.
+Comes to me
+How a screen should look and feel
+A change to how the product works
+Anything that's hard to undo
+One of our patterns going against good UX practice
+AI settles it
+Anything we've already decided
+Facts it can look up in the design file
+Choices inside a direction I've set
+Whether a fix worked
+Screen
+Button
+Moves on
+On the record
+In the sources
+A matter of taste
+A question
+Carries on
+Not in the system

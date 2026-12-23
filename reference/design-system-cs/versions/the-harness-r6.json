@@ -1,0 +1,197 @@
+{
+ "eyebrow": "The harness",
+ "headline": "AI lets a small team like ours move fast, but you can't just step in and expect great results from it.",
+ "body": [
+  "We built a harness around it, meaning the rules, memory and checks it works inside. The point was for new features to look just as much like Mondai as everything we'd made up to then. I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.",
+  "The harness has ten parts, built up a layer at a time from what we were already doing. A screen should be consistent before anyone reviews it, so the review can be about the design."
+ ],
+ "parts": [
+  [
+   "01. Reliability",
+   "The safety net",
+   "Work saves itself as it goes. If a session stops, the next one picks it up from there."
+  ],
+  [
+   "02. Loop engineering",
+   "The cycle",
+   "A design round follows set steps and ends at a point where I can look at it."
+  ],
+  [
+   "03. Context engineering",
+   "The briefing",
+   "AI gets the brief, the sources and the rules for the job in front of it."
+  ],
+  [
+   "04. Tool design",
+   "The toolbox",
+   "AI reads its values from the design file, so it doesn't have to guess a colour or a size."
+  ],
+  [
+   "05. Memory architecture",
+   "The notebook",
+   "Decisions are written down with their reasons. A new session can see why a screen looks the way it does."
+  ],
+  [
+   "06. Orchestration patterns",
+   "The conductor",
+   "The work is split between agents, so no single session has to hold all of it."
+  ],
+  [
+   "07. Guardrails",
+   "The checkpoint",
+   "Work can't move on until its checks pass, even when we're short on time."
+  ],
+  [
+   "08. Evals for agents",
+   "The test drive",
+   "A change to the setup is tried on real cases before we rely on it."
+  ],
+  [
+   "09. Human in the loop",
+   "The final say",
+   "Questions of taste come to me with a recommendation attached."
+  ],
+  [
+   "10. Observability and tracing",
+   "The dashboard",
+   "Each sprint leaves a record of how the setup did, and that's where the next changes start."
+  ]
+ ],
+ "loop": {
+  "eyebrow": "How it changes",
+  "headline": "The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.",
+  "body": [
+   "When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts."
+  ],
+  "changes": [
+   [
+    "03. Context engineering",
+    "Fewer rules at a time",
+    "At first every rule loaded for every job. As the list grew, AI began applying some of them to work they weren't written for, so we split them up by job."
+   ],
+   [
+    "06. Orchestration patterns",
+    "A critique before mine",
+    "My review was the only close look a new screen got. We added an agent whose only job is to critique, and each round goes through it before it reaches me."
+   ],
+   [
+    "08. Evals for agents",
+    "Corrections as test cases",
+    "Changing one rule could bring back something I'd already corrected. We turned my past corrections into test cases, and a rule change is run against them before it goes in."
+   ]
+  ]
+ },
+ "centre": "The harness",
+ "full": {
+  "02": {
+   "eyebrow": "02. The cycle",
+   "headline": "My reviews kept going to problems that should have been caught before the screens ever reached me.",
+   "body": [
+    "Now every round runs through the same four steps. AI gets a brief and builds the screens in the design file. A separate agent critiques them, and then they come to me.",
+    "I review in the design file too, editing as I go and talking through what I see. My notes get turned into a list, and the next round starts from it."
+   ],
+   "items": [
+    [
+     "Brief",
+     "Something of ours to match",
+     "The brief holds the job, the words for the screen and the closest screen we've already shipped. AI reads all of it before it draws."
+    ],
+    [
+     "Build",
+     "Base screens first",
+     "AI builds the main version of each screen from our own components. Empty, waiting and error versions come after I've approved it."
+    ],
+    [
+     "Critique",
+     "A second pair of eyes",
+     "An agent that didn't build the screens goes through them. It can't change anything. It also checks that my earlier notes still hold."
+    ],
+    [
+     "My review",
+     "Time for the design",
+     "I look at whether the screen is clear and feels like Mondai. When I fix something, the fix goes to every other screen it applies to."
+    ]
+   ],
+   "after": [
+    "When I repeat myself",
+    "Sometimes I give the same note twice. Fixing the screen doesn't close that note anymore. A rule or a check has to be holding it before it counts as done."
+   ]
+  },
+  "07": {
+   "eyebrow": "07. The checkpoint",
+   "headline": "An AI screen had the right colours, spacing and type, so it passed its checks with buttons we'd never made.",
+   "body": [
+    "Those checks only compared values. Every colour and size on the screen was one of ours, so nothing was flagged. I caught the buttons by eye. After that, a button had to come from our library to pass.",
+    "The checks have grown that way ever since. They read each screen in the design file before I see it. When something's wrong they name the exact layer, AI fixes it and the check runs again."
+   ],
+   "items": [
+    [
+     "Components",
+     "The size we designed",
+     "Buttons and inputs keep the size they have in our system. If AI stretches one to fit a space, the check finds it."
+    ],
+    [
+     "Spacing",
+     "Groups that read as groups",
+     "Gaps come from our spacing tokens. The space between two groups has to be bigger than the space inside them."
+    ],
+    [
+     "Type",
+     "Our text styles, unchanged",
+     "All the text on a screen uses one of our styles, with no size or weight changed on top of it."
+    ],
+    [
+     "Actions",
+     "One main button",
+     "A page gets one main button, and so does a dialog. With two, people have to work out which one matters."
+    ],
+    [
+     "Copy",
+     "Sentence case",
+     "Titles, buttons and links are all written in sentence case. Names keep their capitals."
+    ],
+    [
+     "My corrections",
+     "Notes that became checks",
+     "Some of my review notes are checks now. One of them stops a line of text from running too wide to read comfortably."
+    ]
+   ],
+   "after": [
+    "What it can't tell me",
+    "A check can measure a gap, but it can't say whether a layout is clear or whether the right thing stands out. I still have to look at the screen for that."
+   ]
+  },
+  "09": {
+   "eyebrow": "09. The final say",
+   "headline": "AI kept bringing me questions it could have answered by looking at the work we'd already done.",
+   "body": [
+    "The few decisions that needed me were getting buried. So AI looks for the answer first, in our past decisions and in the design file. If it finds one, it carries on.",
+    "A lot of what's left is taste. I see the options drawn side by side, along with the one AI would pick and why. Then I choose."
+   ],
+   "lists": [
+    [
+     "Comes to me",
+     [
+      "How a screen should look and feel",
+      "A change to how the product works",
+      "Anything that's hard to undo",
+      "One of our patterns going against good UX practice"
+     ]
+    ],
+    [
+     "AI settles it",
+     [
+      "Anything we've already decided",
+      "Facts it can look up in the design file",
+      "Choices inside a direction I've set",
+      "Whether a fix worked"
+     ]
+    ]
+   ],
+   "after": [
+    "After I decide",
+    "My answer is written down with the reason behind it. The next session can find it, so I shouldn't have to answer it twice."
+   ]
+  }
+ }
+}

@@ -10,7 +10,7 @@
       "y": 0
     },
     "harness-a.dc.html": {
-      "h": 3346,
+      "h": 5750,
       "title": "The harness · A",
       "w": 1440,
       "x": -1520,
@@ -34,7 +34,7 @@
     "s-master": {
       "fill": "gray",
       "size": 40,
-      "text": "The harness, round 5, is to the left. B and C are off the canvas.",
+      "text": "The harness, round 6, is to the left. B and C are off the canvas.",
       "w": 520,
       "x": 1520,
       "y": 0
@@ -42,7 +42,7 @@
     "harness-title": {
       "kind": "title1",
       "maxW": 1440,
-      "text": "The harness, round 5",
+      "text": "The harness, round 6",
       "w": 240,
       "x": -1520,
       "y": 3723
@@ -50,7 +50,7 @@
     "harness-A": {
       "fill": "gray",
       "size": 40,
-      "text": "A, lighter\nThe harness is the green centre and the ten parts are names only. Under it, each part gets its own section and its own moving picture. Three are drawn to agree the style first: 02, 07 (the check flow) and 09.",
+      "text": "A, with full sections\nAfter the overview, each part is a section of its own with a headline, its story, a moving picture and the detail. Three are written: the cycle, the checkpoint and the final say. Look at the checkpoint first, it is the check flow you liked.",
       "w": 640,
       "x": -1520,
       "y": 3983
