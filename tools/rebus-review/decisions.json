@@ -1,0 +1,36 @@
+[
+{"id":"51","name":"Bands","about":"Board 51 is the stack of coloured bands, one tag on each.",
+ "vers":[
+  {"k":"original","file":"Bands-original","name":"Original","from":"Canvas","diff":"Red and black bands with pink picture tiles. Nothing is cut off."},
+  {"k":"edit","file":"Bands-edited","name":"Your edit","from":"Rebus composer","diff":"Tighter bands and bigger words. The left side runs off the page and there is a black gap above and below."},
+  {"k":"green","file":"Bands-green","name":"Green bands","from":"Rebus interactions, G","diff":"The original layout in site green with white words."},
+  {"k":"cutouts","file":"Bands-cutouts","name":"Green with cutouts","from":"Rebus interactions, H","diff":"Green bands with your cutouts in place of the pink tiles."}],
+ "pick":"cutouts","why":"It has real pictures, so it is the only one that reads as a rebus already. White on green is also easier to read than black on red."},
+{"id":"52b","name":"Names, dark","about":"Board 52b is the dark table, one tag on each row with lines between them.",
+ "vers":[
+  {"k":"original","file":"NamesDark-original","name":"Original","from":"Canvas","diff":"Big words in the middle of each row, with a picture on almost every one."},
+  {"k":"edit","file":"NamesDark-edited","name":"Your edit","from":"Rebus composer","diff":"Narrower words with more space between letters, sitting on the bottom of each row and stepping left and right. Some pictures are gone and one covers the end of Occasional Idiot."}],
+ "pick":"edit","why":"The empty space above each word and the stepped starts give the page a rhythm the original does not have. I would move the picture off Occasional Idiot when I combine them."},
+{"id":"52","name":"Names, light","about":"Board 52 is the light copy of 52b.","still":true,
+ "vers":[
+  {"k":"original","file":"Names-original","name":"Original","from":"Canvas","diff":"The same layout as the original 52b, in light colours."},
+  {"k":"edit","file":"Names-edited","name":"Your edit","from":"Rebus composer","diff":"Shorter rows, much narrower words and shapes in place of five letters."},
+  {"k":"match","file":"Names-match","name":"Match 52b","from":"New","diff":"No layout of its own: it becomes the light copy of whichever 52b you pick. Shown here with your 52b edit."}],
+ "pick":"match","why":"The light lens on 52b only lines up if both boards share one layout. It also leaves you one table to look after."},
+{"id":"58","name":"Things","about":"Board 58 is the centred column of words with coloured objects around them.",
+ "vers":[
+  {"k":"original","file":"Things-original","name":"Original","from":"Canvas","diff":"Sixteen lines, with long tags split over two. Objects sit beside the words and inside them."},
+  {"k":"edit","file":"Things-edited","name":"Your edit","from":"Rebus composer","diff":"The same sixteen lines. The loose objects are gone and more letters are eyes."},
+  {"k":"lines","file":"Things-lines","name":"One tag per line","from":"Rebus interactions","diff":"Eleven lines, one tag and one picture on each, plus one shape above the first line."}],
+ "pick":"lines","why":"Each tag reads in one go and the whole board nearly fits on a screen. Your eyes would work in this layout too, so borrow them if you miss them."},
+{"id":"58.5","name":"Hybrid","about":"Board 58.5 is the black page with white capitals and big grey shapes.",
+ "vers":[
+  {"k":"original","file":"Hybrid-original","name":"Original","from":"Canvas","diff":"Shorter capitals, even margins and a shorter page."},
+  {"k":"edit","file":"Hybrid-edited","name":"Your edit","from":"Rebus composer","diff":"Taller, narrower capitals with a slight lean. The longest lines touch the left edge."}],
+ "pick":"edit","why":"The taller letters fill the page and leave less dead space. I would give the left margin back when I combine them."},
+{"id":"59","name":"Stamps","about":"Board 59 is the light page of words with bright shapes stamped in them.",
+ "vers":[
+  {"k":"original","file":"Stamps-original","name":"Original","from":"Canvas","diff":"Capitals across the full width. The shapes vary and some stand in for letters."},
+  {"k":"edit","file":"Stamps-edited","name":"Your edit","from":"Rebus composer","diff":"Tall narrow words in a column on the left. Every shape is the same small wedge and none stands in for a letter."}],
+ "pick":"original","why":"The shapes standing in for letters are what makes it a rebus, and the edit loses them."}
+]
