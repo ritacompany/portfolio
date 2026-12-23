@@ -10,9 +10,23 @@
     { k: 'flip', name: 'Flip board', short: 'Flip', say: 'Letters fold over until each tag is spelled out' }, { k: 'lens', name: 'Light lens', short: 'Lens', say: 'A circle follows you and shows the light version' }, { k: 'open', name: 'Open a row', short: 'Open', say: 'Click a row and its picture grows under the tag' }];
   const THINGS = [
     { k: 'swap', name: 'Trade places', short: 'Swap', say: 'Every couple of seconds two pictures swap seats' }, { k: 'lean', name: 'Lean to you', short: 'Lean', say: 'Every picture leans toward the cursor' }, { k: 'pull', name: 'Pull one out', short: 'Pull', say: 'Drag a picture off the board and it springs back' }];
-  const FOR = { Now52b: NAMES, NamesDark: NAMES, Now58: THINGS, Things: THINGS };
+  const IDIOT = [{ k: 'strike', name: 'Cross out', short: 'Cross out', say: 'A red line goes through Occasional idiot, then jk is written beside it' }];
+  const FOR = { Now51: IDIOT, Bands: IDIOT, Now52b: NAMES, NamesDark: NAMES, Now58: THINGS, Things: THINGS };
+
+  // jk in Covered By Your Grace (Kimberly Geswein, SIL Open Font License), as outlines, each shown by the pen stroke that would write it
+  const RED = '#d2142a', J = 'M-116 165Q-116 136 -110 124Q-104 111 -95 110Q-86 110 -74 118Q-63 126 -50 136Q-36 146 -22 156Q-9 165 4 167Q32 167 50 148Q68 128 78 100Q89 73 92 43Q96 13 96 -7Q96 -9 96 -14Q96 -18 94 -33Q93 -48 91 -78Q89 -107 84 -157Q80 -207 74 -282Q67 -358 57 -466Q57 -481 64 -491Q72 -501 88 -501Q108 -501 121 -496Q134 -490 145 -471Q145 -459 146 -444Q147 -430 149 -408Q151 -385 154 -352Q158 -318 162 -270Q167 -221 172 -154Q178 -86 184 4Q184 37 178 72Q173 107 159 138Q145 170 121 194Q97 219 61 230Q55 228 49 231Q43 234 37 234Q17 234 -6 230Q-29 226 -51 218Q-73 210 -90 196Q-108 183 -116 165Z', DOT = 'M10 -728Q10 -744 22 -750Q35 -755 47 -755Q66 -755 83 -744Q100 -733 100 -710Q100 -697 86 -692Q73 -686 63 -686Q56 -686 47 -690Q38 -693 30 -699Q21 -705 16 -712Q10 -720 10 -728Z', K = 'M238 37Q238 32 237 20Q236 8 236 -6Q235 -19 234 -30Q234 -42 234 -47Q233 -75 234 -132Q234 -189 234 -258Q235 -326 236 -398Q237 -470 237 -530Q237 -589 236 -628Q236 -667 234 -668Q234 -678 241 -688Q248 -699 259 -697Q267 -697 278 -694Q288 -692 297 -687Q306 -682 312 -674Q319 -667 319 -656V-364H323L438 -495Q445 -504 452 -516Q458 -528 465 -539Q472 -550 481 -559Q490 -568 504 -571Q525 -566 540 -557Q555 -548 555 -525Q555 -523 554 -518Q552 -514 551 -512Q548 -508 538 -496Q529 -485 508 -458Q486 -432 450 -388Q413 -345 356 -276L365 -271L559 -251Q572 -249 582 -236Q593 -224 593 -213Q593 -193 578 -184Q564 -176 547 -174Q546 -178 540 -178Q535 -179 513 -181Q491 -183 446 -188Q402 -192 323 -204L327 34Q327 54 320 64Q313 75 289 75Q271 75 258 64Q244 52 238 37Z';
+  const PEN = [[J, 'M98 -520L118 -260L138 0C142 120 110 200 40 200C-30 200 -70 160 -130 125', 130, 0.26], [K, 'M276 -715L281 90', 104, 0.18], [K, 'M540 -575L335 -330', 130, 0.13], [K, 'M330 -280L400 -225L615 -208', 130, 0.15], [DOT, 'M0 -735L110 -705', 100, 0.07]];
 
   const PLAY = {
+    strike(c) { // finds the words wherever he has moved them, and only draws on top of the board
+      const has = (n) => /occasional|idiot/i.test(n.it.s), hit = c.words.find(has); if (!hit) return; const w = c.words.filter((n) => n.row === hit.row && has(n)), fs = hit.it.fs, x0 = Math.min(...w.map((n) => n.cx - n.w / 2)), x1 = Math.max(...w.map((n) => n.cx + n.w / 2)), y = hit.cy, L = x1 - x0, id = 'jk' + Math.random().toString(36).slice(2, 7);
+      const s = fs * 0.12 / 125, at = Math.min(x1 - fs * 0.11, c.b.W * 0.98 - 590 * s), a = x0 - fs * 0.1, z = x1 - fs * 0.24, P = (p, d) => `${(a + (z - a) * p).toFixed(1)} ${(y + fs * d).toFixed(1)}`;
+      const lay = mk('position:absolute;inset:0;pointer-events:none;z-index:6'); lay.dataset.play = 'strike'; lay.setAttribute('role', 'img'); lay.setAttribute('aria-label', 'Crossed out, with jk written beside it');
+      lay.innerHTML = `<svg style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="${RED}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs>${[J, K, DOT].map((d, i) => `<clipPath id="${id}${i}"><path d="${d}"/></clipPath>`).join('')}</defs><path class="ln" pathLength="1" stroke-width="${(fs * 0.078).toFixed(1)}" d="M${P(0, 0.05)}C${P(0.2, -0.03)} ${P(0.34, 0.07)} ${P(0.5, 0.01)}S${P(0.82, -0.05)} ${P(1, -0.02)}"/><g transform="translate(${at.toFixed(1)} ${(y + fs * 0.33).toFixed(1)}) rotate(-6) scale(${s.toFixed(5)})">${PEN.map(([o, d, sw]) => `<g clip-path="url(#${id}${[J, K, DOT].indexOf(o)})"><path class="pen" pathLength="1" stroke-width="${sw}" d="${d}"/></g>`).join('')}</g></svg>`;
+      const paths = [...lay.querySelectorAll('.ln,.pen')], len = [0.5, ...PEN.map((p) => p[3])]; let t = c.reduce ? 99 : -0.6, run = c.reduce, done = false;
+      const paint = () => { let from = 0; paths.forEach((p, i) => { const k = clamp((t - from) / len[i], 0, 1), e = i ? ease(k) : out(k); from += len[i] + (i === 0 ? 0.4 : i === 4 ? 0.1 : 0.04); p.style.visibility = k > 0 ? 'visible' : 'hidden'; p.style.strokeDasharray = k < 1 ? `${e} 2` : 'none'; if (i === paths.length - 1 && k === 1) { done = true; lay.dataset.done = '1'; } }); };
+      paint(); c.root.append(lay); c.loop((dt) => { if (done) return; if (!run && c.sees(y, fs * 0.4)) run = true; if (run) { t += dt; paint(); } });
+    },
     flip(c) {
       if (c.reduce) return; const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', wide = {}, first = c.words[0] && c.words[0].it; if (!first) return; for (const a of ABC) wide[a] = E.run(a, first.f, first.wt).w;
       const rows = c.words.map((n, r) => {
@@ -113,5 +127,6 @@
     PLAY[o.key](c); const tick = (t) => { if (!on) return; const dt = Math.min(0.05, (t - (last || t)) / 1000); last = t; loops.forEach((f) => f(dt)); raf = requestAnimationFrame(tick); }; raf = requestAnimationFrame(tick);
     return () => { on = false; cancelAnimationFrame(raf); off.forEach((f) => f()); ends.forEach((f) => f()); };
   }
-  root.RP = { list: (id) => FOR[id] || [], start };
+  // what a board plays until he picks something else: 51 crosses out because he asked for it, the others wait for his pick
+  root.RP = { list: (id) => FOR[id] || [], first: (id) => (FOR[id] === IDIOT && id === 'Now51' ? 'strike' : ''), start };
 })(window);

@@ -8,7 +8,8 @@ shapes the composition and keeps a desktop version plus three tablet and three p
 - `engine.js` draws a board, `model.js` changes one, `app.js` is the screen. `tool.css` and `tool.js` are the tool starter, unchanged.
 - `now.js` holds the three boards he settled on 23 Dec (51, 52b and 58), made by `node import/now.mjs`. Everything earlier stays in the tool under Earlier rounds.
 - `art/` holds his cutouts without a white edge. `edge.js` traces an image so its border can follow the outline: smooth, scissors or torn.
-- `play.js` holds the interactions for 52b and 58. They run in full screen on the edited board; 51 stays still until he picks one.
+- `play.js` holds the interactions for 52b and 58. They run in full screen on the edited board. 51 crosses out Occasional idiot and writes jk unless he picks Still; the others stay still until he picks one. The jk outlines come from Covered By Your Grace (SIL Open Font License).
+- Comments use the page's `comments` capability with its own anchors. A comment is named like `51 desktop, "OCCASIONAL IDIOT" [Now51/D/e31]`: board, version and item id. To answer one that asks for a board change, write `boards/<board>` with a newer `t`; an open tool shows it at once, with Undo.
 - The live tool: https://claude.ai/artifact/JfbJUbRAUQtdgmkmwFF92G (private). Publish a new build over it with the same slug; saved work lives in its database and stays.
 - `node build.mjs` makes the one file to publish, `dist/rebus-composer.html`.
 

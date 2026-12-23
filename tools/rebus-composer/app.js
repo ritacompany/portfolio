@@ -14,7 +14,7 @@
   const P = {
     undo: 'M9 7 4 12l5 5M4 12h10a6 6 0 0 1 0 12h-2', redo: 'm15 7 5 5-5 5M20 12H10a6 6 0 0 0 0 12h2', down: 'm6 9 6 6 6-6', plus: 'M12 5v14M5 12h14', full: 'M8 3H3v5M16 3h5v5M8 21H3v-5M16 21h5v-5',
     panelL: 'M4 4h16v16H4zM9 4v16', panelR: 'M4 4h16v16H4zM15 4v16', eye: 'M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12zM12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6', eyeoff: 'm3 3 18 18M10 5c6-1 12 7 12 7a19 19 0 0 1-3 4M6 7a18 18 0 0 0-4 5s4 7 10 7a9 9 0 0 0 4-1',
-    x: 'M6 6l12 12M18 6 6 18', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', unlock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 7-2', text: 'M5 7V5h14v2M12 5v14M9 19h6', pic: 'M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01', line: 'M4 12h16', shape: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16', group: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9h6v6H9z',
+    x: 'M6 6l12 12M18 6 6 18', lock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 8 0v3', unlock: 'M6 11h12v9H6zM8 11V8a4 4 0 0 1 7-2', text: 'M5 7V5h14v2M12 5v14M9 19h6', pic: 'M4 5h16v14H4zM4 16l5-5 5 5 2-2 4 4M15 9h.01', line: 'M4 12h16', talk: 'M4 5h16v11h-9l-4 4v-4H4z', shape: 'M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16', group: 'M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4M9 9h6v6H9z',
     al: 'M4 4v16M8 8h11M8 16h7', ac: 'M12 4v16M6 8h12M8 16h8', ar: 'M20 4v16M5 8h11M9 16h7', at: 'M4 4h16M8 8v11M16 8v7', am: 'M4 12h16M8 6v12M16 8v8', ab: 'M4 20h16M8 5v11M16 9v7', dh: 'M4 4v16M20 4v16M10 8h4v8h-4z', dv: 'M4 4h16M4 20h16M8 10h8v4H8z',
     tl: 'M4 6h16M4 12h10M4 18h13', tc: 'M4 6h16M7 12h10M5.5 18h13', tr: 'M4 6h16M10 12h10M7 18h13', drawn: 'M4 6h12M8 12h12M5 18h9', stag: 'M4 6h9M10 12h10M6 18h9', copy: 'M9 9h11v11H9zM5 15H4V4h11v1', trash: 'M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13', flip: 'M12 3v18M8 7l-5 5 5 5zM16 7l5 5-5 5z', up: 'M12 19V5M6 11l6-6 6 6', dn: 'M12 5v14M6 13l6 6 6-6', back: 'M9 7 4 12l5 5M4 12h16', lineIn: 'M3 12h6M15 12h6M9 8h6v8H9z', more: 'M5 12h.01M12 12h.01M19 12h.01', fit: 'M4 4v16M20 4v16M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3',
   };
@@ -91,6 +91,17 @@
     for (const id of ids) { try { const d = docs.get(id); await db.doc('boards/' + id).set(d ? { id, t: d.t, json: JSON.stringify(d) } : { id, t: gone.get(id) || Date.now(), del: true }); } catch (e) { ok = false; later.add(id); } }
     busy = false; say(ok ? 'All changes saved' : 'Saved in this browser only'); if (later.size) { clearTimeout(t2); t2 = setTimeout(flushDb, ok ? 600 : 15000); }
   }
+  // a board changed somewhere else while this page is open, by Claude after a comment or on another device: it appears here, and one press puts the old one back
+  function incoming(snap) {
+    if (drag || editing || document.querySelector('#stage [contenteditable]')) { clearTimeout(t3); t3 = setTimeout(() => incoming(snap), 500); return; }
+    snap.docs.forEach((s) => {
+      const r = s.data(), pend = s.metadata && (s.metadata.hasPendingWrites || s.metadata.fromCache); if (!r || !r.id || pend) return; const mine = docs.get(r.id), t = Math.max(mine ? mine.t || 0 : 0, gone.get(r.id) || 0); if (!(r.t > t)) return;
+      if (wait.has(r.id) || later.has(r.id) || r.del && r.id === S().board) return; let d; try { d = r.del ? r : JSON.parse(r.json); } catch (e) { return; }
+      const was = mine && clone(mine); adopt(d); fresh(r.id); ls.set(LS + r.id, d); if (r.id === S().board) { past.length = future.length = 0; settle(); sel = new Set([...sel].filter((i) => M.find(B(), i))); } lists(); drawNow(); panel(true);
+      if (!r.del) toast(`Board ${d.no} was updated`, was ? 'Undo' : '', () => { docs.set(r.id, { ...was, t: Date.now() }); fresh(r.id); dirty(r.id); lists(); drawNow(); panel(true); });
+    });
+  }
+  let t3; const fresh = (id) => [...cache.keys()].filter((k) => k.startsWith(id + '/')).forEach((k) => cache.delete(k));
   addEventListener('pagehide', () => { if (wait.size) flushLocal(); }); document.addEventListener('visibilitychange', () => { if (document.hidden && wait.size) flushLocal(); });
   async function connect() {
     if (!window.claude || !window.claude.use) return;
@@ -103,6 +114,7 @@
       docs.forEach((d) => { if (d.t && !seen.has(d.id)) later.add(d.id); });
       const im = await db.collection('images').get(); im.docs.forEach((s) => { const r = s.data(); if (r && r.id && !pics.has(r.id)) pics.set(r.id, { ...r }); }); savePics();
       dbReady = true; if (!docs.has(S().board)) st.set({ board: FIRST }); if (hit) { past.length = future.length = 0; sel.clear(); } lists(); draw(); syncPics(); if (later.size) flushDb(); else say('All changes saved');
+      const c = db.collection('boards'); if (c.onSnapshot) c.onSnapshot(incoming, () => {});
     } catch (e) { say('Saved in this browser only'); }
   }
 
@@ -224,7 +236,7 @@
   // ---------- handles and outlines, drawn over the board at screen size
   function boxEl(bx, cls) { const [x, y] = toS(bx.cx, bx.cy), w = bx.w * view.z, h = bx.h * view.z, e = el('div', 'box ' + (cls || '')); e.style.cssText = `left:${x - w / 2}px;top:${y - h / 2}px;width:${w}px;height:${h}px;transform:rotate(${bx.r}deg)`; e._w = w; e._h = h; return e; }
   function overlay() {
-    if (!frames.length) return; ov.textContent = ''; const b = B();
+    if (!frames.length) return; pins(); ov.textContent = ''; const b = B();
     if (S().dev !== 'D') frames.forEach((f) => { const l = el('button', 'flabel' + (f.dataset.v === ver() ? ' on' : ''), `${f.dataset.v[1]}: ${esc(M.TAKES[S().dev][f.dataset.v[1]])}`); l.style.left = view.x + f._x * view.z - 8 + 'px'; l.style.top = view.y - 6 + 'px'; l.onpointerdown = (e) => { e.stopPropagation(); take(f.dataset.v[1]); }; ov.append(l); });
     guides.forEach((g) => { const e = el('div', 'guide'), [x, y] = toS(g.x ?? 0, g.y ?? 0); e.style.cssText = g.x != null ? `left:${x}px;top:0;bottom:0;width:1px` : `top:${y}px;left:0;right:0;height:1px`; ov.append(e); });
     if (marq) { const e = el('div', 'marq'); e.style.cssText = `left:${Math.min(marq.x0, marq.x1)}px;top:${Math.min(marq.y0, marq.y1)}px;width:${Math.abs(marq.x1 - marq.x0)}px;height:${Math.abs(marq.y1 - marq.y0)}px`; ov.append(e); }
@@ -394,11 +406,11 @@
   // ---------- keys
   addEventListener('keydown', (e) => {
     const t = e.target, typing = t.matches && t.matches('input:not([type=range]):not([type=checkbox]),textarea,select,[contenteditable]'), k = e.key.toLowerCase(), mod = e.ctrlKey || e.metaKey;
-    if (!q('#full').hidden) { if (e.key === 'Escape') exitFull(); return; } if (e.key === 'Escape' && !q('.menu')) { if (typing) { t.blur(); return; } if (sel.size) select([]); return; } if (e.key === 'Escape') { closeMenu(true); return; }
+    if (!q('#full').hidden) { if (e.key === 'Escape') exitFull(); return; } if (e.key === 'Escape' && cm.on && !typing) { if (cm.api) cm.api.exitMode(); return; } if (e.key === 'Escape' && !q('.menu')) { if (typing) { t.blur(); return; } if (sel.size) select([]); return; } if (e.key === 'Escape') { closeMenu(true); return; }
     if (mod && k === 'z' && !(typing && t.type !== 'number')) { e.preventDefault(); e.shiftKey ? redo() : undo(); return; } if (typing || q('dialog[open]')) return;
     if (mod && k === 'y') { e.preventDefault(); redo(); return; } if (mod && k === 'g') { e.preventDefault(); if (sel.size) e.shiftKey ? act.ungroup() : act.group(); return; } if (mod && k === 'd') { e.preventDefault(); if (sel.size) act.dup(); return; } if (mod && k === 'a') { e.preventDefault(); act.all(); return; } if (mod && (k === '=' || k === '+')) { e.preventDefault(); zoomAt(1.2); return; } if (mod && k === '-') { e.preventDefault(); zoomAt(1 / 1.2); return; } if (mod && k === '0') { e.preventDefault(); fit('one'); return; } if (mod) return;
     const onCtl = t.closest && t.closest('button,input,[role=tab],summary,.grip'); if (e.key === ' ' && !onCtl) { e.preventDefault(); space = true; stage.classList.add('pan'); return; }
-    if ('1234'.includes(k) && !e.shiftKey) { goTab(['Layout', 'Type', 'Pics', 'Colour'][k - 1]); return; } if (k === 'f') { enterFull(); return; } if (k === 't') { toggleTray(); return; }
+    if ('1234'.includes(k) && !e.shiftKey) { goTab(['Layout', 'Type', 'Pics', 'Colour'][k - 1]); return; } if (k === 'f') { enterFull(); return; } if (k === 't') { toggleTray(); return; } if (k === 'c') { if (cm.api && sel.size && !cm.on) comment(); else comments(); return; }
     if ((e.key === 'Delete' || e.key === 'Backspace') && sel.size) { e.preventDefault(); act.del(); return; } if (k === '[' || k === ']') { if (sel.size) order(k === ']'); return; } if (e.key === 'Enter' && !onCtl && sel.size) { const f = first(); if (f && isText(f.it)) { e.preventDefault(); startText(f.it.id); } return; }
     if (/^Arrow/.test(e.key) && !onCtl) { e.preventDefault(); const s = e.shiftKey ? 10 : 1, d = { ArrowLeft: [-s, 0], ArrowRight: [s, 0], ArrowUp: [0, -s], ArrowDown: [0, s] }[e.key]; if (sel.size) edit((b) => M.nudge(b, sel, ...d), 'nudge', { inc: true }); else pan(-d[0] * 40, -d[1] * 40); }
   });
@@ -486,7 +498,7 @@
           sec('Frame', slider({ l: 'Everything', t: 'Scale everything on the board', id: 'all', lo: 40, hi: 200, min: 5, max: 600, u: '%', get: () => 100 * (B().k || 1), set: E1((b, v) => { const f = v / 100 / (b.k || 1), W = b.W, H = b.H; M.scaleAll(b, f, W); const d = W / 2 * (1 - f); b.rows.forEach((r) => { r.x += d; }); b.free.forEach((i) => { i.cx += d; }); b.H = n0(H * f); b.k = v / 100; }) }),
             slider({ l: 'Height', id: 'height', lo: 200, hi: 4000, min: 100, max: 12000, u: 'px', get: () => B().H, set: E1(M.setHeight) }), slider({ l: 'Space above', t: 'Space above everything on the board', id: 'top', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.topMargin(B()), set: E1(M.setTop) }),
             slider({ l: 'Space below', t: 'Space below everything on the board', id: 'bottom', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.botMargin(B()), set: E1(M.setBottom) }), btns([['Fit height to the content', () => edit((b) => M.fitHeight(b))]])),
-          playable() && sec(['Interaction', 'Plays in full screen'], (() => { const g = el('div', 'plays'); g.dataset.c = 'play'; [['', 'Still', 'Nothing moves', 'Still'], ...RP.list(doc().base).map((x) => [x.k, x.name, x.say, x.short])].forEach(([k, n, say, short]) => { const x = el('button', 'play', `<b data-short="${short}">${esc(n)}</b><span>${esc(say)}</span>`); x.dataset.v = k; x.title = n + '. ' + say; x.setAttribute('aria-label', n); x.onclick = () => { setPlay(k); if (k) enterFull(); }; live.push(() => x.setAttribute('aria-pressed', String((doc().play || '') === k))); g.append(x); }); return g; })()),
+          playable() && sec(['Interaction', 'Plays in full screen'], (() => { const g = el('div', 'plays'); g.dataset.c = 'play'; g.style.setProperty('--n', RP.list(doc().base).length + 1); [['', 'Still', 'Nothing moves', 'Still'], ...RP.list(doc().base).map((x) => [x.k, x.name, x.say, x.short])].forEach(([k, n, say, short]) => { const x = el('button', 'play', `<b><i class="long">${esc(n)}</i><i class="short">${esc(short)}</i></b><span>${esc(say)}</span>`); x.dataset.v = k; x.title = n + '. ' + say; x.setAttribute('aria-label', n); x.onclick = () => { setPlay(k); if (k) enterFull(); }; live.push(() => x.setAttribute('aria-pressed', String(playing() === k))); g.append(x); }); return g; })()),
           sec('Harmony', har, sw({ l: 'Line up letter edges with the margin', id: 'optical', get: () => B().optical, set: (v) => edit((b) => { b.optical = v; }) })),
           S().dev !== 'D' && sec(['This version', docs.get(S().board).v[ver()] ? 'Edited on its own' : 'Follows the desktop'], btns([['Redraw from the desktop', act.redraw]])),
         ];
@@ -671,11 +683,38 @@
   function resetBoard() { const d = doc(), keep = clone(d); d.v = {}; d.t = Date.now(); [...cache.keys()].filter((k) => k.startsWith(d.id + '/')).forEach((k) => cache.delete(k)); dirty(d.id); open(d.id); thumbNow(); toast('Back to the canvas version', 'Undo', () => { d.v = keep.v; d.t = Date.now(); cache.clear(); dirty(d.id); open(d.id); }); }
   function delBoard() { const d = doc(); docs.delete(d.id); const t = Date.now(); gone.set(d.id, t); ls.set(LS + d.id, { id: d.id, t, del: true }); dirty(d.id); st.set({ board: d.base }); lists(); open(d.base); toast('Copy deleted', 'Undo', () => { d.t = Date.now(); gone.delete(d.id); docs.set(d.id, d); dirty(d.id); lists(); open(d.id); }); }
 
+  // ---------- comments: claude.ai draws the pins, the box to type in and the list; this only says what each one is stuck to
+  const cm = { on: false, api: null, ui: null, list: [], open: null };
+  const pinName = (d, v, id) => `${docs.get(d).no} ${NM[v]}, ${what(d, v, id)} [${d}/${v}/${id}]`, unspot = (a) => { const m = /\[([^\]/]+)\/([^\]/]+)\/([^\]]+)\]$/.exec(a || ''); return m && docs.has(m[1]) ? { d: m[1], v: m[2], id: m[3] } : null; };
+  function what(d, v, id) { if (id[0] === '@') return 'the space here'; const f = M.find(board(d, v), id), i = f && f.it; if (!i) return 'the board'; if (isText(i)) return `"${i.s.slice(0, 40)}"`; if (i.k !== 'p') return i.role || 'a shape'; const p = i.img && picOf(i.img); return 'picture' + (p && p.name ? ' ' + String(p.name).slice(0, 40) : ''); }
+  function pinAt(a) { // where a comment's pin goes now, or nowhere while its board is not showing
+    const u = unspot(a); if (!u || u.d !== S().board || !full.hidden) return null; const f = frames.find((x) => x.dataset.v === u.v); if (!f) return null; const b = board(u.d, u.v); let x, y;
+    if (u.id[0] === '@') [x, y] = u.id.slice(1).split(',').map(Number); else { const n = M.find(b, u.id) && M.placed(b, u.id); if (!n) return null; x = n.cx + n.w / 2; y = n.cy - n.h / 2; }
+    const R = stage.getBoundingClientRect(), px = view.x + (x + f._x) * view.z, py = view.y + y * view.z; if (px < -4 || py < -4 || px > R.width + 4 || py > R.height + 4) return null; return { x: R.left + clamp(px, 0, R.width) + scrollX, y: R.top + clamp(py, 0, R.height) + scrollY };
+  }
+  let pinT = 0; const pins = () => { if (cm.api && !pinT && (cm.list.length || cm.open)) pinT = requestAnimationFrame(() => { pinT = 0; const m = {}; cm.list.forEach((t) => { const p = pinAt(t.anchor); if (p) m[t.id] = p; }); if (cm.open) m.composer = pinAt(cm.open); try { cm.api.placed(m); } catch (e) {} }); };
+  async function comment(e) { // stuck to the piece under the pointer, or to the selection
+    if (!cm.api) return; const f = e ? frames.find((x) => { const p = toB(e, x), b = board(S().board, x.dataset.v); return p.x >= 0 && p.x <= b.W && p.y >= 0 && p.y <= b.H; }) : frameNow(); if (!f) return; const v = f.dataset.v; if (v !== ver()) take(v[1]);
+    let id, at; if (e) { const p = toB(e); id = hit(p, true) || `@${n0(p.x)},${n0(p.y)}`; at = { x: e.clientX + scrollX, y: e.clientY + scrollY }; } else { const i = first(); if (!i) return; id = i.it.id; }
+    const a = pinName(S().board, v, id); if (!e) { reveal(); at = pinAt(a); } if (!at) return; try { const r = await cm.api.compose(a, at); cm.open = r && r.opened ? a : null; } catch (x) { cm.open = null; toast('Comments are not available right now'); }
+  }
+  const comments = () => { const b = q('#commentBtn'); if (b.hidden) return; if (cm.ui) { const was = cm.on; cm.ui.set({ open: !was }).catch(() => {}); if (!was) toast('Click anything on the board to comment on it'); } else if (sel.size) comment(); else toast('Pick something on the board first, then press Comment'); };
+  const mode = (on) => { cm.on = on; if (!on) cm.list = []; stage.classList.toggle('talk', on); if (on) { endText(); select([]); } hover = null; q('#commentBtn').setAttribute('aria-pressed', String(on)); overlay(); };
+  stage.addEventListener('pointerdown', (e) => { if (!cm.on || space || e.button || e.pointerType === 'touch' && pts.size) return; e.stopImmediatePropagation(); e.preventDefault(); closeMenu(); }, true);
+  stage.addEventListener('click', (e) => { if (!cm.on || space) return; e.stopImmediatePropagation(); comment(e); }, true);
+  stage.addEventListener('dblclick', (e) => { if (cm.on) e.stopImmediatePropagation(); }, true);
+  q('#commentBtn').onclick = comments;
+  async function talk() {
+    if (!window.claude || !window.claude.use) return; const btn = q('#commentBtn'), get = (n) => window.claude.use(n).catch(() => null), [api, ui] = await Promise.all([get('comments'), get('ui')]); if (!api || !api.customAnchors) return;
+    try { cm.api = await api.customAnchors({ mode, threads: (l) => { cm.list = l; if (!l.length) cm.api && cm.api.placed({}); pins(); }, composing: (o) => { if (!o) cm.open = null; pins(); }, reveal: (id) => { const t = cm.list.find((x) => x.id === id), u = t && unspot(t.anchor); if (!u) return; if (u.d !== S().board || u.v !== ver()) open(u.d, u.v); if (u.id[0] !== '@' && M.find(B(), u.id)) { const keep = sel; sel = new Set([u.id]); reveal(); sel = keep; } overlay(); }, move: (id, at) => { const e = { clientX: at.x - scrollX, clientY: at.y - scrollY }, p = toB(e), b = B(); if (p.x < 0 || p.y < 0 || p.x > b.W || p.y > b.H) return null; const i = hit(p, true) || `@${n0(p.x)},${n0(p.y)}`; return { anchor: pinName(S().board, ver(), i), at }; } }); } catch (e) { return; }
+    btn.hidden = false; if (ui && ui.comment) try { cm.ui = await ui.comment({ at: btn, change: (s) => { btn.hidden = !s; if (!s) return; q('.n', btn).textContent = s.count || ''; btn.disabled = !!s.disabled; btn.title = s.disabled || 'Comment on anything on the board (C)'; } }); } catch (e) { cm.ui = null; } pins();
+  }
+
   // ---------- full screen: the board alone at the size of his window, scrolling like the page
   const full = q('#full');
-  function fullDraw() { const w = q('#fullScroll').clientWidth || innerWidth, dev = w < 600 ? 'P' : w < 1024 ? 'T' : 'D', b = board(S().board, dev === 'D' ? 'D' : dev + S()['take' + dev]), k = w / b.W, f = q('#fullBoard'); full.dataset.v = dev; q('#fullPage').style.height = b.H * k + 'px'; q('#fullPage').style.minHeight = '100%'; q('#fullPage').style.background = full.style.background = b.bg; f.style.cssText = `width:${b.W}px;height:${b.H}px;transform:scale(${k})`; f.innerHTML = E.html(b, url); if (stopPlay) { stopPlay(); stopPlay = null; } if (playable() && doc().play) stopPlay = RP.start({ root: f, page: q('#fullPage'), scroll: q('#fullScroll'), b: clone(b), k, key: doc().play, img: url }); playBar(); }
-  let stopPlay = null; const playable = () => RP.list(doc().base).length > 0, setPlay = (k) => { const d = doc(); if (k) d.play = k; else delete d.play; d.t = Date.now(); dirty(d.id); refresh(); };
-  function playBar() { const r = q('#fullPlay'); r.hidden = !playable(); r.textContent = ''; if (r.hidden) return; [{ k: '', name: 'Still' }, ...RP.list(doc().base)].forEach((x) => { const e = el('button', '', esc(x.name)); e.dataset.v = x.k; e.setAttribute('aria-pressed', String((doc().play || '') === x.k)); e.onclick = () => { setPlay(x.k); fullDraw(); q(`#fullPlay [data-v="${x.k}"]`).focus({ preventScroll: true }); }; r.append(e); }); }
+  function fullDraw() { const w = q('#fullScroll').clientWidth || innerWidth, dev = w < 600 ? 'P' : w < 1024 ? 'T' : 'D', b = board(S().board, dev === 'D' ? 'D' : dev + S()['take' + dev]), k = w / b.W, f = q('#fullBoard'); full.dataset.v = dev; q('#fullPage').style.height = b.H * k + 'px'; q('#fullPage').style.minHeight = '100%'; q('#fullPage').style.background = full.style.background = b.bg; f.style.cssText = `width:${b.W}px;height:${b.H}px;transform:scale(${k})`; f.innerHTML = E.html(b, url); if (stopPlay) { stopPlay(); stopPlay = null; } if (playable() && playing()) stopPlay = RP.start({ root: f, page: q('#fullPage'), scroll: q('#fullScroll'), b: clone(b), k, key: playing(), img: url }); playBar(); }
+  let stopPlay = null; const playable = () => RP.list(doc().base).length > 0, playing = (d = doc()) => (d.play != null ? d.play : RP.first(d.base)), setPlay = (k) => { const d = doc(); if (k || RP.first(d.base)) d.play = k; else delete d.play; d.t = Date.now(); dirty(d.id); refresh(); };
+  function playBar() { const r = q('#fullPlay'); r.hidden = !playable(); r.textContent = ''; if (r.hidden) return; [{ k: '', name: 'Still' }, ...RP.list(doc().base)].forEach((x) => { const e = el('button', '', esc(x.name)); e.dataset.v = x.k; e.setAttribute('aria-pressed', String(playing() === x.k)); e.onclick = () => { setPlay(x.k); fullDraw(); q(`#fullPlay [data-v="${x.k}"]`).focus({ preventScroll: true }); }; r.append(e); }); }
   function enterFull() { endText(); closeMenu(); full.hidden = false; fullDraw(); q('#fullScroll').scrollTop = 0; quiet(); q('#fullExit').focus({ preventScroll: true }); try { const p = full.requestFullscreen && full.requestFullscreen(); if (p) p.then(fullDraw).catch(() => {}); } catch (e) {} }
   function exitFull() { full.hidden = true; if (stopPlay) { stopPlay(); stopPlay = null; } q('#fullBoard').textContent = ''; if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); q('#fullBtn').focus({ preventScroll: true }); }
   let qt; const quiet = () => { full.classList.remove('quiet'); clearTimeout(qt); qt = setTimeout(() => { full.classList.add('quiet'); if (document.activeElement === q('#fullExit')) document.activeElement.blur(); }, 2200); }; full.onpointermove = quiet;
@@ -683,16 +722,16 @@
 
   // ---------- send back: the finished board goes in the outbox, the note is what he pastes in the chat
   const NM = { D: 'desktop', TA: 'tablet A', TB: 'tablet B', TC: 'tablet C', PA: 'phone A', PB: 'phone B', PC: 'phone C' };
-  const pack = () => { const d = doc(), vs = [...new Set(['D', ...Object.keys(d.v)])], used = new Set(); const out = vs.map((v) => { const b = board(d.id, v); M.all(b).forEach((i) => i.img && used.add(i.img)); return { v, name: NM[v], W: b.W, H: b.H, bg: b.bg, html: E.html(b, Object.assign((i) => 'image:' + i, { edge: url.edge })), board: b }; }); return { id: d.id, base: d.base, no: d.no, name: d.name, play: d.play || null, t: Date.now(), versions: out, images: [...used].map((i) => { const p = picOf(i) || {}; return { id: i, name: p.name, asset: p.asset || null, art: !!ART[i] }; }) }; };
+  const pack = () => { const d = doc(), vs = [...new Set(['D', ...Object.keys(d.v)])], used = new Set(); const out = vs.map((v) => { const b = board(d.id, v); M.all(b).forEach((i) => i.img && used.add(i.img)); return { v, name: NM[v], W: b.W, H: b.H, bg: b.bg, html: E.html(b, Object.assign((i) => 'image:' + i, { edge: url.edge })), board: b }; }); return { id: d.id, base: d.base, no: d.no, name: d.name, play: playing(d) || null, t: Date.now(), versions: out, images: [...used].map((i) => { const p = picOf(i) || {}; return { id: i, name: p.name, asset: p.asset || null, art: !!ART[i] }; }) }; };
   q('#sendBtn').onclick = async () => {
     endText(); flushLocal(); const p = pack(), names = p.versions.map((v) => v.name).join(', '), changed = Object.keys(doc().v).length; let ok = false; const btn = q('#sendBtn'); btn.disabled = true; btn.textContent = 'Sending';
     if (db && dbReady) { try { await syncPics(); await db.doc('outbox/' + p.id).set({ id: p.id, no: p.no, t: p.t, json: JSON.stringify(pack()) }); ok = true; } catch (e) {} } btn.disabled = false; btn.textContent = 'Send';
-    const note = `Rebus composer: put board ${p.no} on the Rebus section canvas.\nVersions: ${names}.${changed ? '' : ' Nothing on it has changed yet.'}${doc().play ? `\nInteraction: ${RP.list(doc().base).find((x) => x.k === doc().play).name}.` : ''}${p.images.length ? `\nImages used: ${p.images.length}.` : ''}`; Tool.send('Send board ' + p.no, ok ? note + `\nSaved in the tool as outbox/${p.id}.` : note + `\n\n${JSON.stringify({ id: p.id, base: p.base, no: p.no, play: p.play, versions: p.versions.map(({ v, board }) => ({ v, board })) })}`);
+    const note = `Rebus composer: put board ${p.no} on the Rebus section canvas.\nVersions: ${names}.${changed ? '' : ' Nothing on it has changed yet.'}${p.play ? `\nInteraction: ${RP.list(doc().base).find((x) => x.k === p.play).name}.` : ''}${p.images.length ? `\nImages used: ${p.images.length}.` : ''}`; Tool.send('Send board ' + p.no, ok ? note + `\nSaved in the tool as outbox/${p.id}.` : note + `\n\n${JSON.stringify({ id: p.id, base: p.base, no: p.no, play: p.play, versions: p.versions.map(({ v, board }) => ({ v, board })) })}`);
   };
 
   // ---------- start
   Tool.shell(st); Tool.tabs(st); q('#mainTabs').addEventListener('click', () => { settle(); setTimeout(() => panel(true)); }); q('#leftTabs').addEventListener('click', () => setTimeout(() => { laySig = ''; layers(); }));
-  window.RC = { S, st, docs, B, board, edit, open, select, act, get sel() { return sel; }, view, frames: () => frames, toS, undo, redo, fit, fill, pics, past, edges, drawNow, derive: M.derive, startText, pack, ver };
+  window.RC = { S, st, docs, B, board, edit, open, select, act, get sel() { return sel; }, view, frames: () => frames, toS, undo, redo, fit, fill, pics, past, edges, drawNow, derive: M.derive, startText, pack, ver, cm };
   chrome(); const go = () => { E.reset(); cache.clear(); lists(); fit('width'); frames.forEach((f) => { f._m = null; }); drawNow(); panel(true); document.body.dataset.ready = '1'; };
-  Promise.race([Promise.all(['400 40px Satoshi', '500 40px Satoshi', '700 40px Satoshi', '400 40px "Instrument Serif"', '400 40px UnifrakturMaguntia', '400 40px Anton'].map((f) => document.fonts.load(f)).concat(readArt())), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}).then(() => { go(); document.fonts.addEventListener('loadingdone', () => { E.reset(); cache.clear(); draw(); }); connect(); });
+  Promise.race([Promise.all(['400 40px Satoshi', '500 40px Satoshi', '700 40px Satoshi', '400 40px "Instrument Serif"', '400 40px UnifrakturMaguntia', '400 40px Anton'].map((f) => document.fonts.load(f)).concat(readArt())), new Promise((r) => setTimeout(r, 2500))]).catch(() => {}).then(() => { go(); document.fonts.addEventListener('loadingdone', () => { E.reset(); cache.clear(); draw(); }); connect(); talk(); });
 })();
