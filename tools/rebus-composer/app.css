@@ -194,6 +194,9 @@ input[type=number]::-webkit-inner-spin-button{display:none}
 @media (min-width:901px) and (max-height:1060px){.sec:has(>.plays)>h3{display:none}.plays{grid-template-columns:98px repeat(4,1fr);gap:4px;align-items:center}.plays::before{content:'Interaction';color:var(--muted);font-size:13px}.play{align-items:center;padding:7px 4px}.play span{display:none}.play b{font-size:0}.play b::before{content:attr(data-short);font-size:13px}}
 @media (min-width:901px) and (max-height:940px){.shelf.all .hint{display:none}.shelf.all .slots.strip .slot{height:32px;flex-basis:36px}.slots.many{max-height:65px}}
 @media (min-width:901px) and (max-height:800px){.sec:has(>.har)>h3{display:none}.har .bal{zoom:.6}.har{min-height:28px}.shelf.all .slots.strip .slot{height:26px;flex-basis:30px}.slots.many{max-height:57px}.sec:has(.shelf.all){gap:2px}.play{padding:5px 4px}}
+.cpart{display:grid;grid-template-columns:104px 1fr;gap:8px;align-items:center;min-height:36px}.cpart>span{font-size:13px;color:var(--muted)}.cpart>div{display:flex;flex-wrap:wrap;gap:2px;align-items:center}
+.cpart .crow{gap:4px;padding:3px}.cpart .crow input[type=color]{width:28px;height:28px}.cpart:not(.many) .crow{flex:1}.cpart.many .crow:not(.on) input[type=text]{display:none}
+@media (min-width:901px) and (max-height:800px){.cpart{min-height:29px}.cpart .crow{padding:2px 3px}.cpart .crow input[type=color]{width:24px;height:24px}.cpart .crow input[type=text]{height:24px}}
 .crow.line{padding:0;cursor:default;gap:7px}
 .crow.line input[type=text]{margin-right:auto}
 .dot{width:20px;height:20px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px var(--line3)}

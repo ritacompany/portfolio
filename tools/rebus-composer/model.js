@@ -487,16 +487,28 @@
   // ---------- colour
   const HEX = /#[0-9a-f]{6}\b|#[0-9a-f]{3}\b/gi, norm = (h) => { h = h.toLowerCase(); return h.length === 4 ? '#' + [...h.slice(1)].map((c) => c + c).join('') : h; };
   const PAINT = ['c', 'bg', 'bd', 'svg', 'ec'];
-  function colours(b, ids) {
-    const m = new Map(), add = (s, role) => { new Set((String(s).match(HEX) || []).map(norm)).forEach((h) => { const e = m.get(h) || { hex: h, n: 0, roles: new Set() }; e.n++; e.roles.add(role); m.set(h, e); }); };
-    if (!ids || !ids.size) add(b.bg, 'Background');
-    all(b).forEach((i) => { if (i.off || (ids && ids.size && !ids.has(i.id))) return; PAINT.forEach((p) => { if (typeof i[p] === 'string' && !(p === 'c' && !isText(i)) && !(p === 'ec' && !(i.ew > 0)) && !(p === 'bg' && isCut(i))) add(i[p], isText(i) ? (i.lab ? 'Labels' : 'Words') : isPic(i) ? 'Pictures' : 'Lines and shapes'); }); });
-    return [...m.values()].sort((p, q) => (q.roles.has('Background') - p.roles.has('Background')) || q.n - p.n);
+  // every kind of part keeps its own colour rows, so two kinds that share a colour never turn into one
+  const PARTS = ['Background', 'Rows', 'Words', 'Small labels', 'Lines', 'Pictures', 'Picture borders', 'Header', 'Header text', 'Header lines', 'Header pattern', 'Shapes', 'Two tone shapes', 'Footer', 'Footer text', 'Footer lines', 'Drawings'];
+  function partOf(b) {
+    const C = cellsOf(b), band = new Set(C ? C.map((c) => c.band) : []), R = b.rows.filter((r) => live(r).some(isText)), top = C ? Math.min(...C.map((c) => c.top)) : R.length ? Math.min(...R.map((r) => r.y - capOf(r))) : 0, end = C ? Math.max(...C.map((c) => c.top + c.h)) : R.length ? Math.max(...R.map((r) => r.y)) : b.H, inRow = new Set(b.rows.flatMap((r) => r.items));
+    return (i, p) => {
+      if (isText(i) && !i.lab) return 'Words'; if (isPic(i)) return p === 'ec' ? 'Picture borders' : 'Pictures';
+      const at = inRow.has(i) || i.cy == null ? '' : i.cy <= top ? 'Header' : i.cy >= end ? 'Footer' : '', line = p === 'bd' || (p === 'bg' && Math.min(i.w, i.h) <= 3), shade = p === 'bg' && /gradient/.test(i.bg);
+      if (isText(i)) return at ? at + ' text' : 'Small labels'; if (i.k === 's' || p === 'svg') return at || 'Drawings'; if (band.has(i) && p === 'bg') return 'Rows';
+      return line ? (at ? at + ' lines' : 'Lines') : shade ? (at === 'Header' ? 'Header pattern' : 'Two tone shapes') : at || 'Shapes';
+    };
   }
-  function recolour(b, from, to, ids) {
-    const f = (s) => s.replace(HEX, (h) => (norm(h) === from ? to : h)); let n = 0;
-    if (!ids || !ids.size) { const v = f(b.bg); if (v !== b.bg) n++; b.bg = v; }
-    [...all(b), ...(b.bin || []).map((x) => x.pic)].forEach((i) => { if (ids && ids.size && !ids.has(i.id)) return; PAINT.forEach((p) => { if (typeof i[p] === 'string') { const v = f(i[p]); if (v !== i[p]) n++; i[p] = v; } }); }); return n;
+  const shows = (i, p) => typeof i[p] === 'string' && !(p === 'c' && !isText(i)) && !(p === 'ec' && !(i.ew > 0)) && !(p === 'bg' && isCut(i));
+  function colours(b, ids) {
+    const m = new Map(), part = partOf(b), add = (s, role) => { new Set((String(s).match(HEX) || []).map(norm)).forEach((h) => { const k = role + ' ' + h, e = m.get(k) || { key: k, hex: h, n: 0, role }; e.n++; m.set(k, e); }); };
+    if (!ids || !ids.size) add(b.bg, 'Background');
+    all(b).forEach((i) => { if (i.off || (ids && ids.size && !ids.has(i.id))) return; PAINT.forEach((p) => { if (shows(i, p)) add(i[p], part(i, p)); }); });
+    return [...m.values()].sort((p, q) => PARTS.indexOf(p.role) - PARTS.indexOf(q.role) || q.n - p.n);
+  }
+  function recolour(b, from, to, ids, role) { // with a role, only that kind of part changes
+    const f = (s) => s.replace(HEX, (h) => (norm(h) === from ? to : h)), part = role && partOf(b); let n = 0;
+    if ((!ids || !ids.size) && (!role || role === 'Background')) { const v = f(b.bg); if (v !== b.bg) n++; b.bg = v; }
+    [...all(b), ...(b.bin || []).map((x) => x.pic)].forEach((i) => { if (ids && ids.size && !ids.has(i.id)) return; PAINT.forEach((p) => { if (typeof i[p] === 'string' && (!role || part(i, p) === role)) { const v = f(i[p]); if (v !== i[p]) n++; i[p] = v; } }); }); return n;
   }
 
   // ---------- harmony readout
