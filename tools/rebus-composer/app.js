@@ -58,7 +58,7 @@
     let b;
     if (same && !inc) b = JSON.parse(last.list[0].before); else b = clone(board(id, v));
     if (!same) { past.push({ key, sel: [...sel], list: [{ K, had: !!docs.get(id).v[v], before: JSON.stringify(b) }] }); if (past.length > 120) past.shift(); }
-    fn(b); seqKey = key || null; seqT = now; future.length = 0; put(id, v, b); draw(); return b;
+    M.markCells(b); fn(b); seqKey = key || null; seqT = now; future.length = 0; put(id, v, b); draw(); return b;
   }
   function editAll(fn, key) { // words belong to every version, so a change in the chips reaches the edited tablet and phone takes too
     const id = S().board, vs = ['D', ...Object.keys(docs.get(id).v).filter((v) => v !== 'D')], last = past[past.length - 1], Ks = vs.map((v) => id + '/' + v).join(), same = key && last && last.key === key && last.list.map((l) => l.K).join() === Ks && seqKey === key;
@@ -272,7 +272,7 @@
       if (!drag.on) { if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) < 4) return; drag.on = true; settle(); dragging = 'move'; drag.key = 'move' + Date.now(); if (drag.alt) { act.dup(true); settle(); drag.key2 = true; } drag.box = M.box(B(), sel); drag.sn = snapSet(B()); hover = null; }
       let dx = p.x - drag.p.x, dy = p.y - drag.p.y; if (e.shiftKey) { if (Math.abs(dx) > Math.abs(dy)) dy = 0; else dx = 0; } guides = [];
       if (!free && drag.box.r === 0) { const bx = drag.box, g12 = new Set(M.cols(B().W).at), L = bx.cx - bx.w / 2, T = bx.cy - bx.h / 2; const sx = [L, L + bx.w, L + bx.w / 2].map((v) => near(v + dx, drag.sn.xs, tol)).filter(Boolean).sort((a, c) => (Math.abs(a.d) - (g12.has(a.at) ? tol / 2 : 0)) - (Math.abs(c.d) - (g12.has(c.at) ? tol / 2 : 0)))[0], sy = [T + bx.h, T].map((v) => near(v + dy, drag.sn.ys, tol)).filter(Boolean).sort((a, c) => Math.abs(a.d) - Math.abs(c.d))[0]; if (sx && dx) { dx += sx.d; guides.push({ x: sx.at }); } if (sy && dy) { dy += sy.d; guides.push({ y: sy.at }); } }
-      seqT = Date.now(); edit((b) => { M.loosen(b, sel); M.move(b, sel, dx, dy); delete b.place; }, drag.key); return;
+      seqT = Date.now(); edit((b) => { M.loosen(b, sel); M.move(b, sel, dx, dy); delete b.place; delete b.down; }, drag.key); return;
     }
     if (drag.k === 'rot') { let d = (Math.atan2(p.y - drag.c[1], p.x - drag.c[0]) - drag.a0) * 180 / Math.PI, t = drag.r0 + d; if (e.shiftKey) t = Math.round(t / 15) * 15; else { const z = Math.round(t / 90) * 90; if (Math.abs(t - z) < 2.5) t = z; } seqT = Date.now(); edit((b) => M.rotate(b, sel, t - drag.r0, ...drag.c), drag.key); return; }
     if (drag.k === 'size') {
@@ -341,8 +341,11 @@
     like: () => { const b = B(), p = picked(b)[0]; if (!p) return; select(M.all(b).filter((i) => i.k === p.k && !i.dec && !i.lock && !i.off && !!i.lab === !!p.lab && (isText(p) ? i.f === p.f && Math.abs(i.fs * i.sy - p.fs * p.sy) < 2 : !!i.let === !!p.let)).map((i) => i.id)); },
     line: () => { const b = B(), rs = b.rows.filter((r) => r.items.some((i) => sel.has(i.id))); select(rs.flatMap((r) => r.items.map((i) => i.id))); },
     all: () => select(M.all(B()).filter((i) => !i.dec && !i.lock && !i.off).map((i) => i.id)),
+    frame: (how) => edit((b) => { // the selection, as one block, to an edge of the frame at the margin set beside it
+      M.loosen(b, sel); delete b.place; delete b.down; const v = bounds(b, [...sel]), m = edgeM(b), d = { l: [m - v.x, 0], c: [b.W / 2 - (v.x + v.r) / 2, 0], r: [b.W - m - v.r, 0], t: [0, m - v.y], m: [0, b.H / 2 - (v.y + v.b) / 2], b: [0, b.H - m - v.b] }[how]; M.move(b, sel, ...d);
+    }),
     align: (how) => edit((b) => {
-      const us = unitsIn(b), F = M.cols(b.W).m, bx = us.map((u) => ({ u, ...bounds(b, u) })), one = us.length === 1; M.loosen(b, how[0] === 'd' || !one ? sel : sel); delete b.place;
+      const us = unitsIn(b), F = M.cols(b.W).m, bx = us.map((u) => ({ u, ...bounds(b, u) })), one = us.length === 1; M.loosen(b, how[0] === 'd' || !one ? sel : sel); delete b.place; delete b.down;
       const T = one ? { x: F, r: b.W - F, y: F, b: b.H - F } : { x: Math.min(...bx.map((v) => v.x)), r: Math.max(...bx.map((v) => v.r)), y: Math.min(...bx.map((v) => v.y)), b: Math.max(...bx.map((v) => v.b)) };
       if (how === 'dh' || how === 'dv') { const a = how === 'dh' ? ['x', 'r'] : ['y', 'b'], s = [...bx].sort((p, c) => p[a[0]] - c[a[0]]), room = s[s.length - 1][a[1]] - s[0][a[0]] - s.reduce((t, v) => t + v[a[1]] - v[a[0]], 0); let at = s[0][a[0]]; s.forEach((v) => { const d = at - v[a[0]]; mv(b, v.u, how === 'dh' ? d : 0, how === 'dv' ? d : 0); at += v[a[1]] - v[a[0]] + room / (s.length - 1); }); return; }
       bx.forEach((v) => { const d = { al: [T.x - v.x, 0], ac: [(T.x + T.r) / 2 - (v.x + v.r) / 2, 0], ar: [T.r - v.r, 0], at: [0, T.y - v.y], am: [0, (T.y + T.b) / 2 - (v.y + v.b) / 2], ab: [0, T.b - v.b] }[how]; mv(b, v.u, ...d); });
@@ -359,6 +362,12 @@
   };
   const first = (b = B()) => { const p = picked(b).find(isText) || picked(b)[0]; return p && M.find(b, p.id); };
   const unitsIn = (b) => { const m = new Map(); picked(b).forEach((i) => { const f = M.find(b, i.id), k = i.gid || (f.row ? f.row.id + '/' + i.u : i.id); m.set(k, [...(m.get(k) || []), i.id]); }); return [...m.values()]; };
+  const edgeM = (b) => b.em ?? M.cols(b.W).m;
+  const heldTo = (b) => { // which edges of the frame the selection sits on now, at the margin
+    if (!sel.size || !picked(b).every((i) => { const f = M.find(b, i.id); return !f.row || M.wholeRow(f.row, sel); })) return [];
+    const v = bounds(b, [...sel]), m = edgeM(b), on = (x, y) => Math.abs(x - y) < 1, h = [on(v.x, m) && 'l', on(b.W - v.r, m) && 'r'].filter(Boolean), y = [on(v.y, m) && 't', on(b.H - v.b, m) && 'b'].filter(Boolean);
+    return [...(h.length ? h : on(v.x + v.r, b.W) ? ['c'] : []), ...(y.length ? y : on(v.y + v.b, b.H) ? ['m'] : [])];
+  };
   const bounds = (b, ids) => { const s = new Set(ids), L = E.layout(b).filter((n) => s.has(n.it.id)).map(M.flat); return { x: Math.min(...L.map((f) => f.x)), y: Math.min(...L.map((f) => f.y)), r: Math.max(...L.map((f) => f.r)), b: Math.max(...L.map((f) => f.b)) }; };
   function mv(b, ids, dx, dy) { M.loosen(b, ids); M.move(b, ids, dx, dy); }
   function reveal() { const bx = M.box(B(), sel); if (!bx) return; const [x, y] = toS(bx.cx, bx.cy), r = stage.getBoundingClientRect(); if (y < 60 || y > r.height - 60) view.y += r.height / 2 - y; if (x < 40 || x > r.width - 40) view.x += r.width / 2 - x; applyView(); }
@@ -415,7 +424,7 @@
   }
   function scope(b, P) {
     const s = q('#scope'), T = S().dev === 'D' ? 'Desktop' : (S().dev === 'T' ? 'Tablet ' : 'Phone ') + S()['take' + S().dev]; s.textContent = '';
-    if (!P.length) { s.append(el('div', 'who', `<b>Whole board</b><span>${T}, ${b.W} by ${b.H}. Click any piece to work on it alone.</span>`)); return; }
+    if (!P.length) { const w = el('div', 'who'), f = () => { w.innerHTML = `<b>Whole board</b><span>${T}, ${B().W} by ${B().H}. Click any piece to work on it alone.</span>`; }; f(); live.push(f); s.append(w); return; }
     const us = unitsIn(b), tx = P.filter(isText), nm = us.length === 1 ? nameOf(b, us[0]) : `${us.length} pieces`, n = P.filter(isPic).length; s.append(el('div', 'who', `<b>${esc(nm)}</b><span>${us.length === 1 ? (P[0].gid ? 'Group' : tx.length ? (n ? 'Words with pictures inside' : 'Words') : isPic(P[0]) ? 'Picture' : 'Shape') : `${tx.length ? 'Words' : ''}${tx.length && n ? ' and ' : ''}${n ? 'pictures' : ''}` || 'Shapes'}</span>`));
     const x = el('button', 'ghost', 'Whole board'); x.title = 'Back to the whole board (Esc)'; x.style.height = '30px'; x.onclick = () => select([]); s.append(x);
   }
@@ -432,14 +441,16 @@
         const h = M.harmony(b), har = el('div', 'har'); const f = () => { const x = M.harmony(B()), d = n0((x.x - 0.5) * 200), r = clamp(B().H / B().W, 0.5, 0.9); har.innerHTML = `<div class="bal" style="height:${n0(56 * r)}px"><i style="left:${n1(x.x * 100)}%;top:${n1(x.y * 100)}%"></i></div><div>White space <b>${x.white}%</b><br>${Math.abs(d) < 3 ? 'Evenly weighted' : `<b>${Math.abs(d)}%</b> heavier on the ${d < 0 ? 'left' : 'right'}`}</div>`; }; live.push(f); f(); har.dataset.c = 'harmony';
         return [
           sec('Lines',
-            seg({ l: 'Placement', id: 'place', opts: [['drawn', 'As drawn', 'drawn'], ['left', 'Left', 'tl'], ['centre', 'Centred', 'tc'], ['right', 'Right', 'tr'], ['stagger', 'Staggered', 'stag']], get: () => B().place || (B().rows.some((r) => r.x0 != null) ? '' : 'drawn'), set: (v) => edit((b) => M.placeLines(b, v, b.seed || 1)) }),
+            seg({ l: 'Across', id: 'place', opts: [['drawn', 'As drawn', 'drawn'], ['left', 'Left', 'tl'], ['centre', 'Centred', 'tc'], ['right', 'Right', 'tr'], ['stagger', 'Staggered', 'stag']], get: () => B().place || (B().rows.some((r) => r.x0 != null) ? '' : 'drawn'), set: (v) => edit((b) => M.placeLines(b, v, b.seed || 1)) }),
+            seg({ l: 'Up and down', id: 'down', opts: [['top', 'Top', 'at'], ['mid', 'Middle', 'am'], ['bottom', 'Bottom', 'ab'], ['both', 'Top and bottom', 'dv']], tips: { top: 'Hold the lines to the top margin', mid: 'Centre the lines in the frame', bottom: 'Hold the lines to the bottom margin', both: 'Spread the lines from the top margin to the bottom margin' }, get: () => B().down || '', set: (v) => edit((b) => M.placeDown(b, v)) }),
             btns([['Shuffle the stagger', () => edit((b) => M.placeLines(b, 'stagger', (b.seed || 0) + 1))], ['Line up to columns', () => edit((b) => M.toColumns(b))], ['Even out spacing', () => edit((b) => M.evenLines(b))]]),
             slider({ l: 'Line spacing', id: 'pitch', lo: 10, hi: Math.max(400, n0(M.pitch(b) * 1.6)), min: 2, u: 'px', get: () => M.pitch(B()), set: E1((b, v) => M.setPitch(b, Math.max(2, v))) }),
             slider({ l: 'Gap in line', t: 'Space between the words and pictures on a line', id: 'gap', lo: -40, hi: 200, u: 'px', get: () => M.gap(B()), set: E1(M.setGap) }),
             slider({ l: 'Side margin', id: 'margin', lo: 0, hi: n0(b.W * 0.4), min: 0, max: b.W * 0.45, u: 'px', get: () => M.margin(B()), set: E1(M.setMargin) }),
-            slider({ l: 'Space above', id: 'top', lo: Math.max(0, M.minTop(b)), hi: 600, min: M.cellsOf(b) ? M.minTop(b) : -400, u: 'px', get: () => M.topSpace(B()), set: E1(M.setTop) })),
+            slider({ l: 'Top margin', id: 'top', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.topMargin(B()), set: E1(M.setTop) }),
+            slider({ l: 'Bottom margin', id: 'bottom', lo: 0, hi: 600, min: M.cellsOf(b) ? 0 : -400, u: 'px', get: () => M.botMargin(B()), set: E1(M.setBottom) })),
           sec('Frame', slider({ l: 'Everything', t: 'Scale everything on the board', id: 'all', lo: 40, hi: 200, min: 5, max: 600, u: '%', get: () => 100 * (B().k || 1), set: E1((b, v) => { const f = v / 100 / (b.k || 1), W = b.W, H = b.H; M.scaleAll(b, f, W); const d = W / 2 * (1 - f); b.rows.forEach((r) => { r.x += d; }); b.free.forEach((i) => { i.cx += d; }); b.H = n0(H * f); b.k = v / 100; }) }),
-            slider({ l: 'Height', id: 'height', lo: 200, hi: 4000, min: 100, max: 12000, u: 'px', get: () => B().H, set: E1((b, v) => { b.H = n0(v); }) }), btns([['Fit height to the content', () => edit((b) => M.fitHeight(b))]])),
+            slider({ l: 'Height', id: 'height', lo: 200, hi: 4000, min: 100, max: 12000, u: 'px', get: () => B().H, set: E1(M.setHeight) }), btns([['Fit height to the content', () => edit((b) => M.fitHeight(b))]])),
           sec('Harmony', har, sw({ l: 'Line up letter edges with the margin', id: 'optical', get: () => B().optical, set: (v) => edit((b) => { b.optical = v; }) })),
           S().dev !== 'D' && sec(['This version', docs.get(S().board).v[ver()] ? 'Edited on its own' : 'Follows the desktop'], btns([['Redraw from the desktop', act.redraw]])),
         ];
@@ -449,12 +460,15 @@
       const mvTo = (ax) => (v, key) => edit((b) => { const c = bounds(b, [...sel]), d = v - (ax === 'x' ? c.x : c.y); if (flow) M.nudge(b, sel, ax === 'x' ? d : 0, ax === 'y' ? d : 0); else M.move(b, sel, ax === 'x' ? d : 0, ax === 'y' ? d : 0); }, key);
       const szTo = (ax) => (v, key) => edit((b) => { const x = M.box(b, sel), a = x.at(-1, -1), k = Math.max(1, v) / (ax === 'w' ? x.w : x.h); M.transform(b, sel, { fx: ax === 'w' ? k : 1, fy: ax === 'h' ? k : 1, ax: a[0], ay: a[1], r: x.r }); }, key);
       const g4 = el('div', 'two'); g4.append(num({ l: 'X', t: 'From the left', id: 'x', get: () => L().x, set: mvTo('x') }), num({ l: 'Y', t: 'From the top', id: 'y', get: () => L().y, set: mvTo('y') }), num({ l: 'W', t: 'Width', id: 'w', get: () => bx().w, set: szTo('w') }), num({ l: 'H', t: 'Height', id: 'h', get: () => bx().h, set: szTo('h') }));
+      const frameBtns = () => { const r = btns([['Left of the frame', 'l', 'al'], ['Centre of the frame', 'c', 'ac'], ['Right of the frame', 'r', 'ar'], ['Top of the frame', 't', 'at'], ['Middle of the frame', 'm', 'am'], ['Bottom of the frame', 'b', 'ab']].map(([l, k, i]) => [l, () => act.frame(k), i, 1])); r.dataset.c = 'frame'; const f = () => { const on = heldTo(B()); [...r.children].forEach((x, n) => x.setAttribute('aria-pressed', String(on.includes('lcrtmb'[n])))); }; live.push(f); f(); return r; };
+      const edgeSl = () => { const r = slider({ l: 'Margin', id: 'edge', t: 'Distance kept from the edge of the frame', lo: 0, hi: 400, min: -2000, u: 'px', get: () => edgeM(B()), set: E1((b, v) => { const on = heldTo(b), d = v - edgeM(b), x = on.includes('l') === on.includes('r') ? 0 : on.includes('l') ? d : -d, y = on.includes('t') === on.includes('b') ? 0 : on.includes('t') ? d : -d; b.em = v; if (x || y) { M.move(b, sel, x, y); delete b.place; delete b.down; } }) }); return r; };
       const one = first(b).it, inRow = () => { const f = M.find(B(), [...sel][0]); return f && f.row; };
       return [
         sec('Position and size', g4,
           slider({ l: 'Scale', id: 'scale', lo: 4, hi: 1600, min: 1, u: 'px', log: true, t: 'Scale by height', get: () => bx().h, set: E1((b, v) => { const x = M.box(b, sel), a = x.at(-1, 1), k = Math.max(1, v) / x.h; M.transform(b, sel, { fx: k, fy: k, ax: a[0], ay: a[1], r: x.r, uniform: true }); }) }),
           slider({ l: 'Rotate', id: 'rot', lo: -180, hi: 180, step: 1, u: '°', get: () => { const f = first(); return f ? (((f.it.rot || 0) + (f.row && M.wholeRow(f.row, sel) ? f.row.rot || 0 : 0) + 540) % 360) - 180 : 0; }, set: E1((b, v) => { const f = first(b), now = (f.it.rot || 0) + (f.row && M.wholeRow(f.row, sel) ? f.row.rot || 0 : 0), x = M.box(b, sel); M.rotate(b, sel, v - now, x.cx, x.cy); }) })),
-        sec(many ? 'Line up with each other' : 'Line up in the frame', btns([['Align left', () => act.align('al'), 'al', 1], ['Align centre', () => act.align('ac'), 'ac', 1], ['Align right', () => act.align('ar'), 'ar', 1], ['Align top', () => act.align('at'), 'at', 1], ['Align middle', () => act.align('am'), 'am', 1], ['Align bottom', () => act.align('ab'), 'ab', 1], unitsIn(b).length > 2 && ['Space evenly across', () => act.align('dh'), 'dh', 1], unitsIn(b).length > 2 && ['Space evenly down', () => act.align('dv'), 'dv', 1]])),
+        sec('Line up in the frame', frameBtns(), edgeSl()),
+        many && sec('Line up with each other', btns([['Align left', () => act.align('al'), 'al', 1], ['Align centre', () => act.align('ac'), 'ac', 1], ['Align right', () => act.align('ar'), 'ar', 1], ['Align top', () => act.align('at'), 'at', 1], ['Align middle', () => act.align('am'), 'am', 1], ['Align bottom', () => act.align('ab'), 'ab', 1], unitsIn(b).length > 2 && ['Space evenly across', () => act.align('dh'), 'dh', 1], unitsIn(b).length > 2 && ['Space evenly down', () => act.align('dv'), 'dv', 1]])),
         row && sec('In its line',
           flow && slider({ l: 'Space before', id: 'before', lo: -60, hi: 400, u: 'px', get: () => { const r = inRow(); if (!r) return 0; const n = r.items.findIndex((i) => sel.has(i.id)); return n > 0 ? r.items[n].gap || 0 : 0; }, set: E1((b, v) => { b.rows.forEach((r) => { const n = r.items.findIndex((i) => sel.has(i.id)); if (n > 0) r.items[n].gap = v; }); }) }),
           flow && slider({ l: 'Space after', id: 'after', lo: -60, hi: 400, u: 'px', get: () => { const r = inRow(); if (!r) return 0; let n = -1; r.items.forEach((i, k) => { if (sel.has(i.id)) n = k; }); return r.items[n + 1] ? r.items[n + 1].gap || 0 : 0; }, set: E1((b, v) => { b.rows.forEach((r) => { let n = -1; r.items.forEach((i, k) => { if (sel.has(i.id)) n = k; }); if (n >= 0 && r.items[n + 1]) r.items[n + 1].gap = v; }); }) }),

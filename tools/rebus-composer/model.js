@@ -107,7 +107,7 @@
   function addPiece(b, s, u = uid('u')) {
     const R = pitchRows(b), l = R[R.length - 1], t = l && [...R].reverse().flatMap((r) => r.items).find((i) => isText(i) && !i.off), p = pitch(b) || (l ? capOf(l) * 1.4 : 120), g = cols(b.W);
     const it = { ...(t ? clone(t) : { k: 't', f: 'Satoshi', wt: 500, fs: b.W / 10, tr: -0.03, sx: 1, sy: 1, sl: 0, c: '#f2f1f8', rot: 0 }), id: uid('e'), s, gap: 0, oy: 0, z: Math.max(0, ...all(b).map((i) => i.z || 0)) + 1, u }; delete it.gid; delete it.lock;
-    const C = cellsOf(b); if (C) { const s = C[C.length - 2] || C[C.length - 1], w = s.row.items.find(isText) || t, y0 = C.end; Object.assign(it, { c: w.c }); shiftBelow(b, y0, s.h); copyCell(b, s, y0, true); const row = { id: uid('r'), al: s.row.al, rot: 0, x: s.row.x, y: 0, items: [it] }; row.y = y0 + midOf(s.row) - s.top + capOf(row) / 2; if (s.row.x0 != null) { row.x0 = s.row.x0; row.al0 = s.row.al0; } b.rows.push(row); return it.id; }
+    const C = cellsOf(b); if (C) { const W = C.filter((c) => c.row), s = W[W.length - 2] || W[W.length - 1], w = s.row.items.find(isText) || t, y0 = C.end; Object.assign(it, { c: w.c }); shiftBelow(b, y0, s.h); copyCell(b, s, y0, true); const row = { id: uid('r'), al: s.row.al, rot: 0, x: s.row.x, y: 0, items: [it] }; row.y = y0 + midOf(s.row) - s.top + capOf(row) / 2; if (s.row.x0 != null) { row.x0 = s.row.x0; row.al0 = s.row.al0; } b.rows.push(row); return it.id; }
     const y = l ? l.y + p : 160, row = { id: uid('r'), al: l ? l.al : 'l', rot: 0, x: l ? l.x : g.m, y, items: [it] };
     if (row.al === 'l' && !(b.place === 'left' || R.every((r) => Math.abs(r.x - R[0].x) < 2))) { const w = E.size(it).w, prev = l ? l.x : -1, ok = g.at.filter((x) => x + w <= b.W - g.m + 1 && Math.abs(x - prev) > 4); row.x = ok.length ? ok[R.length % ok.length] : g.m; }
     b.rows.push(row); b.H = Math.max(b.H, Math.round(b.H + p)); return it.id;
@@ -139,21 +139,25 @@
     b.rows.forEach((r) => { if (r.y > from) r.y = f(r.y); });
     b.free.forEach((i) => {
       if (i.cy <= from) return; const top = f(i.cy - i.h / 2), bot = f(i.cy + i.h / 2);
-      if (!isText(i) && k !== 1 && ((i.k === 'b' && i.h > 4) || (i.k !== 'b' && i.h > cap * 1.25))) { i.cy = (top + bot) / 2; i.h = Math.max(4, i.h * k); } else i.cy = f(i.cy);
+      if (!isText(i) && k !== 1 && (i.tall || (i.k === 'b' && i.h > 4) || (i.k !== 'b' && i.h > cap * 1.25))) { i.tall = 1; i.cy = (top + bot) / 2; i.h = Math.max(4, i.h * k); } else i.cy = f(i.cy);
     });
   }
   // ---------- ruled boards: each line sits in a full width cell (a rule or a colour band) and the cells always touch, whatever the spacing
   const midOf = (r) => r.y - capOf(r) / 2, topOf = (i) => i.cy - i.h / 2, endOf = (i) => i.cy + i.h / 2;
   function cellsOf(b) {
     const R = pitchRows(b); if (R.length < 3 || R.some((r) => r.rot)) return null; const step = med(R.slice(1).map((r, n) => r.y - R[n].y)), wide = b.free.filter((i) => i.k === 'b' && !i.off && !i.rot && i.w >= b.W * 0.6 && i.h >= step * 0.5), out = [];
-    for (const row of R) { const y = midOf(row), c = wide.filter((i) => y >= topOf(i) - 1 && y <= endOf(i) + 1).sort((p, q) => q.h - p.h)[0]; if (!c || out.some((o) => o.band === c)) return null; out.push({ row, band: c, top: topOf(c), h: c.h }); }
-    out.forEach((c, n) => { const end = n < out.length - 1 ? out[n + 1].top : c.top + c.h; c.mem = b.free.filter((i) => i === c.band || (!wide.includes(i) && i.cy > c.top && i.cy < end)); c.loose = b.rows.filter((r) => r.loose && midOf(r) > c.top && midOf(r) < end); });
+    for (const row of [...R].sort((p, q) => !!p.home - !!q.home)) { const y = midOf(row), c = wide.filter((i) => y >= topOf(i) - 1 && y <= endOf(i) + 1).sort((p, q) => q.h - p.h)[0]; if (c && !out.some((o) => o.band === c)) out.push({ row, band: c, top: topOf(c), h: c.h }); }
+    if (out.length < 3 || out.length < R.length * 0.6) return null; const own = new Set(out.map((c) => c.row));
+    wide.forEach((i) => { if (i.cell && !out.some((c) => c.band === i)) out.push({ row: null, band: i, top: topOf(i), h: i.h }); }); // a row whose words were moved away or hidden is still a row
+    out.sort((p, q) => p.top - q.top);
+    out.forEach((c, n) => { const end = n < out.length - 1 ? out[n + 1].top : c.top + c.h; c.mem = b.free.filter((i) => i === c.band || (!wide.includes(i) && i.cy > c.top && i.cy < end)); c.loose = b.rows.filter((r) => !own.has(r) && midOf(r) > c.top && midOf(r) < end); });
     out.end = out[out.length - 1].top + out[out.length - 1].h; out.tail = b.free.filter((i) => i.cy >= out.end && !out.some((c) => c.mem.includes(i))); out.head = b.free.filter((i) => i.cy <= out[0].top);
     return out;
   }
+  const markCells = (b) => { (cellsOf(b) || []).forEach((c) => { c.band.cell = 1; }); };
   function fitCell(c, top, h) { // everything in a cell keeps its place in it; small labels keep their distance from the nearer rule
     const k = h / c.h, at = (y) => top + (y - c.top) * k;
-    [c.row, ...c.loose].forEach((r) => { r.y = at(midOf(r)) + capOf(r) / 2; });
+    [c.row, ...c.loose].filter(Boolean).forEach((r) => { r.y = at(midOf(r)) + capOf(r) / 2; });
     c.mem.forEach((i) => { if (isText(i)) { i.cy = i.cy - c.top < c.h / 2 ? top + i.cy - c.top : top + h - (c.top + c.h - i.cy); return; } i.cy = at(i.cy); if (isPic(i) || i.h > 4) i.h = Math.max(2, i.h * k); });
     c.band.cy = top + h / 2; c.band.h = h; c.top = top; c.h = h;
   }
@@ -161,17 +165,16 @@
     const was = C.end; let y = top; C.forEach((c) => { const h = hOf(c); fitCell(c, y, h); y += h; }); const d = y - was; C.tail.forEach((i) => { i.cy += d; }); C.end = y; b.H = Math.max(120, Math.round(b.H + d));
   }
   const headEnd = (b, C) => Math.max(0, ...C.head.map((i) => (isText(i) ? i.cy : endOf(i))));
-  const minTop = (b) => { const C = cellsOf(b); return C ? Math.round(topSpace(b) - (C[0].top - headEnd(b, C))) : 0; };
   function copyCell(b, c, top, pics) { // rules, fills and an empty picture box for a new line
     const z = {}; c.mem.filter((i) => i.k === 'b' || (pics && isPic(i))).forEach((i) => { const n = { ...clone(i), id: uid('e'), cy: i.cy - c.top + top }; n.u = 'f' + n.id; delete n.gid; delete n.img; delete n.lock; b.free.push(n); }); return z;
   }
   function mend(b, src) { // boards saved while the cells could come apart: close them up again; a picture moved by hand stays where it was put, inside its cell
     const C = cellsOf(b), S = src && cellsOf(src); if (!C || !S || b.W !== src.W) return false; const h = med(C.map((c) => c.h)), split = C.some((c, n) => (n && Math.abs(c.top - C[n - 1].top - C[n - 1].h) > 1.5) || Math.abs(c.h - h) > 1.5); if (!split) return false;
-    const of = new Map(src.free.map((i) => [i.id, i])), sr = new Map(S.map((c) => [c.row.id, c]));
+    const of = new Map(src.free.map((i) => [i.id, i])), sr = new Map(S.filter((c) => c.row).map((c) => [c.row.id, c]));
     C.head.forEach((i) => { const o = of.get(i.id); if (o && S.head.includes(o)) { i.cy = o.cy; if (!isText(i)) i.h = o.h; } });
     stack(b, C, () => h, headEnd(b, C) + Math.max(0, S[0].top - headEnd(src, S)));
     C.forEach((c) => {
-      const s = sr.get(c.row.id); if (!s) return; const k = c.h / s.h; c.row.y = c.top + (midOf(s.row) - s.top) * k + capOf(c.row) / 2;
+      const s = c.row && sr.get(c.row.id); if (!s) return; const k = c.h / s.h; c.row.y = c.top + (midOf(s.row) - s.top) * k + capOf(c.row) / 2;
       c.mem.forEach((i) => { const o = of.get(i.id); if (!o || i === c.band || !s.mem.includes(o) || (o.w != null && Math.abs(i.w - o.w) > 1)) return; if (isPic(i) && Math.abs(i.cx - o.cx) > 1) { i.h = o.h * k; i.cy = clamp(i.cy, c.top + i.h / 2, c.top + c.h - i.h / 2); return; } if (isText(i)) { if (Math.abs(i.cx - o.cx) < 1) i.cy = o.cy - s.top < s.h / 2 ? c.top + o.cy - s.top : c.top + c.h - (s.top + s.h - o.cy); } else { i.cy = c.top + (o.cy - s.top) * k; i.h = o.h > 4 || isPic(o) ? o.h * k : o.h; } });
     });
     b.H = Math.round(C.end + (src.H - S.end)); C.tail.forEach((i) => { const o = of.get(i.id); if (o) i.cy = C.end + o.cy - S.end; }); return true;
@@ -354,9 +357,41 @@
   function setMargin(b, m) { const was = margin(b); const k = (b.W - 2 * m) / Math.max(1, b.W - 2 * was); b.rows.forEach((r) => { r.x = r.al === 'c' ? b.W / 2 + (r.x - b.W / 2) * k : m + (r.x - was) * k; }); }
   const margin = (b) => { const r = pitchRows(b); return r.length ? clamp(Math.min(...r.map((x) => rowBox(b, x).l)), 0, b.W * 0.45) : 40; };
   const topSpace = (b) => { const r = pitchRows(b); return r.length ? r[0].y - capOf(r[0]) : 0; };
-  function setTop(b, v) {
-    const C = cellsOf(b); if (C) { stack(b, C, (c) => c.h, Math.max(headEnd(b, C), C[0].top + v - topSpace(b))); return; } // a header strip stays at the top of the frame
-    const d = v - topSpace(b); b.rows.forEach((r) => { r.y += d; }); b.free.forEach((i) => { i.cy += d; }); b.H = Math.max(120, Math.round(b.H + d)); }
+  // ---------- the lines up and down the frame: margins run to the first capitals and the last baseline, or to the outer rules on a ruled board
+  const rests = (b) => b.free.filter((i) => i.k === 'b' && !i.rot && i.h >= b.H * 0.9 && Math.abs(i.cy - b.H / 2) < b.H * 0.05); // full height bars and panels stay as tall as the frame
+  const footOf = (b, C) => (C.tail.length ? Math.max(C.end, Math.min(b.H, ...C.tail.map((i) => (isText(i) ? i.cy - i.fs / 2 : topOf(i))))) : b.H);
+  const topMargin = (b) => { const C = cellsOf(b); return C ? C[0].top - headEnd(b, C) : topSpace(b); };
+  const botMargin = (b) => { const C = cellsOf(b), r = pitchRows(b); return C ? footOf(b, C) - C.end : r.length ? b.H - r[r.length - 1].y : 0; };
+  const edgeOf = (b) => (cellsOf(b) ? 0 : cols(b.W).m);
+  function grow(b, d) { // the frame gets taller or shorter from the bottom; a footer strip goes with it
+    const C = cellsOf(b), R = rests(b); d = Math.max(120, Math.round(b.H + d)) - b.H; if (C) C.tail.forEach((i) => { if (!R.includes(i)) i.cy += d; }); b.H += d; R.forEach((i) => { i.cy += d / 2; i.h += d; });
+  }
+  function slideLines(b, d) {
+    const C = cellsOf(b); if (C) { C.forEach((c) => fitCell(c, c.top + d, c.h)); return; }
+    const R = rests(b); b.rows.forEach((r) => { r.y += d; }); b.free.forEach((i) => { if (!R.includes(i)) i.cy += d; });
+  }
+  function holdLines(b, how, mt, mb) {
+    const C = cellsOf(b), r = pitchRows(b); if (!r.length) return;
+    if (C && how !== 'both') { const short = (how === 'mid' ? 0 : how === 'top' ? mt : mb) - topMargin(b) - botMargin(b); if (short > 0) grow(b, short); }
+    if (how === 'top') slideLines(b, mt - topMargin(b)); else if (how === 'bottom') slideLines(b, botMargin(b) - mb); else if (how === 'mid') slideLines(b, (botMargin(b) - topMargin(b)) / 2);
+    else if (C) { const T = C.end - C[0].top, k = Math.max(0.1, (T + topMargin(b) + botMargin(b) - mt - mb) / T); let y = headEnd(b, C) + mt; C.forEach((c) => { const h = c.h * k; fitCell(c, y, h); y += h; }); if (y > footOf(b, cellsOf(b)) + 0.5) grow(b, y - footOf(b, C) + mb); }
+    else {
+      const R = rests(b).map((i) => [i, i.cy, i.h]), H = b.H, span = r[r.length - 1].y - r[0].y, p = pitch(b), k = span > 4 && p ? Math.max(0.05, (H - mb - mt - capOf(r[0])) / span) : 1;
+      if (k !== 1) setPitch(b, p * k); b.H = H; R.forEach(([i, cy, h]) => { i.cy = cy; i.h = h; }); slideLines(b, mt - topSpace(b));
+    }
+  }
+  function placeDown(b, how) { const m = edgeOf(b); if (b.mt == null) b.mt = m; if (b.mb == null) b.mb = m; b.down = how; holdLines(b, how, b.mt, b.mb); }
+  function moveTop(b, v) { const d = v - topMargin(b); if (d > 0) grow(b, d); slideLines(b, d); if (d < 0) grow(b, d); } // the frame changes with it, so the bottom margin stays
+  const moveBottom = (b, v) => grow(b, v - botMargin(b));
+  function setTop(b, v) { // the edge the lines are held to moves them; the other edge moves the frame
+    b.mt = v; if (b.down === 'top' || b.down === 'both') { holdLines(b, b.down, v, botMargin(b)); return; } moveTop(b, v); if (b.down === 'mid') moveBottom(b, v);
+  }
+  function setBottom(b, v) { b.mb = v; if (b.down === 'bottom' || b.down === 'both') { holdLines(b, b.down, topMargin(b), v); return; } if (b.down === 'mid') moveTop(b, v); moveBottom(b, v); }
+  function setHeight(b, v) {
+    const t = topMargin(b), m = botMargin(b), C = cellsOf(b); let d = v - b.H;
+    if (C && d < 0) { if (b.down === 'both') holdLines(b, 'both', t, m - d); else if (b.down === 'bottom' || b.down === 'mid') { d = Math.max(d, -(t + m)); slideLines(b, -Math.min(t, -d)); } else d = Math.max(d, -m); } // a frame never cuts through ruled rows
+    grow(b, d); if (b.down) holdLines(b, b.down, t, m);
+  }
   const bottom = (b) => Math.max(0, ...E.layout(b).filter((n) => !n.it.dec).map((n) => flat(n).b));
   function fitHeight(b) {
     const C = cellsOf(b); if (C) { b.H = Math.round(Math.max(C.end, ...C.tail.map((i) => (isText(i) ? i.cy + i.fs + 8 : endOf(i))))); return; }
@@ -368,7 +403,7 @@
       if (i.cx != null) { i.cx *= k; i.cy *= k; } if (i.gap) i.gap *= k; if (i.oy) i.oy *= k;
       ['br', 'bd', 'cp'].forEach((p) => { if (typeof i[p] === 'string') i[p] = i[p].replace(/(\d*\.?\d+)px/g, (m, v) => (+v > 400 ? m : +(v * k).toFixed(2) + 'px')); });
     });
-    b.W = W || Math.round(b.W * k); b.H = Math.round(b.H * k);
+    b.W = W || Math.round(b.W * k); b.H = Math.round(b.H * k); delete b.mt; delete b.mb;
   }
   const gaps = (b) => b.rows.flatMap((r) => live(r).slice(1).map((i, n) => ({ i, p: live(r)[n] }))).filter(({ i, p }) => i.u !== p.u).map((x) => x.i);
   const gap = (b) => mean(gaps(b).map((i) => i.gap || 0));
@@ -494,7 +529,7 @@
     b.rows = rows; b.free = free; b.W = W; b.H = Math.round(y + g.m * 1.5); delete b.made; return b;
   }
   function derive(src, dev, take) {
-    const b = clone(src), W = dev === 'T' ? 768 : 390; delete b.bin; delete b.place; delete b.cut;
+    const b = clone(src), W = dev === 'T' ? 768 : 390; delete b.bin; delete b.place; delete b.down; delete b.mt; delete b.mb; delete b.cut;
     if (dev === 'T' && take === 'A') { scaleAll(b, W / src.W, W); return b; }
     const g = cols(W), use = W - 2 * g.m, mode = dev === 'T' ? (take === 'B' ? 'stag' : 'edge') : ({ A: 'stag', B: 'edge', C: 'airy' })[take];
     const caps0 = med(b.rows.map(capOf).filter(Boolean)) || 60, p0 = pitch(b) || caps0 * 1.5, ratio = clamp(p0 / caps0, 1.28, 2.1), k0 = W / src.W;
@@ -547,5 +582,5 @@
     b.rows = rows; b.free = free; b.W = W; b.H = Math.round(Math.max(y, bottom(b)) + Math.max(g.m, 24)); delete b.made; return b;
   }
 
-  root.RM = { cellsOf, mend, minTop, pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
+  root.RM = { cellsOf, markCells, mend, topMargin, botMargin, placeDown, setBottom, setHeight, pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
 })(window);
