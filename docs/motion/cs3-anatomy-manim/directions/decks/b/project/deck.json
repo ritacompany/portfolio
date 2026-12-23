@@ -1,0 +1,57 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T02:44:05Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "CS3 idea B: one machine",
+ "order": [
+  "b-cover",
+  "b-idea",
+  "b-film",
+  "b-map",
+  "b-match",
+  "b-page",
+  "b-where",
+  "b-why"
+ ],
+ "cover": "b-cover",
+ "sections": {
+  "s1": {
+   "description": "What the idea is and how it moves",
+   "start": "b-cover"
+  },
+  "s2": {
+   "description": "How it matches the flat style and sits on the page",
+   "start": "b-match"
+  },
+  "s3": {
+   "description": "Where it goes and why",
+   "start": "b-where"
+  }
+ },
+ "faces": {
+  "satoshi": {
+   "family": "Satoshi",
+   "src": "/_blob/0fd19e1f000d1107a6cf1c7cb8ce4b4a",
+   "files": [
+    {
+     "src": "/_blob/0fd19e1f000d1107a6cf1c7cb8ce4b4a",
+     "weight": 400
+    },
+    {
+     "src": "/_blob/5bbf1aa1a9b4a88ae199749edd9e84a7",
+     "weight": 500
+    }
+   ]
+  }
+ },
+ "designSystems": []
+}
