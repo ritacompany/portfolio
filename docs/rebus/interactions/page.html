@@ -20,7 +20,7 @@
 .tabbar [role=tab] b{font-weight:500;font-variant-numeric:tabular-nums}
 .tabbar [role=tab][aria-selected=true]{color:var(--text);background:var(--fill2)}
 .tabbar .end{margin-left:auto;display:flex;align-items:center;gap:10px}
-.seg button{display:inline-flex;align-items:center;gap:7px}.seg button b{font-weight:500;color:var(--dim)}.seg button[aria-pressed=true] b{color:var(--text)}
+.alts{flex-wrap:wrap}.seg button{display:inline-flex;align-items:center;gap:7px}.seg button b{font-weight:500;color:var(--dim)}.seg button[aria-pressed=true] b{color:var(--text)}
 .dotf{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none}
 .stage{padding:0;display:block;overflow-x:hidden;overflow-y:auto;position:relative;scrollbar-width:thin}
 .fit{position:relative;overflow:hidden;margin:0 auto;max-width:1440px;width:100%;user-select:none;-webkit-user-select:none}
@@ -138,7 +138,7 @@ function mount() {
   const root = fit.appendChild(draw(b.cls, W, phone)); if (phone) settle(b.cls, root, W);
   const scroller = frame ? host : page ? null : stage, ac = new AbortController(), loops = []; let k = 1, raf = 0, t0 = 0, last = 0;
   // Scroll driven ones need something above and below to scroll through when the board is shorter than the screen.
-  const scrolls = ['51B', '51D', '51E', '58.5B'].includes(id) && (frame || page), gaps = scrolls ? ['above', 'below'].map(w => Object.assign(document.createElement('div'), { className: 'gap', textContent: `The section ${w}` })) : [];
+  const scrolls = ['51B', '51D', '51E', '51G', '58.5B'].includes(id) && (frame || page), gaps = scrolls ? ['above', 'below'].map(w => Object.assign(document.createElement('div'), { className: 'gap', textContent: `The section ${w}` })) : [];
   if (scrolls) { fit.before(gaps[0]); fit.after(gaps[1]); }
   const size = () => { k = fit.clientWidth / W; root.style.transform = `scale(${k})`; fit.style.height = root.offsetHeight * k + 'px'; }; size();
   const ro = new ResizeObserver(size); ro.observe(root); ro.observe(fit);

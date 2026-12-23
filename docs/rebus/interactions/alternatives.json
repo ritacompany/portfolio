@@ -78,6 +78,18 @@
     "src": "Marquee",
     "url": "https://21st.dev/@tom_ui/components/marquee",
     "took": "The same looping track as A. The pictures were made in Krea 3 through FLORA, except your two cats from the home page."
+   },
+   {
+    "k": "G",
+    "name": "Green to black",
+    "does": "Every band starts green with white text. As you leave one it turns black, sweeping the way you went, and the text stays white. It never goes back, so the board keeps a record of where you have been.",
+    "start": "Move the cursor up and down the bands, or keep it still and scroll.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "Scroll. Each band turns black as it passes the middle of the screen and stays black when you scroll back up.",
+    "still": "The band turns black at once, with no sweep.",
+    "src": null,
+    "url": null,
+    "took": "Your note on D. The green is #077938, already on your site. The bright green from your boards is too light for white text to read. Reloading or pressing Start again brings the green back."
    }
   ]
  },

@@ -46,3 +46,6 @@ Scope: one private page where Chadwick can feel three alternative behaviours on 
 
 - [x] G11: 51 F (his note, 23 Dec): the pink bars are replaced by pictures from his own world with a white magazine edge, made with Krea 3 in FLORA, words still and readable
   EVIDENCE: all 15 cutouts and the running board looked at, 1440 and 390, on 23 Dec. use, rest, smooth and keep rerun for 51 F
+
+- [x] G12: 51 G (his second note, 23 Dec, relayed from the chat that started this one): green bands with white text turn black with white text once left, stay black, D untouched
+  EVIDENCE: sweep read on 23 Dec: green at the start and while on a band, black after leaving by cursor and by scrolling under a still cursor, still black on the way back. use, rest, smooth and keep rerun

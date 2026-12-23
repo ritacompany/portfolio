@@ -42,16 +42,18 @@ function under(c, el) {
 }
 
 // His idea, 23 Dec: a band changes colour after you leave it, in the direction you left. fade sends it home again.
-function wake(c, fade) {
-  const SETS = [null, [['#dfec90', '#040405'], ['#9090f7', '#040405']], [['#01f76c', '#040405'], ['#301687', '#f2f1f8']]];
+function wake(c, fade, once) {
+  const GREEN = ['#077938', '#f2f1f8'], BLACK = ['#040405', '#f2f1f8'];
+  const SETS = once ? [null, [BLACK, BLACK]] : [null, [['#dfec90', '#040405'], ['#9090f7', '#040405']], [['#01f76c', '#040405'], ['#301687', '#f2f1f8']]];
   const rows = bands(c).map(b => { const r = c.rect(b.entry), s = b.entry.style; return { ...b, top: r.y, bot: r.y + r.h, home: [s.background, s.color], set: 0, wipes: [], due: 0, dir: 1 }; });
   const dye = (el, [bg, ink]) => { el.style.background = bg; el.style.color = ink; el.querySelector('.lab').style.borderBottomColor = ink; el.querySelector('.vr').style.background = ink; };
+  if (once) for (const r of rows) { r.home = GREEN; dye(r.entry, GREEN); }
   const paint = (r, set, dir, delay) => {
     r.set = set; const col = set ? SETS[set][r.i % 2] : r.home; if (c.reduce) { dye(r.entry, col); return; }
     const el = r.entry.cloneNode(true); el.querySelectorAll('.coat').forEach(x => x.remove()); el.setAttribute('aria-hidden', 'true'); el.classList.add('coat');
     el.style.cssText = 'position:absolute;inset:0;pointer-events:none;will-change:clip-path;clip-path:inset(0 0 100% 0)'; dye(el, col); r.entry.append(el); r.wipes.push({ el, col, dir, t: -delay });
   };
-  const leave = (r, dir, delay) => { r.dir = dir; if (!fade) paint(r, (r.set + 1) % SETS.length, dir, delay); else { if (!r.set) paint(r, 1, dir, delay); r.due = 0.95 + delay; } };
+  const leave = (r, dir, delay) => { if (once && r.set) return; r.dir = dir; if (!fade) paint(r, (r.set + 1) % SETS.length, dir, delay); else { if (!r.set) paint(r, 1, dir, delay); r.due = 0.95 + delay; } };
   // The cursor is kept in screen pixels, so scrolling under a still cursor counts as leaving a band too.
   let at = null, was = null, last = 0;
   if (!c.touch) { c.on(c.root, 'pointermove', e => { at = e; }); c.on(c.root, 'pointerleave', e => { at = null; const y = c.at(e).y; last = y > was ? 1 : y < was ? -1 : last; }); }
@@ -78,6 +80,8 @@ function wake(c, fade) {
 const MOVES = {
   '51D': c => wake(c, false),
   '51E': c => wake(c, true),
+  // His second note, 23 Dec: green first, black once you have left, and it stays black.
+  '51G': c => wake(c, false, true),
 
   // 21st: Marquee. The looping track, with the pictures on it and the words held still.
   '51A'(c) {
