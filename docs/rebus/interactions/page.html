@@ -96,7 +96,7 @@ dd a{text-underline-offset:3px}
       </div>
       <dl id="facts"></dl>
       <div class="pickbox"><span class="label" id="pickt"></span><p id="why"></p></div>
-      <p class="hint" style="margin-top:20px">The left and right arrow keys step through every alternative. The pictures are still blank placeholders. The boards only exist at desktop width, so the phone layouts are mine.</p>
+      <p class="hint" style="margin-top:20px">The left and right arrow keys step through every alternative. Outside of 51 F the pictures are still blank placeholders. The boards only exist at desktop width, so the phone layouts are mine.</p>
     </div>
   </aside>
   <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
@@ -106,6 +106,7 @@ dd a{text-underline-offset:3px}
 {
 /*MOVES*/
 const BOARDS = /*BOARDS*/{}, D = /*DATA*/[];
+const CUTS = /*CUTS*/{};
 const $ = i => document.getElementById(i), all = D.flatMap(b => b.alts.map(a => ({ b, a, id: b.id + a.k })));
 const st = Tool.store('rebus-interactions-v1', { at: '51A', size: 'desk', less: null, favs: {}, notes: {} }); Tool.shell(st);
 const cur = () => all.find(x => x.id === st.get().at) || all[0];

@@ -103,6 +103,25 @@ const MOVES = {
     });
   },
 
+  // 21st: Marquee again, with his things as magazine cutouts. They pass in front, so a picture stands in for letters.
+  '51F'(c) {
+    const SETS = [['box', 'chrome-shades', 'cat-a'], ['boots', 'lion', 'can'], ['scoop', 'spring', 'thorn-shades'], ['chrome-shades', 'flower', 'mic'], ['cat-b', 'cap', 'cat-a'], ['can', 'choker', 'box'], ['mic', 'cat-b', 'boots'], ['flower', 'inkblot', 'chrome-shades'], ['spring', 'thorn-shades', 'lion'], ['choker', 'mic', 'scoop'], ['inkblot', 'boots', 'cap']];
+    const lay = mk('div', 'position:absolute;inset:0;pointer-events:none;z-index:1'); lay.setAttribute('aria-hidden', 'true');
+    const K = 0.41, rows = bands(c).map(b => {
+      const r = c.rect(b.band), y = r.y + r.h / 2, names = SETS[b.i];
+      b.band.querySelectorAll('.tile').forEach(t => t.remove()); b.word.style.marginLeft = b.x + 'px';
+      const pics = names.map((n, j) => { const im = CUTS[n], el = new Image(); el.src = im.src; el.alt = ''; const w = im.w * K, h = im.h * K; el.style.cssText = `position:absolute;left:0;top:${y - h / 2}px;width:${w}px;height:${h}px;max-width:none;will-change:transform`; lay.append(el); return { el, w, a: (mod(b.i * 5 + j * 7, 13) - 6) * 1.7 }; });
+      // Start in the wider gap beside the word, which is also where they rest with less motion on.
+      const right = c.W - b.x - b.w, gap = right > b.x ? b.x + b.w + Math.max(right / 2, pics[0].w * 0.45) : Math.min(b.x / 2, b.x - pics[0].w * 0.45);
+      return { pics, gap, v: (74 + mod(b.i * 37, 52)) * b.dir };
+    });
+    const obj = c.root.querySelector('.obj'); obj.style.zIndex = 2; obj.before(lay);
+    const put = (p, x) => { p.el.style.transform = `translate3d(${(x - p.w / 2).toFixed(2)}px,0,0) rotate(${p.a}deg)`; };
+    if (c.reduce) { for (const r of rows) r.pics.forEach((p, j) => { if (j) p.el.remove(); else put(p, r.gap); }); return; }
+    const L = c.W * 1.95;
+    c.loop((dt, t) => { for (const r of rows) r.pics.forEach((p, j) => put(p, mod(r.gap + r.v * t + j * L / 3 + 180, L) - 180)); });
+  },
+
   // 21st: Scroll Velocity Text. Its scroll speed reading, used to push each band off its mark and let it come home.
   '51B'(c) {
     if (c.reduce) return;

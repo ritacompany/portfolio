@@ -43,3 +43,6 @@ Scope: one private page where Chadwick can feel three alternative behaviours on 
 
 - [x] G10: 51 D and E (his idea, 23 Dec): nothing changes while on a band, colour follows the exit up or down, D stays and E goes home
   EVIDENCE: scripted sweep down then up on 23 Dec read the band colours at each step; no change while on the first band, D kept both passes, E was back to the originals. check.mjs data now expects 17 alternatives, 15 of them from 21st
+
+- [x] G11: 51 F (his note, 23 Dec): the pink bars are replaced by pictures from his own world with a white magazine edge, made with Krea 3 in FLORA, words still and readable
+  EVIDENCE: all 15 cutouts and the running board looked at, 1440 and 390, on 23 Dec. use, rest, smooth and keep rerun for 51 F

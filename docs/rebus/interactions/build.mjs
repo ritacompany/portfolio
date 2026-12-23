@@ -1,6 +1,6 @@
 // node build.mjs <harness starter dir> <out.html>
 // Pulls the five boards straight from the canvas files, so the layouts are never redrawn here.
-import {readFileSync,writeFileSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';
+import {readFileSync,writeFileSync,readdirSync} from 'node:fs';import {execFileSync} from 'node:child_process';import {dirname,join} from 'node:path';import {fileURLToPath} from 'node:url';
 const [,,kit,out]=process.argv,here=dirname(fileURLToPath(import.meta.url)),canvas=join(here,'../canvas/project');
 const files={b51:'Bands',b52b:'NamesDark',b52:'Names',b58:'Things',b585:'Hybrid',b59:'Stamps'};
 let css='';const boards={};
@@ -14,6 +14,11 @@ for(const [cls,f] of Object.entries(files)){
 }
 let h=readFileSync(join(here,'page.html'),'utf8');
 h=h.replace('/*BOARDCSS*/',()=>css).replace('/*BOARDS*/{}',()=>JSON.stringify(boards)).replace('/*DATA*/[]',()=>JSON.stringify(JSON.parse(readFileSync(join(here,'alternatives.json'),'utf8')))).replace('/*MOVES*/',()=>readFileSync(join(here,'moves.js'),'utf8'));
+const cuts={};
+for(const f of readdirSync(join(here,'cutouts')).filter(f=>f.endsWith('.webp'))){const b=readFileSync(join(here,'cutouts',f)),v=b.toString('latin1',12,16);
+  const [w,hh]=v==='VP8X'?[1+b.readUIntLE(24,3),1+b.readUIntLE(27,3)]:v==='VP8L'?[(b.readUInt32LE(21)&16383)+1,((b.readUInt32LE(21)>>14)&16383)+1]:[b.readUInt16LE(26)&16383,b.readUInt16LE(28)&16383];
+  cuts[f.slice(0,-5)]={w,h:hh,src:'data:image/webp;base64,'+b.toString('base64')};}
+h=h.replace('/*CUTS*/{}',()=>JSON.stringify(cuts));
 const tmp=join(here,'.built.html');
 writeFileSync(tmp,h);
 console.log(execFileSync('node',[join(kit,'inline.mjs'),tmp,out]).toString().trim());

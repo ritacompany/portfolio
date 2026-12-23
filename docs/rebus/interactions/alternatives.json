@@ -4,8 +4,8 @@
   "name": "Bands",
   "cls": "b51",
   "W": 1270,
-  "pick": "D",
-  "why": "Yours beats my earlier pick, A. The colour comes after you leave, so a band never looks like a link. It holds still until someone moves, so it needs no pause button, and people leave the board looking different from how they found it.",
+  "pick": "F",
+  "why": "It is the first version that is about you. The cats, the boots and the zebra scoop say more in a second than the pink bars could. Your colour idea in D would sit well on top of it, since one moves the pictures and the other only changes the bands.",
   "alts": [
    {
     "k": "A",
@@ -66,6 +66,18 @@
     "click": "Nothing, and nothing looks clickable.",
     "src": null,
     "url": null
+   },
+   {
+    "k": "F",
+    "name": "Magazine cutouts",
+    "does": "The pink bars are now pictures of your things, cut out of a magazine with a rough white edge. They cross in front of the words, so each one stands in for a few letters as it passes. The words hold still.",
+    "start": "It runs by itself.",
+    "click": "Nothing, and nothing looks clickable.",
+    "phone": "The same, at the same proportions.",
+    "still": "The pictures stop beside the words. The live site would need a pause button.",
+    "src": "Marquee",
+    "url": "https://21st.dev/@tom_ui/components/marquee",
+    "took": "The same looping track as A. The pictures were made in Krea 3 through FLORA, except your two cats from the home page."
    }
   ]
  },
