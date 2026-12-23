@@ -107,6 +107,7 @@
   function addPiece(b, s, u = uid('u')) {
     const R = pitchRows(b), l = R[R.length - 1], t = l && [...R].reverse().flatMap((r) => r.items).find((i) => isText(i) && !i.off), p = pitch(b) || (l ? capOf(l) * 1.4 : 120), g = cols(b.W);
     const it = { ...(t ? clone(t) : { k: 't', f: 'Satoshi', wt: 500, fs: b.W / 10, tr: -0.03, sx: 1, sy: 1, sl: 0, c: '#f2f1f8', rot: 0 }), id: uid('e'), s, gap: 0, oy: 0, z: Math.max(0, ...all(b).map((i) => i.z || 0)) + 1, u }; delete it.gid; delete it.lock;
+    const C = cellsOf(b); if (C) { const s = C[C.length - 2] || C[C.length - 1], w = s.row.items.find(isText) || t, y0 = C.end; Object.assign(it, { c: w.c }); shiftBelow(b, y0, s.h); copyCell(b, s, y0, true); const row = { id: uid('r'), al: s.row.al, rot: 0, x: s.row.x, y: 0, items: [it] }; row.y = y0 + midOf(s.row) - s.top + capOf(row) / 2; if (s.row.x0 != null) { row.x0 = s.row.x0; row.al0 = s.row.al0; } b.rows.push(row); return it.id; }
     const y = l ? l.y + p : 160, row = { id: uid('r'), al: l ? l.al : 'l', rot: 0, x: l ? l.x : g.m, y, items: [it] };
     if (row.al === 'l' && !(b.place === 'left' || R.every((r) => Math.abs(r.x - R[0].x) < 2))) { const w = E.size(it).w, prev = l ? l.x : -1, ok = g.at.filter((x) => x + w <= b.W - g.m + 1 && Math.abs(x - prev) > 4); row.x = ok.length ? ok[R.length % ok.length] : g.m; }
     b.rows.push(row); b.H = Math.max(b.H, Math.round(b.H + p)); return it.id;
@@ -116,20 +117,22 @@
     for (const row of [...b.rows]) {
       if (!row.items.some((i) => i.u === u)) continue; const others = tags({ rows: [row] }).some((t) => t.u !== u), y = row.y, p = pitch(b);
       if (others) { const at = row.items.findIndex((i) => i.u === u); e.lines.push({ into: row.id, at, items: row.items.filter((i) => i.u === u) }); row.items = row.items.filter((i) => i.u !== u); continue; }
-      b.rows.splice(b.rows.indexOf(row), 1); const shut = !row.loose && !row.rot && p && !b.rows.some((r) => !r.loose && Math.abs(r.y - y) < p * 0.4) && b.rows.some((r) => r.y > y) ? p : 0; e.lines.push({ row, shut }); if (shut) shiftBelow(b, y + 1, -shut);
+      const C = cellsOf(b), c = C && C.length > 3 && C.find((x) => x.row === row); b.rows.splice(b.rows.indexOf(row), 1);
+      if (c) { b.free = b.free.filter((i) => !c.mem.includes(i)); e.lines.push({ row, cell: { n: C.indexOf(c), top: c.top, h: c.h, mem: c.mem } }); shiftBelow(b, c.top + c.h - 1, -c.h); continue; }
+      const shut = !row.loose && !row.rot && p && !b.rows.some((r) => !r.loose && Math.abs(r.y - y) < p * 0.4) && b.rows.some((r) => r.y > y) ? p : 0; e.lines.push({ row, shut }); if (shut) shiftBelow(b, y + 1, -shut);
     }
     b.cut.push(e);
   }
   function uncut(b, u, s) {
     const k = (b.cut || []).findIndex((x) => x.u === u); if (k < 0) { addPiece(b, s, u); return; } const e = b.cut.splice(k, 1)[0];
     e.free.forEach((i) => b.free.push(i));
-    e.lines.reverse().forEach((l) => { if (l.row) { if (l.shut) shiftBelow(b, l.row.y - l.shut * 0.5, l.shut); b.rows.push(l.row); return; } const r = b.rows.find((x) => x.id === l.into); if (r) r.items.splice(Math.min(l.at, r.items.length), 0, ...l.items); else addPiece(b, e.s, u); });
+    e.lines.reverse().forEach((l) => { if (l.cell) { const C = cellsOf(b), n = C ? Math.min(l.cell.n, C.length) : 0, y = !C ? l.cell.top : n < C.length ? C[n].top : C.end, h = C ? med(C.map((x) => x.h)) : l.cell.h, c = { row: l.row, loose: [], top: l.cell.top, h: l.cell.h, mem: l.cell.mem, band: [...l.cell.mem].filter((i) => i.k === 'b').sort((p, q) => q.w - p.w || q.h - p.h)[0] }; shiftBelow(b, y, h); fitCell(c, y, h); b.rows.push(l.row); b.free.push(...l.cell.mem); return; } if (l.row) { if (l.shut) shiftBelow(b, l.row.y - l.shut * 0.5, l.shut); b.rows.push(l.row); return; } const r = b.rows.find((x) => x.id === l.into); if (r) r.items.splice(Math.min(l.at, r.items.length), 0, ...l.items); else addPiece(b, e.s, u); });
   }
 
   // ---------- lines
   const pitchRows = (b) => [...b.rows].filter((r) => !r.loose && live(r).length).sort((p, q) => p.y - q.y);
   function pitch(b) {
-    const y = pitchRows(b).map((r) => r.y), d = y.slice(1).map((v, i) => v - y[i]).filter((v) => v > 4); return d.length ? med(d) : 0;
+    const C = cellsOf(b); if (C) return med(C.map((c) => c.h)); const y = pitchRows(b).map((r) => r.y), d = y.slice(1).map((v, i) => v - y[i]).filter((v) => v > 4); return d.length ? med(d) : 0;
   }
   function mapY(b, f, k, from = -Infinity) { // moves everything below `from`; tall pieces stretch by k so they still span the same lines
     const cap = med(b.rows.map(capOf).filter(Boolean)) || 100;
@@ -139,8 +142,43 @@
       if (!isText(i) && k !== 1 && ((i.k === 'b' && i.h > 4) || (i.k !== 'b' && i.h > cap * 1.25))) { i.cy = (top + bot) / 2; i.h = Math.max(4, i.h * k); } else i.cy = f(i.cy);
     });
   }
+  // ---------- ruled boards: each line sits in a full width cell (a rule or a colour band) and the cells always touch, whatever the spacing
+  const midOf = (r) => r.y - capOf(r) / 2, topOf = (i) => i.cy - i.h / 2, endOf = (i) => i.cy + i.h / 2;
+  function cellsOf(b) {
+    const R = pitchRows(b); if (R.length < 3 || R.some((r) => r.rot)) return null; const step = med(R.slice(1).map((r, n) => r.y - R[n].y)), wide = b.free.filter((i) => i.k === 'b' && !i.off && !i.rot && i.w >= b.W * 0.6 && i.h >= step * 0.5), out = [];
+    for (const row of R) { const y = midOf(row), c = wide.filter((i) => y >= topOf(i) - 1 && y <= endOf(i) + 1).sort((p, q) => q.h - p.h)[0]; if (!c || out.some((o) => o.band === c)) return null; out.push({ row, band: c, top: topOf(c), h: c.h }); }
+    out.forEach((c, n) => { const end = n < out.length - 1 ? out[n + 1].top : c.top + c.h; c.mem = b.free.filter((i) => i === c.band || (!wide.includes(i) && i.cy > c.top && i.cy < end)); c.loose = b.rows.filter((r) => r.loose && midOf(r) > c.top && midOf(r) < end); });
+    out.end = out[out.length - 1].top + out[out.length - 1].h; out.tail = b.free.filter((i) => i.cy >= out.end && !out.some((c) => c.mem.includes(i))); out.head = b.free.filter((i) => i.cy <= out[0].top);
+    return out;
+  }
+  function fitCell(c, top, h) { // everything in a cell keeps its place in it; small labels keep their distance from the nearer rule
+    const k = h / c.h, at = (y) => top + (y - c.top) * k;
+    [c.row, ...c.loose].forEach((r) => { r.y = at(midOf(r)) + capOf(r) / 2; });
+    c.mem.forEach((i) => { if (isText(i)) { i.cy = i.cy - c.top < c.h / 2 ? top + i.cy - c.top : top + h - (c.top + c.h - i.cy); return; } i.cy = at(i.cy); if (isPic(i) || i.h > 4) i.h = Math.max(2, i.h * k); });
+    c.band.cy = top + h / 2; c.band.h = h; c.top = top; c.h = h;
+  }
+  function stack(b, C, hOf, top = C[0].top) { // cells one under the other with no space between
+    const was = C.end; let y = top; C.forEach((c) => { const h = hOf(c); fitCell(c, y, h); y += h; }); const d = y - was; C.tail.forEach((i) => { i.cy += d; }); C.end = y; b.H = Math.max(120, Math.round(b.H + d));
+  }
+  const headEnd = (b, C) => Math.max(0, ...C.head.map((i) => (isText(i) ? i.cy : endOf(i))));
+  const minTop = (b) => { const C = cellsOf(b); return C ? Math.round(topSpace(b) - (C[0].top - headEnd(b, C))) : 0; };
+  function copyCell(b, c, top, pics) { // rules, fills and an empty picture box for a new line
+    const z = {}; c.mem.filter((i) => i.k === 'b' || (pics && isPic(i))).forEach((i) => { const n = { ...clone(i), id: uid('e'), cy: i.cy - c.top + top }; n.u = 'f' + n.id; delete n.gid; delete n.img; delete n.lock; b.free.push(n); }); return z;
+  }
+  function mend(b, src) { // boards saved while the cells could come apart: close them up again; a picture moved by hand stays where it was put, inside its cell
+    const C = cellsOf(b), S = src && cellsOf(src); if (!C || !S || b.W !== src.W) return false; const h = med(C.map((c) => c.h)), split = C.some((c, n) => (n && Math.abs(c.top - C[n - 1].top - C[n - 1].h) > 1.5) || Math.abs(c.h - h) > 1.5); if (!split) return false;
+    const of = new Map(src.free.map((i) => [i.id, i])), sr = new Map(S.map((c) => [c.row.id, c]));
+    C.head.forEach((i) => { const o = of.get(i.id); if (o && S.head.includes(o)) { i.cy = o.cy; if (!isText(i)) i.h = o.h; } });
+    stack(b, C, () => h, headEnd(b, C) + Math.max(0, S[0].top - headEnd(src, S)));
+    C.forEach((c) => {
+      const s = sr.get(c.row.id); if (!s) return; const k = c.h / s.h; c.row.y = c.top + (midOf(s.row) - s.top) * k + capOf(c.row) / 2;
+      c.mem.forEach((i) => { const o = of.get(i.id); if (!o || i === c.band || !s.mem.includes(o) || (o.w != null && Math.abs(i.w - o.w) > 1)) return; if (isPic(i) && Math.abs(i.cx - o.cx) > 1) { i.h = o.h * k; i.cy = clamp(i.cy, c.top + i.h / 2, c.top + c.h - i.h / 2); return; } if (isText(i)) { if (Math.abs(i.cx - o.cx) < 1) i.cy = o.cy - s.top < s.h / 2 ? c.top + o.cy - s.top : c.top + c.h - (s.top + s.h - o.cy); } else { i.cy = c.top + (o.cy - s.top) * k; i.h = o.h > 4 || isPic(o) ? o.h * k : o.h; } });
+    });
+    b.H = Math.round(C.end + (src.H - S.end)); C.tail.forEach((i) => { const o = of.get(i.id); if (o) i.cy = C.end + o.cy - S.end; }); return true;
+  }
   function setPitch(b, v) {
-    const p = pitch(b); if (!p) return; const k = v / p, r = pitchRows(b), y0 = r[0].y, y1 = r[r.length - 1].y;
+    const p = pitch(b); if (!p) return; const C = cellsOf(b); if (C) { stack(b, C, (c) => c.h * v / p); return; }
+    const k = v / p, r = pitchRows(b), y0 = r[0].y, y1 = r[r.length - 1].y;
     mapY(b, (y) => (y <= y0 ? y : y0 + (y - y0) * k), k); b.H = Math.max(120, Math.round(b.H + (y1 - y0) * (k - 1)));
   }
   function shiftBelow(b, y, d) { mapY(b, (v) => v + d, 1, y); b.H = Math.max(120, Math.round(b.H + d)); }
@@ -150,9 +188,9 @@
     while (before.length && before[before.length - 1].ch === ' ' && !before[before.length - 1].pic) before.pop();
     while (after.length && after[0].ch === ' ' && !after[0].pic) after.shift();
     if (!before.length || !after.length) return null;
-    shiftBelow(b, row.y + 1, p);
+    const C = cellsOf(b), c = C && C.find((x) => x.row === row); if (c) { shiftBelow(b, c.top + c.h - 1, c.h); copyCell(b, c, c.top + c.h, false); } else shiftBelow(b, row.y + 1, p);
     const rest = row.items.slice(s.a + s.items.length); row.items = row.items.slice(0, s.a + s.items.length); // what follows the word goes with its end
-    const nr = { id: uid('r'), rot: row.rot || 0, al: row.al, x: row.x, y: row.y + p, items: [...clone(s.items), ...rest] };
+    const nr = { id: uid('r'), rot: row.rot || 0, al: row.al, x: row.x, y: row.y + (c ? c.h : p), items: [...clone(s.items), ...rest] };
     nr.items.forEach((x, k) => { if (k < s.items.length) x.id = uid('e'); });
     build(row, u, before);
     const map = new Map(s.items.map((x, k) => [x.id, nr.items[k]]));
@@ -160,12 +198,14 @@
     b.rows.splice(b.rows.indexOf(row) + 1, 0, nr); return nr;
   }
   function joinLine(b, row) { // pull a line up on to the end of the one above
-    const r = pitchRows(b), n = r.indexOf(row); if (n < 1) return null; const up = r[n - 1], d = row.y - up.y;
+    const r = pitchRows(b), n = r.indexOf(row); if (n < 1) return null; const C = cellsOf(b), c = C && C.find((x) => x.row === row), up = r[n - 1], d = row.y - up.y;
     const lt = [...up.items].reverse().find(isText), ft = row.items.find(isText);
     row.items[0].gap = lt ? E.size({ ...lt, s: 'n n' }).w - E.size({ ...lt, s: 'nn' }).w : 20;
     const same = lt && ft && lt === up.items[up.items.length - 1] && ft === row.items[0] && lt.u === ft.u && styleKey(lt) === styleKey(ft);
     if (same) { lt.s += ' ' + ft.s; row.items.shift(); }
-    up.items.push(...row.items); b.rows.splice(b.rows.indexOf(row), 1); shiftBelow(b, up.y + 1, -d); return up;
+    up.items.push(...row.items); b.rows.splice(b.rows.indexOf(row), 1);
+    if (c) { b.free = b.free.filter((i) => !c.mem.includes(i)); c.mem.filter(isPic).forEach((i) => { (b.bin = b.bin || []).push({ free: 1, pic: i }); }); shiftBelow(b, c.top + c.h - 1, -c.h); return up; }
+    shiftBelow(b, up.y + 1, -d); return up;
   }
 
   // ---------- loose and back in line
@@ -276,7 +316,7 @@
       });
     });
     list.forEach((i) => { i[prop] = clamp(i[prop] * k, prop === 'fs' ? 4 : 0.05, prop === 'fs' ? 2000 : 20); if (keep && fy !== 1) i.oy = (i.oy || 0) * fy; });
-    if (keep && fy !== 1 && r.length) { const p = pitch(b), d = capOf(r[0]) - c0; if (p) setPitch(b, p * fy); mapY(b, (y) => y + d, 1); b.H = Math.round(b.H + d); }
+    if (keep && fy !== 1 && r.length) { const p = pitch(b), d = capOf(r[0]) - c0; if (p) setPitch(b, p * fy); if (!cellsOf(b)) { mapY(b, (y) => y + d, 1); b.H = Math.round(b.H + d); } }
   }
   const upTitle = (s) => s.toLowerCase().replace(/(^|[\s\-&])(\p{L})/gu, (m, a, c) => a + c.toUpperCase());
   function setCase(b, list, how) {
@@ -307,15 +347,20 @@
   }
   function toColumns(b) { const g = cols(b.W); pitchRows(b).forEach((r) => { const e = rowBox(b, r).l; if (r.al === 'c' || r.rot) return; if (r.al === 'r') { const t = g.at.map((x) => x + g.w); r.x = t.sort((p, q) => Math.abs(p - r.x) - Math.abs(q - r.x))[0]; } else r.x += [...g.at].sort((p, q) => Math.abs(p - e) - Math.abs(q - e))[0] - e; }); }
   function evenLines(b) {
+    const C = cellsOf(b); if (C) { const h = med(C.map((c) => c.h)); stack(b, C, () => h); return; }
     const r = pitchRows(b), ys = [...new Set(r.map((x) => Math.round(x.y / 3) * 3))]; if (ys.length < 3) return;
     const a = r[0].y, z = r[r.length - 1].y, step = (z - a) / (ys.length - 1); r.forEach((x) => { x.y = a + ys.indexOf(Math.round(x.y / 3) * 3) * step; });
   }
   function setMargin(b, m) { const was = margin(b); const k = (b.W - 2 * m) / Math.max(1, b.W - 2 * was); b.rows.forEach((r) => { r.x = r.al === 'c' ? b.W / 2 + (r.x - b.W / 2) * k : m + (r.x - was) * k; }); }
   const margin = (b) => { const r = pitchRows(b); return r.length ? clamp(Math.min(...r.map((x) => rowBox(b, x).l)), 0, b.W * 0.45) : 40; };
   const topSpace = (b) => { const r = pitchRows(b); return r.length ? r[0].y - capOf(r[0]) : 0; };
-  function setTop(b, v) { const d = v - topSpace(b); b.rows.forEach((r) => { r.y += d; }); b.free.forEach((i) => { i.cy += d; }); b.H = Math.max(120, Math.round(b.H + d)); }
+  function setTop(b, v) {
+    const C = cellsOf(b); if (C) { stack(b, C, (c) => c.h, Math.max(headEnd(b, C), C[0].top + v - topSpace(b))); return; } // a header strip stays at the top of the frame
+    const d = v - topSpace(b); b.rows.forEach((r) => { r.y += d; }); b.free.forEach((i) => { i.cy += d; }); b.H = Math.max(120, Math.round(b.H + d)); }
   const bottom = (b) => Math.max(0, ...E.layout(b).filter((n) => !n.it.dec).map((n) => flat(n).b));
-  function fitHeight(b) { b.H = Math.round(bottom(b) + Math.max(cols(b.W).m, topSpace(b))); }
+  function fitHeight(b) {
+    const C = cellsOf(b); if (C) { b.H = Math.round(Math.max(C.end, ...C.tail.map((i) => (isText(i) ? i.cy + i.fs + 8 : endOf(i))))); return; }
+    b.H = Math.round(bottom(b) + Math.max(cols(b.W).m, topSpace(b))); }
   function scaleAll(b, k, W) {
     b.rows.forEach((r) => { r.x *= k; r.y *= k; if (r.x0 != null) r.x0 *= k; if (r.home) { r.home.x *= k; r.home.y *= k; } });
     all(b).forEach((i) => {
@@ -502,5 +547,5 @@
     b.rows = rows; b.free = free; b.W = W; b.H = Math.round(Math.max(y, bottom(b)) + Math.max(g.m, 24)); delete b.made; return b;
   }
 
-  root.RM = { pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
+  root.RM = { cellsOf, mend, minTop, pieces, setPiece, addPiece, cutPiece, uncut, uid, clone, clamp, med, mean, all, find, isPic, isText, live, capOf, cols, tags, ownerOf, pictures, cells, build, word, setWord, letterToPic, picToLetter, pitchRows, pitch, setPitch, shiftBelow, splitLine, joinLine, placed, wholeRow, loosen, canPutBack, putBack, intoLine, transform, rotate, move, nudge, box, flat, textBy, scaleText, setCase, placeLines, toColumns, evenLines, setMargin, margin, topSpace, setTop, fitHeight, scaleAll, gap, setGap, setCount, setEvery, addPic, dropPic, picHeight, colours, recolour, harmony, TAKES, derive, rowW, rowBox, seg };
 })(window);
