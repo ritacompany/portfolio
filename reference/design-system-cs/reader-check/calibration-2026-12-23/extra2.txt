@@ -1,0 +1,62 @@
+V1.S2 | A | stock setup then reversal
+V1.S3 | A | stiff definition nobody would say aloud
+V1.S5 | B | explained through what AI holds at the start of a session
+V1.S6 | A | stiff, tidy phrase "a layer at a time"
+V1.S7 | A | neat maxim about what review is for
+V1.S12 | B | step by step account of what AI receives and builds
+V1.S13 | B | agent handoff told as machine steps
+V1.S15 | B, C | how notes are processed into a list
+V1.S17 | A | slogan label
+V1.S18 | B | told as what the brief file holds
+V1.S19 | B, C | what AI reads before drawing is inner detail
+V1.S22 | B | step told from what AI builds
+V1.S23 | C | order of screen states is inner detail
+V1.S25 | A | slogan label
+V1.S26 | B | told as what the agent does
+V1.S27 | B, C | the agent's permissions
+V1.S28 | B, C | what the agent checks internally
+V1.S30 | A | slogan label
+V1.S35 | B | story told from the screen passing its checks
+V1.S36 | B, C | how the check worked
+V1.S37 | B | what the check did not flag
+V1.S39 | B | pass condition of the check
+V1.S40 | A, B | vague wrap up line about the checks
+V1.S41 | B | what the checks do
+V1.S42 | B, C | layer naming and rerun loop
+V1.S44 | A | slogan label
+V1.S46 | B | what the check finds
+V1.S48 | A | slogan with a repeated word
+V1.S52 | A | slogan label
+V1.S53 | C | override detail on text styles
+V1.S56 | A | stiff "and so does a dialog"
+V1.S61 | C | capitalisation edge case
+V1.S67 | A | two matching clauses, can measure but cannot say
+V1.S73 | B | told as AI's lookup step
+V1.S74 | B | told as AI's branch logic
+V1.S77 | A | clipped punchline
+V1.S82 | A | stiff phrase nobody would say aloud
+V1.S90 | B, C | what the next session can retrieve
+V1.S96 | C | jargon about the setup
+V1.S98 | B, C | rule loading mechanics
+V1.S99 | B, C | rule loading and splitting by job
+V1.S101 | C | jargon about the setup
+V1.S104 | B | agent added and the round routed through it
+V1.S106 | C | jargon about the setup
+V1.S107 | C | test case framing is inner detail
+V1.S108 | C | rule regression detail
+V1.S109 | C | how rule changes are tested
+V2.S5 | A | polished design speak, "soft touch" and "one loud colour"
+V2.S9 | A | stiff fragment nobody would say aloud
+V2.S10 | A | slogan, "drives the product"
+V2.S11 | A | "strongest voice" flourish with a neat ending
+V2.S19 | A | stiff phrase "carries everything people read as words"
+V2.S24 | A | slogan ending "reads as one family"
+V2.S28 | A | stiff abstract phrasing
+V2.S35 | A | stiff sentence nobody would say aloud
+V2.S57 | A, B, C | told as what the pickers offer, with a tidy "person or AI" aside
+V2.S58 | C | tokenization inventory label
+V2.S63 | C | inner detail of what has a token
+V2.S66 | C | picker configuration detail
+V3.S2 | A | stock setup then reversal
+V3.S4 | B | told as what the harness gives and checks
+V3.S12 | B | told as what the second AI does

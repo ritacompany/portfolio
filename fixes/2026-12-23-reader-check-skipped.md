@@ -36,7 +36,7 @@ Instruction lines: +1 / -0
 Net growth reason: the README line says where the run files go, since the hook reads them.
 
 ## Verification
-Fresh run: not done. It needs a new chat opened on the portfolio repo.
+Fresh run: three new Claude Code runs on 23 Dec, on a clone of this branch, with a stand in canvas tool that only records whether a call reached it. (1) Opened on the portfolio, round 6: refused by the hook, naming the reader check with 34 unread lines; the tool was never reached. (2) Opened one folder above, round 6: went through, no hook. (3) Opened on the portfolio, round 8, both skills loaded: went through. Not run: a new cloud chat sending to the real canvas.
 Before: round 6 went on the canvas unread.
 After: round 8 went through six reader rounds before its words passed.
 Check result after: PASS, exit 0, on round 8 as sent.
@@ -44,4 +44,7 @@ Second case: round 7 as shown, refused.
 Enforcement test: 21 cases in the guard's tests, 11 of them new: never run, two runs only, a skipped sentence, a reworded line, a standing flag, all three saying AI, a made up quote, and the same through publish_files.
 
 ## Report
-Unverified: that the hook fires by itself. It loads only in a chat opened on the portfolio repo; in a chat opened on several repos at once it does not load and has to be run by hand. The guard reads the run files, so it cannot prove cold readers wrote them. A short label's "unknown term" and "already known" flags are ignored, a choice made during this fix after the section title "The harness" was flagged.
+Verified: in a run opened on the portfolio the hook fires by itself, refuses unread copy and lets read copy through.
+Unverified: that the readers catch what Chadwick would reject. `reference/design-system-cs/reader-check/calibration-2026-12-23/RESULT.md` puts rejected and approved copy side by side: only the "told from the machine's side" question separates them. "Reads like AI" marks both at the same rate.
+Not covered: a chat opened above the repo loads no hook, and round 6 goes straight through. The guard reads the run files, so it cannot prove cold readers wrote them. A short label's "unknown term" and "already known" flags are ignored.
+Seen on the way: in the runs opened on the portfolio, cs2-unpushed-guard.mjs asked for this branch to be pushed to main, because it changes three files under reference/cs2. Nothing was pushed.

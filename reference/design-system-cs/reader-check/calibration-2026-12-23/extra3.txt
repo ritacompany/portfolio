@@ -1,0 +1,42 @@
+V1.S2 | A | stock setup of a benefit then "but you can't just", reads as a generic AI opener
+V1.S3 | A | appended "meaning the rules, memory and checks it works inside" is a stiff definition
+V1.S6 | C | the count of parts and how they were layered is not needed for the idea
+V1.S7 | A | maxim built as a neat two part principle
+V1.S17 | A | heading phrased as a slogan
+V1.S25 | A | stock slogan "a second pair of eyes"
+V1.S27 | B | states the agent's permissions
+V1.S30 | A | slogan style heading
+V1.S35 | A | packed reversal: right colours, spacing and type, so it passed with buttons we'd never made
+V1.S36 | B | describes what the checks compared
+V1.S37 | B | describes what the checks did and did not flag
+V1.S40 | A | stiff phrase "have grown that way ever since"
+V1.S41 | B | told as what the checks read
+V1.S42 | B | step by step of checks and AI
+V1.S42 | C | naming the exact layer and rerunning is inner detail
+V1.S44 | A | slogan style heading
+V1.S46 | B | told as what the check finds
+V1.S48 | A | slogan heading "groups that read as groups"
+V1.S52 | A | clipped slogan heading
+V1.S53 | C | no size or weight override is inner detail
+V1.S61 | C | capitalisation exception is inner detail
+V1.S65 | C | line width rule is a detail the idea does not need
+V1.S66 | A | stiff contrast heading
+V1.S67 | A | balanced reversal "can measure a gap, but it can't say"
+V1.S78 | A | clipped label nobody would say aloud
+V1.S83 | A | stiff label mirroring "comes to me"
+V1.S90 | B | told as what the next session can find
+V1.S96 | C | technical category name a stranger does not need
+V1.S99 | B | told as what AI did as the rule list loaded
+V1.S101 | C | technical category name
+V1.S106 | C | technical category name
+V1.S109 | C | running a rule change against test cases is inner setup detail
+V2.S11 | A | tidy "so it never turns into decoration" and "strongest voice" phrasing
+V2.S19 | A | stiff phrase "carries everything people read as words"
+V2.S24 | A | slogan ending "reads as one family"
+V2.S28 | A | stiff abstract phrase "a structure that sits apart from the words"
+V2.S57 | B | told as what the pickers offer
+V2.S63 | C | tokenized calendar content is inner detail
+V2.S66 | C | raw palette and pickers are inner detail
+V3.S2 | A | stock setup of a benefit then "but you can't just", reads as a generic AI opener
+V3.S4 | A | tidy two part definition "gives AI our rules and checks what it makes"
+V3.S5 | C | the count of parts is not needed when they are not shown

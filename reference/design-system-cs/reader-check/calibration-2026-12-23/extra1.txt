@@ -1,0 +1,52 @@
+V1.S2 | A | stock opener with a "but you can't just" turn
+V1.S3 | C | rules, memory and checks as inner parts of the harness
+V1.S5 | B | told from what AI holds at the start of a session
+V1.S7 | A | slogan-like reversal about reviewing the design
+V1.S12 | B | machine step by step
+V1.S13 | B | agent step by step
+V1.S15 | B | notes turned into a list, passive process of the machine
+V1.S17 | A | stiff label nobody would say
+V1.S18 | B | contents of what the file holds
+V1.S19 | B | what AI reads before drawing
+V1.S22 | B | what AI builds step by step
+V1.S25 | A | stock phrase used as a slogan label
+V1.S26 | B | told from the agent's side
+V1.S27 | C | agent permissions are an inner detail
+V1.S28 | C | agent checking earlier notes is an inner detail
+V1.S30 | A | slogan-like label
+V1.S36 | C | how the check compared values
+V1.S37 | B | told from what the check flagged
+V1.S40 | A | stiff phrase, "grown that way ever since"
+V1.S41 | B | what the checks read
+V1.S42 | B | check and AI loop step by step
+V1.S42 | C | naming the exact layer is inner detail
+V1.S44 | A | stiff label
+V1.S46 | B | told from what the check finds
+V1.S48 | A | neat slogan with repeated "groups"
+V1.S49 | C | spacing tokens
+V1.S50 | A | two matching clauses, between and inside
+V1.S63 | A | slogan-like label
+V1.S67 | A | matched can and cannot reversal
+V1.S73 | B | where AI looks, step by step
+V1.S74 | B | AI's next step
+V1.S90 | B | told from what the next session can find
+V1.S93 | C | the ten parts review procedure
+V1.S96 | C | context engineering term
+V1.S97 | A | slogan-like label
+V1.S98 | B | told as what loaded
+V1.S98 | C | rule loading is inner setup
+V1.S99 | B | told from how AI applied rules
+V1.S99 | C | splitting rules by job is inner setup
+V1.S101 | C | orchestration patterns term
+V1.S102 | A | slogan-like label
+V1.S106 | C | evals term
+V1.S109 | C | running test cases against rule changes
+V2.S11 | A | "strongest voice" and "never turns into decoration" flourish
+V2.S19 | A | stiff phrase, "carries everything people read as words"
+V2.S24 | A | neat "reads as one family" phrasing
+V2.S28 | A | stiff phrase about structure sitting apart from the words
+V2.S57 | C | what the pickers offer
+V2.S63 | C | shared content tokens are an inner detail
+V2.S66 | C | raw palette and pickers
+V3.S2 | A | stock opener with a "but you can't just" turn
+V3.S12 | B | told from what the second AI catches

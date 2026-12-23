@@ -1,0 +1,215 @@
+V1.S1 The harness
+V1.S2 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S3 We built a harness around it, meaning the rules, memory and checks it works inside.
+V1.S4 The point was for new features to look just as much like Mondai as everything we'd made up to then.
+V1.S5 I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+V1.S6 The harness has ten parts, built up a layer at a time from what we were already doing.
+V1.S7 A screen should be consistent before anyone reviews it, so the review can be about the design.
+V1.S8 02.
+V1.S9 The cycle
+V1.S10 My reviews kept going to problems that should have been caught before the screens ever reached me.
+V1.S11 Now every round runs through the same four steps.
+V1.S12 AI gets a brief and builds the screens in the design file.
+V1.S13 A separate agent critiques them, and then they come to me.
+V1.S14 I review in the design file too, editing as I go and talking through what I see.
+V1.S15 My notes get turned into a list, and the next round starts from it.
+V1.S16 Brief
+V1.S17 Something of ours to match
+V1.S18 The brief holds the job, the words for the screen and the closest screen we've already shipped.
+V1.S19 AI reads all of it before it draws.
+V1.S20 Build
+V1.S21 Base screens first
+V1.S22 AI builds the main version of each screen from our own components.
+V1.S23 Empty, waiting and error versions come after I've approved it.
+V1.S24 Critique
+V1.S25 A second pair of eyes
+V1.S26 An agent that didn't build the screens goes through them.
+V1.S27 It can't change anything.
+V1.S28 It also checks that my earlier notes still hold.
+V1.S29 My review
+V1.S30 Time for the design
+V1.S31 I look at whether the screen is clear and feels like Mondai.
+V1.S32 When I fix something, the fix goes to every other screen it applies to.
+V1.S33 07.
+V1.S34 The checkpoint
+V1.S35 An AI screen had the right colours, spacing and type, so it passed its checks with buttons we'd never made.
+V1.S36 Those checks only compared values.
+V1.S37 Every colour and size on the screen was one of ours, so nothing was flagged.
+V1.S38 I caught the buttons by eye.
+V1.S39 After that, a button had to come from our library to pass.
+V1.S40 The checks have grown that way ever since.
+V1.S41 They read each screen in the design file before I see it.
+V1.S42 When something's wrong they name the exact layer, AI fixes it and the check runs again.
+V1.S43 Components
+V1.S44 The size we designed
+V1.S45 Buttons and inputs keep the size they have in our system.
+V1.S46 If AI stretches one to fit a space, the check finds it.
+V1.S47 Spacing
+V1.S48 Groups that read as groups
+V1.S49 Gaps come from our spacing tokens.
+V1.S50 The space between two groups has to be bigger than the space inside them.
+V1.S51 Type
+V1.S52 Our text styles, unchanged
+V1.S53 All the text on a screen uses one of our styles, with no size or weight changed on top of it.
+V1.S54 Actions
+V1.S55 One main button
+V1.S56 A page gets one main button, and so does a dialog.
+V1.S57 With two, people have to work out which one matters.
+V1.S58 Copy
+V1.S59 Sentence case
+V1.S60 Titles, buttons and links are all written in sentence case.
+V1.S61 Names keep their capitals.
+V1.S62 My corrections
+V1.S63 Notes that became checks
+V1.S64 Some of my review notes are checks now.
+V1.S65 One of them stops a line of text from running too wide to read comfortably.
+V1.S66 What it can't tell me
+V1.S67 A check can measure a gap, but it can't say whether a layout is clear or whether the right thing stands out.
+V1.S68 I still have to look at the screen for that.
+V1.S69 09.
+V1.S70 The final say
+V1.S71 AI kept bringing me questions it could have answered by looking at the work we'd already done.
+V1.S72 The few decisions that needed me were getting buried.
+V1.S73 So AI looks for the answer first, in our past decisions and in the design file.
+V1.S74 If it finds one, it carries on.
+V1.S75 A lot of what's left is taste.
+V1.S76 I see the options drawn side by side, along with the one AI would pick and why.
+V1.S77 Then I choose.
+V1.S78 Comes to me
+V1.S79 How a screen should look and feel
+V1.S80 A change to how the product works
+V1.S81 Anything that's hard to undo
+V1.S82 One of our patterns going against good UX practice
+V1.S83 AI settles it
+V1.S84 Anything we've already decided
+V1.S85 Facts it can look up in the design file
+V1.S86 Choices inside a direction I've set
+V1.S87 Whether a fix worked
+V1.S88 After I decide
+V1.S89 My answer is written down with the reason behind it.
+V1.S90 The next session can find it, so I shouldn't have to answer it twice.
+V1.S91 How it changes
+V1.S92 The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+V1.S93 When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice.
+V1.S94 Those are the parts we adjust before the next one starts.
+V1.S95 03.
+V1.S96 Context engineering
+V1.S97 Fewer rules at a time
+V1.S98 At first every rule loaded for every job.
+V1.S99 As the list grew, AI began applying some of them to work they weren't written for, so we split them up by job.
+V1.S100 06.
+V1.S101 Orchestration patterns
+V1.S102 A critique before mine
+V1.S103 My review was the only close look a new screen got.
+V1.S104 We added an agent whose only job is to critique, and each round goes through it before it reaches me.
+V1.S105 08.
+V1.S106 Evals for agents
+V1.S107 Corrections as test cases
+V1.S108 Changing one rule could bring back something I'd already corrected.
+V1.S109 We turned my past corrections into test cases, and a rule change is run against them before it goes in.
+V2.S1 Where it started
+V2.S2 When I joined Mondai as their founding designer, it was still an idea and the beginning of a brand.
+V2.S3 Our brand designer had made a few brand elements that formed the foundation of Mondai's identity.
+V2.S4 They were my first guide to building that identity into a product.
+V2.S5 I gave the look a soft touch of brutalism, with outlined shapes and one loud colour, and kept it inside an interface that feels familiar to the people using it.
+V2.S6 From the brand
+V2.S7 01.
+V2.S8 Green
+V2.S9 Then: A green button, already in use on social marketing.
+V2.S10 Green became the colour that drives the product.
+V2.S11 I gave it the strongest voice on a screen and kept it for the moments that matter, so it never turns into decoration.
+V2.S12 02.
+V2.S13 Colour
+V2.S14 Then: Four base colours: green, magenta, teal and orange.
+V2.S15 I built out every shade from each one.
+V2.S16 03.
+V2.S17 Type
+V2.S18 Then: Heebo and IBM Plex Sans.
+V2.S19 Heebo carries everything people read as words.
+V2.S20 What I added
+V2.S21 04.
+V2.S22 Neutrals
+V2.S23 Every black, grey and white carries a very soft tint of green.
+V2.S24 It ties the dark interface to the green, so a screen reads as one family.
+V2.S25 05.
+V2.S26 Mono
+V2.S27 IBM Plex Mono sets the labels and figures.
+V2.S28 Mono headers on each page, region and card give the interface a structure that sits apart from the words.
+V2.S29 06.
+V2.S30 Blue
+V2.S31 Teal and green can read alike, more so in thin lines like a border and for people with colour blindness.
+V2.S32 I added a blue from the wider palette so the system has a colour that stays distinct.
+V2.S33 What I had built
+V2.S34 Before the tokens work began, our first features were already being built from the library I'd designed for Mondai.
+V2.S35 The components cover many kinds of parts
+V2.S36 Buttons and chips
+V2.S37 Selection controls
+V2.S38 Input fields
+V2.S39 Cards and containers
+V2.S40 Lists
+V2.S41 Notifications
+V2.S42 Navigation
+V2.S43 Progress indicators
+V2.S44 Calendars
+V2.S45 Icons
+V2.S46 Grid system
+V2.S47 94
+V2.S48 Components
+V2.S49 18
+V2.S50 Text styles
+V2.S51 89
+V2.S52 Colours in the palette
+V2.S53 Setting it up
+V2.S54 The first thing I had to do was polish the token system, and I used Claude to do it across the whole library.
+V2.S55 I based the structure on what the most established design systems have in common, then fitted Mondai's existing colours, spacing and type into it.
+V2.S56 Claude moved every component in the library onto the new tokens while I set the structure and reviewed the result.
+V2.S57 The pickers now offer only tokens named for their job, so anyone building a screen, person or AI, chooses from the same set.
+V2.S58 What's tokenized
+V2.S59 Colour roles
+V2.S60 Spacing, padding, radius and borders
+V2.S61 Layout for each screen size
+V2.S62 Type sizes
+V2.S63 Shared content like calendar times
+V2.S64 What changed in the library
+V2.S65 Every component updated to the new tokens
+V2.S66 The raw palette out of the pickers
+V2.S67 Names that say what each token is for
+V3.S1 The harness
+V3.S2 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V3.S3 We want new features to look like they belong with everything I'd already designed, and AI doesn't know what that is unless we tell it.
+V3.S4 So we set up a harness, which gives AI our rules and checks what it makes.
+V3.S5 There are ten parts to it.
+V3.S6 The cycle
+V3.S7 When AI designs a screen, the work goes through a few rounds before it's finished, like it would on any team.
+V3.S8 AI would hand me its first version as if it were finished, and there was usually more to do.
+V3.S9 Now every screen gets a critique before it comes to me.
+V3.S10 I give my feedback, AI works on the next version, and we keep going until I'm happy with it.
+V3.S11 The critique
+V3.S12 A second AI catches the obvious problems first, which gives me more time with the design.
+V3.S13 My review
+V3.S14 I check that the screen makes sense to use and feels like Mondai.
+V3.S15 If I change something there, it changes on every other screen that has it too, unless I say otherwise.
+V3.S16 The checkpoint
+V3.S17 AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
+V3.S18 A made up button is easy to miss when the colours and type around it are right.
+V3.S19 So we check for it, and by the time a screen gets to me its parts should all be from our design system.
+V3.S20 What we check
+V3.S21 The basics that make a screen look like Mondai: the buttons, the spacing and the text styles.
+V3.S22 Adding new checks
+V3.S23 If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it.
+V3.S24 The final say
+V3.S25 There are decisions I always want to make myself, so AI has to know which ones to bring to me.
+V3.S26 If it's a question of taste, I get a few options and I choose from those.
+V3.S27 A lot of other questions don't need me, because we've already settled them in past work.
+V3.S28 Decisions I make
+V3.S29 How a screen looks and feels
+V3.S30 How the product works
+V3.S31 Anything that's hard to undo
+V3.S32 Decisions AI makes
+V3.S33 Small choices once I've set a direction
+V3.S34 Fixes for small mistakes
+V3.S35 Facts it can look up
+V3.S36 How it changes
+V3.S37 The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+V3.S38 When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice.
+V3.S39 Those are the parts we adjust before the next one starts.
