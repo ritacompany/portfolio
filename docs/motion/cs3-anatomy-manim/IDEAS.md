@@ -23,7 +23,7 @@ What would change the order: if the blue's exact colours can't be confirmed, or 
 - Page black with no card or frame. The harness picture sits on `#000000`. The site's page token is `#040405`, so match whichever ground the clip will sit on.
 - Satoshi for all text, with small labels in capitals. No mono for now. Anatomy's default card, mono labels and "Fig 1" come off.
 - Solid shapes and lines in greys, with `#f2f1f8` for the part to watch. Mondai's bright green `#39f145` is kept for Chadwick, as in the harness ring. The blue idea is the exception, since green is its subject.
-- One thing moves at a time, the last frame holds, and reduced motion shows that last frame.
+- One thing moves at a time and the last frame holds. Reduced motion shows only that last frame.
 - Each piece needs to be drawn as a function of time so a render can film it. Anatomy's examples run springs live, so replace those with fixed curves for the clip.
 
 Sources: `docs/motion/harness/style_guide.md`, `reference/design-system-cs/handoff-pickup/DECISIONS.md` (D35), `reference/design-system-cs/versions/the-harness-r2-build.py`, `site/css/tokens.css` and `tools/concept-animator/STYLE.md` on `claude/cs3-concept-animator`.
