@@ -10,7 +10,7 @@
     { k: 'flip', name: 'Flip board', short: 'Flip', say: 'Letters fold over until each tag is spelled out' }, { k: 'lens', name: 'Light lens', short: 'Lens', say: 'A circle follows you and shows the light version' }, { k: 'open', name: 'Open a row', short: 'Open', say: 'Click a row and its picture grows under the tag' }];
   const THINGS = [
     { k: 'swap', name: 'Trade places', short: 'Swap', say: 'Every couple of seconds two pictures swap seats' }, { k: 'lean', name: 'Lean to you', short: 'Lean', say: 'Every picture leans toward the cursor' }, { k: 'pull', name: 'Pull one out', short: 'Pull', say: 'Drag a picture off the board and it springs back' }];
-  const IDIOT = [{ k: 'strike', name: 'Cross out', short: 'Cross out', say: 'A red line goes through Occasional idiot, then jk is written beside it' }];
+  const IDIOT = [{ k: 'strike', name: 'Hidden idiot', short: 'Hidden', say: 'Occasional idiot flickers in now and then, crossed out with jk, and Cat dad counts as 03' }];
   const FOR = { Now51: IDIOT, Bands: IDIOT, Now52b: NAMES, NamesDark: NAMES, Now58: THINGS, Things: THINGS };
 
   // jk in Covered By Your Grace (Kimberly Geswein, SIL Open Font License), as outlines, each shown by the pen stroke that would write it
@@ -18,14 +18,23 @@
   const PEN = [[J, 'M98 -520L118 -260L138 0C142 120 110 200 40 200C-30 200 -70 160 -130 125', 130, 0.26], [K, 'M276 -715L281 90', 104, 0.18], [K, 'M540 -575L335 -330', 130, 0.13], [K, 'M330 -280L400 -225L615 -208', 130, 0.15], [DOT, 'M0 -735L110 -705', 100, 0.07]];
 
   const PLAY = {
-    strike(c) { // finds the words wherever he has moved them, and only draws on top of the board
+    strike(c) { // Occasional idiot is not on the list: its row lies empty, the numbers skip it, and it flickers in now and then. The saved board is never touched
       const has = (n) => /occasional|idiot/i.test(n.it.s), hit = c.words.find(has); if (!hit) return; const w = c.words.filter((n) => n.row === hit.row && has(n)), fs = hit.it.fs, x0 = Math.min(...w.map((n) => n.cx - n.w / 2)), x1 = Math.max(...w.map((n) => n.cx + n.w / 2)), y = hit.cy, L = x1 - x0, id = 'jk' + Math.random().toString(36).slice(2, 7);
       const s = fs * 0.12 / 125, at = Math.min(x1 - fs * 0.11, c.b.W * 0.98 - 590 * s), a = x0 - fs * 0.1, z = x1 - fs * 0.24, P = (p, d) => `${(a + (z - a) * p).toFixed(1)} ${(y + fs * d).toFixed(1)}`;
       const lay = mk('position:absolute;inset:0;pointer-events:none;z-index:6'); lay.dataset.play = 'strike'; lay.setAttribute('role', 'img'); lay.setAttribute('aria-label', 'Crossed out, with jk written beside it');
       lay.innerHTML = `<svg style="position:absolute;inset:0;width:100%;height:100%;overflow:visible" fill="none" stroke="${RED}" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs>${[J, K, DOT].map((d, i) => `<clipPath id="${id}${i}"><path d="${d}"/></clipPath>`).join('')}</defs><path class="ln" pathLength="1" stroke-width="${(fs * 0.078).toFixed(1)}" d="M${P(0, 0.05)}C${P(0.2, -0.03)} ${P(0.34, 0.07)} ${P(0.5, 0.01)}S${P(0.82, -0.05)} ${P(1, -0.02)}"/><g transform="translate(${at.toFixed(1)} ${(y + fs * 0.33).toFixed(1)}) rotate(-6) scale(${s.toFixed(5)})">${PEN.map(([o, d, sw]) => `<g clip-path="url(#${id}${[J, K, DOT].indexOf(o)})"><path class="pen" pathLength="1" stroke-width="${sw}" d="${d}"/></g>`).join('')}</g></svg>`;
-      const paths = [...lay.querySelectorAll('.ln,.pen')], len = [0.5, ...PEN.map((p) => p[3])]; let t = c.reduce ? 99 : -0.6, run = c.reduce, done = false;
-      const paint = () => { let from = 0; paths.forEach((p, i) => { const k = clamp((t - from) / len[i], 0, 1), e = i ? ease(k) : out(k); from += len[i] + (i === 0 ? 0.4 : i === 4 ? 0.1 : 0.04); p.style.visibility = k > 0 ? 'visible' : 'hidden'; p.style.strokeDasharray = k < 1 ? `${e} 2` : 'none'; if (i === paths.length - 1 && k === 1) { done = true; lay.dataset.done = '1'; } }); };
-      paint(); c.root.append(lay); c.loop((dt) => { if (done) return; if (!run && c.sees(y, fs * 0.4)) run = true; if (run) { t += dt; paint(); } });
+      // everything written or pictured in that row goes with the words; its lines stay, so nothing on the board moves
+      const cell = (M.cellsOf(c.b) || []).find((q) => q.row && q.row.items.some((o) => o.id === hit.it.id)), gone = [...new Set([...w.map((n) => n.it), ...(cell ? cell.mem.filter((o) => M.isText(o) || o.k === 'p') : [])])].map((o) => c.el(o.id)).filter(Boolean);
+      const nums = c.nodes.filter((n) => n.it.k === 't' && /^\d\d$/.test(n.it.s.trim())), low = new Map(); nums.forEach((n) => { const v = +n.it.s, o = low.get(v); if (!o || o.cy < n.cy) low.set(v, n); }); const own = cell && nums.find((n) => cell.mem.some((o) => o.id === n.it.id)), top = Math.max(0, ...low.keys());
+      const put = (n, t) => { const e = c.el(n.it.id), x = e && document.createTreeWalker(e, NodeFilter.SHOW_TEXT).nextNode(); if (x) x.data = t; };
+      if (own) { const v0 = +own.it.s; gone.push(c.el(own.it.id)); put(own, ''); nums.forEach((n) => { const v = +n.it.s, lab = low.get(v) === n; if (lab && v > v0) put(n, String(v - 1).padStart(2, '0')); if (!lab && v === top) put(n, ''); }); }
+      const paths = [...lay.querySelectorAll('.ln,.pen')], len = [0.5, ...PEN.map((p) => p[3])], show = (on) => { [...gone, lay].forEach((e) => { e.style.visibility = on ? '' : 'hidden'; }); lay.style.display = on ? '' : 'none'; lay.dataset.on = on ? '1' : ''; };
+      const draw = (t) => { let from = 0; paths.forEach((p, i) => { const k = clamp((t - from) / len[i], 0, 1), e = i ? ease(k) : out(k); from += len[i] + (i === 0 ? 0.4 : i === 4 ? 0.1 : 0.04); p.style.visibility = k > 0 ? 'inherit' : 'hidden'; p.style.strokeDasharray = k < 1 ? `${e} 2` : 'none'; if (i === paths.length - 1) lay.dataset.done = k === 1 ? '1' : ''; }); };
+      c.root.append(lay); if (c.reduce) { show(true); draw(99); return; }
+      // two short blinks each way, never more, so it stays under three flashes a second
+      const lit = (t) => (t < 0 ? false : t < 0.06 ? true : t < 0.2 ? false : t < 0.3 ? true : t < 0.46 ? false : t < 4.4 ? true : t < 4.48 ? false : t < 4.6 ? true : t < 4.72 ? false : t < 4.78), END = 4.8; let t = -1.4, was = null;
+      const step = () => { const on = lit(t); if (on !== was) show(was = on); draw(t - 1); lay.style.translate = on && (t < 0.3 || t > 4.4) ? `${t < 0.1 || t > 4.65 ? -7 : 5}px 0` : ''; gone.forEach((e) => { e.style.translate = lay.style.translate; }); };
+      step(); c.loop((dt) => { if (t < 0 && !c.sees(y, fs * 0.4)) return; t += dt; if (t > END) t = -(5 + Math.random() * 4); step(); });
     },
     flip(c) {
       if (c.reduce) return; const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', wide = {}, first = c.words[0] && c.words[0].it; if (!first) return; for (const a of ABC) wide[a] = E.run(a, first.f, first.wt).w;
