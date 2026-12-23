@@ -17,7 +17,7 @@ def full(k):
     s=d['full'][k]
     if 'items' in s: more=grid(4 if len(s['items'])==4 else 3,56,*[col(12,lab(l),h3(n),p(x)) for l,n,x in s['items']])
     else: more=grid(2,0,*[col(20,h3(n),col(0,*[f'<div style="padding: 0 0 12px">{p(i)}</div>' for i in xs])) for n,xs in s['lists']])
-    return f'<div style="padding: 40px 40px 120px; display: flex; flex-direction: column; gap: 64px">{intro(s)}{pics[k]}{more}{after(s["after"])}</div>'
+    return f'<div style="padding: 40px 40px 120px; display: flex; flex-direction: column; gap: 64px">{intro(s)}{pics[k]}{more}{after(s["after"]) if "after" in s else ""}</div>'
 lp=d['loop']
 one=f'<div style="padding: 120px 40px 96px; display: flex; flex-direction: column; gap: 64px">{intro(d)}{figure}</div>'+''.join(full(k) for k in d['full'])
 two=f'<div style="padding: 40px 40px 120px; display: flex; flex-direction: column; gap: 64px">{intro(lp)}{grid(3,48,*[col(12,lab(l),h3(n),p(t)) for l,n,t in lp["changes"]])}</div>'

@@ -199,8 +199,6 @@ Each part drawn is now a section with a headline, its story, a full width pictur
 - My reviews kept going to problems that should have been caught before the screens ever reached me.
 - Now every round runs through the same four steps. AI gets a brief and builds the screens in the design file. A separate agent critiques them, and then they come to me.
 - I review in the design file too, editing as I go and talking through what I see. My notes get turned into a list, and the next round starts from it.
-- When I repeat myself
-- Sometimes I give the same note twice. Fixing the screen doesn't close that note anymore. A rule or a check has to be holding it before it counts as done.
 - Brief
 - Something of ours to match
 - The brief holds the job, the words for the screen and the closest screen we've already shipped. AI reads all of it before it draws.
@@ -263,3 +261,5 @@ Where the claims come from (Mondai repo):
 - 09: `CLAUDE.md` Deciding and Truth; the headline is the 4 Nov lever review, Human in the loop. CONFIRMED. "A lot of what's left is taste" is PARAPHRASE, not counted.
 
 Open: How it changes repeats the critique step of 02. When all ten sections exist, its three changes move into 03, 06 and 08 or it goes.
+
+After round 6: Chadwick on "When I repeat myself", in a canvas comment on 23 Dec: "this section is dumb." It is gone. It answered a question nobody reading would have, and the section already ends on the review.

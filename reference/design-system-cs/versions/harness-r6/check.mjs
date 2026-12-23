@@ -7,7 +7,7 @@ if (mode === 'copy') {
   const slop = [/the name for it is/i, /I fitted/i, /how I design/i, /established practice/i, /That takes work around/i, /the stage we're at/i];
   for (const r of slop) if (r.test(html)) bad.push(`still there: ${r}`);
   const esc = (t) => t.replace(/&/g, '&amp;');
-  for (const t of [d.headline, ...d.body, ...d.parts.map((x) => x[1]), ...Object.values(d.full).flatMap((s) => [s.eyebrow, s.headline, ...s.body, ...s.after, ...(s.items || s.lists).flat(3)]), ...d.loop.body, d.loop.headline, ...d.loop.changes.flat()]) if (!html.includes(esc(t))) bad.push(`not on the artboard: ${t.slice(0, 50)}`);
+  for (const t of [d.headline, ...d.body, ...d.parts.map((x) => x[1]), ...Object.values(d.full).flatMap((s) => [s.eyebrow, s.headline, ...s.body, ...(s.after || []), ...(s.items || s.lists).flat(3)]), ...d.loop.body, d.loop.headline, ...d.loop.changes.flat()]) if (!html.includes(esc(t))) bad.push(`not on the artboard: ${t.slice(0, 50)}`);
   console.log(bad.length ? bad.join('\n') : 'SLOP_GONE'); process.exit(bad.length ? 1 : 0);
 }
 const { chromium } = createRequire(import.meta.url)('playwright'), b = await chromium.launch(), src = html.replace(/<script[\s\S]*?<\/script>/g, '');
@@ -17,8 +17,8 @@ const read = (p) => p.evaluate(() => { const op = (e) => +getComputedStyle(e).op
 const hub = html.slice(html.indexOf('class="ca hxfig hhub'), html.indexOf('02. '));
 for (const [, , t] of d.parts) if (hub.includes(t)) bad.push('a description is in the hub: ' + t);
 if ((html.match(/ca__steps"/g) || []).length) bad.push('a caption bar is back');
-// every part drawn is a full section: headline of three lines, two paragraphs, a wide picture, the detail and a closing point
-for (const [k, s] of Object.entries(d.full)) if (s.body.length < 2 || (s.items || s.lists.flatMap((x) => x[1])).length < 4 || s.after.length !== 2 || !html.includes(`hxfig h${k}`)) bad.push('not a full section: ' + k);
+// every part drawn is a full section: headline of three lines, two paragraphs, a wide picture and the detail
+for (const [k, s] of Object.entries(d.full)) if (s.body.length < 2 || (s.items || s.lists.flatMap((x) => x[1])).length < 4 || !html.includes(`hxfig h${k}`)) bad.push('not a full section: ' + k);
 const still = await b.newPage({ reducedMotion: 'reduce' }); await still.setContent(src); const r = await read(still);
 if (await still.evaluate(() => document.getAnimations().length)) bad.push('moves under reduced motion');
 if (r.hub.up !== 11 || String(r.hub.names) !== String([d.centre, ...d.parts.map((x) => x[1])]) || r['07'].green[0] !== 1 || r['07'].flag[0] || r['02'].person[0] !== 1 || r['09'].person[0] !== 1 || Object.values(r).some((x) => x.dots)) bad.push('a resting picture is wrong: ' + JSON.stringify(r));

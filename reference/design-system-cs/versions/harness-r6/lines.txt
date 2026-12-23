@@ -28,8 +28,6 @@ Changing one rule could bring back something I'd already corrected. We turned my
 My reviews kept going to problems that should have been caught before the screens ever reached me.
 Now every round runs through the same four steps. AI gets a brief and builds the screens in the design file. A separate agent critiques them, and then they come to me.
 I review in the design file too, editing as I go and talking through what I see. My notes get turned into a list, and the next round starts from it.
-When I repeat myself
-Sometimes I give the same note twice. Fixing the screen doesn't close that note anymore. A rule or a check has to be holding it before it counts as done.
 Brief
 Something of ours to match
 The brief holds the job, the words for the screen and the closest screen we've already shipped. AI reads all of it before it draws.

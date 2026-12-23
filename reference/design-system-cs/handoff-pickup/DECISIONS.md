@@ -606,5 +606,6 @@ Changed: W140 "I like A the best" Version A leads. The copy says how it was buil
 Changed: W143 "we dont need the text on the bottom AND the disply" The ten parts are written inside the picture and the list under it is gone.
 Changed: W144 "we should do a section per each section" The hub has names only with the harness in the middle, and each part gets its own section and picture.
 Changed: W145 "full sections not just short explanations" Each part is written as a whole section of the page, with a headline, its story, a picture and the detail.
+Changed: W146 "this section is dumb." When I repeat myself is off the cycle, which ends on the four steps.
 Sweep: harness (it was|and stuff)|about the harness
 Evidence: `../versions/the-harness.md`; `../asks/wave4/OUTLINE.md`
