@@ -178,3 +178,12 @@ Picture captions: AI starts on a new feature / All ten parts are in place / The 
 ## Round 4: words and picture as one
 
 Chadwick: "we dont need the text on the bottom AND the disply", it is "supposed to be integrated together". Each card now holds its own part with its number, name, title and line. The list under the picture and the caption bar are gone. The words themselves have not changed. The picture builds once and stays, so nothing is taken away while it is being read.
+
+
+## Round 5: the hub, and a section per part
+
+Chadwick, typed in the old lead chat: use the tool's centre look with the harness in the middle, told apart from its parts; a section for each part, the check flow being the favourite; the last round was too heavy and did not read as an animation; the descriptions can go, since each part's section will explain it.
+
+The harness is the one green card in the middle and the ten parts are names only. Three part sections are drawn to agree the style: 02, 07 and 09. Their lines are the same as before. The other seven lines are kept in `the-harness-r5.json` for their own sections, and their pictures are picked in `../../../docs/motion/harness/state_list.md`.
+In the 07 picture the checks named are real ones (colour, spacing, copy). The button that is not in the system is an example, not a record of one.
+How it holds my standard, the next block on the page, was going to look closely at 07, 08 and 09. With a section for each part it needs a different job or it repeats them.

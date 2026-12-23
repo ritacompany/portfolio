@@ -233,7 +233,7 @@ Now: Rewritten after the notes, no reply yet. Eleven kinds of part with the grid
 First: W110 "grid system should be part of the list nd this should be abut colors."
 Changed: W111 "dont need this section" The paragraph went.
 Changed: W113 "write something like that but brtter using humanier" The label was rewritten from their line.
-Read, no change: W140, W143
+Read, no change: W140, W143, W144
 Sweep: categor|the list|dont need
 Evidence: live canvas `project/built-c.dc.html`
 
@@ -418,7 +418,7 @@ Changed: W93 "We're not following its case study, right?" Only the visual langua
 Changed: W133 "i already have had us build a concept for a lot of the visuals for this case study" The animation work based on it is where many of the visuals start.
 Changed: W140 "dig into the animation sstuff and inspiration convo because we did work so we can rebuild our own version" The harness picture is the first one rebuilt from it.
 Changed: W142 "this is not the animation style" Said of the ring, which was drawn from scratch. The picture now uses the concept animator, the style made from this page.
-Read, no change: W94
+Read, no change: W94, W144
 Sweep: marques|her page|animation
 Evidence: branches `claude/cs3-marques-organization` and `claude/cs3-marques-motion`; not in `../draft/HANDOFF.md`
 
@@ -434,7 +434,7 @@ Changed: W98 "These are really random examples." The swipe one was rejected: the
 Changed: W106 "I thought we were supposed to have a session go out and do research on that stuff" The brand start page had not reached them.
 Changed: W107 "Alif Naufal (Layerice), Crevra branding (picked as a reference)" Their pick from it: one example, the Crevra branding bento by Alif Naufal.
 Changed: W140 "didnt we build this from the instagram reference?" The ten harness parts came from an Instagram post, built up layer by layer.
-Read, no change: W88, W94, W127
+Read, no change: W88, W94, W127, W144
 Sweep: research|reference|example
 Evidence: draft PRs 121, 122, 123 and 126; `../draft/HANDOFF.md`
 
@@ -564,6 +564,7 @@ Changed: W133 "there was animation inspiration work i did" It counts as concept 
 Changed: W140 "it mayhave ended on a weird place tho with me not finalizing the modifie style" Chadwick is not sure the style was finished. The last message on it settled the ground as page black and nothing after that signs off the style.
 Changed: W142 "whatever we have been setting up" The animator's look is the style the page's pictures start from; the ring that ignored it was rejected.
 Changed: W143 "it is supposed to be integrated together" A picture holds its own words; no list beside it says the same thing.
+Changed: W144 "its so heavy" Pictures stay light and keep moving, so they read as animations. The check flow is the favourite.
 Sweep: slider|editor
 Evidence: draft PR 124; not in `../draft/HANDOFF.md`
 
@@ -603,5 +604,6 @@ Changed: W63 "this has nothing to do with like building a harness and stuff and 
 Changed: W134 "i have told you multiple times in that previous conversaiton about the harness" Confirmed.
 Changed: W140 "I like A the best" Version A leads. The copy says how it was built and why, away from "me", and its changing each sprint gets its own part.
 Changed: W143 "we dont need the text on the bottom AND the disply" The ten parts are written inside the picture and the list under it is gone.
+Changed: W144 "we should do a section per each section" The hub has names only with the harness in the middle, and each part gets its own section and picture.
 Sweep: harness (it was|and stuff)|about the harness
 Evidence: `../versions/the-harness.md`; `../asks/wave4/OUTLINE.md`

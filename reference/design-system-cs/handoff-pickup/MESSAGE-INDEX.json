@@ -1,5 +1,5 @@
 {
- "count": 143,
+ "count": 144,
  "skipped": [
   {
    "at": "2026-12-14T22:31",
@@ -1838,6 +1838,17 @@
    "text": "but we dont need the text on the bottom AND the disply. thats too busy the point is that it is supposed to be integrated together that is the problem ???",
    "outside": "CS3 pickup session",
    "id": "W143",
+   "topics": []
+  },
+  {
+   "at": "2026-12-23T01:25",
+   "session": "session_01NtNprqFj8G5h6SdViHMawu",
+   "sources": [
+    "reference/design-system-cs/asks/source/2026-12-22-messages.md 13"
+   ],
+   "text": "look up the concept animator.you could use centre look and put \"harness\" in the middle but we would hve to have soem way to differentiate the harness overall category vs indivual elements. i also think we should do a section per each section the check flow is a great example of different visualizaiton we could do i LOVE this.  for ur output  is this an animation? im confused.  its so heavy..... it doesnt need to be as complex as u made it. we can get rid of the descriptions i think because we can clarify those in each of their individual sections",
+   "outside": "typed in the old lead chat",
+   "id": "W144",
    "topics": []
   }
  ]

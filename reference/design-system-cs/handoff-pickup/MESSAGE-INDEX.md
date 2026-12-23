@@ -1,6 +1,6 @@
 # Message index: everything Chadwick wrote about CS3
 
-Built by `index.mjs`; never edited by hand. 143 messages in time order (UTC), from the words file, the two transcripts
+Built by `index.mjs`; never edited by hand. 144 messages in time order (UTC), from the words file, the two transcripts
 and the CS3 sessions whose messages never reached the words file (marked **outside the words file**). 2 Dec entries carry
 no clock time, so their order is the order the words file gives them.
 
@@ -882,6 +882,12 @@ Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 12
 Topics: none
 
 but we dont need the text on the bottom AND the disply. thats too busy the point is that it is supposed to be integrated together that is the problem ???
+
+## W144 · 2026-12-23T01:25 · session_01NtNprqFj8G5h6SdViHMawu · **outside the words file** (typed in the old lead chat)
+Sources: reference/design-system-cs/asks/source/2026-12-22-messages.md 13
+Topics: none
+
+look up the concept animator.you could use centre look and put "harness" in the middle but we would hve to have soem way to differentiate the harness overall category vs indivual elements. i also think we should do a section per each section the check flow is a great example of different visualizaiton we could do i LOVE this.  for ur output  is this an animation? im confused.  its so heavy..... it doesnt need to be as complex as u made it. we can get rid of the descriptions i think because we can clarify those in each of their individual sections
 
 ## Left out
 

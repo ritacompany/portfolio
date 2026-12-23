@@ -1,0 +1,56 @@
+The harness
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+We built a harness around it, meaning the rules, memory and checks it works inside. The point was for new features to look just as much like Mondai as everything we'd made up to then. I had already built the product's visual identity, but AI starts each session without knowing any of it, or what we decided on the screen before.
+The harness has ten parts, built up a layer at a time from what we were already doing. A screen should be consistent before anyone reviews it, so the review can be about the design.
+01. Reliability
+The safety net
+Work saves itself as it goes. If a session stops, the next one picks it up from there.
+02. Loop engineering
+The cycle
+A design round follows set steps and ends at a point where I can look at it.
+03. Context engineering
+The briefing
+AI gets the brief, the sources and the rules for the job in front of it.
+04. Tool design
+The toolbox
+AI reads its values from the design file, so it doesn't have to guess a colour or a size.
+05. Memory architecture
+The notebook
+Decisions are written down with their reasons. A new session can see why a screen looks the way it does.
+06. Orchestration patterns
+The conductor
+The work is split between agents, so no single session has to hold all of it.
+07. Guardrails
+The checkpoint
+Work can't move on until its checks pass, even when we're short on time.
+08. Evals for agents
+The test drive
+A change to the setup is tried on real cases before we rely on it.
+09. Human in the loop
+The final say
+Questions of taste come to me with a recommendation attached.
+10. Observability and tracing
+The dashboard
+Each sprint leaves a record of how the setup did, and that's where the next changes start.
+How it changes
+The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.
+03. Context engineering
+Fewer rules at a time
+At first every rule loaded for every job. As the list grew, AI began applying some of them to work they weren't written for, so we split them up by job.
+06. Orchestration patterns
+A critique before mine
+My review was the only close look a new screen got. We added an agent whose only job is to critique, and each round goes through it before it reaches me.
+08. Evals for agents
+Corrections as test cases
+Changing one rule could bring back something I'd already corrected. We turned my past corrections into test cases, and a rule change is run against them before it goes in.
+A new feature
+Looks like Mondai
+The harness
+My review
+Moves on
+On the record
+In the sources
+A matter of taste
+Carries on
+Not in the system

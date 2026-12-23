@@ -19,3 +19,7 @@ Fresh eyes: same style as the tool's presets, no wrong states and no overlaps.
 Chadwick: the list under the picture and the picture said the same thing twice. The words moved into the cards; the list, the
 caption bar and the pulse went. Own look at four moments and the full page: labels that wrapped and single leftover words
 fixed, and a dot that showed before its turn hidden.
+
+## Round 4, the hub and a picture per part
+Own look at six moments of each and the full page. Fixed: the cycle was twice the size of the others, the flag covered a label,
+three dots ran where one was meant, the hub took 18 seconds and now takes under 13.
