@@ -108,5 +108,12 @@
    "eyebrow": "The dashboard",
    "line": "Each sprint leaves a record of how the setup did, and that's where the next changes start."
   }
- ]
+ ],
+ "loop": {
+  "eyebrow": "How it changes",
+  "headline": "The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.",
+  "body": [
+   "When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts."
+  ]
+ }
 }
