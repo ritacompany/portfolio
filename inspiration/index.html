@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inspiration library</title>
+<meta name="claude:search" content="Chadwick's portfolio inspiration library: his saved bookmarks sorted into one database. Every saved website is picked apart into its elements (navigation, buttons, hover effects, cursor, scroll, typography, layout, framing) with screenshots and hover tests, next to single components and the galleries to browse for more. Filter by element type, search, star picks and send them back.">
+<link rel="stylesheet" href="tool.css">
+<style>
+/* the library's own content; the chrome comes from tool.css */
+.side .count{margin-left:auto}
+.search{display:flex;align-items:center;gap:8px;height:34px;min-width:200px;flex:1 1 260px;max-width:420px;padding:0 10px;border-radius:var(--r-ctl);background:var(--fill);border:1px solid transparent;color:var(--dim)}
+.search:focus-within{border-color:var(--line3)}
+.search input{flex:1;min-width:0;height:100%;outline:none;color:var(--text)}
+.tally{font-size:var(--fs-s);color:var(--dim);white-space:nowrap}
+.head{display:grid;gap:6px;margin-bottom:22px}
+.head h1{font-size:var(--fs-title);letter-spacing:-.03em;line-height:1.05}
+.head p{color:var(--muted);max-width:68ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.tile{display:flex;flex-direction:column;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;color:var(--text);transition:background .12s var(--ease),border-color .12s var(--ease)}
+@media (hover:hover){.tile:hover{background:var(--raise);border-color:var(--line2)}}
+.tile:active{background:var(--fill3)}
+.tile[aria-current=true]{border-color:var(--line3);background:var(--raise)}
+.thumb{aspect-ratio:16/10;background:var(--stage);border-bottom:1px solid var(--line);display:grid;place-items:center;overflow:hidden;position:relative}
+.thumb img{width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
+.thumb img.crop{object-fit:contain;object-position:center;padding:12px}
+.thumb .ph{font-size:var(--fs-s);color:var(--dim);padding:16px;text-align:center}
+.thumb .star{position:absolute;top:8px;right:8px;padding:3px 8px;border-radius:var(--r-pill);background:rgba(10,10,10,.72);font-size:var(--fs-s);color:var(--text)}
+.body{display:grid;gap:6px;padding:12px 14px 14px}
+.kicker{display:flex;flex-wrap:wrap;gap:6px;font-size:var(--fs-s);color:var(--dim)}
+.chip{display:inline-flex;align-items:center;height:22px;padding:0 8px;border-radius:var(--r-pill);background:var(--fill2);color:var(--muted);font-size:var(--fs-s);white-space:nowrap}
+.tile h3{font-size:var(--fs-l);line-height:1.3;font-weight:500}
+.tile .what{color:var(--muted);font-size:13px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.note{font-size:13px;color:var(--text);line-height:1.4}
+.note::before{content:"Your note: ";color:var(--dim)}
+.group-h{font-size:var(--fs-xl);margin:28px 0 12px}
+.group-h:first-child{margin-top:0}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 16px}
+.src{display:grid;gap:2px;padding:10px 12px;border-radius:var(--r-ctl);text-decoration:none;color:var(--text)}
+@media (hover:hover){.src:hover{background:var(--fill)}}
+.src:active{background:var(--fill2)}
+.src span{color:var(--dim);font-size:var(--fs-s)}
+.empty{padding:48px 0;color:var(--muted);display:grid;gap:12px;justify-items:start}
+/* detail panel */
+.d-title{font-size:var(--fs-xl);line-height:1.2;margin-bottom:4px}
+.d-link{font-size:13px;word-break:break-all}
+.d-sec{margin-top:18px}
+.d-sec>.label{display:block;margin-bottom:8px;padding:0}
+.shot{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--stage)}
+.shot img{display:block;width:100%;height:auto}
+.shot.phone{max-width:220px}
+.shotbar{display:flex;flex-wrap:wrap;gap:4px;margin-bottom:8px}
+.shotbar .seg{flex-wrap:wrap}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.pair figure{display:grid;gap:4px}
+.pair figcaption{font-size:var(--fs-s);color:var(--dim)}
+.pair img{width:100%;border:1px solid var(--line);border-radius:10px;background:var(--stage);display:block}
+.changes{font:12px/1.5 var(--mono);color:var(--muted);margin-top:6px;white-space:pre-wrap;overflow-wrap:anywhere}
+.el{padding:12px 0;border-top:1px solid var(--line);display:grid;gap:4px}
+.el:first-child{border-top:0;padding-top:0}
+.el h4{font-size:var(--fs-m);font-weight:500}
+.el p{color:var(--muted);font-size:13px}
+.el p b{color:var(--text);font-weight:500}
+.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:13px}
+.facts dt{color:var(--dim)}
+.facts dd{color:var(--muted);overflow-wrap:anywhere}
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.warn{padding:10px 12px;border-radius:var(--r-ctl);background:var(--fill);color:var(--muted);font-size:13px}
+.sheet-close{display:none}
+.mfilters{display:none}
+@media (max-width:900px){
+  .app .panel{position:fixed;inset:0;z-index:30;width:auto!important;border:0;display:none!important}
+  .app .panel.open{display:flex!important}
+  .app .panel .pane{overflow:auto;flex:1 1 auto;min-height:0;overscroll-behavior:contain}
+  .tabs .ib.sheet-close{display:inline-flex}
+  .dfilter{display:none}
+  .mfilters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+  .side .nav#views .row{min-height:40px}
+  .search{max-width:none;flex-basis:100%;order:-1}
+  .grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Filters">
+    <div class="brandrow">
+      <span class="brand">Inspiration library</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the filters" title="Hide the filters"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button>
+    </div>
+    <div>
+      <span class="label">Show</span>
+      <nav class="nav" id="views" aria-label="Views"></nav>
+    </div>
+    <div class="mfilters">
+      <label class="nf"><span class="nl">Type</span><select id="mType" aria-label="Element type"></select></label>
+      <label class="nf"><span class="nl">Folder</span><select id="mProject" aria-label="Saved in"></select></label>
+    </div>
+    <div id="typeBox" class="dfilter">
+      <span class="label">Element type</span>
+      <nav class="nav" id="types" aria-label="Element types"></nav>
+    </div>
+    <div class="dfilter">
+      <span class="label">Saved in</span>
+      <nav class="nav" id="projects" aria-label="Saved in"></nav>
+    </div>
+    <div style="padding:0 8px;display:grid;gap:2px">
+      <label class="sw">Only ones with your note <input type="checkbox" id="onlyNotes"></label>
+      <label class="sw">Only starred <input type="checkbox" id="onlyStars"></label>
+    </div>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the filters" title="Show the filters"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+
+  <main class="centre">
+    <div class="top">
+      <label class="search"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4"/></svg><input id="q" type="search" placeholder="Search names, notes and details" aria-label="Search"></label>
+      <span class="tally n" id="tally"></span>
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="solid" type="button" id="sendBtn">Send picks back</button>
+    </div>
+    <div class="stage" data-scroll-ok><div class="wrap" id="main"></div></div>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the detail panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Detail" id="panel">
+    <div class="tabs">
+      <span class="label" style="padding:0 2px;margin:0">Detail</span>
+      <button class="ib sheet-close" type="button" id="sheetClose" aria-label="Close the detail" title="Close the detail" style="margin-left:auto"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 5l10 10M15 5L5 15"/></svg></button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the detail panel" title="Hide the detail panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="detail" data-scroll-ok></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the detail panel" title="Show the detail panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+
+<script src="tool.js"></script>
+<script src="data.js"></script>
+<script>
+const D = window.INSPO, TYPE = Object.fromEntries(D.types);
+const byId = Object.fromEntries(D.items.map((i) => [i.id, i]));
+const st = Tool.store('inspiration-library-v1', { view: 'elements', type: 'all', project: 'all', q: '', onlyNotes: false, onlyStars: false, sel: null, stars: {}, notes: {}, shot: {} });
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const SHOT = { top: 'First screen', s1: 'Scrolled once', s2: 'Further down', end: 'Page end', m: 'Phone' };
+const HOVER = { nav: 'Nav link', btn: 'Button', card: 'Project card' };
+
+// one row per element: each picked apart piece of a site, plus every single element bookmark
+const ROWS = [];
+for (const it of D.items) {
+  if (it.cls === 'site') (it.elements || []).forEach((e, n) => ROWS.push({ key: `${it.id}:${n}`, item: it, types: [e.type], name: e.name, what: e.what, how: e.how, seen: e.seen, shot: e.shot }));
+  if (it.cls === 'element') ROWS.push({ key: it.id, item: it, types: it.tags, name: it.name, what: it.note ? '' : (it.description || ''), shot: 'top' });
+}
+// your noted saves first, then pieces taken from sites, then single components
+ROWS.sort((a, b) => (!!b.item.note - !!a.item.note) || ((a.item.cls === 'site') ? 0 : 1) - ((b.item.cls === 'site') ? 0 : 1));
+const rowByKey = Object.fromEntries(ROWS.map((r) => [r.key, r]));
+const sites = D.items.filter((i) => i.cls === 'site'), sources = D.items.filter((i) => i.cls === 'source');
+const projects = [...new Set(D.items.filter((i) => i.cls !== 'source').map((i) => i.project))].sort();
+
+function text(r) { const i = r.item; return [r.name, r.what, r.how, i.name, i.title, i.note, i.host, i.description, (i.elements || []).map((e) => e.name + ' ' + e.what).join(' '), (r.types || []).map((t) => TYPE[t]).join(' ')].join(' ').toLowerCase(); }
+function pass(r) {
+  const s = st.get(), i = r.item;
+  if (s.type !== 'all' && !(r.types || []).includes(s.type)) return false;
+  if (s.project !== 'all' && i.project !== s.project) return false;
+  if (s.onlyNotes && !i.note) return false;
+  if (s.onlyStars && !s.stars[r.key]) return false;
+  if (s.q && !text(r).includes(s.q.toLowerCase())) return false;
+  return true;
+}
+function siteRow(it) { return { key: it.id, item: it, types: it.tags || [], name: it.name, what: it.summary || '' }; }
+function current() {
+  const s = st.get();
+  if (s.view === 'elements') return ROWS.filter(pass);
+  if (s.view === 'sites') return sites.map(siteRow).filter(pass);
+  return [];
+}
+function img(id, shot) { return shot && `shots/${id}-${shot}.webp`; }
+function hasShot(it, shot) { return shot && (shot.startsWith('hov-') ? (it.hovers || []).some((h) => 'hov-' + h.kind + '-a' === shot || 'hov-' + h.kind === shot) : (it.shots || []).includes(shot)); }
+function thumbFor(r) {
+  const it = r.item; let s = r.shot;
+  if (s && s.startsWith('hov-') && !s.endsWith('-b') && !s.endsWith('-a')) s = s + '-b';
+  if (s && (it.shots || []).includes(s)) return img(it.id, s);
+  if (s && s.startsWith('hov-') && (it.hovers || []).some((h) => s.startsWith('hov-' + h.kind))) return img(it.id, s);
+  return (it.shots || []).includes('top') ? img(it.id, 'top') : null;
+}
+
+function drawSide() {
+  const s = st.get();
+  const views = [['elements', 'Elements', ROWS.length], ['sites', 'Websites picked apart', sites.length], ['sources', 'Places to find more', sources.length]];
+  $('#views').innerHTML = views.map(([k, n, c]) => `<button type="button" class="row" data-view="${k}" aria-current="${s.view === k}"><span>${n}</span><i>${c}</i></button>`).join('');
+  const base = s.view === 'sites' ? sites.map(siteRow) : ROWS;
+  const count = (t) => base.filter((r) => t === 'all' || (r.types || []).includes(t)).length;
+  $('#types').innerHTML = [['all', 'Every type'], ...D.types].map(([k, n]) => `<button type="button" class="row" data-type="${k}" aria-current="${s.type === k}"><span>${n}</span><i>${count(k)}</i></button>`).join('');
+  $('#projects').innerHTML = ['all', ...projects].map((p) => `<button type="button" class="row" data-project="${esc(p)}" aria-current="${s.project === p}"><span>${p === 'all' ? 'Every folder' : esc(p)}</span></button>`).join('');
+  $('#typeBox').hidden = s.view === 'sources';
+  $('#mType').innerHTML = [['all', 'Every type'], ...D.types].map(([k, n]) => `<option value="${k}" ${s.type === k ? 'selected' : ''}>${n} (${count(k)})</option>`).join('');
+  $('#mProject').innerHTML = ['all', ...projects].map((p) => `<option value="${esc(p)}" ${s.project === p ? 'selected' : ''}>${p === 'all' ? 'Every folder' : esc(p)}</option>`).join('');
+  $('#mType').closest('label').hidden = s.view === 'sources';
+  $('#onlyNotes').checked = s.onlyNotes; $('#onlyStars').checked = s.onlyStars; $('#q').value = s.q;
+}
+function tile(r, i) {
+  const s = st.get(), it = r.item, src = thumbFor(r);
+  const types = (r.types || []).slice(0, 3).map((t) => `<span class="chip">${esc(TYPE[t])}</span>`).join('');
+  const from = s.view === 'elements' && it.cls === 'site' ? `<span>from ${esc(it.name)}</span>` : `<span>${esc(it.host)}</span>`;
+  const ph = it.blocked || it.unreachable ? 'No preview: the site would not load for the capture' : esc(it.host);
+  return `<button type="button" class="tile" data-key="${r.key}" aria-current="${s.sel === r.key}">
+    <div class="thumb">${src ? `<img src="${src}"${/-hov-/.test(src) ? ' class="crop"' : ''} alt="${esc(r.name)} on ${esc(it.host)}" loading="${i < 12 ? 'eager' : 'lazy'}" width="1440" height="900">` : `<span class="ph">${ph}</span>`}${s.stars[r.key] ? '<span class="star">Starred</span>' : ''}</div>
+    <div class="body"><div class="kicker">${types}${from}</div><h3>${esc(r.name)}</h3>${it.note ? `<p class="note">${esc(it.note)}</p>` : ''}${r.what ? `<p class="what">${esc(r.what)}</p>` : ''}</div></button>`;
+}
+function drawMain() {
+  const s = st.get(), m = $('#main');
+  if (s.view === 'sources') {
+    const q = s.q.toLowerCase(), list = sources.filter((x) => !q || (x.name + ' ' + x.title + ' ' + x.host + ' ' + x.kind).toLowerCase().includes(q));
+    const kinds = [...new Set(list.map((x) => x.kind))];
+    m.innerHTML = `<div class="head"><h1>Places to find more</h1><p>The galleries and libraries you saved, grouped by what they collect. Each opens in a new tab.</p></div>` +
+      (kinds.length ? kinds.map((k) => `<h2 class="group-h">${esc(k)}</h2><div class="list">${list.filter((x) => x.kind === k).map((x) => `<a class="src" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.name)}<span>${esc(x.host)}</span></a>`).join('')}</div>`).join('') : empty());
+    $('#tally').textContent = `${list.length} of ${sources.length}`;
+    return;
+  }
+  const rows = current(), total = s.view === 'sites' ? sites.length : ROWS.length;
+  const h = s.view === 'sites'
+    ? ['Websites picked apart', 'Every site you saved for how it looks or feels, taken apart into navigation, buttons, hovers, type, layout and framing. Pick one to see its screens and breakdown.']
+    : ['Elements', 'Every detail in one list: the pieces taken out of the sites you saved and the single components you bookmarked. Narrow it by element type.'];
+  m.innerHTML = `<div class="head"><h1>${s.type !== 'all' ? esc(TYPE[s.type]) : h[0]}</h1><p>${h[1]}</p></div>` + (rows.length ? `<div class="grid">${rows.map(tile).join('')}</div>` : empty());
+  $('#tally').textContent = `${rows.length} of ${total}`;
+}
+function empty() { return `<div class="empty"><p>Nothing matches these filters.</p><button class="ghost" type="button" id="clearAll">Clear the filters</button></div>`; }
+
+function drawDetail() {
+  const s = st.get(), d = $('#detail'), r = rowByKey[s.sel] || (byId[s.sel] && siteRow(byId[s.sel]));
+  if (!r) { d.innerHTML = `<p class="hint">Pick anything in the list to see its screens, what it does and how you could use it.</p>`; return; }
+  const it = r.item, starred = !!s.stars[r.key];
+  let h = `<h2 class="d-title">${esc(r.name)}</h2><a class="d-link" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.host)}</a>`;
+  if (it.note) h += `<div class="d-sec"><span class="label">Your note when you saved it</span><p>${esc(it.note)}</p></div>`;
+  if (it.cls === 'site' && r.key.includes(':')) h += `<div class="d-sec"><span class="label">Taken from</span><p>${esc(it.name)}. Its full breakdown is below.</p></div>`;
+  if (it.blocked || it.unreachable) h += `<div class="d-sec warn">The capture could not load this one (${esc(it.blocked || it.unreachable)}). Open it in your browser to see it.</div>`;
+  const shots = it.shots || [];
+  if (shots.length) {
+    const want = s.shot[it.id] && shots.includes(s.shot[it.id]) ? s.shot[it.id] : (r.shot && shots.includes(r.shot) ? r.shot : shots[0]);
+    h += `<div class="d-sec"><div class="shotbar"><div class="seg" role="group" aria-label="Screens">${shots.map((x) => `<button type="button" data-shot="${x}" aria-pressed="${x === want}">${SHOT[x]}</button>`).join('')}</div></div>
+      <div class="shot ${want === 'm' ? 'phone' : ''}"><img src="${img(it.id, want)}" alt="${esc(it.name)}, ${SHOT[want].toLowerCase()}" width="${want === 'm' ? 390 : 1440}" height="${want === 'm' ? 844 : 900}"></div></div>`;
+  }
+  if (r.what || r.how) h += `<div class="d-sec">${r.what ? `<p>${esc(r.what)}</p>` : ''}${r.how ? `<p style="margin-top:8px;color:var(--muted)"><b style="color:var(--text);font-weight:500">Use it: </b>${esc(r.how)}</p>` : ''}</div>`;
+  if ((it.hovers || []).length) {
+    h += `<div class="d-sec"><span class="label">Hover tests, before and after</span>` + it.hovers.map((v) => `<div style="margin-bottom:12px"><p style="font-size:13px;margin-bottom:6px">${HOVER[v.kind]}${v.label ? `: ${esc(v.label)}` : ''}</p>
+      <div class="pair"><figure><img src="${img(it.id, 'hov-' + v.kind + '-a')}" alt="${HOVER[v.kind]} at rest"><figcaption>At rest</figcaption></figure><figure><img src="${img(it.id, 'hov-' + v.kind + '-b')}" alt="${HOVER[v.kind]} on hover"><figcaption>On hover</figcaption></figure></div>
+      ${v.changes.length ? `<div class="changes">${esc(v.changes.join('\n'))}</div>` : '<p class="hint" style="margin-top:6px">Its own styles did not change on hover, so any effect is probably drawn by a script or a canvas.</p>'}</div>`).join('') + `</div>`;
+  }
+  if (it.cls === 'site' && (it.elements || []).length) {
+    h += `<div class="d-sec"><span class="label">Picked apart</span>` + it.elements.map((e) => `<div class="el"><span class="kicker"><span class="chip">${esc(TYPE[e.type])}</span><span>seen in ${esc(e.seen)}</span></span><h4>${esc(e.name)}</h4><p>${esc(e.what)}</p><p><b>Use it: </b>${esc(e.how)}</p></div>`).join('') + `</div>`;
+  }
+  if (it.facts) {
+    const f = it.facts, fam = (f.families || []).join(', '), nav = f.header ? `${f.header.position === 'fixed' || f.header.position === 'sticky' ? 'Stays on screen' : 'Scrolls away'}; ${(f.header.links || []).slice(0, 8).join(', ')}` : 'None found';
+    h += `<div class="d-sec"><span class="label">Read from the page code</span><dl class="facts"><dt>Typefaces</dt><dd>${esc(fam || 'None found')}</dd><dt>Headline</dt><dd>${f.h1 ? esc(`${f.h1.family}, ${parseInt(f.h1.size)}px, weight ${f.h1.weight}, ${f.h1.align === 'center' ? 'centred' : 'left aligned'}${f.h1.transform === 'uppercase' ? ', all caps' : ''}`) : 'None'}</dd><dt>Navigation</dt><dd>${esc(nav)}</dd><dt>Built with</dt><dd>${esc((f.libs || []).join(', ') || 'Nothing detected')}</dd><dt>Custom cursor</dt><dd>${f.customCursor ? 'Yes' : 'No'}</dd></dl></div>`;
+  }
+  h += `<div class="d-sec"><label class="label" for="itemNote">Your notes on this</label><textarea id="itemNote" rows="3" placeholder="What you would take from it">${esc(s.notes[r.key] || '')}</textarea>
+    <div class="acts"><button class="ghost" type="button" id="starBtn" aria-pressed="${starred}">${starred ? 'Starred' : 'Star it'}</button><a class="ghost" href="${esc(it.url)}" target="_blank" rel="noopener" style="text-decoration:none">Open the site</a></div></div>`;
+  d.innerHTML = h;
+}
+function drawAll() { drawSide(); drawMain(); drawDetail(); }
+
+document.addEventListener('click', (e) => {
+  const t = e.target.closest('[data-view],[data-type],[data-project],.tile,[data-shot],#starBtn,#clearAll,#sheetClose');
+  if (!t) return;
+  if (t.dataset.view) { st.set({ view: t.dataset.view, type: 'all' }); drawAll(); $('.stage').scrollTop = 0; }
+  else if (t.dataset.type) { st.set({ type: t.dataset.type }); drawSide(); drawMain(); }
+  else if (t.dataset.project) { st.set({ project: t.dataset.project }); drawSide(); drawMain(); }
+  else if (t.classList.contains('tile')) { st.set({ sel: t.dataset.key }); if ($('#panel').hidden) document.querySelector('[data-open=panel]').click(); document.querySelectorAll('.tile[aria-current=true]').forEach((x) => x.setAttribute('aria-current', 'false')); t.setAttribute('aria-current', 'true'); drawDetail(); $('#panel').classList.add('open'); $('#detail').scrollTop = 0; }
+  else if (t.dataset.shot) { const r = rowByKey[st.get().sel] || siteRow(byId[st.get().sel]); st.set({ shot: { ...st.get().shot, [r.item.id]: t.dataset.shot } }); drawDetail(); }
+  else if (t.id === 'starBtn') { const k = st.get().sel, stars = { ...st.get().stars }; if (stars[k]) delete stars[k]; else stars[k] = true; st.set({ stars }); drawDetail(); drawMain(); }
+  else if (t.id === 'clearAll') { st.set({ type: 'all', project: 'all', q: '', onlyNotes: false, onlyStars: false }); drawAll(); }
+  else if (t.id === 'sheetClose') { $('#panel').classList.remove('open'); }
+});
+document.addEventListener('input', (e) => {
+  if (e.target.id === 'mType') { st.set({ type: e.target.value }); drawSide(); drawMain(); }
+  if (e.target.id === 'mProject') { st.set({ project: e.target.value }); drawSide(); drawMain(); }
+  if (e.target.id === 'q') { st.set({ q: e.target.value }); drawMain(); }
+  if (e.target.id === 'onlyNotes') { st.set({ onlyNotes: e.target.checked }); drawMain(); }
+  if (e.target.id === 'onlyStars') { st.set({ onlyStars: e.target.checked }); drawMain(); }
+  if (e.target.id === 'itemNote') { st.set({ notes: { ...st.get().notes, [st.get().sel]: e.target.value } }); }
+});
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape') $('#panel').classList.remove('open'); });
+$('#sendBtn').onclick = () => {
+  const s = st.get(), keys = [...new Set([...Object.keys(s.stars), ...Object.keys(s.notes).filter((k) => s.notes[k].trim())])];
+  const lines = keys.map((k) => { const r = rowByKey[k] || (byId[k] && siteRow(byId[k])); if (!r) return null; const it = r.item;
+    return `${s.stars[k] ? 'Starred: ' : ''}${r.name} (${(r.types || []).map((t) => TYPE[t]).join(', ') || it.cls}) ${it.url}` + (it.cls === 'site' && k.includes(':') ? `\n  from ${it.name}` : '') + (s.notes[k] && s.notes[k].trim() ? `\n  my note: ${s.notes[k].trim()}` : ''); }).filter(Boolean);
+  Tool.send('Send picks back to the chat', lines.length ? lines.join('\n') : 'Nothing starred or noted yet.');
+};
+Tool.shell(st); drawAll();
+</script>
+</body>
+</html>

@@ -1,0 +1,61 @@
+{
+ "summary": "A very quiet dark page: a rounded header, plain left aligned headline, white and dark pills, and cards where only a small arrow circle fills on hover.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Rounded dark header under a thin banner",
+   "what": "Your note calls it clean. A thin white banner with one line and a See announcement link sits above a rounded black header with the logo left, six small grey links centred right, Log in and a white Sign up pill. The header is 72px with a 20px blur and stays on the page when scrolled.",
+   "how": "Put a one line banner above a quiet header and keep one filled pill as the only emphasis.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Link gets a soft pill on hover",
+   "what": "On hover Customers goes from mid grey to near white and a faint white pill (8 percent) appears behind it, with a matching border colour. Nothing moves.",
+   "how": "Give header links a barely visible pill on hover and brighten the text.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "hover",
+   "name": "Card arrow circle fills white",
+   "what": "On the Signals card the small outlined circle with an arrow at the bottom right turns solid white with a dark arrow on hover. The icon grid above stays the same.",
+   "how": "Keep cards still and fill only a small arrow circle on hover.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "type",
+   "name": "Plain headline, grey second sentence",
+   "what": "The 44px headline in Inter Variable at weight 590 is left aligned and two lines tall with slightly tight tracking. Section statements use a white first sentence and a grey second one, for example Build on a shared foundation then Structured context for your software factory.",
+   "how": "Set the hero and section lines in one weight and dim the second sentence to grey.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "button",
+   "name": "Light and dark pill pair",
+   "what": "Get started is a pale grey pill with dark text and Request a demo is a dark pill with a 5 percent white fill, both fully rounded at 15px and weight 510. A small New Workbench pill with an arrow sits at the far right of the same row.",
+   "how": "Pair one pale pill and one faint dark pill, and put a small outlined news pill on the same row.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Three bordered feature cells",
+   "what": "Three cells share one outer border and are split by hairlines, each with a faded icon grid on top, a bold lead word followed by grey text and a small arrow circle at the bottom right.",
+   "how": "Show three case study entries as cells in one bordered strip split by hairlines.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Closing line and five link columns",
+   "what": "A large Available today with two pills sits above a footer of five small link columns in grey under white headings, with the logo mark alone at the left and legal links at the bottom.",
+   "how": "End on one big line with two buttons and a footer that is only small grey columns.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

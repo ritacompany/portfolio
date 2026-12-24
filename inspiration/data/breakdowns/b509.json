@@ -1,0 +1,61 @@
+{
+ "summary": "Full screen video with a big condensed serif headline, a centred small caps nav and a black page with plain centred copy.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Tall condensed serif in caps",
+   "what": "Headlines like UNCOMMON SENSE and YOUR STORY. BEAUTIFULLY TOLD are a tall, narrow serif in caps, filling the screen width in white over video and black.",
+   "how": "Use one tall condensed serif for statement lines and keep it for nothing else.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Centred logo with a corner menu",
+   "what": "The bar is mostly empty: the bee mark and name sit centred at the top, with a small Contact link and a three line menu icon at the top right.",
+   "how": "Centre the logo, and keep just one text link plus a menu icon at the right.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Contact link with an underline",
+   "what": "On hover the Contact link gets a white underline, and the text stays the same size. The hover capture also shows the text sitting over the video.",
+   "how": "Use a plain underline as the only hover on a nav link.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "layout",
+   "name": "Centred light text on black",
+   "what": "The second screen is black with centred copy in a light sans (Messina Sans Light, about 24 to 32px, tight tracking): the agency line, a grey 'Find out more' and the question 'What project can we help you with?'.",
+   "how": "Put a short centred statement on a black screen, with the link in grey.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Two choices as big words",
+   "what": "Under the question, BRANDING and DIGITAL appear as two huge serif words at the left and right, followed by 'Need help with everything?' and a grey link.",
+   "how": "Offer a choice as two large words instead of buttons.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "card",
+   "name": "Slim project cards on black",
+   "what": "Project cards are a wide image with the name in white and a short grey line under it ('700 years in the making'), set on a black strip with no border. The two captures show different images, so the hover change is not clear.",
+   "how": "Use a caption of name plus one grey line under each image on a black page.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "footer",
+   "name": "Three part footer with divider bars",
+   "what": "The footer has phone and email at the left, the logo in the middle and a two row link list at the right, with small vertical bars between the links.",
+   "how": "Separate footer links with thin vertical bars and centre the logo between two groups.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A black page with a huge serif name, a script accent and nav links that swap to a yellow pixel icon on hover.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Nav word swaps to a pixel icon",
+   "what": "On hover the word ABOUT fades out and a small yellow pixel art flower fades in where it was, and the round white cursor sits on top of it. The text colour turns from white to yellow in the facts.",
+   "how": "Swap a nav label for a small icon on hover, in one accent colour.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "nav",
+   "name": "Split bar around a centred logo",
+   "what": "A plain bar 24px tall: ABOUT and WORK at the left, the logo set in an italic serif in the centre, CONTACT and LET'S TALK at the right, all in small white caps on black.",
+   "how": "Place two links on each side of a centred wordmark.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Giant serif with a yellow script",
+   "what": "'Acts of Imagination' is set in a huge serif that crops off both edges of the screen, with an italic 'of'. A yellow handwritten phrase, 'Do Extraordinary', is laid across the artwork at an angle.",
+   "how": "Add one handwritten word in your accent colour on top of a plain serif headline.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Cover shrinks and goes grey on hover",
+   "what": "On hover the project image shrinks into a smaller frame in the middle of the black tile and turns black and white. The title sits at the top in small caps with a small square icon.",
+   "how": "On the work index, shrink a cover and turn it grey on hover to separate it from the others.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "layout",
+   "name": "Small caps labels over big text",
+   "what": "Tiny three line captions (brand place and experience, strategy and creative studio) sit in a row under the artwork. Section tags like ABOUT US and OUR WORK sit above hairlines at about 10px.",
+   "how": "Label each section with a tiny caps tag above a hairline.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "cursor",
+   "name": "Round white cursor",
+   "what": "A solid white disc follows the pointer, shown at the top left in every screen. The page loads GSAP.",
+   "how": "Use a plain white disc as the cursor on a black page.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "footer",
+   "name": "Giant AOI letters with script",
+   "what": "The footer has the letters AOI in a huge white serif with the yellow script over them, a contact email in a big sans, a location line and pink and lilac social links.",
+   "how": "Close the page with your initials set huge and one accent word on top.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

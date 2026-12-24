@@ -1,0 +1,61 @@
+{
+ "summary": "A frosted floating nav pill, rounded cards and strong colour sections on a clean Satoshi layout.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Floating dark pill with a frosted bar",
+   "what": "A fixed 96px bar uses a blurred translucent tint, with a dark purple pill in the middle holding four items (some with chevrons) and a round Let's Talk button at the right with an arrow disc. The current item (Work) sits in a brighter purple capsule.",
+   "how": "Put the nav in a dark centred capsule on a blurred bar, with the current page as an inner lighter capsule.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Pill buttons with a circle arrow",
+   "what": "Read Now buttons and Let's Talk are fully rounded purple pills (24px radius, 8px by 24px padding) in bold white text, with a white circle holding an arrow at the right end on the main call to action.",
+   "how": "Use a rounded pill with a small circle arrow for the main action.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Heavy heading, light intro",
+   "what": "The H1 is Satoshi at 80px and weight 900 with a 100px line height, left aligned. Next to it an intro sits in the right column at 28px regular, then small 12px detail text below.",
+   "how": "Pair a very heavy headline with a lighter large intro beside it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Soft cards with a tag chip",
+   "what": "Case study cards have 16px rounded corners and a light border. An image sits at the top, then a title that mixes bold and light weights, a short grey description and a small outlined tag with 4px radius.",
+   "how": "Use bordered rounded cards with a mixed weight title and a small outlined tag.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "colour",
+   "name": "Full width colour bands",
+   "what": "Sections change background: white, a pale lilac band with a large statement, a pale mint card and a deep navy footer, so the page changes mood as you scroll.",
+   "how": "Colour whole sections in a few soft tints to pace a long case study.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Footer with arrow links",
+   "what": "The dark footer groups links into columns under small caps headings, and top level links have an arrow after them. A repeat Let's Talk pill sits under the intro.",
+   "how": "Mark links that leave or go deeper with a small arrow in the footer.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "hover",
+   "name": "Nav and button hovers did not show",
+   "what": "Both hover tests on Work looked the same at rest and on hover, and the page loads no animation library, so the live hover needs a look in the browser.",
+   "how": "Check the live hover in the browser before copying the pill.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "summary": "Only the entry gate was caught: a dark screen with a split wordmark, a boxed sound choice and a lime button that turns white.",
+ "elements": [
+  {
+   "type": "button",
+   "name": "Lime button flips to white with an icon",
+   "what": "'Enter with sound' is a small lime block (1px radius, 4px by 8px padding) with an arrow. On hover it turns white, the arrow disappears and a small round play icon appears before the text.",
+   "how": "Swap a button's arrow for a different icon and invert the colour on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "layout",
+   "name": "Wordmark split around a box",
+   "what": "STUDIO and LUMIO sit left and right in tall condensed caps, with a thin bordered box in the middle holding two choices, 'Enter with sound' and an underlined 'Enter without sound'.",
+   "how": "Split your name around a central box with the first choice.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Tall condensed caps with a tiny note",
+   "what": "The name is Oswald at 64px, weight 600, uppercase with -3.2px tracking. Below, a tiny 10px caps note in Geist about analytics cookies is centred.",
+   "how": "Set a tall condensed name and keep the notes tiny and in caps.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "transition",
+   "name": "Sound gate before the site",
+   "what": "The page opens on a sound choice before anything else. The page loads WebGL, Lenis and Webflow. Your note about stars as pixels and depth is not visible in the captures, so it needs a look after entering the site.",
+   "how": "Look at the live page after the gate for the star effect. A sound choice could suit a showreel.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Phone keeps the gate",
+   "what": "On phone the wordmark stays on one line and the boxed choice sits right under it.",
+   "how": "Keep the gate as one box on mobile.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

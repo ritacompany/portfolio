@@ -1,0 +1,61 @@
+{
+ "summary": "A grey and black split page where the headline changes colour as it crosses the divide, file-name chips float above it and a giant faint wordmark closes the page.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Headline that flips colour across the divide",
+   "what": "'Work changes daily. A release doesn't.' is set at 112px, weight 700, with -5px tracking, centred. The first line is black on the light grey top half and the second line is off-white on the black bottom half, so the colour changes exactly where the background does. The line height is 101px, tighter than the font size.",
+   "how": "Split your hero background in two tones and let one headline cross the line, with each line coloured for the half it sits on.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Plain text nav with one dark pill",
+   "what": "The header is absolute (not fixed), 88px tall with no background: a bold 'Bindr' wordmark, then four small grey links (The problem, The idea, How it works, Questions) at about 14px, and a black pill 'Request a conversation' at the right. The hover test caught no style change on the wordmark or the pill, so the hover needs a look in the browser.",
+   "how": "Use a wordmark, a few quiet text links and one dark pill, left to right, with nothing else in the bar.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Indigo full-width pill in a form",
+   "what": "The main call to action is an indigo (rgb 79,70,229) pill, 18px semibold white text, 28px side padding, rounded 999px. In the form at the page end it stretches to the full width of the panel. Colour and transform ease over 0.14 to 0.2s.",
+   "how": "Use one bright colour on the single main button and keep everything else black, white and grey.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "image",
+   "name": "Floating file name chips",
+   "what": "Small white rounded tiles with a file icon and a name ('Kestrel_Logo_v14.ai', 'Brandbook_v8.indd') float at different tilts across the top of the hero, each with a small dot at the right. Below, the same names appear as dark chips in a bar labelled 'Kestrel rebrand . Release 03'. They seem to be still pictures; the screenshots show one frame.",
+   "how": "Show your process through real file or screen names as small tilted chips, then line them up in a tidy bar.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Heading left, white panel right",
+   "what": "The 'Which version did they approve?' section puts a bold two line heading and a 25px paragraph at the left, and a white rounded panel (about 22px radius) with a message list at the right. Each row has a file icon, a name and a grey time on the right, separated by space rather than lines.",
+   "how": "Pair a short heading and paragraph with a white rounded panel that shows the real thing, such as a list or a message.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "frame",
+   "name": "Dark rounded block with inset cards",
+   "what": "A large black block with rounded corners (about 30px) holds an outline drawing at the left and, at the right, two smaller dark grey cards ('Left of the line', 'Right of the line') with a bold white label and a grey line under it.",
+   "how": "Use a dark rounded block with two inner cards to show a before and after in a case study.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Giant faint wordmark at the foot",
+   "what": "The footer has a small caption at the left and four text links at the right ('The idea', 'How it works', 'Questions', 'Back to top'). Beneath, the word 'Bindr' is set across most of the width in a very large dark grey on the black, so it barely shows.",
+   "how": "End your page with your name as a giant, barely visible word under a small link row.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

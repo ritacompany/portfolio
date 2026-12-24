@@ -1,0 +1,51 @@
+{
+ "summary": "The old Elva link now lands on Third + Grove, whose project cards turn from grey to colour on hover with a circular 'View project' label and whose huge wordmark fills in letter by letter.",
+ "elements": [
+  {
+   "type": "textmotion",
+   "name": "Wordmark that lights up letter by letter",
+   "what": "A full-width 'THIRD + GROVE' wordmark in huge light uppercase sits at the top of a near-black page. In one capture only the first T is bright white and the rest is dim grey, which looks like a fill that runs across as you scroll or load. A small 'SCROLL' label sits bottom left.",
+   "how": "Use it as the opening of the portfolio: your name set edge to edge, filling in from dim to bright as the visitor starts to scroll.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  },
+  {
+   "type": "hover",
+   "name": "Grey photo turns to colour with a cursor label",
+   "what": "Project cards sit as rounded photos in a row. At rest the photo is black and white. On hover it goes to full colour under a dark tint, the title appears top left, the services line ('Strategy / UX/UI Design / Development') appears bottom left and a thin circle labelled 'VIEW PROJECT' shows in the middle. The hover test read the image going from grayscale(1) to grayscale(0).",
+   "how": "Use it on the work index: covers stay grey until hover, then colour up and show the project name and role.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Fixed nav as a dark pill",
+   "what": "The nav is fixed at the top, 86px tall with no background of its own. The hover capture shows the item 'WORK' as small white caps inside a dark rounded pill over the photo behind it. The test caught no style change, so the live hover needs a look in the browser.",
+   "how": "Keep your nav links as small caps in a dark pill so they stay readable over any cover image.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Outline pill buttons with room on the right",
+   "what": "Buttons like 'View The Work' and 'View All Articles' are full pills with a 1px grey border, 16px text and 20px padding on the left but 80px on the right. Colour, background and border all ease over 0.6s. The right gap probably holds an arrow or icon, though the screenshots do not show it.",
+   "how": "Use the lopsided pill for your 'See all work' link: outline only, a long soft transition, space on the right for an arrow.",
+   "seen": "page code"
+  },
+  {
+   "type": "type",
+   "name": "One grotesk at 13px with a giant display",
+   "what": "Everything is set in fkGrotesk, with body and labels at 13px, regular weight, grey (119,119,119). Against that, the wordmark runs the full width of the screen in light uppercase. Text blocks are narrow, around 270px wide.",
+   "how": "Pair tiny, quiet labels with one oversized word for contrast, and keep the text columns narrow.",
+   "seen": "page code"
+  },
+  {
+   "type": "frame",
+   "name": "Rounded photo cards on near-black",
+   "what": "The page background is a flat near-black (around rgb 20,20,20). Photos have 16px rounded corners and sit side by side with a small gap, with the next card peeking in from the right edge.",
+   "how": "Put case study covers on a dark page with 16px corners and let the next cover peek in to invite a sideways scroll.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  }
+ ]
+}

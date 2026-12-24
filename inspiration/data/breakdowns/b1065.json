@@ -1,0 +1,61 @@
+{
+ "summary": "A case study opened as a split dark screen inside a rounded frame, with a round logo button, small stat chips and a split Next Project screen at the end.",
+ "elements": [
+  {
+   "type": "layout",
+   "name": "Split opening screen inside a rounded frame",
+   "what": "The page sits on light grey with a 40px margin, and the first screen is a dark rounded block split down the middle: the client logo centred in the left half, and in the right half a big 64px title, a short description and three small stat chips. Small green corner marks sit at the top left and right.",
+   "how": "Open each case study with a split block: client mark on one side, title, one line and stat chips on the other.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Round logo button at the top centre",
+   "what": "Instead of a bar, a dark round button with the designer's mark sits at the top centre of the block, with a soft shadow. The header facts list 'Ben Hintz' and 'Next Project' as links, so those are probably reached through it. The hover test showed a thin ring cursor next to the button and no style change.",
+   "how": "Use a single round mark at the top centre as your home link on case study pages.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Stat chips under the intro",
+   "what": "Three small outlined boxes (about 12px radius, dark green fill, thin green border) show a grey label and a bold value: Engagement 5x, Platforms 3, Efficiency ~35%. Each is about 158px wide and they sit in a row under the description.",
+   "how": "Add three outcome chips with a label and one number under your case study intro.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Full-width tilted device collage",
+   "what": "Right after the opening block, a wide band shows phone screens tilted at an angle on a warm cream ground, overlapping and filling the full width of the frame with a soft shadow. It shows many screens at once instead of one mockup.",
+   "how": "Follow your case study opening with one wide tilted collage of screens.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Grey section heads over narrow body copy",
+   "what": "Section titles ('The Problem') are in 64px Pontiac in a muted grey (rgb 174,172,168), left aligned. The body below is 14px black with wide letter spacing and generous line height, in a column about 780px wide centred on the page.",
+   "how": "Use quiet grey section titles and a narrow, loose body column so the images carry the page.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "casestudy",
+   "name": "Dark diagram band between text sections",
+   "what": "A full-width dark block interrupts the white text with a node diagram: grey boxes in rows with thin connector lines, with one group outlined in red to show what changed. The block shares the rounded frame edges.",
+   "how": "Put a dark band with a structure diagram in the middle of your case study, with one group highlighted.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Split Next Project screen",
+   "what": "The page ends with the same split block: 'Next Project' in white, right aligned, at the left half and the upcoming project title in peach at the right half, with 'SELECTED WORKS' and 'UP NEXT' small caps labels at the top.",
+   "how": "Finish each case study with a split screen: next project title on the right, pointing onward.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

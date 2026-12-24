@@ -1,0 +1,45 @@
+{
+ "summary": "A near empty white page with a small bordered header of grey pill links that flip to black on hover and one centred line of tiny capitals.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Bordered box of tiny pill links",
+   "what": "The fixed header is a small box with a hairline border at top left, holding a bold ( JJ ) mark and four links (Index of work, Information, Email, Instagram) as light grey tags in 10px capitals with 2px radius and 5px by 10px padding.",
+   "how": "Make the portfolio nav one small outlined box with short link tags, not a full width bar.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Grey tag flips to black",
+   "what": "On hover the Index of work tag changes from light grey with dark text to solid near black with white text. The page styles give a 0.4s transition for colour and background.",
+   "how": "Use the same flip for header links: light grey tag at rest, black with white text on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "type",
+   "name": "Tiny capitals centred in white space",
+   "what": "A single line, INDEPENDENT DESIGNER AND DEVELOPER, sits at the exact centre of the screen in 12px capitals with nothing around it. The page text is Neue Haas Grotesk at weights 400 throughout.",
+   "how": "Let a one line positioning statement sit alone in the centre of the home page.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Blue handwritten copyright",
+   "what": "At the bottom centre the copyright year appears in quotation marks in a bright blue handwritten style, which is the only colour and the only informal type on the page.",
+   "how": "Use one handwritten accent in one colour for a small sign off at the foot of the page.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Phone shows two links at a time",
+   "what": "At 390 wide the header box spans the width and shows ( JJ ) with two stretched tags, Index of work and Information. The other two links are not visible in the screenshot, so they are probably in a row that scrolls or wraps off screen.",
+   "how": "Check how the nav behaves on phone in the live page before copying it.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

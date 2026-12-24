@@ -1,0 +1,61 @@
+{
+ "summary": "A black and white split page with outlined pills that invert on hover and a live ticker line along the bottom.",
+ "elements": [
+  {
+   "type": "button",
+   "name": "Outlined pills that fill white",
+   "what": "Archive, Research and Selected are pills with a 2px white border on black, 24px Lausanne text and a fully round radius. On hover the pill fills white and the text turns black.",
+   "how": "Use outlined pills as nav that invert on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "nav",
+   "name": "Name left, pills right",
+   "what": "The header has 'Bareis + Nicolaus' in 72px at the top left and the first pills at the top right. A hairline separates it from the section rows Work, Info and Contact, each with a plus or pill at the right.",
+   "how": "Use stacked section rows with big titles, separated by hairlines, as the main menu.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Half black and half white page",
+   "what": "The page splits in two: a black text column at the left with the studio name, Info and Contact, and a white panel at the right with About, a photo and Creative Services.",
+   "how": "Split the screen into a dark navigation half and a light content half.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Lausanne titles over a serif body",
+   "what": "Titles are Lausanne at 72px and body text is Victor Serif at about 24px for the lead, with smaller serif for paragraphs in two languages (German then English in grey).",
+   "how": "Pair a clean grotesk for titles with a serif for reading text, and show the translation in grey under it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Tag pills as a section menu",
+   "what": "The row About, Creative Services, + Network and Features sits at the bottom of the left column as small pills, with the current one filled white. On phone they float over the text as Services, Contact and Imprint.",
+   "how": "Use a row of small pills as an in-page menu with the current one filled.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "footer",
+   "name": "Ticker line with live weather",
+   "what": "A strip along the bottom edge scrolls (probably a marquee) with the studio line, the email and live temperatures for two cities, divided by vertical bars.",
+   "how": "Add a thin ticker at the bottom with your contact and a city temperature.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Filter and info pills on phone",
+   "what": "On phone the first screen has a Filter pill at the top left and an Info pill at the top right above a full width photo, followed by pill tags above each text block.",
+   "how": "Put two pills at the top of the phone screen for the main actions.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

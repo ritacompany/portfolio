@@ -1,0 +1,61 @@
+{
+ "summary": "A calm portfolio with a plain four link header, an outlined tag pill style, a ruled hero with a huge light name and a rotating Open to opportunities badge.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Plain text header with a Work menu",
+   "what": "The header is 90px tall with no fill: the name at the left in 16px DM Sans and four links at the right (Work with a small chevron, About, Contact, Resume), all in the same dark text. The hover test on the name caught no change.",
+   "how": "Keep the header as plain text with even spacing and one chevron on the link that opens a menu.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Huge light name in capitals",
+   "what": "The name is set in Manrope at 112px, weight 500, in capitals with a line height equal to the size, sitting just above a hairline. A short intro in DM Sans 24px with a line height of 34px follows below, kept to about 800px wide.",
+   "how": "Use your name at 100 pixels or more with medium weight and a hairline right under it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Outlined tag pills",
+   "what": "Small pills with a 1px outline and fully round corners carry the roles in the hero (UX Researcher, UI Designer in light green) and, on the dark project area, the project types in light grey (UX/UI Design, Design System, E-commerce).",
+   "how": "Tag each project with outlined pills for discipline and type, and use a single tint for the hero tags.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "frame",
+   "name": "Single vertical rule on the left",
+   "what": "A 1px vertical line runs down the page about 16px from the left edge and crosses the horizontal hairlines, so the page reads like a drawing sheet.",
+   "how": "Draw one thin vertical rule on the left edge and let section lines cross it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "scroll",
+   "name": "Skills strip with slashes",
+   "what": "A full width band sets skills in capitals separated by slashes (Accessibility, Information architecture, UI design, Prototyping) and is cut off at both edges, so it is probably a marquee. It sits between the light hero and the dark work area.",
+   "how": "Put a slow skills strip between the intro and the work list as a divider.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Project blocks on dark",
+   "what": "Each project sits on charcoal with a wide rounded cover (about 1050px wide), the title at 40px below it, the tag pills and a short description kept to about 800px.",
+   "how": "Stack the work list as full width covers with the title, tags and one short paragraph under each.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Contact footer with local time",
+   "what": "The footer has Let's connect with a green arrow circle, the email underlined in grey, then three columns labelled Version, Local time and Socials in small grey capitals above white values, split by a hairline.",
+   "how": "End the page with the email, your local time and social links in three labelled columns.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A black story page with a huge serif headline that mixes upright and italic, artwork scattered around the first screen, lime pills and a giant wordmark with its letter outline drawn.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Serif headline with an italic word",
+   "what": "Your note says story and tone. Create freely is set at 148px in Affinity Serif, bold and centred, with the second word in a swashed italic. A plain 16px sans line sits under it and the artwork is scattered around.",
+   "how": "Set the hero in a bold serif and switch one word to italic to carry the tone.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Scattered artworks around the headline",
+   "what": "Six artwork pictures (a figure in a field, a raspberry on a toothbrush, a purple dog walk and a photo) sit at different sizes and heights around the centred text, and some are cut off by the screen edge. A small green dot follows near the text.",
+   "how": "Scatter a few of your own covers around the hero text at different sizes instead of a grid.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Left aligned header with one lime button",
+   "what": "The sticky 80px header has the logo and three links (Product and Discover with chevrons, Help) at the left and a lime Get Affinity button with a download icon at the far right. On hover Help gains a thin underline in the capture.",
+   "how": "Keep links at the left, send the one button to the far right, and underline links on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Lime and cream button pair",
+   "what": "Free for individuals is lime (rgb 167 241 117) and Get for enterprise is cream, both with 12px radius, 16px medium type and 8px by 16px padding. On hover the lime button gets slightly darker (rgb 150 217 105) over 0.1s.",
+   "how": "Use a lime and a cream button of the same size and darken the lime a step on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "hover",
+   "name": "Cover image grows 5 percent",
+   "what": "On a card of the What's New collage the picture scales up 5 percent inside its frame on hover. The frame stays put and the title below does not move.",
+   "how": "Scale the cover image slightly inside a fixed frame on hover.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "layout",
+   "name": "Pill switcher under a section title",
+   "what": "A segmented control with Vector, Pixel, Layout and Canva AI sits under the demo, with the active one in a bright cyan pill. A small grey line and an underlined link follow below.",
+   "how": "Use a small pill switcher to move between the case study's views.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Giant wordmark with drawn outline",
+   "what": "The footer ends on the word affinity set huge in cream across the whole width, with the n showing its vector outline, anchor points and a small name tag, as if being edited. A thin footer row of language, social icons and legal links sits at the bottom.",
+   "how": "Close the page with your name huge and show one detail of your craft such as an outline or a guide.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

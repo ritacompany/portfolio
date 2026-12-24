@@ -1,0 +1,61 @@
+{
+ "summary": "A white to full bleed video opening and a project hover that wakes the cover, with a quiet grotesk and mono tag set.",
+ "elements": [
+  {
+   "type": "scroll",
+   "name": "Small image that opens to full screen",
+   "what": "The first screen is white with a small framed video in the middle and a second image beside it. On scroll it grows to fill the screen with the line 'Shaping the next generation of brands that matter.' centred in white. The page loads Three.js or WebGL.",
+   "how": "Open the page with a small framed image that grows to full screen as you scroll.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Large light headline, tight tracking",
+   "what": "The statement is set in a regular weight grotesk (60px, -1.2px tracking, centred) in white over the video. Elsewhere text is 12 to 14px with -0.24px tracking and grey for secondary lines.",
+   "how": "Set big statements in a regular weight with slightly negative tracking, and keep supporting text small and grey.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "hover",
+   "name": "Cover wakes on hover",
+   "what": "On hover the project cover (Oura) changes from one frame of the ring to another, and a thin circle cursor appears on the image. Tag chips under the image stay in place.",
+   "how": "Let the project cover play or shift a frame on hover, and add a small ring cursor.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "card",
+   "name": "Mono tag chips under covers",
+   "what": "Under each project cover, the services sit as small grey boxes with square corners in a mono face, in caps: brand strategy and identity, website experience, art direction, CGI and animation.",
+   "how": "Show services as small mono chips under each project so the scope is clear at a glance.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "layout",
+   "name": "Left label, wide text column",
+   "what": "The About block has a small 'About' label at far left, then a hairline, then a brand name at left and a three line statement in large type starting at about a third of the width.",
+   "how": "Use a left rail for labels with the statement starting at the second column.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Dark footer with live clocks",
+   "what": "The footer is near black with 'Locations' at left, two cities with their addresses and analogue clock faces that show the live time, then link columns with arrows on external links.",
+   "how": "Add clocks for where you work to the footer, in thin grey lines on a dark ground.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "button",
+   "name": "Black cookie buttons with a grey reject",
+   "what": "Cookie banner has two solid black rectangles (Accept all, Cookie settings) and a pale grey Reject, all with square corners. The hover pair showed no visible change.",
+   "how": "Use solid black square buttons and a muted grey one for the secondary action.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  }
+ ]
+}

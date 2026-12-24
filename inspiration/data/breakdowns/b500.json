@@ -1,0 +1,61 @@
+{
+ "summary": "A bare white page where each project cover swaps to a grid of its own images on hover, with a quiet serif and sans pairing.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Cover swaps to a grid of project images",
+   "what": "On hover the single cover photo is replaced by a 4 by 4 grid of small images from that project on light grey tiles, with a round black cursor dot sitting on top. The card text underneath stays put.",
+   "how": "Use it on the work index: hover a project and the cover turns into a contact sheet of the screens inside the case study.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Three spaced items in a fixed bar",
+   "what": "A fixed bar 45px tall with no background: the name at far left, a grey tagline in the middle, then About and Contact at the right edge. Items are set in Lora at 20px with slightly tight tracking.",
+   "how": "Use a transparent top bar with name left and two links right, so the first screen stays empty and calm.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Serif nav over a small grotesk",
+   "what": "Navigation is a 20px serif (Lora) while everything else is a tiny grotesk, about 11px (Zalando Sans), with titles in black and the discipline line in grey.",
+   "how": "Pair a serif for name and links with a small sans for captions so the two jobs read differently.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Four equal portrait columns",
+   "what": "Covers sit in four equal columns with about 18px side margins and tight gutters. Each has the title in black and the services in grey on two lines below, left aligned to the image edge.",
+   "how": "Copy the caption pattern: black title, grey service line, both flush with the cover's left edge.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "cursor",
+   "name": "Round black dot cursor",
+   "what": "A small solid black dot replaces the pointer and sits over the hovered cover. It is grey on the phone layout. The page loads GSAP and Lenis, though only the dot and the swap are shown in the captures.",
+   "how": "Use a small plain dot as the only cursor change, so images stay clear of heavy effects.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "footer",
+   "name": "Footer as one line of facts",
+   "what": "The page ends on a single row: a bird mark at left, email in serif with an availability line in small caps below, the studio address, LinkedIn and Instagram, and the year in grey at right.",
+   "how": "Put availability and contact in one footer row with the mark at the left edge.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Single column of covers on phone",
+   "what": "On a phone the covers stack as one large image with title and services below, and the two nav links wrap onto two lines, About above Contact, shifted to the right.",
+   "how": "Let the work index fall to one big cover per screen on mobile instead of shrinking a grid.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

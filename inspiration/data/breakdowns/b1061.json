@@ -1,0 +1,45 @@
+{
+ "summary": "A plain monospace CV page on grey, with caps rows, bracketed icons and a theme switch.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "All caps mono, one size",
+   "what": "Everything is set in iA Writer at 16px in uppercase on one grey page, in dark grey, with line height 24px. There are no headings, only blank lines between groups.",
+   "how": "Set a whole page in one mono size, and use blank lines instead of headings.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Left aligned rows with date columns",
+   "what": "Employers sit in rows with the name, then the years aligned in a column ('2024 to an open dotted end', '2023 to 2024'), so the dates line up down the page.",
+   "how": "Line up the dates in a column using a mono face so a CV reads as a table.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Links marked with bracket icons",
+   "what": "Each link has a small bracket mark at the far right on phone: [↗] for external links, [+] for email and [-] for the misc row. On desktop the links are plain words with no marks.",
+   "how": "Use bracket icons to tell apart external links, expand and collapse.",
+   "seen": "phone",
+   "shot": "m"
+  },
+  {
+   "type": "nav",
+   "name": "Theme as the only control",
+   "what": "The only control is the word THEME at the bottom left, and on phone a bracketed up arrow, with the page name P.CV at the top left.",
+   "how": "Keep the controls to a single quiet word at the bottom of the page.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "colour",
+   "name": "Flat grey ground with one dark text colour",
+   "what": "The page is a single flat light grey with text in a darker blue grey (rgb 54, 54, 62) and no other colour.",
+   "how": "Use a flat grey page and one text colour for a very restrained look.",
+   "seen": "first screen",
+   "shot": "top"
+  }
+ ]
+}

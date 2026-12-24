@@ -1,0 +1,53 @@
+{
+ "summary": "A pale grey page with chunky geometric shapes, hairline panels and a full colour menu that opens in gold.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Menu word with a dot",
+   "what": "The bar has a square logo at the left and the word Menu with a black dot at the right, separated from the page by a hairline. The first screen is otherwise empty.",
+   "how": "Use the word Menu with a plain dot instead of a burger icon.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Shape grid as the hero",
+   "what": "The hero is a grid of 18 blue and black shapes (circle, square, diamond, arrow and star) with a lowercase 'cinco.' at the bottom right, on a light grey page.",
+   "how": "Build an image from a small set of shapes in two colours.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Hairline panels in a split page",
+   "what": "Content sits in panels divided by thin black lines: a left narrow column with labels (Studio, then the social links) and a wider right column with the image or the text.",
+   "how": "Use thin dividing lines to make a left label column and a main column.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Bold sans over a plain text face",
+   "what": "Headings use Satoshi in bold (46px and 76px), while body copy is Roboto at 18px with a 30px line height and slightly tight tracking.",
+   "how": "Pair a bold geometric sans for headings with a very plain regular face for paragraphs.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "transition",
+   "name": "Menu opens as a gold sheet",
+   "what": "The menu is a full gold panel with a big black number 5 built from shapes at the right, links in a list at the left and a small circle arrow. It appears over the page.",
+   "how": "Open the menu as a coloured panel with a large mark filling the other half.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "cursor",
+   "name": "Small black dot cursor",
+   "what": "A small solid black dot follows the pointer in the top left of the captures, as on the phone. The page loads GSAP.",
+   "how": "Use a plain black dot as the cursor on a light page.",
+   "seen": "first screen",
+   "shot": "top"
+  }
+ ]
+}

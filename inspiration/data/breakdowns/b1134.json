@@ -1,0 +1,61 @@
+{
+ "summary": "A dark navy case study with a bright blue back pill, a three-part Goal, Hypothesis and Result row and component state tables on light panels.",
+ "elements": [
+  {
+   "type": "button",
+   "name": "Blue back pill that flips to white",
+   "what": "'Back to Homepage' is a blue pill (rgb 6,127,240) at the top left, 16px white text, 12px by 16px padding. On hover it turns white with dark text (85% black) and keeps its blue outline. Only an opacity change is set in the page code, so the flip comes from the colours.",
+   "how": "Use a bright pill as your back link and invert it to white on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "nav",
+   "name": "Floating light and dark switch",
+   "what": "A small round-ended switch sits fixed at the bottom left with a sun and a moon icon, the active one in a blue circle. There is no header; the back pill at the top left is the only navigation.",
+   "how": "Offer a small sun and moon switch in the bottom corner of your case studies, with no header at all.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Goal, Hypothesis and Result in three columns",
+   "what": "Under the title, three equal columns with a white label and a grey 18px paragraph explain the case in one glance: Goal, Hypothesis and Result. A hairline closes the block, and the 'Press Coverage' link under the Result is underlined in blue.",
+   "how": "Summarise each case study as three columns: goal, hypothesis, result, before any long text.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Large title, then a narrow reading column",
+   "what": "The h1 is Inter Tight 60px, weight 500, in near white on navy, running across the full width and wrapping to two lines. The text below shifts into a column about 720px wide starting at 360px, with 32px section titles and 18px body in white.",
+   "how": "Let the title run wide, then pull your text into a narrower, indented column.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Blue-bar quote and light state panels",
+   "what": "A pull quote has a thick blue bar at its left and a slightly lighter navy fill. Component examples sit in wide light grey panels with blue and dark pill labels above each state (String Cell, Hover, Focused, Pressed), so the white panels pop out of the dark page.",
+   "how": "Show your design system states on light panels with a pill label per state, inside a dark case study page.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  },
+  {
+   "type": "casestudy",
+   "name": "Process line written as an arrow chain",
+   "what": "The process and variable sequence are written as one line of steps joined by arrows ('Assess Current State -> Establish Foundations -> Build Components -> Enable AI -> Scale Adoption'), each as a short heading with a paragraph after.",
+   "how": "Write your process as one arrow line before the detail so the whole story is visible in a glance.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Next project title and plain link list",
+   "what": "The page ends with a hairline, 'Next Project' in a small grey label with the next title in 28px white, and a column of blue links (LinkedIn, Portfolio 2021, Portfolio 2018) at the bottom left, with a small copyright.",
+   "how": "Finish with a hairline, a next project title and a short link column.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

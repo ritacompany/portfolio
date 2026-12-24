@@ -1,0 +1,61 @@
+{
+ "summary": "A friendly, almost default-looking page with chunky pill buttons that get a hard offset shadow on hover, and a hero made of a sample canvas with cards.",
+ "elements": [
+  {
+   "type": "button",
+   "name": "Small buttons that gain a hard shadow",
+   "what": "The nav buttons (Pricing, Apps) are small rounded boxes with a 1px grey border, a half-white fill, 15px Helvetica text and 5px by 9px padding. On hover, Pricing fills grey (rgb 216,216,216) and gets a hard 2px by 2px shadow at 25% black, with no blur. The 'Open Kinopio' button is mint green with a thin dark border.",
+   "how": "Use a flat 2px offset shadow, no blur, as your hover for buttons, so they look like they lift off the page a little.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "nav",
+   "name": "Logo left, three buttons right, nothing else",
+   "what": "The fixed 46px header has only a small teal character logo at the far left and three buttons at the far right: Pricing, Apps and the mint 'Open Kinopio'. There is no bar or background, so the buttons float above the white page. The mint one repeats in the page body.",
+   "how": "Cut your nav to a logo and two or three buttons with one in an accent colour, floating over the page.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Mint button gets the same shadow",
+   "what": "On 'Open Kinopio' the hover test read a box shadow going from none to 2px by 2px at 25% black. No colour change was seen in the capture, so the shadow is the whole effect.",
+   "how": "Keep one hover rule for every button: the same small hard shadow, so the site feels consistent.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "layout",
+   "name": "Narrow centred column with a live sample",
+   "what": "Text sits in a single column about 440px wide, left aligned, starting about a quarter of the way in from the left, under a heavy italic wordmark with a small stacked tagline. Under it a hero picture of cards joined by coloured lines on a dotted ground shows the product itself, sitting at about 700px wide.",
+   "how": "Hold your About page text to one narrow left aligned column and put one picture of the real work wider underneath.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Big rounded colour panels per feature",
+   "what": "Each feature group sits in a large rounded panel (about 16px radius) in a deep colour: dark green, wine, grey green. A heading and text are on the left and a smaller dark inset picture on the right, so the screenshot reads as a window within the block. Chips in light turquoise label the use cases.",
+   "how": "Wrap each case study section in one solid colour rounded panel so sections stay separate when scrolling.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Three display voices over plain sans",
+   "what": "The wordmark is a heavy italic (baustrabe, 54px), section heads are a wide caps face (microgramma, 20px) and body is Helvetica Neue 15px. Links are default blue underlined, as on the first Web pages.",
+   "how": "Use one distinctive face for your name only and keep everything else in a plain sans.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "footer",
+   "name": "Signed note and a dark rounded link box",
+   "what": "Before the footer there is a personal note ('Hi I'm Piri...') with a handwritten signature image and an email link. The links sit in a dark green rounded box in four columns with white underlined text and caps headings.",
+   "how": "End your About page with a first person note and a handwritten signature before the footer.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

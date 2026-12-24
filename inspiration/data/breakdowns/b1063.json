@@ -1,0 +1,53 @@
+{
+ "summary": "A one-screen portfolio built as a bento of tiles: a 3D figure, project covers, a bio card, a live ticker and a floating chat pill.",
+ "elements": [
+  {
+   "type": "card",
+   "name": "Tile that zooms and captions on hover",
+   "what": "Project tiles start as dark empty rounded boxes. On hover the cover scales up to 1.06 and fades in, a small open-in-new arrow appears at the top right and a one line caption shows at the bottom left ('I'm co-founder of Juna, a South Asian inspired shoe company...'). The capture shows the cover and caption in the hovered frame.",
+   "how": "Use it on your work index: tiles stay quiet, then the cover grows slightly and a one line caption and an open arrow appear.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Name and live ticker bar",
+   "what": "A fixed top row has the name 'ARJUN MAHESH' in small caps at the left, a scrolling line at the middle ('12:50:07 AM NYC', 'Now Playing: ArjTapes Radio', 'Head of Design @ Hebbia') faded at the ends, and a round mute button with an image at the right. There are no page links.",
+   "how": "Replace your nav with your name plus a slow ticker of role, local time and what you are listening to.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Floating chat pill",
+   "what": "'Chat with Arjie-PT' is a dark grey pill fixed at the bottom centre, 14px text, with 12px by 24px padding and a faint border. On hover the fill lightens a step and the text goes from 90% to full white. The capture also shows small corner brackets and a dot around the cursor over it.",
+   "how": "Keep one fixed pill at the bottom of your page for contact, lightening on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "cursor",
+   "name": "Corner bracket cursor",
+   "what": "The page has a custom cursor. The hover frames show four small corner brackets with a dot at the centre around the pointer. The brackets show on tiles and on the pill.",
+   "how": "Draw a small corner bracket cursor on your tiles so they feel like items being selected.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "layout",
+   "name": "Bento grid with a text card",
+   "what": "The first screen is a grid of rounded tiles with a 6px gap: one tall tile with a 3D figure and arrows, two cover tiles, a tall image tile, and a dark card holding a row of social icons with the bio at the bottom in 14px grey text with underlined links. Everything reaches the screen edges.",
+   "how": "Build your home as a bento where the bio card sits among the covers and the icon row sits at the top of it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Career list with hairlines",
+   "what": "A black card lists employers in rows: bold company at the left, role in grey in the middle and years at the right, with a hairline between rows and wide letter spacing. About 46px per row.",
+   "how": "Use the same three column list for your experience: employer, role, years.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  }
+ ]
+}

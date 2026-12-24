@@ -1,0 +1,61 @@
+{
+ "summary": "A dark page with a thin sticky bar, a centred headline with one green phrase, light pill buttons and a tab list where the active item gets a pill and the panel beside it swaps.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Centred links with pills on the right",
+   "what": "A 65px sticky bar has the logo on the left, five links centred in the middle at 16px, then Log in as plain text and Sign up as a light pill on the right. Above it sits a full width lime announcement strip with a Learn more link and arrow. When scrolled, the logo shrinks to its mark only.",
+   "how": "Centre the portfolio links, put one pill on the right and shrink the wordmark to a mark once the page scrolls.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Light pill beside a dark pill",
+   "what": "Get started is a light pill with dark text and Contact us is a dark pill with a faint white fill (5 percent) and a 1px border. Both have 48px radius, 6px by 16px padding and a 0.15s colour transition.",
+   "how": "Pair a filled light pill for the main action with a faint dark pill for the second, same size and shape.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Headline with one coloured phrase",
+   "what": "The 60px headline is centred in Diatype at weight 500 with tight negative tracking, and only the words production AI are lime green. A grey 16px sub line sits under it, also centred.",
+   "how": "Colour one phrase of the hero line with a single accent and keep the rest off white.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Vertical tab list beside a panel",
+   "what": "Four product names with small icons stack in a narrow left column, and the active one sits in a dark rounded pill. Next to it is a short text block with a two by two grid of small headings and grey paragraphs, and a dark framed panel with a demo fills the right half.",
+   "how": "Use a left column of project names with an active pill and swap the description and image on the right.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "frame",
+   "name": "Dark panels with a 1px edge",
+   "what": "Demo panels are slightly lighter than the page with a hairline border and about 7px radius. Inside are small mono labels in capitals and small hexagon grids.",
+   "how": "Frame the case study images in a plain panel with a hairline border and small radius instead of a shadow.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "hover",
+   "name": "Hover tests caught no change",
+   "what": "The tests on the links, the button and the card produced identical before and after screenshots, so no hover effect was recorded. The page styles show a 0.15s colour fade on buttons and 0.2s on the product pills.",
+   "how": "Open the live page and hover the nav, the pills and the model chips to see what they do before copying.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "footer",
+   "name": "Footer columns with round social icons",
+   "what": "A large wordmark sits left with five link columns to the right, each with a white heading and grey links. A hairline separates the bottom row with five small round social icons, two legal links and the copyright at the far right.",
+   "how": "Put the wordmark left and links in columns, with a thin line above a row of round icons.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

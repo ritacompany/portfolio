@@ -1,0 +1,5 @@
+{
+ "blocked": "The page shows a plain 'upstream request failed' error and nothing else.",
+ "summary": "Could not be picked apart: the page returned an error (502) and loaded no content.",
+ "elements": []
+}

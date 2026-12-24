@@ -1,0 +1,61 @@
+{
+ "summary": "A warm cream page with a serif headline, tabs with a progress line and a block that breaks down the problem as warning cards.",
+ "elements": [
+  {
+   "type": "casestudy",
+   "name": "Problem as stacked warning cards",
+   "what": "Under 'Stop fighting your systems. Put the spreadsheets down.' a pink card labelled 'Failure warning' lists reasons that off the shelf tools and ERPs fail, each as a short title and a few lines with a striped divider between them. This is the breakdown you noted.",
+   "how": "Break a problem into a few bordered cards with one bold title and two lines each.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "nav",
+   "name": "Muted links with a grey hover box",
+   "what": "A sticky bar of 80px: logo at the left, four links in muted grey in the middle, and Login with a green Book a demo button at the right. On hover Platform turns dark and gets a pale rounded box.",
+   "how": "Mute the nav at rest and darken the hovered link inside a pale box.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Serif headline with a sans body",
+   "what": "The headline 'Software for operations that don't fit in a box' is set in a brown serif at 48px, while body copy is a grotesk (Söhne) at 18px in grey. Section titles in the centre use Söhne at 39px bold.",
+   "how": "Use a serif for the main line and a plain grotesk for the rest.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Tabs with an underline progress",
+   "what": "Six tabs (Powerful tools, Complex workflows and four more) each have a bold title and a grey line, with a thin line under them where the current one is filled green.",
+   "how": "Use tabs with a short grey sub line and a progress underline to move through features.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Product window in a teal frame",
+   "what": "The product screenshot sits inside a rounded window on a teal gradient panel with 8px corners, full content width.",
+   "how": "Place a product shot on a coloured gradient panel to frame it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "footer",
+   "name": "Dark green closing card",
+   "what": "The page closes with a dark green rounded block holding 'Built by operators, for operators', a short paragraph, round compliance badges and link columns, with a thin row for legal links.",
+   "how": "End on a single dark coloured block that holds the about line and the links.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "colour",
+   "name": "Cream ground with one green",
+   "what": "The ground is a warm off white with brown text, and green appears only on the demo button, the tab line and the closing block.",
+   "how": "Keep one green as the only strong colour on a cream page.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  }
+ ]
+}

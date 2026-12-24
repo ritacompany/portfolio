@@ -1,0 +1,61 @@
+{
+ "summary": "A dark page with a glowing green accent, a header with a pill around the active link and rounded dark cards that each carry a coloured tag, a mono label and a small live demo.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Centred switch with a pill on the active link",
+   "what": "The 68px sticky header has the wordmark on the left, two centred links where the active one has a dark grey pill, then Sign in as plain grey text and a green Get started pill with a soft glow. On phone it becomes the green button and a round menu icon.",
+   "how": "Centre two or three links with a pill on the active one and keep one coloured action on the right.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Green pills with a glow",
+   "what": "Get started and Get started free are lime pills with black text at weight 600 and a soft green glow around them. The second action is a plain white text link with an arrow, See how it works. The styles list a 0.25s box shadow and 0.3s radius change.",
+   "how": "Give the one main action a colour and a faint glow, and make the second action a text link with an arrow.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Tight bold headline and mono eyebrow",
+   "what": "The 74px headline in Gramatika is bold with negative tracking, line height under 1 and one lime word, income, with a faint glow behind it. Above it a tiny green capital label with a dot says FOR CREATORS. Body copy is 17px at 62 percent white.",
+   "how": "Put a small tracked eyebrow label over a tight bold headline and colour one word.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Three cards with coloured tags",
+   "what": "Three dark rounded cards (about 20px radius, hairline border) each start with a small outlined tag in its own colour (green, pink, blue), then a bold title, grey text and a small visual such as a bar chart or a grid of payment chips at the bottom.",
+   "how": "Use rounded cards with a tag colour per case study and a small visual proof at the bottom.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Left text beside a live mock",
+   "what": "Sections put the eyebrow, headline, paragraph and three check marked lines on the left, and a dark chat window with a typing indicator on the right. Text stays within about 480px.",
+   "how": "Use a narrow text column on the left and a framed mock on the right for each case study block.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "hover",
+   "name": "Hover tests caught no change",
+   "what": "The tests on the header link and the button produced matching before and after images, so no hover state was recorded. The page styles show a 0.15s colour fade on the nav pill and a 0.3s radius change on the buttons.",
+   "how": "Hover the buttons in the live page to see the radius change before copying it.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "footer",
+   "name": "Footer with small caps headings",
+   "what": "A closing line and two buttons sit above a hairline. Below it, link columns have tiny tracked capital headings (AGREEMENTS, PRIVACY AND DATA) over grey links, with the copyright left and three round social icons right.",
+   "how": "Use small tracked capital headings over grey links in the footer.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

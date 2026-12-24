@@ -1,0 +1,53 @@
+{
+ "summary": "A huge sans headline with a hairline bar, and a nav link underline that slides in on hover.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Hairline bar with split links",
+   "what": "The bar is 83px tall with the logo at far left, the year, three links, a language switch (SR) at the centre and Contact at the right, all in small type separated by thin vertical lines on a translucent bar.",
+   "how": "Split the bar into cells with hairlines, and put the year and language switch in the middle.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Underline appears on nav links",
+   "what": "On hover the 'About us' link gets a white underline that spans the word, and the facts show the inner text moves about 15px. The page uses Webflow.",
+   "how": "Use a plain underline that appears on hover for the nav links.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Very large headline at 144px",
+   "what": "The first screen headline is Inter Tight at 144px, weight 500, with a line height under one (129.6px), in white, left aligned to the page edge and sitting right under the bar.",
+   "how": "Set the hero line huge, medium weight and tightly leaded, flush left.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Numbered accordion for services",
+   "what": "The Solutions section shows a huge title, then rows numbered 01 with a name and a close cross. An open row splits into a short text column and a list of sub services with dots, divided by hairlines.",
+   "how": "Use numbered rows that open into text and a short list.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "frame",
+   "name": "Logo wall in grey tiles",
+   "what": "Client logos sit in a four column grid of light grey tiles with about 6px radius and small gaps.",
+   "how": "Show clients or tools in a uniform grid of soft grey tiles.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Giant call to action line",
+   "what": "The page ends with 'Interested in working with us?' in small type and 'Send Inquery' (spelled so on the page) in a huge headline, then contact links with a diagonal arrow and a thin legal row.",
+   "how": "End on one giant line as the only call to action.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

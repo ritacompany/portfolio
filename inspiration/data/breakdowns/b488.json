@@ -1,0 +1,61 @@
+{
+ "summary": "A one screen portfolio in monospace capitals where a boxed white info card, a project list with a highlighted row and a full screen background that changes per project replace a normal nav and grid.",
+ "elements": [
+  {
+   "type": "card",
+   "name": "Project list that drives the background",
+   "what": "The work list is plain monospace capitals in two columns, with the project name on the left and the type and year on the right. The top row is highlighted with a white bar, and the full screen image or video behind the page differs between the top screenshot and the end screenshot, so the background probably follows the list.",
+   "how": "Make the work index a text list where hovering or selecting a row swaps the full screen cover behind it.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "White info card as the nav",
+   "what": "A white card with 12px padding and 2px radius sits top left holding the name, the role in grey, five links (Work, Alter-ego, Journal, Information, Archive, Contact) in a column and an Expand control. A hairline splits it from a lower half with a black count badge and the email underlined.",
+   "how": "Replace the header bar with one small white card that holds name, links and email.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Name dims to 65 percent",
+   "what": "On hover the name in the card drops from full strength to 65 percent opacity, as the before and after crops show. The test on the cover itself recorded no style change.",
+   "how": "Dim a link to about 65 percent on hover rather than recolouring it.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "All caps monospace at one size",
+   "what": "Everything is set in Fragment Mono at around 12px in capitals, with the role and secondary text in grey. Section tags such as SELECTED WORK use the same size inside a small white label.",
+   "how": "Use one mono face at one size for all small text and make hierarchy with grey and white labels only.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Info pinned to the screen edges",
+   "what": "A tagline sits top centre, the place in the top middle right, the live local time top right, social links bottom left, and a round Click and hold button bottom right. The list sits in the middle with the card top left.",
+   "how": "Pin small facts to the corners of the viewport, such as city, time and social links.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Round click and hold control",
+   "what": "A 50px outlined circle with three dots sits bottom right with the words CLICK AND HOLD beside it. Bottom left says PRESS ESC FOR EFFECTS. The screenshots do not show what these do.",
+   "how": "Add one small hint control in a corner for a hidden extra, and say plainly what it does.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Phone keeps the same card",
+   "what": "At 390 wide the white card spans the width with Menu in place of the link column, the list stays in two columns and the social links stay along the bottom over a full screen photo.",
+   "how": "Keep the card and list on phone and collapse only the links into one Menu word.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

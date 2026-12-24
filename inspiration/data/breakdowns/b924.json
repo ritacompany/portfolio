@@ -1,0 +1,61 @@
+{
+ "summary": "A black page with tight Inter headlines, mono labels, a numbered section structure and a hairline outlined Log in pill next to a white Sign up pill.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Black header with a gradient top strip",
+   "what": "A thin banner with a halftone dot texture at both ends carries one line of text above a black 64px header. The header has the logo, five links with chevrons on some, then Discord, GitHub count, an outlined Log in pill and a white Sign up pill at the right.",
+   "how": "Group the small social links with the two pills at the right and keep the main links at the left.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Outlined pill beside a white pill",
+   "what": "Log in is a fully rounded pill with a 1px grey border and white text, and Sign up is filled white with black text. On hover the Log in border goes from grey (rgb 97 100 107) to white. In the hero, Get started is white and Read the docs is outlined.",
+   "how": "Use a hairline outlined pill for the second action and brighten its border on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "type",
+   "name": "Tight sans headline with mono labels",
+   "what": "The hero headline is Inter at 56px with -2.24px tracking, left aligned and two lines tall, with one underlined dotted word. Small capital labels in a mono font such as NEON IS PART OF THE DATABRICKS PLATFORM sit above sections.",
+   "how": "Use a tightly tracked sans for headlines and a small mono capital label above each section.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Stepped columns that climb",
+   "what": "Five feature columns start at different heights, each lower or higher than the last, so the row steps across the screen. Each has a bold lead word, grey text, a Learn more link with an arrow and a small visual below.",
+   "how": "Offset a row of project columns in steps so it does not read as a flat table.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Big ghost numbers beside statements",
+   "what": "Sections are numbered with a huge dark grey 01 and 02 at the left and a small red caret label above. The statement sits to the right, with a white first sentence and a grey second one.",
+   "how": "Number case study sections with a huge dim figure at the left of the heading.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "background",
+   "name": "Pixel type and halftone textures",
+   "what": "A banner and the closing image use a halftone dot pattern, and one section sets WHERE STARTUPS START in a pixel style capital face on a dark green highlight bar. A loading box shows a block progress bar at 21 percent.",
+   "how": "Use one pixel style heading as an accent in an otherwise clean page.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Image band, then thin footer grid",
+   "what": "The page ends on a dimmed halftone world image with a white statement and the buttons Get started, Read the docs and a green npx neon init copy button. A footer of five link columns and a status line with a green dot follows.",
+   "how": "Close with a dimmed image band holding one line and two buttons, then a small footer.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

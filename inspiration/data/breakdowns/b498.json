@@ -1,0 +1,61 @@
+{
+ "summary": "A plain text page with one 690px column where each project is a small square image beside a title, a line of meta and a short paragraph, which fits your note about simple still projects.",
+ "elements": [
+  {
+   "type": "card",
+   "name": "Still project rows with a square thumbnail",
+   "what": "Each project is a row: a 200px square thumbnail with small rounded corners on the left, then a 19px title with a small arrow, a black line of years and roles, a grey paragraph and underlined source links. Rows are about 240px apart. Nothing moves on the page.",
+   "how": "Use it for a simple work list: small thumbnail, title, one line of facts and a short summary, without any hover.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "One narrow column in the middle",
+   "what": "All content sits in a column about 690px wide, centred with wide white margins, from the portrait through the last table. The thumbnail takes the left 200px and text the rest.",
+   "how": "Hold the whole page to one narrow column so it reads like a document.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Inline links instead of a nav",
+   "what": "There is no header bar. Three underlined grey links (Email, Google Scholar, CV) sit under the intro paragraphs at 15px. Section titles such as Academic Research and Professional Projects at 19px serve as the only landmarks.",
+   "how": "Drop the header and put three plain links under the bio, then use section titles for orientation.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Underlined grey text links",
+   "what": "Links are grey text with a thin underline close to the baseline, no colour change in the screenshots. External project titles carry a small diagonal arrow after the name.",
+   "how": "Style every link as grey underlined text and mark outside links with a small arrow.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Black lead, grey support",
+   "what": "The first paragraph is black at 17px, the second and all descriptions are grey at the same size, with slightly tight tracking in Inter and a 27px line height. Titles are weight 500 and meta lines are black at regular weight.",
+   "how": "Use black for the claim and grey for everything that supports it, in one size and one family.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Ruled table for patents",
+   "what": "The Intellectual Property list is a three column table with the number and arrow at left, the status in the middle and the year right aligned, split by 1px light grey rules.",
+   "how": "Use a ruled table for facts such as talks, awards or press with the year on the right.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "layout",
+   "name": "Phone stacks image under the title",
+   "what": "At 390 wide the portrait is smaller, the paragraphs fill the width and each project shows its title and meta first with the thumbnail underneath instead of beside it.",
+   "how": "On phone put the project title first and the thumbnail after it.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A bright blue portfolio with heavy capitals, white and outlined buttons in the same shape, a curved bottom edge on the hero and large alternating project rows.",
+ "elements": [
+  {
+   "type": "button",
+   "name": "Filled and outlined button pair",
+   "what": "See the work is a white button with blue text and View resume is the same size with a 1px white outline and no fill. Both have 10px radius, 16px semibold capitals and about 68px height. Project rows use a solid blue View project button, and the page styles give a 0.1s colour fade.",
+   "how": "Use one solid and one outlined button in the same size for the two main actions.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Right aligned links and a boxed icon",
+   "what": "A blue bar 84px high has the square logo at the left and Work, About, Contact then a LinkedIn icon inside a 1px outlined rounded box at the right. The bar stays fixed and blue over the white sections. The hover tests failed here, so no hover is shown.",
+   "how": "Put a boxed icon at the end of the links for the one outside profile you want people to open.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Heavy capitals with a small intro line",
+   "what": "A tiny capital line (Hola I'm Leo, product designer) sits over a headline in Archivo Black capitals at about 46px and more, three lines tall. Body text is in Space Grotesk at 17px to 18px with the key numbers in bold.",
+   "how": "Pair a very heavy display face with a light sans body and bold only the key facts.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "frame",
+   "name": "Curved bottom edge on the hero",
+   "what": "The blue hero ends in a large rounded bottom that curves up into the white page. The contact block near the page end repeats it as an outlined curve, so the page is cut into rounded sections.",
+   "how": "Round the bottom corners of the hero and the contact block hard instead of using a straight line.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Alternating project rows",
+   "what": "Each project is a half and half row: a capital client name in grey, a blue headline in capitals, one line of description and a blue View project button on one side, and a large rounded cover on a bold colour on the other. The side flips on the next project.",
+   "how": "Flip the text and cover sides on each project to keep a long list moving.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "hover",
+   "name": "Project cover shows no change",
+   "what": "The test on the Optiwatt cover recorded no style change and the two screenshots look the same. The cover has 8px rounded corners on a light grey tile.",
+   "how": "Check the live page to see whether the covers move before copying anything.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "footer",
+   "name": "Name footer with link list",
+   "what": "The footer sets the name in blue capitals with a blue heart, a short Explore list of underlined blue links and an email signup box with a blue Sign up button.",
+   "how": "Close with your name big in the accent colour and a short list of links.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

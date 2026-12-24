@@ -1,0 +1,61 @@
+{
+ "summary": "A near black page with a glowing colour gradient around the first screen, a two tone headline and an email field that sits attached to its button.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Two tone headline and grey support",
+   "what": "Your note is messaging. The headline Your daily list of fresh freelance leads is Instrument Sans at 72px, weight 500, with the first line white and the second grey. Section headlines repeat it with a white and a dim half, and body text is 18px Inter at 60 percent white with key phrases in full white.",
+   "how": "Write headlines as a clear promise, with the second half dimmed, and bold key words in the support line.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "button",
+   "name": "Email field fused to the button",
+   "what": "The sign up is one rounded dark field with Enter your email on the left and a red orange Join the beta button inside its right end. A small line under it says the first 100 sign-ups get a lifetime discount. On phone the button drops under the field full width.",
+   "how": "Use one input with the button inside it for a single action, and stack them on phone.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Beta button brightens on hover",
+   "what": "The ghost Join the beta pill at the top right moves from 10 percent to 20 percent white fill on hover over 0.2s, with a 1px faint border.",
+   "how": "Use a frosted pill at the top right that gets brighter on hover.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "background",
+   "name": "Glowing gradient frame around the hero",
+   "what": "The first screen sits inside a large rounded frame with a blue, pink and orange glow curving round the edges and a dark centre, then the rest of the page is flat near black.",
+   "how": "Give only the hero a glowing colour edge and keep every other section flat.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "scroll",
+   "name": "Three step cards in a tilted row",
+   "what": "The solution section shows three overlapping cards tilted in a fan, each with a numbered red label (Orbi scans the web, Rates each lead for quality, Adds it to your feed) and handwritten style arrows between them. The page loads GSAP.",
+   "how": "Explain a process with three tilted cards, numbered with small red labels.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "nav",
+   "name": "Logo and one pill, no menu",
+   "what": "The only chrome is a logo mark at the top left and a frosted Join the beta pill at the top right. There are no links, which keeps the page to one action.",
+   "how": "On a one page site use only a mark and one pill in the header.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Handwritten note beside the card",
+   "what": "A small handwritten line with a curled arrow, Orbi makes finding leads this easy, points at the dark lead list card.",
+   "how": "Add one handwritten note with an arrow beside a key image.",
+   "seen": "first screen",
+   "shot": "top"
+  }
+ ]
+}

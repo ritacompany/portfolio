@@ -1,0 +1,61 @@
+{
+ "summary": "A cream page with a thick dark frame around a bright green title card, a big light serif headline and a team row with icons and avatars.",
+ "elements": [
+  {
+   "type": "frame",
+   "name": "Hero card with a thick dark bottom edge",
+   "what": "The first screen ends in a big rounded card (about 16px radius) filled with solid lime green, with a thin dark outline and a heavier dark edge at the bottom, so it reads like a raised tile. The brand mark and a dark pill label ('Consumer') sit centred, with 'Figma Design System' under it.",
+   "how": "Open your case study with a full-width coloured card in the client's colour, a heavier edge at the bottom, and the title centred.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Quiet text nav with a round mode toggle",
+   "what": "The header is static and flat: a script wordmark at the left and four 16px links at the right (Case studies, About, Articles, Learn with a small diagonal arrow), then a small round outlined dark mode button. The page is a pale cream (rgb 255,253,247).",
+   "how": "Keep your nav as four plain links and a round toggle, with the arrow marking the one external link.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Pale green pill behind the hovered link",
+   "what": "On hover the 'Case studies' link gets a soft pale green rounded background (rgba 229,249,227 at 50%). Text colour does not change.",
+   "how": "Use a faint tinted pill behind the hovered nav link, in a colour taken from your palette.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Large light serif title over sans body",
+   "what": "The case study title 'Making Wise Design multi-brand' is a Merriweather style serif at a big size, weight 300, with -2.24px tracking, in dark green-black, on two lines. The intro below is Montserrat 24px light, with key phrases in a heavier weight with a pale green highlight under them.",
+   "how": "Set your title in a large light serif and highlight key phrases in the first paragraph with a faint colour underlay.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Text column inset from the hero",
+   "what": "After the full-width hero, all the text sits in a column starting about 208px from the left, with the title and paragraph about 500px wide. A team row below uses a thin rule above and three columns, each with a small outline icon, role label and a name with a round avatar.",
+   "how": "Indent your writing under the hero and show the team as three columns with an icon, role and avatar.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "card",
+   "name": "Light and dark variants shown side by side",
+   "what": "The end of the page shows four phone mockups, each with a pill label beneath it ('Consumer light', 'Consumer dark', 'Platform light', 'Platform dark'), on a pale grey rounded panel. The labels are white or black pills matching the variant.",
+   "how": "Show your design system themes as one row of the same screen in each variant with a pill label under each.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "footer",
+   "name": "Single line footer with a rule",
+   "what": "The footer is a single row under a thin rule: copyright text at the left in small grey and two icons (mail, LinkedIn) at the right.",
+   "how": "End your page with one line: small copyright left and two icon links right.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

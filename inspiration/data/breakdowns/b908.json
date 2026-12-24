@@ -1,0 +1,61 @@
+{
+ "summary": "A dark page drawn as a ruled grid, where every section is a cell, nav items roll up on hover and the logo, rainbow bars and tape reels carry the personality.",
+ "elements": [
+  {
+   "type": "frame",
+   "name": "Whole page drawn as a ruled grid",
+   "what": "A centred column about 1120px wide is cut into cells by thin purple-grey lines: logo cell at the left, nav in the middle, mail icon cell at the right, then bands for stats, a ticker, headline and footer. Behind it, a very faint square grid covers the dark plum background. On phone the column stays framed with the same lines.",
+   "how": "Build your page as ruled cells, with nav, stats and footer each in its own box with a hairline between.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Three centred caps links with colour dots",
+   "what": "The nav sits in a 100px cell between the logo cell and a mail icon cell: WHY MAGNETS, CALCULATOR, ABOUT US in small widely spaced caps, with a small green dot and a small yellow dot between them. A fixed top row of the same size follows the page.",
+   "how": "Use spaced small caps links with tiny coloured dots between them, flanked by an icon cell on each side.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Nav label that rolls up",
+   "what": "On hover the label moves up 16.8px inside its box, which is the usual roll-over where a second copy of the word takes its place. The two captured frames look nearly the same, so the live effect needs a look in the browser.",
+   "how": "Use a roll-up on your nav labels: the word slides up out of its box while an identical copy slides in from below.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "type",
+   "name": "Huge black display caps with spaced subtitle",
+   "what": "The hero h1 is 207px Doner Black Display, caps, centred, on a 161px line height, in warm cream (rgb 248,230,209). The subtitle, 'MERCH THAT MAKES MORE SENSE', is a 20px light caps line with 4.8px letter spacing. Body paragraphs are in a lighter wide face, centred.",
+   "how": "Pair a very heavy caps word for your name with a light, widely tracked caps line beneath.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Product tiles tilted around the headline",
+   "what": "Square and rectangular product tiles are scattered around the hero at different angles, each with a soft shadow, partly cropped by the frame edge. More tiles overlap the cells further down the page, drifting across the lines.",
+   "how": "Scatter your project thumbnails around the hero at slight tilts so they overlap the grid lines.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Rainbow bars as a recurring divider",
+   "what": "A set of four vertical colour bars (pink, yellow, green, blue) appears at the top of the page and again at the bottom. In the next screen the same four colours bend into two parallel lines that curve apart left and right, like a track diagram.",
+   "how": "Pick four colours from your portfolio and use them as one repeating divider piece.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Tape deck footer with a back to top box",
+   "what": "The footer is built from boxes: a huge 'MAGNET LOVER' wordmark band, an Instagram link cell, two tape reel drawings with a small waveform box between them labelled 'BACK TO TOP', then a copyright line and a credit cell.",
+   "how": "Turn your back to top control into a small boxed object with a drawing of its own.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

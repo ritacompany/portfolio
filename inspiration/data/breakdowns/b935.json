@@ -1,0 +1,61 @@
+{
+ "summary": "A light docs product page with soft grey nav hovers, green accent links and a tight serif headline on a pale gradient.",
+ "elements": [
+  {
+   "type": "nav",
+   "name": "Light bar with a grey hover box",
+   "what": "A sticky 65px white bar holds the logo, Products, Solutions, Resources and Pricing, then Sign in and a black Contact sales button. On hover Pricing gets a pale grey rounded box behind it.",
+   "how": "Use a very light grey rounded box as the nav hover on a white bar.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Outline and black button pair",
+   "what": "Sign in is a white button with a thin grey border and 4px radius, Contact sales is solid black. On hover Sign in fills pale grey. Get started and 'Sign up with Google' repeat the same pair in the hero.",
+   "how": "Pair a solid black primary with a thin outlined secondary, both with 4px corners.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "type",
+   "name": "Serif headline in black, grey support",
+   "what": "The headline 'The intelligent documentation platform' is set in a serif (Arizona Flare) at 50px with -2px tracking and a 52px line height. The line under it is grey, with the words startups, enterprises and agents in black.",
+   "how": "Set the headline in a serif and let a few words in the support line turn black.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "card",
+   "name": "Link and arrow turn green on hover",
+   "what": "On a customer story card the green 'Read Lovable's story' link gets slightly darker and its small chevron changes into a longer arrow. The cover is a pink and purple gradient with a logo tile.",
+   "how": "Change a chevron into an arrow on card hover, and tint the link in your accent.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "background",
+   "name": "Green wave lines over the hero",
+   "what": "Thin green and teal lines sweep across the hero from the lower left to the upper right, behind a product window with a soft shadow.",
+   "how": "Run a few thin lines across a hero as the only decoration behind a UI window.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Logo grid in beige tiles",
+   "what": "A column of copy with 'Join 20,000+...' sits beside a 4 by 2 grid of company logos on beige squares with thin borders, followed by a line of live counters in mono type.",
+   "how": "Show logos in bordered beige squares and add a small row of live counts.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Pale footer with status dot",
+   "what": "A closing line with Talk to sales and Get started sits above a five column footer in small grey headings, a green 'All systems normal' dot and a theme switch with social icons.",
+   "how": "Add a small status dot and a theme switch to the footer.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

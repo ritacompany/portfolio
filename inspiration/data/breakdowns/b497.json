@@ -1,0 +1,61 @@
+{
+ "summary": "A white portfolio with a handwritten side projects strip, live looking product mockups as covers and a single column of text that stays at about 500px.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Cover plays its own animation",
+   "what": "Your note points at subtle project animations. The two hover screenshots of the Trippy cover differ: at rest a panel shows a blurred chat bubble and a mascot, on hover a Guten Tag bubble is clear and a Done line is added to the steps. So the cover seems to play an animation when pointed at, but this could also be it looping on its own, so the live page needs a look.",
+   "how": "Make each case study cover a small live mock that moves on hover, such as a step list finishing.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "hover",
+   "name": "Button softens with a shadow",
+   "what": "The orange Next button in the mock goes from solid to 90 percent opacity and picks up a small soft shadow on hover. The styles give a 0.2s transition and 10px radius, and the page also uses a custom cursor.",
+   "how": "Use the same light touch on buttons: fade to 90 percent and add a thin shadow.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "type",
+   "name": "Name and role in two tones",
+   "what": "The name is 24px semibold in FT System with slightly tight tracking, with the role Design Engineer under it in light grey. A 16px intro in black sits below in a column about 500px wide, with line height 25px.",
+   "how": "Set the name and role as two lines in black and light grey and keep the intro to about 500px.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "image",
+   "name": "Handwritten note and sticker row",
+   "what": "At the top a handwritten side projects label with a hand drawn arrow points to four small sticker style icons with white edges and tilted corners. The page styles list a handwritten font called Nick Regular.",
+   "how": "Add one handwritten label with an arrow to point at an extra section such as side projects.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "layout",
+   "name": "Narrow text, wide mock",
+   "what": "Each project has a heading, a short paragraph about 465px wide and an explore link with a hand drawn outline, below a wide mock about 790px wide with extra cards floating out left and right beyond the column.",
+   "how": "Keep case study text narrow and let the visuals run wider than the text.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "button",
+   "name": "Hand drawn outlined link",
+   "what": "The explore link is a lowercase word with an arrow inside a loosely hand drawn rounded outline, so it reads as a sketch of a button.",
+   "how": "Use a sketched outline around the link to a case study for a personal touch.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "footer",
+   "name": "Dark get in touch row",
+   "what": "The page ends on near black with Get in touch at left, a two line invite and a grey email in the middle and a column of five social links at the right, all spaced across three columns.",
+   "how": "Close on a dark band with three columns: heading, email and links.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}

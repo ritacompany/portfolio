@@ -1,0 +1,61 @@
+{
+ "summary": "A photo sky and black page with a light serif headline that has one italic word, small mono capital nav pills and a plain white button.",
+ "elements": [
+  {
+   "type": "type",
+   "name": "Light serif with an italic word",
+   "what": "Your note praises clear messaging. The hero is Meet your proactive AI Financial Advisor at 96px in a light serif (Lyondisplay), centred, with proactive in italic. Body text is 16px Inter at 60 percent white and sections repeat the pattern at 48px.",
+   "how": "Write the hero as one plain sentence in a light serif and italicise only the word that carries the idea.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "nav",
+   "name": "Mono capital nav pills",
+   "what": "The header is a floating translucent bar with the logo at the left, three pills in mono capitals (Products with a plus, For employers, Resources) in the middle, Log in as text and a white Get started pill with an arrow at the right. Type is 12px Roboto Mono with 0.25px tracking.",
+   "how": "Set the nav in small mono capitals inside faint pills to give a technical feel.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Nav pill brightens on hover",
+   "what": "A nav pill goes from 4 percent white to 16 percent white fill on hover over 0.3s, so it lights up softly.",
+   "how": "Give nav pills a faint fill at rest and quadruple it on hover.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "White button with mono label",
+   "what": "Get started is a white button with black mono capitals, 8px radius and 12px by 18px padding, with a small arrow. The page styles give a 0.2s background change.",
+   "how": "Use one white button with a short mono label and an arrow.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "background",
+   "name": "Sky photo that turns to black",
+   "what": "The hero sits on a blue sky photo with clouds behind a phone mock. As the page scrolls the background turns to a dark panel, then to black with soft bordered cards, and the footer ends on a dark green field.",
+   "how": "Open with a real photo and fade it to a flat dark colour as the page continues.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Three dark cards with fading text",
+   "what": "Three rounded dark cards (about 24px radius) hold a small UI preview each, with a white heading under it and grey text that fades to nearly invisible at the bottom edge.",
+   "how": "Use dark rounded cards with a short heading and a dimmed line for each case study.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "frame",
+   "name": "Laurel award badges row",
+   "what": "A rounded dark panel with a blue glow at the bottom shows four award badges with laurel wreaths (Forbes, Fast Company, five stars, SOC 2) in a row, with a line of client logos below it.",
+   "how": "Show press or awards in one row of small wreath badges inside a single frame.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  }
+ ]
+}

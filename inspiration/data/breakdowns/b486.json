@@ -1,0 +1,69 @@
+{
+ "summary": "A warm grey shop page split by thin black lines, with a sidebar of arrow rows, a hover label on the hero image and a soft pill behind the menu on hover.",
+ "elements": [
+  {
+   "type": "hover",
+   "name": "Discover label on the hero image",
+   "what": "Hovering the big chair photo makes a small light pill reading Discover with a circled arrow appear on the image, at the pointer position. The photo itself does not change.",
+   "how": "Use a small pill with a word and arrow that follows the pointer over the work covers.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Three part bar with a soft pill",
+   "what": "A 51px bar with a 10px blur and a hairline below holds Menu on the left, the brand name centred and a search icon and Bag with a black count on the right. On hover Menu gets a soft grey fill pill (rgb 222 221 214) with 17px radius.",
+   "how": "Use a three part header where hover only adds a soft pill behind the word.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "frame",
+   "name": "Page cut by black hairlines",
+   "what": "Sections are separated by 1px black lines running across and down: a left sidebar column, a three column product grid with vertical dividers and a hairline under the header. The beige background stays flat, so the lines do the framing.",
+   "how": "Frame the work grid with thin black rules between columns instead of cards or shadows.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "layout",
+   "name": "Sidebar list with arrow rows",
+   "what": "On the first screen a left column holds a two line tagline at the top and a list at the bottom of rows (Show All, Chairs, Tables, Lamps), each with a circled arrow on the right and a hairline between them. The photo takes the right side.",
+   "how": "Place the project index as arrow rows at the bottom of a left column with the hero cover on the right.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Large centred statement",
+   "what": "The intro is a centred paragraph of about 52px in Uncut Sans Semibold with tight tracking (-0.36px on smaller text), five lines wide on a plain background with about 200px of space above and below.",
+   "how": "Use one large centred statement as the about intro on the home page.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "card",
+   "name": "Products with a tall image block",
+   "what": "Product tiles show a grey square with the object centred, the name left and the price below, with a small New tag at the right on some. One tile in the grid is a full bleed photo that breaks the rhythm.",
+   "how": "Break a grid of covers with one full bleed image tile so the list does not feel uniform.",
+   "seen": "further down",
+   "shot": "s2"
+  },
+  {
+   "type": "footer",
+   "name": "Newsletter strip then ruled footer",
+   "what": "A centred quote with a small round portrait and a link with an arrow sits above a full width strip with the offer on the left, a grey input and a black Subscribe pill with a circled arrow on the right. Under it, three columns of links split by vertical lines.",
+   "how": "Close with one strip for contact on a ruled footer in three columns.",
+   "seen": "page end",
+   "shot": "end"
+  },
+  {
+   "type": "scroll",
+   "name": "Scrolling shipping line on phone",
+   "what": "On phone the page shows a line of repeated Free Shipping text running past under the arrow list, cut off at the edges, so it is probably a marquee.",
+   "how": "Use a slow repeating line for one fact such as availability.",
+   "seen": "phone",
+   "shot": "m"
+  }
+ ]
+}

@@ -1,0 +1,61 @@
+{
+ "summary": "A navy trading page drawn like a blueprint: corner brackets on every box, a grid with crosshairs and caps tags.",
+ "elements": [
+  {
+   "type": "frame",
+   "name": "Corner brackets around content",
+   "what": "Headlines, buttons and the nav bar carry small white corner marks at each corner instead of a full border, and the page has faint grid lines with plus signs at the crossings and small index tags like 01 and HERO.",
+   "how": "Frame key elements with four corner ticks only, and let the page grid show through.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "hover",
+   "name": "Brackets spread on hover",
+   "what": "On hover Sign Up, the box fills slightly lighter and its four corner marks move outward by about 3px so the frame grows. The nav word Engine dims to 64% opacity.",
+   "how": "Move corner ticks outward on hover for a button that opens up.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "button",
+   "name": "Boxed Log In and Sign Up",
+   "what": "Log In has only corner marks and Sign Up has a filled indigo box with a thin border, both square with no radius, 13px text and 16px side padding.",
+   "how": "Make the secondary action brackets only and the primary a lightly filled box.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "textmotion",
+   "name": "Glitch not clearly caught",
+   "what": "Your note says glitch animations. In the scrolled capture the headline sits behind the nav in cut up letter fragments ('BUS...') which may be a glitch frame. The page loads WebGL and video, but the motion itself needs a look in the browser.",
+   "how": "Look at the live page for the glitch before copying it.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "type",
+   "name": "Mixed grey and white sentence",
+   "what": "In the intro paragraph, key phrases are bright white or carry a small icon chip (AI-powered, BTC, ETH in orange and violet) while the rest is dimmed grey, at about 18px.",
+   "how": "Brighten the key phrases in a paragraph and dim the rest, with small icon chips inline.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "nav",
+   "name": "Floating bracketed bar",
+   "what": "A floating bar with the logo, four links and the two buttons sits in a bracketed frame that stays on top of the page as it scrolls.",
+   "how": "Make the nav a floating bracketed bar over the content.",
+   "seen": "scrolled once",
+   "shot": "s1"
+  },
+  {
+   "type": "background",
+   "name": "Deep navy with glowing particles",
+   "what": "The ground is a deep navy with a glowing arch of purple particles and a chip like central graphic, over a dotted grid.",
+   "how": "Use a deep navy ground with one particle graphic as the hero image.",
+   "seen": "scrolled once",
+   "shot": "s2"
+  }
+ ]
+}

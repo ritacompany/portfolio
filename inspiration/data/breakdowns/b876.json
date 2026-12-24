@@ -1,0 +1,52 @@
+{
+ "summary": "A near-black Webflow studio page with project cards styled like Figma frames, an underline that grows under nav links and a round pill button.",
+ "elements": [
+  {
+   "type": "card",
+   "name": "Project card styled as a Figma frame",
+   "what": "The project card shows a blue selection outline and a small blue tag in the top left reading 'project-modular', like a frame selected in a design tool, with a dark navy panel and a screenshot of the site inside. On hover, three chip photos tilt in over the lower left corner of the card; the hover test read the inner layers moving from offset positions (about 241px away) into place, with opacity going from 0 to 1.",
+   "how": "Use it for your work index: give each cover a frame name tag in the corner and let a loose object slide in over the corner on hover.",
+   "seen": "hover test",
+   "shot": "hov-card"
+  },
+  {
+   "type": "nav",
+   "name": "Nav links with a growing underline",
+   "what": "The four links (WORK, ABOUT, SERVICES, CONTACT) are 16px caps in a plain row. At rest they sit at 60% opacity; on hover they go to full opacity and a thin white underline grows from 0 to about 31px wide under the label, matching the label width. They did not show in the first screen capture, which is a dark intro screen.",
+   "how": "Dim your nav links to 60% and draw a thin underline on hover that grows to the label width.",
+   "seen": "hover test",
+   "shot": "hov-nav"
+  },
+  {
+   "type": "button",
+   "name": "Pill button that only darkens",
+   "what": "'Get in Touch' is a fully rounded pill (1000px radius) with 10px by 24px padding, 16px medium text and a dark navy fill (rgb 8,38,71) with a thin blue outline. On hover the fill goes slightly darker (rgb 5,22,41) over 0.35s. The outline did not change in the test.",
+   "how": "Use a dark fill pill whose only hover change is a slightly darker fill, so it feels pressed rather than lit.",
+   "seen": "hover test",
+   "shot": "hov-btn"
+  },
+  {
+   "type": "background",
+   "name": "Dark intro with floating screenshots",
+   "what": "The first screen is near-black (rgb 9,9,9) with small site screenshots and a few colour-tinted photos floating at the edges, blurred or dimmed. The page loads GSAP, ScrollTrigger, Lottie and video, so these are probably moved by scripts, though the screenshots only show one frame.",
+   "how": "Open your site on a dark screen with a few work thumbnails drifting around before the content appears.",
+   "seen": "first screen",
+   "shot": "top"
+  },
+  {
+   "type": "type",
+   "name": "Very large tight headline",
+   "what": "Section headings use Pretendard at 160px, weight 700, with -7.2px tracking and a 144px line height. Body text is 14px bold Mattersq with tight tracking. Paragraphs are held to 360 to 810px wide.",
+   "how": "Set your big statements very large with strong negative tracking and keep body text small and narrow.",
+   "seen": "page code"
+  },
+  {
+   "type": "layout",
+   "name": "Cards scattered rather than gridded",
+   "what": "At page end, cards are placed at uneven positions and sizes across a black field, most of them dimmed to near invisible. This shows a scattered layout, not a column grid. The phone view keeps the same scatter at smaller size with a small heart graphic at the bottom left.",
+   "how": "Try a loose scatter of project thumbnails for a closing screen or an archive, with only the nearest ones lit.",
+   "seen": "page end",
+   "shot": "end"
+  }
+ ]
+}
