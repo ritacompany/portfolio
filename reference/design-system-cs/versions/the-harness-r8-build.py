@@ -29,6 +29,7 @@ t=open(live+'built-frame.html').read() if os.path.exists(live+'built-frame.html'
 pre=t[:t.index('<div style="width: 1440px')].replace('Already built · C','The harness · A').replace('</style>','\n'.join(css)+'\n</style>',1); post=t[t.index('</x-dc>'):].replace('"height":1100',f'"height":{H}')
 os.makedirs(out,exist_ok=True)
 open(out+'/harness-a.dc.html','w').write(pre+f'<div style="width: 1440px; min-height: {H}px; box-sizing: border-box; background: #000000; font-family: Satoshi, system-ui, sans-serif; display: flex; flex-direction: column">\n{one}\n{two}\n</div>\n'+post)
+import subprocess; subprocess.run([sys.executable,here+'/harness-r8/labels.py',out+'/harness-a.dc.html'],check=True)
 open(out+'/Main.dc.html','w').write(open(live+'Main.dc.html').read())
 x=json.load(open(live+'canvas.json')); x['boards']={k:v for k,v in x['boards'].items() if k in('Main.dc.html','harness-a.dc.html')}; x['boards']['harness-a.dc.html']['h']=H
 Y=x['boards']['harness-a.dc.html']['y']; n=x['notes']
