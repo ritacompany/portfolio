@@ -1,0 +1,533 @@
+{
+ "loads": [
+  {
+   "n": 0,
+   "cards": 18,
+   "shot": "grid-00.jpg",
+   "flagged": [
+    "https://www.dsorder.com/",
+    "https://tavo.studio/",
+    "http://pleemo.com/"
+   ]
+  },
+  {
+   "n": 1,
+   "cards": 34,
+   "shot": "grid-01.jpg",
+   "flagged": [
+    "https://miggyfajardo.com/",
+    "https://www.visee.design/"
+   ]
+  },
+  {
+   "n": 2,
+   "cards": 50,
+   "shot": "grid-02.jpg",
+   "flagged": [
+    "https://dvmg.tv/",
+    "https://gregorypeter.com/"
+   ]
+  },
+  {
+   "n": 3,
+   "cards": 66,
+   "shot": "grid-03.jpg",
+   "flagged": [
+    "https://heydarryl.com/",
+    "https://www.lideb.org/",
+    "https://www.formportfolios.com/",
+    "https://www.onalan.studio/",
+    "https://www.acasso.com/",
+    "https://long.vu/",
+    "https://supaform.studio/"
+   ]
+  },
+  {
+   "n": 4,
+   "cards": 82,
+   "shot": "grid-04.jpg",
+   "flagged": [
+    "https://teddyviz.com/"
+   ]
+  },
+  {
+   "n": 5,
+   "cards": 97,
+   "shot": "grid-05.jpg",
+   "flagged": [
+    "https://shemetsberger.com/"
+   ]
+  },
+  {
+   "n": 6,
+   "cards": 113,
+   "shot": "grid-06.jpg",
+   "flagged": [
+    "https://jovangrinderbeek.be/",
+    "https://wearewouq.com/",
+    "https://www.tomanstudio.com/"
+   ]
+  },
+  {
+   "n": 7,
+   "cards": 129,
+   "shot": "grid-07.jpg",
+   "flagged": [
+    "https://www.pixelresort.com/",
+    "https://www.fabianreimann.com/"
+   ]
+  },
+  {
+   "n": 8,
+   "cards": 141,
+   "shot": "grid-08.jpg",
+   "flagged": [
+    "https://amandorosales.com/",
+    "https://jvbstudio.com/"
+   ]
+  },
+  {
+   "n": 9,
+   "cards": 157,
+   "shot": "grid-09.jpg",
+   "flagged": [
+    "https://fisk.studio/"
+   ]
+  },
+  {
+   "n": 10,
+   "cards": 171,
+   "shot": "grid-10.jpg",
+   "flagged": [
+    "https://www.thenerodesign.com/",
+    "https://marcobach.com/",
+    "https://ykmotion.com/"
+   ]
+  },
+  {
+   "n": 11,
+   "cards": 186,
+   "shot": "grid-11.jpg",
+   "flagged": [
+    "https://studiopiko.com/",
+    "https://keeper.design/"
+   ]
+  },
+  {
+   "n": 12,
+   "cards": 202,
+   "shot": "grid-12.jpg",
+   "flagged": []
+  },
+  {
+   "n": 13,
+   "cards": 216,
+   "shot": "grid-13.jpg",
+   "flagged": [
+    "https://theiaqu.me/",
+    "https://und.gr/",
+    "https://anson.design/"
+   ]
+  },
+  {
+   "n": 14,
+   "cards": 230,
+   "shot": "grid-14.jpg",
+   "flagged": [
+    "https://remybourcois.fr/",
+    "https://www.sovatta.com/",
+    "https://igorbrodecki.com/",
+    "https://stoilovskikh.com/"
+   ]
+  },
+  {
+   "n": 15,
+   "cards": 243,
+   "shot": "grid-15.jpg",
+   "flagged": [
+    "https://rkby.pl/"
+   ]
+  },
+  {
+   "n": 16,
+   "cards": 258,
+   "shot": "grid-16.jpg",
+   "flagged": [
+    "https://versostudio.es/",
+    "https://robinbleschke.com/"
+   ]
+  },
+  {
+   "n": 17,
+   "cards": 267,
+   "shot": "grid-17.jpg",
+   "flagged": []
+  },
+  {
+   "n": 18,
+   "cards": 282,
+   "shot": "grid-18.jpg",
+   "flagged": [
+    "https://www.2dpete.com/",
+    "https://studiogummi.com/"
+   ]
+  },
+  {
+   "n": 19,
+   "cards": 296,
+   "shot": "grid-19.jpg",
+   "flagged": [
+    "https://www.nuriamadrid.com/"
+   ]
+  },
+  {
+   "n": 20,
+   "cards": 307,
+   "shot": "grid-20.jpg",
+   "flagged": []
+  },
+  {
+   "n": 21,
+   "cards": 321,
+   "shot": "grid-21.jpg",
+   "flagged": [
+    "https://vicv.co/",
+    "https://raoulk.com/"
+   ]
+  },
+  {
+   "n": 22,
+   "cards": 336,
+   "shot": "grid-22.jpg",
+   "flagged": []
+  },
+  {
+   "n": 23,
+   "cards": 348,
+   "shot": "grid-23.jpg",
+   "flagged": [
+    "https://nordebrink.com/",
+    "https://neue.jonvio.com/"
+   ]
+  },
+  {
+   "n": 24,
+   "cards": 360,
+   "shot": "grid-24.jpg",
+   "flagged": [
+    "https://iamrossmason.com/"
+   ]
+  }
+ ],
+ "stop": "rule",
+ "opened": [
+  {
+   "url": "https://www.dsorder.com/",
+   "verdict": "no",
+   "note": "3D lettering illustrations, not objects"
+  },
+  {
+   "url": "https://tavo.studio/",
+   "verdict": "blocked",
+   "note": "headless browser got a 502 from the site; showcase card shows CGI landscapes"
+  },
+  {
+   "url": "http://pleemo.com/",
+   "verdict": "no",
+   "note": "photo and render stills, flat"
+  },
+  {
+   "url": "https://miggyfajardo.com/",
+   "verdict": "blocked",
+   "note": "502 for headless browser; showcase card shows a rendered phone"
+  },
+  {
+   "url": "https://www.visee.design/",
+   "verdict": "near miss",
+   "note": "3D tablet render in the hero only; work cards flat"
+  },
+  {
+   "url": "https://dvmg.tv/",
+   "verdict": "no",
+   "note": "3D logo motion stills, not product objects"
+  },
+  {
+   "url": "https://gregorypeter.com/",
+   "verdict": "blocked",
+   "note": "Cloudflare check"
+  },
+  {
+   "url": "https://heydarryl.com/",
+   "verdict": "no",
+   "note": "featured project photo, flat"
+  },
+  {
+   "url": "https://www.lideb.org/",
+   "verdict": "candidate",
+   "note": "rendered 3D products floating in cards"
+  },
+  {
+   "url": "https://www.formportfolios.com/",
+   "verdict": "no",
+   "note": "product photography"
+  },
+  {
+   "url": "https://www.onalan.studio/",
+   "verdict": "no",
+   "note": "product photography"
+  },
+  {
+   "url": "https://www.acasso.com/",
+   "verdict": "blocked",
+   "note": "403 for headless browser"
+  },
+  {
+   "url": "https://long.vu/",
+   "verdict": "no",
+   "note": "domain now serves spam"
+  },
+  {
+   "url": "https://supaform.studio/",
+   "verdict": "no",
+   "note": "furniture photos"
+  },
+  {
+   "url": "https://teddyviz.com/",
+   "verdict": "no",
+   "note": "domain now serves spam"
+  },
+  {
+   "url": "https://shemetsberger.com/",
+   "verdict": "no",
+   "note": "phone-in-hand photos, flat"
+  },
+  {
+   "url": "https://jovangrinderbeek.be/",
+   "verdict": "no",
+   "note": "coming soon page"
+  },
+  {
+   "url": "https://wearewouq.com/",
+   "verdict": "candidate",
+   "note": "3D renders in big cards, video on hover"
+  },
+  {
+   "url": "https://www.tomanstudio.com/",
+   "verdict": "blocked",
+   "note": "502 for headless browser"
+  },
+  {
+   "url": "https://www.pixelresort.com/",
+   "verdict": "no",
+   "note": "app icon grid, flat"
+  },
+  {
+   "url": "https://www.fabianreimann.com/",
+   "verdict": "candidate",
+   "note": "cut-out product renders on grey cards"
+  },
+  {
+   "url": "https://amandorosales.com/",
+   "verdict": "no",
+   "note": "motion reel thumbnails"
+  },
+  {
+   "url": "https://jvbstudio.com/",
+   "verdict": "no",
+   "note": "flat"
+  },
+  {
+   "url": "https://fisk.studio/",
+   "verdict": "no",
+   "note": "flat"
+  },
+  {
+   "url": "https://www.thenerodesign.com/",
+   "verdict": "blocked",
+   "note": "502 for headless browser"
+  },
+  {
+   "url": "https://marcobach.com/",
+   "verdict": "candidate",
+   "note": "phone, iPad, monitor mockups in black cards"
+  },
+  {
+   "url": "https://ykmotion.com/",
+   "verdict": "blocked",
+   "note": "403 for headless browser"
+  },
+  {
+   "url": "https://studiopiko.com/",
+   "verdict": "no",
+   "note": "watch photo, flat"
+  },
+  {
+   "url": "https://keeper.design/",
+   "verdict": "no",
+   "note": "motion stills"
+  },
+  {
+   "url": "https://theiaqu.me/",
+   "verdict": "no",
+   "note": "flat UI shots"
+  },
+  {
+   "url": "https://und.gr/",
+   "verdict": "no",
+   "note": "photos"
+  },
+  {
+   "url": "https://anson.design/",
+   "verdict": "near miss",
+   "note": "product render in hero slider only"
+  },
+  {
+   "url": "https://remybourcois.fr/",
+   "verdict": "no",
+   "note": "CGI art column, not product cards"
+  },
+  {
+   "url": "https://www.sovatta.com/",
+   "verdict": "candidate",
+   "note": "rendered 3D products in masonry grid"
+  },
+  {
+   "url": "https://igorbrodecki.com/",
+   "verdict": "no",
+   "note": "3D art pieces, not products"
+  },
+  {
+   "url": "https://stoilovskikh.com/",
+   "verdict": "candidate",
+   "note": "three rendered phones per project in grey cards"
+  },
+  {
+   "url": "https://rkby.pl/",
+   "verdict": "no",
+   "note": "product motion video in a case card; object is not the card subject"
+  },
+  {
+   "url": "https://versostudio.es/",
+   "verdict": "candidate",
+   "note": "rendered objects in tall dark cards, static"
+  },
+  {
+   "url": "https://robinbleschke.com/",
+   "verdict": "no",
+   "note": "phone-in-scene photos, flat"
+  },
+  {
+   "url": "https://www.2dpete.com/",
+   "verdict": "blocked",
+   "note": "502 for headless browser; showcase card shows 3D renders"
+  },
+  {
+   "url": "https://studiogummi.com/",
+   "verdict": "candidate",
+   "note": "grid of rendered 3D objects, some looping on hover"
+  },
+  {
+   "url": "https://www.nuriamadrid.com/",
+   "verdict": "candidate",
+   "note": "rendered phones and objects in work cards"
+  },
+  {
+   "url": "https://vicv.co/",
+   "verdict": "blocked",
+   "note": "502 for headless browser"
+  },
+  {
+   "url": "https://raoulk.com/",
+   "verdict": "no",
+   "note": "UX site, no object cards"
+  },
+  {
+   "url": "https://nordebrink.com/",
+   "verdict": "no",
+   "note": "resume list, no card grid"
+  },
+  {
+   "url": "https://neue.jonvio.com/",
+   "verdict": "near miss",
+   "note": "live 3D canvas in the hero only; work is a text list"
+  },
+  {
+   "url": "https://iamrossmason.com/",
+   "verdict": "candidate",
+   "note": "carousel of rendered products, hovered card grows"
+  }
+ ],
+ "candidates": [
+  {
+   "url": "https://www.lideb.org/",
+   "shot": "lideb-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": false
+  },
+  {
+   "url": "https://marcobach.com/",
+   "shot": "marcobach-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": true
+  },
+  {
+   "url": "https://www.fabianreimann.com/",
+   "shot": "fabianreimann-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": true
+  },
+  {
+   "url": "https://wearewouq.com/",
+   "shot": "wouq-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": false
+  },
+  {
+   "url": "https://stoilovskikh.com/",
+   "shot": "stoilovskikh-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": true
+  },
+  {
+   "url": "https://www.sovatta.com/",
+   "shot": "sovatta-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": false
+  },
+  {
+   "url": "https://studiogummi.com/",
+   "shot": "studiogummi-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": false
+  },
+  {
+   "url": "https://www.nuriamadrid.com/",
+   "shot": "nuriamadrid-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": false
+  },
+  {
+   "url": "https://iamrossmason.com/",
+   "shot": "rossmason-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": false
+  },
+  {
+   "url": "https://versostudio.es/",
+   "shot": "verso-cards.jpg",
+   "sent": true,
+   "answer": "pending",
+   "fits": false
+  }
+ ],
+ "note": "Filter sharpened on 11 Dec from his Wall of Portfolios answers (relayed by the parent session): a match is one object standing small and alone on the card's own plain ground, not a device in a staged scene that fills the card, not video, not a reel. Only fabianreimann.com, marcobach.com and stoilovskikh.com fit it; the other seven candidates are kept, marked as not fitting, and wait for his own answer. Under that filter the last fitting candidate is in load 14, so loads 15 to 24 (160 sites) brought none and the stopping rule is met."
+}
