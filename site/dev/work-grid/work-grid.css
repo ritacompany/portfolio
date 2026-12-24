@@ -1,0 +1,133 @@
+/* Work grid proposal (10 Dec). His services grid reference, rebuilt in the portfolio tokens on white:
+   a big section title, a row of three cards ruled by hairlines, grey placeholder squares where the art
+   goes. Every colour and text style is a token from css/tokens.css; only the layout numbers live here. */
+
+.wg-page {
+  --wg-paper: var(--neutral-000);
+  --wg-ink: var(--neutral-900);
+  --wg-mute: var(--neutral-900); /* higher contrast, his call 10 Dec: the company line and category in full ink */
+  --wg-rule: var(--neutral-300);
+  --wg-ph: var(--neutral-200);
+  --wg-ph-hover: var(--neutral-600);
+  --wg-pad: 20px;
+  min-height: 100vh;
+  background: var(--wg-paper);
+  color: var(--wg-ink);
+  padding-block: 120px;
+}
+body:has(.wg-page) { background: var(--neutral-000); }
+.wg-page ::selection { background: var(--neutral-900); color: var(--neutral-000); }
+
+.wg { max-width: var(--page-max); margin-inline: auto; }
+
+/* On the site grid (12 columns, 40 margin, 40 gutter at 1440). Each card cell runs half a gutter past its
+   four columns on both sides, so the hairlines fall in the middle of the gutters and the card text, padded
+   half a gutter, starts exactly on columns 1, 5 and 9, in line with the title. */
+.wg { --half: calc(var(--grid-gutter) / 2); }
+
+.wg__title {
+  display: flex; align-items: baseline; gap: 0.18em;
+  padding: 48px var(--grid-margin) 48px;
+  font: var(--display-96); letter-spacing: var(--display-96-track);
+}
+.wg__slash { font-weight: 400; }
+
+.wg__grid {
+  list-style: none; padding: 0; margin: 32px calc(var(--grid-margin) - var(--half)) 0;
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  border-block: 1px solid var(--wg-rule);
+}
+.wg__grid > li + li { border-left: 1px solid var(--wg-rule); }
+
+.wg-card {
+  position: relative;
+  display: grid;
+  grid-template-rows: auto auto 1fr auto;
+  aspect-ratio: 1;
+  padding: var(--wg-pad) var(--half);
+  color: var(--wg-ink); text-decoration: none;
+  background: var(--wg-paper);
+  transition: background-color 400ms var(--ease-quart-out), color 400ms var(--ease-quart-out);
+}
+.wg-card__head { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.wg-card__name { font: var(--heading-24); letter-spacing: var(--heading-24-track); }
+.wg-card__arrow { width: 14px; height: 14px; margin-top: 4px; flex: none; fill: currentColor; transition: transform 400ms var(--ease-expo-out); }
+.wg-card__kind {
+  margin-top: 10px; max-width: 30ch;
+  font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
+  color: var(--wg-mute); transition: color 400ms var(--ease-quart-out);
+}
+/* Weight. Dark text on white draws thinner than white on black on macOS (antialiased smoothing, and the
+   eye reads dark on light lighter anyway): the same fix as the footer links (docs/SITE_BUILD_PLAN.md),
+   subpixel smoothing and a 0.05 px stroke at rest, back to antialiased with no stroke once the card is ink. */
+.wg-card, .wg__title {
+  -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;
+  -webkit-text-stroke: 0.05px currentColor;
+}
+.wg-card__media { display: grid; place-items: center; padding-block: 24px; }
+.wg-card__ph {
+  display: block; width: 44%; aspect-ratio: 1;
+  background: var(--wg-ph);
+  transition: background-color 400ms var(--ease-quart-out), transform 900ms var(--ease-expo-out);
+}
+.wg-card__foot { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; }
+.wg-card__desc { max-width: 34ch; min-height: calc(3 * 22px); display: flex; align-items: flex-end; font: var(--body-16); letter-spacing: var(--body-16-track); color: var(--wg-ink); transition: color 400ms var(--ease-quart-out); }
+.wg-card__chips { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; flex: none; }
+/* The category is plain text, not a chip: on this site a shape means it does something (outline pill:
+   hover for more; white square: link), and the whole card is already the link. His call, 10 Dec, from the
+   chip types research (site/dev/chip-types/), set in full ink like the company line. */
+.wg-chip {
+  font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
+  color: var(--wg-mute); white-space: nowrap; transition: color 400ms var(--ease-quart-out);
+}
+
+/* The black card in the reference is its hover state (the cursor sits on it), so the card turns to ink on
+   hover and focus. Hover only on devices that hover and from 1200 up, as with the home work cards. */
+.wg-card:focus-visible { outline: 2px solid var(--neutral-900); outline-offset: -6px; }
+.wg-card:focus-visible,
+.wg-card.is-hover { background: var(--wg-ink); color: var(--neutral-000); }
+.wg-card:focus-visible, .wg-card.is-hover { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
+.wg-card:focus-visible .wg-card__kind,
+.wg-card.is-hover .wg-card__kind,
+.wg-card:focus-visible .wg-chip,
+.wg-card.is-hover .wg-chip { color: var(--neutral-000); }
+.wg-card:focus-visible .wg-card__desc,
+.wg-card.is-hover .wg-card__desc { color: var(--neutral-000); }
+.wg-card:focus-visible .wg-card__ph,
+.wg-card.is-hover .wg-card__ph { background: var(--wg-ph-hover); transform: scale(1.035); }
+.wg-card:focus-visible .wg-card__arrow,
+.wg-card.is-hover .wg-card__arrow { transform: translate(2px, -2px); }
+.wg-card:focus-visible { outline-color: var(--neutral-000); }
+@media (hover: hover) and (min-width: 1200px) {
+  .wg-card:hover { background: var(--wg-ink); color: var(--neutral-000); }
+  .wg-card:hover { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
+  .wg-card:hover .wg-card__kind, .wg-card:hover .wg-chip { color: var(--neutral-000); }
+  .wg-card:hover .wg-card__desc { color: var(--neutral-000); }
+  .wg-card:hover .wg-card__ph { background: var(--wg-ph-hover); transform: scale(1.035); }
+  .wg-card:hover .wg-card__arrow { transform: translate(2px, -2px); }
+}
+
+/* Tablet, 768 to 1199: still three across, the cards stop being square and take the height they need. */
+@media (max-width: 1199.98px) {
+  .wg-page { --wg-pad: 16px; padding-block: 96px; }
+  .wg-card { aspect-ratio: auto; min-height: 400px; }
+  .wg-card__ph { width: 56%; }
+  .wg-card__desc { min-height: calc(4 * 22px); }
+  .wg-card__head { min-height: calc(2 * 28px); }
+  .wg-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .wg-card__chips { justify-content: flex-start; }
+}
+
+/* Phone, under 768: one card per row, square again, hairlines between. */
+@media (max-width: 767.98px) {
+  .wg-page { padding-block: 72px; }
+  .wg__title { padding-block: 32px; }
+  .wg__grid { grid-template-columns: 1fr; margin-top: 24px; }
+  .wg__grid > li + li { border-left: 0; border-top: 1px solid var(--wg-rule); }
+  .wg-card { aspect-ratio: 1; min-height: 0; }
+  .wg-card__ph { width: 48%; }
+  .wg-card__desc { min-height: 0; }
+  .wg-card__head { min-height: 0; }
+  .wg-card__foot { flex-direction: column; align-items: flex-start; gap: 12px; }
+  .wg-card__chips { justify-content: flex-start; }
+}

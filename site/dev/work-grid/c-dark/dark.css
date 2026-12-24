@@ -1,0 +1,39 @@
+/* Version C in the site's own colours (10 Dec, his ask): the Neutral/900 page with Neutral/050 type, and
+   the hover reversed, so a card turns light instead of black. Layout and copy are version C (../c/). */
+body:has(.wg-dark) { background: var(--neutral-900); }
+.wg-dark {
+  --wg-paper: var(--neutral-900);
+  --wg-ink: var(--neutral-050);
+  --wg-mute: var(--neutral-050);
+  --wg-rule: var(--neutral-675);
+  --wg-ph: var(--neutral-700);
+  --wg-ph-hover: var(--neutral-300);
+}
+.wg-dark ::selection { background: var(--neutral-000); color: var(--neutral-900); }
+
+/* Weight, the other way round: light on dark is the antialiased rest; dark on the light hover card gets the
+   subpixel smoothing and 0.05 px stroke (the footer link fix, docs/SITE_BUILD_PLAN.md). */
+.wg-dark .wg-card, .wg-dark .wg__title { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; -webkit-text-stroke: 0; }
+
+.wg-dark .wg-card:focus-visible,
+.wg-dark .wg-card.is-hover {
+  background: var(--neutral-050); color: var(--neutral-900);
+  -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; -webkit-text-stroke: 0.05px currentColor;
+}
+.wg-dark .wg-card:focus-visible :is(.wg-card__kind, .wg-card__desc, .wg-card__tags),
+.wg-dark .wg-card.is-hover :is(.wg-card__kind, .wg-card__desc, .wg-card__tags) { color: var(--neutral-900); }
+.wg-dark .wg-card:focus-visible { outline-color: var(--neutral-900); }
+@media (hover: hover) and (min-width: 1200px) {
+  .wg-dark .wg-card:hover {
+    background: var(--neutral-050); color: var(--neutral-900);
+    -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; -webkit-text-stroke: 0.05px currentColor;
+  }
+  .wg-dark .wg-card:hover :is(.wg-card__kind, .wg-card__desc, .wg-card__tags) { color: var(--neutral-900); }
+}
+
+/* The cursor chip is drawn in Neutral/100 for dark pages; over a light card it would vanish, so while a card
+   is hovered it takes the dark outline and its press fill turns dark. */
+body:has(.wg-dark .wg-card:hover) .site-cursor[data-state="pill"] .site-cursor__shape {
+  box-shadow: inset 0 0 0 3px var(--neutral-900), var(--cur-drop); color: var(--neutral-900);
+}
+body:has(.wg-dark .wg-card:hover) .site-cursor__ink { background: var(--neutral-900); color: var(--neutral-050); }

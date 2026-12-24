@@ -1,0 +1,30 @@
+/* Version C (10 Dec, his ask): the company or project as the title (Mondai, Mondai, Haven), the case study
+   underneath (Framework CS, Design system CS, App design CS); the overview bottom left now says
+   what the product is; a stack of three tags bottom right, bottom aligned, the same height on every card.
+   Everything else is version A (../work-grid.css). */
+.wg-c .wg-card__foot { align-items: flex-end; }
+.wg-c .wg-card__desc { max-width: 60%; min-height: calc(3 * 22px); }
+.wg-c .wg-card__tags {
+  display: flex; flex-direction: column; align-items: flex-end; flex: none;
+  font: var(--label-12-c); letter-spacing: var(--label-12-c-track); text-transform: uppercase;
+  color: var(--wg-mute); text-align: right; transition: color 400ms var(--ease-quart-out);
+}
+.wg-c .wg-card:focus-visible .wg-card__tags,
+.wg-c .wg-card.is-hover .wg-card__tags { color: var(--neutral-000); }
+@media (hover: hover) and (min-width: 1200px) { .wg-c .wg-card:hover .wg-card__tags { color: var(--neutral-000); } }
+/* Narrow desktop: at 16 px the overview passes three lines below about 1360, so it steps to Label/14. */
+@media (max-width: 1359.98px) {
+  .wg-c .wg-card__desc { flex: 1; max-width: none; min-height: calc(3 * 20px); font: var(--label-14); letter-spacing: var(--label-14-track); }
+}
+@media (max-width: 1199.98px) {
+  .wg-c .wg-card__desc { max-width: none; min-height: calc(3 * 20px); font: var(--label-14); letter-spacing: var(--label-14-track); }
+  .wg-c .wg-card__tags { align-items: flex-start; text-align: left; }
+}
+/* Phone: back to side by side, overview left and tags right, so the square card still holds both. */
+@media (max-width: 767.98px) {
+  .wg-c .wg-card { aspect-ratio: auto; }
+  .wg-c .wg-card__media { padding-block: 32px; }
+  .wg-c .wg-card__foot { flex-direction: row; align-items: flex-end; gap: 16px; }
+  .wg-c .wg-card__desc { flex: 1; min-height: 0; font: var(--label-14); letter-spacing: var(--label-14-track); }
+  .wg-c .wg-card__tags { align-items: flex-end; text-align: right; }
+}
