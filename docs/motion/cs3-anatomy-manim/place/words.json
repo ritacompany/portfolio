@@ -12,7 +12,8 @@
   {
    "key": "net",
    "eyebrow": "The safety net",
-   "line": "Work saves itself as it goes. If a session stops, the next one picks it up from there."
+   "line": "Work saves itself as it goes. If a session stops, the next one picks it up from there.",
+   "name": "Reliability"
   },
   {
    "key": "cycle",
@@ -30,27 +31,32 @@
      "My review",
      "I check that the screen makes sense to use and feels like Mondai. If I change something there, it changes on every other screen that has it too, unless I say otherwise."
     ]
-   ]
+   ],
+   "name": "Loop engineering"
   },
   {
    "key": "clip",
    "eyebrow": "The briefing",
-   "line": "AI gets the brief, the sources and the rules for the job in front of it."
+   "line": "AI gets the brief, the sources and the rules for the job in front of it.",
+   "name": "Context engineering"
   },
   {
    "key": "tools",
    "eyebrow": "The toolbox",
-   "line": "AI reads its values from the design file, so it doesn't have to guess a colour or a size."
+   "line": "AI reads its values from the design file, so it doesn't have to guess a colour or a size.",
+   "name": "Tool design"
   },
   {
    "key": "book",
    "eyebrow": "The notebook",
-   "line": "Decisions are written down with their reasons. A new session can see why a screen looks the way it does."
+   "line": "Decisions are written down with their reasons. A new session can see why a screen looks the way it does.",
+   "name": "Memory architecture"
   },
   {
    "key": "baton",
    "eyebrow": "The conductor",
-   "line": "The work is split between agents, so no single session has to hold all of it."
+   "line": "The work is split between agents, so no single session has to hold all of it.",
+   "name": "Orchestration patterns"
   },
   {
    "key": "gate",
@@ -69,12 +75,14 @@
      "Adding new checks",
      "If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it."
     ]
-   ]
+   ],
+   "name": "Guardrails"
   },
   {
    "key": "car",
    "eyebrow": "The test drive",
-   "line": "A change to the setup is tried on real cases before we rely on it."
+   "line": "A change to the setup is tried on real cases before we rely on it.",
+   "name": "Evals for agents"
   },
   {
    "key": "stamp",
@@ -101,12 +109,14 @@
       "Facts it can look up"
      ]
     ]
-   ]
+   ],
+   "name": "Human in the loop"
   },
   {
    "key": "dials",
    "eyebrow": "The dashboard",
-   "line": "Each sprint leaves a record of how the setup did, and that's where the next changes start."
+   "line": "Each sprint leaves a record of how the setup did, and that's where the next changes start.",
+   "name": "Observability and tracing"
   }
  ],
  "loop": {

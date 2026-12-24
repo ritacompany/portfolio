@@ -8,7 +8,7 @@ and make that the screen instead?"
   CHECK: node place/check.mjs rooms
   EXPECT: ROOMS_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=9a5d3254306b/16 entries; EXPECT=matched; output-sha256=1ccb5983fef497bb2ba16b269aa647998346add8d40ccd6a936d8bcdf86aa08d; output-bytes=9
-- [x] S2: nicknames everywhere, no original name left, every other word from the canvas
+- [x] S2: nicknames on the board, each section titled with its real name and the nickname beside it, every other word from the canvas
   CHECK: node place/check.mjs words
   EXPECT: WORDS_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=9a5d3254306b/16 entries; EXPECT=matched; output-sha256=98ccd398ae5865a23676830a5587ef144b4d896b43e8cff818ec99c2b9eb6c98; output-bytes=9
