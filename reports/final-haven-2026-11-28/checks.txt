@@ -1,0 +1,18 @@
+## npm run check
+> node scripts/check-site.mjs
+
+site check OK (21 page(s))
+## check-images all
+IMAGES_OK 221 pictures measured on home, collection, framework, haven at 390, 768, 1024, 1440
+## health all
+RESPONSIVE_HEALTH_OK 20 page widths
+## hover still
+HOVER_STILL_OK 50 hovers
+## fit haven
+RESPONSIVE_FIT_OK 5 page widths
+## overlap haven
+RESPONSIVE_OVERLAP_OK 5 page widths
+## size haven
+RESPONSIVE_SIZE_OK 5 page widths
+## verify-haven
+unknown mode undefined
