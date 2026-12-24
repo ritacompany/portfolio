@@ -1,0 +1,12 @@
+[
+  ["net", "Reliability", "The safety net"],
+  ["cycle", "Loop engineering", "The cycle"],
+  ["clip", "Context engineering", "The briefing"],
+  ["tools", "Tool design", "The toolbox"],
+  ["book", "Memory architecture", "The notebook"],
+  ["baton", "Orchestration patterns", "The conductor"],
+  ["gate", "Guardrails", "The checkpoint"],
+  ["car", "Evals for agents", "The test drive"],
+  ["stamp", "Human in the loop", "The final say"],
+  ["dials", "Observability and tracing", "The dashboard"]
+]
