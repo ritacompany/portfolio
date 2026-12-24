@@ -1,0 +1,23 @@
+HIDDEN / 1440 motion: 1
+  opacity 0.00: span.button-sm "Learn more" at 518
+HIDDEN / 1440 reduced: 1
+  opacity 0.00: span.button-sm "Learn more" at 518
+HIDDEN / 768 motion: 1
+  opacity 0.00: span.button-sm "Learn more" at 662
+HIDDEN / 768 reduced: 1
+  opacity 0.00: span.button-sm "Learn more" at 662
+ok / 390 motion
+ok / 390 reduced
+ok /haven/ 1440 motion
+ok /haven/ 1440 reduced
+ok /haven/ 768 motion
+ok /haven/ 768 reduced
+ok /haven/ 390 motion
+ok /haven/ 390 reduced
+ok /mondai/framework/ 1440 motion
+ok /mondai/framework/ 1440 reduced
+ok /mondai/framework/ 768 motion
+ok /mondai/framework/ 768 reduced
+ok /mondai/framework/ 390 motion
+ok /mondai/framework/ 390 reduced
+SETTLE_HIDDEN 4

@@ -1,0 +1,7 @@
+
+site check failed: 1 problem(s) in 22 page(s)
+IMAGES_OK 221 pictures measured on home, collection, framework, haven at 390, 768, 1024, 1440
+RESPONSIVE_HEALTH_OK 20 page widths
+HOVER_STILL_OK 50 hovers
+framework @1366: <img.sow__card> "Template 5 of 5, Reset: the reset start " spans 2166 to 2511, visible 31 to 996
+framework @1366: text <p.t> "Rollover" overlaps text <p.t> "6of 8"
