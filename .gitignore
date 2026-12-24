@@ -31,3 +31,6 @@ output/
 # installed packages
 node_modules/
 site/motion-lab/growth-journey/*.png
+
+# other people's work, kept local and in the private page only (public repo)
+reference/design-system-cs/visual-library/brand-start-images/
