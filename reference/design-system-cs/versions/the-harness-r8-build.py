@@ -11,7 +11,11 @@ def intro(v):
     head=col(24,f'<h2 style="margin: 0; font-size: 20px; line-height: 26px; font-weight: 500; color: {G}">{v["eyebrow"]}</h2>',f'<p style="margin: 0; max-width: 720px; font-size: 40px; line-height: 46px; font-weight: 500; letter-spacing: -0.04em; color: {W}">{v["headline"]}</p>')
     return f'<div style="display: flex; gap: 80px; align-items: flex-end"><div style="flex: 1">{head}</div><div style="width: 473px; flex: none">{col(16,*[p(b) for b in v["body"]])}</div></div>'
 # the picture comes from harness-r5/picture.cjs, which draws it with the concept animator's own player
-pics=json.load(open(sys.argv[3])); css=[pics['css']]; figure=pics['hub']
+pics=json.load(open(sys.argv[3]))
+# picture labels as Chadwick set "Screen" by hand on the canvas, 24 Dec: 14px, white, on every picture
+LABELS='.ca .ca__t{font-size:14px;line-height:20px;font-weight:400;letter-spacing:1px;color:#f2f1f8}.ca__node.is-dark .ca__label.is-inside .ca__t{color:var(--ca-dark-ink)}'
+pics['css']='\n'.join(l.replace('color:#a4aea3','color:#f2f1f8').replace('color:#eefae8','color:#f2f1f8') if l.startswith(('@keyframes h07k22{','@keyframes h09k16{')) else l for l in pics['css'].split('\n'))+'\n'+LABELS
+css=[pics['css']]; figure=pics['hub']
 def after(x): return f'<div style="display: flex; gap: 80px"><div style="flex: 1">{h3(x[0])}</div><div style="width: 473px; flex: none">{p(x[1])}</div></div>'
 def full(k):
     s=d['full'][k]

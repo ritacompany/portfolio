@@ -399,3 +399,7 @@ Copy on the artboard:
 - A question
 - Carries on
 - Not in the system
+
+## Labels, 24 Dec
+
+Chadwick restyled the "Screen" label on the canvas by hand, then asked: "make all thesse labels 14px and brighter white like the one above". Every picture label is now 14px, #f2f1f8, regular weight. Labels on a green tile stay dark. No words changed.
