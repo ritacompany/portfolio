@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Concept motion primitives</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=EB+Garamond&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>
+  .layout { display: grid; grid-template-columns: 248px minmax(0, 1fr); gap: 64px; max-width: 1088px; margin: 0 auto; padding: 48px 24px 160px; }
+  .head { grid-column: 1 / -1; }
+  .head p { color: var(--muted); max-width: 640px; }
+  .toc { position: sticky; top: 96px; align-self: start; }
+  .toc ol { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .toc a { display: flex; gap: 8px; color: var(--muted); text-decoration: none; transition: color 200ms ease-out; }
+  .toc a:hover { color: var(--ink); }
+  .toc a[aria-current] { color: var(--ink); font-weight: 500; }
+  .toc a span:first-child { flex: none; font-variant-numeric: tabular-nums; }
+  .chapter { margin-bottom: 64px; }
+  .chapter h2 { font: 400 22px/28px var(--serif); color: var(--ink); margin: 0 0 8px; }
+  .params { font: 400 13px/20px var(--sans); color: var(--muted); margin: 0; }
+  .params code { color: var(--ink); font: 500 12px/20px ui-monospace, SFMono-Regular, Menlo, monospace; }
+  .mini .fig__pic { padding: 32px; }
+  .mini .dia { max-width: 340px; }
+  @media (max-width: 999px) { .layout { grid-template-columns: minmax(0, 1fr); } .toc { display: none; } }
+
+  /* phone index bar: slides in once the head is passed */
+  .ix { display: none; position: fixed; z-index: 9; left: 0; right: 0; top: 0; background: var(--paper); border-bottom: 1px solid var(--line); transform: translateY(-100%); transition: transform 300ms var(--settle); }
+  .ix[data-on] { transform: none; }
+  .ix__in { display: flex; align-items: center; gap: 16px; height: 40px; padding: 0 24px; }
+  .ix__label { font: 500 13px/20px var(--sans); letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+  .ix__n { font: 400 13px/20px var(--sans); color: var(--muted); font-variant-numeric: tabular-nums; min-width: 44px; }
+  .ix__t { font: 400 13px/20px var(--sans); color: var(--ink); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .ix__fill { position: absolute; left: 0; bottom: -1px; height: 1px; width: 100%; background: var(--ink); transform-origin: 0 50%; transform: scaleX(0); }
+  @media (max-width: 999px) { .ix { display: block; } }
+
+  /* underline wipe: in from the left, out to the right */
+  .link { position: relative; color: var(--ink); text-decoration: none; }
+  .link::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 1px; background: currentColor; transform: scaleX(0); transform-origin: right center; transition: transform 600ms var(--swap); }
+  @media (hover: hover) { .link:hover::after { transform: scaleX(1); transform-origin: left center; } }
+  .link:focus-visible::after { transform: scaleX(1); transform-origin: left center; }
+
+  /* a sheet that drops 8 px into place */
+  .sheet-demo { position: relative; height: 140px; }
+  .sheet-demo button { font: 500 14px/22px var(--sans); background: none; border: 0; padding: 0; color: var(--ink); cursor: pointer; display: inline-flex; gap: 6px; align-items: center; }
+  .sheet-demo svg { transition: transform 300ms var(--settle); }
+  .sheet-demo[data-open] svg { transform: rotate(180deg); }
+  .sheet { position: absolute; left: 0; right: 0; top: 36px; padding: 16px; background: var(--white); border: 1px solid var(--line); border-radius: 4px; opacity: 0; visibility: hidden; transform: translateY(-8px); transition: opacity 200ms linear, transform 300ms var(--settle), visibility 0s 300ms; }
+  .sheet-demo[data-open] .sheet { opacity: 1; visibility: visible; transform: none; transition: opacity 200ms linear, transform 300ms var(--settle), visibility 0s; }
+
+  /* the title that breaks into bits near the pointer */
+  .bits-title { font: 400 56px/60px var(--serif); color: var(--ink); margin: 0; }
+  canvas.bits { position: absolute; pointer-events: none; z-index: 2; }
+  @media (prefers-reduced-motion: reduce) { .toc a, .ix, .link::after, .sheet, .sheet-demo svg { transition: none; } }
+</style>
+</head>
+<body>
+<div class="ix" aria-hidden="true"><div class="ix__in"><span class="ix__label">Contents</span><span class="ix__n"></span><span class="ix__t"></span></div><div class="ix__fill"></div></div>
+<div class="layout">
+  <header class="head" id="head" data-enter>
+    <h1 class="bits-title" data-bits>Motion primitives</h1>
+    <p>Each primitive alone, with the parameters it takes and the measured default. The four concept pages are built from these. Move the pointer over the title for the bits hover.</p>
+  </header>
+  <nav class="toc" aria-label="Contents"><ol></ol></nav>
+  <main id="chapters"></main>
+</div>
+<script src="primitives.js"></script>
+<script src="runner.js"></script>
+<script>
+(function () {
+  'use strict';
+  const C = window.CM;
+  const NS = 'http://www.w3.org/2000/svg';
+  const main = document.getElementById('chapters');
+  // each demo: a small drawing and one primitive, looping like a diagram (pace 1, no moveCap)
+  const card = (svg, id, x, y, w, h, dark, dashed) => {
+    const g = document.createElementNS(NS, 'g'); g.id = id; if (id === 'badge') g.setAttribute('class', 'pop');
+    g.innerHTML = `<rect x="${x + 0.5}" y="${y + 0.5}" width="${w - 1}" height="${h - 1}" rx="4" fill="${dark ? '#111111' : '#FFFFFF'}" stroke="${dashed ? '#B9B4AB' : '#111111'}"${dashed ? ' stroke-dasharray="4 4"' : ''}/>` +
+      `<rect x="${x + 12}" y="${y + h - 22}" width="${Math.min(44, w - 24)}" height="5" fill="${dark ? '#6B6B6B' : '#E2DED6'}"/>`;
+    svg.appendChild(g); return g;
+  };
+  const DEMOS = [
+    ['startAs', 'The state a part waits in until its step: 0.25 when it is there but not in play, 0 when it arrives later.', 'opacity 0.25 or 0, until (ms)',
+      (s, q) => { card(s, 'a', 20, 20, 120, 64); card(s, 'b', 180, 20, 120, 64); return [C.startAs(q('a'), { opacity: 0.25, until: 1 }), C.startAs(q('b'), { opacity: 0, until: 1 }), C.fade(q('a'), { from: 0.25, to: 1, at: 600, dur: 600 }), C.fade(q('b'), { at: 1400, dur: 600 })]; }, 2600],
+    ['fade', 'Opacity from one value to another. Lights a dim part, shows a connector, retires a part.', 'from 0, to 1, at, dur 600, ease step (0.4, 0, 0.2, 1)',
+      (s, q) => { card(s, 'a', 20, 20, 120, 64); return [C.startAs(q('a'), { opacity: 0.25, until: 1 }), C.fade(q('a'), { from: 0.25, to: 1, at: 400, dur: 600 })]; }, 1600],
+    ['rise', 'Arrives from a short distance while it fades in. Negative distance drops from above; axis x slides in.', 'distance 6 (diagram card), 4 (result), 8 (cover card), -3 (flag); dur 600; axis y; ease step',
+      (s, q) => { card(s, 'a', 20, 20, 120, 64); card(s, 'b', 180, 20, 120, 64, true); return [C.rise(q('a'), { at: 300, dur: 600, distance: 6, hold: true }), C.rise(q('b'), { at: 1100, dur: 500, distance: 4, hold: true })]; }, 2000],
+    ['pop', 'Grows from a smaller size as it fades in, from its own centre. A badge landing on a card.', 'from 0.6, dur 500, ease step',
+      (s, q) => { card(s, 'c', 20, 20, 120, 64); const b = document.createElementNS(NS, 'g'); b.id = 'badge'; b.setAttribute('class', 'pop'); b.innerHTML = '<circle cx="140" cy="20" r="11" fill="#FFFFFF" stroke="#111111"/><circle cx="140" cy="17" r="2.6" fill="none" stroke="#111111" stroke-width="1.3"/><path d="M135 26a5 5 0 0 1 10 0" fill="none" stroke="#111111" stroke-width="1.3"/>'; s.appendChild(b); return [C.startAs(q('badge'), { opacity: 0, until: 1 }), C.pop(q('badge'), { at: 400, dur: 500 })]; }, 1400],
+    ['travel', 'A dot runs a connector: fades in over the first 20%, out over the last 20%, step ease on each part.', 'dx or dy (px), dur 800 to 900, edge 0.2',
+      (s, q) => { card(s, 'a', 20, 20, 100, 64); card(s, 'b', 220, 20, 100, 64); const l = document.createElementNS(NS, 'rect'); Object.entries({ x: 120, y: 52, width: 100, height: 1, fill: '#111111' }).forEach(([k, v]) => l.setAttribute(k, v)); s.appendChild(l); const d = document.createElementNS(NS, 'circle'); d.id = 'dot'; Object.entries({ cx: 120, cy: 52.5, r: 4, fill: '#111111', opacity: 0 }).forEach(([k, v]) => d.setAttribute(k, v)); s.appendChild(d); return [C.travel(q('dot'), { at: 300, dur: 900, dx: 100 })]; }, 1500],
+    ['dip', 'A part already on screen dims for a moment and comes back, to say it changed.', 'low 0.45 at 35% of the way, dur 800',
+      (s, q) => { card(s, 'a', 20, 20, 120, 64, true); return [C.dip(q('a'), { at: 300, dur: 800 })]; }, 1400],
+    ['sweep', 'A scan band reads a surface: eases in over 6%, runs at an even speed, eases out over the last 6%.', 'distance 286, lead 12, trail 8, edge 0.06, dur 2100',
+      (s, q) => { const g = document.createElementNS(NS, 'g'); g.innerHTML = '<rect x="20.5" y="0.5" width="200" height="119" rx="4" fill="#FFFFFF" stroke="#111111"/>'; s.appendChild(g); const sc = document.createElementNS(NS, 'g'); sc.id = 'scan'; sc.setAttribute('opacity', '0'); sc.innerHTML = '<rect x="21" y="14" width="199" height="1" fill="#111111"/><rect x="21" y="0" width="199" height="14" fill="#111111" fill-opacity="0.05"/>'; s.appendChild(sc); return [C.sweep(q('scan'), { at: 200, dur: 1600, distance: 104, lead: 6, trail: 4 })]; }, 2000],
+    ['swap', 'One part hands over to another in the same place: both fades at once.', 'at, dur 600',
+      (s, q) => { card(s, 'a', 20, 20, 120, 40, false, true); card(s, 'b', 20, 20, 120, 40); return [C.startAs(q('b'), { opacity: 0, until: 1 }), C.swap(q('a'), q('b'), { at: 600, dur: 600 })]; }, 1600],
+    ['draw', 'A line draws itself in the direction of travel. Duration follows length unless set.', 'base 260 + length x 0.55, max 900; ease draw (0.45, 0, 0.2, 1); head fades in 60 ms before the end over 240',
+      (s, q) => { const p = document.createElementNS(NS, 'path'); p.id = 'ln'; p.setAttribute('d', 'M20 20H120V100H300'); p.setAttribute('fill', 'none'); p.setAttribute('stroke', '#111111'); s.appendChild(p); return [{ el: p, kf: [{ dash: 1 }, { dash: 1 }], at: 0, dur: 1, pace: 'hold' }, C.draw(p, { at: 200, len: 360 })]; }, 1300],
+  ];
+  const players = [];
+  DEMOS.forEach(([name, what, params, build, dur], i) => {
+    const sec = document.createElement('section'); sec.className = 'chapter'; sec.id = 'p' + (i + 1);
+    sec.innerHTML = `<h2>${name}</h2><p class="params">${what}<br><code>${params}</code></p><figure class="fig mini"><div class="fig__pic"><svg class="dia" viewBox="0 0 340 124" width="340" height="124" xmlns="${NS}"></svg></div></figure>`;
+    main.appendChild(sec);
+    const svg = sec.querySelector('svg'), q = id => svg.querySelector('#' + id);
+    const tl = C.timeline({ dur }).add(build(svg, q));
+    players.push({ tl, fig: sec.querySelector('figure'), pic: sec.querySelector('.fig__pic') });
+  });
+
+  // page level pieces
+  const extra = [
+    ['entrance', 'Every block enters once: 12 px up and in, 600 ms, settle ease (0.22, 1, 0.36, 1), when it passes 8% above the bottom edge.', 'distance 12, dur 600, rootMargin bottom -8%, once'],
+    ['step bar', 'Under every diagram. Ticks are evenly spaced (order, never time); the fill runs linearly through the step; "n / N" and the step name.', 'track 2 px, ticks 1 x 8 px, fill linear per step'],
+    ['loop', 'A diagram plays while half of it is on screen: fades in 300 ms, plays, holds the end 2500 ms, fades out 300 ms, again. Off screen: the finished state.', 'threshold 0.5, fadeIn 300, hold 2500, fadeOut 300, pace 1.9, moveCap 1.4'],
+    ['drift', 'Dots that keep running along a long rail, spaced evenly in time, linear, faded at both ends.', 'count 4, period 3000, distance 540, edge 0.08'],
+    ['contents rail', 'The rail marks the chapter whose top has passed 40% of the screen. Colour changes over 200 ms ease out. On phones a bar slides in (300 ms, settle) once the head is passed and fills through the chapters.', 'line 0.4, colour 200 ms, bar 300 ms'],
+    ['underline', 'Hover draws a line in from the left; leaving wipes it out to the right.', '600 ms, ease (0.65, 0, 0.35, 1), origin left in, right out', '<a class="link" href="#p1">Hover this link</a>'],
+    ['sheet', 'A panel opens 8 px above its place and settles; the chevron turns.', 'opacity 200 linear, move 300 settle, distance 8', '<div class="sheet-demo" id="sheetDemo"><button type="button" aria-expanded="false">Open the sheet <svg width="10" height="10" viewBox="0 0 10 10"><path d="M1 3l4 4 4-4" fill="none" stroke="#111" stroke-width="1.4"/></svg></button><div class="sheet">A placeholder panel.</div></div>'],
+    ['bits hover', 'Near the pointer, a title breaks into small square bits that flicker and fade back over about 0.4 s. Mouse only, never with reduced motion. Try the page title.', 'cell 4 px, radius 84, fade 380 ms, levels 5, flicker 110 ms, gaps 10%, accent 9%'],
+  ];
+  extra.forEach(([name, what, params, html], i) => {
+    const sec = document.createElement('section'); sec.className = 'chapter'; sec.id = 'p' + (DEMOS.length + i + 1);
+    sec.innerHTML = `<h2>${name}</h2><p class="params">${what}<br><code>${params}</code></p>${html ? `<div style="margin-top:16px">${html}</div>` : ''}`;
+    main.appendChild(sec);
+  });
+
+  // the loop for every demo
+  const loop = { ...C.LOOP, hold: 900 };
+  players.forEach(p => {
+    if (C.reduced()) { p.tl.end(); return; }
+    p.tl.seek(0);
+    let vis = false, t0 = 0;
+    const tick = now => { if (!vis || window.__RENDER__) return; const f = C.loopFrame(p.tl.dur, now - t0, loop); p.tl.seek(f.t); p.pic.style.opacity = f.figOpacity.toFixed(3); requestAnimationFrame(tick); };
+    new IntersectionObserver(es => { const v = es[0].isIntersecting; if (v && !vis) { vis = true; t0 = performance.now(); requestAnimationFrame(tick); } else if (!v) { vis = false; p.tl.end(); p.pic.style.opacity = ''; } }, { threshold: 0.5 }).observe(p.fig);
+  });
+
+  // contents rail and phone index bar
+  const ol = document.querySelector('.toc ol');
+  const chapters = [...main.querySelectorAll('.chapter')];
+  chapters.forEach((c, i) => { const li = document.createElement('li'); li.innerHTML = `<a href="#${c.id}"><span>${String(i + 1).padStart(2, '0')}</span><span>${c.querySelector('h2').textContent}</span></a>`; ol.appendChild(li); });
+  const links = [...ol.querySelectorAll('a')];
+  const ix = document.querySelector('.ix'), ixN = ix.querySelector('.ix__n'), ixT = ix.querySelector('.ix__t'), ixF = ix.querySelector('.ix__fill');
+  const head = document.getElementById('head');
+  let queued = false;
+  const update = () => {
+    queued = false;
+    const line = innerHeight * 0.4;
+    let i = -1;
+    chapters.forEach((c, k) => { if (c.getBoundingClientRect().top < line) i = k; });
+    links.forEach((a, k) => { if (k === i) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current'); });
+    let p = 0;
+    if (i >= 0) { const b = chapters[i].getBoundingClientRect(); p = (i + Math.min(1, Math.max(0, (line - b.top) / (b.height || 1)))) / chapters.length; }
+    ix.toggleAttribute('data-on', head.getBoundingClientRect().bottom < 0 && i >= 0);
+    const k = Math.max(0, i);
+    ixN.textContent = String(k + 1).padStart(2, '0') + ' / ' + String(chapters.length).padStart(2, '0');
+    ixT.textContent = chapters[k].querySelector('h2').textContent;
+    ixF.style.transform = 'scaleX(' + p.toFixed(4) + ')';
+  };
+  addEventListener('scroll', () => { if (!queued) { queued = true; requestAnimationFrame(update); } }, { passive: true });
+  addEventListener('resize', update);
+  update();
+
+  // sheet
+  const sd = document.getElementById('sheetDemo'), sb = sd.querySelector('button');
+  sb.addEventListener('click', () => { const o = !sd.hasAttribute('data-open'); sd.toggleAttribute('data-open', o); sb.setAttribute('aria-expanded', String(o)); });
+
+  // bits hover: our own rebuild of the effect, deterministic noise instead of random numbers
+  (function bits() {
+    if (C.reduced() || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    const P = { cell: 4, radius: 84, fade: 380, levels: 5, flicker: 110, gaps: 0.1, accent: 0.09, accentColor: '#111111', specks: 0.012, pad: 12 };
+    const hash = i => { const v = Math.sin(i * 12.9898 + 78.233) * 43758.5453; return v - Math.floor(v); };
+    const el = document.querySelector('[data-bits]');
+    let fx = null, raf = 0, then = null, ptr = null;
+    function build() {
+      const cs = getComputedStyle(el), box = el.getBoundingClientRect(), G = P.cell, PAD = P.pad;
+      const W = Math.ceil(box.width) + PAD * 2, H = Math.ceil(box.height) + PAD * 2, s = Math.min(devicePixelRatio || 1, 2);
+      const left = Math.round(box.left + scrollX) - PAD, top = Math.round(box.top + scrollY) - PAD;
+      const view = document.createElement('canvas'); view.className = 'bits'; view.width = W * s; view.height = H * s;
+      view.style.cssText = `width:${W}px;height:${H}px;left:${left}px;top:${top}px`; document.body.appendChild(view);
+      const g = view.getContext('2d');
+      const probe = document.createElement('canvas'); probe.width = W; probe.height = H;
+      const pc = probe.getContext('2d', { willReadFrequently: true });
+      pc.font = `${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`; pc.textBaseline = 'alphabetic';
+      const up = pc.measureText('x').fontBoundingBoxAscent, range = document.createRange(), walk = document.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = walk.nextNode(); n; n = walk.nextNode()) { const re = /\S+/g; let m; while ((m = re.exec(n.textContent))) { range.setStart(n, m.index); range.setEnd(n, m.index + m[0].length); const r = range.getClientRects()[0]; if (r) pc.fillText(m[0], r.left + scrollX - left, r.top + scrollY - top + up); } }
+      const cols = Math.ceil(W / G), rows = Math.ceil(H / G), px = pc.getImageData(0, 0, W, H).data, cov = new Float32Array(cols * rows), heat = new Float32Array(cols * rows);
+      for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) { let sum = 0, cnt = 0; for (let y = cy * G; y < Math.min(H, cy * G + G); y++) for (let x = cx * G; x < Math.min(W, cx * G + G); x++) { sum += px[(y * W + x) * 4 + 3]; cnt++; } cov[cy * cols + cx] = cnt ? sum / cnt / 255 : 0; }
+      const near = (cx, cy) => { for (let b = -2; b <= 2; b++) for (let a = -2; a <= 2; a++) { const x = cx + a, y = cy + b; if (x >= 0 && y >= 0 && x < cols && y < rows && cov[y * cols + x] > 0.5) return true; } return false; };
+      const ink = cs.color, paper = getComputedStyle(document.body).backgroundColor;
+      return { view, left, top, frame(now, dt, p) {
+        const keep = Math.exp(-dt / P.fade); let hot = false;
+        for (let i = 0; i < heat.length; i++) { heat[i] *= keep; if (heat[i] >= 0.04) hot = true; }
+        if (p) for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) { const d = Math.hypot(cx * G + G / 2 - p.x, cy * G + G / 2 - p.y) / P.radius; if (d >= 1) continue; let v = 1 - d; v = v * v * (3 - 2 * v); const i = cy * cols + cx; if (v > heat[i]) { heat[i] = v; hot = true; } }
+        g.setTransform(s, 0, 0, s, 0, 0); g.clearRect(0, 0, W, H);
+        const tick = Math.floor(now / P.flicker), slow = Math.floor(now / (P.flicker * 3));
+        for (let cy = 0; cy < rows; cy++) for (let cx = 0; cx < cols; cx++) {
+          const i = cy * cols + cx, h = heat[i]; if (h < 0.04) continue;
+          const q = Math.ceil(h * P.levels) / P.levels, c = cov[i], x = cx * G, y = cy * G;
+          if (c < 0.06) { if (hash(i * 3 + tick * 17) < P.specks * q && near(cx, cy)) { g.fillStyle = ink; g.fillRect(x + 1, y + 1, 1.5, 1.5); } continue; }
+          g.fillStyle = paper; g.fillRect(x, y, G, G);
+          if (hash(i * 7 + tick * 13) < P.gaps * q) continue;
+          const side = Math.max(1, G * (0.38 + 0.62 * Math.sqrt(c)) * (1 - 0.4 * q));
+          g.fillStyle = q > 0.75 && hash(i * 11 + slow * 5) < P.accent ? P.accentColor : ink;
+          g.fillRect(x + (G - side) / 2, y + (G - side) / 2, side, side);
+        }
+        return hot;
+      } };
+    }
+    const loopFx = now => { const dt = then == null ? 16 : Math.min(100, now - then); then = now; const p = ptr ? { x: ptr.x - fx.left, y: ptr.y - fx.top } : null; if (!fx.frame(now, dt, p) && !ptr) { fx.view.remove(); fx = null; raf = 0; then = null; return; } raf = requestAnimationFrame(loopFx); };
+    addEventListener('pointermove', e => {
+      if (e.pointerType !== 'mouse') return;
+      const r = el.getBoundingClientRect(), R = P.radius;
+      ptr = (e.clientX > r.left - R && e.clientX < r.right + R && e.clientY > r.top - R && e.clientY < r.bottom + R) ? { x: e.pageX, y: e.pageY } : null;
+      if (ptr && !fx) fx = build();
+      if (fx && !raf) raf = requestAnimationFrame(loopFx);
+    }, { passive: true });
+    addEventListener('resize', () => { if (fx) { fx.view.remove(); fx = null; cancelAnimationFrame(raf); raf = 0; } });
+  })();
+
+  window.seekAt = ms => players.forEach(p => p.tl.seek(ms));
+})();
+</script>
+</body>
+</html>
