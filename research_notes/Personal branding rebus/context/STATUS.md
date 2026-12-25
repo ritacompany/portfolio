@@ -95,3 +95,7 @@ Read context/BRIEF.md first for the project, then context/DECISIONS.md for what 
 - Top 3 (compatible with each other): Brain freeze (ice cream + brain), Snap can (can + brick), Cat Dad stompers (cap twist on the boots). Together they take the set from 10 objects to 7.
 - Proposals only. OBJECT-PLAN.md, DECISIONS.md and decisions.json were not changed. Nothing was generated.
 - Later the same day: the user put combos on hold to work on individual objects and explore styles soon. Reactions are in COMBOS.md: sunglasses stay as is, cap sundae out, barbed can liked (wire goes on the can or the brick, not both; recommendation: the can), and the user's own idea of a glitter brain with big open lips (four versions; Thinking out loud recommended).
+
+## Update of 2026-12-25: repo only
+
+- This repo folder is now the only home for the rebus work. Read and write here; the old gallery artifact is not used.
