@@ -1,27 +1,30 @@
-# Gates: the board stays put and everything around it changes
+# Gates: one harness, one scroll, the original transitions
 
-His ask, 24 Dec 2026: "i think we should also figure out a wy to make this entire page feel more fluid like somehow like maybe just keep
-the big harness board in the middle and everything around it changes when it scrolls? we may have to rethink a couple things and
-transitions but if we solve that we can fix."
+His ask, 24 and 25 Dec 2026: keep the big harness board in the middle while the page scrolls and changes around it. Then, on the first try:
+"the point is that there would be nimations that transition it around as it scrolls down. we would reposition things and such so text
+doesnt overlap or we use some other strategy but dark backgrounds behind text looks crazy. the whole point is that the animationa lready
+had built in transitions for sessions clearly as you were already using them ... I dont know why you are leaving the box there behind
+animation changes and stuff or doing new ones"
 
-- [x] F1: one board stays on screen from the first section to the last, and each part's card leaves its slot, becomes its picture and goes back
+- [x] F1: one drawing for the whole page, and between two parts it plays the original moves: the room tips up, the camera pulls out to the whole board, goes into the next room, the object moves and the room lies flat
   CHECK: node place/check-flow.mjs story
   EXPECT: STORY_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=9a5d3254306b/16 entries; EXPECT=matched; output-sha256=1eb1d7e3f401d14c914829114d77e2c9f4a2566fd35a39f66c945882942528a7; output-bytes=9
-- [x] F2: at 1440, 1120, 1024, 768 and 390 the words, the board and the picture stay on screen with no sideways scroll, and words never sit under the picture
-  CHECK: node place/check-flow.mjs fit
-  EXPECT: FIT_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=9a5d3254306b/16 entries; EXPECT=matched; output-sha256=7c28bc41fc500284ff8d65c03f6e9a05edba55b7a1cfb62692ad0aa83f6dbd9c; output-bytes=7
-- [x] F3: scrolling fast, backwards or stopping half way never leaves a card stranded, and the sliders, menu, rooms and replay work
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=ad1d700ee184/16 entries; EXPECT=matched; output-sha256=1eb1d7e3f401d14c914829114d77e2c9f4a2566fd35a39f66c945882942528a7; output-bytes=9
+- [x] F2: nothing left from the first try: no flying card, no empty slot, no dark layer behind words
+  CHECK: node place/check-flow.mjs gone
+  EXPECT: GONE_OK
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=ad1d700ee184/16 entries; EXPECT=matched; output-sha256=bfc0fea4937fce97282604903b3d71ae10f7e2e10937fb5607a249a0663138a8; output-bytes=8
+- [x] F3: at 1440, 1280 by 720, 1120, 1024, 768 and 390 no word is ever drawn over the board, a room or a picture, at any point of the scroll
+  CHECK: node place/check-flow.mjs clear
+  EXPECT: CLEAR_OK
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=ad1d700ee184/16 entries; EXPECT=matched; output-sha256=9f90931bad5098573f03c306f403d29cb68bdf444899f8897a8a17385b256f98; output-bytes=9
+- [x] F4: scrolling fast, backwards or stopping half way always comes to rest on a finished view, and the menu, rooms, replay and sliders work
   CHECK: node place/check-flow.mjs use
   EXPECT: USE_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=9a5d3254306b/16 entries; EXPECT=matched; output-sha256=2db3441b28bcd1c1af3770b714dd27b7693446fba8a98d274f7185f99597d339; output-bytes=7
-- [x] F4: the words are the canvas's own
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=ad1d700ee184/16 entries; EXPECT=matched; output-sha256=2db3441b28bcd1c1af3770b714dd27b7693446fba8a98d274f7185f99597d339; output-bytes=7
+- [x] F5: the words are the canvas's own, with real names and nicknames
   CHECK: node place/check-flow.mjs words
   EXPECT: WORDS_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=9a5d3254306b/16 entries; EXPECT=matched; output-sha256=98ccd398ae5865a23676830a5587ef144b4d896b43e8cff818ec99c2b9eb6c98; output-bytes=9
-- [x] F5: the moves looked at frame by frame from one part to the next, on desktop and phone
-  EVIDENCE: the lift, flight, turn, picture and return looked at step by step at 1440 and 390, settled states at 1024 and 768, and with the sliders open. Stills only, not watched on a real phone.
-
-The same day he also asked for even space inside the picture cards (measured by check.mjs rooms) and for each section to keep its real
-name with the nickname beside it (check.mjs words, check-flow.mjs words).
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-anatomy-manim; path=ad1d700ee184/16 entries; EXPECT=matched; output-sha256=98ccd398ae5865a23676830a5587ef144b4d896b43e8cff818ec99c2b9eb6c98; output-bytes=9
+- [x] F6: a whole transition looked at step by step on desktop and phone
+  EVIDENCE: 25 Dec, frames of opening to part 1, 1 to 2 and rests at 1440, 1280 by 720, 768 and 390. The board opens, the room tips, moves and lies flat, tips back and pulls out. Fixed on the way: a turning corner reached the headline, and the opening paragraph sat against the menu at 720 high

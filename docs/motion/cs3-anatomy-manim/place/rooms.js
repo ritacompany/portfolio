@@ -90,7 +90,7 @@ const FLATS = {
 };
 
 // What the sliders move. card, obj and screen are heights, gap is the floor between cards, tilt and turn aim the camera.
-const SET = { card: 24, obj: 100, screen: 14, gap: 14, tilt: 41, turn: 58, speed: 100, size: 100, lift: 70 };
+const SET = { card: 24, obj: 100, screen: 14, gap: 14, tilt: 41, turn: 58, speed: 100, size: 100 };
 const Place = (() => {
   const W0 = 110, D0 = 92, cell = [[0, 0], [1, 0], [2, 0], [3, 0], [3, 1], [3, 2], [2, 2], [1, 2], [0, 2], [0, 1]], mid = (i) => [(cell[i][0] - 1.5) * (W0 + SET.gap), (cell[i][1] - 1) * (D0 + SET.gap)], ST = (i) => 2.6 + i * .5;
   // the closest camera that keeps every point inside the frame, aimed so they sit in the middle
@@ -99,9 +99,9 @@ const Place = (() => {
   const VIEW = (W, H, n) => { const all = ROOMS.flatMap((_, i) => block(...mid(i), 40)); return { plan: fit(all, 90, 90, W * (n ? .94 : .9), H * .9, 0), iso: fit(all, SET.turn, SET.tilt, W * (n ? .97 : .94), H * .95, 1), near: fit(block(0, 0, 46), SET.turn - 2, SET.tilt - 7, W * .92, H * .92, 1), flat: { px: n ? 400 / 110 : W / 224, az: 90, el: 90, c: [0, 0, 0], k: 0 } }; };
   const at = (i, v) => ({ ...v, c: [mid(i)[0] + v.c[0], mid(i)[1] + v.c[1], v.c[2]] });
   // now: the rooms' clock. focus: the room being read. grow: how far its floor has opened into the panel
-  function draw(P, k, now, n, { focus = -1, dim = 0, flat = 0, grow = 0, u = 1, green = 0, T = 0, names = 1, size = 6.4, wide = 112 } = {}) {
-    const s = [], g = (i) => i === focus ? 1 : 1 - dim, room = (i) => { if (g(i) <= .001) return ''; const [x, y] = mid(i), o = Ob(P, [x, y, 0], k * SET.obj / 100), [name, key] = ROOMS[i], me = i === focus, v = me ? u : clamp((now - ST(i)) / 1.6), gr = me ? green : seg(now, ST(i) - .1, ST(i) + .2) * (1 - seg(now, ST(i) + 1.1, ST(i) + 1.6)), f = me ? 1 - flat : 1, w = mix(W0, n ? wide : 226, me ? grow : 0), d = mix(D0, n ? 145 : 94, me ? grow : 0), a = [];
-      a.push(Ob(P, [x, y, 0], 1).box(-w / 2, -d / 2, w, d, -SET.card, SET.card, 5, 'ground' + (me && grow > .99 ? ' bare' : ''))); if (me && flat > 0) { const F = Flat(P, x, y, n); FLATS[key](F, T); a.push(o.g(flat, F.out.join(''))); }
+  function draw(P, k, now, n, { focus = -1, dim = 0, flat = 0, grow = 0, u = 1, green = 0, T = 0, names = 1, size = 6.4, wide = 112, floor = null } = {}) {
+    const s = [], g = (i) => i === focus ? 1 : 1 - dim, room = (i) => { if (g(i) <= .001) return ''; const [x, y] = mid(i), o = Ob(P, [x, y, 0], k * SET.obj / 100), [name, key] = ROOMS[i], me = i === focus, v = me ? u : clamp((now - ST(i)) / 1.6), gr = me ? green : seg(now, ST(i) - .1, ST(i) + .2) * (1 - seg(now, ST(i) + 1.1, ST(i) + 1.6)), f = me ? 1 - flat : 1, w = mix(W0, floor ? floor[0] : n ? wide : 226, me ? grow : 0), d = mix(D0, floor ? floor[1] : n ? 145 : 94, me ? grow : 0), rr = me && floor ? mix(5, floor[2], grow) : 5, a = [];
+      a.push(Ob(P, [x, y, 0], 1).box(-w / 2, -d / 2, w, d, -SET.card, SET.card, rr, 'ground' + (me && grow > .99 ? ' bare' : ''))); if (me && flat > 0) { const F = Flat(P, x, y, n); FLATS[key](F, T); a.push(o.g(flat, F.out.join(''))); }
       a.push(o.g(f, `<g transform="${translateAlong(P, [0, -5, 0])}">${rest(gr, OBJ[key](o, v))}</g>`), o.g(f * names, i === 4 || i === 9 ? o.text(name, W0 / 2 - 7, i === 4 ? -D0 / 2 + 10 : D0 / 2 - 6, 0, size, 'lm', 'end') : o.text(name, -W0 / 2 + 7, D0 / 2 - 6, 0, size, 'lm'))); return o.g(g(i), a.join('')); };
     // the middle is one slab, and its top is the screen being drawn
     const desk = () => { if (dim >= 1) return ''; const o = Ob(P, [0, 0, 0], k), w = 2 * W0 + SET.gap, h = SET.screen, all = seg(now, 8.4, 9.1), m = ROOMS.reduce((a, _, i) => a + seg(now, ST(i) + 1, ST(i) + 1.5), 0), a = [Ob(P, [0, 0, 0], 1).box(-w / 2, -D0 / 2, w, D0, -SET.card, SET.card, 5, 'ground'), o.box(-80, -37, 160, 64, 0, h, 6, 'card'), o.g(all, o.box(-80, -37, 160, 64, 0, h, 6, 'card mine'))];
@@ -115,7 +115,7 @@ const Place = (() => {
   // a part: the whole floor, into its room, the object's move, then the room lies flat as the picture
   const part = (i) => ({ dur: 11.4, draw(t, W, H, n) { const V = VIEW(W, H, n), a = V.iso, [P, k] = path([[0, a], [.35, a], [1.9, at(i, V.near)], [4.2, at(i, V.near)], [5.7, at(i, V.flat)], [99, at(i, V.flat)]], t, [W / 2, H / 2]);
     return draw(P, k, 99, n, { focus: t > .35 ? i : -1, dim: sine(seg(t, .7, 1.7)) * .94 + .06 * sine(seg(t, 4.6, 5.3)), flat: sine(seg(t, 4.9, 5.7)), grow: sine(seg(t, 4.4, 5.7)), u: t < 1.5 ? 1 - sine(seg(t, .5, 1.3)) : seg(t, 1.9, 3.9), green: seg(t, .5, 1.2), T: t - 5.7, wide: W / (400 / 110) + 2, names: n ? sine(seg(t, .8, 1.5)) : 1 }); } });
-  return { SET, kit: { W0, D0, mid, fit, block, ST }, whole, part, parts: ROOMS.map(([, key], i) => ({ key, ...part(i) })) };
+  return { SET, kit: { W0, D0, mid, fit, block, ST, draw }, whole, part, parts: ROOMS.map(([, key], i) => ({ key, ...part(i) })) };
 })();
 const PLACE_CSS = `.wl{}.lb.lm{fill:#c9cfc6}.fc .iso-top,.fc .iso-fill{fill:#0b0b0d}.fc .iso-edge{stroke:#434942;stroke-width:1px}.fc .iso-shade,.fd .iso-shade,.fg .iso-shade,.fo .iso-shade,.fi .iso-shade,.fs .iso-shade{display:none}
 .fd .iso-top,.fd .iso-fill{fill:none}.fd .iso-edge{stroke:#5c645b;stroke-width:1px;stroke-dasharray:4 4}.fg .iso-top,.fg .iso-fill{fill:#39f145}.fg .iso-edge{stroke:#39f145;stroke-width:1px}.fo .iso-top,.fo .iso-fill{fill:#e7480d}.fo .iso-edge{stroke:none}
