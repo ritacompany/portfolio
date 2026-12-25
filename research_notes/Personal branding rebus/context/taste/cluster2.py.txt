@@ -1,0 +1,36 @@
+"""Style clusters from rendering only: render treatment, finish, color, light, mood.
+Object type (OBJ), accents (ACC), form, character, twist and lineage are deliberately NOT used."""
+import sys,itertools,collections,json
+sys.path.insert(0,'.')
+from tags import TAGS,RENDER
+W={'render':1.2,'finish':2.6,'color':0.9,'light':0.8,'mood':1.0}
+def tg(n,d): return {RENDER[n]} if d=='render' else set(TAGS[n][d])
+def sim(a,b):
+    num=den=0
+    for d,w in W.items():
+        A,B=tg(a,d),tg(b,d);num+=w*len(A&B)/len(A|B);den+=w
+    return num/den
+N=sorted(TAGS);S={(a,b):sim(a,b) for a in N for b in N}
+def avg(c1,c2):return sum(S[a,b] for a in c1 for b in c2)/(len(c1)*len(c2))
+def sil(cl):
+    lab={n:i for i,c in enumerate(cl) for n in c};t=0
+    for n in N:
+        own=[m for m in cl[lab[n]] if m!=n]
+        if not own: continue
+        a=sum(1-S[n,m] for m in own)/len(own);b=min(sum(1-S[n,m] for m in c)/len(c) for i,c in enumerate(cl) if i!=lab[n]);t+=(b-a)/max(a,b)
+    return t/len(N)
+cl=[[n] for n in N];hist={}
+while len(cl)>2:
+    i,j=max(itertools.combinations(range(len(cl)),2),key=lambda ij:avg(cl[ij[0]],cl[ij[1]]))
+    cl[i]=cl[i]+cl[j];del cl[j]
+    if len(cl)<=16: hist[len(cl)]=([sorted(c) for c in cl],sil(cl))
+if __name__=='__main__':
+    from tags import OBJ
+    for k in sorted(hist): print(k,round(hist[k][1],3),sorted(len(c) for c in hist[k][0]))
+    k=int(sys.argv[1]);d=json.load(open('../site/data.json'));T={p['n']:p['t'] for p in d['pins']}
+    for c in sorted(hist[k][0],key=len,reverse=True):
+        sig=collections.Counter()
+        for n in c:
+            for dd in W:
+                for v in tg(n,dd): sig[(dd,v)]+=1
+        print(len(c),[f"{v}({x})" for (dd,v),x in sig.most_common(8) if x/len(c)>=.5],'objs',len({OBJ[n] for n in c}));print('   ',', '.join(f"{n} {T[n]}" for n in c))
