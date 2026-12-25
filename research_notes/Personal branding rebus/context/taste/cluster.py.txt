@@ -1,0 +1,43 @@
+import json,sys,itertools,collections
+sys.path.insert(0,'.')
+from tags import TAGS,DIMS
+W={'form':1.5,'finish':1.0,'color':0.6,'light':0.5,'character':1.0,'mood':1.5,'device':2.0,'lineage':2.0}
+def sim(a,b):
+    num=den=0
+    for d in DIMS:
+        A,B=set(TAGS[a][d]),set(TAGS[b][d])
+        if d=='character' and A=={'none'} and B=={'none'}: j=0.5  # shared absence is weak evidence
+        else: j=len(A&B)/len(A|B)
+        num+=W[d]*j;den+=W[d]
+    return num/den
+N=sorted(TAGS);S={(a,b):sim(a,b) for a in N for b in N}
+def avg(c1,c2):return sum(S[a,b] for a in c1 for b in c2)/(len(c1)*len(c2))
+def silhouette(cl):
+    lab={n:i for i,c in enumerate(cl) for n in c};tot=0
+    for n in N:
+        own=[m for m in cl[lab[n]] if m!=n]
+        if not own: continue
+        a=sum(1-S[n,m] for m in own)/len(own)
+        b=min(sum(1-S[n,m] for m in c)/len(c) for i,c in enumerate(cl) if i!=lab[n])
+        tot+=(b-a)/max(a,b)
+    return tot/len(N)
+cl=[[n] for n in N];hist={}
+while len(cl)>2:
+    i,j=max(itertools.combinations(range(len(cl)),2),key=lambda ij:avg(cl[ij[0]],cl[ij[1]]))
+    cl[i]=cl[i]+cl[j];del cl[j]
+    if len(cl)<=16: hist[len(cl)]=([sorted(c) for c in cl],silhouette(cl))
+if __name__=='__main__':
+    for k in sorted(hist): print(k,round(hist[k][1],3))
+k=int(sys.argv[1]) if len(sys.argv)>1 and __name__=="__main__" else 10
+if __name__=='__main__':
+    d=json.load(open('../site/data.json'));T={p['n']:p['t'] for p in d['pins']}
+    print('k=',k)
+    for c in sorted(hist[k][0],key=len,reverse=True):
+        sig=collections.Counter()
+        for n in c:
+            for dd in DIMS:
+                for v in TAGS[n][dd]: sig[(dd,v)]+=1
+        top=[f"{v}({cnt}/{len(c)})" for (dd,v),cnt in sig.most_common(12) if cnt/len(c)>=0.5 and v!='none']
+        coh=sum(S[a,b] for a in c for b in c if a!=b)/max(1,len(c)*(len(c)-1))
+        print(len(c),round(coh,2),top);print('   ',[f"{n} {T[n]}" for n in c])
+json.dump({'k':k,'clusters':hist[k][0],'sil':{k:v[1] for k,v in hist.items()}},open('clusters.json','w'))

@@ -1,0 +1,454 @@
+{
+ "updated": "2026-12-18",
+ "summary": {
+  "board": [
+   "Everyday objects made in one surprising material: chrome, glass, rhinestones or fur. This is the core of the board.",
+   "Shot alone, as a product, mostly on black. 84 of 163 pins sit on black and 70 are single objects.",
+   "Cobalt blue light with a red accent. Measured board colors: cobalt #244DBC, red #D8312C.",
+   "Playful and a little odd: toy faces, bunnies, smileys, melting things.",
+   "You like sets: the same folder appears in seven materials."
+  ],
+  "stands": [
+   "Make objects one at a time from one locked prompt plus one approved reference image.",
+   "Give every object the same light, camera angle and framing so they read as one set.",
+   "Build the background and the words in code, not in images. The words are now your tag pills.",
+   "Check every object at small size with the scorecard before keeping it."
+  ],
+  "changed": [
+   "Keycaps for words are probably no longer needed: your tags already are the words.",
+   "No tool is chosen. That comes after the style is settled."
+  ],
+  "open": [
+   "One style or several",
+   "The style itself",
+   "Material",
+   "Lighting",
+   "Background and hero color",
+   "The final object list",
+   "Which tool makes the objects"
+  ]
+ },
+ "questions": [
+  {
+   "id": "q0",
+   "title": "Review what is already on the board",
+   "status": "next",
+   "note": "Go through the pins together and mark Keep, Uncertain or Reject. The style questions come after this."
+  },
+  {
+   "id": "q1",
+   "title": "One style or two?",
+   "status": "held",
+   "rec": "one",
+   "why": "Your objects are very different (boots, a brain, a soda can). One shared finish is what makes them read as a set. Your tag pills already add a second layer, so a second object style would add noise.",
+   "options": [
+    {
+     "id": "one",
+     "label": "One style for every object",
+     "note": "Same finish, light and camera on all of them.",
+     "pins": [
+      "b67050",
+      "93df3e",
+      "8b0234",
+      "881843",
+      "b9d38e",
+      "53c51f"
+     ]
+    },
+    {
+     "id": "two",
+     "label": "Two styles used together",
+     "note": "For example chrome for tag objects and soft toy for pure things of me.",
+     "pins": [
+      "b67050",
+      "c39108",
+      "8b0234",
+      "67c989"
+     ]
+    },
+    {
+     "id": "skins",
+     "label": "Same light, each object in its own material",
+     "note": "Like the folder series: one rig, a different skin per object.",
+     "pins": [
+      "7e3757",
+      "69b5f7",
+      "f6a6bc",
+      "fd66ee",
+      "58feec"
+     ]
+    }
+   ],
+   "note": "On hold at your request (2026-12-18): decide after we review what is already on the board."
+  },
+  {
+   "id": "q2",
+   "title": "Which style?",
+   "status": "waiting",
+   "note": "Asked after question 1. At most three candidates, each with board pins."
+  },
+  {
+   "id": "q3",
+   "title": "Material",
+   "status": "waiting"
+  },
+  {
+   "id": "q4",
+   "title": "Lighting",
+   "status": "waiting"
+  },
+  {
+   "id": "q5",
+   "title": "Background and hero color",
+   "status": "waiting"
+  },
+  {
+   "id": "q6",
+   "title": "Final object list",
+   "status": "waiting"
+  }
+ ],
+ "tags": [
+  {
+   "tag": "SYSTEMS THINKER",
+   "objects": [
+    "puzzle cube (new)",
+    "brain"
+   ],
+   "read": "A puzzle cube is a system you solve.",
+   "gap": true
+  },
+  {
+   "tag": "COLLABORATIVE",
+   "objects": [
+    "two gummy bears holding hands (new)"
+   ],
+   "read": "Two things doing it together. The board already has this image.",
+   "gap": true,
+   "pins": [
+    "bc2ab7"
+   ]
+  },
+  {
+   "tag": "OCCASIONAL IDIOT",
+   "objects": [
+    "green bunny",
+    "tongue-out mouth (new)"
+   ],
+   "read": "A goofy character or a silly face.",
+   "gap": false,
+   "pins": [
+    "67c989"
+   ]
+  },
+  {
+   "tag": "FUTURE-MINDED",
+   "objects": [
+    "sunglasses"
+   ],
+   "read": "The future is so bright you need shades.",
+   "gap": false
+  },
+  {
+   "tag": "CAT DAD",
+   "objects": [
+    "baseball cap",
+    "cat toy"
+   ],
+   "read": "A dad cap, plus the cat's toy.",
+   "gap": false
+  },
+  {
+   "tag": "IMPACT-DRIVEN",
+   "objects": [
+    "platform boots"
+   ],
+   "read": "Big stomping boots that land with impact.",
+   "gap": false
+  },
+  {
+   "tag": "PEOPLE-FOCUSED",
+   "objects": [
+    "brain (psych)"
+   ],
+   "read": "Psychology: understanding how people think.",
+   "gap": false
+  },
+  {
+   "tag": "AN EYE FOR WHAT'S QUIETLY MOVING THE NEEDLE",
+   "objects": [
+    "sewing needle with an eyeball in its eye (new)"
+   ],
+   "read": "Literally the eye of a needle. Also covers 'something surreal'.",
+   "gap": true,
+   "pins": [
+    "c5310d"
+   ]
+  },
+  {
+   "tag": "NUANCE-LED",
+   "objects": [
+    "color book (swatch fan)"
+   ],
+   "read": "A fan of paint swatches: many shades of one color.",
+   "gap": false
+  },
+  {
+   "tag": "INTENTIONAL DESIGN",
+   "objects": [
+    "wavy pillow",
+    "laptop or iPad"
+   ],
+   "read": "Your interior design and product design tools.",
+   "gap": false
+  },
+  {
+   "tag": "VERBAL PROCESSOR",
+   "objects": [
+    "red telephone box (new)",
+    "phone handset (new)"
+   ],
+   "read": "Thinking out loud on the phone. The phone box also covers 'something british'.",
+   "gap": true,
+   "pins": [
+    "881843",
+    "55b976"
+   ]
+  },
+  {
+   "tag": "A PROCLIVITY FOR PATTERN RECOGNITION",
+   "objects": [
+    "magnifying glass over a pattern (new)"
+   ],
+   "read": "Spotting the pattern, literally. Covers 'something patterned'.",
+   "gap": true
+  },
+  {
+   "tag": "HOMOSEXUAL",
+   "objects": [
+    "disco ball (new)",
+    "platform boots"
+   ],
+   "read": "A queer nightlife icon. Covers 'something gay'.",
+   "gap": true,
+   "pins": [
+    "8fff4e"
+   ]
+  },
+  {
+   "tag": "THE KIND OF ENERGY THAT PULLS PEOPLE IN",
+   "objects": [
+    "horseshoe magnet (new)"
+   ],
+   "read": "A magnet pulls things in.",
+   "gap": true
+  }
+ ],
+ "objects": [
+  {
+   "obj": "platform boots",
+   "tags": [
+    "IMPACT-DRIVEN",
+    "HOMOSEXUAL"
+   ]
+  },
+  {
+   "obj": "green bunny",
+   "tags": [
+    "OCCASIONAL IDIOT"
+   ],
+   "weak": true
+  },
+  {
+   "obj": "cat toy",
+   "tags": [
+    "CAT DAD"
+   ]
+  },
+  {
+   "obj": "brain (psych)",
+   "tags": [
+    "PEOPLE-FOCUSED",
+    "SYSTEMS THINKER"
+   ]
+  },
+  {
+   "obj": "a bag",
+   "tags": [],
+   "pure": true
+  },
+  {
+   "obj": "sunglasses",
+   "tags": [
+    "FUTURE-MINDED"
+   ]
+  },
+  {
+   "obj": "wavy pillow",
+   "tags": [
+    "INTENTIONAL DESIGN"
+   ]
+  },
+  {
+   "obj": "diet coke",
+   "tags": [],
+   "pure": true,
+   "note": "Could stretch to ENERGY, but the magnet reads better."
+  },
+  {
+   "obj": "self tanner",
+   "tags": [],
+   "pure": true,
+   "note": "Could stretch to NUANCE-LED (shades), but weakly."
+  },
+  {
+   "obj": "a jacket",
+   "tags": [],
+   "pure": true,
+   "note": "You were unsure. Suggest dropping it unless it is a specific jacket."
+  },
+  {
+   "obj": "baseball cap",
+   "tags": [
+    "CAT DAD"
+   ]
+  },
+  {
+   "obj": "laptop, iPad",
+   "tags": [
+    "INTENTIONAL DESIGN"
+   ]
+  },
+  {
+   "obj": "color book",
+   "tags": [
+    "NUANCE-LED"
+   ]
+  },
+  {
+   "obj": "ice cream",
+   "tags": [],
+   "pure": true,
+   "pins": [
+    "8b0234"
+   ]
+  }
+ ],
+ "concepts": [
+  {
+   "id": "british",
+   "options": [
+    "red telephone box",
+    "cup of tea",
+    "double-decker bus"
+   ],
+   "rec": "red telephone box",
+   "why": "It also says VERBAL PROCESSOR, so one object covers two things."
+  },
+  {
+   "id": "gay",
+   "options": [
+    "disco ball",
+    "glass prism splitting light into a rainbow",
+    "platform boots (already on your list)"
+   ],
+   "rec": "disco ball",
+   "why": "Joyful, a real piece of queer nightlife, and the board already has one (8fff4e). The prism is the quieter choice.",
+   "pins": [
+    "8fff4e"
+   ]
+  },
+  {
+   "id": "systematic",
+   "options": [
+    "puzzle cube",
+    "stack of building bricks",
+    "file folder"
+   ],
+   "rec": "puzzle cube",
+   "why": "It reads as solving a system in one glance. The folder is the board's favorite object but reads as 'organized', not 'systems'.",
+   "pins": [
+    "7e3757"
+   ]
+  },
+  {
+   "id": "patterned",
+   "options": [
+    "magnifying glass over a checker pattern",
+    "wavy pillow in a checker print",
+    "zebra-print object"
+   ],
+   "rec": "magnifying glass over a checker pattern",
+   "why": "It says PATTERN RECOGNITION literally. The checker pillow is a good way to merge two items if the list gets long.",
+   "pins": [
+    "7e3757"
+   ]
+  },
+  {
+   "id": "gaming",
+   "options": [
+    "game controller",
+    "20-sided die",
+    "pixel heart"
+   ],
+   "rec": "game controller",
+   "why": "Most people read it instantly. Pick the die if you mean tabletop games.",
+   "pins": [
+    "d4c2d4",
+    "846a68"
+   ]
+  },
+  {
+   "id": "surreal",
+   "options": [
+    "sewing needle with an eyeball in its eye",
+    "melting object",
+    "floating eyeball"
+   ],
+   "rec": "sewing needle with an eyeball in its eye",
+   "why": "It also covers AN EYE FOR WHAT'S QUIETLY MOVING THE NEEDLE.",
+   "pins": [
+    "c5310d",
+    "53c51f"
+   ]
+  },
+  {
+   "id": "weird tingz",
+   "options": [
+    "tongue-out lips",
+    "a fur-covered everyday object",
+    "spiked heart with an eye"
+   ],
+   "rec": "tongue-out lips",
+   "why": "Silly and instantly readable; it doubles as OCCASIONAL IDIOT. The fur object only works if each object can have its own material.",
+   "pins": [
+    "67c989",
+    "269e1b",
+    "89dc3f"
+   ]
+  },
+  {
+   "id": "diabetic",
+   "options": [
+    "insulin pen",
+    "glucose sensor (the round patch)",
+    "juice box for lows"
+   ],
+   "rec": "insulin pen",
+   "why": "It reads clearly at small size and is matter of fact. Choose the sensor if that is what you wear; it is more personal but less readable to strangers."
+  }
+ ],
+ "spec": null,
+ "later": [
+  {
+   "title": "Rebus builder in the gallery",
+   "added": "2026-12-18",
+   "what": [
+    "Bring in the rebus layout from the layout session, with one slot per tag.",
+    "Keep a library of the generated objects once they exist and are graded.",
+    "Click a slot to swap objects in and out."
+   ],
+   "note": "Not built yet. Because of this, every object must share one framing (same canvas size, background, scale and light direction) so any object can drop into any slot. The placeholder spec will lock that framing."
+  }
+ ]
+}

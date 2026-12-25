@@ -1,0 +1,159 @@
+"""Builds the taste-based styles into site/data.json.
+Styles = clusters of the 80 objects computed from 8 characteristic dimensions (tags.py, cluster.py).
+The interpretive text (taste reading, lineage, sources) is written per cluster below; the membership,
+signature, sub-strands, nearest style and borderline pins are computed."""
+import json,sys,re,collections
+sys.path.insert(0,'.')
+from tags import TAGS,DIMS
+import cluster as C10
+
+K=10
+clusters=C10.hist[K][0]
+sub14=C10.hist[14][0]
+S=C10.S
+SITE='../site/data.json'
+d=json.load(open(SITE))
+P={p['n']:p for p in d['pins']}
+
+DLAB={'form':'Form','finish':'Finish','color':'Color','light':'Light','character':'Character','mood':'Mood','device':'Twist','lineage':'Lineage'}
+VLAB={
+ 'form':{'crisp':'Crisp, intact','inflated':'Inflated, puffy','melting':'Melting','faceted':'Faceted','spiked':'Spiked','blob':'Soft blob','figurine':'Figurine','crumpled':'Crumpled','cluster':'Group of pieces'},
+ 'finish':{'chrome':'Mirror chrome','holo':'Holographic','clear':'Clear glass or plastic','tinted':'Tinted translucent','sparkle':'Rhinestone or glitter','gloss-plastic':'Glossy plastic','porcelain':'Glazed porcelain','fur':'Fur or flocking','organic':'Food or organic','matte':'Matte'},
+ 'color':{'silver':'Silver','spectrum':'Iridescent spectrum','acid':'Acid green or yellow','pink':'Pink','cobalt':'Cobalt blue','red':'Red','black':'Black','gold':'Gold or amber','natural':'Natural color','violet':'Violet','orange':'Orange','teal':'Teal'},
+ 'light':{'softbox':'Soft studio','flash':'Hard flash','glow':'Glow or backlight','spotlight':'Spotlight','daylight':'Daylight'},
+ 'character':{'face':'Has a face','body-part':'Body part','animal':'Animal','none':'No character'},
+ 'mood':{'cute':'Cute','uncanny':'Uncanny','luxe-ironic':'Ironic luxury','edgy':'Edgy','nostalgic':'Nostalgic','calm':'Calm','absurd':'Absurd'},
+ 'device':{'swap':'Material swap','cute-danger':'Cute made dangerous','armored':'Ordinary thing armored','bling-banal':'Luxury on a cheap thing','artifact':'Old tech treated as precious','face-on-thing':'Object given a face','glass-twin':'Remade in glass','word':'Carries a word','disembodied':'Body part on its own','collectible':'Shelf collectible','decay':'Melting or decaying','sticker':'Sticker-bombed','encased':'Frozen or encased','straight':'No twist'},
+ 'lineage':{'y2k':'Y2K and neo-Y2K','toy-kawaii':'Designer toys, kimo-kawaii','surrealist':'Surrealist object','iced':'Hip-hop iced out','club-rave':'Club, rave, cybersigilism','luxe-still-life':'Luxury still life','cgi-3d':'Instagram 3D render','vintage-kitsch':'Vintage kitsch, pop surrealism'},
+}
+
+# interpretive text per cluster, keyed by a member that identifies it
+TXT={
+ 23:dict(id='relic',label='Millennium tech relics',
+  reading='Turn-of-the-millennium consumer tech (camcorders, brick phones, CD cases, payphones, lighters) shot alone like museum pieces. The finish changes from chrome to holographic to clear plastic, so the material is not what holds it together: the era and the reverence are.',
+  why='Techno-optimism from around 2000, before screens flattened everything into glass rectangles. Owning the object was the point, and these are photographed as if they still are.',
+  lineage='Y2K aesthetic and its revival, neo-Y2K: glossy and metallic effects, blobby electronics, saturated color.',
+  src=[('CARI: Y2K aesthetic','https://cari.institute/aesthetics/y2k-aesthetic'),('CARI: Neo Y2K','https://cari.institute/aesthetics/neo-y2k'),('Wikipedia: Y2K aesthetic','https://en.wikipedia.org/wiki/Y2K_aesthetic')],
+  recipe='a turn-of-the-millennium consumer tech object rendered as a reverent product portrait: crisp intact form, holographic or clear plastic and chrome surfaces, visible molded detail, single object centered, soft studio light with a glowing screen or flame as the only color'),
+ 22:dict(id='kimo',label='Creepy-cute toys',
+  reading='Glossy toy-like things that are cute at first glance and slightly wrong at second: a squishy face, a tongue-out mouth with no head, a smiling eyeball, a spiked pink heart with an eye. Two strands: objects given faces, and pink body parts on their own.',
+  why='Cute that refuses to be only sweet. It keeps the appeal of a toy but adds a little disgust or danger, which reads as a joke you are in on.',
+  lineage='Kimo-kawaii (creepy-cute) from Japan, and designer vinyl toy culture.',
+  src=[('Japan Times: kimo-kawaii','https://japantimes.co.jp/culture/2013/07/10/general/kimo-kawaii-a-chronology-in-13-steps'),('Tofugu: kimokawaii','https://tofugu.com/japan/kimokawaii')],
+  recipe='a glossy designer-toy version of the object, puffy and simplified, given a cartoon face or reduced to a single body part, candy pink or acid lime, cute at first and slightly unsettling on a second look, soft studio light'),
+ 33:dict(id='glass',label='Quiet glass luxury',
+  reading='Everyday things remade in glass or crystal: a fork, a palm tree, a chess piece, dice, a bottle. Calm, expensive and still. The twist is that something ordinary becomes precious and fragile.',
+  why='A slower, quieter idea of luxury than the iced-out pins: refraction and stillness instead of sparkle.',
+  lineage='Luxury still life photography and crystal objects, where clear glass is shot to show its reflections.',
+  src=[('Art Direction: the fashion still life renaissance','https://artdirection.substack.com/p/the-fashion-still-life-is-having'),('SCMP: designers transforming glassware','https://www.scmp.com/magazines/style/lifestyle/design/article/3324716/how-modern-designers-are-transforming-glassware-mere-dining-table-staples-decorative-accents')],
+  recipe='the object remade as solid clear crystal or tinted glass, faceted edges, refraction and caustics, calm and still like a luxury still life, a single light behind or above it'),
+ 21:dict(id='render',label='Studio 3D wordplay',
+  reading='Clean 3D renders of desk things with a joke attached: keycaps that spell phrases, a "Creative Juice" bottle, chrome candy wrappers, sticker-bombed crates. Clever more than beautiful.',
+  why='The pun or the arrangement is the point; the rendering is tidy and neutral so the idea reads fast.',
+  lineage='Instagram and Behance 3D render culture (Cinema 4D, Blender), which finds humor in everyday objects.',
+  src=[("It's Nice That: seven 3D design trends","https://www.itsnicethat.com/features/seven-3d-design-trends-that-point-to-the-future-of-visual-culture-adobe-report-250522"),('Maxon: The Secret Life of Everyday Things','https://www.maxon.net/en/article/the-secret-life-of-everyday-things')],
+  recipe='a clean studio 3D render of an everyday desk object carrying a word or a visual pun, tidy glossy plastic, soft even light, arranged so the idea reads at a glance'),
+ 121:dict(id='iced',label='Iced-out everyday things',
+  reading='Cheap or ordinary things completely covered in rhinestones or glitter: a revolver, a glove, a lawn chair, dice, a cat paw. Luxury used as a joke.',
+  why='Excess as humor and status at the same time. The more banal the object, the funnier the diamonds.',
+  lineage='Hip-hop iced-out jewelry: pieces submerged in diamonds to be seen.',
+  src=[('NPR: the history of hip-hop told through bling','https://www.npr.org/2024/05/13/1250559141/the-history-of-hip-hop-told-through-bling'),('Highsnobiety: hip-hop jewelry history','https://www.highsnobiety.com/p/ice-cold-hip-hop-jewelry-history')],
+  recipe='an ordinary object completely encrusted in rhinestones and glitter, the silhouette kept exact, hard flash or a spotlight making star glints, played straight as if it were real jewelry'),
+ 3:dict(id='armor',label='Armored and spiked',
+  reading='Ordinary or cute things armored with spikes, thorns or barbed wire: a clog, sunglasses, a disco ball, a tennis ball, a bunny. Defensive and a little aggressive.',
+  why='Cute or everyday made dangerous. It borrows the edge of club and tattoo culture without becoming lettering.',
+  lineage='Cybersigilism and the spiky, chrome look of club and hyperpop artwork.',
+  src=[('032c: Cybersigilism, the forever trend','https://032c.com/magazine/cybersigilism-the-forever-trend'),('Bustle: cyber sigilism','https://www.bustle.com/style/cyber-sigil-tattoo-ideas')],
+  recipe='the object armored with sharp evenly spaced spikes, thorns or barbed wire, the base shape still clearly readable, black or chrome with one accent color, crisp studio highlights on every spike'),
+ 5:dict(id='swap',label='Surrealist skin swaps',
+  reading='One familiar shape, an impossible skin: a folder in zebra fur, toast, ramen or moss; a drive wrapped in slime. Deadpan product shots of absurd materials.',
+  why='The Surrealist move of taking an object out of its function by changing what it is made of. Funny and a little uncomfortable to imagine touching.',
+  lineage='The Surrealist object, most famously Oppenheim\'s fur-covered teacup (1936).',
+  src=[('MoMA: Meret Oppenheim, Object','https://www.moma.org/collection/works/80997')],
+  recipe='a familiar object kept exactly in shape but made entirely of [MATERIAL] with full realistic texture, deadpan product photograph, centered on black'),
+ 35:dict(id='glow',label='Glowing jelly creatures',
+  reading='Soft translucent animals and candies that glow from inside: gummy bears, a blue rabbit, a frosted tile. Dreamy and quiet, mostly cobalt.',
+  why='The board\'s blurred aura gradients turned into objects: light and softness instead of hard reflection.',
+  lineage='Blurred gradient and soft glow design ("aurora", halo effect).',
+  src=[('Creative Market: diffused glow','https://creativemarket.com/blog/diffused-glow-the-rise-of-soft-atmospheric-design'),('Adobe Express: halo effect','https://www.adobe.com/express/learn/blog/microtrends-halo-effect')],
+  recipe='a soft translucent gummy or jelly version of the object glowing from within, cobalt blue light, blurred halo around the edges, dreamy and calm on black'),
+ 25:dict(id='kitsch',label='Uncanny porcelain kitsch',
+  reading='Vintage-looking collectibles that are sweet and wrong: a ceramic bunny head, a jeweled snail doll, a flocked pink pony in the desert.',
+  why='Grandma\'s shelf ornaments with something off about them. Nostalgic, feminine and eerie at once.',
+  lineage='Pop surrealism and lowbrow art, which mines kitsch and popular imagery.',
+  src=[('Wikipedia: Lowbrow (pop surrealism)','https://en.wikipedia.org/wiki/Lowbrow_(art_movement)')],
+  recipe='the object as a vintage glazed porcelain or flocked collectible figurine, pastel pink, small jewels, sweet but slightly uncanny, soft flash'),
+ 37:dict(id='melt',label='Melting chrome',
+  reading='Mirror-chrome objects in the middle of melting: an ice cream cone, a cube, a clock.',
+  why='Solid things losing their shape. Time and permanence going soft.',
+  lineage='Dali\'s melting watches in The Persistence of Memory (1931), redone in liquid chrome.',
+  src=[('MoMA: Dali, The Persistence of Memory','https://www.moma.org/collection/works/79018')],
+  recipe='the object rendered in mirror liquid chrome, caught mid-melt, dripping and pooling at its base, soft studio reflections'),
+}
+
+lab={}
+for c in clusters:
+    key=[k for k in TXT if k in c];assert len(key)==1,(c,key)
+    for n in c: lab[n]=TXT[key[0]]['id']
+ids=[TXT[k]['id'] for k in TXT]
+mem={i:[n for n in sorted(TAGS) if lab[n]==i] for i in ids}
+def avgsim(n,cid): o=[m for m in mem[cid] if m!=n]; return sum(S[n,m] for m in o)/len(o) if o else 0
+styles=[]
+for k,t in TXT.items():
+    cid=t['id'];m=mem[cid];cnt=collections.Counter()
+    for n in m:
+        for dd in DIMS:
+            for v in TAGS[n][dd]: cnt[(dd,v)]+=1
+    sig=[{'dim':dd,'v':v,'n':c} for (dd,v),c in cnt.most_common() if c/len(m)>=0.5 and v!='none']
+    others=[o for o in ids if o!=cid]
+    near=max(others,key=lambda o:C10.avg(m,mem[o]))
+    coh=sum(S[a,b] for a in m for b in m if a!=b)/max(1,len(m)*(len(m)-1))
+    subs=[sorted(set(s)&set(m)) for s in sub14 if set(s)&set(m)]
+    subs=[s for s in subs if len(subs)>1]
+    styles.append(dict(id=cid,name=t['label'],count=len(m),members=m,signature=sig,coherence=round(coh,2),
+      nearest=near,nearestSim=round(C10.avg(m,mem[near]),2),subs=subs,reading=t['reading'],why=t['why'],lineage=t['lineage'],
+      sources=[{'t':a,'u':b} for a,b in t['src']],recipe=t['recipe']))
+for n,t in TAGS.items():
+    p=P[n];own=lab[n];p['tg']=t;p['os']=own
+    sims={c:avgsim(n,c) if c==own else sum(S[n,m] for m in mem[c])/len(mem[c]) for c in ids}
+    alt=max((c for c in ids if c!=own),key=lambda c:sims[c])
+    p['fit']=round(sims[own],2);p['alt']=alt;p['altSim']=round(sims[alt],2)
+    p['os2']=alt if sims[alt]>=0.9*sims[own] else None
+    if p['os2'] is None: p.pop('os2')
+
+# board-wide taste profile across all 163 pins
+ALL=d['pins']
+def has(p,rx): return re.search(rx,' '.join([p['t'],p['read'],' '.join(p['kw']),' '.join(p['mat'])]).lower()) is not None
+traits=[
+ ('Shot like a product, alone on black',lambda p:p['bg']=='Black','Most pins isolate one thing on a black void.'),
+ ('Everyday things given a twist',lambda p:not p['arch'],'Objects are the single biggest kind of pin.'),
+ ('Shine: chrome, glitter, iridescence',lambda p:has(p,r'chrome|glitter|rhinestone|iridescen|holograph|sparkle|diamond|metal'),'Reflective and sparkling surfaces everywhere.'),
+ ('Faces, eyes and mouths on things',lambda p:has(p,r'\beyes?\b|eyeball|face|smil|mouth|tongue|teeth|grin|lips'),'Objects and graphics given a face or a body part.'),
+ ('Cobalt blue as the color',lambda p:p['fam']=='Blue' or has(p,r'cobalt'),'Measured board blue #244DBC.'),
+ ('Edge: spikes, thorns, barbed wire, sigils',lambda p:has(p,r'spike|thorn|barb|sigil|tribal'),'A recurring aggressive edge.'),
+ ('Y2K and old tech',lambda p:has(p,r'y2k|cd\b|jewel case|flip phone|payphone|brick phone|camcorder|crt|2000s'),'Millennium gadgets and interfaces.'),
+ ('Pink and cute',lambda p:has(p,r'pink|cute|kawaii|bunny|squish'),'Sweet tones and toy-like softness.'),
+ ('Club and music culture',lambda p:has(p,r'club|rave|flyer|record|album|dj|party|music|lyric'),'Flyers, sleeves and music artwork.'),
+]
+board=[{'t':t,'n':sum(1 for p in ALL if f(p)),'of':len(ALL),'note':nt} for t,f,nt in traits]
+# characteristics that run through several styles = the shared taste
+thr=[]
+for dd in DIMS:
+    if dd in('color','light'): continue  # color and light are rendering choices, not taste threads
+    for v in VLAB[dd]:
+        if v in('none','straight','crisp'): continue
+        tot=sum(1 for n in TAGS if v in TAGS[n][dd])
+        inn=[c for c in ids if sum(1 for n in mem[c] if v in TAGS[n][dd])>=max(1,round(0.25*len(mem[c])))]
+        if tot>=8 and len(inn)>=3: thr.append({'dim':dd,'v':v,'n':tot,'styles':inn})
+thr.sort(key=lambda x:(-len(x['styles']),-x['n']))
+d['styles']=styles
+d['taste']={'board':board,'threads':thr,'dims':DIMS,'dlab':DLAB,'vlab':VLAB,
+ 'method':'Each of the 80 objects was tagged by eye on 8 characteristics (form, finish, color, light, character, mood, twist, lineage). Similarity between two objects is the weighted overlap of their tags, weighting twist, lineage, mood and form highest and color and light lowest. Objects were grouped by average-linkage clustering; 10 groups was chosen because the next splits create groups of two. Names are shorthand only; each style is defined by its signature.',
+ 'silhouette':{str(k):round(v[1],3) for k,v in C10.hist.items() if 6<=k<=16},
+ 'youth':'Several lineages behind these styles are ones that current internet and youth culture revived or invented: neo-Y2K, cybersigilism, hyperpop and kimo-kawaii.',
+ 'youthSrc':[{'t':'CARI: Neo Y2K','u':'https://cari.institute/aesthetics/neo-y2k'},{'t':'USC Scribe: cybersigilism, the next generation\'s ink','u':'https://scribe.usc.edu/cybersigilism-the-next-generations-choice-of-ink'},{'t':'NPR: hyperpop and digicore','u':'https://www.npr.org/2025/04/24/nx-s1-5361403/hyperpop-digicore-jane-remover-2hollis-microgenre'}]}
+d['note']='Pins with arch=true are not standalone objects and are hidden. For objects: tg = characteristic tags on 8 dimensions, os = style id (data.styles, computed clusters), fit = average similarity to its style, alt/altSim = closest other style, os2 = alt when nearly as close. c and c2 are the older look clusters, kept for history.'
+json.dump(d,open(SITE,'w'),ensure_ascii=False,separators=(',',':'))
+print([(s['id'],s['count'],s['coherence'],s['nearest'],len(s['signature']),len({x['dim'] for x in s['signature']})) for s in styles])
+print('borderline',sum(1 for n in TAGS if P[n].get('os2')))
+print(board);print([(t['v'],t['n'],t['styles']) for t in thr])
