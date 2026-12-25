@@ -1,0 +1,33 @@
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Parts" data-scroll-ok data-lenis-prevent>
+    <div class="brandrow"><h1 class="brand">Harness animation</h1><button class="ib" type="button" data-collapse="side" aria-label="Hide the list of parts" title="Hide the list of parts">%side%</button></div>
+    <nav class="nav" id="parts" aria-label="Go to a part"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the list of parts" title="Show the list of parts">%side%</button></div>
+  <main class="centre">
+    <div class="top">
+      <button class="ib" type="button" id="undo" aria-label="Undo" title="Undo (Ctrl or Cmd Z)">%undo%</button><button class="ib" type="button" id="redo" aria-label="Redo" title="Redo (Shift Ctrl or Cmd Z)">%redo%</button>
+      <button class="tb" type="button" id="before" aria-pressed="false" title="Show the starting settings">Before</button>
+      <span class="what" id="hint"></span><span class="saved" data-saved>All changes saved</span>
+      <button class="ghost" type="button" id="full">Full page</button><button class="solid" type="button" id="send">Copy values</button>
+    </div>
+    <div class="view" id="view"><div class="page" id="page"><svg class="iso iso-svg notext" id="art" role="img" aria-label="The harness: ten rooms around the screen AI is drawing"></svg><div class="copy" id="copy" hidden></div><svg id="over" aria-hidden="true"></svg></div>
+      <button class="solid back" type="button" id="back" hidden>Back to the controls</button>
+      <p class="calm" id="calm" hidden>Your device asks for less motion, so each part is shown at rest. <button class="ghost" type="button" id="move">Move it anyway</button></p></div>
+    <section class="strip" aria-label="Scroll blocks">
+      <div class="striphead"><button class="ib" type="button" id="prev" aria-label="Previous part" title="Previous part">%left%</button><button class="ib" type="button" id="next" aria-label="Next part" title="Next part">%right%</button><b id="where"></b><span class="hint n" id="amount"></span><button class="tb" type="button" id="play" aria-pressed="false">%play%<span>Play</span></button></div>
+      <div class="blocks" id="blocks"><div class="mark" id="mark" role="slider" tabindex="0" aria-label="Place in this part" aria-valuemin="0" aria-valuemax="100"></div></div>
+    </section>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls" data-lenis-prevent>
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Controls">
+      <button role="tab" id="tabScroll" aria-controls="paneScroll" aria-selected="true">Scroll</button><button role="tab" id="tabPlace" aria-controls="panePlace" aria-selected="false">Position</button><button role="tab" id="tabStyle" aria-controls="paneStyle" aria-selected="false">Style</button><button role="tab" id="tabOne" aria-controls="paneOne" aria-selected="false">One item</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the controls" title="Hide the controls">%panel%</button>
+    </div>
+    <div class="pane" id="paneScroll" role="tabpanel" aria-labelledby="tabScroll" data-scroll-ok></div><div class="pane" id="panePlace" role="tabpanel" aria-labelledby="tabPlace" data-scroll-ok hidden></div><div class="pane" id="paneStyle" role="tabpanel" aria-labelledby="tabStyle" data-scroll-ok hidden></div><div class="pane" id="paneOne" role="tabpanel" aria-labelledby="tabOne" data-scroll-ok hidden></div>
+    <div class="foot"><button class="ghost" type="button" id="reset">Reset everything</button></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the controls" title="Show the controls">%panel%</button></div>
+</div>
+<div id="track" aria-hidden="true"></div>
