@@ -1,3 +1,5 @@
 # the built page holds the Anatomy kit, whose code is not kept in this repo
 index*.html
 tool-check-shots/
+vendor/gsap-3.13.0.min.js
+vendor/lenis-1.1.20.min.js
