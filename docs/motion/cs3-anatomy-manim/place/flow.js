@@ -1,0 +1,25 @@
+// One harness for the whole page, driven only by the scroll. It uses the rooms' own transitions, joined end to end: the room that is flat
+// tips back up, the camera pulls out to the whole board and goes into the next room, the object makes its move and the room lies flat.
+// Nothing here keeps time. GSAP's scrubbed timeline sets S: pos is the stop (0 the opening, 1 to 10 the parts, 11 the closing, 3.4 is part
+// three on the way to four), now is how far the opening has played, T how much of each picture is drawn, up is the view from above.
+const Flow = (() => {
+  const { mid, fit, block, draw } = Place.kit, SET = Place.SET, DUR = 9.6, STORY = 5.7, LAST = ROOMS.length + 1, S = { now: 0, pos: 0, T: ROOMS.map(() => 0), up: 0 }, room = (j) => j > 0 && j < LAST ? j - 1 : -1;
+  // what the drawing is doing right now. Leaving the opening and reaching the closing the camera only goes one way, so w stays 0. t is the glide from one room to the next, p how flat the room in view is, w how far out the camera is
+  function moment() { const a = Math.min(LAST - 1, Math.floor(S.pos)), b = a + 1, s = S.pos - a, A = room(a), B = room(b), t = sine(seg(s, .13, .75)), cut = A < 0 ? .01 : B < 0 ? .99 : .5, first = t < cut, i = first ? A : B, p = first ? (A < 0 ? 0 : sine(1 - seg(s, 0, .27))) : (B < 0 ? 0 : sine(seg(s, .74, 1)));
+    return { A, B, t, first, i, p, w: A < 0 || B < 0 ? 0 : Math.sin(Math.PI * t) ** 1.1, dim: first ? (A < 0 ? 0 : 1 - (B < 0 ? sine(seg(t, .83, .99)) : sine(seg(t, .24, .42)))) : (B < 0 ? 0 : A < 0 ? sine(seg(t, .01, .17)) : sine(seg(t, .58, .74))), u: first ? 1 : t < .7 ? 1 - sine(seg(t, .5, .64)) : seg(s, .58, .76), green: first ? 1 - sine(seg(t, .16, .46)) : sine(seg(t, .54, .74)) }; }
+  // L comes from the page: W, H and the band under the words, { x, y, w, h }, that the picture may use
+  const narrow = () => true;
+  function views(L) { const all = ROOMS.flatMap((_, i) => block(...mid(i), 40)), q = L.pic, z = SET.size / 100, n = narrow(L), px = n ? Math.min(q.h / 520, q.w / 400) * 400 / 110 : Math.min(q.w / 224, q.h / (560 / 1360 * 224)), c = [q.x + q.w / 2, q.y + q.h / 2];
+    return { n, px, floor: [q.w / px, q.h / px, 16 / px], full: { ...fit(all, SET.turn, SET.tilt, L.band.w * z, L.band.h * z, 1), o: [L.band.x + L.band.w / 2, L.band.y + L.band.h / 2] },
+      near: (i) => { const v = fit(block(0, 0, 46), SET.turn - 2, SET.tilt - 7, q.w * .92, q.h * .9, 1), m = mid(i); return { ...v, c: [v.c[0] + m[0], v.c[1] + m[1], 0], o: c }; }, flat: (i) => ({ px, az: 90, el: 90, c: [...mid(i), 0], k: 0, o: c }) }; }
+  const blend = (a, b, e) => ({ px: Math.exp(mix(Math.log(a.px), Math.log(b.px), e)), az: mix(a.az, b.az, e), el: mix(a.el, b.el, e), c: a.c.map((v, i) => mix(v, b.c[i], e)), k: mix(a.k, b.k, e), o: a.o.map((v, i) => mix(v, b.o[i], e)) });
+  function eye(L) { const V = views(L), m = moment(), end = (i) => i < 0 ? V.full : V.near(i); let v = blend(blend(end(m.A), end(m.B), m.t), V.full, m.w); if (m.p > 0) { v = blend(v, V.flat(m.i), m.p);
+      // while it turns, the room stays inside the space it is turning in, so a corner never swings into the words
+      const g = sine(seg(m.p, .13, 1)), hw = mix(55, V.floor[0] / 2, g), hd = mix(46, V.floor[1] / 2, g), q = [[-hw, -hd], [hw, -hd], [hw, hd], [-hw, hd]].flatMap(([x, y]) => [[x, y, 0], [x, y, -SET.card]]).concat([[-34, -30], [34, -30], [34, 25], [-34, 25]].map(([x, y]) => [x, y, 46 * v.k * SET.obj / 100])), f = fit(q, v.az, v.el, L.pic.w, L.pic.h * mix(1, .9, Math.sin(Math.PI * m.p)), 1), e = sine(seg(m.p, 0, .6)) * (1 - m.w), c = mid(m.i), a = Math.log(v.px), b = Math.log(f.px), soft = -Math.log(Math.exp(-8 * a) + Math.exp(-8 * b)) / 8; v = { ...v, px: Math.exp(mix(a, soft, Math.sin(Math.PI * m.p) ** .7)), c: [mix(v.c[0], f.c[0] + c[0], e), mix(v.c[1], f.c[1] + c[1], e), 0] }; }
+    // the opening starts flat, seen from above, and tips up. The switch in the sliders panel does the same by hand
+    const open = Math.max(m.i < 0 ? 1 - sine(seg(S.now, .9, 2.6)) : 0, (1 - m.p) * (m.dim < .5 ? sine(S.up) : 0)); if (open > 0) { const all = ROOMS.flatMap((_, i) => block(...mid(i), 40 * (1 - open))), az = mix(v.az, 90, open), el = mix(v.el, 90, open), b = L.band, f = fit(all, az, el, b.w, b.h, 1 - open); v = { ...f, px: m.w > .01 ? Math.min(v.px, f.px) : f.px, o: v.o }; }
+    return { P: camera(v.px, v.az, v.el, v.c, v.o), k: v.k, px: v.px, V, m }; }
+  function paint(L) { const { P, k, px, V, m } = eye(L), small = L.W < 700; return draw(P, k, m.i < 0 && S.pos < 1 ? S.now : 99, V.n, { focus: m.i, dim: m.dim, flat: sine(seg(m.p, .47, 1)), grow: sine(seg(m.p, .13, 1)), u: m.u, green: m.green, T: m.i < 0 ? 0 : S.T[m.i], floor: V.floor, size: clamp(10.4 / V.full.px, 6.4, 9.8), names: small ? (m.i < 0 ? 0 : sine(seg(m.dim, .5, 1))) : 1 }); }
+  const spots = (L) => { const { P } = eye(L); return ROOMS.map(([name, key], i) => { const [x, y] = mid(i); return { key, name, d: 'M' + [[-55, -46], [55, -46], [55, 46], [-55, 46]].map(([a, b]) => iso([x + a, y + b, 0], P).map((v) => v.toFixed(1)).join(' ')).join('L') + 'Z' }; }); };
+  return { S, moment, eye, paint, spots, STORY, DUR, LAST };
+})();

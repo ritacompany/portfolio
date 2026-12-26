@@ -1,0 +1,59 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T19:38:14Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "CS3: one harness, ten parts",
+ "order": [
+  "cover",
+  "objects",
+  "place",
+  "place-page",
+  "line",
+  "line-page",
+  "stack",
+  "stack-page",
+  "pairs",
+  "pick"
+ ],
+ "cover": "cover",
+ "sections": {
+  "s1": {
+   "description": "Ten objects, one for each part",
+   "start": "cover"
+  },
+  "s2": {
+   "description": "Three ways they make one harness",
+   "start": "place"
+  },
+  "s3": {
+   "description": "How they meet the flat pictures and which I’d build",
+   "start": "pairs"
+  }
+ },
+ "faces": {
+  "satoshi": {
+   "family": "Satoshi",
+   "src": "/_blob/cd7ad14fefb36b58b720b6ec371d5987",
+   "files": [
+    {
+     "src": "/_blob/cd7ad14fefb36b58b720b6ec371d5987",
+     "weight": 400
+    },
+    {
+     "src": "/_blob/0d275e4361c16e803c4732a724c6d5e0",
+     "weight": 500
+    }
+   ]
+  }
+ },
+ "designSystems": []
+}
