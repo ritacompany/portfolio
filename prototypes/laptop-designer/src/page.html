@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laptop designer</title>
+<meta name="claude:search" content="A laptop designer with a live 3D laptop on a card and sliders for everything about how it looks: size, screen, frame, keyboard spacing, letters, trackpad, colours, surface and light. It starts from seven looks, keeps named versions side by side and saves a settings file or a 3D file. A dark tool with a right control panel, like a product configurator or a character creator.">
+<link rel="stylesheet" href="tool.css">
+<style>
+@font-face{font-family:Satoshi;src:url(SATOSHI) format("woff2");font-weight:500}
+:root{--lw:288px;--rw:384px}
+.stage{padding:24px;overflow:hidden;align-items:center;justify-content:center}
+.cards{display:flex;gap:20px;justify-content:center;align-items:flex-start}
+.slot{display:grid;gap:10px;width:var(--cw,480px)}
+.slot figcaption{font-size:var(--fs-s);color:var(--muted);text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cards:not(.two) figcaption{display:none}
+.card3d{position:relative;aspect-ratio:480/507;container-type:inline-size;overflow:hidden;border-radius:var(--r-card);outline:1px solid var(--line);outline-offset:-1px;color:#fff;font-family:Satoshi,var(--sans);font-weight:500;user-select:none}
+.card3d.fade,.card3d.fade *{transition:background-color .668s cubic-bezier(.25,1,.5,1),color .668s cubic-bezier(.25,1,.5,1)}
+.card3d canvas,.card3d img{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
+.card3d canvas:active{cursor:grabbing}.card3d img{cursor:default}
+.card3d b{position:absolute;left:8.34%;top:7.5%;font-size:max(13px,4.17cqw);line-height:1.12;letter-spacing:-.02em;font-weight:500;pointer-events:none;z-index:1}
+.card3d svg.go{position:absolute;right:8.9%;top:8.1%;width:max(9px,2.5cqw);fill:currentColor;pointer-events:none}
+.card3d em{position:absolute;left:0;right:0;bottom:7.6%;text-align:center;font-style:normal;font-size:max(11px,2.5cqw);letter-spacing:.1em;text-transform:uppercase;white-space:nowrap;pointer-events:none}
+.card3d em i{font-style:normal;opacity:.3;padding:0 .7em}
+.card3d.near b,.card3d.near em,.card3d.near svg.go{visibility:hidden}
+@container (max-width:250px){.card3d em{display:none}}
+.looks{position:absolute;left:0;right:0;bottom:16px;display:flex;gap:8px;justify-content:center;z-index:3;pointer-events:none}
+.looks button{pointer-events:auto;background:#262626}.looks .solid:hover{background:#333}.looks .solid:active{background:#3d3d3d}
+.zoom{position:absolute;right:12px;bottom:12px;display:flex;z-index:3;background:#161616;border-radius:var(--r-ctl)}
+.centre{position:relative}.stage{position:relative}
+.top .sel{display:flex;align-items:center;gap:8px;height:34px;border-radius:var(--r-ctl);background:var(--fill);padding:0 10px;color:var(--muted);width:196px}
+.top .sel select{appearance:none;cursor:pointer;color:var(--text);min-width:0;flex:1;outline:none;text-overflow:ellipsis}.sel option,.sel optgroup,.pick option{background:var(--raise);color:var(--text)}
+.top .sp{flex:1}
+.hold{position:relative}.hold .menu{right:0;top:40px;width:250px;display:grid;gap:2px}
+.pick2{display:flex;align-items:center;gap:10px}
+.look{display:flex;align-items:center;gap:10px;width:100%;padding:5px 8px;border-radius:var(--r-ctl);text-align:left;color:var(--muted)}
+.look:hover{background:var(--fill);color:var(--text)}.look:active{background:var(--fill3)}
+.look[aria-current=true]{background:var(--fill2);color:var(--text)}
+.look canvas{width:52px;height:44px;border-radius:var(--r-small);background:#1c1c1c;flex:none}
+.look span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.look i{font-style:normal;font-size:var(--fs-s);color:var(--dim)}
+.acts2{display:flex;gap:2px;padding:0 4px 8px 4px;flex-wrap:wrap}
+.acts2 button{font-size:var(--fs-s);color:var(--dim);padding:4px 6px;border-radius:var(--r-small)}.acts2 button:hover{color:var(--text);background:var(--fill2)}.acts2 button:active{background:var(--fill3)}
+.savebox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 8px;margin-bottom:8px}
+.savebox input,.rename{height:34px;border-radius:var(--r-field);background:var(--fill);border:1px solid transparent;padding:0 10px;outline:none;width:100%}
+.savebox input:focus,.rename:focus{border-color:var(--line3)}
+/* controls: the name (drag it to change the value), then number, then a slider under both */
+.group>summary{position:sticky;top:-14px;background:var(--bg);z-index:2}
+.group>summary .gr{margin-left:auto;margin-right:10px;font-size:var(--fs-s);color:var(--dim);font-weight:400;padding:3px 7px;border-radius:var(--r-small)}.group>summary .gr:hover{color:var(--text);background:var(--fill2)}
+.group .hint{padding-bottom:12px}
+.ctl{display:grid;grid-template-columns:minmax(0,1fr) 28px 88px;align-items:center;column-gap:6px;padding-bottom:10px}
+.ctl .nm{color:var(--muted);font-size:13px;line-height:1.3;cursor:ew-resize;user-select:none;touch-action:pan-y}
+.ctl .nm small{display:block;font-size:var(--fs-s);color:var(--dim)}
+.ctl .num{display:flex;align-items:center;height:30px;border-radius:var(--r-field);background:var(--fill);border:1px solid transparent;padding:0 8px}
+.ctl .num:focus-within{border-color:var(--line3)}
+.ctl .num input{width:100%;outline:none;font-size:13px;font-variant-numeric:tabular-nums;appearance:textfield;-moz-appearance:textfield}
+.ctl .num input::-webkit-inner-spin-button{display:none}
+.ctl .num span{font-size:var(--fs-s);color:var(--dim);flex:none}
+.ctl .rs{width:28px;height:28px;border-radius:var(--r-small);color:var(--muted);display:grid;place-items:center}.ctl .rs svg{width:15px;height:15px}
+.ctl .rs:hover{background:var(--fill2);color:var(--text)}.ctl .rs:active{background:var(--fill3)}.ctl .rs:disabled{visibility:hidden}
+.ctl input[type=range]{grid-column:1/-1;appearance:none;width:100%;height:20px;margin-top:2px;cursor:pointer;background:none;touch-action:pan-y}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,rgba(255,255,255,.42) var(--p,0%),rgba(255,255,255,.13) var(--p,0%))}
+.ctl input[type=range]::-moz-range-track{height:4px;border-radius:2px;background:rgba(255,255,255,.16)}.ctl input[type=range]::-moz-range-progress{height:4px;border-radius:2px;background:rgba(255,255,255,.42)}
+.ctl input[type=range]::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:#dcdcda;margin-top:-6px;border:3px solid var(--bg)}
+.ctl input[type=range]::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#dcdcda;border:2px solid var(--bg)}
+.ctl.wide1{grid-template-columns:minmax(0,1fr) auto}.ctl.wide1 .rs:disabled{display:none}
+.ctl .cf{padding:0 8px 0 0;background:none;cursor:default}.ctl .cf .nl{flex:1;color:var(--muted);font-size:13px}.ctl .cf input[type=text]{flex:none;width:92px;height:30px;background:var(--fill);border-radius:var(--r-field);padding:0 8px}
+.ctl .cf input[type=color]{width:30px;height:30px;border-radius:var(--r-small)}
+.ctl .pick{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.ctl .pick select{flex:1;height:30px;background:var(--fill);border-radius:var(--r-field);padding:0 10px;color:var(--text);outline:none;cursor:pointer}
+.ctl .sw{font-size:13px}
+#msg{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);padding:9px 14px;z-index:9;max-width:calc(100% - 32px)}
+@media (min-width:901px) and (max-width:1400px){.top{gap:6px}.top .sel{width:128px;padding:0 8px}.top .seg button{padding:5px 9px}.top .solid,.top .ghost{padding:0 11px}.top .sp{flex-basis:0}}
+@media (min-width:901px) and (max-width:1280px){.side{width:232px}.panel{width:min(var(--rw),29vw)}}
+@media (min-width:901px){.two .slot{width:var(--cw)}}
+@media (max-width:900px){
+  body{overflow:visible}.centre{display:contents}
+  .top{order:0;position:relative;z-index:8}.stage{order:1;position:sticky;top:0;z-index:6;padding:12px 12px 60px;height:min(50dvh,470px);flex:none;overflow:hidden;border-bottom:1px solid var(--line);background:var(--stage)}
+  .side{order:2;border:0}.panel{order:3}.looks{bottom:8px;right:112px;left:12px;justify-content:flex-start}.looks button{padding:0 10px}.top .saved{margin-left:auto}.top .sel{flex:1 1 100px;height:44px;order:3}.top .sp{display:none}.top .hold{order:4}.top #send{order:5}.top .hold .ghost,.top .solid{flex:none}.top .saved{order:1}.top .what{display:none}
+  #starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hold .menu{right:0;top:50px}
+  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.group>summary{position:static}.savebox input,.savebox .solid{height:44px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
+  .ctl .num{padding:0 7px}.ctl{grid-template-columns:minmax(0,1fr) 32px 100px}
+}
+@media (max-width:900px) and (min-width:600px){#paneDesign{columns:2;column-gap:28px}.group{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Looks and versions" data-scroll-ok>
+    <div class="brandrow"><span class="brand">Laptop designer</span><button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <div><span class="label">Your versions</span>
+      <form class="savebox" id="saveForm"><input id="verName" type="text" maxlength="60" aria-label="Name for this version" placeholder="Name this version" autocomplete="off"><button class="solid" type="submit">Save</button></form>
+      <div id="versions"></div></div>
+    <div><span class="label">Start from</span><div id="starts" class="nav"></div></div>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Card state"><button type="button" data-h="0" aria-pressed="true">At rest</button><button type="button" data-h="1" aria-pressed="false">Hovered</button></div>
+      <button class="ib" type="button" id="undo" aria-label="Undo" title="Undo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 010 9H8"/></svg></button>
+      <button class="ib" type="button" id="redo" aria-label="Redo" title="Redo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 4l3.5 3.5L13 11M16 7.5H8.5a4.5 4.5 0 000 9H12"/></svg></button>
+      <label class="sel">Compare <select id="compare"></select></label>
+      <span class="sp"></span><span class="saved" data-saved>All changes saved</span>
+      <div class="hold"><button class="ghost" type="button" id="files" aria-expanded="false" aria-controls="fileMenu">Files</button>
+        <div class="menu" id="fileMenu" hidden><button class="row" type="button" id="dlSet"><span>Download the settings</span></button><button class="row" type="button" id="opSet"><span>Open a settings file</span></button><button class="row" type="button" id="dlGlb"><span>Download the 3D file</span></button></div></div>
+      <button class="solid" type="button" id="send">Send back</button>
+      <input type="file" id="file" accept=".json,application/json" hidden>
+    </div>
+    <div class="stage" id="stage"><div class="cards" id="cards">
+      <figure class="slot"><div class="card3d" id="cardA"><b>Mondai<br>Framework</b><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg><canvas id="viewA" role="img" aria-label="Your laptop. Drag to turn it."></canvas><em>Visual design<i>|</i>AI product<i>|</i>Web-first</em></div><figcaption>What you are changing</figcaption></figure>
+      <figure class="slot" id="slotB" hidden><div class="card3d" id="cardB"><b>Mondai<br>Framework</b><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg><canvas id="viewB" role="img" aria-label="The laptop you are comparing with"></canvas><img id="siteB" alt="The laptop on your site today" hidden><em>Visual design<i>|</i>AI product<i>|</i>Web-first</em></div><figcaption id="capB"></figcaption></figure>
+    </div>
+      <div class="zoom">      <button class="ib" type="button" id="out" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5"/></svg></button><button class="ib" type="button" id="in" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5M9 6.5v5"/></svg></button></div>
+      <div class="looks" id="looks" hidden><button class="solid" type="button" id="back">Back to card view</button><button class="solid" type="button" id="keep">Keep this angle</button></div>
+    </div>
+    <div id="msg" role="status" hidden></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs"><span style="padding:7px 8px;font-weight:500">Controls</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the controls" title="Hide the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div class="pane" id="paneDesign" data-scroll-ok></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the controls" title="Show the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script>APP</script>
+</body>
+</html>

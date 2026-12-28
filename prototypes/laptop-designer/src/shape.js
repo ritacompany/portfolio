@@ -1,0 +1,255 @@
+// The laptop as numbers in, triangles out. No 3D library here on purpose: blender/laptop_from_settings.py is the same
+// file written in Python, and checks/same-shape.mjs proves the two agree. Everything is in centimetres.
+// Base: x right, y towards the screen, z up, resting on z = 0. Lid: x right, y up the lid, z out of the screen.
+const HALF = Math.PI / 2, CORNERS = [[1, 1], [-1, 1], [-1, -1], [1, -1]];
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), mix = (a, b, t) => a + (b - a) * t;
+export const PIC = 2048 / 1330;
+
+// ---- repeatable noise, identical in both languages
+function hash(x, y, z, s) {
+  let h = Math.imul(x, 374761393) + Math.imul(y, 668265263) + Math.imul(z, 1440662683) + Math.imul(s, 1274126177) | 0;
+  h = Math.imul(h ^ h >>> 13, 1274126177); return ((h ^ h >>> 16) >>> 0) / 4294967296;
+}
+function noise(x, y, z, s) {
+  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z); let a = x - i, b = y - j, c = z - k;
+  a = a * a * (3 - 2 * a); b = b * b * (3 - 2 * b); c = c * c * (3 - 2 * c);
+  const f = (q, r) => mix(hash(i, j + q, k + r, s), hash(i + 1, j + q, k + r, s), a);
+  return mix(mix(f(0, 0), f(1, 0), b), mix(f(0, 1), f(1, 1), b), c) * 2 - 1;
+}
+const field = (p, k, s) => [noise(p[0] * k, p[1] * k, p[2] * k, s), noise(p[0] * k, p[1] * k, p[2] * k, s + 1), noise(p[0] * k, p[1] * k, p[2] * k, s + 2)];
+
+// ---- outlines: four corners, each a list of points; at(i) is the same outline pulled in by i
+const stairCuts = (m) => { const c = []; for (let k = 0; k < m; k++) c.push(Math.floor(m - Math.sqrt(m * m - (m - k - .5) ** 2) + .5)); return c; };
+function outline(w, h, r, n, o = {}) {
+  const cx = o.cx || 0, cy = o.cy || 0, u = o.step || 0; r = Math.min(r, w / 2 - .001, h / 2 - .001);
+  let stairs = null;
+  if (u) {
+    const m = clamp(Math.round(r / u), 2, 12), cut = stairCuts(m); stairs = [];
+    let K = cut.findIndex((c) => c <= 0); if (K < 0) K = m;
+    stairs.push([0, K]);
+    for (let k = K - 1; k >= 0; k--) for (const p of [[cut[k], k + 1], [cut[k], k]]) { const q = stairs[stairs.length - 1]; if (p[0] !== q[0] || p[1] !== q[1]) stairs.push(p); }
+    const lim = Math.min(u, Math.min(w, h) / 2 / (m + 1)); stairs = stairs.map((p) => [p[0] * lim, p[1] * lim]);
+  }
+  const at = (i) => {
+    const X = w / 2 - i, Y = h / 2 - i, rr = Math.max(r - i, 0), out = [];
+    CORNERS.forEach(([sx, sy], q) => {
+      const c = [];
+      if (stairs) for (const p of q % 2 ? [...stairs].reverse() : stairs) c.push([cx + sx * (X - p[0]), cy + sy * (Y - p[1])]);
+      else for (let j = 0; j <= n; j++) { const a = HALF * (q + j / n); c.push([cx + sx * (X - rr) + rr * Math.cos(a), cy + sy * (Y - rr) + rr * Math.sin(a)]); }
+      out.push(c);
+      if (o.mid !== undefined && (q === 1 || q === 3)) out.push([[cx + sx * X, o.mid]]);
+    });
+    return out;
+  };
+  const normals = []; CORNERS.forEach((c, q) => { for (let j = 0; j <= n; j++) { const a = HALF * (q + j / n); normals.push([Math.cos(a), Math.sin(a)]); } if (o.mid !== undefined && (q === 1 || q === 3)) normals.push([c[0], 0]); });
+  return { at, normals: stairs ? null : normals };
+}
+
+// ---- triangles
+class Mesh {
+  constructor() { this.p = []; this.n = []; }
+  tri(a, b, c, na, nb, nc) {
+    const x = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), y = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), z = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]);
+    if (x * x + y * y + z * z < 1e-14) return;
+    this.p.push(a, b, c); this.n.push(na, nb, nc);
+  }
+  quad(a, b, c, d, na, nb, nc, nd) { this.tri(a, b, c, na, nb, nc); this.tri(a, c, d, na, nc, nd); }
+}
+// walls between rings [pull in, height, tilt of the surface]; flip faces them inwards, for holes, whose rings run downwards
+function loft(m, line, rings, flip) {
+  const L = rings.map(([i, z]) => line.at(i).flat().map((p) => [p[0], p[1], z])), N = L[0].length;
+  for (let r = 0; r + 1 < rings.length; r++) for (let j = 0; j < N; j++) {
+    const k = (j + 1) % N, A = L[r], B = L[r + 1]; let na, nb;
+    if (line.normals) { na = line.normals[j]; nb = line.normals[k]; }
+    else { const a = L[0][j], b = L[0][k], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1; na = nb = [dy / l, -dx / l]; }
+    const s = flip ? -1 : 1, v = (q, t) => [s * q[0] * Math.cos(t), s * q[1] * Math.cos(t), Math.sin(t)], ta = rings[r][2], tb = rings[r + 1][2];
+    m.quad(A[j], A[k], B[k], B[j], v(na, ta), v(nb, ta), v(nb, tb), v(na, tb));
+  }
+}
+function fan(m, pts, z, up = 1) {
+  let x = 0, y = 0; for (const p of pts) { x += p[0]; y += p[1]; } const c = [x / pts.length, y / pts.length, z], n = [0, 0, up];
+  pts.forEach((p, j) => { const q = pts[(j + 1) % pts.length], a = [p[0], p[1], z], b = [q[0], q[1], z]; if (up > 0) m.tri(c, a, b, n, n, n); else m.tri(c, b, a, n, n, n); });
+}
+// a flat face between an outline and a hole: every outline point reaches for the nearest point on the hole
+function ringFace(m, A, B, z) {
+  const P = A.flat(), Q = B.flat().filter((p, i, l) => { const q = l[(i + l.length - 1) % l.length]; return Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-6; }), N = Q.length, n = [0, 0, 1], v = (p) => [p[0], p[1], z];
+  const on = (t) => { const i = Math.floor(t), f = t - i, a = Q[i % N], b = Q[(i + 1) % N]; return [mix(a[0], b[0], f), mix(a[1], b[1], f)]; };
+  const near = P.map((p) => { let best = 1e18, t = 0; for (let i = 0; i < N; i++) { const a = Q[i], b = Q[(i + 1) % N], x = b[0] - a[0], y = b[1] - a[1], f = clamp(((p[0] - a[0]) * x + (p[1] - a[1]) * y) / (x * x + y * y), 0, 1), d = (a[0] + x * f - p[0]) ** 2 + (a[1] + y * f - p[1]) ** 2; if (d < best - 1e-9) { best = d; t = i + f; } } return t; });
+  for (let j = 0; j < P.length; j++) {
+    const k = (j + 1) % P.length, t = near[j]; let e = near[k]; if (e < t) e = t - e > N / 2 ? e + N : t;
+    const stops = [t]; for (let i = Math.floor(t) + 1; i < e - 1e-9; i++) stops.push(i); stops.push(e);
+    // the outline's edge meets the hole at the stop closest to it; each end takes the stops on its own side
+    const R = stops.map(on), a = P[j], c = P[k], gap = (q) => (c[0] - a[0]) * (q[1] - a[1]) - (c[1] - a[1]) * (q[0] - a[0]); let w = 0; R.forEach((q, i) => { if (gap(q) < gap(R[w]) - 1e-9) w = i; });
+    R.forEach((q, i) => { if (i) m.tri(v(i <= w ? a : c), v(q), v(R[i - 1]), n, n, n); }); m.tri(v(a), v(c), v(R[w]), n, n, n);
+  }
+}
+const roundTop = (i0, z1, b, seg, tilt = 0) => { const r = []; for (let k = 0; k <= seg; k++) { const t = mix(tilt, HALF, k / seg), e = b * k / seg; r.push(seg === 1 ? [i0 + e, z1 - b + e, t] : [i0 + b * (1 - Math.cos(HALF * k / seg)), z1 - b + b * Math.sin(HALF * k / seg), t]); } return r; };
+const roundBottom = (i0, z0, b, seg) => roundTop(i0, 0, b, seg).reverse().map(([i, z, t]) => [i, z0 - z, -t]);
+function plate(m, line, z0, z1, b, seg, o = {}) {
+  const inset = o.inset || 0, t = o.taper || 0; let rings;
+  b = Math.min(b, (z1 - z0) * .49);
+  if (t) { const tilt = Math.atan2(t, z1 - z0); rings = [[inset, z0, tilt], ...(b > 0 ? roundTop(inset + t, z1, b, seg, tilt) : [[inset + t, z1, tilt]])]; }
+  else rings = [...(b > 0 && !o.flatFoot ? roundBottom(inset, z0, b, seg) : [[inset, z0, 0]]), ...(b > 0 ? roundTop(inset, z1, b, seg) : [[inset, z1, 0]])];
+  const cut = o.sides ? rings.length - 1 - (b > 0 ? seg : 0) : 0; if (cut) loft(o.sides, line, rings.slice(0, cut + 1)); loft(m, line, rings.slice(cut)); const top = rings[rings.length - 1][0], foot = rings[0][0];
+  if (!o.open) fan(m, line.at(top).flat(), z1, 1); if (!o.flatFoot) fan(m, line.at(foot).flat(), z0, -1);
+  return top;
+}
+
+// ---- cut big faces up, then push the points about
+function subdivide(m, cut) {
+  const L = cut * cut, d = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2 + (a[2] - b[2]) ** 2, h = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2];
+  for (let pass = 0; pass < 7; pass++) {
+    const o = new Mesh(); let more = false;
+    for (let i = 0; i < m.p.length; i += 3) {
+      const [a, b, c] = [m.p[i], m.p[i + 1], m.p[i + 2]], [x, y, z] = [m.n[i], m.n[i + 1], m.n[i + 2]], P = [a, b, c], N = [x, y, z], s = [d(a, b) > L, d(b, c) > L, d(c, a) > L], n = s[0] + s[1] + s[2];
+      if (!n) { o.p.push(a, b, c); o.n.push(x, y, z); continue; }
+      more = true; const e = (q) => h(P[q], P[(q + 1) % 3]), f = (q) => h(N[q], N[(q + 1) % 3]);
+      const put = (...t) => { for (const [p, q] of t) { o.p.push(p); o.n.push(q); } }, V = (q) => [P[q % 3], N[q % 3]], E = (q) => [e(q % 3), f(q % 3)];
+      if (n === 3) put(V(0), E(0), E(2), E(0), V(1), E(1), E(2), E(1), V(2), E(0), E(1), E(2));
+      else if (n === 1) { const q = s.indexOf(true); put(V(q), E(q), V(q + 2), E(q), V(q + 1), V(q + 2)); }
+      else { const q = s.indexOf(false); put(V(q + 2), E(q + 2), E(q + 1), E(q + 2), V(q), V(q + 1), E(q + 2), V(q + 1), E(q + 1)); }
+    }
+    m.p = o.p; m.n = o.n; if (!more) break;
+  }
+}
+// the same noise with its slope: [value, along x, along y, along z]
+function slope(x, y, z, s) {
+  const i = Math.floor(x), j = Math.floor(y), k = Math.floor(z), u = x - i, v = y - j, w = z - k, a = u * u * (3 - 2 * u), b = v * v * (3 - 2 * v), c = w * w * (3 - 2 * w), da = 6 * u * (1 - u), db = 6 * v * (1 - v), dc = 6 * w * (1 - w);
+  const p = hash(i, j, k, s), q = hash(i + 1, j, k, s), r = hash(i, j + 1, k, s), t = hash(i + 1, j + 1, k, s), P = hash(i, j, k + 1, s), Q = hash(i + 1, j, k + 1, s), R = hash(i, j + 1, k + 1, s), Z = hash(i + 1, j + 1, k + 1, s);
+  const f0 = mix(p, q, a), f1 = mix(r, t, a), g0 = mix(P, Q, a), g1 = mix(R, Z, a), lo = mix(f0, f1, b), hi = mix(g0, g1, b);
+  return [mix(lo, hi, c) * 2 - 1, 2 * da * mix(mix(q - p, t - r, b), mix(Q - P, Z - R, b), c), 2 * db * mix(f1 - f0, g1 - g0, c), 2 * dc * (hi - lo)];
+}
+function uneven(m, amount) {        // soft lumps, as if pressed by hand
+  const k = .23, at = (p) => { const x = p[0] * k, y = p[1] * k, z = p[2] * k; return [slope(x, y, z, 11), slope(x, y, z, 12), slope(x, y, z, 13)]; };
+  for (let i = 0; i < m.p.length; i++) {
+    const p = m.p[i], n = m.n[i], f = at(p), e = amount * 1.7 * k, v = [0, 1, 2].map((a) => n[a] - (f[0][a + 1] * n[0] + f[1][a + 1] * n[1] + f[2][a + 1] * n[2]) * e), l = Math.hypot(v[0], v[1], v[2]) || 1;
+    m.n[i] = [v[0] / l, v[1] / l, v[2] / l]; m.p[i] = [p[0] + f[0][0] * amount, p[1] + f[1][0] * amount, p[2] + f[2][0] * amount];
+  }
+}
+function facet(m, amount, seed, top) {
+  m.p = m.p.map((p) => { const f = field(p, .68, seed); return [p[0] + f[0] * amount * 1.4, p[1] + f[1] * amount * 1.4, Math.min(top, p[2] + f[2] * amount)]; });
+}
+function flatten(m, k) {
+  for (let i = 0; i < m.p.length; i += 3) {
+    const [a, b, c] = [m.p[i], m.p[i + 1], m.p[i + 2]], x = (b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), y = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), z = (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]), l = Math.hypot(x, y, z) || 1;
+    for (let j = 0; j < 3; j++) { const n = m.n[i + j], v = [mix(n[0], x / l, k), mix(n[1], y / l, k), mix(n[2], z / l, k)], q = Math.hypot(...v) || 1; m.n[i + j] = v.map((w) => w / q); }
+  }
+}
+
+// ---- sizes worked out from the settings, kept sensible whatever the sliders say
+export function sizes(S) {
+  const T = S.baseThick, W = S.width, D = S.depth, flat = S.facets > 0, d = { T, W, D, flat };
+  d.n = flat ? Math.round(mix(4, 1, Math.min(1, S.facets * 2))) : S.clay > 0 ? 6 : 8; d.seg = flat ? 1 : S.clay > 0 ? 3 : 6; d.step = S.steps > 0 ? .25 + S.steps * .9 : 0;
+  d.edge = Math.min(S.edge, T * .49);
+  const m = d.step ? clamp(Math.round(S.corner / d.step), 2, 12) : 0, C = m ? m * d.step : S.corner, bite = m ? Math.max(...stairCuts(m).map((c, k) => Math.min(c, k + 1))) * d.step : .293 * C, cutIn = Math.max(0, bite - .3), straight = D / 2 - C - .1; // very round corners eat into the deck
+  const lim = (v, size, room) => clamp(v, -(room / 2 - size / 2), room / 2 - size / 2), roomX = W - 2 * d.edge - .7, roomY = D - 2 * d.edge - .7, front = -roomY / 2 + cutIn;
+  d.margin = .28; const wide = roomX - 2 * cutIn; d.kw = Math.min(S.kbW, wide - 2 * d.margin); d.kh = Math.min(S.kbH, roomY - 2 * cutIn - 2 * d.margin - 1.6, roomY / 2 - cutIn + straight - 2 * d.margin - .15);
+  d.kx = lim(S.kbX, d.kw + 2 * d.margin, wide); d.ky = clamp(S.kbY, Math.max(front + 1.5, .15 - straight) + d.margin + d.kh / 2, roomY / 2 - d.kh / 2 - d.margin - cutIn);
+  d.sink = clamp(S.keySink, .02, T - .12);
+  const back = d.ky - d.kh / 2 - d.margin - .15, room = Math.max(.6, back - front);
+  d.pw = Math.min(S.padW, wide - .1); d.ph = Math.min(S.padH, room - .1); d.px = lim(S.padX, d.pw + .1, wide); d.py = clamp(S.padY, front + d.ph / 2 + .05, back - d.ph / 2 - .05);
+  d.padTop = T - Math.min(S.padDepth, T - .25); d.split = d.py + d.ph / 2 + .05 + (d.ky - d.kh / 2 - d.margin - d.py - d.ph / 2 - .05) / 2; d.split = clamp(d.split, -straight, straight);
+  d.hingeY = D / 2 - .52; d.hingeZ = T - .07; d.lift = -.72; d.low = -clamp(T - .25 - .23 * S.lidThick, 0, .6); d.LH = S.lidHeight; d.LT = S.lidThick;
+  d.fl = Math.min(S.frameL, W * .45); d.fr = Math.min(S.frameR, W * .45); d.ft = Math.min(S.frameT, d.LH * .45); d.fb = Math.min(S.frameB, d.LH * .45);
+  d.sw = W - d.fl - d.fr; d.sh = d.LH - d.ft - d.fb; d.sx = (d.fl - d.fr) / 2; d.sy = d.low + d.fb + d.sh / 2; d.face = .012 + S.screenDepth;
+  d.rim = Math.min(.1, d.fl * .4, d.fr * .4, d.ft * .4, d.fb * .4);
+  const lip = Math.min(d.fl, d.fr, d.ft, d.fb) - d.rim; d.sr = Math.min(Math.max(S.screenRound, 3.42 * (bite - lip + 1.8 * Math.min(S.edge * .6, d.face * .7, lip * .3)) + .05), d.sw / 2, d.sh / 2); // the picture's corners never poke out of the lid's
+  return d;
+}
+const REF = { x0: -13.614, x1: 13.614, y0: -1.23, y1: 9.63, gx: .249, gy: .25 };
+export function keyRects(S, data, d = sizes(S)) {
+  const kx = d.kw / (REF.x1 - REF.x0 + REF.gx), ky = d.kh / (REF.y1 - REF.y0 + REF.gy), mx = (REF.x0 + REF.x1) / 2, my = (REF.y0 + REF.y1) / 2;
+  const fx = (d.kw + S.gapX) / (REF.x1 - REF.x0 + REF.gx), fy = (d.kh + S.gapY) / (REF.y1 - REF.y0 + REF.gy);
+  return data.keys.map(([x0, x1, y0, y1, label], i) => {
+    const half = y1 - y0 < 1, gy = half ? S.gapY * .32 : S.gapY, hy = half ? .08 : REF.gy; // the arrow keys are half as tall
+    let w = Math.max(.12, (x1 - x0 + REF.gx) * fx - S.gapX), h = Math.max(.12, (y1 - y0 + hy) * fy - gy), x = d.kx + ((x0 + x1) / 2 - mx) * fx, y = d.ky + ((y0 + y1) / 2 - my) * fy, a = 0;
+    if (S.clay > 0) { x += noise(i * 1.7, .5, .5, 31) * .1 * S.clay; y += noise(i * 1.7, 5.5, .5, 31) * .1 * S.clay; a = noise(i * 1.7, 9.5, .5, 31) * .09 * S.clay; }
+    return { i, x, y, w, h, a, label };
+  });
+}
+// which colour each key takes: 0 is the plain key colour, 1 to 3 the accents
+export function keyColour(S, k, i) {
+  const m = S.accentKeys;
+  if (m === 'few') return i === 0 ? 2 : k.label === '>return' || i === 72 ? 1 : 0;
+  if (m === 'arrows') return Array.isArray(k.label) || k.label[0] !== '*' || k.label.length < 3 ? 0 : 1;
+  if (m === 'words') return !Array.isArray(k.label) && /^[<>]./.test(k.label) ? 1 : 0;
+  if (m === 'top') return i < 14 ? 1 : 0;
+  if (m === 'sweep') { const t = (k.x - sizes(S).kx) / sizes(S).kw + .5 + noise(i * 1.3, .5, .5, 57) * .12; return 1 + clamp(Math.floor(t * 3), 0, 2); }
+  return 0;
+}
+// every letter's place: { c, x, y, size, a, ox, oy } in the base's own space, plus the arrows as triangles
+export function letters(S, data, rects) {
+  const out = [], tris = [], t = (S.letterWeight - 100) / 800, adv = (c) => mix(data.thin[c][0], data.heavy[c][0], t), z = S.letterSize;
+  const word = (k, s, size, x, y, align) => {
+    const gap = S.letterSpace * size, w = [...s].reduce((q, c) => q + adv(c) * size, 0) + gap * (s.length - 1); let p = align === 0 ? -w / 2 : align < 0 ? 0 : -w;
+    for (const c of s) { out.push({ c, size, ox: k.x, oy: k.y, a: k.a, x: x + p, y }); p += adv(c) * size + gap; }
+  };
+  for (const k of rects) {
+    const l = k.label, e = .17, cap = .711;
+    if (Array.isArray(l)) { const s = z * .86, g = s * .2 * (1 + S.letterSpace * 4), H = 2 * s * cap + g; word(k, l[0], s, 0, H / 2 - s * cap, 0); word(k, l[1], s, 0, -H / 2, 0); }
+    else if (l[0] === '*' && l.length > 2) { const r = z * .36, a = { up: 1, left: 2, down: 3, right: 0 }[l.slice(1)] * HALF; tris.push({ ox: k.x, oy: k.y, a: k.a, pts: [0, 1, 2].map((q) => { const b = a + q * Math.PI * 2 / 3; return [r * Math.cos(b), r * Math.sin(b)]; }) }); }
+    else if ('<>'.includes(l[0]) && l.length > 1) { const s = z * .66, left = l[0] === '<'; word(k, l.slice(1), s, left ? -k.w / 2 + e : k.w / 2 - e, -k.h / 2 + e + s * .12, left ? -1 : 1); }
+    else if (l[0] === '^' && l.length > 1) word(k, l.slice(1), z * .66, 0, -k.h / 2 + e + z * .08, 0);
+    else if (l) word(k, l, z, 0, -z * cap / 2, 0);
+  }
+  return { glyphs: out, tris };
+}
+
+// ---- the three pieces, each a list of { name, mat, p, n } with p and n as lists of points
+export function base(S) {
+  const d = sizes(S), { T, W, D } = d, out = [], add = (name, mat) => { const m = new Mesh(); m.name = name; m.mat = mat; out.push(m); return m; };
+  const body = add('body', 'case'), sides = add('edges', 'sides'), line = outline(W, D, S.corner, d.n, { step: d.step, mid: d.split }), top = plate(body, line, 0, T, d.edge, d.seg, { open: true, sides });
+  const A = line.at(top), well = outline(d.kw + 2 * d.margin, d.kh + 2 * d.margin, .3, d.flat ? 1 : 4, { cx: d.kx, cy: d.ky }), pr = Math.min(S.padRound, d.ph / 2, d.pw / 2), slot = outline(d.pw + .1, d.ph + .1, pr + .05, d.flat ? 2 : 8, { cx: d.px, cy: d.py });
+  // the loop is: corner, corner, left middle, corner, corner, right middle
+  ringFace(body, [A[0], A[1], A[2], A[5]], well.at(0), T); ringFace(body, [A[5], A[2], A[3], A[4]], slot.at(0), T);
+  const slotDepth = T - Math.min(d.padTop, T) + .1; loft(body, slot, [[0, T, 0], [0, T - slotDepth, 0]], true);
+  const bed = add('bed', 'bed'); loft(bed, well, [[0, T, 0], [0, T - d.sink, 0]], true); fan(bed, well.at(-.2).flat(), T - d.sink);
+  const floor = add('slot', 'bed'); fan(floor, slot.at(-.1).flat(), T - slotDepth);
+  const pad = add('trackpad', 'pad'), up = Math.max(0, d.padTop - T);
+  plate(pad, outline(d.pw, d.ph, pr, d.flat ? 2 : 8, { cx: d.px, cy: d.py }), T - slotDepth, d.padTop, Math.min(up * .85, S.edge * .4), d.seg, { flatFoot: true });
+  if (S.thumb > .2) { // the opening notch: a strip that hugs the front edge
+    const m = add('thumb', 'case'), w = Math.min(S.thumb, W - 2 * Math.max(S.corner, 5 * d.step) - .4) / 2, e = .008, R = [[0, Math.min(Math.max(d.edge, T - .62), T - d.edge), 0], ...roundTop(0, T, Math.max(d.edge, .001), d.seg), [d.edge + .28, T, HALF]].map(([i, z, t]) => [-D / 2 + i - e * Math.cos(t), z + e * Math.sin(t), t]);
+    if (w > .1) for (let j = 0; j + 1 < R.length; j++) { const [a, b] = [R[j], R[j + 1]], na = [0, -Math.cos(a[2]), Math.sin(a[2])], nb = [0, -Math.cos(b[2]), Math.sin(b[2])]; m.quad([-w, a[0], a[1]], [w, a[0], a[1]], [w, b[0], b[1]], [-w, b[0], b[1]], na, na, nb, nb); }
+  }
+  const bar = add('hinge', 'frame'), r = .3, len = W * .392, n = d.flat ? 8 : 20;
+  for (let j = 0; j < n; j++) {
+    const v = (q) => { const a = q / n * HALF * 4; return [0, Math.cos(a), Math.sin(a)]; }, a = v(j), b = v(j + 1), P = (x, q) => [x, d.hingeY + r * q[1], d.hingeZ + r * q[2]];
+    bar.quad(P(-len, b), P(len, b), P(len, a), P(-len, a), b, b, a, a); bar.tri([len, d.hingeY, d.hingeZ], P(len, a), P(len, b), [1, 0, 0], [1, 0, 0], [1, 0, 0]); bar.tri([-len, d.hingeY, d.hingeZ], P(-len, b), P(-len, a), [-1, 0, 0], [-1, 0, 0], [-1, 0, 0]);
+  }
+  if (S.facets > 0) for (const m of [body, sides]) { subdivide(m, 7); facet(m, S.facets * .42, 3, T); }
+  if (S.clay > 0) for (const m of out) if (m.name !== 'hinge') { subdivide(m, 3); uneven(m, S.clay * .3); }
+  if (d.flat) for (const m of out) flatten(m, Math.min(1, S.facets * 5));
+  return out;
+}
+export function keys(S, data) {
+  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
+  keyRects(S, data, d).forEach((k, i) => {
+    const m = new Mesh(), s = Math.min(k.w, k.h), taper = S.keyTaper * .25 * s, b = Math.min(S.keyEdge, s * .22);
+    plate(m, outline(k.w, k.h, Math.min(S.keyRound, s * .48), d.flat ? 1 : 4), z0, z1, b, d.flat ? 1 : 3, { flatFoot: true, taper });
+    let lift = 0; if (S.clay > 0) { const f = field([k.x, k.y, d.T], .23, 11); lift = f[2] * S.clay * .3; k.x += f[0] * S.clay * .3; k.y += f[1] * S.clay * .3; }
+    const c = Math.cos(k.a), q = Math.sin(k.a); if (d.flat) flatten(m, Math.min(1, S.facets * 5));
+    const o = out[keyColour(S, k, i)]; for (const p of m.p) o.p.push([k.x + p[0] * c - p[1] * q, k.y + p[0] * q + p[1] * c, p[2] + lift]); for (const v of m.n) o.n.push([v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]]);
+    k.z = z1 + lift; k.tw = k.w - 2 * (taper + b * .6); k.th = k.h - 2 * (taper + b * .6); tops.push(k);
+  });
+  return { parts: out.filter((m) => m.p.length), tops };
+}
+export function lid(S) {
+  const d = sizes(S), out = [], add = (name, mat) => { const m = new Mesh(); m.name = name; m.mat = mat; out.push(m); return m; };
+  const at = { cy: d.low + d.LH / 2, step: d.step }, line = outline(d.W, d.LH, S.corner, d.n, at), shell = add('lid', 'lidBack'), e = Math.min(S.edge, d.LT * .45);
+  plate(shell, line, -d.LT, 0, e, d.seg);
+  if (S.facets > 0) { subdivide(shell, 7); facet(shell, S.facets * .42, 8, 0); }
+  if (S.clay > 0) { subdivide(shell, 3); uneven(shell, S.clay * .3); for (const p of shell.p) p[2] = Math.min(p[2], -.004); }
+  const frame = add('frame', 'frame'), thin = Math.min(d.fl, d.fr, d.ft, d.fb) - d.rim, b = Math.min(S.edge * .6, d.face * .7, thin * .3), hr = d.sr, hole = outline(d.sw, d.sh, hr, d.flat ? 3 : 8, { cx: d.sx, cy: d.sy });
+  const top = plate(frame, line, -.02, d.face, b, d.seg, { inset: d.rim, open: true, flatFoot: true }), hb = b * .8, H = [[-hb, d.face, HALF]];
+  if (hb > .002) for (let k = d.seg - 1; k >= 0; k--) H.push([-hb * (1 - Math.cos(HALF * k / d.seg)), d.face - hb + hb * Math.sin(HALF * k / d.seg), HALF * k / d.seg]);
+  H.push([0, 0, 0]); ringFace(frame, line.at(top), hole.at(-hb), d.face); loft(frame, hole, H, true);
+  if (S.clay > 0) { subdivide(frame, 3); const f = S.clay * .22; for (let i = 0; i < frame.p.length; i++) { const p = frame.p[i], w = noise(p[0] * .3, p[1] * .3, 2.5, 77) * f * .35; if (p[2] > .02) frame.p[i] = [p[0], p[1], Math.max(.02, p[2] + w * Math.min(1, p[2] / .3))]; } }
+  if (S.notch) {
+    const nw = Math.min(S.notchW, d.sw * .8), nh = Math.min(S.notchH, d.sh * .5), m = add('notch', 'frame');
+    plate(m, outline(nw, nh + .2, Math.min(.22, nw / 2, nh / 2), d.flat ? 1 : 5, { cx: d.sx, cy: d.sy + d.sh / 2 - nh / 2 + .1 }), .013, Math.max(.02, d.face - hb * .5), 0, 1, { flatFoot: true });
+  }
+  if (d.flat) for (const m of out) flatten(m, Math.min(1, S.facets * 5));
+  const s = add('screen', 'screen'); fan(s, outline(d.sw + .12, d.sh + .12, hr + .06, 8, { cx: d.sx, cy: d.sy }).at(0).flat(), .012);
+  const k = Math.min(d.sw / PIC, d.sh); s.uv = s.p.map((p) => [.5 + (p[0] - d.sx) / (k * PIC), .5 + (p[1] - d.sy) / k]);
+  return out;
+}

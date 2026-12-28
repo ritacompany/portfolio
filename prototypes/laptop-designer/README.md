@@ -1,0 +1,33 @@
+# Laptop designer
+
+A page where Chadwick controls everything about how the laptop on the Framework card looks. His words, 28 December: "i need something created for me in a new session where i can have full control over the appearance of the laptop. i should have sliders that let me control all dimensions of the design."
+
+Live page: https://claude.ai/artifact/VskoVF2AppiRc8e5a8STpF (private to him). Nothing under `site/` is changed.
+
+It starts as the laptop on his site today, drawn from sliders, and lies over the real one with 99 percent of the outline shared. The picture on the screen never changes with the style: a bigger screen shows more green around the mark.
+
+## What is here
+
+- `src/settings.js`: every control with its name, range and starting value, plus the seven starting looks.
+- `src/shape.js`: settings in, triangles out, in centimetres. It uses no 3D library.
+- `src/laptop3d.js`: draws it with three.js, using the camera, light and pose of `site/js/work-devices.js`.
+- `src/app.js` and `src/page.html`: the page. `vendor/kit/` is the tool starter from the harness repo.
+- `src/make-data.py`: writes `src/data.json`, the 78 real keys and the letter shapes.
+- `blender/laptop_from_settings.py`: renders a settings file in Blender. `blender/room.hdr` is the page's own soft light.
+- `build.mjs`: makes `page/index.html`, one file with everything inside.
+- `GATES.md` and `checks/`: what was checked and how to check it again.
+
+## Rendering a settings file
+
+    pip install bpy
+    python blender/laptop_from_settings.py settings.json out.png 48 1014
+
+Add `hover` for the hovered pose and `blend` to keep the Blender file. The settings file comes from Files, Download the settings, or from the last line of a Send back.
+
+## Good to know
+
+- Shape, pose and colours are the same in both. Grain and worn texture have the same look in Blender with a different random pattern, and Blender's shadows are a little softer in the corners.
+- The 3D file holds the shape, colours, letters and screen. Grain, worn texture, dots and the edge light are drawn live by the page and are not in it. On the live page it downloads inside a zip, because the page may not hand over a bare 3D file.
+- Changes save in his browser at once and in the page's own store: `designer/state`, `designer/sent` and `versions/`.
+- `shape.js` and the Blender script must change together. `node checks/same-shape.mjs` fails if they drift.
+- With stepped corners at their strongest on a very round case, a corner can show a small extra sliver.

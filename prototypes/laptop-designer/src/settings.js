@@ -1,0 +1,84 @@
+// Every control on the page, what it is called, how far it goes, and the seven starting points.
+// Lengths are stored in centimetres; x10 means the page shows millimetres.
+export const TODAY = {
+  width: 35.46, depth: 24.81, baseThick: 1.1, corner: 1.05, edge: .16, lidHeight: 24.85, lidThick: .55, lidAngle: 103.2, thumb: 4.4,
+  frameL: .55, frameR: .55, frameT: .55, frameB: 2.03, screenRound: .36, screenDepth: .03, notch: true, notchW: 3.72, notchH: .84,
+  kbW: 27.23, kbH: 10.86, kbX: 0, kbY: 4.2, gapX: .249, gapY: .25, keyHeight: .17, keyRound: .2, keyEdge: .03, keyTaper: 0, keySink: .16,
+  letters: true, letterSize: .52, letterSpace: .02, letterWeight: 400,
+  padW: 15.89, padH: 9.94, padX: 0, padY: -6.85, padRound: .5, padDepth: 0,
+  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cLetters: '#ffffff', cPad: '#302e32', cBed: '#010101',
+  accentKeys: 'none', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8',
+  shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
+  light: 1.08, fill: .9, lightTurn: -27, lightUp: 34, warmth: 0, edgeLight: 0, cEdge: '#6a5bff', shadow: 0,
+  turn: -25, tip: -2.5, lean: 4.6, size: 100, height: 0, hoverTurn: 9.4, hoverSize: 113.5, hoverLight: true, card: 'dark', cDark: '#040405', cLight: '#f2f1f8',
+};
+const n = (k, label, min, max, step = .1, o = {}) => ({ k, label, min, max, step, ...o });
+const mm = (k, label, min, max, o = {}) => ({ k, label, min, max, step: .01, x: 10, unit: 'mm', ...o }), cm = (k, label, min, max, o = {}) => n(k, label, min, max, .05, { unit: 'cm', ...o });
+const pc = (k, label, o = {}) => ({ k, label, min: 0, max: 1, step: .01, x: 100, unit: '%', ...o }), col = (k, label, o = {}) => ({ k, label, type: 'colour', ...o });
+export const GROUPS = [
+  { id: 'size', label: 'Proportions', open: true, items: [
+    cm('width', 'Overall width', 20, 50), cm('depth', 'Overall depth', 15, 38), cm('baseThick', 'Base thickness', .4, 6), cm('lidHeight', 'Lid height', 12, 40), cm('lidThick', 'Lid thickness', .2, 5),
+    cm('corner', 'Corner roundness', 0, 6), mm('edge', 'Edge softness', 0, 2), n('lidAngle', 'Lid angle', 40, 160, .5, { unit: '°' }), cm('thumb', 'Opening notch width', 0, 14)] },
+  { id: 'screen', label: 'Screen', open: true, note: 'The green picture always stays as it is. A bigger screen shows more green around the mark.', items: [
+    cm('screenW', 'Screen width', 8, 48, { made: true }), cm('screenH', 'Screen height', 6, 38, { made: true }),
+    mm('frameL', 'Frame, left side', .15, 6), mm('frameR', 'Frame, right side', .15, 6), mm('frameT', 'Frame, top', .15, 6), mm('frameB', 'Frame, bottom', .15, 8),
+    mm('screenRound', 'Screen corner roundness', 0, 4), mm('screenDepth', 'How deep the screen sits', 0, 1.5),
+    { k: 'notch', label: 'Camera notch', type: 'switch' }, cm('notchW', 'Notch width', .5, 14, { when: 'notch' }), mm('notchH', 'Notch height', .2, 4, { when: 'notch' })] },
+  { id: 'keys', label: 'Keyboard', open: true, items: [
+    cm('kbW', 'Keyboard width', 14, 46), cm('kbH', 'Keyboard height', 5, 20), cm('kbX', 'Move left or right', -8, 8), cm('kbY', 'Move towards the screen', -6, 9),
+    mm('gapX', 'Gap between keys, across', 0, 1.2), mm('gapY', 'Gap between keys, down', 0, 1.2), mm('keyHeight', 'Key height', .05, 2), mm('keyRound', 'Key corner roundness', 0, .85), mm('keyEdge', 'Key edge softness', 0, .4),
+    pc('keyTaper', 'Narrower towards the top'), mm('keySink', 'How far keys sink in', .02, 1)] },
+  { id: 'letters', label: 'Letters on the keys', items: [
+    { k: 'letters', label: 'Show letters', type: 'switch' }, mm('letterSize', 'Letter size', .15, 1.2, { when: 'letters' }), pc('letterSpace', 'Space between letters', { min: -.05, max: .5, when: 'letters' }), n('letterWeight', 'Letter weight', 100, 900, 10, { when: 'letters' }), col('cLetters', 'Letter colour', { when: 'letters' })] },
+  { id: 'pad', label: 'Trackpad', items: [
+    cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
+  { id: 'colours', label: 'Colours', open: true, items: [
+    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back and rim'), col('cFrame', 'Screen frame'), col('cKeys', 'Keys'), col('cLetters', 'Letters'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
+    { k: 'accentKeys', label: 'Accent keys', type: 'select', options: [['none', 'None'], ['few', 'Escape, return and space'], ['arrows', 'Arrow keys'], ['words', 'Keys with words'], ['top', 'Top row'], ['sweep', 'Three colours across']] },
+    col('cAcc1', 'Accent one', { when: 'accentKeys' }), col('cAcc2', 'Accent two', { when: 'accentKeys', only: ['few', 'sweep'] }), col('cAcc3', 'Accent three', { when: 'accentKeys', only: ['sweep'] }),
+    col('cDark', 'Dark card background'), col('cLight', 'Light card background')] },
+  { id: 'surface', label: 'Surface', open: true, note: 'Each runs from none to strong, and you can mix them.', items: [
+    pc('shine', 'Shine'), pc('metal', 'Metal look'), pc('grain', 'Grain'), pc('clay', 'Uneven clay feel'), pc('facets', 'Flat facets'), pc('worn', 'Worn texture'), pc('steps', 'Stepped corners'), pc('dots', 'Dotted shading'), n('dotSize', 'Dot size', 1, 6, .5, { unit: 'px' })] },
+  { id: 'light', label: 'Light', items: [
+    n('light', 'Main light', 0, 5, .02), n('fill', 'Soft light all round', 0, 3, .02), n('lightTurn', 'Light from left or right', -180, 180, 1, { unit: '°' }), n('lightUp', 'Light height', 0, 90, 1, { unit: '°' }), pc('warmth', 'Cool to warm', { min: -1, max: 1 }), pc('shadow', 'Shadows'), pc('edgeLight', 'Coloured edge light'), col('cEdge', 'Edge light colour')] },
+  { id: 'view', label: 'View on the card', items: [
+    n('turn', 'Turn', -180, 180, .5, { unit: '°' }), n('tip', 'Tip forward or back', -90, 90, .5, { unit: '°' }), n('lean', 'Lean', -180, 180, .1, { unit: '°' }), n('size', 'Size in the card', 40, 160, 1, { unit: '%' }), n('height', 'Move up or down', -80, 80, 1, { unit: 'px' }),
+    { k: 'card', label: 'Card at rest', type: 'select', options: [['dark', 'Dark'], ['light', 'Light']] }, n('hoverTurn', 'Hover: extra turn', -60, 60, .2, { unit: '°' }), n('hoverSize', 'Hover: size', 80, 150, .5, { unit: '%' }), { k: 'hoverLight', label: 'Hover swaps the card colour', type: 'switch' }] },
+];
+export const VIEW = ['turn', 'tip', 'lean', 'size', 'height', 'hoverTurn', 'hoverSize', 'hoverLight', 'card', 'cDark', 'cLight'];
+// the screen's size is what the lid leaves once the frame is taken off, so its two sliders move the frame
+export const MADE = {
+  screenW: { get: (s) => s.width - s.frameL - s.frameR, set: (s, v) => { const d = (s.width - s.frameL - s.frameR - v) / 2; let l = s.frameL + d, r = s.frameR + d; const low = .15; if (l < low) { r += l - low; l = low; } if (r < low) { l += r - low; r = low; } if (l < low) { const grow = low - l; l = low; return { frameL: l, frameR: r, width: s.width + grow }; } return { frameL: l, frameR: r }; } },
+  screenH: { get: (s) => s.lidHeight - s.frameT - s.frameB, set: (s, v) => { const d = (s.lidHeight - s.frameT - s.frameB - v) / 2; let t = s.frameT + d, b = s.frameB + d; const low = .15; if (t < low) { b += t - low; t = low; } if (b < low) { t += b - low; b = low; } if (t < low) { const grow = low - t; t = low; return { frameT: t, frameB: b, lidHeight: s.lidHeight + grow }; } return { frameT: t, frameB: b }; } },
+};
+const pre = (o) => ({ metal: 0, ...o });
+// the six finishes from laptop-board/blender/laptop.py, in centimetres
+export const PRESETS = [
+  { id: 'today', name: 'Today’s laptop', s: {} },
+  { id: 'lowpoly', name: 'Low-poly', s: pre({ width: 36.5, depth: 25.9, lidHeight: 24.4, baseThick: 1.8, corner: 1.8, edge: .3, lidThick: 1.05, thumb: 0, frameL: 1.35, frameR: 1.35, frameT: 1.4, frameB: 1.55, screenDepth: .4, notch: true, keyHeight: .64, keySink: .05, keyRound: .16, keyEdge: .13, keyTaper: .4, padDepth: -.13, padRound: .5, kbY: 4.6,
+    cCase: '#e48fd6', cSides: '#e48fd6', cBack: '#e48fd6', cFrame: '#8f43a6', cKeys: '#54479c', cPad: '#d07fd4', cBed: '#24153f', cLetters: '#e9c9f5', accentKeys: 'few', cAcc1: '#ffb52e', cAcc2: '#f2503f', shine: .4, facets: .72, light: 2.4, fill: .5, warmth: .45, edgeLight: .5, cEdge: '#6a5bff', shadow: .5 }) },
+  { id: 'soft', name: 'Soft and puffy', s: pre({ width: 38.2, depth: 26.2, lidHeight: 26, baseThick: 2.9, corner: 2.8, edge: 1.05, lidThick: 1.8, thumb: 0, frameL: 2.2, frameR: 2.2, frameT: 2.2, frameB: 2.3, screenDepth: .5, keyHeight: .8, keySink: .05, keyRound: .54, keyEdge: .32, gapX: .22, gapY: .22, padDepth: -.37, padRound: 1.3,
+    cCase: '#6c6e86', cSides: '#6c6e86', cBack: '#6c6e86', cFrame: '#5a5c73', cKeys: '#2b2c37', cPad: '#9294ab', cBed: '#5a5c73', cLetters: '#c4c6d8', shine: .55, light: 1.7, fill: .8, shadow: .45 }) },
+  { id: 'dotted', name: 'Dotted', s: pre({ baseThick: 1.4, corner: 1.3, edge: .3, lidThick: .75, thumb: 0, frameL: .8, frameR: .8, frameT: .9, frameB: 1.1, screenDepth: .08, keyHeight: .34, keySink: .05, keyRound: .37, keyEdge: .1, padDepth: -.12, cCase: '#e9e9ee', cSides: '#e9e9ee', cBack: '#e9e9ee', cFrame: '#15151a', cKeys: '#d5d5dc', cPad: '#c4c4cf', cBed: '#30303a', cLetters: '#30303a',
+    shine: .45, dots: .55, dotSize: 1, light: 1.5, fill: .45, warmth: .35, edgeLight: .7, cEdge: '#4a6bff', shadow: .5 }) },
+  { id: 'retro', name: 'Retro', s: pre({ width: 38, depth: 26.1, lidHeight: 25.8, baseThick: 3.2, corner: .55, edge: .22, lidThick: 1.8, thumb: 0, frameL: 2.1, frameR: 2.1, frameT: 2.1, frameB: 2.2, screenDepth: .5, keyHeight: 1.02, keySink: .05, keyRound: .16, keyEdge: .12, keyTaper: .4, padDepth: -.12, padRound: .5,
+    cCase: '#cbbf94', cSides: '#cbbf94', cBack: '#cbbf94', cFrame: '#565457', cKeys: '#ddd3ad', cPad: '#565457', cBed: '#3a352a', cLetters: '#4a4436', shine: .1, facets: .06, worn: .7, light: 2, fill: .6, warmth: .2, shadow: .55 }) },
+  { id: 'clay', name: 'Grainy clay', s: pre({ width: 38.8, depth: 26.5, lidHeight: 26.6, baseThick: 3.3, corner: 3.4, edge: 1.45, lidThick: 2.1, thumb: 0, frameL: 2.5, frameR: 2.5, frameT: 2.5, frameB: 2.6, screenDepth: .6, screenRound: .8, notch: false, keyHeight: .86, keySink: .05, keyRound: .7, keyEdge: .4, padDepth: -.43, padRound: 1.6,
+    cCase: '#f3dbb2', cSides: '#f3dbb2', cBack: '#f3dbb2', cFrame: '#f3dbb2', cKeys: '#abcbdd', cPad: '#eda9a5', cBed: '#ecd0a2', cLetters: '#6f93a8', shine: 0, grain: .55, clay: .5, light: 1.8, fill: .75, warmth: .2, shadow: .45 }) },
+  { id: 'blocks', name: 'Soft blocks', s: pre({ width: 37.4, depth: 25.8, lidHeight: 25.2, baseThick: 2.25, corner: 4.8, edge: .13, lidThick: 1.3, thumb: 0, frameL: 1.8, frameR: 1.8, frameT: 1.8, frameB: 1.9, screenDepth: .5, keyHeight: .96, keySink: .05, keyRound: .05, keyEdge: .08, padDepth: -.24, padRound: .1,
+    cCase: '#46c0b0', cSides: '#46c0b0', cBack: '#46c0b0', cFrame: '#2f6fd0', cKeys: '#1c2350', cPad: '#6fe3ff', cBed: '#10143a', cLetters: '#10143a', accentKeys: 'sweep', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8', shine: .4, steps: .6, light: 1.9, fill: .5, warmth: 0, edgeLight: .4, cEdge: '#6a7bff', shadow: .5 }) },
+];
+export const ITEMS = Object.fromEntries(GROUPS.flatMap((g) => g.items).filter((i) => !i.made).map((i) => [i.k, i]));
+const hex = /^#[0-9a-f]{6}$/i;
+// settings from anywhere (a file, an older save) made safe: unknown names dropped, numbers held in range
+export function clean(raw, under = TODAY) {
+  const s = { ...under };
+  for (const k in TODAY) {
+    const v = raw?.[k], t = TODAY[k], it = ITEMS[k]; if (v === undefined || v === null) continue;
+    if (typeof t === 'number') { if (Number.isFinite(+v)) s[k] = Math.max(it.min, Math.min(it.max, +v)); }
+    else if (typeof t === 'boolean') s[k] = !!v;
+    else if (t[0] === '#') { if (hex.test(v)) s[k] = v.toLowerCase(); }
+    else if (it.options.some((o) => o[0] === v)) s[k] = v;
+  }
+  return s;
+}

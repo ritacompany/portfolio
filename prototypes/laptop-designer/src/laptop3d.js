@@ -1,0 +1,141 @@
+// Draws the laptop from its settings with three.js, using the site card's own camera, light and pose
+// (site/js/work-devices.js), so the starting laptop sits where the real one does.
+import * as THREE from 'three';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { base, keys, lid, letters, sizes } from './shape.js';
+const rad = THREE.MathUtils.degToRad, AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
+// measured from the real model: its middle and its size decide the camera
+export const CAMERA = { fov: 24, dist: 28.39 * 4, up: 17.7, mid: [0, 4.37, 12.6] };
+export const CARD = { w: 480, h: 507, laptop: 272.4, foot: 385.4 }; // card pixels: width of today's laptop, and where it stands
+let gl, env;
+export function renderer() {
+  if (gl) return gl;
+  gl = new THREE.WebGLRenderer({ antialias: true, alpha: true, preserveDrawingBuffer: true });
+  gl.setClearColor(0, 0); gl.toneMapping = THREE.NeutralToneMapping; gl.outputColorSpace = THREE.SRGBColorSpace; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setPixelRatio(1);
+  env = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture; return gl;
+}
+const HEAD = `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
+uniform float uGrain, uWorn, uDots, uDotPx, uEdge; uniform vec3 uEdgeC;
+float h31(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
+float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+  return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+float bayer(vec2 p){ float v = 0.; for (int i = 0; i < 3; i++) { vec2 q = mod(floor(p / exp2(float(i))), 2.); v = v * 1. + (q.x == q.y ? (q.x == 0. ? 0. : 1.) : (q.x == 1. ? 2. : 3.)) * exp2(float(4 - 2 * i)); } return (v + .5) / 64. - .5; }
+`;
+const COLOUR = `
+if (uWorn > 0.) { vec3 c = floor((vP - normalize(vO) * .04) * 4.2) + 7.; float a = (n3(c * .13 + 3.) - .5) * .9 + (h31(c) - .5) * .8 - (h31(c + 91.) > .985 ? .5 : 0.); diffuseColor.rgb *= max(0., 1. + a * uWorn * .75); }
+if (uGrain > 0.) { float g = n3(vP * 7.) * .6 + n3(vP * 14.) * .4 - .5; diffuseColor.rgb *= max(0., 1. + g * uGrain * .75); }
+`;
+const NORMAL = `
+if (uGrain > 0.) { vec3 q = vP * 6.; float a = n3(q); vec3 g = vec3(n3(q + vec3(.35,0,0)) - a, n3(q + vec3(0,.35,0)) - a, n3(q + vec3(0,0,.35)) - a); normal = normalize(normal - normalMatrix * g * uGrain * .9); }
+`;
+const LAST = `
+if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
+if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
+if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy), 3.)) - .5) * uGrain * .09;
+`;
+const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', frame: 'cFrame', keys: 'cKeys', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+// how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
+const METAL = { case: 1, sides: 1, lidBack: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
+const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
+const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth'.split(' ');
+const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink accentKeys facets clay'.split(' ');
+const LETTERS = KEYS.concat('letters letterSize letterSpace letterWeight'.split(' '));
+const LID = 'width lidHeight lidThick corner edge steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth'.split(' ');
+
+export function lightDir(S) { const a = rad(S.lightTurn), e = rad(S.lightUp); return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]; }
+export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new THREE.Color(S.warmth > 0 ? '#ffb26b' : '#7fa8ff'); return c.lerp(t, Math.abs(S.warmth)); }
+
+export class Laptop {
+  static today = .59962; // the zoom at which today's laptop is as wide on the card as it is on the site (setToday works it out)
+  constructor(data, picture) {
+    renderer(); this.data = data; this.scene = new THREE.Scene(); this.scene.environment = env;
+    this.camera = new THREE.PerspectiveCamera(CAMERA.fov, 1, 5, 600); const e = rad(CAMERA.up); this.camera.position.set(0, Math.sin(e) * CAMERA.dist, Math.cos(e) * CAMERA.dist); this.camera.lookAt(0, 0, 0);
+    this.sun = new THREE.DirectionalLight(0xffffff, 1); this.sun.shadow.mapSize.set(2048, 2048); Object.assign(this.sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 260 }); this.sun.shadow.bias = -.0006; this.sun.shadow.normalBias = .06; this.sun.shadow.radius = 5; this.scene.add(this.sun);
+    this.rim = new THREE.DirectionalLight(0xffffff, 0); this.rim.position.set(60, 13, -34); this.scene.add(this.rim);
+    this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.root = new THREE.Group(); this.root.rotation.x = -Math.PI / 2; this.root.position.set(0, -CAMERA.mid[2], CAMERA.mid[1]); this.pivot.add(this.root);
+    this.lidGroup = new THREE.Group(); this.root.add(this.lidGroup); this.groups = { base: new THREE.Group(), keys: new THREE.Group(), letters: new THREE.Group(), lid: new THREE.Group() };
+    this.root.add(this.groups.base, this.groups.keys, this.groups.letters); this.lidGroup.add(this.groups.lid);
+    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() } };
+    this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.onBeforeCompile = (s) => this.inject(s); }
+    const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
+    this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
+    this.sheet = document.createElement('canvas'); this.sheetTex = new THREE.CanvasTexture(this.sheet); this.sheetTex.colorSpace = THREE.SRGBColorSpace; this.sheetTex.anisotropy = tex.anisotropy;
+    this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters';
+    this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0 })); this.floor.position.z = -.02; this.floor.receiveShadow = true; this.root.add(this.floor);
+    this.memo = {}; this.pts = {};
+  }
+  inject(s) {
+    Object.assign(s.uniforms, this.u);
+    s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP; varying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position; vO = normal;');
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', '#include <color_fragment>' + COLOUR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + NORMAL).replace('#include <dithering_fragment>', '#include <dithering_fragment>' + LAST);
+  }
+  fill(name, parts) {
+    const g = this.groups[name]; for (const o of g.children) o.geometry.dispose(); g.clear(); const pts = [];
+    for (const m of parts) {
+      const geo = new THREE.BufferGeometry(), N = m.p.length, p = new Float32Array(N * 3), n = new Float32Array(N * 3);
+      for (let i = 0; i < N; i++) { const a = m.p[i], b = m.n[i], j = i * 3; p[j] = a[0]; p[j + 1] = a[1]; p[j + 2] = a[2]; n[j] = b[0]; n[j + 1] = b[1]; n[j + 2] = b[2]; }
+      geo.setAttribute('position', new THREE.BufferAttribute(p, 3)); geo.setAttribute('normal', new THREE.BufferAttribute(n, 3)); if (m.uv) geo.setAttribute('uv', new THREE.BufferAttribute(new Float32Array(m.uv.flat()), 2));
+      const o = new THREE.Mesh(geo, this.mats[m.mat]); o.name = m.name; o.castShadow = true; o.receiveShadow = m.mat !== 'screen'; g.add(o);
+      if (name !== 'keys') { const st = Math.max(1, Math.floor(N / 900)); for (let i = 0; i < N; i += st) pts.push(m.p[i]); }
+    }
+    this.pts[name] = pts;
+  }
+  once(name, ks, S, f) { const k = fast(pick(S, ks)); if (this.memo[name] === k) return false; this.memo[name] = k; f(); return true; }
+  update(S) {
+    this.S = S; let moved = this.once('base', BASE, S, () => this.fill('base', base(S)));
+    this.once('keys', KEYS, S, () => { const k = keys(S, this.data); this.tops = k.tops; this.fill('keys', k.parts); });
+    this.once('letters', LETTERS, S, () => this.letter(S));
+    moved = this.once('lid', LID, S, () => this.fill('lid', lid(S))) || moved;
+    const d = sizes(S); moved = this.once('hinge', ['lidAngle', 'baseThick', 'depth'], S, () => { this.lidGroup.position.set(0, d.hingeY, d.hingeZ); this.lidGroup.rotation.x = rad(180 - S.lidAngle); this.groups.lid.position.z = d.lift; }) || moved;
+    if (moved) this.measure();
+    for (const k in PARTS) { const m = this.mats[k]; m.color.set(S[PARTS[k]]); m.metalness = S.metal * (METAL[k] || DARK[k] || .2); m.roughness = METAL[k] ? 1 - S.shine * .95 : 1 - S.shine * .8; }
+    this.mats.letters.color.set(S.cLetters); this.groups.letters.visible = S.letters;
+    const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); this.sun.intensity = S.light; this.scene.environmentIntensity = S.fill;
+    this.sun.castShadow = S.shadow > 0; this.sun.shadow.intensity = Math.min(1, S.shadow * 1.4); this.floor.material.opacity = S.shadow * .55; this.floor.visible = S.shadow > 0;
+    this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
+    this.u.uGrain.value = S.grain; this.u.uWorn.value = S.worn; this.u.uDots.value = S.dots;
+  }
+  letter(S) { // the letters are one see-through sheet laid over the key tops
+    const g = this.groups.letters; for (const o of g.children) o.geometry.dispose(); g.clear(); if (!S.letters) return;
+    const d = sizes(S), W = d.kw + 1, H = d.kh + 1, X = d.kx - W / 2, Y = d.ky - H / 2, k = Math.min(110, 4096 / W, 4096 / H), c = this.sheet, cw = Math.round(W * k), ch = Math.round(H * k);
+    if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; this.sheetTex.dispose(); }
+    const q = c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.fillStyle = 'rgba(255,255,255,.004)'; q.clearRect(0, 0, cw, ch); q.fillRect(0, 0, cw, ch); q.fillStyle = '#fff'; const t = (S.letterWeight - 100) / 800, L = letters(S, this.data, this.tops);
+    const put = (o) => { const a = Math.cos(o.a), b = Math.sin(o.a); q.setTransform(k * a, -k * b, -k * b, -k * a, (o.ox - X) * k, ch - (o.oy - Y) * k); };
+    for (const l of L.glyphs) { put(l); const A = this.data.thin[l.c][1], B = this.data.heavy[l.c][1]; q.beginPath(); A.forEach((s, i) => { s.forEach((p, j) => { const x = l.x + (p[0] + (B[i][j][0] - p[0]) * t) * l.size, y = l.y + (p[1] + (B[i][j][1] - p[1]) * t) * l.size; j ? q.lineTo(x, y) : q.moveTo(x, y); }); q.closePath(); }); q.fill(); }
+    for (const l of L.tris) { put(l); q.beginPath(); l.pts.forEach((p, j) => (j ? q.lineTo(...p) : q.moveTo(...p))); q.closePath(); q.fill(); }
+    const p = [], uv = [], n = [];
+    for (const o of this.tops) { const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [o.x + i * o.tw / 2 * a - j * o.th / 2 * b, o.y + i * o.tw / 2 * b + j * o.th / 2 * a, o.z + .004]); for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); n.push(0, 0, 1); uv.push((v[i][0] - X) / W, (v[i][1] - Y) / H); } }
+    const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+    this.sheetTex.needsUpdate = true; const m = new THREE.Mesh(geo, this.mats.letters); m.name = 'letters'; m.receiveShadow = false; g.add(m);
+  }
+  measure() {
+    const out = [], v = new THREE.Vector3(), q = this.pivot.quaternion.clone(), s = this.pivot.scale.x; this.pivot.quaternion.identity(); this.pivot.scale.setScalar(1); this.pivot.updateMatrixWorld(true);
+    for (const k of ['base', 'lid']) for (const p of this.pts[k]) { v.set(...p).applyMatrix4(this.groups[k].matrixWorld); out.push(v.x, v.y, v.z); }
+    this.cloud = new Float32Array(out); this.pivot.quaternion.copy(q); this.pivot.scale.setScalar(s);
+  }
+  pose(S, hover = 0, look = null) {
+    const q = new THREE.Quaternion().setFromAxisAngle(AY, rad(S.turn)), a = new THREE.Quaternion(); q.premultiply(a.setFromAxisAngle(AX, rad(S.tip))); q.premultiply(a.setFromAxisAngle(AZ, rad(S.lean))); q.premultiply(a.setFromAxisAngle(AY, rad(S.hoverTurn * hover)));
+    if (look) { q.multiply(a.setFromAxisAngle(AY, rad(look.turn))); q.premultiply(a.setFromAxisAngle(AX, rad(look.tip))); } return q;
+  }
+  extents(q, sc) {
+    const cam = this.camera, m = new THREE.Matrix4(), P = this.cloud, v = new THREE.Vector3(); cam.zoom = 1; cam.updateProjectionMatrix(); cam.updateMatrixWorld(); m.multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); let x0 = 9, x1 = -9, y0 = 9, y1 = -9;
+    for (let i = 0; i < P.length; i += 3) { v.set(P[i], P[i + 1], P[i + 2]).applyQuaternion(q).multiplyScalar(sc).applyMatrix4(m); if (v.x < x0) x0 = v.x; if (v.x > x1) x1 = v.x; if (v.y < y0) y0 = v.y; if (v.y > y1) y1 = v.y; } return { x0, x1, y0, y1 };
+  }
+  // where the laptop lands on a card CARD.w by CARD.h: { zoom, x, y } for the camera, the same sums the site does
+  frame(S, hover = 0, look = null, close = 1) {
+    this.camera.aspect = CARD.w / CARD.h; const rest = this.pose(S), q = this.pose(S, hover, look), sc = 1 + (S.hoverSize / 100 - 1) * hover;
+    const w = Laptop.today * S.size / 100, r = this.extents(rest, 1), room = Math.min(CARD.w * .97 / (w * (r.x1 - r.x0) / 2 * CARD.w), (CARD.foot - 8) / (w * (r.y1 - r.y0) / 2 * CARD.h), 1), zoom = w * room;
+    const e = this.extents(q, sc), flat = this.extents(q, 1), grow = ((e.y1 - e.y0) - (flat.y1 - flat.y0)) * .14, foot = 1 - 2 * (CARD.foot - S.height) / CARD.h; let x = -zoom * (r.x0 + r.x1) / 2, y = foot - zoom * e.y0 - zoom * grow;
+    if (look) { x = -zoom * (e.x0 + e.x1) / 2; const mid = foot + zoom * (r.y1 - r.y0) / 2; y = mid - zoom * (e.y0 + e.y1) / 2; }
+    if (close !== 1) { const cy = foot + zoom * (r.y1 - r.y0) / 2; x *= close; y = (y - cy) * close + cy; }
+    return { q, sc, zoom: zoom * close, x, y };
+  }
+  render(S, W, H, o = {}) {
+    if (gl.domElement.width !== W || gl.domElement.height !== H) gl.setSize(W, H, false);
+    const f = this.frame(S, o.hover || 0, o.look, o.close || 1), cam = this.camera; this.pivot.quaternion.copy(f.q); this.pivot.scale.setScalar(f.sc);
+    cam.zoom = f.zoom; cam.updateProjectionMatrix(); const m = cam.projectionMatrix.elements; m[8] -= f.x + (o.panX || 0); m[9] -= f.y + (o.panY || 0); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+    this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / CARD.w)); gl.render(this.scene, cam); return gl.domElement;
+  }
+  // the zoom at which today's laptop is as wide on the card as it is on the site
+  static setToday(l, S) { l.camera.aspect = CARD.w / CARD.h; const e = l.extents(l.pose(S), 1); Laptop.today = CARD.laptop / ((e.x1 - e.x0) / 2 * CARD.w); }
+}

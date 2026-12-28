@@ -1,0 +1,194 @@
+// The page: controls, undo, versions, comparing, saving and handing back. The laptop itself is laptop3d.js.
+import * as THREE from 'three';
+import { GLTFExporter } from '../vendor/GLTFExporter.js';
+import { Laptop, CARD } from './laptop3d.js';
+import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, clean } from './settings.js';
+import data from './data.json';
+import picture from '../../../site/assets/work/laptop-screen.webp';
+import siteRest from './img/site-rest.webp';
+import siteHover from './img/site-hover.webp';
+const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
+const st = window.Tool.store('laptop-designer-v1', { s: TODAY, from: 'today', at: 0, versions: [], gone: [], compare: '', open: {} });
+const g = () => st.get(), presetOf = (id) => PRESETS.find((p) => p.id === id), sameLook = (a, b) => Object.keys(TODAY).every((k) => a[k] === b[k]);
+let S = clean(g().s), hover = 0, hoverTo = 0, look = null, close = 1, pan = [0, 0], A, B, T;
+
+// ---- what "reset" goes back to: the look or version he started from
+const start = () => { const p = presetOf(g().from); if (p) return clean({ ...p.s }); const v = g().versions.find((q) => q.id === g().from); return v ? clean(v.s) : TODAY; };
+const rootOf = (id) => presetOf(id)?.id || g().versions.find((v) => v.id === id)?.root || 'today';
+const nameOf = (id) => presetOf(id)?.name || g().versions.find((v) => v.id === id)?.name || 'Today’s laptop';
+
+// ---- undo: one step per move of a slider
+const past = [], future = []; let lastKey = '', lastAt = 0;
+function change(patch, key) {
+  const t = Date.now(); if (key !== lastKey || t - lastAt > 700) { past.push({ s: S, from: g().from }); if (past.length > 200) past.shift(); } lastKey = key; lastAt = t; future.length = 0;
+  S = clean({ ...S, ...patch }); keepIt(); paintAll();
+}
+function step(from, to) { const p = from.pop(); if (!p) return; to.push({ s: S, from: g().from }); S = p.s; lastKey = ''; keepIt({ from: p.from }); paintAll(); lists(); }
+function begin(s, from) { change(s, 'begin' + from + Date.now()); st.set({ from }); keepIt(); paintAll(); lists(); }
+
+// ---- saving: this browser at once, and the page's own store so it is there on another computer
+let db = null, later, dirty = false;
+function keepIt(more = {}) { st.set({ ...more, s: S, at: Date.now() }); dirty = true; clearTimeout(later); later = setTimeout(push, 700); }
+let pushing = false;
+async function push() { if (!db || pushing || !dirty) return; pushing = true; dirty = false; try { await db.doc('designer/state').set({ s: S, from: g().from, at: g().at }); } catch { } pushing = false; if (dirty) later = setTimeout(push, 700); }
+async function saveVersion(v) { if (db) try { await db.doc('versions/' + v.id).set({ name: v.name, s: v.s, root: v.root || 'today', at: v.at }); } catch { } }
+async function connect() {
+  if (!window.claude?.use) return; let d; try { d = await window.claude.use('db'); } catch { return; } if (!d) return;
+  try {
+    const [now, vs] = await Promise.all([d.doc('designer/state').get(), d.collection('versions').get()]); db = d;
+    if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); st.set({ s: S, from: now.data().from || 'today', at: now.data().at }); }
+    const all = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const id of g().gone) if (all.delete(id)) d.doc('versions/' + id).delete().catch(() => {});
+    for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) { all.set(v.id, v); saveVersion(v); }
+    st.set({ versions: [...all.values()].map((v) => ({ id: v.id, name: String(v.name || 'Version'), s: clean(v.s), root: presetOf(v.root) ? v.root : 'today', at: v.at || 0 })).sort((a, b) => a.at - b.at) }); paintAll(); lists();
+  } catch { db = d; }
+}
+
+// ---- controls
+const rows = [], RESET = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/></svg>';
+// the case colour takes its edges and the lid's back with it, until he gives those their own colour
+const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides === TODAY.cSides ? { cSides: q.cSides || c } : {}), ...(S.cBack === S.cCase ? { cBack: q.cBack || c } : {}) });
+const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
+function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
+function control(i, group) {
+  const row = el('div', 'ctl'), id = group + '-' + i.k, full = i.label, r = { i, row, rs: null }; row.dataset.k = i.k;
+  if (i.type === 'colour') {
+    row.classList.add('wide1'); const c = el('label', 'cf'), n = el('span', 'nl', full), hex = el('input'), sw = el('input'); hex.type = 'text'; hex.maxLength = 7; hex.id = id + '-hex'; hex.setAttribute('aria-label', full + ' as a hex code'); hex.spellcheck = false; sw.type = 'color'; sw.id = id; sw.setAttribute('aria-label', full);
+    c.append(n, hex, sw); row.append(c); sw.oninput = () => put(i, sw.value); const take = () => { let v = hex.value.trim(); if (v[0] !== '#') v = '#' + v; if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((q) => q + q).join(''); if (/^#[0-9a-f]{6}$/i.test(v)) put(i, v); else hex.value = S[i.k]; };
+    hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; };
+  } else if (i.type === 'switch') {
+    row.classList.add('wide1'); const c = el('label', 'sw', full), b = el('input'); b.type = 'checkbox'; b.id = id; c.append(b); row.append(c); b.oninput = () => put(i, b.checked); r.sync = (v) => { b.checked = v; };
+  } else if (i.type === 'select') {
+    row.classList.add('wide1'); const c = el('label', 'pick'), s = el('select'); c.append(el('span', '', full), s); s.id = id; for (const [v, t] of i.options) { const o = el('option', '', t); o.value = v; s.append(o); } row.append(c); s.oninput = () => put(i, s.value); r.sync = (v) => { s.value = v; };
+  } else {
+    const k = i.x || 1, n = el('label', 'nm', full), box = el('div', 'num'), num = el('input'), sl = el('input'); n.htmlFor = id + '-n'; if (i.hint) n.append(el('small', '', i.hint)); num.type = 'number'; num.id = id + '-n'; num.min = +(i.min * k).toFixed(3); num.max = +(i.max * k).toFixed(3); num.step = 'any'; num.inputMode = 'decimal';
+    sl.type = 'range'; sl.id = id; sl.min = i.min; sl.max = i.max; sl.step = i.step; sl.setAttribute('aria-label', full); box.append(num, el('span', '', i.unit || '')); row.append(n);
+    sl.oninput = () => put(i, +sl.value); num.oninput = () => { if (num.value !== '' && Number.isFinite(+num.value) && +num.value >= +num.min && +num.value <= +num.max) put(i, +num.value / k); }; num.onchange = () => { if (num.value !== '') put(i, Math.max(i.min, Math.min(i.max, +num.value / k))); num.value = shown(i, val(i)); }; num.onblur = () => { num.value = shown(i, val(i)); };
+    num.onkeydown = (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); put(i, Math.max(i.min, Math.min(i.max, val(i) + (e.key === 'ArrowUp' ? 1 : -1) * i.step * (e.shiftKey ? 10 : 1)))); num.value = shown(i, val(i)); };
+    n.onpointerdown = (e) => { if (e.pointerType === 'touch') return; e.preventDefault(); n.setPointerCapture(e.pointerId); const x = e.clientX, v0 = val(i); let moved = false; n.onpointermove = (m) => { moved = true; put(i, Math.max(i.min, Math.min(i.max, v0 + Math.round((m.clientX - x) / 2) * i.step * (m.shiftKey ? 10 : 1)))); }; n.onpointerup = () => { n.onpointermove = n.onpointerup = null; if (!moved) num.select(); }; };
+    r.sync = (v) => { sl.value = v; sl.style.setProperty('--p', ((v - i.min) / (i.max - i.min) * 100).toFixed(1) + '%'); if (document.activeElement !== num) num.value = shown(i, v); sl.setAttribute('aria-valuetext', shown(i, v) + ' ' + (i.unit || '')); }; r.sl = sl; r.box = box;
+  }
+  r.rs = resetButton(i, null, full); row.append(r.rs); if (r.sl) row.append(r.box, r.sl); rows.push(r); return row;
+}
+function buildPanel() {
+  for (const gr of GROUPS) {
+    const d = el('details', 'group'), s = el('summary'), b = el('button', 'gr', 'Reset'); d.open = g().open[gr.id] ?? !!gr.open; b.type = 'button'; b.setAttribute('aria-label', 'Reset ' + gr.label.toLowerCase());
+    s.append(el('span', '', gr.label), b); s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg>');
+    b.onclick = (e) => { e.preventDefault(); const q = start(), p = {}; for (const i of gr.items) if (!i.made) p[i.k] = q[i.k]; if (gr.id === 'screen') Object.assign(p, { width: S.width, lidHeight: S.lidHeight }); change(p, 'g' + gr.id); };
+    d.append(s); if (gr.note) d.append(el('p', 'hint', gr.note)); for (const i of gr.items) d.append(control(i, gr.id)); d.ontoggle = () => st.set({ open: { ...g().open, [gr.id]: d.open } }); d.dataset.g = gr.id; $('paneDesign').append(d); gr.b = b;
+  }
+}
+function syncPanel() {
+  const q = start();
+  for (const r of rows) { const { i } = r, v = val(i); r.sync(v); const was = i.made ? MADE[i.k].get(q) : q[i.k]; r.rs.disabled = typeof v === 'number' ? Math.abs(v - was) < 1e-6 : v === was; r.row.hidden = i.when ? !S[i.when] || S[i.when] === 'none' || (i.only && !i.only.includes(S[i.when])) : false; }
+  for (const gr of GROUPS) gr.b.hidden = gr.items.every((i) => { const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; return typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w; });
+  $('undo').disabled = !past.length; $('redo').disabled = !future.length; $('undo').style.opacity = past.length ? 1 : .35; $('redo').style.opacity = future.length ? 1 : .35;
+}
+
+// ---- drawing
+let due = 0, panelDue = false;
+const paintAll = () => { panelDue = true; paint(); }, paint = () => { if (!due) due = requestAnimationFrame(frame); };
+const EASE = (x) => { const f = (a, b, t) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t; let lo = 0, hi = 1, t = x; for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (f(.25, .5, t) < x) lo = t; else hi = t; } return x <= 0 ? 0 : x >= 1 ? 1 : f(1, 1, t); };
+let move = null;
+function setHover(h) { if (hoverTo === h) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches; hoverTo = h; for (const c of ['cardA', 'cardB']) $(c).classList.toggle('fade', !still); move = still ? null : { t: performance.now(), a: hover }; if (still) hover = h; document.querySelectorAll('[data-h]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.h === h))); paint(); }
+const lum = (h) => { const [r, q, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); return .299 * r + .587 * q + .114 * b; };
+function dress(card, s) { const light = (s.card === 'light') !== (hoverTo === 1 && s.hoverLight), c = light ? s.cLight : s.cDark; card.style.backgroundColor = c; card.style.color = lum(c) > .55 ? '#040405' : '#fff'; }
+function drawTo(cv, lap, s) {
+  const w = cv.clientWidth; if (!w) return; const k = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * k), H = Math.round(W * CARD.h / CARD.w); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+  lap.update(s); const c = lap.render(s, W, H, { hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0);
+}
+const other = () => { const c = g().compare; if (!c) return null; if (c === 'site') return 'site'; const p = presetOf(c); if (p) return { ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }; const v = g().versions.find((q) => q.id === c); return v ? clean(v.s) : null; };
+function frame(now) {
+  due = 0; if (!A) return;
+  if (move) { const e = (now - move.t) / 668; hover = move.a + (hoverTo - move.a) * EASE(Math.max(0, e)); if (e >= 1) { hover = hoverTo; move = null; for (const c of ['cardA', 'cardB']) $(c).classList.remove('fade'); } else due = requestAnimationFrame(frame); }
+  if (panelDue) { syncPanel(); panelDue = false; }
+  dress($('cardA'), S); drawTo($('viewA'), A, S); const o = other();
+  if (o === 'site') { $('siteB').src = hoverTo ? siteHover : siteRest; dress($('cardB'), TODAY); } else if (o) { B ??= new Laptop(data, pic); dress($('cardB'), o); drawTo($('viewB'), B, o); }
+  for (const c of ['cardA', 'cardB']) $(c).classList.toggle('near', close > 1 || !!look); $('looks').hidden = !look && close === 1; $('keep').hidden = !look;
+}
+function fit() {
+  const o = other(), two = !!o, s = $('stage'), c = getComputedStyle(s), w = s.clientWidth - parseFloat(c.paddingLeft) * 2, h = s.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - (two ? 30 : 0);
+  $('cards').classList.toggle('two', two); $('slotB').hidden = !two; $('viewB').hidden = o === 'site'; $('siteB').hidden = o !== 'site'; $('capB').textContent = o === 'site' ? 'On your site today' : two ? nameOf(g().compare) : '';
+  $('cards').style.setProperty('--cw', Math.max(120, Math.floor(Math.min(two ? (w - 20) / 2 : w, h * CARD.w / CARD.h, 760))) + 'px'); paint();
+}
+
+// ---- lists of looks and versions, each with a small picture
+const thumbs = new Map(); let queue = [];
+function thumb(id, s) { const cv = el('canvas'), key = JSON.stringify(s), had = thumbs.get(id); cv.width = 156; cv.height = 132; if (had?.key === key) cv.getContext('2d').drawImage(had.cv, 0, 0); else { queue = queue.filter((q) => q.id !== id); queue.push({ id, key, s, cv }); soon(); } return cv; }
+let busy = false; const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60)); function soon() { if (!busy && queue.length) { busy = true; idle(work, { timeout: 1500 }); } }
+function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) queue.unshift(q); return; } T ??= new Laptop(data, pic); const s = { ...q.s, ...Object.fromEntries(['turn', 'tip', 'lean', 'size', 'height'].map((k) => [k, TODAY[k]])) }; T.update(s); const c = T.render(s, 240, 254), x = q.cv.getContext('2d'); x.clearRect(0, 0, 156, 132); x.drawImage(c, 36, 66, 170, 144, 0, 0, 156, 132); const keep = el('canvas'); keep.width = 156; keep.height = 132; keep.getContext('2d').drawImage(q.cv, 0, 0); thumbs.set(q.id, { key: q.key, cv: keep }); soon(); }
+let renaming = '';
+function lists() {
+  const at = g().from, box = $('starts'); box.textContent = '';
+  for (const p of PRESETS) { const b = el('button', 'look'); b.type = 'button'; b.setAttribute('aria-current', String(at === p.id)); b.append(thumb(p.id, clean(p.s)), el('span', '', p.name)); b.onclick = () => begin({ ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }, p.id); box.append(b); }
+  const vs = $('versions'); vs.textContent = ''; if (!g().versions.length) vs.append(Object.assign(el('p', 'hint', 'Save a version to keep it here and compare it with others.'), { style: 'padding:0 8px' }));
+  for (const v of g().versions) {
+    const on = at === v.id;
+    if (renaming === v.id) { const i = el('input', 'rename'); i.value = v.name; i.maxLength = 60; i.setAttribute('aria-label', 'New name'); const done = (ok) => { if (renaming !== v.id) return; renaming = ''; const n = i.value.trim(); if (ok && n) editVersion(v.id, { name: n }); lists(); fit(); }; i.onkeydown = (e) => { if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); }; i.onblur = () => done(true); vs.append(i); setTimeout(() => i.select()); continue; }
+    const b = el('button', 'look'); b.type = 'button'; b.setAttribute('aria-current', String(on)); b.append(thumb(v.id, v.s), el('span', '', v.name)); b.onclick = () => begin(v.s, v.id);
+    const a = el('div', 'acts2'), act = (t, f) => { const q = el('button', '', t); q.type = 'button'; q.setAttribute('aria-label', t + ' ' + v.name); q.onclick = f; a.append(q); };
+    act('Compare', () => { compareWith(v.id); }); if (on) act('Update', () => { editVersion(v.id, { s: S }); lists(); paintAll(); say('Updated ' + v.name); }); act('Rename', () => { renaming = v.id; lists(); }); act('Delete', () => remove(v)); vs.append(b, a);
+  }
+  const c = $('compare'); c.textContent = ''; const add = (p, v, t) => { const o = el('option', '', t); o.value = v; p.append(o); }; add(c, '', 'Off'); add(c, 'site', 'Your site today'); if (g().versions.length) { const q = el('optgroup'); q.label = 'Your versions'; for (const v of g().versions) add(q, v.id, v.name); c.append(q); } const q = el('optgroup'); q.label = 'Starting looks'; for (const p of PRESETS) add(q, p.id, p.name); c.append(q); c.value = g().compare; if (c.selectedIndex < 0) c.value = '';
+}
+function editVersion(id, patch) { const vs = g().versions.map((v) => (v.id === id ? { ...v, ...patch, at: Date.now() } : v)); st.set({ versions: vs }); saveVersion(vs.find((v) => v.id === id)); }
+function remove(v) { const was = g(); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? 'today' : was.from, compare: was.compare === v.id ? '' : was.compare }); if (db) db.doc('versions/' + v.id).delete().catch(() => {}); lists(); fit(); paintAll();
+  say('Deleted ' + v.name, 'Undo', () => { st.set({ versions: [...g().versions, v].sort((a, b) => a.at - b.at), gone: g().gone.filter((q) => q !== v.id) }); saveVersion(v); lists(); }); }
+function compareWith(id) { st.set({ compare: id }); $('compare').value = id; fit(); }
+let msgT; function say(t, act, f) { const m = $('msg'); m.textContent = t; if (act) { const b = el('button', 'tb', act); b.type = 'button'; b.style.cssText = 'height:26px;margin-left:8px;color:var(--text)'; b.onclick = () => { m.hidden = true; f(); }; m.append(b); } m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, act ? 8000 : 3500); }
+
+// ---- files and handing back
+const file = () => ({ laptopDesigner: 1, name: nameOf(g().from), settings: S });
+const slug = () => 'laptop-' + (nameOf(g().from).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'design');
+async function give(filename, body) {
+  if (window.claude?.use) { const d = await window.claude.use('downloads').catch(() => null); if (!d) return say('This view cannot save files. Send back gives you the settings as text.'); try { await d.save({ filename, data: body }); say('Saved ' + filename); } catch (e) { if (e?.code !== 'declined') say('The file could not be saved here. Try again from a computer.'); } return; }
+  const a = el('a'); a.href = URL.createObjectURL(body instanceof Blob ? body : new Blob([body])); a.download = filename; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+}
+function zip(name, bytes) { // one file, stored as it is: the page may hand over a zip but not a bare 3D file
+  let c = -1; for (let i = 0; i < bytes.length; i++) { c ^= bytes[i]; for (let k = 0; k < 8; k++) c = c >>> 1 ^ (c & 1 ? 0xEDB88320 : 0); } c = (c ^ -1) >>> 0; const n = new TextEncoder().encode(name), L = bytes.length;
+  const head = (sig, more) => { const v = new DataView(new ArrayBuffer(more ? 46 : 30)); let o = 0; const w = (x) => { v.setUint16(o, x, true); o += 2; }, d = (x) => { v.setUint32(o, x, true); o += 4; }; d(sig); if (more) w(20); w(20); w(0); w(0); w(0); w(33); d(c); d(L); d(L); w(n.length); w(0); if (more) { w(0); w(0); w(0); d(0); d(0); } return new Uint8Array(v.buffer); };
+  const a = head(0x04034b50), b = head(0x02014b50, true), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, 1, true); e.setUint16(10, 1, true); e.setUint32(12, 46 + n.length, true); e.setUint32(16, 30 + n.length + L, true); return new Blob([a, n, bytes, b, n, e.buffer]);
+}
+async function glb() {
+  const L = new Laptop(data, pic); L.update(S); L.root.remove(L.floor); const wrap = new THREE.Group(); wrap.name = 'laptop'; L.root.position.set(0, 0, 0); wrap.add(L.root); wrap.scale.setScalar(.01); for (const m of L.groups.letters.children) m.position.z = .01; wrap.updateMatrixWorld(true);
+  return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
+}
+function words() {
+  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && i.k === 'cLetters') continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
+  return out;
+}
+function sendBack() {
+  const w = words(), text = ['Laptop designer, my pick', ...(presetOf(g().from) ? [] : ['Version: ' + nameOf(g().from)]), 'Started from: ' + presetOf(rootOf(g().from)).name, ...(w.length ? ['Changed:', ...w] : ['No changes to it.']), '', 'Settings file:', JSON.stringify(file())].join('\n');
+  window.Tool.send('Send back to the chat', text); if (db) db.doc('designer/sent').set({ text, s: S, at: Date.now() }).catch(() => {});
+}
+
+// ---- hands on the laptop: drag to turn, wheel or the buttons to look closer
+function zoomTo(z, at) { z = Math.max(1, Math.min(6, z)); const r = z / close, c = at || [0, 0]; pan = z === 1 ? [0, 0] : [c[0] - (c[0] - pan[0]) * r, c[1] - (c[1] - pan[1]) * r]; close = z; paint(); }
+function hands(cv) {
+  cv.addEventListener('pointerdown', (e) => { if (e.button) return; cv.setPointerCapture(e.pointerId); const x = e.clientX, y = e.clientY, from = look || { turn: 0, tip: 0 }, slide = e.shiftKey, p0 = pan;
+    const go = (m) => { const dx = m.clientX - x, dy = m.clientY - y; if (Math.abs(dx) + Math.abs(dy) < 3) return; if (slide) pan = [p0[0] + dx / cv.clientWidth * 2, p0[1] - dy / cv.clientHeight * 2]; else look = { turn: from.turn + dx * .45, tip: Math.max(-100, Math.min(100, from.tip + dy * .35)) }; paint(); }, up = () => { cv.removeEventListener('pointermove', go); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); };
+    cv.addEventListener('pointermove', go); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); });
+  cv.addEventListener('wheel', (e) => { if (innerWidth <= 900) return; e.preventDefault(); const b = cv.getBoundingClientRect(); zoomTo(close * Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0015)), [(e.clientX - b.left) / b.width * 2 - 1, 1 - (e.clientY - b.top) / b.height * 2]); }, { passive: false });
+}
+function keepAngle() { // the angle on screen, written back as turn, tip and lean
+  const e = new THREE.Euler().setFromQuaternion(A.pose(S, 0, look), 'ZXY'), d = THREE.MathUtils.radToDeg; look = null; const r = (v) => Math.round(v * 10) / 10; change({ turn: r(d(e.y)), tip: r(d(e.x)), lean: r(d(e.z)) }, 'keep' + Date.now());
+}
+
+let pic;
+async function go() {
+  buildPanel(); lists(); window.Tool.shell(st); fit(); syncPanel();
+  document.querySelectorAll('[data-h]').forEach((b) => { b.onclick = () => setHover(+b.dataset.h); }); $('undo').onclick = () => step(past, future); $('redo').onclick = () => step(future, past);
+  $('in').onclick = () => zoomTo(close * 1.4); $('out').onclick = () => zoomTo(close / 1.4); $('back').onclick = () => { look = null; close = 1; pan = [0, 0]; paint(); }; $('keep').onclick = keepAngle; $('compare').oninput = (e) => compareWith(e.target.value);
+  $('saveForm').onsubmit = (e) => { e.preventDefault(); const n = $('verName').value.trim() || 'Version ' + (g().versions.length + 1), v = { id: 'v' + Date.now().toString(36), name: n, s: S, root: rootOf(g().from), at: Date.now() }; st.set({ versions: [...g().versions, v], from: v.id }); $('verName').value = ''; saveVersion(v); keepIt(); lists(); paintAll(); say('Saved ' + n); };
+  const menu = (o) => { $('fileMenu').hidden = !o; $('files').setAttribute('aria-expanded', String(o)); }; $('files').onclick = (e) => { e.stopPropagation(); menu($('fileMenu').hidden); }; document.addEventListener('click', () => menu(false));
+  $('dlSet').onclick = () => give(slug() + '.json', JSON.stringify(file(), null, 1)); $('opSet').onclick = () => $('file').click(); $('dlGlb').onclick = async () => { say('Making the 3D file'); const b = await glb(); if (window.claude?.use) give(slug() + '.zip', zip(slug() + '.glb', b)); else give(slug() + '.glb', new Blob([b])); };
+  $('file').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const j = JSON.parse(await f.text()), s = j.settings || j; if (!Object.keys(TODAY).some((k) => Object.hasOwn(s, k))) throw 0; change(clean(s), 'file' + Date.now()); say('Opened ' + f.name); } catch { say('That file has no laptop settings in it. Pick one saved from this page.'); } };
+  $('send').onclick = sendBack;
+  document.addEventListener('keydown', (e) => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || (/^(text|number)$/.test(e.target.type) && !e.target.closest('.ctl'))) return; e.preventDefault(); if (e.target.blur && e.target !== document.body) e.target.blur(); e.shiftKey ? step(future, past) : step(past, future); });
+  new ResizeObserver(fit).observe($('stage')); hands($('viewA')); hands($('viewB'));
+  pic = new Image(); pic.src = picture; await pic.decode();
+  try { A = new Laptop(data, pic); } catch { say('This browser cannot draw in 3D, so the laptop cannot show here.'); return; }
+  paintAll(); soon(); connect();
+  window.__designer = { get S() { return S; }, set: (p) => change(p, 'test' + Math.random()), A, glb, file, words, settle: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) };
+}
+go();
