@@ -22,7 +22,7 @@ Standing from before: desktop first, his smooth scroll, the drawing moves only w
 - [ ] R5: filmed from a real wheel scroll, looked at, and a fresh reviewer finds no P0
   EVIDENCE: three rounds. The last found one P0, fixed after it and checked in stills by the lead, so no fresh reviewer has passed the final version
 - [ ] R6: he scrolled it, tuned it and said it feels right
-  EVIDENCE: pending
+  EVIDENCE: he scrolled it on 28 Dec and said "kind of": the whole board was missing from it. Answered by the three versions in `../board/`
 
 Page: https://claude.ai/artifact/DgkzcMoBvMGEL4veuQaF7P
 The drawing kit comes from the built harness page (https://claude.ai/artifact/QPKeds2rTjRV1TSYJs6r1Y): save its index.html and pass it to build.mjs.

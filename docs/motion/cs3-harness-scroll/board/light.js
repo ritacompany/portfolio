@@ -1,0 +1,7 @@
+// Moves the light on a flat picture. A badge touching a lit part stays lit with it, and a lit part gets the green edge. From ../room/stage.js
+const light = (() => {
+  const near = (a, b) => a.x < b.x + b.width + 2 && b.x < a.x + a.width + 2 && a.y < b.y + b.height + 2 && b.y < a.y + a.height + 2;
+  function light(svg, from, to, e, low) { const g = svg.querySelector("[data-pic] > g"); if (!g) return; const kids = [...g.children].map((el) => ({ el, box: el.getBBox(), says: [...el.querySelectorAll("text")].map((x) => x.textContent) })), pick = (keep) => { if (!keep) return null; const own = kids.filter((k) => k.says.some((t) => keep.includes(t))); return { own, all: new Set([...own, ...kids.filter((k) => !k.says.length && k.box.width < 40 && k.box.height < 40 && own.some((o) => near(k.box, o.box)))]) }; };
+    const A = pick(from), B = pick(to), q = sine(e); kids.forEach((k) => { k.el.style.opacity = mix(!A || A.all.has(k) ? 1 : low, !B || B.all.has(k) ? 1 : low, q); const p = mix(A && A.own.includes(k) ? 1 : 0, B && B.own.includes(k) ? 1 : 0, q); if (p > 0) { const edge = [...k.el.querySelectorAll("*")].filter((x) => x.getBBox && getComputedStyle(x).stroke !== "none" && x.tagName !== "text").sort((a, b) => b.getBBox().width - a.getBBox().width)[0]; if (edge) { edge.style.stroke = `color-mix(in srgb, #39f145 ${Math.round(p * 100)}%, ${getComputedStyle(edge).stroke})`; edge.style.strokeWidth = 1.2 + p; } } }); }
+  return light;
+})();
