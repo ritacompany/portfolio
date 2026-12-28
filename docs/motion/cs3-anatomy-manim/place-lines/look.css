@@ -1,0 +1,38 @@
+/* The line look. Shape comes from outlines, top edges and fine hatching. Solid green is kept for finished work. */
+body.lines .bar:not(.on){fill:#5c675d}
+body.lines .iso .iso-fill,body.lines .iso .iso-top{fill:#000}
+body.lines .iso .iso-shade{fill:#000!important}
+body.lines .iso .iso-shade[data-shade="0"],body.lines .iso .iso-shade[data-shade="1"]{fill:url(#hatch)!important}
+body.lines .iso .iso-edge{stroke:#c9cfc6;stroke-width:1.5px}
+body.lines .iso .iso-top{stroke:#c9cfc6;stroke-width:1px}
+body.lines .ground>.iso-solid>.iso-edge{stroke:#5c675d;stroke-width:1.2px}body.lines .ground>.iso-solid>.iso-top{stroke:#434942}
+body.lines .ground.bare .iso-edge,body.lines .ground.bare .iso-top{stroke:none}
+body.lines .obj .mine .iso-fill,body.lines .obj .mine .iso-top{fill:#000}
+body.lines .obj .mine .iso-shade{fill:#000!important}
+body.lines .obj .mine .iso-shade[data-shade="0"],body.lines .obj .mine .iso-shade[data-shade="1"]{fill:url(#hatchg)!important}
+body.lines .obj.rest .mine .iso-shade[data-shade="0"],body.lines .obj.rest .mine .iso-shade[data-shade="1"]{fill:url(#hatch)!important}
+body.lines .obj .mine .iso-edge{stroke:var(--e,#39f145);stroke-width:2.2px}body.lines .obj .mine .iso-top{stroke:var(--e,#39f145);stroke-width:1.4px}
+body.lines .obj .ic.dk *{stroke:var(--e,#39f145)}body.lines .obj .bar.on{fill:var(--g3,#099a15)}
+body.lines .obj .bar:not(.on){fill:#90968e}
+body.lines .lit .iso-edge,body.lines .lit .iso-top{stroke:#eefae8}
+body.lines .me .iso-edge,body.lines .me .iso-top{stroke:#d643fa;stroke-width:2px}
+body.lines .warn .iso-edge,body.lines .warn .iso-top{stroke:#e7480d}
+body.lines .road{fill:#000;stroke:#5c675d;stroke-width:1px}
+body.lines .leaf{fill:#000;stroke:#c9cfc6}
+body.lines .tyre,body.lines .dialface{fill:#000;stroke:#c9cfc6;stroke-width:1.2px}
+body.lines .hub{fill:#000;stroke:#c9cfc6;stroke-width:1px}
+body.lines .glass{fill:#000;stroke:var(--e,#39f145);stroke-width:1px}
+body.lines .flag{fill:#000;stroke:#e7480d;stroke-width:1.6px}
+body.lines .desk .mine .iso-fill,body.lines .desk .mine .iso-top,body.lines .fg .iso-fill,body.lines .fg .iso-top{fill:#39f145}
+body.lines .desk .mine .iso-shade{fill:#09c916!important}
+body.lines .desk .mine .iso-edge,body.lines .desk .mine .iso-top,body.lines .fg .iso-edge,body.lines .fg .iso-top{stroke:#39f145}
+body.lines .desk .bar:not(.on){fill:#90968e}body.lines .desk .bar.on{fill:none;stroke:#080908;stroke-width:1.5px}
+body.lines .fc .iso-edge{stroke:#90968e;stroke-width:1.2px}body.lines .fc .iso-top,body.lines .fi .iso-top,body.lines .fd .iso-top,body.lines .fs .iso-top,body.lines .fo .iso-top{stroke:none}
+body.lines .fi .iso-edge{stroke:#5c675d}
+body.lines .fd .iso-fill,body.lines .fd .iso-top{fill:none}body.lines .fd .iso-edge{stroke:#90968e;stroke-width:1.2px}
+body.lines .fo .iso-fill,body.lines .fo .iso-top{fill:#e7480d}body.lines .fo .iso-edge{stroke:none}
+body.lines .fs .iso-fill,body.lines .fs .iso-top{fill:#39f145}body.lines .fs .iso-edge{stroke:none}
+body.lines .fp{fill:#000}
+body.lines .panel{outline:1px solid #222321;outline-offset:-1px}
+.look{position:fixed;z-index:9;top:16px;left:16px;display:flex;gap:2px;padding:3px;border:1px solid rgba(255,255,255,.12);border-radius:10px;background:#1a1a1d}
+.look button{height:32px;padding:0 12px;border:0;border-radius:7px;background:none;color:#a0a0ac;font:500 14px/20px Satoshi,Arial,sans-serif;cursor:pointer}.look button:hover{color:#fff}.look button:active{background:#333337}.look button[aria-pressed="true"]{background:#33333a;color:#fff}
