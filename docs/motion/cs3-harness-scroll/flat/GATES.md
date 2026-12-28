@@ -31,6 +31,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR still   (needs the page from before this change saved as live.html in the build)
   EXPECT: STILL_OK
   EVIDENCE: 28 Dec, STILL_OK. Rebuilt from his numbers, not his own browser. His list is kept in his-edits.md
+- [x] F1h: his "I can't like set the margins at all ... from the left or the bottom": two settings for the names, from the left and from the bottom, exact, for all of them or only the ones selected; align keeps to them and the copy back states them
+  CHECK: node check.mjs BUILD_DIR margins
+  EXPECT: MARGINS_OK
+  EVIDENCE: 28 Dec, MARGINS_OK, and STILL_OK again for his layout
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
