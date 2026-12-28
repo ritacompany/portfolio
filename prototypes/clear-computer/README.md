@@ -1,6 +1,6 @@
 # The clear computer
 
-A 3D copy of the clear desktop computer in the photo Chadwick sent on 28 December, modelled in Blender. Two things differ from the photo on purpose: the screen is flat and modern in shape (the laptop's 1.52 to 1) and shows the card's own picture, and the brand name is left off. The monitor is wider so that screen fits.
+A 3D copy of the clear desktop computer in the photo Chadwick sent on 28 December, modelled in Blender. Two things differ from the photo on purpose: the screen is flat and modern in shape (the laptop's 1.52 to 1) and shows the card's own picture, and the brand name is left off. He asked for the right control panel to go so the screen could be bigger, so it now fills the front (40 by 26.4 cm). After rendering, everything except the screen is given the photo's faded tones: soft warm blacks and a flat grey backdrop, set from colours measured in the photo.
 
 - `computer.py`: builds and renders it. `python computer.py <laptop-designer folder> out.png size=1470 samples=48 tex=<textures folder>`, with `spin`, `tip`, `close` and `aim` to move the camera. The textures folder comes from `../laptop-clear/real/textures.py`. Needs `pip install bpy`, the `prototypes/laptop-designer` folder from branch `claude/laptop-designer`, and it borrows shapes and materials from `../laptop-clear`.
 - `check.py`: proves the screen in a picture is the card's picture.
