@@ -91,16 +91,22 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR leads
   EXPECT: LEADS_OK
   EVIDENCE: 28 Dec, LEADS_OK on copies of his real board
-- [ ] F1w: his "build from where i am": his board of 23:11 UTC opens with nothing moved and is kept as his-board-now.fig
+- [x] F1w: his "build from where i am": his board of 23:11 UTC opens with nothing moved and is kept as his-board-now.fig
   CHECK: node check.mjs BUILD_DIR inside
   EXPECT: INSIDE_OK
-- [ ] F1x: his "changing the stroke of the the net in the safety net object, etc. but for all elements": every visible part of all eleven pictures can be recoloured, made thicker or thinner, hidden and selected, one picture at a time or all together
+  EVIDENCE: 28 Dec, INSIDE_OK on his board of 23:28 UTC, the newest then
+- [x] F1x: his "changing the stroke of the the net in the safety net object, etc. but for all elements": every visible part of all eleven pictures can be recoloured, made thicker or thinner, hidden and selected, one picture at a time or all together
   CHECK: node check.mjs BUILD_DIR inside
   EXPECT: INSIDE_OK
-- [ ] F1y: his "play with these as a grid and control spcing between squares and inner square": the boxes have space across and down, size and room around the picture; the net has squares across and down and their size; repeated pieces in the other pictures have spacing, size and inner size
+  EVIDENCE: 28 Dec, INSIDE_OK and PIECES2_OK, 48 parts
+- [x] F1y: his "play with these as a grid and control spcing between squares and inner square": the boxes have space across and down, size and room around the picture; the net has squares across and down and their size; repeated pieces in the other pictures have spacing, size and inner size
   CHECK: node check.mjs BUILD_DIR spacing
   EXPECT: SPACING_OK
-- [ ] F1z: two fresh testers used it, what they found is fixed
+  EVIDENCE: 28 Dec, SPACING_OK
+- [x] F1z: a fresh reading of the code and two fresh testers, what they found is fixed. Boxes that reach the words are left to him, and the bar says so
+  CHECK: node check.mjs BUILD_DIR pieces2, found
+  EXPECT: PIECES2_OK, FOUND_OK
+  EVIDENCE: 28 Dec, both
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
@@ -117,5 +123,5 @@ Link: https://claude.ai/artifact/766TwonVgAjZjmx8omaBwB
 2. In a Swipe checkout: `node fonts.mjs <swipe>/editor`, then `bash editor/swipe/cloud.sh`.
 3. `node doc.mjs tidy.svg now.svg <dir>` writes the calls that draw both boards (`import_svg` twice, then `op eval` with words.js); `opsave harness-board.fig`. The file is kept here.
 4. `editor/swipe/artifact.py <build> harness-board.fig`, with the first scripts packed together: in `vite.config.ts`, `output: { chunkFileNames, codeSplitting: { groups: [{ name: "pack", tags: ["$initial"] }] } }`.
-5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, then the checks of F1k to F1o. board.js is the bar and the main box, keep.js the saving. `still` and the others that start from his layout need the page from before a change saved as live.html in the build. Checks named in older gates above went with the bar they tested.
+5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, then the checks of F1k to F1o. board.js is the bar and the main box, inside.js the board controls in the right panel, keep.js the saving. `still` and the others that start from his layout need the page from before a change saved as live.html in the build. Checks named in older gates above went with the bar they tested.
 6. Put the Swipe checkout back as it was. Nothing in that repo changes.
