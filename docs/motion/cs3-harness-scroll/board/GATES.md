@@ -21,7 +21,13 @@ Constant across the three: the opening, the rooms (Reliability, Loop engineering
   EVIDENCE: 28 Dec, USE_OK, the shared tool check included
 - [x] V5: a real scroll keeps up in all three, and a fresh reviewer who saw only stills can say in their own words how each version connects a room to the whole
   EVIDENCE: 28 Dec, `node check.mjs scroll` gives SCROLL_OK: 17 ms for a typical frame in all three, 33 at the slow end. One fresh reviewer described all three connections from stills alone and ranked B first, then C, then A
-- [ ] V6: he scrolled all three and picked one, or said what to combine
+- [x] V6: he scrolled all three and picked one, or said what to combine
+  EVIDENCE: 28 Dec, his words: "a with the path guider thign of c"
+- [x] V7: D joins the two: it comes back to all ten rooms after each one, the middle screen gains a piece each time, and the path only moves forward and closes; V1 to V4 hold for it too
+  CHECK: node check.mjs link D
+  EXPECT: LINK_OK
+  EVIDENCE: 28 Dec, LINK_OK, with WHOLE_OK, STEADY_OK, USE_OK and SCROLL_OK for D
+- [ ] V8: he scrolled D and said it is the one to build the other rooms on
   EVIDENCE: pending
 
 Page: https://claude.ai/artifact/E9GNnqNxebbPXjdDw5mPke

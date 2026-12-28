@@ -12,3 +12,10 @@ Fresh eyes, stills only. No P0. It could say how each version ties a room to the
 - P2: in C names are cut at the edges while the camera is close
 
 The fixes were checked in stills and by script by the lead, not by a new reviewer.
+
+## Round 2, version D
+Fresh eyes, stills only. No P0. It read the line as the path one job takes through the harness and the green screen as the work being built.
+- P1, fixed after this round and checked by the lead only: the path beside the flat picture looked left over, as it did in C. It now fades as the room lies flat and returns as it stands up
+- P1, open: the notebook's name is printed over its pages
+- P1, not a fault: the dim bar on the middle screen is a piece fading in
+- P2, open: the final say's name is cut at the left edge while the camera zooms
