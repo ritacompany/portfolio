@@ -2,9 +2,11 @@
 import * as THREE from 'three';
 import { GLTFExporter } from '../vendor/GLTFExporter.js';
 import { Laptop, CARD } from './laptop3d.js';
-import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, clean } from './settings.js';
+import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, clean } from './settings.js';
 import data from './data.json';
 import picture from '../../../site/assets/work/laptop-screen.webp';
+import onyx from './img/onyx.webp';
+import terrazzo from './img/terrazzo.webp';
 import siteRest from './img/site-rest.webp';
 import siteHover from './img/site-hover.webp';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
@@ -44,12 +46,14 @@ async function connect() {
 }
 
 // ---- controls
-const rows = [], RESET = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/></svg>';
+const PATTERNS = { onyx, terrazzo }, rows = [], RESET = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/></svg>';
 // the case colour takes its edges, the lid's back and the lid's edge with it, until he gives those their own colour
 const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides === TODAY.cSides ? { cSides: q.cSides || c } : {}), ...(S.cBack === S.cCase ? { cBack: q.cBack || c } : {}), ...(S.cRim === S.cCase ? { cRim: q.cRim || c } : {}) });
-const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+// a material brings its own shine, metal look and reflection; going back to what he started from brings those back too
+const materialTo = (v) => { const s = start(), m = v === s.material ? s : MATERIALS[v] || TODAY; return { material: v, metal: m.metal, shine: m.shine, mirror: m.mirror }; };
+const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
 const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
-function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
+function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
 // copying a colour: every other colour then offers a paste button filled with it, as often as he likes
 let copied = null; const icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const COPY = icon('<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V6a2 2 0 00-2-2H6a2 2 0 00-2 2v5a2 2 0 002 2h1"/>'), PASTE = icon('<rect x="4.5" y="4.5" width="11" height="12" rx="2"/><path d="M8 4.5a2 2 0 014 0M10 8.5v5M7.8 11.4L10 13.5l2.2-2.1"/>'), TICK = icon('<path d="M5 10.5l3.3 3.3L15 7"/>');
@@ -71,6 +75,9 @@ function control(i, group) {
     hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; row.classList.add('clr'); row.append(...copyPaste(i, r)); r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; r.clip(v); };
   } else if (i.type === 'switch') {
     row.classList.add('wide1'); const c = el('label', 'sw', full), b = el('input'); b.type = 'checkbox'; b.id = id; c.append(b); row.append(c); b.oninput = () => put(i, b.checked); r.sync = (v) => { b.checked = v; };
+  } else if (i.type === 'swatches') {
+    row.classList.add('wide1', 'sws'); const box = el('div', 'swbox'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', full); const bs = i.options.map(([v, t]) => { const b = el('button', 'swb'), c = el('span', 'chip'); b.type = 'button'; b.dataset.v = v; c.dataset.m = v; if (PATTERNS[v]) c.style.backgroundImage = 'url(' + PATTERNS[v] + ')'; b.append(c, el('span', '', t)); b.onclick = () => put(i, v, 'mat' + v + Date.now()); box.append(b); return b; });
+    row.append(el('span', 'nl', full)); r.after = box; r.sync = (v) => { for (const b of bs) b.setAttribute('aria-pressed', String(b.dataset.v === v)); };
   } else if (i.type === 'select') {
     row.classList.add('wide1'); const c = el('label', 'pick'), s = el('select'); c.append(el('span', '', full), s); s.id = id; for (const [v, t] of i.options) { const o = el('option', '', t); o.value = v; s.append(o); } row.append(c); s.oninput = () => put(i, s.value); r.sync = (v) => { s.value = v; };
   } else {
@@ -81,13 +88,13 @@ function control(i, group) {
     n.onpointerdown = (e) => { if (e.pointerType === 'touch') return; e.preventDefault(); n.setPointerCapture(e.pointerId); const x = e.clientX, v0 = val(i); let moved = false; n.onpointermove = (m) => { moved = true; put(i, Math.max(i.min, Math.min(i.max, v0 + Math.round((m.clientX - x) / 2) * i.step * (m.shiftKey ? 10 : 1)))); }; n.onpointerup = () => { n.onpointermove = n.onpointerup = null; if (!moved) num.select(); }; };
     r.sync = (v) => { sl.value = v; sl.style.setProperty('--p', ((v - i.min) / (i.max - i.min) * 100).toFixed(1) + '%'); if (document.activeElement !== num) num.value = shown(i, v); sl.setAttribute('aria-valuetext', shown(i, v) + ' ' + (i.unit || '')); }; r.sl = sl; r.box = box;
   }
-  r.rs = resetButton(i, null, full); row.append(r.rs); if (r.sl) row.append(r.box, r.sl); rows.push(r); return row;
+  r.rs = resetButton(i, null, full); row.append(r.rs); if (r.after) row.append(r.after); if (r.sl) row.append(r.box, r.sl); rows.push(r); return row;
 }
 function buildPanel() {
   for (const gr of GROUPS) {
     const d = el('details', 'group'), s = el('summary'), b = el('button', 'gr', 'Reset'); d.open = g().open[gr.id] ?? !!gr.open; b.type = 'button'; b.setAttribute('aria-label', 'Reset ' + gr.label.toLowerCase());
     s.append(el('span', '', gr.label), b); s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg>');
-    b.onclick = (e) => { e.preventDefault(); const q = start(), p = {}; for (const i of gr.items) if (!i.made) p[i.k] = q[i.k]; if (gr.id === 'screen') Object.assign(p, { width: S.width, lidHeight: S.lidHeight }); change(p, 'g' + gr.id); };
+    b.onclick = (e) => { e.preventDefault(); const q = start(), p = {}; for (const i of gr.items) if (!i.made) p[i.k] = q[i.k]; if (gr.id === 'material') Object.assign(p, materialTo(q.material)); if (gr.id === 'screen') Object.assign(p, { width: S.width, lidHeight: S.lidHeight }); change(p, 'g' + gr.id); };
     d.append(s); if (gr.note) d.append(el('p', 'hint', gr.note)); for (const i of gr.items) d.append(control(i, gr.id)); d.ontoggle = () => st.set({ open: { ...g().open, [gr.id]: d.open } }); d.dataset.g = gr.id; $('paneDesign').append(d); gr.b = b;
   }
 }
@@ -116,7 +123,7 @@ function frame(now) {
   if (move) { const e = (now - move.t) / 668; hover = move.a + (hoverTo - move.a) * EASE(Math.max(0, e)); if (e >= 1) { hover = hoverTo; move = null; for (const c of ['cardA', 'cardB']) $(c).classList.remove('fade'); } else due = requestAnimationFrame(frame); }
   if (panelDue) { syncPanel(); panelDue = false; }
   dress($('cardA'), S); drawTo($('viewA'), A, S); const o = other();
-  if (o === 'site') { $('siteB').src = hoverTo ? siteHover : siteRest; dress($('cardB'), TODAY); } else if (o) { B ??= new Laptop(data, pic); dress($('cardB'), o); drawTo($('viewB'), B, o); }
+  if (o === 'site') { $('siteB').src = hoverTo ? siteHover : siteRest; dress($('cardB'), TODAY); } else if (o) { B ??= new Laptop(data, pic, pats); dress($('cardB'), o); drawTo($('viewB'), B, o); }
   for (const c of ['cardA', 'cardB']) $(c).classList.toggle('near', close > 1 || !!look); $('looks').hidden = !look && close === 1; $('keep').hidden = !look;
 }
 function fit() {
@@ -129,7 +136,7 @@ function fit() {
 const thumbs = new Map(); let queue = [];
 function thumb(id, s) { const cv = el('canvas'), key = JSON.stringify(s), had = thumbs.get(id); cv.width = 156; cv.height = 132; if (had?.key === key) cv.getContext('2d').drawImage(had.cv, 0, 0); else { queue = queue.filter((q) => q.id !== id); queue.push({ id, key, s, cv }); soon(); } return cv; }
 let busy = false; const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60)); function soon() { if (!busy && queue.length) { busy = true; idle(work, { timeout: 1500 }); } }
-function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) queue.unshift(q); return; } T ??= new Laptop(data, pic); const s = { ...q.s, ...Object.fromEntries(['turn', 'tip', 'lean', 'size', 'height'].map((k) => [k, TODAY[k]])) }; T.update(s); const c = T.render(s, 480, 508, { fine: 2 }), x = q.cv.getContext('2d'); x.clearRect(0, 0, 156, 132); x.imageSmoothingQuality = 'high'; x.drawImage(c, 72, 132, 340, 288, 0, 0, 156, 132); const keep = el('canvas'); keep.width = 156; keep.height = 132; keep.getContext('2d').drawImage(q.cv, 0, 0); thumbs.set(q.id, { key: q.key, cv: keep }); soon(); }
+function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) queue.unshift(q); return; } T ??= new Laptop(data, pic, pats); const s = { ...q.s, ...Object.fromEntries(['turn', 'tip', 'lean', 'size', 'height'].map((k) => [k, TODAY[k]])) }; T.update(s); const c = T.render(s, 480, 508, { fine: 2 }), x = q.cv.getContext('2d'); x.clearRect(0, 0, 156, 132); x.imageSmoothingQuality = 'high'; x.drawImage(c, 72, 132, 340, 288, 0, 0, 156, 132); const keep = el('canvas'); keep.width = 156; keep.height = 132; keep.getContext('2d').drawImage(q.cv, 0, 0); thumbs.set(q.id, { key: q.key, cv: keep }); soon(); }
 let renaming = '';
 function lists() {
   const at = g().from, box = $('starts'); box.textContent = '';
@@ -187,7 +194,7 @@ function keepAngle() { // the angle on screen, written back as turn, tip and lea
   const e = new THREE.Euler().setFromQuaternion(A.pose(S, 0, look), 'ZXY'), d = THREE.MathUtils.radToDeg; look = null; const r = (v) => Math.round(v * 10) / 10; change({ turn: r(d(e.y)), tip: r(d(e.x)), lean: r(d(e.z)) }, 'keep' + Date.now());
 }
 
-let pic;
+let pic; const pats = {};
 async function go() {
   buildPanel(); lists(); window.Tool.shell(st); fit(); syncPanel();
   document.querySelectorAll('[data-h]').forEach((b) => { b.onclick = () => setHover(+b.dataset.h); }); $('undo').onclick = () => step(past, future); $('redo').onclick = () => step(future, past);
@@ -199,8 +206,8 @@ async function go() {
   $('send').onclick = sendBack;
   document.addEventListener('keydown', (e) => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || (/^(text|number)$/.test(e.target.type) && !e.target.closest('.ctl'))) return; e.preventDefault(); if (e.target.blur && e.target !== document.body) e.target.blur(); e.shiftKey ? step(future, past) : step(past, future); });
   new ResizeObserver(fit).observe($('stage')); hands($('viewA')); hands($('viewB'));
-  pic = new Image(); pic.src = picture; await pic.decode();
-  try { A = new Laptop(data, pic); } catch { say('This browser cannot draw in 3D, so the laptop cannot show here.'); return; }
+  pic = new Image(); pic.src = picture; await pic.decode(); await Promise.all(Object.entries(PATTERNS).map(async ([k, v]) => { const p = pats[k] = new Image(); p.src = v; await p.decode(); }));
+  try { A = new Laptop(data, pic, pats); } catch { say('This browser cannot draw in 3D, so the laptop cannot show here.'); return; }
   paintAll(); soon(); connect();
   window.__designer = { get S() { return S; }, set: (p) => change(p, 'test' + Math.random()), A, glb, file, words, settle: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) };
 }

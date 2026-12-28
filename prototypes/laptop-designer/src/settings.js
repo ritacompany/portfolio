@@ -8,7 +8,7 @@ export const TODAY = {
   padW: 15.89, padH: 9.94, padX: 0, padY: -6.85, padRound: .5, padDepth: 0,
   cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cKeysMod: '#0b0b0c', cKeysTop: '#0b0b0c', cKeysSpace: '#0b0b0c', cLetters: '#ffffff', cLettersMod: '#ffffff', cLettersTop: '#ffffff', cPad: '#302e32', cBed: '#010101',
   accentKeys: 'none', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8',
-  shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
+  material: 'none', matKeys: false, matSize: 1, matMix: 0, mirror: 0, shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
   light: 1.08, fill: .9, lightTurn: -27, lightUp: 34, warmth: 0, edgeLight: 0, cEdge: '#6a5bff', shadow: 0,
   turn: -25, tip: -2.5, lean: 4.6, size: 100, height: 0, hoverTurn: 9.4, hoverSize: 113.5, hoverLight: true, card: 'dark', cDark: '#040405', cLight: '#f2f1f8',
 };
@@ -33,6 +33,9 @@ export const GROUPS = [
     { k: 'letters', label: 'Show letters', type: 'switch' }, mm('letterSize', 'Letter size', .15, 1.2, { when: 'letters' }), pc('letterSpace', 'Space between letters', { min: -.05, max: .5, when: 'letters' }), n('letterWeight', 'Letter weight', 100, 900, 10, { when: 'letters' }), col('cLetters', 'Letter colour', { when: 'letters' })] },
   { id: 'pad', label: 'Trackpad', items: [
     cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
+  { id: 'material', label: 'Material', open: true, note: 'A material sets shine and metal look for you. You can still change them under Surface.', items: [
+    { k: 'material', label: 'Case material', type: 'swatches', options: [['none', 'Plain'], ['satin', 'Satin metal'], ['gloss', 'Glossy plastic'], ['rubber', 'Soft rubber'], ['onyx', 'Onyx'], ['terrazzo', 'Terrazzo']] },
+    { k: 'matKeys', label: 'On the keys too', type: 'switch', when: 'material' }, n('matSize', 'Pattern size', .3, 3, .01, { x: 100, unit: '%', when: 'material', only: ['onyx', 'terrazzo'] }), pc('matMix', 'Mix in your case colours', { when: 'material', only: ['onyx', 'terrazzo'] }), pc('mirror', 'Screen reflection')] },
   { id: 'colours', label: 'Colours', open: true, items: [
     col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Letter keys', { hint: 'Numbers, symbols' }), col('cKeysMod', 'Outer keys', { hint: 'Tab, shift, arrows' }), col('cKeysTop', 'Top row keys'), col('cKeysSpace', 'Spacebar'),
     col('cLetters', 'Print on letter keys'), col('cLettersMod', 'Print on outer keys'), col('cLettersTop', 'Print on top row'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
@@ -47,6 +50,9 @@ export const GROUPS = [
     n('turn', 'Turn', -180, 180, .5, { unit: '°' }), n('tip', 'Tip forward or back', -90, 90, .5, { unit: '°' }), n('lean', 'Lean', -180, 180, .1, { unit: '°' }), n('size', 'Size in the card', 40, 160, 1, { unit: '%' }), n('height', 'Move up or down', -80, 80, 1, { unit: 'px' }),
     { k: 'card', label: 'Card at rest', type: 'select', options: [['dark', 'Dark'], ['light', 'Light']] }, n('hoverTurn', 'Hover: extra turn', -60, 60, .2, { unit: '°' }), n('hoverSize', 'Hover: size', 80, 150, .5, { unit: '%' }), { k: 'hoverLight', label: 'Hover swaps the card colour', type: 'switch' }] },
 ];
+// what each material does to the sliders; the pattern itself is a picture laid on the case (src/img, both CC0 from ambientCG)
+export const MATERIALS = { satin: { metal: 1, shine: .66, mirror: .7 }, gloss: { metal: 0, shine: .9, mirror: 1 }, rubber: { metal: 0, shine: .12, mirror: 0 }, onyx: { metal: 0, shine: .92, mirror: 1 }, terrazzo: { metal: 0, shine: .8, mirror: .8 } };
+export const TILE = { onyx: 34, terrazzo: 24 }; // centimetres one tile covers at 100%
 export const VIEW = ['turn', 'tip', 'lean', 'size', 'height', 'hoverTurn', 'hoverSize', 'hoverLight', 'card', 'cDark', 'cLight'];
 // the screen's size is what the lid leaves once the frame is taken off, so its two sliders move the frame
 export const MADE = {

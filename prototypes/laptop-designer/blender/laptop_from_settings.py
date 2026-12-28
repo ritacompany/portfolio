@@ -270,7 +270,7 @@ def lid(S):
 
 
 # ---------------------------------------------------------------- the picture
-CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
 
 
 def render(S, out, samples=48, H=1014, hover=0, blend=False):
@@ -290,7 +290,8 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     c = bpy.data.objects.new('camera', bpy.data.cameras.new('camera')); scn.collection.objects.link(c); scn.camera = c; c.matrix_world = up @ cam; c.data.sensor_fit = 'VERTICAL'; c.data.sensor_height = 24; c.data.lens = 12 * f * zoom; c.data.shift_x, c.data.shift_y, c.data.clip_start, c.data.clip_end = -x * asp / 2, -y / 2, 1, 1000
 
     def material(k):
-        m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; col = lin(S[COLOUR[k]]); b.inputs['Metallic'].default_value = S['metal'] * (1 if k in CASE else .9 if k in ('frame', 'bed') else .2); b.inputs['Roughness'].default_value = 1 - S['shine'] * (.95 if k in CASE else .8)
+        m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; col = lin(S[COLOUR[k]]); on = S['material'] != 'none'; worn = k in CASE or (S['matKeys'] and on and k.startswith(('keys', 'accent'))); metal, shine = (.3, .2) if on and not worn else (S['metal'], S['shine']); pattern = S['material'] if worn and S['material'] in TILE else None
+        b.inputs['Metallic'].default_value = metal * (1 if worn else .9 if k in ('frame', 'bed') else .2); b.inputs['Roughness'].default_value = 1 - shine * (.95 if worn else .8)
         def new(t, **a): n = N.new('ShaderNode' + t); [setattr(n, i, v) for i, v in a.items()]; return n
         def math(op, a, z=0, clamp=False): n = new('Math', operation=op, use_clamp=clamp); [L.new(v, n.inputs[i]) if hasattr(v, 'links') else setattr(n.inputs[i], 'default_value', v) for i, v in enumerate((a, z))]; return n.outputs[0]
         at = new('TexCoord').outputs['Object']; shade = None
@@ -302,6 +303,11 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
             u = new('Bump'); u.inputs['Strength'].default_value = min(1, S['grain']); u.inputs['Distance'].default_value = .07; L.new(z.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
         if shade: v = new('VectorMath', operation='SCALE'); v.inputs[0].default_value = col[:3]; L.new(math('MAXIMUM', shade, 0), v.inputs['Scale']); L.new(v.outputs[0], b.inputs['Base Color'])
         else: b.inputs['Base Color'].default_value = col
+        if pattern:  # the same picture the page lays on the case, on all three sides
+            v = new('VectorMath', operation='SCALE'); L.new(at, v.inputs[0]); v.inputs['Scale'].default_value = 1 / (TILE[pattern] * S['matSize']); pic = new('TexImage', projection='BOX', projection_blend=.15); pic.image = bpy.data.images.load(os.path.join(HERE, f'../src/img/{pattern}.webp')); L.new(v.outputs[0], pic.inputs[0])
+            tint = new('Mix', data_type='RGBA', blend_type='MULTIPLY'); tint.inputs['Factor'].default_value = S['matMix']; L.new(pic.outputs[0], tint.inputs['A']); tint.inputs['B'].default_value = [c * 2.2 for c in col[:3]] + [1]; skin = tint.outputs['Result']
+            if shade: v = new('VectorMath', operation='SCALE'); L.new(skin, v.inputs[0]); L.new(math('MAXIMUM', shade, 0), v.inputs['Scale']); skin = v.outputs[0]
+            L.new(skin, b.inputs['Base Color'])
         if S['edgeLight'] > 0:
             geo = new('NewGeometry'); t = new('VectorTransform', vector_type='NORMAL', convert_from='WORLD', convert_to='CAMERA'); L.new(geo.outputs['Normal'], t.inputs[0]); xyz = new('SeparateXYZ'); L.new(t.outputs[0], xyz.inputs[0]); dot = new('VectorMath', operation='DOT_PRODUCT'); L.new(geo.outputs['Normal'], dot.inputs[0]); L.new(geo.outputs['Incoming'], dot.inputs[1])
             side = new('MapRange', interpolation_type='SMOOTHSTEP'); L.new(math('ADD', math('MULTIPLY', xyz.outputs[0], .8), math('MULTIPLY', xyz.outputs[1], .5)), side.inputs['Value']); side.inputs['From Min'].default_value, side.inputs['From Max'].default_value = -.2, .9
@@ -310,7 +316,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 
     def glow(name, colour=None, image=None):
         m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.remove(N['Principled BSDF']); em = N.new('ShaderNodeEmission'); L.new(em.outputs[0], N['Material Output'].inputs[0])
-        if image: im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(image); im.extension = 'EXTEND'; im.image.alpha_mode = 'NONE'; L.new(im.outputs[0], em.inputs[0])
+        if image: im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(image); im.extension = 'EXTEND'; im.image.alpha_mode = 'NONE'; L.new(im.outputs[0], em.inputs[0]); lp, a, c = N.new('ShaderNodeLightPath'), N.new('ShaderNodeMath'), N.new('ShaderNodeMath'); a.operation = 'MULTIPLY'; c.operation = 'MAXIMUM'; L.new(lp.outputs['Is Glossy Ray'], a.inputs[0]); a.inputs[1].default_value = S['mirror']; L.new(a.outputs[0], c.inputs[0]); L.new(lp.outputs['Is Camera Ray'], c.inputs[1]); L.new(c.outputs[0], em.inputs[1])
         else: em.inputs[0].default_value = lin(colour)
         return m
 
@@ -336,8 +342,8 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     if S['edgeLight'] > 0: suns.append(sun((60, 13, -34), lin(S['cEdge'])[:3], S['edgeLight'] * 5, False))
     wd = bpy.data.worlds.new('room'); scn.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes['Background']; bg.inputs[1].default_value = S['fill']; im = wd.node_tree.nodes.new('ShaderNodeTexEnvironment'); im.image = bpy.data.images.load(os.path.join(HERE, 'room.hdr')); wd.node_tree.links.new(im.outputs[0], bg.inputs[0])
     for o in solid + [screen]: o.visible_diffuse = o.visible_glossy = o.visible_shadow = s > 0
-    screen.visible_diffuse = screen.visible_glossy = False
-    r = scn.render; r.engine = 'CYCLES'; scn.cycles.device = 'CPU'; scn.cycles.samples = samples; scn.cycles.max_bounces = 3 if s > 0 else 0; r.film_transparent = True; r.resolution_y = H; r.resolution_x = rnd(H * asp); r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '32'; scn.view_settings.view_transform = 'Raw'; tmp = os.path.abspath(out) + '.tmp.exr'
+    screen.visible_diffuse, screen.visible_glossy = False, S['mirror'] > 0
+    r = scn.render; r.engine = 'CYCLES'; scn.cycles.device = 'CPU'; scn.cycles.samples = samples; scn.cycles.max_bounces = 3 if s > 0 else 1 if S['mirror'] > 0 else 0; r.film_transparent = True; r.resolution_y = H; r.resolution_x = rnd(H * asp); r.image_settings.file_format = 'OPEN_EXR'; r.image_settings.color_depth = '32'; scn.view_settings.view_transform = 'Raw'; tmp = os.path.abspath(out) + '.tmp.exr'
     try: scn.cycles.use_denoising = True
     except Exception: pass
     if blend: bpy.ops.wm.save_as_mainfile(filepath=os.path.splitext(os.path.abspath(out))[0] + '.blend')
@@ -365,6 +371,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
     [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
+    [S.setdefault(k, v) for k, v in dict(material='none', matKeys=False, matSize=1, matMix=0, mirror=0).items()]
     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))

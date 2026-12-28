@@ -2,7 +2,8 @@
 // (site/js/work-devices.js), so the starting laptop sits where the real one does.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { base, keys, keyGroup, lid, letters, sizes } from './shape.js';
+import { TILE } from './settings.js';
+import { base, keys, keyGroup, lid, letters, sizes, PIC } from './shape.js';
 const rad = THREE.MathUtils.degToRad, AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
 // measured from the real model: its middle and its size decide the camera
 export const CAMERA = { fov: 24, dist: 28.39 * 4, up: 17.7, mid: [0, 4.37, 12.6] };
@@ -16,17 +17,25 @@ export function renderer() {
 }
 const HEAD = `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
 uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
+uniform float uPat, uTile, uMix, uMir; uniform sampler2D uTex, uScreen; uniform mat4 uTo; uniform vec4 uRect; uniform vec2 uUv;
 float h31(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
 float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
 float bayer(vec2 p){ float v = 0.; for (int i = 0; i < 3; i++) { vec2 q = mod(floor(p / exp2(float(i))), 2.); v = v * 1. + (q.x == q.y ? (q.x == 0. ? 0. : 1.) : (q.x == 1. ? 2. : 3.)) * exp2(float(4 - 2 * i)); } return (v + .5) / 64. - .5; }
 `;
 const COLOUR = `
+if (uPat > 0.) { vec3 w = pow(abs(normalize(vO)), vec3(8.)); w /= w.x + w.y + w.z; vec3 q = vP / uTile; vec3 c = texture2D(uTex, q.yz).rgb * w.x + texture2D(uTex, q.xz).rgb * w.y + texture2D(uTex, q.xy).rgb * w.z; diffuseColor.rgb = mix(c, c * diffuseColor.rgb * 2.2, uMix); }
 if (uWorn > 0.) { vec3 c = floor((vP - normalize(vO) * .04) * 4.2) + 7.; float a = (n3(c * .13 + 3.) - .5) * .9 + (h31(c) - .5) * .8 - (h31(c + 91.) > .985 ? .5 : 0.); diffuseColor.rgb *= max(0., 1. + a * uWorn * .75); }
 if (uGrain > 0.) { float g = n3(vP * 7.) * .6 + n3(vP * 14.) * .4 - .5; diffuseColor.rgb *= max(0., 1. + g * uGrain * .75); }
 `;
 const NORMAL = `
 if (uGrain > 0.) { vec3 q = vP * 6.; float a = n3(q); vec3 g = vec3(n3(q + vec3(.35,0,0)) - a, n3(q + vec3(0,.35,0)) - a, n3(q + vec3(0,0,.35)) - a); normal = normalize(normal - normalMatrix * g * uGrain * .9); }
+`;
+// the screen seen in the case: follow the reflected line to the screen and read the picture there, softer the rougher the case
+const MIRROR = `
+if (uMir > 0.) { vec3 V = normalize(vViewPosition), R = reflect(-V, normal), o = (uTo * vec4(-vViewPosition, 1.)).xyz, d = mat3(uTo) * R; float t = -o.z / min(d.z, -1e-4);
+  if (o.z > 0. && d.z < 0.) { vec2 h = o.xy + d.xy * t - uRect.xy; float soft = roughnessFactor * roughnessFactor * t * .85 + .03; vec2 e = smoothstep(vec2(-soft), vec2(soft), uRect.zw * .5 - abs(h)); float f = pow(1. - clamp(dot(normal, V), 0., 1.), 5.);
+    vec3 F = mix(vec3(.04 + .96 * f), diffuseColor.rgb + (1. - diffuseColor.rgb) * f, metalnessFactor); float on = e.x * e.y * uMir; outgoingLight -= reflectedLight.indirectSpecular * on; outgoingLight += textureLod(uScreen, .5 + h * uUv, log2(max(1., soft * 2. * uUv.x * 2048.))).rgb * F * on; } }
 `;
 const LAST = `
 if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
@@ -47,7 +56,7 @@ export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new T
 
 export class Laptop {
   static today = .59962; // the zoom at which today's laptop is as wide on the card as it is on the site (setToday works it out)
-  constructor(data, picture) {
+  constructor(data, picture, patterns = {}) {
     renderer(); this.data = data; this.scene = new THREE.Scene(); this.scene.environment = env;
     this.camera = new THREE.PerspectiveCamera(CAMERA.fov, 1, 5, 600); const e = rad(CAMERA.up); this.camera.position.set(0, Math.sin(e) * CAMERA.dist, Math.cos(e) * CAMERA.dist); this.camera.lookAt(0, 0, 0);
     this.sun = new THREE.DirectionalLight(0xffffff, 1); this.sun.shadow.mapSize.set(2048, 2048); Object.assign(this.sun.shadow.camera, { left: -45, right: 45, top: 45, bottom: -45, near: 1, far: 260 }); this.sun.shadow.bias = -.0006; this.sun.shadow.normalBias = .06; this.sun.shadow.radius = 5; this.scene.add(this.sun);
@@ -55,19 +64,20 @@ export class Laptop {
     this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.root = new THREE.Group(); this.root.rotation.x = -Math.PI / 2; this.root.position.set(0, -CAMERA.mid[2], CAMERA.mid[1]); this.pivot.add(this.root);
     this.lidGroup = new THREE.Group(); this.root.add(this.lidGroup); this.groups = { base: new THREE.Group(), keys: new THREE.Group(), letters: new THREE.Group(), lid: new THREE.Group() };
     this.root.add(this.groups.base, this.groups.keys, this.groups.letters); this.lidGroup.add(this.groups.lid);
-    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() } };
-    this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.onBeforeCompile = (s) => this.inject(s); }
-    const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
+    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() }, uTile: { value: 24 }, uMix: { value: 0 }, uTex: { value: null }, uScreen: { value: null }, uTo: { value: new THREE.Matrix4() }, uRect: { value: new THREE.Vector4() }, uUv: { value: new THREE.Vector2() } };
+    this.patterns = {}; for (const k in patterns) { const t = this.patterns[k] = new THREE.Texture(patterns[k]); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = gl.capabilities.getMaxAnisotropy(); t.needsUpdate = true; }
+    this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.userData.u = { uPat: { value: 0 }, uMir: { value: 0 } }; m.onBeforeCompile = (s) => this.inject(s, m.userData.u); }
+    const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true; this.u.uScreen.value = this.u.uTex.value = tex;
     this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
     this.sheet = document.createElement('canvas'); this.sheetTex = new THREE.CanvasTexture(this.sheet); this.sheetTex.colorSpace = THREE.SRGBColorSpace; this.sheetTex.anisotropy = tex.anisotropy;
     this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters'; for (const n of ['lettersMod', 'lettersTop']) { this.mats[n] = this.mats.letters.clone(); this.mats[n].name = n; }
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0 })); this.floor.position.z = -.02; this.floor.receiveShadow = true; this.root.add(this.floor);
     this.memo = {}; this.pts = {};
   }
-  inject(s) {
-    Object.assign(s.uniforms, this.u);
+  inject(s, own) {
+    Object.assign(s.uniforms, this.u, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP; varying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position; vO = normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', '#include <color_fragment>' + COLOUR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + NORMAL).replace('#include <dithering_fragment>', '#include <dithering_fragment>' + LAST);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', '#include <color_fragment>' + COLOUR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + NORMAL).replace('#include <opaque_fragment>', MIRROR + '#include <opaque_fragment>').replace('#include <dithering_fragment>', '#include <dithering_fragment>' + LAST);
   }
   fill(name, parts) {
     const g = this.groups[name]; for (const o of g.children) o.geometry.dispose(); g.clear(); const pts = [];
@@ -88,7 +98,10 @@ export class Laptop {
     moved = this.once('lid', LID, S, () => this.fill('lid', lid(S))) || moved;
     const d = sizes(S); moved = this.once('hinge', ['lidAngle', 'baseThick', 'depth'], S, () => { this.lidGroup.position.set(0, d.hingeY, d.hingeZ); this.lidGroup.rotation.x = rad(180 - S.lidAngle); this.groups.lid.position.z = d.lift; }) || moved;
     if (moved) this.measure();
-    for (const k in PARTS) { const m = this.mats[k]; m.color.set(S[PARTS[k]]); m.metalness = S.metal * (METAL[k] || DARK[k] || .2); m.roughness = METAL[k] ? 1 - S.shine * .95 : 1 - S.shine * .8; }
+    // a material goes on the case, and on the keys when he asks; the rest keeps the quiet look it has on the starting laptop
+    const on = S.material !== 'none', pat = this.patterns[S.material]; this.u.uTile.value = (TILE[S.material] || 24) * S.matSize; this.u.uMix.value = S.matMix; if (pat) this.u.uTex.value = pat;
+    for (const k in PARTS) { const m = this.mats[k], worn = METAL[k] || (S.matKeys && on && /^(keys|accent)/.test(k)), metal = on && !worn ? .3 : S.metal, shine = on && !worn ? .2 : S.shine; m.color.set(S[PARTS[k]]); m.metalness = metal * (worn ? 1 : DARK[k] || .2); m.roughness = worn ? 1 - shine * .95 : 1 - shine * .8; m.userData.u.uPat.value = worn && pat ? 1 : 0; m.userData.u.uMir.value = worn && k !== 'lidBack' && k !== 'lidRim' ? S.mirror : 0; }
+    const pk = Math.min(d.sw / PIC, d.sh); this.u.uRect.value.set(d.sx, d.sy, d.sw, d.sh); this.u.uUv.value.set(1 / (pk * PIC), 1 / pk);
     this.mats.letters.color.set(S.cLetters); this.mats.lettersMod.color.set(S.cLettersMod); this.mats.lettersTop.color.set(S.cLettersTop); this.groups.letters.visible = S.letters;
     const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); this.sun.intensity = S.light; this.scene.environmentIntensity = S.fill;
     this.sun.castShadow = S.shadow > 0; this.sun.shadow.intensity = Math.min(1, S.shadow * 1.4); this.floor.material.opacity = S.shadow * .55; this.floor.visible = S.shadow > 0;
@@ -136,7 +149,7 @@ export class Laptop {
     if (gl.domElement.width !== W || gl.domElement.height !== H) gl.setSize(W, H, false);
     const f = this.frame(S, o.hover || 0, o.look, o.close || 1), cam = this.camera; this.pivot.quaternion.copy(f.q); this.pivot.scale.setScalar(f.sc);
     cam.zoom = f.zoom; cam.updateProjectionMatrix(); const m = cam.projectionMatrix.elements; m[8] -= f.x + (o.panX || 0); m[9] -= f.y + (o.panY || 0); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
+    this.pivot.updateMatrixWorld(true); this.u.uTo.value.copy(this.groups.lid.matrixWorld).invert().multiply(cam.matrixWorld); this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
   }
   // the zoom at which today's laptop is as wide on the card as it is on the site
   static setToday(l, S) { l.camera.aspect = CARD.w / CARD.h; const e = l.extents(l.pose(S), 1); Laptop.today = CARD.laptop / ((e.x1 - e.x0) / 2 * CARD.w); }
