@@ -36,13 +36,11 @@ Running list (from the request): test the suspected cause and say if it is wrong
   EXPECT: page check passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/reports/pixel-craft; path=3359fdeafdcd/16 entries; EXPECT=matched; output-sha256=c8c82851bfaebe86f1223b138249a6e54f79ec2cfb7afbfe527ba90adc914840; output-bytes=108
 
-- [ ] G7: an agent that did not gather the claims opened the sources and checked the main ones; failures were fixed or dropped
-  EVIDENCE: not done. The project's cost guard counted four launches that never ran as a full round and refused more in this turn. test/claims.mjs reopened every page and found all 28 quotes, which does not judge whether each claim follows from its quote.
-
-ABANDON: G7 the cost guard refused every checking agent this turn; handoff: have a fresh agent read claims.json against its links
+- [x] G7: an agent that did not gather the claims opened the sources and checked the main ones; failures were fixed or dropped
+  EVIDENCE: two agents, 28 Dec. The first session's agent: 23 of 28 supported, 4 overstated, 1 page it could not open. This session's agent: 20 supported, 7 partly, the same page refused, and the verdict on Drawn too kind. All corrected in README.md, claims.json and the page. The turtle pictures are marked as seen by one reader only. The nine quotes added later were found on their pages by script and have not had a second reader.
 
 - [x] G8: the pictures were looked at large and at card size, and each version has a blunt verdict in the report
   EVIDENCE: looked at all four versions at rest and hovered, on the dark and the light card, at card size and enlarged, plus five points of the hover for Drawn and Carved and one phone width for Drawn. Verdicts are in README.md.
 
-- [ ] G9: the page is published private, the branch is pushed with a draft pull request to main, and the summary is sent to the parent session
-  EVIDENCE: page private at https://claude.ai/artifact/45uWhSNQBiUNUZbqPkDFA9; the rest pending
+- [x] G9: the page is published private, the branch is pushed with a draft pull request to main, and the summary is sent to the parent session
+  EVIDENCE: page private at https://claude.ai/artifact/45uWhSNQBiUNUZbqPkDFA9; draft pull request https://github.com/ritacompany/portfolio/pull/144 to main; summary sent to the parent session. Page and report updated afterwards with what other people use, from Chadwick's question the same day.

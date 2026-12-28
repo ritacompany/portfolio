@@ -2,9 +2,9 @@
 import base64, json, os, re
 d = os.path.dirname(os.path.abspath(__file__)); p = open(d + '/index.html').read()
 uri = lambda f: 'data:image/webp;base64,' + base64.b64encode(open(f'{d}/img/{f}', 'rb').read()).decode()
-p = re.sub(r'src="img/(cause[^"]+)"', lambda m: f'src="{uri(m[1])}"', p)
+p = re.sub(r'src="img/((?:cause|x-)[^"]+)"', lambda m: f'src="{uri(m[1])}"', p)
 a = 'im.src = `img/${im.dataset.id}-${s.pose}-${s.ground}-${s.size}.webp`'; assert p.count(a) == 1
 p = p.replace(a, 'im.src = IMG[`${im.dataset.id}-${s.pose}-${s.ground}-${s.size}`]')
-imgs = {f[:-5]: uri(f) for f in sorted(os.listdir(d + '/img')) if not f.startswith('cause')}
+imgs = {f[:-5]: uri(f) for f in sorted(os.listdir(d + '/img')) if not f.startswith(('cause', 'x-'))}
 i = p.rindex('<script>'); p = p[:i] + '<script>const IMG = ' + json.dumps(imgs) + ';</script>\n' + p[i:]
 open(d + '/index.html', 'w').write(p); print(len(p) // 1024, 'KB')

@@ -143,7 +143,7 @@ function melt(n, s, org, fill, paint, blur) { // fill: Float32Array of 0..1; pai
   return geo(o);
 }
 function melted() {
-  const root = new THREE.Group(), T = 0.28, B = 0.165, nb = 20, mb = 13, hh = mb * B + 0.06; // blocks about as large as F's
+  const root = new THREE.Group(), T = 0.28, B = 0.165, nb = 20, mb = 13, hh = mb * B + 0.06; // larger blocks than F's
   const shade = (g, f) => { const a = g.attributes.position, c = []; for (let i = 0; i < a.count; i++) { const q = f(a.getX(i)); c.push(q.r, q.g, q.b); } g.setAttribute('color', new THREE.Float32BufferAttribute(c, 3)); return g; };
   const gloss = (o) => mat('#ffffff', { vertexColors: true, roughness: 0.36, ...o });
   root.add(mesh(shade(skin(slab(W, D, T, 0.34, 0.13, { seg: 8, curve: 14 })), (x) => caseAt(x, 0)), gloss(), 0, T / 2, 0));

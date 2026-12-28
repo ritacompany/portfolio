@@ -49,21 +49,21 @@
   "found": true
  },
  {
-  "claim": "Check the silhouette in one colour first.",
+  "claim": "Check each sprite as a one colour silhouette first (said about 2D sprites).",
   "quote": "making a silhouette with a single color",
-  "who": "a voxel artist, interviewed",
+  "who": "Lucas Rgznsk, pixel and voxel artist",
   "url": "https://80.lv/articles/approaching-voxel-pixel-art",
   "found": true
  },
  {
   "claim": "In voxel work the colours have to define the shapes.",
   "quote": "the colors must define the shapes clearly to make the scene readable",
-  "who": "a voxel artist, interviewed",
+  "who": "Gabriel de Laubier, voxel artist",
   "url": "https://80.lv/articles/using-voxels-for-simple-dioramas",
   "found": true
  },
  {
-  "claim": "Touching block faces can be merged into one larger face.",
+  "claim": "Merging touching faces saves geometry. It does not change the look.",
   "quote": "merges adjacent quads together into larger regions",
   "who": "Mikola Lysenko, graphics programmer",
   "url": "https://0fps.net/2012/06/30/meshing-in-a-minecraft-game/",
@@ -84,7 +84,7 @@
   "found": true
  },
  {
-  "claim": "A plain union shows every part; a smooth one blends them into one form.",
+  "claim": "Separate shapes can be blended into one surface.",
   "quote": "all the base primitives are clearly visible",
   "who": "Inigo Quilez, graphics programmer",
   "url": "https://iquilezles.org/articles/smin/",
@@ -133,14 +133,14 @@
   "found": true
  },
  {
-  "claim": "Claude does better from a reference than from nothing.",
+  "claim": "Its maker says Claude cannot draw from scratch like a painter, and starts from a real image.",
   "quote": "cannot draw pixel art from scratch like a painter",
   "who": "maker of the Codixel skill",
   "url": "https://raw.githubusercontent.com/mankidev/codixel/main/README.md",
   "found": true
  },
  {
-  "claim": "Dots belong only where two flat colours meet.",
+  "claim": "Codixel puts dots only where two flat colours meet. This is its own choice.",
   "quote": "flat colors, mixed only where two bands meet",
   "who": "maker of the Codixel skill",
   "url": "https://raw.githubusercontent.com/mankidev/codixel/main/README.md",
@@ -154,14 +154,14 @@
   "found": true
  },
  {
-  "claim": "Ask for several first drafts, pick one, then refine for a long time.",
+  "claim": "For animated effects, ask for several first drafts, pick one, then refine for a long time.",
   "quote": "write 5 to 10 first drafts",
   "who": "Hugo Duprez, game maker",
   "url": "https://www.spritefusion.com/blog/how-to-make-good-pixel-art-effects-with-claude",
   "found": true
  },
  {
-  "claim": "One prompt rarely gets there.",
+  "claim": "For effects, one prompt rarely gets there.",
   "quote": "If you want great results, you need to put in the work",
   "who": "Hugo Duprez, game maker",
   "url": "https://www.spritefusion.com/blog/how-to-make-good-pixel-art-effects-with-claude",
@@ -170,7 +170,7 @@
  {
   "claim": "The prompt behind the turtle scene asks for soft shadows and shade between voxels by name.",
   "quote": "Add soft shadows, voxel ambient occlusion",
-  "who": "prompt shared by its author",
+  "who": "prompt shared by its author; page refused by both independent checkers",
   "url": "https://www.tripo3d.ai/3d-prompts/voxel-sky-turtle-threejs-scene",
   "found": true
  },
@@ -186,6 +186,69 @@
   "quote": "For clarity, I've added small gaps between each InstancedMesh",
   "who": "Junichi Kasahara, on Codrops",
   "url": "https://tympanus.net/codrops/2026/01/05/how-to-create-a-pixel-to-voxel-video-drop-effect-with-three-js-and-rapier/",
+  "found": true
+ },
+ {
+  "claim": "The main figures have no dither and a dark silhouette.",
+  "quote": "Characters stay sharp: flat bands with no dither",
+  "who": "maker of Pixel Plays",
+  "url": "https://raw.githubusercontent.com/amirmushichge/pixel-plays/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "Colours turn in hue as they lighten.",
+  "quote": "shadows drift to violet, lights to warm yellow",
+  "who": "maker of Pixel Plays",
+  "url": "https://raw.githubusercontent.com/amirmushichge/pixel-plays/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "Each gallery piece took one agent one to two hours.",
+  "quote": "in one to two hours",
+  "who": "maker of pixelcore",
+  "url": "https://raw.githubusercontent.com/xikhar/pixelcore/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "A pixel scene from one detailed prompt.",
+  "quote": "it's not perfect",
+  "who": "Hugo Duprez, game maker",
+  "url": "https://www.spritefusion.com/blog/opus-5-5-for-pixel-art-scenes",
+  "found": true
+ },
+ {
+  "claim": "A code only ship built from several reference pictures.",
+  "quote": "Gather 3 to 5 reference images",
+  "who": "Ty Ha",
+  "url": "https://bthasystem.io/en/blog/53",
+  "found": true
+ },
+ {
+  "claim": "One prompt does not work for complex 3D.",
+  "quote": "Most people try to one-shot 3D with AI",
+  "who": "Chase Hannegan",
+  "url": "https://chaseai.io/blog/claude-3d-blender-threejs-workflow",
+  "found": true
+ },
+ {
+  "claim": "A skill that rebuilds one photo as three.js.",
+  "quote": "Build editable Three.js models from a single photo",
+  "who": "maker of img2threejs",
+  "url": "https://raw.githubusercontent.com/img2threejs/img2threejs/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "A coding agent driving Blender by script.",
+  "quote": "Blender",
+  "who": "Simon Willison",
+  "url": "https://til.simonwillison.net/llms/blender-coding-agents-macos",
+  "found": true
+ },
+ {
+  "claim": "Look at every render and fix one fault a pass.",
+  "quote": "Never ship 3D you have not looked at",
+  "who": "maker of the 3dmodel skill",
+  "url": "https://raw.githubusercontent.com/fletcherholt/3dmodel-skill/main/SKILL.md",
   "found": true
  },
  {
