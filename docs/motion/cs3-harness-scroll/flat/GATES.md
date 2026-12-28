@@ -43,6 +43,26 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR copies, monkey "" N, rescue
   EXPECT: COPIES_OK, MONKEY_OK, RESCUE_OK
   EVIDENCE: 28 Dec, all three, random moves 1 to 3 and 5 to 10
+- [x] F1k: his "stop moving things around ... every time I reload ... everything's in the wrong position" and "please keep that": opening never changes the design. The page before forced the board to 1440 by 900 on every load and scaled everything with it. None of 332 layers move, four reopenings change nothing and no letter moves when its measuring changes
+  CHECK: node check.mjs BUILD_DIR still, ink
+  EXPECT: STILL_OK, INK_OK
+  EVIDENCE: 28 Dec, both. His layout rebuilt from his pasted list, not his own browser
+- [x] F1l: his "if I modify this one it'll modify all the other ones": one main box beside the board leads the eleven, his own copy can be it, one undo takes it all back. The old bar is gone
+  CHECK: node check.mjs BUILD_DIR main, own
+  EXPECT: MAIN_OK, OWN_OK
+  EVIDENCE: 28 Dec, both
+- [x] F1m: his "cap height to baseline" on by itself for every text, new ones too; and hold Option and point shows distances
+  CHECK: node check.mjs BUILD_DIR letters
+  EXPECT: LETTERS_OK
+  EVIDENCE: 28 Dec, LETTERS_OK
+- [x] F1n: his "how I share this with you": every save also goes beside the page, where Claude reads it, in pieces when it is over 256 KB
+  CHECK: node check.mjs BUILD_DIR share, pieces
+  EXPECT: SHARE_OK, PIECES_OK
+  EVIDENCE: 28 Dec, both, against a stand in for the store. The real store is empty until he opens the page
+- [x] F1o: the rest still holds: grid, full window, align, random clicking
+  CHECK: node check.mjs BUILD_DIR views, align, random "" 1 to 6
+  EXPECT: VIEWS_OK, ALIGN_OK, RANDOM_OK
+  EVIDENCE: 28 Dec, all
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
@@ -59,5 +79,5 @@ Link: https://claude.ai/artifact/766TwonVgAjZjmx8omaBwB
 2. In a Swipe checkout: `node fonts.mjs <swipe>/editor`, then `bash editor/swipe/cloud.sh`.
 3. `node doc.mjs tidy.svg now.svg <dir>` writes the calls that draw both boards (`import_svg` twice, then `op eval` with words.js); `opsave harness-board.fig`. The file is kept here.
 4. `editor/swipe/artifact.py <build> harness-board.fig`, with the first scripts packed together: in `vite.config.ts`, `output: { chunkFileNames, codeSplitting: { groups: [{ name: "pack", tags: ["$initial"] }] } }`.
-5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, `node check.mjs <out> hand`, then `sizes` and `full`. handback.js is the bar, sizes.js the arithmetic.
+5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, then the checks of F1k to F1o. board.js is the bar and the main box, keep.js the saving. `still` and the others that start from his layout need the page from before a change saved as live.html in the build. Checks named in older gates above went with the bar they tested.
 6. Put the Swipe checkout back as it was. Nothing in that repo changes.

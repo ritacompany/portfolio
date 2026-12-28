@@ -45,3 +45,6 @@ Enforcement test: n/a
 
 ## Report
 Unverified: that grouping was what he hit, and that cause 2 is dealt with. The research session started the same day looks for tools that make random and outside checking routine, instead of relying on the author.
+
+## Later the same day
+The bar was replaced (flat/board.js). The layout moving on every load came from the old bar forcing the board to 1440 by 900 each time it opened. The new one changes nothing on opening. Checked here, not yet in his browser, so the status stays not verified.
