@@ -23,6 +23,9 @@ method and his block anatomy; a case study's own WORKING_LOOP adds only its spec
 **CS3 work (the design system case study):** load the case-study-canvas skill, then read
 `reference/design-system-cs/WORKING_LOOP.md` and the CS3 handoff it names. Do not open TRACKER.md or LEDGER.md for CS3 work either.
 
+**Rebus objects and personal brand:** the home is the private repo `ritacompany/Swipe`. Attach it if needed, read Swipe `branding/README.md` and
+nothing else first. `research_notes/Personal branding rebus/` here is older background. This repo is public: never copy anything from there into it.
+
 Any other work: before doing it, read `TRACKER.md`: the launch tracker, with every open item, decision and
 what each running session was doing. Then read `LEDGER.md`. It is the current state of the build: what is
 done, what was decided and why, what is still open. The standing rules that apply to every
