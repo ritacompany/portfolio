@@ -10,7 +10,7 @@
     { k: 'flip', name: 'Flip board', short: 'Flip', say: 'Letters fold over until each tag is spelled out' }, { k: 'lens', name: 'Light lens', short: 'Lens', say: 'A circle follows you and shows the light version' }, { k: 'open', name: 'Open a row', short: 'Open', say: 'Click a row and its picture grows under the tag' }];
   const THINGS = [
     { k: 'swap', name: 'Trade places', short: 'Swap', say: 'Every couple of seconds two pictures swap seats' }, { k: 'lean', name: 'Lean to you', short: 'Lean', say: 'Every picture leans toward the cursor' }, { k: 'pull', name: 'Pull one out', short: 'Pull', say: 'Drag a picture off the board and it springs back' }];
-  const IDIOT = [{ k: 'strike', name: 'Hidden idiot', short: 'Hidden', say: 'Cat dad is third. Now and then it flickers, and Occasional idiot shows from behind it, crossed out' }];
+  const IDIOT = [{ k: 'strike', name: 'Hidden idiot', short: 'Hidden', say: 'Cat dad is third. When it reaches the middle of the screen it flickers, and Occasional idiot shows from behind it, crossed out' }];
   const FOR = { Now51: IDIOT, Bands: IDIOT, Now52b: NAMES, NamesDark: NAMES, Now58: THINGS, Things: THINGS };
 
   // jk in Covered By Your Grace (Kimberly Geswein, SIL Open Font License), as outlines
@@ -27,9 +27,15 @@
       // pictures leaning in from the rows above and below stay in front of the green; Cat dad's own go while it is covered
       const C = (M.cellsOf(c.b) || []).find((q) => q.row && q.row.id === h.over), own = new Set(C ? C.mem.map((o) => o.id) : []), mine = c.nodes.filter((n) => own.has(n.it.id) && n.it.k === 'p' || n.row && n.row.id === h.over).map((n) => c.el(n.it.id)).filter(Boolean);
       c.pics.forEach((n) => { if (!own.has(n.it.id) && n.cy + n.h > h.top && n.cy - n.h < h.top + h.h) c.el(n.it.id).style.zIndex = 7; }); c.root.append(lay);
-      // two short blinks each way, never more, so it stays under three flashes a second; one plain change when motion is reduced
-      const HOLD = 2.2, END = HOLD + 0.3, lit = c.reduce ? (t) => t >= 0 && t < END : (t) => t >= 0 && (t < 0.06 || (t > 0.18 && t < 0.27) || (t > 0.4 && t < HOLD) || (t > HOLD + 0.09 && t < HOLD + 0.2)); let t = -1.6, was = false;
-      c.loop((dt) => { if (t < 0 && !was && !c.sees(y, fs * 0.4)) return; t += dt; if (t > END) t = -(5 + Math.random() * 4); const on = lit(t); if (on === was) return; was = on; lay.style.visibility = on ? 'visible' : 'hidden'; lay.dataset.on = on ? '1' : ''; mine.forEach((e) => { e.style.visibility = on ? 'hidden' : ''; }); });
+      // it goes off as the row reaches the middle of the screen and again each time the row comes back there. A row that can't get to the middle goes off at the nearest scroll to it, and a board with nothing to scroll repeats every few seconds
+      // three blinks in about half a second, the middle one long enough to read; never more than three flashes a second, one plain change when motion is reduced
+      const END = 0.6, lit = c.reduce ? (t) => t >= 0 && t < END : (t) => (t >= 0 && t < 0.07) || (t > 0.13 && t < 0.44) || (t > 0.5 && t < END); let t = END, was = false, armed = true, prev = 0, rest = 0.4;
+      c.loop((dt) => {
+        const v = c.view(), max = Math.max(0, c.scroll.scrollHeight / c.k - v.h), d = v.top - clamp(y - v.h / 2, 0, max); t += dt; rest -= dt;
+        if (Math.abs(d) > v.h * 0.1 || (v.top < 1 && Math.abs(d) > v.h * 0.05) || (max < 1 && t > END + 4)) armed = true;
+        if (rest <= 0 && t > 1 && armed && c.sees(y) && (Math.abs(d) < v.h * 0.05 || (d * prev < 0 && Math.abs(prev) > v.h * 0.05 && Math.abs(d) < v.h * 0.15))) { t = 0; armed = false; } prev = d;
+        const on = lit(t); if (on === was) return; was = on; lay.style.visibility = on ? 'visible' : 'hidden'; lay.dataset.on = on ? '1' : ''; mine.forEach((e) => { e.style.visibility = on ? 'hidden' : ''; });
+      });
     },
     flip(c) {
       if (c.reduce) return; const ABC = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', wide = {}, first = c.words[0] && c.words[0].it; if (!first) return; for (const a of ABC) wide[a] = E.run(a, first.f, first.wt).w;
