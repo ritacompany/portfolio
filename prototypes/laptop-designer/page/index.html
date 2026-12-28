@@ -216,8 +216,19 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .savebox input,.rename{height:34px;border-radius:var(--r-field);background:var(--fill);border:1px solid transparent;padding:0 10px;outline:none;width:100%}
 .savebox input:focus,.rename:focus{border-color:var(--line3)}
 /* controls: the name (drag it to change the value), then number, then a slider under both */
-.group>summary{position:sticky;top:-14px;background:var(--bg);z-index:2}
-.group>summary .gr{margin-left:auto;margin-right:10px;font-size:var(--fs-s);color:var(--dim);font-weight:400;padding:3px 7px;border-radius:var(--r-small)}.group>summary .gr:hover{color:var(--text);background:var(--fill2)}
+.phead{border-bottom:0;padding-bottom:4px}
+/* top tabs: one solid block of icon buttons. Lower tabs: plain words on a line */
+.tops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:0 12px;padding:4px;border-radius:var(--r-card);background:var(--fill)}
+.tops button{position:relative;display:grid;justify-items:center;gap:5px;padding:9px 2px 8px;border-radius:var(--r-ctl);color:var(--muted);font-size:13px;font-weight:500;line-height:1.2}.tops svg{width:20px;height:20px}
+.tops button:hover{color:var(--text);background:var(--fill)}.tops button:active{background:var(--fill2)}.tops button[aria-selected=true]{background:var(--fill3);color:var(--text)}
+.subs{display:flex;gap:18px;padding:0 18px;margin-top:8px;border-bottom:1px solid var(--line)}.subs[hidden]{display:none}
+.subs button{position:relative;padding:10px 0 11px;color:var(--muted);font-size:13px;white-space:nowrap}.subs button:hover{color:var(--text)}.subs button[aria-selected=true]{color:var(--text)}.subs button[aria-selected=true]:after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;border-radius:1px;background:var(--text)}
+.tops button:focus-visible,.subs button:focus-visible{outline:2px solid #fff;outline-offset:1px;border-radius:var(--r-small)}
+.dot{display:none;position:absolute;width:5px;height:5px;border-radius:50%;background:currentColor}.did .dot{display:block}.tops .dot{top:8px;left:calc(50% + 13px)}.subs .dot{top:9px;right:-8px}
+#panelTabs{background:var(--bg);flex:none}
+.group{border:0}.ghead{display:flex;align-items:center;justify-content:space-between;min-height:28px;margin-bottom:10px}.ghead h2{margin:0;font-size:inherit;font-weight:500}
+.ghead .gr{font-size:var(--fs-s);color:var(--muted);padding:5px 8px;border-radius:var(--r-small)}.ghead .gr:hover{color:var(--text);background:var(--fill2)}.ghead .gr:active{background:var(--fill3)}
+.rail .rl{display:none}
 .group .hint{padding-bottom:12px}
 .ctl{display:grid;grid-template-columns:minmax(0,1fr) 28px 88px;align-items:center;column-gap:6px;padding-bottom:10px}
 .ctl .nm{color:var(--muted);font-size:13px;line-height:1.3;cursor:ew-resize;user-select:none;touch-action:pan-y}
@@ -257,22 +268,26 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   .top{order:0;position:relative;z-index:8}.stage{order:1;position:sticky;top:0;z-index:6;padding:12px 12px 60px;height:min(50dvh,470px);flex:none;overflow:hidden;border-bottom:1px solid var(--line);background:var(--stage)}
   .side{order:2;border:0}.panel{order:3}.looks{bottom:8px;right:112px;left:12px;justify-content:flex-start}.looks button{padding:0 10px}.top .saved{margin-left:auto}.top .sel{flex:1 1 100px;height:44px;order:3}.top .sp{display:none}.top .hold{order:4}.top #send{order:5}.top .hold .ghost,.top .solid{flex:none}.top .saved{order:1}.top .what{display:none}
   #starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hold .menu{right:0;top:50px}
-  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.group>summary{position:static}.savebox input,.savebox .solid{height:44px}.ctl .cp{width:34px;height:40px}.ctl.clr .cf input[type=text]{width:86px;padding:0 6px;font-size:15px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
+  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.savebox input,.savebox .solid{height:44px}.ctl .cp{width:34px;height:40px}.ctl.clr .cf input[type=text]{width:86px;padding:0 6px;font-size:15px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
+  /* on a phone or small tablet each side folds to one bar, on its own */
+  .side[hidden],.panel[hidden]{display:none!important}.tabs .ib,.side [data-collapse]{display:grid}
+  .rail:not([hidden]){display:block!important;width:auto;padding:6px 12px;border:0;border-bottom:1px solid var(--line)}.rail[data-rail=side]{order:2}.rail[data-rail=panel]{order:3}.rail .ib{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8px}.rail .rl{display:block;font-weight:500}
+  #panelTabs{position:sticky;top:min(50dvh,470px);z-index:5;padding-top:4px}.subs button{padding:14px 0}.ghead .gr{padding:12px 10px}
   .ctl .num{padding:0 7px}.ctl{grid-template-columns:minmax(0,1fr) 32px 100px}
 }
-@media (max-width:900px) and (min-width:600px){#paneDesign{columns:2;column-gap:28px}.group{break-inside:avoid}}
+@media (max-width:900px) and (min-width:600px){#paneDesign .group:not([hidden]){columns:2;column-gap:28px}.ghead,.group>.hint,.ctl.sws{column-span:all}.ctl{break-inside:avoid}}
 </style>
 </head>
 <body>
 <div class="app">
   <aside class="side" data-part="side" aria-label="Looks and versions" data-scroll-ok>
-    <div class="brandrow"><span class="brand">Laptop designer</span><button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <div class="brandrow"><span class="brand">Laptop designer</span><button class="ib" type="button" data-collapse="side" aria-label="Hide looks and versions" title="Hide looks and versions"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
     <div><span class="label">Your versions</span>
       <form class="savebox" id="saveForm"><input id="verName" type="text" maxlength="60" aria-label="Name for this version" placeholder="Name this version" autocomplete="off"><button class="solid" type="submit">Save</button></form>
       <div id="versions"></div></div>
     <div><span class="label">Start from</span><div id="starts" class="nav"></div></div>
   </aside>
-  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show looks and versions" title="Show looks and versions"><span class="rl">Looks and versions</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
   <main class="centre">
     <div class="top">
       <div class="seg" role="group" aria-label="Card state"><button type="button" data-h="0" aria-pressed="true">At rest</button><button type="button" data-h="1" aria-pressed="false">Hovered</button></div>
@@ -296,10 +311,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   </main>
   <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls" tabindex="0"></div>
   <aside class="panel" data-part="panel" aria-label="Controls">
-    <div class="tabs"><span style="padding:7px 8px;font-weight:500">Controls</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the controls" title="Hide the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div class="tabs phead"><span style="padding:7px 8px;font-weight:500">Controls</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the controls" title="Hide the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div id="panelTabs"></div>
     <div class="pane" id="paneDesign" data-scroll-ok></div>
   </aside>
-  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the controls" title="Show the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the controls" title="Show the controls"><span class="rl">Controls</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
 </div>
 <script>
 // Tool starter behaviour: collapsing sides, a draggable right panel, tabs, Figma style number fields,
@@ -5599,10 +5615,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const t3 = pa[b];
         E2 = t3.vertexShader, A3 = t3.fragmentShader;
       } else E2 = s2.vertexShader, A3 = s2.fragmentShader, l.update(s2), R2 = l.getVertexShaderID(s2), C2 = l.getFragmentShaderID(s2);
-      const P2 = t2.getRenderTarget(), L2 = t2.state.buffers.depth.getReversed(), U2 = true === v.isInstancedMesh, D2 = true === v.isBatchedMesh, N2 = !!s2.map, O2 = !!s2.matcap, F2 = !!M2, B3 = !!s2.aoMap, z2 = !!s2.lightMap, k2 = !!s2.bumpMap, V2 = !!s2.normalMap, H2 = !!s2.displacementMap, G2 = !!s2.emissiveMap, W2 = !!s2.metalnessMap, X2 = !!s2.roughnessMap, j2 = s2.anisotropy > 0, q2 = s2.clearcoat > 0, Y = s2.dispersion > 0, Z = s2.iridescence > 0, J = s2.sheen > 0, K = s2.transmission > 0, $2 = j2 && !!s2.anisotropyMap, Q = q2 && !!s2.clearcoatMap, tt = q2 && !!s2.clearcoatNormalMap, et = q2 && !!s2.clearcoatRoughnessMap, nt = Z && !!s2.iridescenceMap, it = Z && !!s2.iridescenceThicknessMap, rt2 = J && !!s2.sheenColorMap, st2 = J && !!s2.sheenRoughnessMap, at = !!s2.specularMap, ot2 = !!s2.specularColorMap, lt2 = !!s2.specularIntensityMap, ct2 = K && !!s2.transmissionMap, ht2 = K && !!s2.thicknessMap, ut2 = !!s2.gradientMap, pt2 = !!s2.alphaMap, mt2 = s2.alphaTest > 0, ft2 = !!s2.alphaHash, gt2 = !!s2.extensions;
+      const P2 = t2.getRenderTarget(), L2 = t2.state.buffers.depth.getReversed(), U2 = true === v.isInstancedMesh, D2 = true === v.isBatchedMesh, N2 = !!s2.map, O2 = !!s2.matcap, F2 = !!M2, B3 = !!s2.aoMap, z2 = !!s2.lightMap, k2 = !!s2.bumpMap, V2 = !!s2.normalMap, H2 = !!s2.displacementMap, G2 = !!s2.emissiveMap, W2 = !!s2.metalnessMap, X2 = !!s2.roughnessMap, j2 = s2.anisotropy > 0, q2 = s2.clearcoat > 0, Y = s2.dispersion > 0, Z = s2.iridescence > 0, J = s2.sheen > 0, K = s2.transmission > 0, $2 = j2 && !!s2.anisotropyMap, Q = q2 && !!s2.clearcoatMap, tt = q2 && !!s2.clearcoatNormalMap, et = q2 && !!s2.clearcoatRoughnessMap, nt = Z && !!s2.iridescenceMap, it = Z && !!s2.iridescenceThicknessMap, rt2 = J && !!s2.sheenColorMap, st2 = J && !!s2.sheenRoughnessMap, at2 = !!s2.specularMap, ot2 = !!s2.specularColorMap, lt2 = !!s2.specularIntensityMap, ct2 = K && !!s2.transmissionMap, ht2 = K && !!s2.thicknessMap, ut2 = !!s2.gradientMap, pt2 = !!s2.alphaMap, mt2 = s2.alphaTest > 0, ft2 = !!s2.alphaHash, gt2 = !!s2.extensions;
       let vt2 = 0;
       s2.toneMapped && (null !== P2 && true !== P2.isXRRenderTarget || (vt2 = t2.toneMapping));
-      const _t = { shaderID: b, shaderType: s2.type, shaderName: s2.name, vertexShader: E2, fragmentShader: A3, defines: s2.defines, customVertexShaderID: R2, customFragmentShaderID: C2, isRawShaderMaterial: true === s2.isRawShaderMaterial, glslVersion: s2.glslVersion, precision: p2, batching: D2, batchingColor: D2 && null !== v._colorsTexture, instancing: U2, instancingColor: U2 && null !== v.instanceColor, instancingMorph: U2 && null !== v.morphTexture, supportsVertexTextures: d2, outputColorSpace: null === P2 ? t2.outputColorSpace : true === P2.isXRRenderTarget ? P2.texture.colorSpace : Ke, alphaToCoverage: !!s2.alphaToCoverage, map: N2, matcap: O2, envMap: F2, envMapMode: F2 && M2.mapping, envMapCubeUVHeight: S3, aoMap: B3, lightMap: z2, bumpMap: k2, normalMap: V2, displacementMap: d2 && H2, emissiveMap: G2, normalMapObjectSpace: V2 && 1 === s2.normalMapType, normalMapTangentSpace: V2 && 0 === s2.normalMapType, metalnessMap: W2, roughnessMap: X2, anisotropy: j2, anisotropyMap: $2, clearcoat: q2, clearcoatMap: Q, clearcoatNormalMap: tt, clearcoatRoughnessMap: et, dispersion: Y, iridescence: Z, iridescenceMap: nt, iridescenceThicknessMap: it, sheen: J, sheenColorMap: rt2, sheenRoughnessMap: st2, specularMap: at, specularColorMap: ot2, specularIntensityMap: lt2, transmission: K, transmissionMap: ct2, thicknessMap: ht2, gradientMap: ut2, opaque: false === s2.transparent && 1 === s2.blending && false === s2.alphaToCoverage, alphaMap: pt2, alphaTest: mt2, alphaHash: ft2, combine: s2.combine, mapUv: N2 && f(s2.map.channel), aoMapUv: B3 && f(s2.aoMap.channel), lightMapUv: z2 && f(s2.lightMap.channel), bumpMapUv: k2 && f(s2.bumpMap.channel), normalMapUv: V2 && f(s2.normalMap.channel), displacementMapUv: H2 && f(s2.displacementMap.channel), emissiveMapUv: G2 && f(s2.emissiveMap.channel), metalnessMapUv: W2 && f(s2.metalnessMap.channel), roughnessMapUv: X2 && f(s2.roughnessMap.channel), anisotropyMapUv: $2 && f(s2.anisotropyMap.channel), clearcoatMapUv: Q && f(s2.clearcoatMap.channel), clearcoatNormalMapUv: tt && f(s2.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: et && f(s2.clearcoatRoughnessMap.channel), iridescenceMapUv: nt && f(s2.iridescenceMap.channel), iridescenceThicknessMapUv: it && f(s2.iridescenceThicknessMap.channel), sheenColorMapUv: rt2 && f(s2.sheenColorMap.channel), sheenRoughnessMapUv: st2 && f(s2.sheenRoughnessMap.channel), specularMapUv: at && f(s2.specularMap.channel), specularColorMapUv: ot2 && f(s2.specularColorMap.channel), specularIntensityMapUv: lt2 && f(s2.specularIntensityMap.channel), transmissionMapUv: ct2 && f(s2.transmissionMap.channel), thicknessMapUv: ht2 && f(s2.thicknessMap.channel), alphaMapUv: pt2 && f(s2.alphaMap.channel), vertexTangents: !!x2.attributes.tangent && (V2 || j2), vertexColors: s2.vertexColors, vertexAlphas: true === s2.vertexColors && !!x2.attributes.color && 4 === x2.attributes.color.itemSize, pointsUvs: true === v.isPoints && !!x2.attributes.uv && (N2 || pt2), fog: !!_, useFog: true === s2.fog, fogExp2: !!_ && _.isFogExp2, flatShading: true === s2.flatShading, sizeAttenuation: true === s2.sizeAttenuation, logarithmicDepthBuffer: u2, reverseDepthBuffer: L2, skinning: true === v.isSkinnedMesh, morphTargets: void 0 !== x2.morphAttributes.position, morphNormals: void 0 !== x2.morphAttributes.normal, morphColors: void 0 !== x2.morphAttributes.color, morphTargetsCount: w2, morphTextureStride: I2, numDirLights: o2.directional.length, numPointLights: o2.point.length, numSpotLights: o2.spot.length, numSpotLightMaps: o2.spotLightMap.length, numRectAreaLights: o2.rectArea.length, numHemiLights: o2.hemi.length, numDirLightShadows: o2.directionalShadowMap.length, numPointLightShadows: o2.pointShadowMap.length, numSpotLightShadows: o2.spotShadowMap.length, numSpotLightShadowsWithMaps: o2.numSpotLightShadowsWithMaps, numLightProbes: o2.numLightProbes, numClippingPlanes: a.numPlanes, numClipIntersection: a.numIntersection, dithering: s2.dithering, shadowMapEnabled: t2.shadowMap.enabled && h2.length > 0, shadowMapType: t2.shadowMap.type, toneMapping: vt2, decodeVideoTexture: N2 && true === s2.map.isVideoTexture && ai.getTransfer(s2.map.colorSpace) === Qe, decodeVideoTextureEmissive: G2 && true === s2.emissiveMap.isVideoTexture && ai.getTransfer(s2.emissiveMap.colorSpace) === Qe, premultipliedAlpha: s2.premultipliedAlpha, doubleSided: 2 === s2.side, flipSided: 1 === s2.side, useDepthPacking: s2.depthPacking >= 0, depthPacking: s2.depthPacking || 0, index0AttributeName: s2.index0AttributeName, extensionClipCullDistance: gt2 && true === s2.extensions.clipCullDistance && i.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (gt2 && true === s2.extensions.multiDraw || D2) && i.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: i.has("KHR_parallel_shader_compile"), customProgramCacheKey: s2.customProgramCacheKey() };
+      const _t = { shaderID: b, shaderType: s2.type, shaderName: s2.name, vertexShader: E2, fragmentShader: A3, defines: s2.defines, customVertexShaderID: R2, customFragmentShaderID: C2, isRawShaderMaterial: true === s2.isRawShaderMaterial, glslVersion: s2.glslVersion, precision: p2, batching: D2, batchingColor: D2 && null !== v._colorsTexture, instancing: U2, instancingColor: U2 && null !== v.instanceColor, instancingMorph: U2 && null !== v.morphTexture, supportsVertexTextures: d2, outputColorSpace: null === P2 ? t2.outputColorSpace : true === P2.isXRRenderTarget ? P2.texture.colorSpace : Ke, alphaToCoverage: !!s2.alphaToCoverage, map: N2, matcap: O2, envMap: F2, envMapMode: F2 && M2.mapping, envMapCubeUVHeight: S3, aoMap: B3, lightMap: z2, bumpMap: k2, normalMap: V2, displacementMap: d2 && H2, emissiveMap: G2, normalMapObjectSpace: V2 && 1 === s2.normalMapType, normalMapTangentSpace: V2 && 0 === s2.normalMapType, metalnessMap: W2, roughnessMap: X2, anisotropy: j2, anisotropyMap: $2, clearcoat: q2, clearcoatMap: Q, clearcoatNormalMap: tt, clearcoatRoughnessMap: et, dispersion: Y, iridescence: Z, iridescenceMap: nt, iridescenceThicknessMap: it, sheen: J, sheenColorMap: rt2, sheenRoughnessMap: st2, specularMap: at2, specularColorMap: ot2, specularIntensityMap: lt2, transmission: K, transmissionMap: ct2, thicknessMap: ht2, gradientMap: ut2, opaque: false === s2.transparent && 1 === s2.blending && false === s2.alphaToCoverage, alphaMap: pt2, alphaTest: mt2, alphaHash: ft2, combine: s2.combine, mapUv: N2 && f(s2.map.channel), aoMapUv: B3 && f(s2.aoMap.channel), lightMapUv: z2 && f(s2.lightMap.channel), bumpMapUv: k2 && f(s2.bumpMap.channel), normalMapUv: V2 && f(s2.normalMap.channel), displacementMapUv: H2 && f(s2.displacementMap.channel), emissiveMapUv: G2 && f(s2.emissiveMap.channel), metalnessMapUv: W2 && f(s2.metalnessMap.channel), roughnessMapUv: X2 && f(s2.roughnessMap.channel), anisotropyMapUv: $2 && f(s2.anisotropyMap.channel), clearcoatMapUv: Q && f(s2.clearcoatMap.channel), clearcoatNormalMapUv: tt && f(s2.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: et && f(s2.clearcoatRoughnessMap.channel), iridescenceMapUv: nt && f(s2.iridescenceMap.channel), iridescenceThicknessMapUv: it && f(s2.iridescenceThicknessMap.channel), sheenColorMapUv: rt2 && f(s2.sheenColorMap.channel), sheenRoughnessMapUv: st2 && f(s2.sheenRoughnessMap.channel), specularMapUv: at2 && f(s2.specularMap.channel), specularColorMapUv: ot2 && f(s2.specularColorMap.channel), specularIntensityMapUv: lt2 && f(s2.specularIntensityMap.channel), transmissionMapUv: ct2 && f(s2.transmissionMap.channel), thicknessMapUv: ht2 && f(s2.thicknessMap.channel), alphaMapUv: pt2 && f(s2.alphaMap.channel), vertexTangents: !!x2.attributes.tangent && (V2 || j2), vertexColors: s2.vertexColors, vertexAlphas: true === s2.vertexColors && !!x2.attributes.color && 4 === x2.attributes.color.itemSize, pointsUvs: true === v.isPoints && !!x2.attributes.uv && (N2 || pt2), fog: !!_, useFog: true === s2.fog, fogExp2: !!_ && _.isFogExp2, flatShading: true === s2.flatShading, sizeAttenuation: true === s2.sizeAttenuation, logarithmicDepthBuffer: u2, reverseDepthBuffer: L2, skinning: true === v.isSkinnedMesh, morphTargets: void 0 !== x2.morphAttributes.position, morphNormals: void 0 !== x2.morphAttributes.normal, morphColors: void 0 !== x2.morphAttributes.color, morphTargetsCount: w2, morphTextureStride: I2, numDirLights: o2.directional.length, numPointLights: o2.point.length, numSpotLights: o2.spot.length, numSpotLightMaps: o2.spotLightMap.length, numRectAreaLights: o2.rectArea.length, numHemiLights: o2.hemi.length, numDirLightShadows: o2.directionalShadowMap.length, numPointLightShadows: o2.pointShadowMap.length, numSpotLightShadows: o2.spotShadowMap.length, numSpotLightShadowsWithMaps: o2.numSpotLightShadowsWithMaps, numLightProbes: o2.numLightProbes, numClippingPlanes: a.numPlanes, numClipIntersection: a.numIntersection, dithering: s2.dithering, shadowMapEnabled: t2.shadowMap.enabled && h2.length > 0, shadowMapType: t2.shadowMap.type, toneMapping: vt2, decodeVideoTexture: N2 && true === s2.map.isVideoTexture && ai.getTransfer(s2.map.colorSpace) === Qe, decodeVideoTextureEmissive: G2 && true === s2.emissiveMap.isVideoTexture && ai.getTransfer(s2.emissiveMap.colorSpace) === Qe, premultipliedAlpha: s2.premultipliedAlpha, doubleSided: 2 === s2.side, flipSided: 1 === s2.side, useDepthPacking: s2.depthPacking >= 0, depthPacking: s2.depthPacking || 0, index0AttributeName: s2.index0AttributeName, extensionClipCullDistance: gt2 && true === s2.extensions.clipCullDistance && i.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (gt2 && true === s2.extensions.multiDraw || D2) && i.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: i.has("KHR_parallel_shader_compile"), customProgramCacheKey: s2.customProgramCacheKey() };
       return _t.vertexUv1s = c2.has(1), _t.vertexUv2s = c2.has(2), _t.vertexUv3s = c2.has(3), c2.clear(), _t;
     }, getProgramCacheKey: function(e2) {
       const n3 = [];
@@ -6104,12 +6120,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       false !== o[e2] && (t2.disable(e2), o[e2] = false);
     }
     it[t2.TEXTURE_2D] = nt(t2.TEXTURE_2D, t2.TEXTURE_2D, 1), it[t2.TEXTURE_CUBE_MAP] = nt(t2.TEXTURE_CUBE_MAP, t2.TEXTURE_CUBE_MAP_POSITIVE_X, 6), it[t2.TEXTURE_2D_ARRAY] = nt(t2.TEXTURE_2D_ARRAY, t2.TEXTURE_2D_ARRAY, 1, 1), it[t2.TEXTURE_3D] = nt(t2.TEXTURE_3D, t2.TEXTURE_3D, 1, 1), n2.setClear(0, 0, 0, 1), i.setClear(1), r.setClear(0), rt2(t2.DEPTH_TEST), i.setFunc(3), ct2(false), ht2(1), rt2(t2.CULL_FACE), lt2(0);
-    const at = { [y]: t2.FUNC_ADD, [M]: t2.FUNC_SUBTRACT, [S]: t2.FUNC_REVERSE_SUBTRACT };
-    at[103] = t2.MIN, at[104] = t2.MAX;
+    const at2 = { [y]: t2.FUNC_ADD, [M]: t2.FUNC_SUBTRACT, [S]: t2.FUNC_REVERSE_SUBTRACT };
+    at2[103] = t2.MIN, at2[104] = t2.MAX;
     const ot2 = { [w]: t2.ZERO, [E]: t2.ONE, [A]: t2.SRC_COLOR, [C]: t2.SRC_ALPHA, [N]: t2.SRC_ALPHA_SATURATE, [U]: t2.DST_COLOR, [P]: t2.DST_ALPHA, [R]: t2.ONE_MINUS_SRC_COLOR, [I]: t2.ONE_MINUS_SRC_ALPHA, [D]: t2.ONE_MINUS_DST_COLOR, [L]: t2.ONE_MINUS_DST_ALPHA, [O]: t2.CONSTANT_COLOR, [F]: t2.ONE_MINUS_CONSTANT_COLOR, [B]: t2.CONSTANT_ALPHA, [z]: t2.ONE_MINUS_CONSTANT_ALPHA };
     function lt2(e2, n3, i2, r2, s2, a2, o2, l2, c3, h2) {
       if (0 !== e2) {
-        if (false === d2 && (rt2(t2.BLEND), d2 = true), 5 === e2) s2 = s2 || n3, a2 = a2 || i2, o2 = o2 || r2, n3 === m && s2 === v || (t2.blendEquationSeparate(at[n3], at[s2]), m = n3, v = s2), i2 === f && r2 === g2 && a2 === _ && o2 === x2 || (t2.blendFuncSeparate(ot2[i2], ot2[r2], ot2[a2], ot2[o2]), f = i2, g2 = r2, _ = a2, x2 = o2), false !== l2.equals(b) && c3 === T2 || (t2.blendColor(l2.r, l2.g, l2.b, c3), b.copy(l2), T2 = c3), p2 = e2, k2 = false;
+        if (false === d2 && (rt2(t2.BLEND), d2 = true), 5 === e2) s2 = s2 || n3, a2 = a2 || i2, o2 = o2 || r2, n3 === m && s2 === v || (t2.blendEquationSeparate(at2[n3], at2[s2]), m = n3, v = s2), i2 === f && r2 === g2 && a2 === _ && o2 === x2 || (t2.blendFuncSeparate(ot2[i2], ot2[r2], ot2[a2], ot2[o2]), f = i2, g2 = r2, _ = a2, x2 = o2), false !== l2.equals(b) && c3 === T2 || (t2.blendColor(l2.r, l2.g, l2.b, c3), b.copy(l2), T2 = c3), p2 = e2, k2 = false;
         else if (e2 !== p2 || h2 !== k2) {
           if (m === y && v === y || (t2.blendEquation(t2.FUNC_ADD), m = y, v = y), h2) switch (e2) {
             case 1:
@@ -7303,7 +7319,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       function Z() {
         return null === T2 ? D2 : 1;
       }
-      let J, K, $2, Q, tt, et, nt, it, rt2, st2, at, ot2, lt2, ct2, ht2, ut2, dt2, pt2, mt2, ft2, gt2, vt2, _t, xt2, yt = i;
+      let J, K, $2, Q, tt, et, nt, it, rt2, st2, at2, ot2, lt2, ct2, ht2, ut2, dt2, pt2, mt2, ft2, gt2, vt2, _t, xt2, yt = i;
       function Mt2(t2, e2) {
         return n2.getContext(t2, e2);
       }
@@ -7317,7 +7333,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         throw console.error("THREE.WebGLRenderer: " + t2.message), t2;
       }
       function St2() {
-        J = new Ha(yt), J.init(), vt2 = new Wl(yt, J), K = new ya(yt, J, e, vt2), $2 = new kl(yt, J), K.reverseDepthBuffer && d2 && $2.buffers.depth.setReversed(true), Q = new Xa(yt), tt = new wl(), et = new Gl(yt, J, $2, tt, K, vt2, Q), nt = new Sa(y2), it = new Va(y2), rt2 = new ca(yt), _t = new _a(yt, rt2), st2 = new Ga(yt, rt2, Q, _t), at = new qa(yt, st2, rt2, Q), mt2 = new ja(yt, K, et), ut2 = new Ma(tt), ot2 = new Tl(y2, nt, it, J, K, _t, ut2), lt2 = new Ql(y2, tt), ct2 = new Cl(), ht2 = new Nl(J), pt2 = new va(y2, nt, it, $2, at, p2, l), dt2 = new Bl(y2, at, K), xt2 = new tc(yt, Q, K, $2), ft2 = new xa(yt, J, Q), gt2 = new Wa(yt, J, Q), Q.programs = ot2.programs, y2.capabilities = K, y2.extensions = J, y2.properties = tt, y2.renderLists = ct2, y2.shadowMap = dt2, y2.state = $2, y2.info = Q;
+        J = new Ha(yt), J.init(), vt2 = new Wl(yt, J), K = new ya(yt, J, e, vt2), $2 = new kl(yt, J), K.reverseDepthBuffer && d2 && $2.buffers.depth.setReversed(true), Q = new Xa(yt), tt = new wl(), et = new Gl(yt, J, $2, tt, K, vt2, Q), nt = new Sa(y2), it = new Va(y2), rt2 = new ca(yt), _t = new _a(yt, rt2), st2 = new Ga(yt, rt2, Q, _t), at2 = new qa(yt, st2, rt2, Q), mt2 = new ja(yt, K, et), ut2 = new Ma(tt), ot2 = new Tl(y2, nt, it, J, K, _t, ut2), lt2 = new Ql(y2, tt), ct2 = new Cl(), ht2 = new Nl(J), pt2 = new va(y2, nt, it, $2, at2, p2, l), dt2 = new Bl(y2, at2, K), xt2 = new tc(yt, Q, K, $2), ft2 = new xa(yt, J, Q), gt2 = new Wa(yt, J, Q), Q.programs = ot2.programs, y2.capabilities = K, y2.extensions = J, y2.properties = tt, y2.renderLists = ct2, y2.shadowMap = dt2, y2.state = $2, y2.info = Q;
       }
       St2();
       const bt = new Jl(y2, yt);
@@ -7415,7 +7431,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       }, this.clearStencil = function() {
         this.clear(false, false, true);
       }, this.dispose = function() {
-        n2.removeEventListener("webglcontextlost", wt, false), n2.removeEventListener("webglcontextrestored", At2, false), n2.removeEventListener("webglcontextcreationerror", Rt2, false), ct2.dispose(), ht2.dispose(), tt.dispose(), nt.dispose(), it.dispose(), at.dispose(), _t.dispose(), xt2.dispose(), ot2.dispose(), bt.dispose(), bt.removeEventListener("sessionstart", Bt2), bt.removeEventListener("sessionend", zt2), kt2.stop();
+        n2.removeEventListener("webglcontextlost", wt, false), n2.removeEventListener("webglcontextrestored", At2, false), n2.removeEventListener("webglcontextcreationerror", Rt2, false), ct2.dispose(), ht2.dispose(), tt.dispose(), nt.dispose(), it.dispose(), at2.dispose(), _t.dispose(), xt2.dispose(), ot2.dispose(), bt.dispose(), bt.removeEventListener("sessionstart", Bt2), bt.removeEventListener("sessionend", zt2), kt2.stop();
       }, this.renderBufferDirect = function(t2, e2, n3, i2, r2, s2) {
         null === e2 && (e2 = q2);
         const a2 = r2.isMesh && r2.matrixWorld.determinant() < 0, o2 = (function(t3, e3, n4, i3, r3) {
@@ -7546,11 +7562,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           else if (t2.isSprite) {
             if (!t2.frustumCulled || k2.intersectsSprite(t2)) {
               i2 && j2.setFromMatrixPosition(t2.matrixWorld).applyMatrix4(W2);
-              const e3 = at.update(t2), r3 = t2.material;
+              const e3 = at2.update(t2), r3 = t2.material;
               r3.visible && g2.push(t2, e3, r3, n3, j2.z, null);
             }
           } else if ((t2.isMesh || t2.isLine || t2.isPoints) && (!t2.frustumCulled || k2.intersectsObject(t2))) {
-            const e3 = at.update(t2), r3 = t2.material;
+            const e3 = at2.update(t2), r3 = t2.material;
             if (i2 && (void 0 !== t2.boundingSphere ? (null === t2.boundingSphere && t2.computeBoundingSphere(), j2.copy(t2.boundingSphere.center)) : (null === e3.boundingSphere && e3.computeBoundingSphere(), j2.copy(e3.boundingSphere.center)), j2.applyMatrix4(t2.matrixWorld).applyMatrix4(W2)), Array.isArray(r3)) {
               const i3 = e3.groups;
               for (let s2 = 0, a2 = i3.length; s2 < a2; s2++) {
@@ -12203,8 +12219,9 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   var cm = (k2, label, min, max, o = {}) => n(k2, label, min, max, 0.05, { unit: "cm", ...o });
   var pc2 = (k2, label, o = {}) => ({ k: k2, label, min: 0, max: 1, step: 0.01, x: 100, unit: "%", ...o });
   var col = (k2, label, o = {}) => ({ k: k2, label, type: "colour", ...o });
+  var TABS = [["shape", "Shape"], ["keyboard", "Keyboard"], ["finish", "Finish"], ["scene", "Scene"]];
   var GROUPS = [
-    { id: "size", label: "Proportions", open: true, items: [
+    { id: "size", tab: "shape", short: "Size", label: "Proportions", items: [
       cm("width", "Overall width", 20, 50),
       cm("depth", "Overall depth", 15, 38),
       cm("baseThick", "Base thickness", 0.4, 6),
@@ -12215,7 +12232,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       n("lidAngle", "Lid angle", 40, 160, 0.5, { unit: "°" }),
       cm("thumb", "Opening notch width", 0, 14)
     ] },
-    { id: "screen", label: "Screen", open: true, note: "The green picture always stays as it is. A bigger screen shows more green around the mark.", items: [
+    { id: "screen", tab: "shape", short: "Screen", label: "Screen", note: "The green picture always stays as it is. A bigger screen shows more green around the mark.", items: [
       cm("screenW", "Screen width", 8, 48, { made: true }),
       cm("screenH", "Screen height", 6, 38, { made: true }),
       mm("frameL", "Frame, left side", 0.15, 6),
@@ -12223,14 +12240,38 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       mm("frameT", "Frame, top", 0.15, 6),
       mm("frameB", "Frame, bottom", 0.15, 8),
       mm("rim", "Lid edge, width", 0, 1, { hint: "The thin line between the screen frame and the card" }),
-      col("cRim", "Lid edge, colour"),
       mm("screenRound", "Screen corner roundness", 0, 4),
       mm("screenDepth", "How deep the screen sits", 0, 1.5),
       { k: "notch", label: "Camera notch", type: "switch" },
       cm("notchW", "Notch width", 0.5, 14, { when: "notch" }),
       mm("notchH", "Notch height", 0.2, 4, { when: "notch" })
     ] },
-    { id: "keys", label: "Keyboard", open: true, items: [
+    { id: "pad", tab: "shape", short: "Trackpad", label: "Trackpad", items: [
+      cm("padW", "Trackpad width", 3, 34),
+      cm("padH", "Trackpad height", 1.5, 16),
+      cm("padX", "Move left or right", -10, 10),
+      cm("padY", "Move towards the keyboard", -14, 2, { hint: "A smaller trackpad has more room to move" }),
+      mm("padRound", "Trackpad corner roundness", 0, 4),
+      mm("padDepth", "How deep it sits", -0.8, 0.8, { hint: "Below zero it stands up" })
+    ] },
+    { id: "keystyle", tab: "keyboard", short: "Style", label: "Key style", items: [
+      { k: "keyStyle", label: "Style", type: "swatches", options: [["flat", "Laptop"], ["low", "Low and soft"], ["desk", "Desktop"], ["tall", "Old computer"], ["round", "Typewriter"]] },
+      col("cRing", "Metal rims", { when: "keyStyle", only: ["round"] })
+    ] },
+    { id: "keycols", tab: "keyboard", short: "Colours", label: "Key colours", note: "Patterns share out the colours below: letter keys are the plain ones, outer keys are the coloured ones and the top row colour is the second colour.", items: [
+      { k: "keyLayout", label: "Colour pattern", type: "swatches", options: [["one", "All one colour"], ["own", "By group"], ["esc", "Escape only"], ["pair", "Escape and return"], ["trio", "With spacebar"], ["arrows", "With arrows"], ["edge", "Outer edge"], ["pop", "Edge and ends"], ["popspace", "Edge and space"], ["stripe", "Striped edge"], ["fade", "Fade across"]] },
+      { k: "keySwap", label: "Swap plain and coloured", type: "switch" },
+      col("cKeys", "Letter keys", { hint: "Numbers, symbols" }),
+      col("cKeysMod", "Outer keys", { hint: "Tab, shift, arrows" }),
+      col("cKeysTop", "Top row keys"),
+      col("cKeysSpace", "Spacebar"),
+      col("cBed", "Between the keys"),
+      { k: "accentKeys", label: "Accent keys", type: "select", options: [["none", "None"], ["few", "Escape, return and space"], ["arrows", "Arrow keys"], ["words", "Keys with words"], ["top", "Top row"], ["sweep", "Three colours across"]] },
+      col("cAcc1", "Accent one", { when: "accentKeys" }),
+      col("cAcc2", "Accent two", { when: "accentKeys", only: ["few", "sweep"] }),
+      col("cAcc3", "Accent three", { when: "accentKeys", only: ["sweep"] })
+    ] },
+    { id: "keys", tab: "keyboard", short: "Layout", label: "Key size and spacing", items: [
       cm("kbW", "Keyboard width", 14, 46),
       cm("kbH", "Keyboard height", 5, 20),
       cm("kbX", "Move left or right", -8, 8),
@@ -12243,68 +12284,31 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       pc2("keyTaper", "Narrower towards the top"),
       mm("keySink", "How far keys sink in", 0.02, 1)
     ] },
-    { id: "keylook", label: "Key style and pattern", open: true, note: "Patterns only use the key colours you already have: letter keys are the plain ones, outer keys are the coloured ones and the top row colour is the second colour.", items: [
-      { k: "keyStyle", label: "Key style", type: "swatches", options: [["flat", "Laptop"], ["low", "Low and soft"], ["desk", "Desktop"], ["tall", "Old computer"], ["round", "Typewriter"]] },
-      col("cRing", "Metal rims", { when: "keyStyle", only: ["round"] }),
-      { k: "keyLayout", label: "Colour pattern", type: "swatches", options: [["own", "By group"], ["esc", "Escape only"], ["pair", "Escape and return"], ["trio", "With spacebar"], ["arrows", "With arrows"], ["edge", "Outer edge"], ["pop", "Edge and ends"], ["popspace", "Edge and space"], ["stripe", "Striped edge"], ["fade", "Fade across"]] },
-      { k: "keySwap", label: "Swap plain and coloured", type: "switch" }
-    ] },
-    { id: "letters", label: "Letters on the keys", items: [
+    { id: "letters", tab: "keyboard", short: "Letters", label: "Letters on the keys", items: [
       { k: "letters", label: "Show letters", type: "switch" },
       mm("letterSize", "Letter size", 0.15, 1.2, { when: "letters" }),
       pc2("letterSpace", "Space between letters", { min: -0.05, max: 0.5, when: "letters" }),
       n("letterWeight", "Letter weight", 100, 900, 10, { when: "letters" }),
-      col("cLetters", "Letter colour", { when: "letters" })
+      col("cLetters", "Print on letter keys", { when: "letters" }),
+      col("cLettersMod", "Print on outer keys", { when: "letters" }),
+      col("cLettersTop", "Print on top row", { when: "letters" })
     ] },
-    { id: "pad", label: "Trackpad", items: [
-      cm("padW", "Trackpad width", 3, 34),
-      cm("padH", "Trackpad height", 1.5, 16),
-      cm("padX", "Move left or right", -10, 10),
-      cm("padY", "Move towards the keyboard", -14, 2, { hint: "A smaller trackpad has more room to move" }),
-      mm("padRound", "Trackpad corner roundness", 0, 4),
-      mm("padDepth", "How deep it sits", -0.8, 0.8, { hint: "Below zero it stands up" })
+    { id: "colours", tab: "finish", short: "Colours", label: "Case and screen colours", items: [
+      col("cCase", "Case"),
+      col("cSides", "Case edges"),
+      col("cBack", "Lid back"),
+      col("cRim", "Lid edge"),
+      col("cFrame", "Screen frame"),
+      col("cPad", "Trackpad")
     ] },
-    { id: "material", label: "Material", open: true, note: "A material sets shine and metal look for you. You can still change them under Surface.", items: [
+    { id: "material", tab: "finish", short: "Material", label: "Material", note: "A material sets shine and metal look for you. You can still change them under Surface.", items: [
       { k: "material", label: "Case material", type: "swatches", options: [["none", "Plain"], ["satin", "Satin metal"], ["gloss", "Glossy plastic"], ["rubber", "Soft rubber"], ["onyx", "Onyx"], ["terrazzo", "Terrazzo"]] },
       { k: "matKeys", label: "On the keys too", type: "switch", when: "material" },
       n("matSize", "Pattern size", 0.3, 3, 0.01, { x: 100, unit: "%", when: "material", only: ["onyx", "terrazzo"] }),
       pc2("matMix", "Mix in your case colours", { when: "material", only: ["onyx", "terrazzo"] }),
       pc2("mirror", "Screen reflection")
     ] },
-    { id: "glow", label: "Screen glow", open: true, note: "The screen lights up the keys, the case and the air around them like an old TV. The picture itself stays as it is.", items: [
-      { k: "glowLook", label: "Glow", type: "swatches", options: [["none", "Off"], ["soft", "Soft"], ["tv", "Old TV"], ["night", "Dark room"]] },
-      pc2("glow", "Strength", { when: "glowLook" }),
-      pc2("glowReach", "How far it spreads", { when: "glowLook" }),
-      pc2("glowRoom", "Light in the air", { when: "glowLook" }),
-      pc2("glowHaze", "Haze around the screen", { when: "glowLook" }),
-      pc2("glowDim", "Dim the other lights", { when: "glowLook" }),
-      pc2("glowFlicker", "Flicker", { when: "glowLook" }),
-      { k: "glowOwn", label: "Take the colour from the picture", type: "switch", when: "glowLook" },
-      col("cGlow", "Glow colour", { when: "glowLook", unless: "glowOwn" })
-    ] },
-    { id: "colours", label: "Colours", open: true, items: [
-      col("cCase", "Case"),
-      col("cSides", "Case edges"),
-      col("cBack", "Lid back"),
-      col("cRim", "Lid edge"),
-      col("cFrame", "Screen frame"),
-      col("cKeys", "Letter keys", { hint: "Numbers, symbols" }),
-      col("cKeysMod", "Outer keys", { hint: "Tab, shift, arrows" }),
-      col("cKeysTop", "Top row keys"),
-      col("cKeysSpace", "Spacebar"),
-      col("cLetters", "Print on letter keys"),
-      col("cLettersMod", "Print on outer keys"),
-      col("cLettersTop", "Print on top row"),
-      col("cPad", "Trackpad"),
-      col("cBed", "Between the keys"),
-      { k: "accentKeys", label: "Accent keys", type: "select", options: [["none", "None"], ["few", "Escape, return and space"], ["arrows", "Arrow keys"], ["words", "Keys with words"], ["top", "Top row"], ["sweep", "Three colours across"]] },
-      col("cAcc1", "Accent one", { when: "accentKeys" }),
-      col("cAcc2", "Accent two", { when: "accentKeys", only: ["few", "sweep"] }),
-      col("cAcc3", "Accent three", { when: "accentKeys", only: ["sweep"] }),
-      col("cDark", "Dark card background"),
-      col("cLight", "Light card background")
-    ] },
-    { id: "surface", label: "Surface", open: true, note: "Each runs from none to strong, and you can mix them.", items: [
+    { id: "surface", tab: "finish", short: "Surface", label: "Surface", note: "Each runs from none to strong, and you can mix them.", items: [
       pc2("shine", "Shine"),
       pc2("metal", "Metal look"),
       pc2("grain", "Grain"),
@@ -12315,7 +12319,18 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       pc2("dots", "Dotted shading"),
       n("dotSize", "Dot size", 1, 6, 0.5, { unit: "px" })
     ] },
-    { id: "light", label: "Light", items: [
+    { id: "glow", tab: "scene", short: "Glow", label: "Screen glow", note: "The screen lights up the keys, the case and the air around them like an old TV. The picture itself stays as it is.", items: [
+      { k: "glowLook", label: "Glow", type: "swatches", options: [["none", "Off"], ["soft", "Soft"], ["tv", "Old TV"], ["night", "Dark room"]] },
+      pc2("glow", "Strength", { when: "glowLook" }),
+      pc2("glowReach", "How far it spreads", { when: "glowLook" }),
+      pc2("glowRoom", "Light in the air", { when: "glowLook" }),
+      pc2("glowHaze", "Haze around the screen", { when: "glowLook" }),
+      pc2("glowDim", "Dim the other lights", { when: "glowLook" }),
+      pc2("glowFlicker", "Flicker", { when: "glowLook" }),
+      { k: "glowOwn", label: "Take the colour from the picture", type: "switch", when: "glowLook" },
+      col("cGlow", "Glow colour", { when: "glowLook", unless: "glowOwn" })
+    ] },
+    { id: "light", tab: "scene", short: "Light", label: "Light", items: [
       n("light", "Main light", 0, 5, 0.02),
       n("fill", "Soft light all round", 0, 3, 0.02),
       n("lightTurn", "Light from left or right", -180, 180, 1, { unit: "°" }),
@@ -12325,13 +12340,15 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       pc2("edgeLight", "Coloured edge light"),
       col("cEdge", "Edge light colour")
     ] },
-    { id: "view", label: "View on the card", items: [
+    { id: "view", tab: "scene", short: "View", label: "View on the card", items: [
       n("turn", "Turn", -180, 180, 0.5, { unit: "°" }),
       n("tip", "Tip forward or back", -90, 90, 0.5, { unit: "°" }),
       n("lean", "Lean", -180, 180, 0.1, { unit: "°" }),
       n("size", "Size in the card", 40, 160, 1, { unit: "%" }),
       n("height", "Move up or down", -80, 80, 1, { unit: "px" }),
       { k: "card", label: "Card at rest", type: "select", options: [["dark", "Dark"], ["light", "Light"]] },
+      col("cDark", "Dark card background"),
+      col("cLight", "Light card background"),
       n("hoverTurn", "Hover: extra turn", -60, 60, 0.2, { unit: "°" }),
       n("hoverSize", "Hover: size", 80, 150, 0.5, { unit: "%" }),
       { k: "hoverLight", label: "Hover swaps the card colour", type: "switch" }
@@ -12678,7 +12695,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       const lim = Math.min(u2, Math.min(w2, h) / 2 / (m + 1));
       stairs = stairs.map((p2) => [p2[0] * lim, p2[1] * lim]);
     }
-    const at = (i) => {
+    const at2 = (i) => {
       const X2 = w2 / 2 - i, Y = h / 2 - i, rr2 = Math.max(r - i, 0), out = [];
       CORNERS.forEach(([sx, sy], q2) => {
         const c2 = [];
@@ -12700,7 +12717,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       }
       if (o.mid !== void 0 && (q2 === 1 || q2 === 3)) normals.push([c2[0], 0]);
     });
-    return { at, normals: stairs ? null : normals };
+    return { at: at2, normals: stairs ? null : normals };
   }
   var Mesh = class {
     constructor() {
@@ -12851,12 +12868,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     return [mix(lo2, hi2, c2) * 2 - 1, 2 * da2 * mix(mix(q2 - p2, t2 - r, b), mix(Q - P2, Z - R2, b), c2), 2 * db2 * mix(f1 - f0, g1 - g0, c2), 2 * dc2 * (hi2 - lo2)];
   }
   function uneven(m, amount) {
-    const k2 = 0.23, at = (p2) => {
+    const k2 = 0.23, at2 = (p2) => {
       const x2 = p2[0] * k2, y2 = p2[1] * k2, z2 = p2[2] * k2;
       return [slope(x2, y2, z2, 11), slope(x2, y2, z2, 12), slope(x2, y2, z2, 13)];
     };
     for (let i = 0; i < m.p.length; i++) {
-      const p2 = m.p[i], n2 = m.n[i], f = at(p2), e = amount * 1.7 * k2, v = [0, 1, 2].map((a) => n2[a] - (f[0][a + 1] * n2[0] + f[1][a + 1] * n2[1] + f[2][a + 1] * n2[2]) * e), l = Math.hypot(v[0], v[1], v[2]) || 1;
+      const p2 = m.p[i], n2 = m.n[i], f = at2(p2), e = amount * 1.7 * k2, v = [0, 1, 2].map((a) => n2[a] - (f[0][a + 1] * n2[0] + f[1][a + 1] * n2[1] + f[2][a + 1] * n2[2]) * e), l = Math.hypot(v[0], v[1], v[2]) || 1;
       m.n[i] = [v[0] / l, v[1] / l, v[2] / l];
       m.p[i] = [p2[0] + f[0][0] * amount, p2[1] + f[1][0] * amount, p2[2] + f[2][0] * amount];
     }
@@ -12938,7 +12955,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   function wears(S3, i) {
     const m = S3.keyLayout, g2 = keyGroup(i), end = i === 0 || i === 54, arrow = i === 67 || i > 74, edge = g2 === 1 && !arrow || i > 4 && i < 9 || i === 13;
     let w2 = 0;
-    if (m === "own") w2 = g2;
+    if (m === "one") w2 = 0;
+    else if (m === "own") w2 = g2;
     else if (m === "esc") w2 = i === 0 ? 1 : 0;
     else if (m === "pair") w2 = end ? 1 : 0;
     else if (m === "trio") w2 = end || i === 72 ? 1 : 0;
@@ -12948,7 +12966,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     else if (m === "popspace") w2 = end || i === 72 ? 2 : edge ? 1 : 0;
     else if (m === "stripe") w2 = i === 0 || i === 13 || g2 === 1 && !arrow ? 1 + [0, 14, 28, 42, 55, 68].filter((q2) => i >= q2).length % 2 : 0;
     else {
-      const at = [0, 14, 28, 42, 55, 68, 999], r = at.findIndex((q2) => i < q2) - 1, n2 = Math.min(at[r + 1], 78) - at[r], t2 = (i - at[r]) / (n2 - 1) + (hash(i, 3, 0, 61) - 0.5) * 0.14;
+      const at2 = [0, 14, 28, 42, 55, 68, 999], r = at2.findIndex((q2) => i < q2) - 1, n2 = Math.min(at2[r + 1], 78) - at2[r], t2 = (i - at2[r]) / (n2 - 1) + (hash(i, 3, 0, 61) - 0.5) * 0.14;
       w2 = t2 < 0.3 ? 0 : t2 < 0.64 ? 2 : 1;
     }
     return S3.keySwap && w2 < 2 ? 1 - w2 : w2;
@@ -13112,7 +13130,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       out.push(m);
       return m;
     };
-    const at = { cy: d2.low + d2.LH / 2, step: d2.step }, line = outline(d2.W, d2.LH, S3.corner, d2.n, at), shell = add("lid", "lidBack"), side = add("lidEdge", "lidRim"), e = Math.min(S3.edge, d2.LT * 0.45);
+    const at2 = { cy: d2.low + d2.LH / 2, step: d2.step }, line = outline(d2.W, d2.LH, S3.corner, d2.n, at2), shell = add("lid", "lidBack"), side = add("lidEdge", "lidRim"), e = Math.min(S3.edge, d2.LT * 0.45);
     const under = e > 0 ? roundBottom(0, -d2.LT, e, d2.seg) : [[0, -d2.LT, 0]], even = clamp((0.4 - e) / 0.2, 0, 1), over = e > 0 ? roundTop(0, 0, e, d2.seg).map(([i, z2, t2], k3) => [i, z2, k3 ? mix(t2, HALF, even) : t2]) : [[0, 0, 0]];
     fan(shell, line.at(under[0][0]).flat(), -d2.LT, -1);
     loft(side, line, [...under, ...over]);
@@ -13625,7 +13643,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       const r = this.u.uRect.value, d2 = sizes(S3), cam = this.camera, u2 = this.march.material.uniforms, key = [cam.projectionMatrix.elements, this.pivot.quaternion.toArray(), this.pivot.scale.x, r.toArray(), d2.T, d2.W, d2.D, S3.lidAngle, S3.glowReach, S3.glowOwn].join();
       if (key === this.airKey) return;
       this.airKey = key;
-      const lid2 = this.groups.lid.matrixWorld, root = u2.uToB.value.copy(this.root.matrixWorld).invert(), at = new Ci(), c2 = new Kr(), uv = this.u.uUv.value;
+      const lid2 = this.groups.lid.matrixWorld, root = u2.uToB.value.copy(this.root.matrixWorld).invert(), at2 = new Ci(), c2 = new Kr(), uv = this.u.uUv.value;
       u2.uToL.value.copy(back);
       u2.uBack.value.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse).invert();
       u2.uEye.value.copy(cam.position);
@@ -13635,7 +13653,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       u2.uMid.value.set(r.x, r.y, 14).applyMatrix4(lid2);
       for (let k2 = 0; k2 < 12; k2++) {
         const x2 = (k2 % 4 - 1.5) / 4 * r.z, y2 = ((k2 / 4 | 0) - 1) / 3 * r.w;
-        u2.uSpot.value[k2].copy(at.set(r.x + x2, r.y + y2, 0.012).applyMatrix4(lid2).applyMatrix4(root));
+        u2.uSpot.value[k2].copy(at2.set(r.x + x2, r.y + y2, 0.012).applyMatrix4(lid2).applyMatrix4(root));
         if (!S3.glowOwn) {
           u2.uSpotC.value[k2].set(1, 1, 1);
           continue;
@@ -13689,7 +13707,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     if (x2 !== void 0) e.textContent = x2;
     return e;
   };
-  var st = window.Tool.store("laptop-designer-v1", { s: TODAY, from: "today", at: 0, versions: [], gone: [], compare: "", open: {} });
+  var st = window.Tool.store("laptop-designer-v1", { s: TODAY, from: "today", at: 0, versions: [], gone: [], compare: "", tab: "shape", sub: {} });
   var g = () => st.get();
   var presetOf = (id2) => PRESETS.find((p2) => p2.id === id2);
   var S2 = clean(g().s);
@@ -13831,8 +13849,9 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     const s = { keyLayout: v, keySwap: false };
     return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + data_default.keys.map(([a, b, c2, d2], n2) => `<rect class="w${wears(s, n2)}" x="${a.toFixed(2)}" y="${(-d2).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d2 - c2).toFixed(2)}" rx=".25"/>`).join("") + "</svg>";
   }
+  var layoutTo = (v) => ({ keyLayout: v, ...v === "one" ? { accentKeys: "none" } : {} });
   var val = (i) => i.made ? MADE[i.k].get(S2) : S2[i.k];
-  var put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "glowLook" ? glowTo(v) : i.k === "keyStyle" ? styleTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
+  var put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "glowLook" ? glowTo(v) : i.k === "keyStyle" ? styleTo(v) : i.k === "keyLayout" ? layoutTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
   var shown = (i, v) => +(v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0);
   function resetButton(i, get, name) {
     const b = el2("button", "rs");
@@ -13961,7 +13980,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         box.append(b);
         return b;
       });
-      const tip = i.k === "keyLayout" && el2("p", "hint", "Your outer keys and letter keys are the same colour, so patterns barely show. Give the outer keys their own colour under Colours.");
+      const tip = i.k === "keyLayout" && el2("p", "hint", "Your outer keys and letter keys are the same colour, so patterns barely show. Give the outer keys their own colour below.");
       if (tip) {
         tip.style.gridColumn = "1/-1";
         box.prepend(tip);
@@ -13970,7 +13989,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       r.after = box;
       r.sync = (v) => {
         for (const b of bs2) b.setAttribute("aria-pressed", String(b.dataset.v === v));
-        if (tip) tip.hidden = S2.cKeys !== S2.cKeysMod;
+        if (tip) tip.hidden = v === "one" || S2.cKeys !== S2.cKeysMod;
         if (i.k === "keyLayout") ["cKeys", "cKeysMod", "cKeysTop", "cKeysSpace"].forEach((k2, n2) => box.style.setProperty("--w" + (S2.keySwap && n2 < 2 ? 1 - n2 : n2), S2[k2]));
       };
     } else if (i.type === "select") {
@@ -14054,31 +14073,92 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     rows.push(r);
     return row;
   }
+  var ICONS = { shape: '<path d="M4 14V5.5h12V14M2 14.5h16"/>', keyboard: '<rect x="2" y="5" width="16" height="10" rx="2"/><path d="M5 8.4h.1M8.3 8.4h.1M11.6 8.4h.1M14.9 8.4h.1M6 11.8h8"/>', finish: '<path d="M10 2.8s5 5.4 5 9a5 5 0 01-10 0c0-3.6 5-9 5-9z"/>', scene: '<circle cx="10" cy="10" r="3.2"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8L6 6M14 14l1.2 1.2M15.2 4.8L14 6M6 14l-1.2 1.2"/>' };
+  var inTab = (t2) => GROUPS.filter((q2) => q2.tab === t2);
+  var at = () => {
+    const t2 = TABS.some((q2) => q2[0] === g().tab) ? g().tab : "shape", sub = g().sub || {};
+    return [t2, inTab(t2).some((q2) => q2.id === sub[t2]) ? sub[t2] : inTab(t2)[0].id];
+  };
+  function goTab(id2, focus) {
+    const gr2 = GROUPS.find((q2) => q2.id === id2), t2 = gr2 ? gr2.tab : id2;
+    st.set({ tab: t2, ...gr2 ? { sub: { ...g().sub, [t2]: id2 } } : {} });
+    showTab();
+    if (focus) $((gr2 ? "sub-" : "top-") + id2).focus({ preventScroll: true });
+    $("paneDesign").scrollTop = 0;
+    const p2 = document.querySelector(".panel"), over = $("stage").getBoundingClientRect().bottom - p2.getBoundingClientRect().top;
+    if (innerWidth <= 900 && over > 1) scrollBy(0, -over);
+  }
+  function showTab() {
+    const [t2, s] = at(), mark = (b, on) => {
+      b.setAttribute("aria-selected", String(on));
+      b.tabIndex = on ? 0 : -1;
+    };
+    for (const [id2] of TABS) {
+      mark($("top-" + id2), id2 === t2);
+      $("subs-" + id2).hidden = id2 !== t2;
+    }
+    for (const q2 of GROUPS) {
+      mark($("sub-" + q2.id), q2.id === s);
+      q2.el.hidden = q2.id !== s;
+    }
+  }
+  function tabRow(name, items, prefix, cls) {
+    const row = el2("div", cls);
+    row.setAttribute("role", "tablist");
+    row.setAttribute("aria-label", name);
+    for (const [id2, text, icon2] of items) {
+      const b = el2("button");
+      b.type = "button";
+      b.id = prefix + id2;
+      b.setAttribute("role", "tab");
+      if (prefix === "sub-") b.setAttribute("aria-controls", "group-" + id2);
+      else b.setAttribute("aria-controls", "subs-" + id2);
+      if (icon2) b.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon2 + "</svg>");
+      b.append(el2("span", "", text), el2("i", "dot"));
+      b.onclick = () => goTab(id2);
+      row.append(b);
+    }
+    row.onkeydown = (e) => {
+      const n2 = items.length, i = items.findIndex((q2) => prefix + q2[0] === e.target.id), k2 = { ArrowRight: i + 1, ArrowLeft: i - 1 + n2, Home: 0, End: n2 - 1 }[e.key];
+      if (i < 0 || k2 === void 0) return;
+      e.preventDefault();
+      goTab(items[k2 % n2][0], true);
+    };
+    return row;
+  }
   function buildPanel() {
+    const bar = $("panelTabs");
+    bar.append(tabRow("Part of the laptop", TABS.map(([id2, text]) => [id2, text, ICONS[id2]]), "top-", "tops"));
+    for (const [id2, text] of TABS) {
+      const r = tabRow(text, inTab(id2).map((q2) => [q2.id, q2.short]), "sub-", "subs");
+      r.id = "subs-" + id2;
+      bar.append(r);
+    }
     for (const gr2 of GROUPS) {
-      const d2 = el2("details", "group"), s = el2("summary"), b = el2("button", "gr", "Reset");
-      d2.open = g().open[gr2.id] ?? !!gr2.open;
+      const d2 = el2("section", "group"), s = el2("div", "ghead"), b = el2("button", "gr", "Reset");
       b.type = "button";
       b.setAttribute("aria-label", "Reset " + gr2.label.toLowerCase());
-      s.append(el2("span", "", gr2.label), b);
-      s.insertAdjacentHTML("beforeend", '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg>');
-      b.onclick = (e) => {
-        e.preventDefault();
+      d2.id = "group-" + gr2.id;
+      d2.setAttribute("role", "tabpanel");
+      d2.setAttribute("aria-labelledby", "sub-" + gr2.id);
+      s.append(el2("h2", "", gr2.label), b);
+      b.onclick = () => {
         const q2 = start(), p2 = {};
         for (const i of gr2.items) if (!i.made) p2[i.k] = q2[i.k];
         if (gr2.id === "material") Object.assign(p2, materialTo(q2.material));
-        if (gr2.id === "keylook") Object.assign(p2, styleTo(q2.keyStyle));
+        if (gr2.id === "keystyle") Object.assign(p2, styleTo(q2.keyStyle));
         if (gr2.id === "screen") Object.assign(p2, { width: S2.width, lidHeight: S2.lidHeight });
         change(p2, "g" + gr2.id);
       };
       d2.append(s);
       if (gr2.note) d2.append(el2("p", "hint", gr2.note));
       for (const i of gr2.items) d2.append(control(i, gr2.id));
-      d2.ontoggle = () => st.set({ open: { ...g().open, [gr2.id]: d2.open } });
       d2.dataset.g = gr2.id;
       $("paneDesign").append(d2);
       gr2.b = b;
+      gr2.el = d2;
     }
+    showTab();
   }
   function syncPanel() {
     const q2 = start();
@@ -14093,6 +14173,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       const v = val(i), w2 = i.made ? MADE[i.k].get(q2) : q2[i.k];
       return typeof v === "number" ? Math.abs(v - w2) < 1e-6 : v === w2;
     });
+    for (const gr2 of GROUPS) $("sub-" + gr2.id).classList.toggle("did", !gr2.b.hidden);
+    for (const [t2] of TABS) $("top-" + t2).classList.toggle("did", inTab(t2).some((q3) => !q3.b.hidden));
     $("undo").disabled = !past.length;
     $("redo").disabled = !future.length;
     $("undo").style.opacity = past.length ? 1 : 0.35;
@@ -14255,12 +14337,12 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   }
   var renaming = "";
   function lists() {
-    const at = g().from, box = $("starts");
+    const at2 = g().from, box = $("starts");
     box.textContent = "";
     for (const p2 of PRESETS) {
       const b = el2("button", "look");
       b.type = "button";
-      b.setAttribute("aria-current", String(at === p2.id));
+      b.setAttribute("aria-current", String(at2 === p2.id));
       b.append(thumb(p2.id, clean(p2.s)), el2("span", "", p2.name));
       b.onclick = () => begin({ ...clean(p2.s), ...Object.fromEntries(VIEW.map((k2) => [k2, S2[k2]])) }, p2.id);
       box.append(b);
@@ -14269,7 +14351,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     vs.textContent = "";
     if (!g().versions.length) vs.append(Object.assign(el2("p", "hint", "Save a version to keep it here and compare it with others."), { style: "padding:0 8px" }));
     for (const v of g().versions) {
-      const on = at === v.id;
+      const on = at2 === v.id;
       if (renaming === v.id) {
         const i = el2("input", "rename");
         i.value = v.name;
@@ -14472,14 +14554,12 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     for (const gr2 of GROUPS) {
       const l = [];
       for (const i of gr2.items) {
-        if (gr2.id === "colours" && i.k === "cRim") continue;
-        if (gr2.id === "letters" && i.k === "cLetters") continue;
         const v = val(i), w2 = i.made ? MADE[i.k].get(q2) : q2[i.k];
         if (typeof v === "number" ? Math.abs(v - w2) < 1e-6 : v === w2) continue;
         const f = (z2) => typeof z2 === "number" ? shown(i, z2) + (i.unit ? (/^[°%]/.test(i.unit) ? "" : " ") + i.unit : "") : typeof z2 === "boolean" ? z2 ? "on" : "off" : i.options ? i.options.find((o) => o[0] === z2)[1] : z2;
         l.push("  " + i.label + ": " + f(v) + " (was " + f(w2) + ")");
       }
-      if (l.length) out.push(gr2.label, ...l);
+      if (l.length) out.push(TABS.find((t2) => t2[0] === gr2.tab)[1] + ", " + gr2.label.toLowerCase(), ...l);
     }
     return out;
   }
@@ -14489,9 +14569,9 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     if (db) db.doc("designer/sent").set({ text, s: S2, at: Date.now() }).catch(() => {
     });
   }
-  function zoomTo(z2, at) {
+  function zoomTo(z2, at2) {
     z2 = Math.max(1, Math.min(6, z2));
-    const r = z2 / close, c2 = at || [0, 0];
+    const r = z2 / close, c2 = at2 || [0, 0];
     pan = z2 === 1 ? [0, 0] : [c2[0] - (c2[0] - pan[0]) * r, c2[1] - (c2[1] - pan[1]) * r];
     close = z2;
     paint();
@@ -14622,7 +14702,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     connect();
     window.__designer = { get S() {
       return S2;
-    }, set: (p2) => change(p2, "test" + Math.random()), A: A2, glb, file, words, settle: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) };
+    }, set: (p2) => change(p2, "test" + Math.random()), A: A2, glb, file, words, show: (k2) => goTab((GROUPS.find((q2) => q2.id === k2) || GROUPS.find((q2) => q2.items.some((i) => i.k === k2)) || { id: k2 }).id), settle: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) };
   }
   go2();
 })();

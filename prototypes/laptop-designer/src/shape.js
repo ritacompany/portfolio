@@ -173,7 +173,8 @@ export const keyGroup = (i) => (i < 14 ? 2 : i === 72 ? 3 : i === 27 || i === 28
 // Read off Keychron's best sellers: which keys are coloured there, not which colours they are
 export function wears(S, i) {
   const m = S.keyLayout, g = keyGroup(i), end = i === 0 || i === 54, arrow = i === 67 || i > 74, edge = (g === 1 && !arrow) || (i > 4 && i < 9) || i === 13; let w = 0;
-  if (m === 'own') w = g;
+  if (m === 'one') w = 0;
+  else if (m === 'own') w = g;
   else if (m === 'esc') w = i === 0 ? 1 : 0;
   else if (m === 'pair') w = end ? 1 : 0;
   else if (m === 'trio') w = end || i === 72 ? 1 : 0;

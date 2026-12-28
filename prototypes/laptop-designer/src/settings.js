@@ -17,49 +17,51 @@ export const TODAY = {
 const n = (k, label, min, max, step = .1, o = {}) => ({ k, label, min, max, step, ...o });
 const mm = (k, label, min, max, o = {}) => ({ k, label, min, max, step: .01, x: 10, unit: 'mm', ...o }), cm = (k, label, min, max, o = {}) => n(k, label, min, max, .05, { unit: 'cm', ...o });
 const pc = (k, label, o = {}) => ({ k, label, min: 0, max: 1, step: .01, x: 100, unit: '%', ...o }), col = (k, label, o = {}) => ({ k, label, type: 'colour', ...o });
+// the panel's two rows of tabs: the top row, then the groups that name it in `tab`
+export const TABS = [['shape', 'Shape'], ['keyboard', 'Keyboard'], ['finish', 'Finish'], ['scene', 'Scene']];
 export const GROUPS = [
-  { id: 'size', label: 'Proportions', open: true, items: [
+  { id: 'size', tab: 'shape', short: 'Size', label: 'Proportions', items: [
     cm('width', 'Overall width', 20, 50), cm('depth', 'Overall depth', 15, 38), cm('baseThick', 'Base thickness', .4, 6), cm('lidHeight', 'Lid height', 12, 40), cm('lidThick', 'Lid thickness', .2, 5),
     cm('corner', 'Corner roundness', 0, 6), mm('edge', 'Edge softness', 0, 2), n('lidAngle', 'Lid angle', 40, 160, .5, { unit: '°' }), cm('thumb', 'Opening notch width', 0, 14)] },
-  { id: 'screen', label: 'Screen', open: true, note: 'The green picture always stays as it is. A bigger screen shows more green around the mark.', items: [
+  { id: 'screen', tab: 'shape', short: 'Screen', label: 'Screen', note: 'The green picture always stays as it is. A bigger screen shows more green around the mark.', items: [
     cm('screenW', 'Screen width', 8, 48, { made: true }), cm('screenH', 'Screen height', 6, 38, { made: true }),
     mm('frameL', 'Frame, left side', .15, 6), mm('frameR', 'Frame, right side', .15, 6), mm('frameT', 'Frame, top', .15, 6), mm('frameB', 'Frame, bottom', .15, 8),
-    mm('rim', 'Lid edge, width', 0, 1, { hint: 'The thin line between the screen frame and the card' }), col('cRim', 'Lid edge, colour'),
+    mm('rim', 'Lid edge, width', 0, 1, { hint: 'The thin line between the screen frame and the card' }),
     mm('screenRound', 'Screen corner roundness', 0, 4), mm('screenDepth', 'How deep the screen sits', 0, 1.5),
     { k: 'notch', label: 'Camera notch', type: 'switch' }, cm('notchW', 'Notch width', .5, 14, { when: 'notch' }), mm('notchH', 'Notch height', .2, 4, { when: 'notch' })] },
-  { id: 'keys', label: 'Keyboard', open: true, items: [
+  { id: 'pad', tab: 'shape', short: 'Trackpad', label: 'Trackpad', items: [
+    cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
+  { id: 'keystyle', tab: 'keyboard', short: 'Style', label: 'Key style', items: [
+    { k: 'keyStyle', label: 'Style', type: 'swatches', options: [['flat', 'Laptop'], ['low', 'Low and soft'], ['desk', 'Desktop'], ['tall', 'Old computer'], ['round', 'Typewriter']] },
+    col('cRing', 'Metal rims', { when: 'keyStyle', only: ['round'] })] },
+  { id: 'keycols', tab: 'keyboard', short: 'Colours', label: 'Key colours', note: 'Patterns share out the colours below: letter keys are the plain ones, outer keys are the coloured ones and the top row colour is the second colour.', items: [
+    { k: 'keyLayout', label: 'Colour pattern', type: 'swatches', options: [['one', 'All one colour'], ['own', 'By group'], ['esc', 'Escape only'], ['pair', 'Escape and return'], ['trio', 'With spacebar'], ['arrows', 'With arrows'], ['edge', 'Outer edge'], ['pop', 'Edge and ends'], ['popspace', 'Edge and space'], ['stripe', 'Striped edge'], ['fade', 'Fade across']] },
+    { k: 'keySwap', label: 'Swap plain and coloured', type: 'switch' },
+    col('cKeys', 'Letter keys', { hint: 'Numbers, symbols' }), col('cKeysMod', 'Outer keys', { hint: 'Tab, shift, arrows' }), col('cKeysTop', 'Top row keys'), col('cKeysSpace', 'Spacebar'), col('cBed', 'Between the keys'),
+    { k: 'accentKeys', label: 'Accent keys', type: 'select', options: [['none', 'None'], ['few', 'Escape, return and space'], ['arrows', 'Arrow keys'], ['words', 'Keys with words'], ['top', 'Top row'], ['sweep', 'Three colours across']] },
+    col('cAcc1', 'Accent one', { when: 'accentKeys' }), col('cAcc2', 'Accent two', { when: 'accentKeys', only: ['few', 'sweep'] }), col('cAcc3', 'Accent three', { when: 'accentKeys', only: ['sweep'] })] },
+  { id: 'keys', tab: 'keyboard', short: 'Layout', label: 'Key size and spacing', items: [
     cm('kbW', 'Keyboard width', 14, 46), cm('kbH', 'Keyboard height', 5, 20), cm('kbX', 'Move left or right', -8, 8), cm('kbY', 'Move towards the screen', -6, 9),
     mm('gapX', 'Gap between keys, across', 0, 1.2), mm('gapY', 'Gap between keys, down', 0, 1.2), mm('keyHeight', 'Key height', .05, 2), mm('keyRound', 'Key corner roundness', 0, .85), mm('keyEdge', 'Key edge softness', 0, .4),
     pc('keyTaper', 'Narrower towards the top'), mm('keySink', 'How far keys sink in', .02, 1)] },
-  { id: 'keylook', label: 'Key style and pattern', open: true, note: 'Patterns only use the key colours you already have: letter keys are the plain ones, outer keys are the coloured ones and the top row colour is the second colour.', items: [
-    { k: 'keyStyle', label: 'Key style', type: 'swatches', options: [['flat', 'Laptop'], ['low', 'Low and soft'], ['desk', 'Desktop'], ['tall', 'Old computer'], ['round', 'Typewriter']] },
-    col('cRing', 'Metal rims', { when: 'keyStyle', only: ['round'] }),
-    { k: 'keyLayout', label: 'Colour pattern', type: 'swatches', options: [['own', 'By group'], ['esc', 'Escape only'], ['pair', 'Escape and return'], ['trio', 'With spacebar'], ['arrows', 'With arrows'], ['edge', 'Outer edge'], ['pop', 'Edge and ends'], ['popspace', 'Edge and space'], ['stripe', 'Striped edge'], ['fade', 'Fade across']] },
-    { k: 'keySwap', label: 'Swap plain and coloured', type: 'switch' }] },
-  { id: 'letters', label: 'Letters on the keys', items: [
-    { k: 'letters', label: 'Show letters', type: 'switch' }, mm('letterSize', 'Letter size', .15, 1.2, { when: 'letters' }), pc('letterSpace', 'Space between letters', { min: -.05, max: .5, when: 'letters' }), n('letterWeight', 'Letter weight', 100, 900, 10, { when: 'letters' }), col('cLetters', 'Letter colour', { when: 'letters' })] },
-  { id: 'pad', label: 'Trackpad', items: [
-    cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
-  { id: 'material', label: 'Material', open: true, note: 'A material sets shine and metal look for you. You can still change them under Surface.', items: [
+  { id: 'letters', tab: 'keyboard', short: 'Letters', label: 'Letters on the keys', items: [
+    { k: 'letters', label: 'Show letters', type: 'switch' }, mm('letterSize', 'Letter size', .15, 1.2, { when: 'letters' }), pc('letterSpace', 'Space between letters', { min: -.05, max: .5, when: 'letters' }), n('letterWeight', 'Letter weight', 100, 900, 10, { when: 'letters' }), col('cLetters', 'Print on letter keys', { when: 'letters' }), col('cLettersMod', 'Print on outer keys', { when: 'letters' }), col('cLettersTop', 'Print on top row', { when: 'letters' })] },
+  { id: 'colours', tab: 'finish', short: 'Colours', label: 'Case and screen colours', items: [
+    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cPad', 'Trackpad')] },
+  { id: 'material', tab: 'finish', short: 'Material', label: 'Material', note: 'A material sets shine and metal look for you. You can still change them under Surface.', items: [
     { k: 'material', label: 'Case material', type: 'swatches', options: [['none', 'Plain'], ['satin', 'Satin metal'], ['gloss', 'Glossy plastic'], ['rubber', 'Soft rubber'], ['onyx', 'Onyx'], ['terrazzo', 'Terrazzo']] },
     { k: 'matKeys', label: 'On the keys too', type: 'switch', when: 'material' }, n('matSize', 'Pattern size', .3, 3, .01, { x: 100, unit: '%', when: 'material', only: ['onyx', 'terrazzo'] }), pc('matMix', 'Mix in your case colours', { when: 'material', only: ['onyx', 'terrazzo'] }), pc('mirror', 'Screen reflection')] },
-  { id: 'glow', label: 'Screen glow', open: true, note: 'The screen lights up the keys, the case and the air around them like an old TV. The picture itself stays as it is.', items: [
+  { id: 'surface', tab: 'finish', short: 'Surface', label: 'Surface', note: 'Each runs from none to strong, and you can mix them.', items: [
+    pc('shine', 'Shine'), pc('metal', 'Metal look'), pc('grain', 'Grain'), pc('clay', 'Uneven clay feel'), pc('facets', 'Flat facets'), pc('worn', 'Worn texture'), pc('steps', 'Stepped corners'), pc('dots', 'Dotted shading'), n('dotSize', 'Dot size', 1, 6, .5, { unit: 'px' })] },
+  { id: 'glow', tab: 'scene', short: 'Glow', label: 'Screen glow', note: 'The screen lights up the keys, the case and the air around them like an old TV. The picture itself stays as it is.', items: [
     { k: 'glowLook', label: 'Glow', type: 'swatches', options: [['none', 'Off'], ['soft', 'Soft'], ['tv', 'Old TV'], ['night', 'Dark room']] },
     pc('glow', 'Strength', { when: 'glowLook' }), pc('glowReach', 'How far it spreads', { when: 'glowLook' }), pc('glowRoom', 'Light in the air', { when: 'glowLook' }), pc('glowHaze', 'Haze around the screen', { when: 'glowLook' }), pc('glowDim', 'Dim the other lights', { when: 'glowLook' }), pc('glowFlicker', 'Flicker', { when: 'glowLook' }),
     { k: 'glowOwn', label: 'Take the colour from the picture', type: 'switch', when: 'glowLook' }, col('cGlow', 'Glow colour', { when: 'glowLook', unless: 'glowOwn' })] },
-  { id: 'colours', label: 'Colours', open: true, items: [
-    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Letter keys', { hint: 'Numbers, symbols' }), col('cKeysMod', 'Outer keys', { hint: 'Tab, shift, arrows' }), col('cKeysTop', 'Top row keys'), col('cKeysSpace', 'Spacebar'),
-    col('cLetters', 'Print on letter keys'), col('cLettersMod', 'Print on outer keys'), col('cLettersTop', 'Print on top row'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
-    { k: 'accentKeys', label: 'Accent keys', type: 'select', options: [['none', 'None'], ['few', 'Escape, return and space'], ['arrows', 'Arrow keys'], ['words', 'Keys with words'], ['top', 'Top row'], ['sweep', 'Three colours across']] },
-    col('cAcc1', 'Accent one', { when: 'accentKeys' }), col('cAcc2', 'Accent two', { when: 'accentKeys', only: ['few', 'sweep'] }), col('cAcc3', 'Accent three', { when: 'accentKeys', only: ['sweep'] }),
-    col('cDark', 'Dark card background'), col('cLight', 'Light card background')] },
-  { id: 'surface', label: 'Surface', open: true, note: 'Each runs from none to strong, and you can mix them.', items: [
-    pc('shine', 'Shine'), pc('metal', 'Metal look'), pc('grain', 'Grain'), pc('clay', 'Uneven clay feel'), pc('facets', 'Flat facets'), pc('worn', 'Worn texture'), pc('steps', 'Stepped corners'), pc('dots', 'Dotted shading'), n('dotSize', 'Dot size', 1, 6, .5, { unit: 'px' })] },
-  { id: 'light', label: 'Light', items: [
+  { id: 'light', tab: 'scene', short: 'Light', label: 'Light', items: [
     n('light', 'Main light', 0, 5, .02), n('fill', 'Soft light all round', 0, 3, .02), n('lightTurn', 'Light from left or right', -180, 180, 1, { unit: '°' }), n('lightUp', 'Light height', 0, 90, 1, { unit: '°' }), pc('warmth', 'Cool to warm', { min: -1, max: 1 }), pc('shadow', 'Shadows'), pc('edgeLight', 'Coloured edge light'), col('cEdge', 'Edge light colour')] },
-  { id: 'view', label: 'View on the card', items: [
+  { id: 'view', tab: 'scene', short: 'View', label: 'View on the card', items: [
     n('turn', 'Turn', -180, 180, .5, { unit: '°' }), n('tip', 'Tip forward or back', -90, 90, .5, { unit: '°' }), n('lean', 'Lean', -180, 180, .1, { unit: '°' }), n('size', 'Size in the card', 40, 160, 1, { unit: '%' }), n('height', 'Move up or down', -80, 80, 1, { unit: 'px' }),
-    { k: 'card', label: 'Card at rest', type: 'select', options: [['dark', 'Dark'], ['light', 'Light']] }, n('hoverTurn', 'Hover: extra turn', -60, 60, .2, { unit: '°' }), n('hoverSize', 'Hover: size', 80, 150, .5, { unit: '%' }), { k: 'hoverLight', label: 'Hover swaps the card colour', type: 'switch' }] },
+    { k: 'card', label: 'Card at rest', type: 'select', options: [['dark', 'Dark'], ['light', 'Light']] }, col('cDark', 'Dark card background'), col('cLight', 'Light card background'), n('hoverTurn', 'Hover: extra turn', -60, 60, .2, { unit: '°' }), n('hoverSize', 'Hover: size', 80, 150, .5, { unit: '%' }), { k: 'hoverLight', label: 'Hover swaps the card colour', type: 'switch' }] }
 ];
 // what each material does to the sliders; the pattern itself is a picture laid on the case (src/img, both CC0 from ambientCG)
 export const MATERIALS = { satin: { metal: 1, shine: .66, mirror: .7 }, gloss: { metal: 0, shine: .9, mirror: 1 }, rubber: { metal: 0, shine: .12, mirror: 0 }, onyx: { metal: 0, shine: .92, mirror: 1 }, terrazzo: { metal: 0, shine: .8, mirror: .8 } };

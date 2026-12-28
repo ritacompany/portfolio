@@ -2,7 +2,7 @@
 // the laptop's body blocks it; what is close to the screen gets far more of it than what is far. Usage: node glow-3d.cjs [shots folder]
 const { open } = require('./lib.cjs'), fs = require('fs');
 (async () => { const { b, p } = await open(1440, 900), fails = [], ok = (n, v) => { if (!v) fails.push(n); };
-  await p.click('.ctl[data-k=glowLook] .swb[data-v=tv]'); await p.evaluate(() => __designer.settle());
+  await p.show('glow'); await p.click('.ctl[data-k=glowLook] .swb[data-v=tv]'); await p.evaluate(() => __designer.settle());
   const r = await p.evaluate(async (keep) => { const D = __designer, W = 960, H = 1014, S = { ...D.S, glowFlicker: 0, glowHaze: 0, light: 0, fill: 0 }, out = {}, pics = {}; D.A.update(S);
     const draw = (s, o) => { D.A.update(s); const c = D.A.render(s, W, H, o), q = document.createElement('canvas'); q.width = W; q.height = H; const x = q.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.drawImage(c, 0, 0); if (keep) pics[o.name] = q.toDataURL(); return x.getImageData(0, 0, W, H).data; };
     const V = D.A.pivot.position.constructor, lin = (v) => ((v /= 255) > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92);

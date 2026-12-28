@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFExporter } from '../vendor/GLTFExporter.js';
 import { Laptop, CARD } from './laptop3d.js';
-import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, GLOWS, KEYSTYLES, clean } from './settings.js';
+import { TODAY, TABS, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, GLOWS, KEYSTYLES, clean } from './settings.js';
 import data from './data.json';
 import { wears } from './shape.js';
 import picture from '../../../site/assets/work/laptop-screen.webp';
@@ -11,7 +11,7 @@ import terrazzo from './img/terrazzo.webp';
 import siteRest from './img/site-rest.webp';
 import siteHover from './img/site-hover.webp';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-const st = window.Tool.store('laptop-designer-v1', { s: TODAY, from: 'today', at: 0, versions: [], gone: [], compare: '', open: {} });
+const st = window.Tool.store('laptop-designer-v1', { s: TODAY, from: 'today', at: 0, versions: [], gone: [], compare: '', tab: 'shape', sub: {} });
 const g = () => st.get(), presetOf = (id) => PRESETS.find((p) => p.id === id), sameLook = (a, b) => Object.keys(TODAY).every((k) => a[k] === b[k]);
 let S = clean(g().s), hover = 0, hoverTo = 0, look = null, close = 1, pan = [0, 0], A, B, T;
 
@@ -62,7 +62,9 @@ function drawing(i, v) {
   if (i.k !== 'keyLayout') return ''; const s = { keyLayout: v, keySwap: false };
   return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + data.keys.map(([a, b, c, d], n) => `<rect class="w${wears(s, n)}" x="${a.toFixed(2)}" y="${(-d).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d - c).toFixed(2)}" rx=".25"/>`).join('') + '</svg>';
 }
-const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'glowLook' ? glowTo(v) : i.k === 'keyStyle' ? styleTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+// one colour for all means all: the accent keys come off too
+const layoutTo = (v) => ({ keyLayout: v, ...(v === 'one' ? { accentKeys: 'none' } : {}) });
+const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'glowLook' ? glowTo(v) : i.k === 'keyStyle' ? styleTo(v) : i.k === 'keyLayout' ? layoutTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
 const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
 function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'glowLook' ? glowTo(s.glowLook) : i.k === 'keyStyle' ? styleTo(s.keyStyle) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
 // copying a colour: every other colour then offers a paste button filled with it, as often as he likes
@@ -88,7 +90,7 @@ function control(i, group) {
     row.classList.add('wide1'); const c = el('label', 'sw', full), b = el('input'); b.type = 'checkbox'; b.id = id; c.append(b); row.append(c); b.oninput = () => put(i, b.checked); r.sync = (v) => { b.checked = v; };
   } else if (i.type === 'swatches') {
     row.classList.add('wide1', 'sws'); const box = el('div', 'swbox'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', full); const bs = i.options.map(([v, t]) => { const b = el('button', 'swb'), c = el('span', 'chip'); b.type = 'button'; b.dataset.v = v; c.dataset.m = v; c.innerHTML = drawing(i, v); if (c.firstChild) c.className = 'chip ' + i.k; if (PATTERNS[v]) c.style.backgroundImage = 'url(' + PATTERNS[v] + ')'; b.append(c, el('span', '', t)); b.onclick = () => put(i, v, 'mat' + v + Date.now()); box.append(b); return b; });
-    const tip = i.k === 'keyLayout' && el('p', 'hint', 'Your outer keys and letter keys are the same colour, so patterns barely show. Give the outer keys their own colour under Colours.'); if (tip) { tip.style.gridColumn = '1/-1'; box.prepend(tip); } row.append(el('span', 'nl', full)); r.after = box; r.sync = (v) => { for (const b of bs) b.setAttribute('aria-pressed', String(b.dataset.v === v)); if (tip) tip.hidden = S.cKeys !== S.cKeysMod; if (i.k === 'keyLayout') ['cKeys', 'cKeysMod', 'cKeysTop', 'cKeysSpace'].forEach((k, n) => box.style.setProperty('--w' + (S.keySwap && n < 2 ? 1 - n : n), S[k])); };
+    const tip = i.k === 'keyLayout' && el('p', 'hint', 'Your outer keys and letter keys are the same colour, so patterns barely show. Give the outer keys their own colour below.'); if (tip) { tip.style.gridColumn = '1/-1'; box.prepend(tip); } row.append(el('span', 'nl', full)); r.after = box; r.sync = (v) => { for (const b of bs) b.setAttribute('aria-pressed', String(b.dataset.v === v)); if (tip) tip.hidden = v === 'one' || S.cKeys !== S.cKeysMod; if (i.k === 'keyLayout') ['cKeys', 'cKeysMod', 'cKeysTop', 'cKeysSpace'].forEach((k, n) => box.style.setProperty('--w' + (S.keySwap && n < 2 ? 1 - n : n), S[k])); };
   } else if (i.type === 'select') {
     row.classList.add('wide1'); const c = el('label', 'pick'), s = el('select'); c.append(el('span', '', full), s); s.id = id; for (const [v, t] of i.options) { const o = el('option', '', t); o.value = v; s.append(o); } row.append(c); s.oninput = () => put(i, s.value); r.sync = (v) => { s.value = v; };
   } else {
@@ -101,18 +103,36 @@ function control(i, group) {
   }
   r.rs = resetButton(i, null, full); row.append(r.rs); if (r.after) row.append(r.after); if (r.sl) row.append(r.box, r.sl); rows.push(r); return row;
 }
+// two rows of tabs: the top row picks a part of the laptop, the row under it picks what about it. Each top tab remembers where he was in it
+const ICONS = { shape: '<path d="M4 14V5.5h12V14M2 14.5h16"/>', keyboard: '<rect x="2" y="5" width="16" height="10" rx="2"/><path d="M5 8.4h.1M8.3 8.4h.1M11.6 8.4h.1M14.9 8.4h.1M6 11.8h8"/>', finish: '<path d="M10 2.8s5 5.4 5 9a5 5 0 01-10 0c0-3.6 5-9 5-9z"/>', scene: '<circle cx="10" cy="10" r="3.2"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8L6 6M14 14l1.2 1.2M15.2 4.8L14 6M6 14l-1.2 1.2"/>' };
+const inTab = (t) => GROUPS.filter((q) => q.tab === t), at = () => { const t = TABS.some((q) => q[0] === g().tab) ? g().tab : 'shape', sub = g().sub || {}; return [t, inTab(t).some((q) => q.id === sub[t]) ? sub[t] : inTab(t)[0].id]; };
+function goTab(id, focus) { // a top tab's name or a group's
+  const gr = GROUPS.find((q) => q.id === id), t = gr ? gr.tab : id; st.set({ tab: t, ...(gr ? { sub: { ...g().sub, [t]: id } } : {}) }); showTab(); if (focus) $((gr ? 'sub-' : 'top-') + id).focus({ preventScroll: true });
+  $('paneDesign').scrollTop = 0; const p = document.querySelector('.panel'), over = $('stage').getBoundingClientRect().bottom - p.getBoundingClientRect().top; if (innerWidth <= 900 && over > 1) scrollBy(0, -over);
+}
+function showTab() {
+  const [t, s] = at(), mark = (b, on) => { b.setAttribute('aria-selected', String(on)); b.tabIndex = on ? 0 : -1; };
+  for (const [id] of TABS) { mark($('top-' + id), id === t); $('subs-' + id).hidden = id !== t; } for (const q of GROUPS) { mark($('sub-' + q.id), q.id === s); q.el.hidden = q.id !== s; }
+}
+function tabRow(name, items, prefix, cls) {
+  const row = el('div', cls); row.setAttribute('role', 'tablist'); row.setAttribute('aria-label', name);
+  for (const [id, text, icon] of items) { const b = el('button'); b.type = 'button'; b.id = prefix + id; b.setAttribute('role', 'tab'); if (prefix === 'sub-') b.setAttribute('aria-controls', 'group-' + id); else b.setAttribute('aria-controls', 'subs-' + id); if (icon) b.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + icon + '</svg>'); b.append(el('span', '', text), el('i', 'dot')); b.onclick = () => goTab(id); row.append(b); }
+  row.onkeydown = (e) => { const n = items.length, i = items.findIndex((q) => prefix + q[0] === e.target.id), k = { ArrowRight: i + 1, ArrowLeft: i - 1 + n, Home: 0, End: n - 1 }[e.key]; if (i < 0 || k === undefined) return; e.preventDefault(); goTab(items[k % n][0], true); }; return row;
+}
 function buildPanel() {
+  const bar = $('panelTabs'); bar.append(tabRow('Part of the laptop', TABS.map(([id, text]) => [id, text, ICONS[id]]), 'top-', 'tops')); for (const [id, text] of TABS) { const r = tabRow(text, inTab(id).map((q) => [q.id, q.short]), 'sub-', 'subs'); r.id = 'subs-' + id; bar.append(r); }
   for (const gr of GROUPS) {
-    const d = el('details', 'group'), s = el('summary'), b = el('button', 'gr', 'Reset'); d.open = g().open[gr.id] ?? !!gr.open; b.type = 'button'; b.setAttribute('aria-label', 'Reset ' + gr.label.toLowerCase());
-    s.append(el('span', '', gr.label), b); s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg>');
-    b.onclick = (e) => { e.preventDefault(); const q = start(), p = {}; for (const i of gr.items) if (!i.made) p[i.k] = q[i.k]; if (gr.id === 'material') Object.assign(p, materialTo(q.material)); if (gr.id === 'keylook') Object.assign(p, styleTo(q.keyStyle)); if (gr.id === 'screen') Object.assign(p, { width: S.width, lidHeight: S.lidHeight }); change(p, 'g' + gr.id); };
-    d.append(s); if (gr.note) d.append(el('p', 'hint', gr.note)); for (const i of gr.items) d.append(control(i, gr.id)); d.ontoggle = () => st.set({ open: { ...g().open, [gr.id]: d.open } }); d.dataset.g = gr.id; $('paneDesign').append(d); gr.b = b;
+    const d = el('section', 'group'), s = el('div', 'ghead'), b = el('button', 'gr', 'Reset'); b.type = 'button'; b.setAttribute('aria-label', 'Reset ' + gr.label.toLowerCase()); d.id = 'group-' + gr.id; d.setAttribute('role', 'tabpanel'); d.setAttribute('aria-labelledby', 'sub-' + gr.id); s.append(el('h2', '', gr.label), b);
+    b.onclick = () => { const q = start(), p = {}; for (const i of gr.items) if (!i.made) p[i.k] = q[i.k]; if (gr.id === 'material') Object.assign(p, materialTo(q.material)); if (gr.id === 'keystyle') Object.assign(p, styleTo(q.keyStyle)); if (gr.id === 'screen') Object.assign(p, { width: S.width, lidHeight: S.lidHeight }); change(p, 'g' + gr.id); };
+    d.append(s); if (gr.note) d.append(el('p', 'hint', gr.note)); for (const i of gr.items) d.append(control(i, gr.id)); d.dataset.g = gr.id; $('paneDesign').append(d); gr.b = b; gr.el = d;
   }
+  showTab();
 }
 function syncPanel() {
   const q = start();
   for (const r of rows) { const { i } = r, v = val(i); r.sync(v); const was = i.made ? MADE[i.k].get(q) : q[i.k]; r.rs.disabled = typeof v === 'number' ? Math.abs(v - was) < 1e-6 : v === was; r.row.hidden = i.when ? !S[i.when] || S[i.when] === 'none' || (i.only && !i.only.includes(S[i.when])) || !!(i.unless && S[i.unless]) : false; }
   for (const gr of GROUPS) gr.b.hidden = gr.items.every((i) => { const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; return typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w; });
+  for (const gr of GROUPS) $('sub-' + gr.id).classList.toggle('did', !gr.b.hidden); for (const [t] of TABS) $('top-' + t).classList.toggle('did', inTab(t).some((q) => !q.b.hidden)); // a dot on every tab he has changed something in
   $('undo').disabled = !past.length; $('redo').disabled = !future.length; $('undo').style.opacity = past.length ? 1 : .35; $('redo').style.opacity = future.length ? 1 : .35;
 }
 
@@ -187,7 +207,7 @@ async function glb() {
   return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
 }
 function words() {
-  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && i.k === 'cRim') continue; if (gr.id === 'letters' && i.k === 'cLetters') continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
+  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(TABS.find((t) => t[0] === gr.tab)[1] + ', ' + gr.label.toLowerCase(), ...l); }
   return out;
 }
 function sendBack() {
@@ -222,6 +242,6 @@ async function go() {
   pic = new Image(); pic.src = picture; await pic.decode(); await Promise.all(Object.entries(PATTERNS).map(async ([k, v]) => { const p = pats[k] = new Image(); p.src = v; await p.decode(); }));
   try { A = new Laptop(data, pic, pats); } catch { say('This browser cannot draw in 3D, so the laptop cannot show here.'); return; }
   paintAll(); soon(); connect();
-  window.__designer = { get S() { return S; }, set: (p) => change(p, 'test' + Math.random()), A, glb, file, words, settle: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) };
+  window.__designer = { get S() { return S; }, set: (p) => change(p, 'test' + Math.random()), A, glb, file, words, show: (k) => goTab((GROUPS.find((q) => q.id === k) || GROUPS.find((q) => q.items.some((i) => i.k === k)) || { id: k }).id), settle: () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))) };
 }
 go();

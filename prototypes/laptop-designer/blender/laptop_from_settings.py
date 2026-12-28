@@ -185,7 +185,8 @@ def key_rects(S, d):
 key_group = lambda i: 2 if i < 14 else 3 if i == 72 else 1 if i in (27, 28, 42, 54, 55) or i > 65 else 0
 def wears(S, i):  # a pattern shares his own key colours out differently
     m, g, end, arrow = S['keyLayout'], key_group(i), i in (0, 54), i == 67 or i > 74; edge = (g == 1 and not arrow) or 4 < i < 9 or i == 13
-    if m == 'own': w = g
+    if m == 'one': w = 0
+    elif m == 'own': w = g
     elif m == 'esc': w = int(i == 0)
     elif m == 'pair': w = int(end)
     elif m == 'trio': w = int(end or i == 72)
