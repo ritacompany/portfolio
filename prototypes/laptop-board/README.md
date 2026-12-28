@@ -1,10 +1,14 @@
-# Laptop style board
+# Graphic style board
 
-Chadwick picks which of the six pictures in the two screenshots of 27 December to build as a 3D laptop. Nothing under `site/` is changed.
+Chadwick picks a graphic style for the site's 3D objects, starting with the laptop on the Framework card. The styles come from the two screenshots of 27 December. Nothing under `site/` is changed.
 
-- `reference/`: the six pictures, cropped from the screenshots.
-- `match/lowpoly.py`: A rebuilt in Blender to match its picture. The camera is solved from the picture's own corners. `match` renders the picture's view, `card` renders the whole laptop with the Mondai mark. `match/backdrop.py` adds the backdrop. `match/lowpoly.blend` opens in Blender.
-- `first-attempt/`: six quick versions. Chadwick rejected them on 28 December. They shared one pose and one shape, with about 15 lines of script each.
-- `page/src.html` and `build.py`: the board. `page/index.html` is the built file. Picks are kept in the page's database at `board/picks`.
+The laptop is the same in every option. `styles/keys.json` and the numbers in `styles/styles.py` are measured from `site/assets/work/laptop.glb`: footprint, lid, 78 keys, trackpad and notch, in a pose close to the card's. Only surface, light, colour and drawing treatment change. B and E merge the keys into fewer, fatter ones.
 
-What the rejected round taught: one picture at a time, solve its camera first, copy its parts and proportions, then compare side by side and fix. Do not spread one round over six styles.
+- `styles/styles.py`: `python styles.py <style> <folder> <picture|green>` renders one style. It needs `pip install bpy numpy pillow`.
+- `styles/finish.py`: `python finish.py <folder> page/img` adds C's dots, E's grain, F's pixels and the shadow fade.
+- `page/src.html` and `build.py`: the board. `page/index.html` is the built file. Picks are kept in the page's database at `board/styles`.
+- `reference/`: the six pictures.
+- `match/`: style A rebuilt to copy its picture's own laptop. Useful as proof, not what was asked.
+- `first-attempt/`: six different laptops, rejected on 28 December.
+
+His correction, 28 December: "the point isnt the laptop. its the styles". Hold the object still and change only the style.
