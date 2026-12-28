@@ -12166,10 +12166,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     dotSize: 2,
     glowLook: "none",
     glow: 0.5,
-    glowReach: 0.6,
-    glowRoom: 0.4,
-    glowHaze: 0.3,
-    glowDim: 0.3,
+    glowReach: 0.5,
+    glowRoom: 0.2,
+    glowHaze: 0.2,
+    glowDim: 0.4,
     glowFlicker: 0,
     glowOwn: true,
     cGlow: "#4a7dff",
@@ -12264,7 +12264,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       { k: "glowLook", label: "Glow", type: "swatches", options: [["none", "Off"], ["soft", "Soft"], ["tv", "Old TV"], ["night", "Dark room"]] },
       pc2("glow", "Strength", { when: "glowLook" }),
       pc2("glowReach", "How far it spreads", { when: "glowLook" }),
-      pc2("glowRoom", "Light around the laptop", { when: "glowLook" }),
+      pc2("glowRoom", "Light in the air", { when: "glowLook" }),
       pc2("glowHaze", "Haze around the screen", { when: "glowLook" }),
       pc2("glowDim", "Dim the other lights", { when: "glowLook" }),
       pc2("glowFlicker", "Flicker", { when: "glowLook" }),
@@ -12327,7 +12327,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     ] }
   ];
   var MATERIALS = { satin: { metal: 1, shine: 0.66, mirror: 0.7 }, gloss: { metal: 0, shine: 0.9, mirror: 1 }, rubber: { metal: 0, shine: 0.12, mirror: 0 }, onyx: { metal: 0, shine: 0.92, mirror: 1 }, terrazzo: { metal: 0, shine: 0.8, mirror: 0.8 } };
-  var GLOWS = { soft: { glow: 0.35, glowReach: 0.55, glowRoom: 0.25, glowHaze: 0.2, glowDim: 0.1, glowFlicker: 0 }, tv: { glow: 0.65, glowReach: 0.65, glowRoom: 0.42, glowHaze: 0.5, glowDim: 0.55, glowFlicker: 0.3 }, night: { glow: 0.9, glowReach: 0.8, glowRoom: 0.4, glowHaze: 0.35, glowDim: 0.9, glowFlicker: 0 } };
+  var GLOWS = { soft: { glow: 0.4, glowReach: 0.4, glowRoom: 0.15, glowHaze: 0.15, glowDim: 0.35, glowFlicker: 0 }, tv: { glow: 0.7, glowReach: 0.5, glowRoom: 0.3, glowHaze: 0.2, glowDim: 0.65, glowFlicker: 0.3 }, night: { glow: 0.9, glowReach: 0.6, glowRoom: 0.25, glowHaze: 0.15, glowDim: 0.95, glowFlicker: 0 } };
   var TILE = { onyx: 34, terrazzo: 24 };
   var VIEW = ["turn", "tip", "lean", "size", "height", "hoverTurn", "hoverSize", "hoverLight", "card", "cDark", "cLight"];
   var MADE = {
@@ -13125,13 +13125,20 @@ float lampSeen(vec3 p, vec3 n){ if (p.z <= .001) return 0.; vec2 s = uRect.zw * 
   var SKY = `varying vec3 vL; varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vL = position; gl_Position = projectionMatrix * viewMatrix * w; }`;
   var OUT = `vec3 s8(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); } float d8(vec2 p){ return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 160.; }
 `;
-  var AIR = LAMP + OUT + `varying vec2 vN; uniform vec4 uAt; uniform float uRoom, uFace, uAspect;
-void main(){ vec2 q = (vN - uAt.xy) * vec2(uAspect, 1.) / uAt.w, k = abs(q) - vec2(uAt.z, 1.) + .7; float d = max(length(max(k, 0.)) + min(max(k.x, k.y), 0.) - .7, 0.), wide = .55 + 1.7 * uGlow.z;
-  float a = (1. - exp(-uGlow.x * uRoom * .26 * exp(-pow(d / wide, 1.25)))) * uFace; a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(vec2(0.), 14.)) * a, a); }`;
-  var BACKDROP = `varying vec2 vN; void main(){ vN = position.xy * 2.; gl_Position = vec4(vN, .9999, 1.); }`;
+  var BEAM = `varying vec2 vN; uniform mat4 uBack, uToL, uToB; uniform vec3 uEye, uBox, uSpot[12], uSpotC[12], uMid; uniform float uLen, uCell;
+float hash(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+void main(){ vec4 q = uBack * vec4(vN, 1., 1.); vec3 rd = normalize(q.xyz / q.w - uEye), sum = vec3(0.); float mid = dot(uMid - uEye, rd), dt = 130. / 30., t = mid - 65. + dt * hash(gl_FragCoord.xy);
+  for (int i = 0; i < 30; i++, t += dt) { vec3 w = uEye + rd * t; float z = (uToL * vec4(w, 1.)).z - .012; if (z <= 0.) continue; vec3 b = (uToB * vec4(w, 1.)).xyz;
+    for (int k = 0; k < 12; k++) { vec3 d = uSpot[k] - b; float r2 = dot(d, d), r = sqrt(r2); vec3 u = 1. / (d + vec3(1e-4)), l = (vec3(-uBox.xy, 0.) - b) * u, h = (uBox - b) * u, n = min(l, h), f = max(l, h); float a = max(max(n.x, n.y), max(n.z, 0.)), c = min(min(f.x, f.y), min(f.z, .97)); if (c > a) continue;
+      sum += uSpotC[k] * z / (r * (r2 + uCell)) * exp(-r / uLen); } }
+  gl_FragColor = vec4(sum * uCell * dt * .06, 1.); }`;
+  var AIR = OUT + `varying vec2 vN; uniform sampler2D uBeam; uniform vec3 uGlow, uGlowC; uniform float uGlowOwn, uRoom; uniform vec2 uStep;
+void main(){ vec2 v = vN * .5 + .5; vec3 c = texture2D(uBeam, v).rgb * .2; for (int i = 0; i < 8; i++) { float a = float(i) * .785398; vec2 o = vec2(cos(a), sin(a)) * uStep; c += texture2D(uBeam, v + o * 1.5).rgb * .06 + texture2D(uBeam, v + o * 3.2).rgb * .04; }
+  c *= mix(uGlowC, vec3(1.), uGlowOwn) * uGlow.x * .4 * uRoom; float m = max(max(c.r, c.g), max(c.b, 1e-5)), a = 1. - exp(-m * .4); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .92); gl_FragColor = vec4(s8(c / m) * a, a); }`;
+  var BACKDROP = `varying vec2 vN; uniform float uDeep; void main(){ vN = position.xy * 2.; gl_Position = vec4(vN, uDeep, 1.); }`;
   var HAZE = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform float uHaze, uRound; uniform vec4 uLid; uniform float uBend;
 void main(){ vec2 h = vL.xy - uRect.xy, k = abs(h) - uRect.zw * .5 + uRound; float d = length(max(k, 0.)) + min(max(k.x, k.y), 0.) - uRound; if (d < .1) discard; vec3 c = (hazeTo * vec4(cameraPosition, 1.)).xyz; float face = smoothstep(.02, .45, normalize(c - vL).z);
-  vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 2.5 + 11. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .45) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace("uniform float uHaze", "uniform mat4 hazeTo; uniform float uHaze");
+  vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 1.2 + 3. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .12) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace("uniform float uHaze", "uniform mat4 hazeTo; uniform float uHaze");
   var HEAD = LAMP + `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
 uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
 uniform float uPat, uTile, uMix, uMir; uniform float uOpen; uniform sampler2D uTex; uniform mat4 uTo;
@@ -13154,7 +13161,8 @@ if (uMir > 0.) { vec3 V = normalize(vViewPosition), R = reflect(-V, normal), o =
     vec3 F = mix(vec3(.04 + .96 * f), diffuseColor.rgb + (1. - diffuseColor.rgb) * f, metalnessFactor); float on = e.x * e.y * uMir; outgoingLight -= reflectedLight.indirectSpecular * on; outgoingLight += textureLod(uScreen, .5 + h * uUv, log2(max(1., soft * 2. * uUv.x * 2048.))).rgb * F * on; } }
 `;
   var LIT = `
-if (uGlow.x > 0.) { vec3 p = (uTo * vec4(-vViewPosition, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uTo) * normal); float e = lampSeen(p, n) * uGlow.x * uOpen; outgoingLight += lampColour(p.xy, p.z) * e * (diffuseColor.rgb + .045); }
+if (uGlow.x > 0.) { vec3 p = (uTo * vec4(-vViewPosition, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uTo) * normal); float e = lampSeen(p, n) * uGlow.x * uOpen; outgoingLight += lampColour(p.xy, p.z) * e * (diffuseColor.rgb + .08);
+  vec3 V = normalize(vViewPosition), d = mat3(uTo) * reflect(-V, normal); d = normalize(d); if (p.z > 0. && d.z < 0.) { /* and its sheen: a soft smear of the screen that slides over the case as the laptop turns */ float t = -p.z / min(d.z, -1e-3); vec2 h = p.xy + d.xy * t; float soft = 1.2 + t * (.12 + .5 * roughnessFactor); vec2 g = smoothstep(vec2(-soft), vec2(soft), uRect.zw * .5 - abs(h)); float f = pow(1. - clamp(dot(normal, V), 0., 1.), 5.); outgoingLight += lampColour(h, soft * .8) * g.x * g.y * (.03 + .7 * f) * exp(-t / (5. + 26. * uGlow.z)) * min(uGlow.x, 8.) * .3 * uOpen * (1. - uMir); } }
 `;
   var LAST = `
 if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
@@ -13260,9 +13268,22 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         m.visible = false;
         return m;
       };
-      this.air = air(AIR, { uAt: { value: new Mi() }, uRoom: { value: 0 }, uFace: { value: 1 }, uAspect: { value: 1 } }, -1);
+      this.beam = new bi(240, 254, { type: Ut, depthBuffer: false });
+      const u2 = { uBeam: { value: this.beam.texture }, uStep: { value: new Jn(1 / 240, 1 / 254) } };
+      this.air = air(AIR, { ...u2, uRoom: { value: 0 }, uDeep: { value: 0.9999 } }, -1);
       this.air.material.vertexShader = BACKDROP;
       this.root.add(this.air);
+      const spots = (n2) => Array.from({ length: 12 }, () => new Ci(n2, n2, n2));
+      this.march = new Bs(new ha(1, 1), new Xs({ vertexShader: BACKDROP, fragmentShader: BEAM, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { uDeep: { value: 0 }, uBack: { value: new sr() }, uToL: { value: new sr() }, uToB: { value: new sr() }, uEye: { value: new Ci() }, uBox: { value: new Ci() }, uSpot: { value: spots(0) }, uSpotC: { value: spots(1) }, uMid: { value: new Ci() }, uLen: { value: 30 }, uCell: { value: 60 } } }));
+      this.march.frustumCulled = false;
+      this.marchScene = new rc();
+      this.marchScene.add(this.march);
+      const small = document.createElement("canvas");
+      small.width = 32;
+      small.height = 24;
+      const q2 = small.getContext("2d", { willReadFrequently: true });
+      q2.drawImage(picture, 0, 0, picture.width, picture.height * 0.995, 0, 0, 32, 24);
+      this.small = q2.getImageData(0, 0, 32, 24).data;
       this.haze = air(HAZE, { hazeTo: { value: new sr() }, uHaze: { value: 0 }, uRound: { value: 0 }, uLid: { value: new Mi() }, uBend: { value: 0 } }, 9);
       this.haze.material.depthTest = false;
       this.groups.lid.add(this.haze);
@@ -13363,8 +13384,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       this.rim.intensity = S3.edgeLight * 5 * room;
       this.u.uEdge.value = S3.edgeLight;
       this.u.uEdgeC.value.copy(new Kr(S3.cEdge)).convertLinearToSRGB();
-      this.glow = lit ? S3.glow * 5 : 0;
-      this.u.uGlow.value.set(this.glow, 1.9 - S3.glowReach * 1.45, S3.glowReach);
+      this.glow = lit ? S3.glow ** 0.75 * 10 : 0;
+      this.u.uGlow.value.set(this.glow, 4.8 - S3.glowReach * 3, S3.glowReach);
       this.u.uGlowOwn.value = S3.glowOwn ? 1 : 0;
       this.u.uGlowC.value.set(S3.cGlow);
       this.mats.bed.userData.u.uOpen.value = S3.gapY / (S3.gapY + S3.keyHeight * 1.5 + 0.05);
@@ -13529,17 +13550,38 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       return gl2.domElement;
     }
     around(S3, back) {
-      const r = this.u.uRect.value, cam = this.camera, v = new Ci(), x2 = [], y2 = [], u2 = this.air.material.uniforms;
-      for (const [i, j2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
-        v.set(r.x + i * r.z / 2, r.y + j2 * r.w / 2, 0.012).applyMatrix4(this.groups.lid.matrixWorld).project(cam);
-        x2.push(v.x);
-        y2.push(v.y);
+      const r = this.u.uRect.value, d2 = sizes(S3), cam = this.camera, u2 = this.march.material.uniforms, key = [cam.projectionMatrix.elements, this.pivot.quaternion.toArray(), this.pivot.scale.x, r.toArray(), d2.T, d2.W, d2.D, S3.lidAngle, S3.glowReach, S3.glowOwn].join();
+      if (key === this.airKey) return;
+      this.airKey = key;
+      const lid2 = this.groups.lid.matrixWorld, root = u2.uToB.value.copy(this.root.matrixWorld).invert(), at = new Ci(), c2 = new Kr(), uv = this.u.uUv.value;
+      u2.uToL.value.copy(back);
+      u2.uBack.value.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse).invert();
+      u2.uEye.value.copy(cam.position);
+      u2.uBox.value.set(d2.W / 2, d2.D / 2, d2.T);
+      u2.uLen.value = 7 + 60 * S3.glowReach ** 1.6;
+      u2.uCell.value = r.z * r.w / 12;
+      u2.uMid.value.set(r.x, r.y, 14).applyMatrix4(lid2);
+      for (let k2 = 0; k2 < 12; k2++) {
+        const x2 = (k2 % 4 - 1.5) / 4 * r.z, y2 = ((k2 / 4 | 0) - 1) / 3 * r.w;
+        u2.uSpot.value[k2].copy(at.set(r.x + x2, r.y + y2, 0.012).applyMatrix4(lid2).applyMatrix4(root));
+        if (!S3.glowOwn) {
+          u2.uSpotC.value[k2].set(1, 1, 1);
+          continue;
+        }
+        const t2 = [0, 0, 0];
+        for (let j2 = -2; j2 <= 2; j2++) for (let i = -2; i <= 2; i++) {
+          const px = Zn.clamp(Math.floor((0.5 + (x2 + i * r.z / 20) * uv.x) * 32), 0, 31), py = Zn.clamp(Math.floor((0.5 - (y2 + j2 * r.w / 15) * uv.y) * 24), 0, 23), q2 = (py * 32 + px) * 4;
+          c2.setRGB(this.small[q2] / 255, this.small[q2 + 1] / 255, this.small[q2 + 2] / 255, Je);
+          t2[0] += c2.r / 25;
+          t2[1] += c2.g / 25;
+          t2[2] += c2.b / 25;
+        }
+        u2.uSpotC.value[k2].set(...t2);
       }
-      const w2 = (Math.max(...x2) - Math.min(...x2)) / 2 * cam.aspect, h = Math.max((Math.max(...y2) - Math.min(...y2)) / 2, w2 * 0.35), c2 = v.copy(cam.position).applyMatrix4(back);
-      c2.set(c2.x - r.x, c2.y - r.y, c2.z).normalize();
-      u2.uAspect.value = cam.aspect;
-      u2.uFace.value = 0.35 + 0.65 * Zn.smoothstep(c2.z, -0.1, 0.4);
-      u2.uAt.value.set((Math.max(...x2) + Math.min(...x2)) / 2, (Math.max(...y2) + Math.min(...y2)) / 2 - h * 0.25, w2 / h, h);
+      const was = gl2.getRenderTarget();
+      gl2.setRenderTarget(this.beam);
+      gl2.render(this.marchScene, cam);
+      gl2.setRenderTarget(was);
     }
     // the zoom at which today's laptop is as wide on the card as it is on the site
     static setToday(l, S3) {

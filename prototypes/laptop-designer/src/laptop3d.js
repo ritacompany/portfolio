@@ -26,15 +26,24 @@ float lampSeen(vec3 p, vec3 n){ if (p.z <= .001) return 0.; vec2 s = uRect.zw * 
 const SKY = `varying vec3 vL; varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vL = position; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const OUT = `vec3 s8(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); } float d8(vec2 p){ return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 160.; }
 `;
-// light hanging in the air round the laptop: even on every side and with no floor in it, because the laptop floats
-const AIR = LAMP + OUT + `varying vec2 vN; uniform vec4 uAt; uniform float uRoom, uFace, uAspect;
-void main(){ vec2 q = (vN - uAt.xy) * vec2(uAspect, 1.) / uAt.w, k = abs(q) - vec2(uAt.z, 1.) + .7; float d = max(length(max(k, 0.)) + min(max(k.x, k.y), 0.) - .7, 0.), wide = .55 + 1.7 * uGlow.z;
-  float a = (1. - exp(-uGlow.x * uRoom * .26 * exp(-pow(d / wide, 1.25)))) * uFace; a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(vec2(0.), 14.)) * a, a); }`;
-const BACKDROP = `varying vec2 vN; void main(){ vN = position.xy * 2.; gl_Position = vec4(vN, .9999, 1.); }`;
+// the light in the air. For every line of sight, walk through the space in front of the laptop and at each stop ask twelve
+// spots on the screen: can your light get here, or is the laptop's body in the way? A spot only shines forwards, so there is
+// nothing behind the lid, and nothing under the base but its shadow. Drawn small, then smoothed, because light in air is soft.
+const BEAM = `varying vec2 vN; uniform mat4 uBack, uToL, uToB; uniform vec3 uEye, uBox, uSpot[12], uSpotC[12], uMid; uniform float uLen, uCell;
+float hash(vec2 p){ return fract(52.9829189 * fract(dot(p, vec2(.06711056, .00583715)))); }
+void main(){ vec4 q = uBack * vec4(vN, 1., 1.); vec3 rd = normalize(q.xyz / q.w - uEye), sum = vec3(0.); float mid = dot(uMid - uEye, rd), dt = 130. / 30., t = mid - 65. + dt * hash(gl_FragCoord.xy);
+  for (int i = 0; i < 30; i++, t += dt) { vec3 w = uEye + rd * t; float z = (uToL * vec4(w, 1.)).z - .012; if (z <= 0.) continue; vec3 b = (uToB * vec4(w, 1.)).xyz;
+    for (int k = 0; k < 12; k++) { vec3 d = uSpot[k] - b; float r2 = dot(d, d), r = sqrt(r2); vec3 u = 1. / (d + vec3(1e-4)), l = (vec3(-uBox.xy, 0.) - b) * u, h = (uBox - b) * u, n = min(l, h), f = max(l, h); float a = max(max(n.x, n.y), max(n.z, 0.)), c = min(min(f.x, f.y), min(f.z, .97)); if (c > a) continue;
+      sum += uSpotC[k] * z / (r * (r2 + uCell)) * exp(-r / uLen); } }
+  gl_FragColor = vec4(sum * uCell * dt * .06, 1.); }`;
+const AIR = OUT + `varying vec2 vN; uniform sampler2D uBeam; uniform vec3 uGlow, uGlowC; uniform float uGlowOwn, uRoom; uniform vec2 uStep;
+void main(){ vec2 v = vN * .5 + .5; vec3 c = texture2D(uBeam, v).rgb * .2; for (int i = 0; i < 8; i++) { float a = float(i) * .785398; vec2 o = vec2(cos(a), sin(a)) * uStep; c += texture2D(uBeam, v + o * 1.5).rgb * .06 + texture2D(uBeam, v + o * 3.2).rgb * .04; }
+  c *= mix(uGlowC, vec3(1.), uGlowOwn) * uGlow.x * .4 * uRoom; float m = max(max(c.r, c.g), max(c.b, 1e-5)), a = 1. - exp(-m * .4); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .92); gl_FragColor = vec4(s8(c / m) * a, a); }`;
+const BACKDROP = `varying vec2 vN; uniform float uDeep; void main(){ vN = position.xy * 2.; gl_Position = vec4(vN, uDeep, 1.); }`;
 // the soft light in the air round the screen; it starts at the picture's edge and never crosses it
 const HAZE = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform float uHaze, uRound; uniform vec4 uLid; uniform float uBend;
 void main(){ vec2 h = vL.xy - uRect.xy, k = abs(h) - uRect.zw * .5 + uRound; float d = length(max(k, 0.)) + min(max(k.x, k.y), 0.) - uRound; if (d < .1) discard; vec3 c = (hazeTo * vec4(cameraPosition, 1.)).xyz; float face = smoothstep(.02, .45, normalize(c - vL).z);
-  vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 2.5 + 11. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .45) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace('uniform float uHaze', 'uniform mat4 hazeTo; uniform float uHaze');
+  vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 1.2 + 3. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .12) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace('uniform float uHaze', 'uniform mat4 hazeTo; uniform float uHaze');
 const HEAD = LAMP + `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
 uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
 uniform float uPat, uTile, uMix, uMir; uniform float uOpen; uniform sampler2D uTex; uniform mat4 uTo;
@@ -59,7 +68,8 @@ if (uMir > 0.) { vec3 V = normalize(vViewPosition), R = reflect(-V, normal), o =
 `;
 // the screen's light on the laptop itself
 const LIT = `
-if (uGlow.x > 0.) { vec3 p = (uTo * vec4(-vViewPosition, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uTo) * normal); float e = lampSeen(p, n) * uGlow.x * uOpen; outgoingLight += lampColour(p.xy, p.z) * e * (diffuseColor.rgb + .045); }
+if (uGlow.x > 0.) { vec3 p = (uTo * vec4(-vViewPosition, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uTo) * normal); float e = lampSeen(p, n) * uGlow.x * uOpen; outgoingLight += lampColour(p.xy, p.z) * e * (diffuseColor.rgb + .08);
+  vec3 V = normalize(vViewPosition), d = mat3(uTo) * reflect(-V, normal); d = normalize(d); if (p.z > 0. && d.z < 0.) { /* and its sheen: a soft smear of the screen that slides over the case as the laptop turns */ float t = -p.z / min(d.z, -1e-3); vec2 h = p.xy + d.xy * t; float soft = 1.2 + t * (.12 + .5 * roughnessFactor); vec2 g = smoothstep(vec2(-soft), vec2(soft), uRect.zw * .5 - abs(h)); float f = pow(1. - clamp(dot(normal, V), 0., 1.), 5.); outgoingLight += lampColour(h, soft * .8) * g.x * g.y * (.03 + .7 * f) * exp(-t / (5. + 26. * uGlow.z)) * min(uGlow.x, 8.) * .3 * uOpen * (1. - uMir); } }
 `;
 const LAST = `
 if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
@@ -100,7 +110,10 @@ export class Laptop {
     this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters'; for (const n of ['lettersMod', 'lettersTop']) { this.mats[n] = this.mats.letters.clone(); this.mats[n].name = n; }
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0 })); this.floor.position.z = -.02; this.floor.receiveShadow = true; this.root.add(this.floor);
     const air = (fragmentShader, uniforms, order) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: SKY, fragmentShader, uniforms: { uScreen: this.u.uScreen, uRect: this.u.uRect, uUv: this.u.uUv, uGlow: this.u.uGlow, uGlowC: this.u.uGlowC, uGlowOwn: this.u.uGlowOwn, ...uniforms }, side: THREE.DoubleSide, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor })); m.renderOrder = order; m.frustumCulled = false; m.visible = false; return m; };
-    this.air = air(AIR, { uAt: { value: new THREE.Vector4() }, uRoom: { value: 0 }, uFace: { value: 1 }, uAspect: { value: 1 } }, -1); this.air.material.vertexShader = BACKDROP; this.root.add(this.air);
+    this.beam = new THREE.WebGLRenderTarget(240, 254, { type: THREE.HalfFloatType, depthBuffer: false }); const u = { uBeam: { value: this.beam.texture }, uStep: { value: new THREE.Vector2(1 / 240, 1 / 254) } };
+    this.air = air(AIR, { ...u, uRoom: { value: 0 }, uDeep: { value: .9999 } }, -1); this.air.material.vertexShader = BACKDROP; this.root.add(this.air);
+    const spots = (n) => Array.from({ length: 12 }, () => new THREE.Vector3(n, n, n)); this.march = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: BACKDROP, fragmentShader: BEAM, depthTest: false, depthWrite: false, toneMapped: false, uniforms: { uDeep: { value: 0 }, uBack: { value: new THREE.Matrix4() }, uToL: { value: new THREE.Matrix4() }, uToB: { value: new THREE.Matrix4() }, uEye: { value: new THREE.Vector3() }, uBox: { value: new THREE.Vector3() }, uSpot: { value: spots(0) }, uSpotC: { value: spots(1) }, uMid: { value: new THREE.Vector3() }, uLen: { value: 30 }, uCell: { value: 60 } } })); this.march.frustumCulled = false; this.marchScene = new THREE.Scene(); this.marchScene.add(this.march);
+    const small = document.createElement('canvas'); small.width = 32; small.height = 24; const q = small.getContext('2d', { willReadFrequently: true }); q.drawImage(picture, 0, 0, picture.width, picture.height * .995, 0, 0, 32, 24); this.small = q.getImageData(0, 0, 32, 24).data;
     this.haze = air(HAZE, { hazeTo: { value: new THREE.Matrix4() }, uHaze: { value: 0 }, uRound: { value: 0 }, uLid: { value: new THREE.Vector4() }, uBend: { value: 0 } }, 9); this.haze.material.depthTest = false; this.groups.lid.add(this.haze);
     this.memo = {}; this.pts = {};
   }
@@ -136,7 +149,7 @@ export class Laptop {
     const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); const lit = S.glowLook !== 'none' && S.glow > 0, room = S.glowLook !== 'none' ? 1 - S.glowDim * .94 : 1; this.sun.intensity = S.light * room; this.scene.environmentIntensity = S.fill * room;
     this.sun.castShadow = S.shadow > 0; this.sun.shadow.intensity = Math.min(1, S.shadow * 1.4); this.floor.material.opacity = S.shadow * .55; this.floor.visible = S.shadow > 0;
     this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5 * room; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
-    this.glow = lit ? S.glow * 5 : 0; this.u.uGlow.value.set(this.glow, 1.9 - S.glowReach * 1.45, S.glowReach); this.u.uGlowOwn.value = S.glowOwn ? 1 : 0; this.u.uGlowC.value.set(S.cGlow);
+    this.glow = lit ? S.glow ** .75 * 10 : 0; this.u.uGlow.value.set(this.glow, 4.8 - S.glowReach * 3, S.glowReach); this.u.uGlowOwn.value = S.glowOwn ? 1 : 0; this.u.uGlowC.value.set(S.cGlow);
     this.mats.bed.userData.u.uOpen.value = S.gapY / (S.gapY + S.keyHeight * 1.5 + .05); // light has to get down between the keys
     this.air.visible = lit && S.glowRoom > 0; this.air.material.uniforms.uRoom.value = S.glowRoom; this.floor.visible = S.shadow > 0 && !lit; // a shadow under it would give it a floor too
     this.haze.visible = lit && S.glowHaze > 0; this.haze.material.uniforms.uHaze.value = S.glowHaze; this.haze.material.uniforms.uRound.value = d.sr; this.haze.material.uniforms.uLid.value.set(0, d.low + d.LH / 2, d.W / 2, d.LH / 2); this.haze.material.uniforms.uBend.value = Math.min(S.corner, d.W / 2, d.LH / 2); this.once('haze', LID, S, () => { this.haze.geometry.dispose(); this.haze.geometry = new THREE.PlaneGeometry(d.sw + 80, d.sh + 80).translate(d.sx, d.sy, .012); });
@@ -187,10 +200,12 @@ export class Laptop {
     this.pivot.updateMatrixWorld(true); const back = this.haze.material.uniforms.hazeTo.value.copy(this.groups.lid.matrixWorld).invert(); if (this.glow) this.around(S, back);
     this.u.uTo.value.copy(this.groups.lid.matrixWorld).invert().multiply(cam.matrixWorld); this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
   }
-  around(S, back) { // where the screen lands on the card: its middle, its shape and how much it faces us
-    const r = this.u.uRect.value, cam = this.camera, v = new THREE.Vector3(), x = [], y = [], u = this.air.material.uniforms; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { v.set(r.x + i * r.z / 2, r.y + j * r.w / 2, .012).applyMatrix4(this.groups.lid.matrixWorld).project(cam); x.push(v.x); y.push(v.y); }
-    const w = (Math.max(...x) - Math.min(...x)) / 2 * cam.aspect, h = Math.max((Math.max(...y) - Math.min(...y)) / 2, w * .35), c = v.copy(cam.position).applyMatrix4(back); c.set(c.x - r.x, c.y - r.y, c.z).normalize(); u.uAspect.value = cam.aspect; u.uFace.value = .35 + .65 * THREE.MathUtils.smoothstep(c.z, -.1, .4);
-    u.uAt.value.set((Math.max(...x) + Math.min(...x)) / 2, (Math.max(...y) + Math.min(...y)) / 2 - h * .25, w / h, h); // a touch lower than the screen, so it wraps the whole laptop
+  around(S, back) { // fill the air with light, again only when something moved
+    const r = this.u.uRect.value, d = sizes(S), cam = this.camera, u = this.march.material.uniforms, key = [cam.projectionMatrix.elements, this.pivot.quaternion.toArray(), this.pivot.scale.x, r.toArray(), d.T, d.W, d.D, S.lidAngle, S.glowReach, S.glowOwn].join(); if (key === this.airKey) return; this.airKey = key;
+    const lid = this.groups.lid.matrixWorld, root = u.uToB.value.copy(this.root.matrixWorld).invert(), at = new THREE.Vector3(), c = new THREE.Color(), uv = this.u.uUv.value; u.uToL.value.copy(back); u.uBack.value.copy(cam.projectionMatrix).multiply(cam.matrixWorldInverse).invert(); u.uEye.value.copy(cam.position); u.uBox.value.set(d.W / 2, d.D / 2, d.T); u.uLen.value = 7 + 60 * S.glowReach ** 1.6; u.uCell.value = r.z * r.w / 12; u.uMid.value.set(r.x, r.y, 14).applyMatrix4(lid);
+    for (let k = 0; k < 12; k++) { const x = (k % 4 - 1.5) / 4 * r.z, y = ((k / 4 | 0) - 1) / 3 * r.w; u.uSpot.value[k].copy(at.set(r.x + x, r.y + y, .012).applyMatrix4(lid).applyMatrix4(root)); if (!S.glowOwn) { u.uSpotC.value[k].set(1, 1, 1); continue; }
+      const t = [0, 0, 0]; for (let j = -2; j <= 2; j++) for (let i = -2; i <= 2; i++) { const px = THREE.MathUtils.clamp(Math.floor((.5 + (x + i * r.z / 20) * uv.x) * 32), 0, 31), py = THREE.MathUtils.clamp(Math.floor((.5 - (y + j * r.w / 15) * uv.y) * 24), 0, 23), q = (py * 32 + px) * 4; c.setRGB(this.small[q] / 255, this.small[q + 1] / 255, this.small[q + 2] / 255, THREE.SRGBColorSpace); t[0] += c.r / 25; t[1] += c.g / 25; t[2] += c.b / 25; } u.uSpotC.value[k].set(...t); }
+    const was = gl.getRenderTarget(); gl.setRenderTarget(this.beam); gl.render(this.marchScene, cam); gl.setRenderTarget(was);
   }
   // the zoom at which today's laptop is as wide on the card as it is on the site
   static setToday(l, S) { l.camera.aspect = CARD.w / CARD.h; const e = l.extents(l.pose(S), 1); Laptop.today = CARD.laptop / ((e.x1 - e.x0) / 2 * CARD.w); }

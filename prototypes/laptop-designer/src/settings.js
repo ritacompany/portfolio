@@ -9,7 +9,7 @@ export const TODAY = {
   cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cKeysMod: '#0b0b0c', cKeysTop: '#0b0b0c', cKeysSpace: '#0b0b0c', cLetters: '#ffffff', cLettersMod: '#ffffff', cLettersTop: '#ffffff', cPad: '#302e32', cBed: '#010101',
   accentKeys: 'none', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8',
   material: 'none', matKeys: false, matSize: 1, matMix: 0, mirror: 0, shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
-  glowLook: 'none', glow: .5, glowReach: .6, glowRoom: .4, glowHaze: .3, glowDim: .3, glowFlicker: 0, glowOwn: true, cGlow: '#4a7dff',
+  glowLook: 'none', glow: .5, glowReach: .5, glowRoom: .2, glowHaze: .2, glowDim: .4, glowFlicker: 0, glowOwn: true, cGlow: '#4a7dff',
   light: 1.08, fill: .9, lightTurn: -27, lightUp: 34, warmth: 0, edgeLight: 0, cEdge: '#6a5bff', shadow: 0,
   turn: -25, tip: -2.5, lean: 4.6, size: 100, height: 0, hoverTurn: 9.4, hoverSize: 113.5, hoverLight: true, card: 'dark', cDark: '#040405', cLight: '#f2f1f8',
 };
@@ -39,7 +39,7 @@ export const GROUPS = [
     { k: 'matKeys', label: 'On the keys too', type: 'switch', when: 'material' }, n('matSize', 'Pattern size', .3, 3, .01, { x: 100, unit: '%', when: 'material', only: ['onyx', 'terrazzo'] }), pc('matMix', 'Mix in your case colours', { when: 'material', only: ['onyx', 'terrazzo'] }), pc('mirror', 'Screen reflection')] },
   { id: 'glow', label: 'Screen glow', open: true, note: 'The screen lights up the keys, the case and the air around them like an old TV. The picture itself stays as it is.', items: [
     { k: 'glowLook', label: 'Glow', type: 'swatches', options: [['none', 'Off'], ['soft', 'Soft'], ['tv', 'Old TV'], ['night', 'Dark room']] },
-    pc('glow', 'Strength', { when: 'glowLook' }), pc('glowReach', 'How far it spreads', { when: 'glowLook' }), pc('glowRoom', 'Light around the laptop', { when: 'glowLook' }), pc('glowHaze', 'Haze around the screen', { when: 'glowLook' }), pc('glowDim', 'Dim the other lights', { when: 'glowLook' }), pc('glowFlicker', 'Flicker', { when: 'glowLook' }),
+    pc('glow', 'Strength', { when: 'glowLook' }), pc('glowReach', 'How far it spreads', { when: 'glowLook' }), pc('glowRoom', 'Light in the air', { when: 'glowLook' }), pc('glowHaze', 'Haze around the screen', { when: 'glowLook' }), pc('glowDim', 'Dim the other lights', { when: 'glowLook' }), pc('glowFlicker', 'Flicker', { when: 'glowLook' }),
     { k: 'glowOwn', label: 'Take the colour from the picture', type: 'switch', when: 'glowLook' }, col('cGlow', 'Glow colour', { when: 'glowLook', unless: 'glowOwn' })] },
   { id: 'colours', label: 'Colours', open: true, items: [
     col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Letter keys', { hint: 'Numbers, symbols' }), col('cKeysMod', 'Outer keys', { hint: 'Tab, shift, arrows' }), col('cKeysTop', 'Top row keys'), col('cKeysSpace', 'Spacebar'),
@@ -58,7 +58,7 @@ export const GROUPS = [
 // what each material does to the sliders; the pattern itself is a picture laid on the case (src/img, both CC0 from ambientCG)
 export const MATERIALS = { satin: { metal: 1, shine: .66, mirror: .7 }, gloss: { metal: 0, shine: .9, mirror: 1 }, rubber: { metal: 0, shine: .12, mirror: 0 }, onyx: { metal: 0, shine: .92, mirror: 1 }, terrazzo: { metal: 0, shine: .8, mirror: .8 } };
 // where each glow starts its sliders
-export const GLOWS = { soft: { glow: .35, glowReach: .55, glowRoom: .25, glowHaze: .2, glowDim: .1, glowFlicker: 0 }, tv: { glow: .65, glowReach: .65, glowRoom: .42, glowHaze: .5, glowDim: .55, glowFlicker: .3 }, night: { glow: .9, glowReach: .8, glowRoom: .4, glowHaze: .35, glowDim: .9, glowFlicker: 0 } };
+export const GLOWS = { soft: { glow: .4, glowReach: .4, glowRoom: .15, glowHaze: .15, glowDim: .35, glowFlicker: 0 }, tv: { glow: .7, glowReach: .5, glowRoom: .3, glowHaze: .2, glowDim: .65, glowFlicker: .3 }, night: { glow: .9, glowReach: .6, glowRoom: .25, glowHaze: .15, glowDim: .95, glowFlicker: 0 } };
 export const TILE = { onyx: 34, terrazzo: 24 }; // centimetres one tile covers at 100%
 export const VIEW = ['turn', 'tip', 'lean', 'size', 'height', 'hoverTurn', 'hoverSize', 'hoverLight', 'card', 'cDark', 'cLight'];
 // the screen's size is what the lid leaves once the frame is taken off, so its two sliders move the frame

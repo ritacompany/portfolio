@@ -283,7 +283,7 @@ def lamp(np, p, n, half, bend):  # how much of the screen each point sees
 def render(S, out, samples=48, H=1014, hover=0, blend=False):
     import bpy, numpy as np
     from mathutils import Matrix, Vector, Quaternion as Q
-    glow = S['glow'] * 5 if S['glowLook'] != 'none' else 0; dim = 1 - S['glowDim'] * .94 if S['glowLook'] != 'none' else 1; S = dict(S, light=S['light'] * dim, fill=S['fill'] * dim); PICTURE = os.path.abspath(os.path.join(HERE, '../../../site/assets/work/laptop-screen.webp'))
+    glow = S['glow'] ** .75 * 10 if S['glowLook'] != 'none' else 0; dim = 1 - S['glowDim'] * .94 if S['glowLook'] != 'none' else 1; S = dict(S, light=S['light'] * dim, fill=S['fill'] * dim); PICTURE = os.path.abspath(os.path.join(HERE, '../../../site/assets/work/laptop-screen.webp'))
     lin = lambda h: [((c + .055) / 1.055) ** 2.4 if c > .04045 else c / 12.92 for c in [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]] + [1]
     bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene; scn.render.engine = 'CYCLES'; d = Sizes(S); parts, tops = keys(S); groups = dict(base=base(S) + parts, lid=lid(S))
     ax, ay, az = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)); up = Matrix.Rotation(HALF, 4, 'X')  # the page has y up, Blender has z up
@@ -297,7 +297,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     x = -zoom * (r[0] + r[1]) / 2; y = 1 - 2 * (385.4 - S['height']) / 507 - zoom * now[2] - zoom * ((now[3] - now[2]) - (still[3] - still[2])) * .14
     c = bpy.data.objects.new('camera', bpy.data.cameras.new('camera')); scn.collection.objects.link(c); scn.camera = c; c.matrix_world = up @ cam; c.data.sensor_fit = 'VERTICAL'; c.data.sensor_height = 24; c.data.lens = 12 * f * zoom; c.data.shift_x, c.data.shift_y, c.data.clip_start, c.data.clip_end = -x * asp / 2, -y / 2, 1, 1000
 
-    x_, y_ = x, y; half, bend, pk = (d.sw / 2, d.sh / 2), 1.9 - S['glowReach'] * 1.45, min(d.sw / PIC, d.sh)
+    x_, y_ = x, y; half, bend, pk = (d.sw / 2, d.sh / 2), 4.8 - S['glowReach'] * 3, min(d.sw / PIC, d.sh)
     if glow:
         im = bpy.data.images.load(PICTURE); im.colorspace_settings.name = 'Non-Color'; im.alpha_mode = 'CHANNEL_PACKED'; a_ = np.empty(im.size[0] * im.size[1] * 4, 'f4'); im.pixels.foreach_get(a_); small = a_.reshape(im.size[1], im.size[0], 4)[:1328, :, :3].reshape(83, 16, 128, 16, 3).mean((1, 3)); small = np.where(small > .04045, ((small + .055) / 1.055) ** 2.4, small / 12.92)
     def colour(px, py, away):  # the part of the picture nearest to a point, softer the further away
@@ -308,7 +308,14 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
         return t / 25
     def light_on(me, m, g):  # how much of the screen's light lands on every point of a piece
         T = np.array((local['lid'] @ Matrix.Translation((d.sx, d.sy, .012))).inverted() @ local[g]); P, N = np.array(m.p) @ T[:3, :3].T + T[:3, 3], np.array(m.n) @ T[:3, :3].T; open_ = S['gapY'] / (S['gapY'] + S['keyHeight'] * 1.5 + .05) if m.mat == 'bed' else 1
-        e = lamp(np, P, N / np.linalg.norm(N, axis=-1, keepdims=True), half, bend) * glow * open_; c = me.color_attributes.new('glow', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([colour(P[:, 0], P[:, 1], np.maximum(P[:, 2], 0)) * e[:, None], np.ones((len(P), 1))], 1).astype('f4').ravel())
+        N = N / np.linalg.norm(N, axis=-1, keepdims=True); e = lamp(np, P, N, half, bend) * glow * open_
+        def put(name, v): c = me.color_attributes.new(name, 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([v, np.ones((len(P), 1))], 1).astype('f4').ravel())
+        put('glow', colour(P[:, 0], P[:, 1], np.maximum(P[:, 2], 0)) * e[:, None])
+        # and its sheen: a soft smear of the screen in the case, seen from where the camera is
+        M = np.array((pose @ local['lid'] @ Matrix.Translation((d.sx, d.sy, .012))).inverted()); w = M @ np.append(np.array(up @ cam)[:3, 3], 1); V = w[:3] - P; V /= np.linalg.norm(V, axis=-1, keepdims=True); nv = (N * V).sum(-1); R = 2 * nv[:, None] * N - V; ok = (P[:, 2] > 0) & (R[:, 2] < 0)
+        rough = 1 - (.2 if S['material'] != 'none' and m.mat not in CASE and not (S['matKeys'] and m.mat.startswith(('keys', 'accent'))) else S['shine']) * (.95 if m.mat in CASE or (S['matKeys'] and S['material'] != 'none') else .8)
+        t = np.where(ok, -P[:, 2] / np.minimum(R[:, 2], -1e-3), 0); hx, hy = P[:, 0] + R[:, 0] * t, P[:, 1] + R[:, 1] * t; soft = 1.2 + t * (.12 + .5 * rough); st = lambda v: (lambda q: q * q * (3 - 2 * q))(np.clip((v + soft) / (2 * soft), 0, 1))
+        put('sheen', colour(hx, hy, soft * .8) * (ok * st(half[0] - abs(hx)) * st(half[1] - abs(hy)) * (.03 + .7 * (1 - np.clip(nv, 0, 1)) ** 5) * np.exp(-t / (5 + 26 * S['glowReach'])) * min(glow, 8) * .3 * open_ * (1 - (S['mirror'] if m.mat in CASE else 0)))[:, None])
 
     def material(k):
         m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; col = lin(S[COLOUR[k]]); on = S['material'] != 'none'; worn = k in CASE or (S['matKeys'] and on and k.startswith(('keys', 'accent'))); metal, shine = (.3, .2) if on and not worn else (S['metal'], S['shine']); pattern = S['material'] if worn and S['material'] in TILE else None
@@ -335,10 +342,10 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
             amount = math('MINIMUM', math('MULTIPLY', math('MULTIPLY', math('POWER', math('SUBTRACT', 1, dot.outputs['Value'], True), 3.2), side.outputs[0]), S['edgeLight'] * 1.3), .92); em = new('Emission'); em.inputs[0].default_value = lin(S['cEdge']); mx = new('MixShader'); L.new(amount, mx.inputs[0]); L.new(b.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N['Material Output'].inputs[0])
         if glow:
             g = new('VertexColor'); g.layer_name = 'glow'
-            skin = b.inputs['Base Color']; add = new('VectorMath', operation='ADD'); add.inputs[1].default_value = (.045,) * 3
+            skin = b.inputs['Base Color']; add = new('VectorMath', operation='ADD'); add.inputs[1].default_value = (.08,) * 3
             if skin.links: L.new(skin.links[0].from_socket, add.inputs[0])
             else: add.inputs[0].default_value = skin.default_value[:3]
-            mul = new('VectorMath', operation='MULTIPLY'); L.new(g.outputs['Color'], mul.inputs[0]); L.new(add.outputs[0], mul.inputs[1]); L.new(mul.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1
+            mul = new('VectorMath', operation='MULTIPLY'); L.new(g.outputs['Color'], mul.inputs[0]); L.new(add.outputs[0], mul.inputs[1]); g = new('VertexColor'); g.layer_name = 'sheen'; both = new('VectorMath', operation='ADD'); L.new(mul.outputs[0], both.inputs[0]); L.new(g.outputs['Color'], both.inputs[1]); L.new(both.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1
         return m
 
     def shine(name, colour=None, image=None):
@@ -397,12 +404,19 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
         M = np.array((pose @ local['lid'] @ Matrix.Translation((d.sx, d.sy, .012))).inverted()); w = np.array(up @ cam); jj, ii = np.mgrid[0:h, 0:W]
         ray = np.stack([((ii + .5) / W * 2 - 1 - x_) * asp / (f * zoom), ((jj + .5) / h * 2 - 1 - y_) / (f * zoom), -np.ones((h, W))], -1) @ w[:3, :3].T; eye = w[:3, 3]
         smooth = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); hit = lambda T, z: (lambda o, r: (o + r * ((z - o[2]) / r[..., 2:]), (z - o[2]) / r[..., 2]))(T[:3, :3] @ eye + T[:3, 3], ray @ T[:3, :3].T)
-        V = np.array((cam.inverted() @ q.to_matrix().to_4x4() @ Matrix.Scale(grow, 4) @ local['lid'] @ Matrix.Translation((d.sx, d.sy, .012)))); qx, qy = [], []  # light in the air, even on every side: the laptop floats, so there is no floor
-        for a_, b_ in ((-1, -1), (1, -1), (1, 1), (-1, 1)): v = V @ np.array([a_ * half[0], b_ * half[1], 0, 1]); qx.append(v[0] * f * zoom / asp / -v[2] + x_); qy.append(v[1] * f * zoom / -v[2] + y_)
-        w_ = (max(qx) - min(qx)) / 2 * asp; h_ = max((max(qy) - min(qy)) / 2, w_ * .35); c_ = M[:3, :3] @ eye + M[:3, 3]; facing = .35 + .65 * smooth(-.1, .4, c_[2] / np.linalg.norm(c_)); kx, ky = abs(((ii + .5) / W * 2 - 1 - (max(qx) + min(qx)) / 2) * asp / h_) - w_ / h_ + .7, abs(((jj + .5) / h * 2 - 1 - (max(qy) + min(qy)) / 2 + h_ * .25) / h_) - 1 + .7
-        far = np.maximum(np.hypot(np.maximum(kx, 0), np.maximum(ky, 0)) + np.minimum(np.maximum(kx, ky), 0) - .7, 0); k = np.clip((1 - np.exp(-glow * S['glowRoom'] * .26 * np.exp(-(far / (.55 + 1.7 * S['glowReach'])) ** 1.25))) * facing, 0, .9)[..., None] * (1 - np.clip(al + pa, 0, 1)); C = C + srgb(colour(np.zeros(1), np.zeros(1), np.full(1, 14.))) * k; A = A + k
+        # light in the air, the same walk as BEAM in ../src/laptop3d.js: twelve spots on the screen, each shining forwards only and stopped by the laptop's body
+        to_lid = np.array((pose @ local['lid']).inverted()); to_base = np.array((pose @ local['base']).inverted()); spot = np.array(local['base'].inverted() @ local['lid']); step = max(1, W // 160); rd = ray[::step, ::step]; rd = rd / np.linalg.norm(rd, axis=-1, keepdims=True); mid = ((np.array(pose @ local['lid']) @ np.array([d.sx, d.sy, 14, 1]))[:3] - eye) @ np.moveaxis(rd, -1, 0).reshape(3, -1); mid = mid.reshape(rd.shape[:2])
+        cell = d.sw * d.sh / 12; long = 7 + 60 * S['glowReach'] ** 1.6; lo, hi = np.array([-d.W / 2, -d.D / 2, 0]), np.array([d.W / 2, d.D / 2, d.T]); air = np.zeros(rd.shape, 'f4'); go = lambda T, v: v @ T[:3, :3].T + T[:3, 3]; dt = 130 / 40
+        lamps = [((kx - 1.5) / 4 * d.sw, (ky - 1) / 3 * d.sh) for ky in range(3) for kx in range(4)]; lamps = [(go(spot, np.array([d.sx + a_, d.sy + b_, .012])), colour(np.full(1, a_), np.full(1, b_), np.full(1, 2.))[0]) for a_, b_ in lamps]
+        for i in range(40):
+            v = eye + rd * (mid - 65 + dt * (i + .5))[..., None]; z = go(to_lid, v)[..., 2] - .012; v = go(to_base, v)
+            for at, tint in lamps:
+                away = at - v; r2 = (away ** 2).sum(-1); r1 = np.sqrt(r2); u = 1 / (away + 1e-4); l_, h_ = (lo - v) * u, (hi - v) * u; n_, f_ = np.minimum(l_, h_), np.maximum(l_, h_); clear = np.minimum(np.minimum(f_[..., 0], f_[..., 1]), np.minimum(f_[..., 2], .97)) <= np.maximum(np.maximum(n_[..., 0], n_[..., 1]), np.maximum(n_[..., 2], 0))
+                air += (tint * (np.where((z > 0) & clear, z, 0) / (r1 * (r2 + cell)) * np.exp(-r1 / long))[..., None]).astype('f4')
+        gy, gx = np.clip(np.arange(h) / step, 0, air.shape[0] - 1), np.clip(np.arange(W) / step, 0, air.shape[1] - 1); y0, x0 = np.minimum(gy.astype(int), air.shape[0] - 2), np.minimum(gx.astype(int), air.shape[1] - 2); fy, fx = (gy - y0)[:, None, None], (gx - x0)[None, :, None]; air = (air[y0][:, x0] * (1 - fx) + air[y0][:, x0 + 1] * fx) * (1 - fy) + (air[y0 + 1][:, x0] * (1 - fx) + air[y0 + 1][:, x0 + 1] * fx) * fy
+        air = air * cell * dt * .06 * glow * .4 * S['glowRoom']; m_ = np.maximum(air.max(-1, keepdims=True), 1e-5); k = np.clip(1 - np.exp(-m_ * .4), 0, .92) * (1 - np.clip(al + pa, 0, 1)); C = C + srgb(air / m_) * k; A = A + k
         pl, ahead = hit(M, 0); g = np.maximum(abs(pl[..., 0]) - half[0] + d.sr, 0), np.maximum(abs(pl[..., 1]) - half[1] + d.sr, 0); far = np.hypot(*g) + np.minimum(np.maximum(abs(pl[..., 0]) - half[0], abs(pl[..., 1]) - half[1]) + d.sr, 0) - d.sr; c3 = M[:3, :3] @ eye + M[:3, 3] - pl; face = smooth(.02, .45, c3[..., 2] / np.linalg.norm(c3, axis=-1)); bend2 = min(S['corner'], d.W / 2, d.LH / 2); ox, oy = abs(pl[..., 0] + d.sx) - d.W / 2 + bend2, abs(pl[..., 1] + d.sy - d.low - d.LH / 2) - d.LH / 2 + bend2
-        on = mix(.4, 1, smooth(-.3, .5, np.hypot(np.maximum(ox, 0), np.maximum(oy, 0)) + np.minimum(np.maximum(ox, oy), 0) - bend2)); k = np.clip(on * S['glowHaze'] * min(1, glow * .45) * (.55 * np.exp(-far / 1.1) + .5 * np.exp(-far / (2.5 + 11 * S['glowReach']))) * face * (1 - smooth(22, 38, far)) * (far >= .1) * (ahead > 0), 0, .9)[..., None]; C = C * (1 - k) + srgb(colour(pl[..., 0], pl[..., 1], np.maximum(far, 0))) * k; A = k + A * (1 - k)
+        on = mix(.4, 1, smooth(-.3, .5, np.hypot(np.maximum(ox, 0), np.maximum(oy, 0)) + np.minimum(np.maximum(ox, oy), 0) - bend2)); k = np.clip(on * S['glowHaze'] * min(1, glow * .12) * (.55 * np.exp(-far / 1.1) + .5 * np.exp(-far / (1.2 + 3 * S['glowReach']))) * face * (1 - smooth(22, 38, far)) * (far >= .1) * (ahead > 0), 0, .9)[..., None]; C = C * (1 - k) + srgb(colour(pl[..., 0], pl[..., 1], np.maximum(far, 0))) * k; A = k + A * (1 - k)
     done = np.concatenate([np.clip(C / np.maximum(A, 1e-6), 0, 1), A], -1).astype('f4'); im = bpy.data.images.new('out', W, h, alpha=True); im.pixels.foreach_set(done.ravel()); im.filepath_raw = os.path.abspath(out); im.file_format = 'PNG'; im.save()
 
 
