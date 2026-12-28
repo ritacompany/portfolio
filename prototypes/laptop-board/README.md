@@ -1,12 +1,10 @@
 # Laptop style board
 
-Six laptops for the Framework card, each modelled in Blender on one of the pictures in Chadwick's two screenshots of 27 December. They replace the coded attempts in `prototypes/laptop-styles/`. Nothing under `site/` is changed.
+Chadwick picks which of the six pictures in the two screenshots of 27 December to build as a 3D laptop. Nothing under `site/` is changed.
 
 - `reference/`: the six pictures, cropped from the screenshots.
-- `blender/styles.py`: models, lights and renders one style. `blender/finish.py`: turns C's shading into dots, adds E's grain and draws F as pixels.
-- `blender/*.blend`: the six models, to open in Blender.
-- `page/src.html` and `build.py`: the board. `page/index.html` is the built file.
+- `match/lowpoly.py`: A rebuilt in Blender to match its picture. The camera is solved from the picture's own corners. `match` renders the picture's view, `card` renders the whole laptop with the Mondai mark. `match/backdrop.py` adds the backdrop. `match/lowpoly.blend` opens in Blender.
+- `first-attempt/`: six quick versions. Chadwick rejected them on 28 December. They shared one pose and one shape, with about 15 lines of script each.
+- `page/src.html` and `build.py`: the board. `page/index.html` is the built file. Picks are kept in the page's database at `board/picks`.
 
-Render again: `python styles.py <style> <folder> <0 or 1>` for each style at rest and hovered, then `python finish.py <folder> page/img`, then `python3 build.py`. It needs `pip install bpy numpy pillow`.
-
-The hover is two pictures per style for now. The picked style gets a full turn. Picks are kept in the page's database at `board/picks`.
+What the rejected round taught: one picture at a time, solve its camera first, copy its parts and proportions, then compare side by side and fix. Do not spread one round over six styles.

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Pick a laptop style</title>
-<meta name="claude:search" content="A board for choosing between six 3D laptop styles for a portfolio card: soft low-poly, soft voxel, dithered, retro, grainy clay and hybrid voxel. Each one sits in its card beside the picture it was modelled on. You mark each yes, maybe or no, add notes and send the picks back. Dark, quiet layout with a sidebar and a notes panel that fold away.">
+<meta name="claude:search" content="A board for choosing which of six reference pictures to build as a 3D laptop: soft low-poly, soft voxel, dithered, retro, grainy clay and hybrid voxel. One is already rebuilt in Blender and shown beside its picture. You mark each yes, maybe or no, add notes and send the picks back. Dark, quiet layout with a sidebar and a notes panel that fold away.">
 <link rel="stylesheet" href="tool.css">
 <style>
 @font-face{font-family:Satoshi;src:url(SATOSHI) format("woff2");font-weight:500}
@@ -17,21 +17,24 @@
 .wg b{position:absolute;left:8.3%;top:7.6%;font-size:max(12px,4.17cqw);line-height:1.32;letter-spacing:-.02em;font-weight:500}
 .wg em{position:absolute;left:0;right:0;bottom:7.6%;text-align:center;font-style:normal;font-size:max(12px,2.5cqw);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
 .wg img{position:absolute;left:50%;top:50%;width:76%;transform:translate(-50%,-50%);transition:opacity .22s,transform .668s cubic-bezier(.25,1,.5,1)}
-.wg img+img{opacity:0}.wg.turn img{opacity:0;transform:translate(-50%,-51%) scale(1.06)}.wg.turn img+img{opacity:1}
+.wg.turn img{transform:translate(-50%,-51%) scale(1.05)}
 .wg:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pic{display:block;width:100%;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line)}.pic:hover{border-color:var(--line3)}.pic:focus-visible{outline:2px solid #fff;outline-offset:3px}.pic img{display:block;width:100%;aspect-ratio:369/281;object-fit:cover}
+.item .seg{display:flex}.item .seg button{flex:1}
 .head{display:flex;align-items:center;gap:10px;font-size:var(--fs-l);font-weight:500}
 .head button{font-weight:500;color:var(--text);text-align:left;border-radius:6px}.head button:hover{color:var(--muted)}
 .under{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
 .under img,.ref img{display:block;width:100%;height:auto;border-radius:var(--r-ctl);border:1px solid var(--line)}
 .under .seg{width:100%}.under .seg button{flex:1}
 .under p,.ref p{font-size:var(--fs-s);color:var(--muted);margin-bottom:8px}
-.ref{display:grid;gap:10px}.ref h2,.pane h2{font-size:var(--fs-l);font-weight:500}
+.ref{display:grid;gap:10px}.ref .wg img{width:64%;height:auto;border:0;border-radius:0}.ref h2,.pane h2{font-size:var(--fs-l);font-weight:500}
 .pane .seg{display:flex;width:100%;margin:10px 0 18px}.pane .seg button{flex:1}
 .pane ul{padding-left:18px;display:grid;gap:8px;color:var(--muted);margin:10px 0 20px}
 .pane label{display:block;margin-bottom:8px;color:var(--muted)}
 .intro{margin-bottom:28px}.intro h1{font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;margin-bottom:6px}.intro p{color:var(--muted);max-width:70ch}
 @media(max-width:1180px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.one{grid-template-columns:minmax(0,1fr)}.ref{max-width:420px}}
-@media(max-width:640px){.six{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:minmax(0,1fr)}}
 @media(min-width:901px){html,body{height:auto}body{overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail,.panel{position:sticky;top:0;height:100dvh}.stage{overflow:visible}}
 @media(prefers-reduced-motion:reduce){.wg,.wg img{transition:none}}
 </style>
@@ -61,17 +64,17 @@
 <script>
 {
   const L = [
-    ['low-poly', 'A', 'Soft low-poly', ['Pink base, purple lid and the camera bump from your picture.', 'Flat faces with cut corners, so the shape does the work.', 'The most playful and the loudest colour.']],
-    ['soft-voxel', 'B', 'Soft voxel', ['Slate grey, five big keys and one pad, like your picture.', 'Very few parts, so it reads fastest at a small size.', 'Only the mark is stepped. The rest is smooth.']],
-    ['dithered', 'C', 'Dithered 3D', ['Your picture had shapes and no laptop, so this uses its colours and dots on a simple one.', 'All the shading is made of dots.', 'It is the busiest of the six at card size.']],
-    ['retro', 'D', 'Retro 3D', ['Beige slab, grey side panel and keys to the front edge, like your picture.', 'Small worn textures, stretched so the pixels show.', 'Your mark glows green on a dark screen. It can go back to black on green.']],
-    ['clay', 'E', 'Grainy clay', ['Cream body, twelve blue keys and a pink bar, like your picture.', 'Puffy edges and grain over everything.', 'The softest and warmest. The least digital.']],
-    ['hybrid', 'F', 'Hybrid voxel', ['Teal to blue case, orange to blue keys and a black screen of pixel shapes, like your picture.', 'Drawn as pixels, with dark outlines and lit edges.', 'My pick. It is the most digital and it is not perfect or realistic.']]];
+    ['low-poly', 'A', 'Soft low-poly', ['Thick, cut shapes in strong flat colour.', 'The most playful and the loudest.', 'I rebuilt this one properly, so you can see what a full round gives.']],
+    ['soft-voxel', 'B', 'Soft voxel', ['Very few parts, all rounded.', 'It would read fastest at a small size.', 'The picture is cropped, so I would have to finish the top of the lid.']],
+    ['dithered', 'C', 'Dithered 3D', ['This picture has no laptop in it, only shapes and colour.', 'Any laptop in this style would be my own design.']],
+    ['retro', 'D', 'Retro 3D', ['A worn 90s machine, like an early 3D game.', 'The picture is cropped, so I would have to finish the lid.']],
+    ['clay', 'E', 'Grainy clay', ['Soft, pale and handmade.', 'The least digital of the six.', 'The picture is cropped, so I would have to finish the lid.']],
+    ['hybrid', 'F', 'Hybrid voxel', ['A pixel drawing with bright edges on a dark screen.', 'The most digital of the six.', 'Hardest to match, since the picture is drawn and not a 3D render.']]];
   const by = Object.fromEntries(L.map((l) => [l[0], l])), V = [['yes', 'Yes'], ['maybe', 'Maybe'], ['no', 'No']], $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
-  const st = Tool.store('laptop-board-v1', { open: 'all', ground: 'dark', picks: {}, notes: {} });
+  const st = Tool.store('laptop-board-v2', { open: 'all', ground: 'dark', picks: {}, notes: {} });
   // the picks are also kept with the page, so Claude can read them without a paste
   let db = null, t = 0; const push = () => { if (!db) return; clearTimeout(t); t = setTimeout(() => { const s = st.get(); db.doc('board/picks').set({ picks: s.picks, notes: s.notes, at: new Date().toISOString() }).catch(() => {}); }, 600); };
-  const card = (id) => `<button class="wg ${st.get().ground === 'light' ? 'light' : ''}" type="button" data-card aria-label="${by[id][2]} in the card, press to turn"><b>Mondai<br>Framework</b><img src="img/${id}-rest.webp" alt=""><img src="img/${id}-hover.webp" alt=""><em>Visual design &nbsp;|&nbsp; AI product</em></button>`;
+  const card = () => `<button class="wg ${st.get().ground === 'light' ? 'light' : ''}" type="button" data-card aria-label="The rebuilt laptop in the card, press to change the card colour"><b>Mondai<br>Framework</b><img src="img/card-a.webp" alt=""><em>Visual design &nbsp;|&nbsp; AI product</em></button>`;
   const seg = (id) => `<div class="seg" role="group" aria-label="Your answer for ${by[id][2]}">${V.map((v) => `<button type="button" data-pick="${id}" data-v="${v[0]}" aria-pressed="${st.get().picks[id] === v[0]}">${v[1]}</button>`).join('')}</div>`;
   const wire = () => document.querySelectorAll('[data-card]').forEach((c) => { let touch = false; const f = (on) => { c.classList.toggle('turn', on); c.classList.toggle('light', on !== (st.get().ground === 'light')); };
     c.onpointerenter = (e) => { if (e.pointerType !== 'touch') f(true); }; c.onpointerleave = (e) => { if (e.pointerType !== 'touch') f(false); }; c.onpointerdown = (e) => { touch = e.pointerType === 'touch'; }; c.onclick = (e) => { if (touch || !e.detail) f(!c.classList.contains('turn')); }; });
@@ -79,9 +82,10 @@
     document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(s.picks[b.dataset.pick] === b.dataset.v))); document.querySelectorAll('[data-g]').forEach((b) => b.setAttribute('aria-pressed', String(s.ground === b.dataset.g)));
     const n = L.filter((l) => s.picks[l[0]]).length; $('what').textContent = n === 6 ? 'All six answered' : n ? `${n} of 6 answered` : 'Nothing answered yet'; };
   const draw = () => { const s = st.get(), id = s.open;
-    $('view').innerHTML = id === 'all' ? `<div class="intro"><h1>Six laptops, each modelled on one of your pictures</h1><p>Point at a card, or tap it, to see it turn. Your picture sits under each one. Say yes to as many as you like.</p></div><div class="six">${L.map((l) => `<div class="item"><div class="head"><button type="button" data-go="${l[0]}">${l[1]}&ensp;${l[2]}</button></div>${card(l[0])}<div class="under"><img src="ref/${l[0]}.webp" alt="Your picture for ${l[2]}"><div><p>From your picture</p>${seg(l[0])}</div></div></div>`).join('')}</div>`
-      : `<div class="one"><div class="item"><div class="head">${by[id][1]}&ensp;${by[id][2]}</div>${card(id)}</div><div class="ref"><h2>Your picture</h2><img src="ref/${id}.webp" alt="Your picture for ${by[id][2]}"><p>Cropped from the screenshot you sent on 27 December.</p></div></div>`;
-    $('pane').innerHTML = id === 'all' ? `<h2>My pick: F, hybrid voxel</h2><ul><li>You asked for something digital that is not perfect line work or too realistic. F is the closest to that.</li><li>E is my second choice if you want it warm and soft.</li></ul><label for="note">Anything about all six</label><textarea id="note" data-n="all" rows="6" placeholder="Mix two, change a colour or say none of these"></textarea>` : `<h2>${by[id][1]}&ensp;${by[id][2]}</h2>${seg(id)}<ul>${by[id][3].map((x) => `<li>${x}</li>`).join('')}</ul><label for="note">What would you change?</label><textarea id="note" data-n="${id}" rows="6" placeholder="Colour, keys, screen or shape"></textarea>`;
+    $('view').innerHTML = id === 'all' ? `<div class="intro"><h1>Which of your pictures should I build?</h1><p>These are the six pictures from your screenshots. My first versions of them were poor, so they are gone. I rebuilt A to match its picture. Open it to see the two side by side.</p></div><div class="six">${L.map((l) => `<div class="item"><div class="head"><button type="button" data-go="${l[0]}">${l[1]}&ensp;${l[2]}</button></div><button type="button" class="pic" data-go="${l[0]}" aria-label="Open ${l[2]}"><img src="ref/${l[0]}.webp" alt="Your picture: ${l[2]}"></button>${seg(l[0])}</div>`).join('')}</div>`
+      : id === 'low-poly' ? `<div class="pair"><div class="ref"><h2>Your picture</h2><img src="img/pic-a.webp" alt="A pink and purple laptop with a camera block on top"></div><div class="ref"><h2>Rebuilt in Blender</h2><img src="img/match-a.webp" alt="The same laptop rebuilt, from the same angle"></div></div><div class="pair" style="margin-top:36px"><div class="ref"><h2>With your mark, in the card</h2>${card()}</div></div>`
+      : `<div class="ref" style="max-width:720px"><h2>Your picture</h2><img src="ref/${id}.webp" alt="Your picture: ${by[id][2]}"><p>Cropped from the screenshot you sent on 27 December. It is small, so it looks soft at this size.</p></div>`;
+    $('pane').innerHTML = id === 'all' ? `<h2>My pick: A, soft low-poly</h2><ul><li>It is digital without perfect lines or realism, which is what you asked for.</li><li>It is the only one I have shown I can match.</li><li>F is the most digital. It is my second choice and would take the most work.</li></ul><label for="note">Anything about all six</label><textarea id="note" data-n="all" rows="6" placeholder="Mix two, change a colour or say none of these"></textarea>` : `<h2>${by[id][1]}&ensp;${by[id][2]}</h2>${seg(id)}<ul>${by[id][3].map((x) => `<li>${x}</li>`).join('')}</ul><label for="note">What would you change?</label><textarea id="note" data-n="${id}" rows="6" placeholder="Colour, keys, screen or shape"></textarea>`;
     $('note').value = s.notes[id] || ''; marks(); wire(); };
   document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), p = e.target.closest('[data-pick]'), c = e.target.closest('[data-g]');
     if (g) { st.set({ open: g.dataset.go }); draw(); scrollTo(0, 0); } if (p) { const s = st.get(), k = p.dataset.pick, v = { ...s.picks }; v[k] === p.dataset.v ? delete v[k] : v[k] = p.dataset.v; st.set({ picks: v }); marks(); push(); }

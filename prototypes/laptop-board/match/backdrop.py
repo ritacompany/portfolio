@@ -1,0 +1,6 @@
+# Puts the picture's backdrop behind the matched render, and the two side by side. Usage: python backdrop.py <render> <picture 1536x1200> <out>
+import sys; import numpy as np; from PIL import Image, ImageDraw, ImageFilter
+r = Image.open(sys.argv[1]).convert('RGBA').resize((1536, 1200), Image.LANCZOS); p = Image.open(sys.argv[2]).convert('RGB'); y, x = np.mgrid[0:1200, 0:1536].astype(float)
+a = np.zeros((1200, 1536, 3)); top, low = np.array([250, 192, 84.]), np.array([70, 48, 20.]); t = np.clip((y - 560) / 520, 0, 1)[..., None] ** 1.1; a[:] = top * (1 - t) + low * t
+im = Image.fromarray(a.astype('uint8')); d = ImageDraw.Draw(im); d.polygon([(862, 0), (1536, 0), (1536, 1200), (330, 1200), (330, 1000)], fill=(120, 58, 178)); d.polygon([(1536, 610), (1536, 1200), (880, 1200)], fill=(80, 146, 224)); d.polygon([(150, 1140), (300, 900), (420, 1200), (120, 1200)], fill=(38, 20, 60)); im = im.filter(ImageFilter.GaussianBlur(1.2)); im.paste(r, (0, 0), r)
+m = Image.new('L', (1536, 1200), 0); ImageDraw.Draw(m).rounded_rectangle((25, 38, 1486, 1136), 130, fill=255); k = Image.new('RGB', (1536, 1200)); k.paste(im, (0, 0), m); o = Image.new('RGB', (3100, 1200), '#222'); o.paste(p, (0, 0)); o.paste(k, (1564, 0)); o.save(sys.argv[3]); k.save(sys.argv[3][:-4] + '-only.png')
