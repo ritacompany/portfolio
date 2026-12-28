@@ -239,6 +239,9 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .ctl .cf input[type=color]{width:30px;height:30px;border-radius:var(--r-small)}
 .ctl .pick{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.ctl .pick select{flex:1;height:30px;background:var(--fill);border-radius:var(--r-field);padding:0 10px;color:var(--text);outline:none;cursor:pointer}
 .ctl .sw{font-size:13px}
+.ctl.clr{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:4px}.ctl.clr .cf{padding-right:2px;gap:8px}.ctl.clr .cf input[type=text]{width:80px}.ctl.clr .cf .nl{line-height:1.3}.ctl.clr .rs{width:22px}.ctl.clr .rs:disabled{display:grid;visibility:hidden}
+.ctl .cp{width:28px;height:28px;border-radius:var(--r-small);color:var(--muted);display:grid;place-items:center}.ctl .cp[hidden]{display:none}.ctl .cp svg{width:17px;height:17px}
+.ctl .cp:hover{background:var(--fill2);color:var(--text)}.ctl .cp[aria-pressed=true]{background:var(--fill3);color:var(--text)}.ctl .cp:active{transform:scale(.94)}.ctl .ps{border:1px solid var(--line3)}.ctl .ps:hover{border-color:var(--text)}.ctl .ps:disabled{cursor:default;border-color:var(--line)}
 #msg{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);padding:9px 14px;z-index:9;max-width:calc(100% - 32px)}
 @media (min-width:901px) and (max-width:1400px){.top{gap:6px}.top .sel{width:128px;padding:0 8px}.top .seg button{padding:5px 9px}.top .solid,.top .ghost{padding:0 11px}.top .sp{flex-basis:0}}
 @media (min-width:901px) and (max-width:1280px){.side{width:232px}.panel{width:min(var(--rw),29vw)}}
@@ -248,7 +251,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   .top{order:0;position:relative;z-index:8}.stage{order:1;position:sticky;top:0;z-index:6;padding:12px 12px 60px;height:min(50dvh,470px);flex:none;overflow:hidden;border-bottom:1px solid var(--line);background:var(--stage)}
   .side{order:2;border:0}.panel{order:3}.looks{bottom:8px;right:112px;left:12px;justify-content:flex-start}.looks button{padding:0 10px}.top .saved{margin-left:auto}.top .sel{flex:1 1 100px;height:44px;order:3}.top .sp{display:none}.top .hold{order:4}.top #send{order:5}.top .hold .ghost,.top .solid{flex:none}.top .saved{order:1}.top .what{display:none}
   #starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hold .menu{right:0;top:50px}
-  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.group>summary{position:static}.savebox input,.savebox .solid{height:44px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
+  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.group>summary{position:static}.savebox input,.savebox .solid{height:44px}.ctl .cp{width:34px;height:40px}.ctl.clr .cf input[type=text]{width:86px;padding:0 6px;font-size:15px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
   .ctl .num{padding:0 7px}.ctl{grid-template-columns:minmax(0,1fr) 32px 100px}
 }
 @media (max-width:900px) and (min-width:600px){#paneDesign{columns:2;column-gap:28px}.group{break-inside:avoid}}
@@ -13533,6 +13536,56 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     };
     return b;
   }
+  var copied = null;
+  var icon = (d2) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d2 + "</svg>";
+  var COPY = icon('<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V6a2 2 0 00-2-2H6a2 2 0 00-2 2v5a2 2 0 002 2h1"/>');
+  var PASTE = icon('<rect x="4.5" y="4.5" width="11" height="12" rx="2"/><path d="M8 4.5a2 2 0 014 0M10 8.5v5M7.8 11.4L10 13.5l2.2-2.1"/>');
+  var TICK = icon('<path d="M5 10.5l3.3 3.3L15 7"/>');
+  function copyPaste(i, r) {
+    const c2 = el2("button", "cp"), p2 = el2("button", "cp ps");
+    c2.type = p2.type = "button";
+    let was = "";
+    c2.onclick = () => {
+      if (copied?.k === i.k && copied.v === S2[i.k]) {
+        copied = null;
+        say("Paste buttons hidden");
+      } else {
+        copied = { k: i.k, v: S2[i.k], name: i.label };
+        try {
+          navigator.clipboard?.writeText(copied.v).catch(() => {
+          });
+        } catch {
+        }
+        say("Copied " + copied.name + ". Now press paste on any other colour.");
+      }
+      syncPanel();
+    };
+    p2.onclick = () => {
+      if (!copied) return;
+      const v = copied.v, from = copied.name;
+      put(i, v, "paste" + i.k + Date.now());
+      say(i.label + " now matches " + from);
+    };
+    r.clip = (v) => {
+      const mine = copied?.k === i.k && copied.v === v, same = copied?.v === v, key = [mine, same, copied?.v, copied?.name].join();
+      if (key === was) return;
+      was = key;
+      c2.innerHTML = mine ? TICK : COPY;
+      c2.setAttribute("aria-label", mine ? "Stop pasting " + i.label : "Copy " + i.label);
+      c2.title = mine ? "Copied. Press to hide the paste buttons" : "Copy this colour";
+      c2.setAttribute("aria-pressed", String(mine));
+      p2.hidden = !copied;
+      if (!copied) return;
+      p2.style.visibility = mine ? "hidden" : "";
+      p2.innerHTML = same ? TICK : PASTE;
+      p2.disabled = same;
+      p2.style.background = copied.v;
+      p2.style.color = lum(copied.v) > 0.55 ? "#0a0a0a" : "#fff";
+      p2.setAttribute("aria-label", (same ? "Already matches " : "Paste ") + copied.name + (same ? "" : " onto " + i.label));
+      p2.title = same ? "Already matches " + copied.name : "Paste the colour of " + copied.name;
+    };
+    return [c2, p2];
+  }
   function control(i, group) {
     const row = el2("div", "ctl"), id2 = group + "-" + i.k, full = i.label, r = { i, row, rs: null };
     row.dataset.k = i.k;
@@ -13561,9 +13614,12 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       hex2.oninput = () => {
         if (/^#[0-9a-f]{6}$/i.test(hex2.value)) put(i, hex2.value);
       };
+      row.classList.add("clr");
+      row.append(...copyPaste(i, r));
       r.sync = (v) => {
         sw.value = v;
         if (document.activeElement !== hex2) hex2.value = v;
+        r.clip(v);
       };
     } else if (i.type === "switch") {
       row.classList.add("wide1");

@@ -50,12 +50,25 @@ const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides 
 const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
 const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
 function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
+// copying a colour: every other colour then offers a paste button filled with it, as often as he likes
+let copied = null; const icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
+const COPY = icon('<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V6a2 2 0 00-2-2H6a2 2 0 00-2 2v5a2 2 0 002 2h1"/>'), PASTE = icon('<rect x="4.5" y="4.5" width="11" height="12" rx="2"/><path d="M8 4.5a2 2 0 014 0M10 8.5v5M7.8 11.4L10 13.5l2.2-2.1"/>'), TICK = icon('<path d="M5 10.5l3.3 3.3L15 7"/>');
+function copyPaste(i, r) {
+  const c = el('button', 'cp'), p = el('button', 'cp ps'); c.type = p.type = 'button'; let was = '';
+  c.onclick = () => { if (copied?.k === i.k && copied.v === S[i.k]) { copied = null; say('Paste buttons hidden'); } else { copied = { k: i.k, v: S[i.k], name: i.label }; try { navigator.clipboard?.writeText(copied.v).catch(() => {}); } catch { } say('Copied ' + copied.name + '. Now press paste on any other colour.'); } syncPanel(); };
+  p.onclick = () => { if (!copied) return; const v = copied.v, from = copied.name; put(i, v, 'paste' + i.k + Date.now()); say(i.label + ' now matches ' + from); };
+  r.clip = (v) => {
+    const mine = copied?.k === i.k && copied.v === v, same = copied?.v === v, key = [mine, same, copied?.v, copied?.name].join(); if (key === was) return; was = key;
+    c.innerHTML = mine ? TICK : COPY; c.setAttribute('aria-label', mine ? 'Stop pasting ' + i.label : 'Copy ' + i.label); c.title = mine ? 'Copied. Press to hide the paste buttons' : 'Copy this colour'; c.setAttribute('aria-pressed', String(mine));
+    p.hidden = !copied; if (!copied) return; p.style.visibility = mine ? 'hidden' : ''; p.innerHTML = same ? TICK : PASTE; p.disabled = same; p.style.background = copied.v; p.style.color = lum(copied.v) > .55 ? '#0a0a0a' : '#fff'; p.setAttribute('aria-label', (same ? 'Already matches ' : 'Paste ') + copied.name + (same ? '' : ' onto ' + i.label)); p.title = same ? 'Already matches ' + copied.name : 'Paste the colour of ' + copied.name;
+  }; return [c, p];
+}
 function control(i, group) {
   const row = el('div', 'ctl'), id = group + '-' + i.k, full = i.label, r = { i, row, rs: null }; row.dataset.k = i.k;
   if (i.type === 'colour') {
     row.classList.add('wide1'); const c = el('label', 'cf'), n = el('span', 'nl', full), hex = el('input'), sw = el('input'); hex.type = 'text'; hex.maxLength = 7; hex.id = id + '-hex'; hex.setAttribute('aria-label', full + ' as a hex code'); hex.spellcheck = false; sw.type = 'color'; sw.id = id; sw.setAttribute('aria-label', full);
     c.append(n, hex, sw); row.append(c); sw.oninput = () => put(i, sw.value); const take = () => { let v = hex.value.trim(); if (v[0] !== '#') v = '#' + v; if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((q) => q + q).join(''); if (/^#[0-9a-f]{6}$/i.test(v)) put(i, v); else hex.value = S[i.k]; };
-    hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; };
+    hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; row.classList.add('clr'); row.append(...copyPaste(i, r)); r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; r.clip(v); };
   } else if (i.type === 'switch') {
     row.classList.add('wide1'); const c = el('label', 'sw', full), b = el('input'); b.type = 'checkbox'; b.id = id; c.append(b); row.append(c); b.oninput = () => put(i, b.checked); r.sync = (v) => { b.checked = v; };
   } else if (i.type === 'select') {
