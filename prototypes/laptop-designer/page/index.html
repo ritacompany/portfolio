@@ -243,6 +243,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .ctl.sws{grid-template-columns:minmax(0,1fr) 28px;padding-bottom:14px}.ctl.sws .nl{color:var(--muted);font-size:13px}.ctl.sws .rs:disabled{display:grid;visibility:hidden}.swbox{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:4px}
 .swb{display:grid;gap:6px;padding:6px 6px 8px;border-radius:var(--r-ctl);background:var(--fill);border:1px solid transparent;color:var(--muted);font-size:var(--fs-s);line-height:1.25;text-align:center}.swb:hover{background:var(--fill2);color:var(--text)}.swb[aria-pressed=true]{border-color:rgba(255,255,255,.7);background:var(--fill3);color:var(--text)}.swb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .chip{display:block;height:44px;border-radius:var(--r-small);background:#55535a center/150px}.chip[data-m=satin]{background:linear-gradient(105deg,#6f6f78,#c9c9d2 38%,#8b8b94 60%,#e4e4ea 82%,#90909a)}.chip[data-m=gloss]{background:linear-gradient(168deg,#fff 0 34%,#d3d1d8 35%,#f1f0f4)}.chip[data-m=rubber]{background:radial-gradient(circle at 35% 20%,#4a4a52,#29292f 75%)}
+.chip[data-m=soft]{background:radial-gradient(ellipse at 50% 0,#2b6b33,#1b1b1e 75%)}.chip[data-m=tv]{background:radial-gradient(ellipse at 50% 20%,#8dff97 0 12%,#2fae3b 30%,#0c1a0e 80%)}.chip[data-m=night]{background:radial-gradient(ellipse at 50% 0,#36dd42,#07300b 50%,#030303 82%)}
+.swbox:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .ctl .cp{width:28px;height:28px;border-radius:var(--r-small);color:var(--muted);display:grid;place-items:center}.ctl .cp[hidden]{display:none}.ctl .cp svg{width:17px;height:17px}
 .ctl .cp:hover{background:var(--fill2);color:var(--text)}.ctl .cp[aria-pressed=true]{background:var(--fill3);color:var(--text)}.ctl .cp:active{transform:scale(.94)}.ctl .ps{border:1px solid var(--line3)}.ctl .ps:hover{border-color:var(--text)}.ctl .ps:disabled{cursor:default;border-color:var(--line)}
 #msg{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);padding:9px 14px;z-index:9;max-width:calc(100% - 32px)}
@@ -457,6 +459,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   var u = 0;
   var d = 1;
   var p = 2;
+  var x = 5;
   var y = 100;
   var M = 101;
   var S = 102;
@@ -946,8 +949,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return this.multiplyMatrices(t2, this);
     }
     multiplyMatrices(t2, e) {
-      const n2 = t2.elements, i = e.elements, r = this.elements, s = n2[0], a = n2[3], o = n2[6], l = n2[1], c2 = n2[4], h = n2[7], u2 = n2[2], d2 = n2[5], p2 = n2[8], m = i[0], f = i[3], g2 = i[6], v = i[1], _ = i[4], x = i[7], y2 = i[2], M2 = i[5], S3 = i[8];
-      return r[0] = s * m + a * v + o * y2, r[3] = s * f + a * _ + o * M2, r[6] = s * g2 + a * x + o * S3, r[1] = l * m + c2 * v + h * y2, r[4] = l * f + c2 * _ + h * M2, r[7] = l * g2 + c2 * x + h * S3, r[2] = u2 * m + d2 * v + p2 * y2, r[5] = u2 * f + d2 * _ + p2 * M2, r[8] = u2 * g2 + d2 * x + p2 * S3, this;
+      const n2 = t2.elements, i = e.elements, r = this.elements, s = n2[0], a = n2[3], o = n2[6], l = n2[1], c2 = n2[4], h = n2[7], u2 = n2[2], d2 = n2[5], p2 = n2[8], m = i[0], f = i[3], g2 = i[6], v = i[1], _ = i[4], x2 = i[7], y2 = i[2], M2 = i[5], S3 = i[8];
+      return r[0] = s * m + a * v + o * y2, r[3] = s * f + a * _ + o * M2, r[6] = s * g2 + a * x2 + o * S3, r[1] = l * m + c2 * v + h * y2, r[4] = l * f + c2 * _ + h * M2, r[7] = l * g2 + c2 * x2 + h * S3, r[2] = u2 * m + d2 * v + p2 * y2, r[5] = u2 * f + d2 * _ + p2 * M2, r[8] = u2 * g2 + d2 * x2 + p2 * S3, this;
     }
     multiplyScalar(t2) {
       const e = this.elements;
@@ -1304,8 +1307,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       if (Math.abs(c2 - u2) < s && Math.abs(h - m) < s && Math.abs(p2 - f) < s) {
         if (Math.abs(c2 + u2) < a && Math.abs(h + m) < a && Math.abs(p2 + f) < a && Math.abs(l + d2 + g2 - 3) < a) return this.set(1, 0, 0, 0), this;
         e = Math.PI;
-        const t3 = (l + 1) / 2, o2 = (d2 + 1) / 2, v2 = (g2 + 1) / 2, _ = (c2 + u2) / 4, x = (h + m) / 4, y2 = (p2 + f) / 4;
-        return t3 > o2 && t3 > v2 ? t3 < s ? (n2 = 0, i = 0.707106781, r = 0.707106781) : (n2 = Math.sqrt(t3), i = _ / n2, r = x / n2) : o2 > v2 ? o2 < s ? (n2 = 0.707106781, i = 0, r = 0.707106781) : (i = Math.sqrt(o2), n2 = _ / i, r = y2 / i) : v2 < s ? (n2 = 0.707106781, i = 0.707106781, r = 0) : (r = Math.sqrt(v2), n2 = x / r, i = y2 / r), this.set(n2, i, r, e), this;
+        const t3 = (l + 1) / 2, o2 = (d2 + 1) / 2, v2 = (g2 + 1) / 2, _ = (c2 + u2) / 4, x2 = (h + m) / 4, y2 = (p2 + f) / 4;
+        return t3 > o2 && t3 > v2 ? t3 < s ? (n2 = 0, i = 0.707106781, r = 0.707106781) : (n2 = Math.sqrt(t3), i = _ / n2, r = x2 / n2) : o2 > v2 ? o2 < s ? (n2 = 0.707106781, i = 0, r = 0.707106781) : (i = Math.sqrt(o2), n2 = _ / i, r = y2 / i) : v2 < s ? (n2 = 0.707106781, i = 0.707106781, r = 0) : (r = Math.sqrt(v2), n2 = x2 / r, i = y2 / r), this.set(n2, i, r, e), this;
       }
       let v = Math.sqrt((f - p2) * (f - p2) + (h - m) * (h - m) + (u2 - c2) * (u2 - c2));
       return Math.abs(v) < 1e-3 && (v = 1), this.x = (f - p2) / v, this.y = (h - m) / v, this.z = (u2 - c2) / v, this.w = Math.acos((l + d2 + g2 - 1) / 2), this;
@@ -2313,8 +2316,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return this.multiplyMatrices(t2, this);
     }
     multiplyMatrices(t2, e) {
-      const n2 = t2.elements, i = e.elements, r = this.elements, s = n2[0], a = n2[4], o = n2[8], l = n2[12], c2 = n2[1], h = n2[5], u2 = n2[9], d2 = n2[13], p2 = n2[2], m = n2[6], f = n2[10], g2 = n2[14], v = n2[3], _ = n2[7], x = n2[11], y2 = n2[15], M2 = i[0], S3 = i[4], b = i[8], T2 = i[12], w2 = i[1], E2 = i[5], A3 = i[9], R2 = i[13], C2 = i[2], I2 = i[6], P2 = i[10], L2 = i[14], U2 = i[3], D2 = i[7], N2 = i[11], O2 = i[15];
-      return r[0] = s * M2 + a * w2 + o * C2 + l * U2, r[4] = s * S3 + a * E2 + o * I2 + l * D2, r[8] = s * b + a * A3 + o * P2 + l * N2, r[12] = s * T2 + a * R2 + o * L2 + l * O2, r[1] = c2 * M2 + h * w2 + u2 * C2 + d2 * U2, r[5] = c2 * S3 + h * E2 + u2 * I2 + d2 * D2, r[9] = c2 * b + h * A3 + u2 * P2 + d2 * N2, r[13] = c2 * T2 + h * R2 + u2 * L2 + d2 * O2, r[2] = p2 * M2 + m * w2 + f * C2 + g2 * U2, r[6] = p2 * S3 + m * E2 + f * I2 + g2 * D2, r[10] = p2 * b + m * A3 + f * P2 + g2 * N2, r[14] = p2 * T2 + m * R2 + f * L2 + g2 * O2, r[3] = v * M2 + _ * w2 + x * C2 + y2 * U2, r[7] = v * S3 + _ * E2 + x * I2 + y2 * D2, r[11] = v * b + _ * A3 + x * P2 + y2 * N2, r[15] = v * T2 + _ * R2 + x * L2 + y2 * O2, this;
+      const n2 = t2.elements, i = e.elements, r = this.elements, s = n2[0], a = n2[4], o = n2[8], l = n2[12], c2 = n2[1], h = n2[5], u2 = n2[9], d2 = n2[13], p2 = n2[2], m = n2[6], f = n2[10], g2 = n2[14], v = n2[3], _ = n2[7], x2 = n2[11], y2 = n2[15], M2 = i[0], S3 = i[4], b = i[8], T2 = i[12], w2 = i[1], E2 = i[5], A3 = i[9], R2 = i[13], C2 = i[2], I2 = i[6], P2 = i[10], L2 = i[14], U2 = i[3], D2 = i[7], N2 = i[11], O2 = i[15];
+      return r[0] = s * M2 + a * w2 + o * C2 + l * U2, r[4] = s * S3 + a * E2 + o * I2 + l * D2, r[8] = s * b + a * A3 + o * P2 + l * N2, r[12] = s * T2 + a * R2 + o * L2 + l * O2, r[1] = c2 * M2 + h * w2 + u2 * C2 + d2 * U2, r[5] = c2 * S3 + h * E2 + u2 * I2 + d2 * D2, r[9] = c2 * b + h * A3 + u2 * P2 + d2 * N2, r[13] = c2 * T2 + h * R2 + u2 * L2 + d2 * O2, r[2] = p2 * M2 + m * w2 + f * C2 + g2 * U2, r[6] = p2 * S3 + m * E2 + f * I2 + g2 * D2, r[10] = p2 * b + m * A3 + f * P2 + g2 * N2, r[14] = p2 * T2 + m * R2 + f * L2 + g2 * O2, r[3] = v * M2 + _ * w2 + x2 * C2 + y2 * U2, r[7] = v * S3 + _ * E2 + x2 * I2 + y2 * D2, r[11] = v * b + _ * A3 + x2 * P2 + y2 * N2, r[15] = v * T2 + _ * R2 + x2 * L2 + y2 * O2, this;
     }
     multiplyScalar(t2) {
       const e = this.elements;
@@ -2334,10 +2337,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return t2.isVector3 ? (i[12] = t2.x, i[13] = t2.y, i[14] = t2.z) : (i[12] = t2, i[13] = e, i[14] = n2), this;
     }
     invert() {
-      const t2 = this.elements, e = t2[0], n2 = t2[1], i = t2[2], r = t2[3], s = t2[4], a = t2[5], o = t2[6], l = t2[7], c2 = t2[8], h = t2[9], u2 = t2[10], d2 = t2[11], p2 = t2[12], m = t2[13], f = t2[14], g2 = t2[15], v = h * f * l - m * u2 * l + m * o * d2 - a * f * d2 - h * o * g2 + a * u2 * g2, _ = p2 * u2 * l - c2 * f * l - p2 * o * d2 + s * f * d2 + c2 * o * g2 - s * u2 * g2, x = c2 * m * l - p2 * h * l + p2 * a * d2 - s * m * d2 - c2 * a * g2 + s * h * g2, y2 = p2 * h * o - c2 * m * o - p2 * a * u2 + s * m * u2 + c2 * a * f - s * h * f, M2 = e * v + n2 * _ + i * x + r * y2;
+      const t2 = this.elements, e = t2[0], n2 = t2[1], i = t2[2], r = t2[3], s = t2[4], a = t2[5], o = t2[6], l = t2[7], c2 = t2[8], h = t2[9], u2 = t2[10], d2 = t2[11], p2 = t2[12], m = t2[13], f = t2[14], g2 = t2[15], v = h * f * l - m * u2 * l + m * o * d2 - a * f * d2 - h * o * g2 + a * u2 * g2, _ = p2 * u2 * l - c2 * f * l - p2 * o * d2 + s * f * d2 + c2 * o * g2 - s * u2 * g2, x2 = c2 * m * l - p2 * h * l + p2 * a * d2 - s * m * d2 - c2 * a * g2 + s * h * g2, y2 = p2 * h * o - c2 * m * o - p2 * a * u2 + s * m * u2 + c2 * a * f - s * h * f, M2 = e * v + n2 * _ + i * x2 + r * y2;
       if (0 === M2) return this.set(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0);
       const S3 = 1 / M2;
-      return t2[0] = v * S3, t2[1] = (m * u2 * r - h * f * r - m * i * d2 + n2 * f * d2 + h * i * g2 - n2 * u2 * g2) * S3, t2[2] = (a * f * r - m * o * r + m * i * l - n2 * f * l - a * i * g2 + n2 * o * g2) * S3, t2[3] = (h * o * r - a * u2 * r - h * i * l + n2 * u2 * l + a * i * d2 - n2 * o * d2) * S3, t2[4] = _ * S3, t2[5] = (c2 * f * r - p2 * u2 * r + p2 * i * d2 - e * f * d2 - c2 * i * g2 + e * u2 * g2) * S3, t2[6] = (p2 * o * r - s * f * r - p2 * i * l + e * f * l + s * i * g2 - e * o * g2) * S3, t2[7] = (s * u2 * r - c2 * o * r + c2 * i * l - e * u2 * l - s * i * d2 + e * o * d2) * S3, t2[8] = x * S3, t2[9] = (p2 * h * r - c2 * m * r - p2 * n2 * d2 + e * m * d2 + c2 * n2 * g2 - e * h * g2) * S3, t2[10] = (s * m * r - p2 * a * r + p2 * n2 * l - e * m * l - s * n2 * g2 + e * a * g2) * S3, t2[11] = (c2 * a * r - s * h * r - c2 * n2 * l + e * h * l + s * n2 * d2 - e * a * d2) * S3, t2[12] = y2 * S3, t2[13] = (c2 * m * i - p2 * h * i + p2 * n2 * u2 - e * m * u2 - c2 * n2 * f + e * h * f) * S3, t2[14] = (p2 * a * i - s * m * i - p2 * n2 * o + e * m * o + s * n2 * f - e * a * f) * S3, t2[15] = (s * h * i - c2 * a * i + c2 * n2 * o - e * h * o - s * n2 * u2 + e * a * u2) * S3, this;
+      return t2[0] = v * S3, t2[1] = (m * u2 * r - h * f * r - m * i * d2 + n2 * f * d2 + h * i * g2 - n2 * u2 * g2) * S3, t2[2] = (a * f * r - m * o * r + m * i * l - n2 * f * l - a * i * g2 + n2 * o * g2) * S3, t2[3] = (h * o * r - a * u2 * r - h * i * l + n2 * u2 * l + a * i * d2 - n2 * o * d2) * S3, t2[4] = _ * S3, t2[5] = (c2 * f * r - p2 * u2 * r + p2 * i * d2 - e * f * d2 - c2 * i * g2 + e * u2 * g2) * S3, t2[6] = (p2 * o * r - s * f * r - p2 * i * l + e * f * l + s * i * g2 - e * o * g2) * S3, t2[7] = (s * u2 * r - c2 * o * r + c2 * i * l - e * u2 * l - s * i * d2 + e * o * d2) * S3, t2[8] = x2 * S3, t2[9] = (p2 * h * r - c2 * m * r - p2 * n2 * d2 + e * m * d2 + c2 * n2 * g2 - e * h * g2) * S3, t2[10] = (s * m * r - p2 * a * r + p2 * n2 * l - e * m * l - s * n2 * g2 + e * a * g2) * S3, t2[11] = (c2 * a * r - s * h * r - c2 * n2 * l + e * h * l + s * n2 * d2 - e * a * d2) * S3, t2[12] = y2 * S3, t2[13] = (c2 * m * i - p2 * h * i + p2 * n2 * u2 - e * m * u2 - c2 * n2 * f + e * h * f) * S3, t2[14] = (p2 * a * i - s * m * i - p2 * n2 * o + e * m * o + s * n2 * f - e * a * f) * S3, t2[15] = (s * h * i - c2 * a * i + c2 * n2 * o - e * h * o - s * n2 * u2 + e * a * u2) * S3, this;
     }
     scale(t2) {
       const e = this.elements, n2 = t2.x, i = t2.y, r = t2.z;
@@ -2373,8 +2376,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return this.set(1, n2, r, 0, t2, 1, s, 0, e, i, 1, 0, 0, 0, 0, 1), this;
     }
     compose(t2, e, n2) {
-      const i = this.elements, r = e._x, s = e._y, a = e._z, o = e._w, l = r + r, c2 = s + s, h = a + a, u2 = r * l, d2 = r * c2, p2 = r * h, m = s * c2, f = s * h, g2 = a * h, v = o * l, _ = o * c2, x = o * h, y2 = n2.x, M2 = n2.y, S3 = n2.z;
-      return i[0] = (1 - (m + g2)) * y2, i[1] = (d2 + x) * y2, i[2] = (p2 - _) * y2, i[3] = 0, i[4] = (d2 - x) * M2, i[5] = (1 - (u2 + g2)) * M2, i[6] = (f + v) * M2, i[7] = 0, i[8] = (p2 + _) * S3, i[9] = (f - v) * S3, i[10] = (1 - (u2 + m)) * S3, i[11] = 0, i[12] = t2.x, i[13] = t2.y, i[14] = t2.z, i[15] = 1, this;
+      const i = this.elements, r = e._x, s = e._y, a = e._z, o = e._w, l = r + r, c2 = s + s, h = a + a, u2 = r * l, d2 = r * c2, p2 = r * h, m = s * c2, f = s * h, g2 = a * h, v = o * l, _ = o * c2, x2 = o * h, y2 = n2.x, M2 = n2.y, S3 = n2.z;
+      return i[0] = (1 - (m + g2)) * y2, i[1] = (d2 + x2) * y2, i[2] = (p2 - _) * y2, i[3] = 0, i[4] = (d2 - x2) * M2, i[5] = (1 - (u2 + g2)) * M2, i[6] = (f + v) * M2, i[7] = 0, i[8] = (p2 + _) * S3, i[9] = (f - v) * S3, i[10] = (1 - (u2 + m)) * S3, i[11] = 0, i[12] = t2.x, i[13] = t2.y, i[14] = t2.z, i[15] = 1, this;
     }
     decompose(t2, e, n2) {
       const i = this.elements;
@@ -3462,12 +3465,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const n4 = v[e2], i2 = n4.start;
         for (let e3 = i2, r2 = i2 + n4.count; e3 < r2; e3 += 3) g2(t2.getX(e3 + 0), t2.getX(e3 + 1), t2.getX(e3 + 2));
       }
-      const _ = new Ci(), x = new Ci(), y2 = new Ci(), M2 = new Ci();
+      const _ = new Ci(), x2 = new Ci(), y2 = new Ci(), M2 = new Ci();
       function S3(t3) {
         y2.fromBufferAttribute(i, t3), M2.copy(y2);
         const e2 = a[t3];
-        _.copy(e2), _.sub(y2.multiplyScalar(y2.dot(e2))).normalize(), x.crossVectors(M2, e2);
-        const n3 = x.dot(o[t3]) < 0 ? -1 : 1;
+        _.copy(e2), _.sub(y2.multiplyScalar(y2.dot(e2))).normalize(), x2.crossVectors(M2, e2);
+        const n3 = x2.dot(o[t3]) < 0 ? -1 : 1;
         s.setXYZW(t3, _.x, _.y, _.z, n3);
       }
       for (let e2 = 0, n3 = v.length; e2 < n3; ++e2) {
@@ -3700,11 +3703,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       const o = [], l = [], c2 = [], h = [];
       let u2 = 0, d2 = 0;
       function p2(t3, e2, n3, i2, r2, s2, p3, m, f, g2, v) {
-        const _ = s2 / f, x = p3 / g2, y2 = s2 / 2, M2 = p3 / 2, S3 = m / 2, b = f + 1, T2 = g2 + 1;
+        const _ = s2 / f, x2 = p3 / g2, y2 = s2 / 2, M2 = p3 / 2, S3 = m / 2, b = f + 1, T2 = g2 + 1;
         let w2 = 0, E2 = 0;
         const A3 = new Ci();
         for (let s3 = 0; s3 < T2; s3++) {
-          const a2 = s3 * x - M2;
+          const a2 = s3 * x2 - M2;
           for (let o2 = 0; o2 < b; o2++) {
             const u3 = o2 * _ - y2;
             A3[t3] = u3 * i2, A3[e2] = a2 * r2, A3[n3] = S3, l.push(A3.x, A3.y, A3.z), A3[t3] = 0, A3[e2] = 0, A3[n3] = m > 0 ? 1 : -1, c2.push(A3.x, A3.y, A3.z), h.push(o2 / f), h.push(1 - s3 / g2), w2 += 1;
@@ -4007,8 +4010,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return this;
     }
     setFromProjectionMatrix(t2, e = 2e3) {
-      const n2 = this.planes, i = t2.elements, r = i[0], s = i[1], a = i[2], o = i[3], l = i[4], c2 = i[5], h = i[6], u2 = i[7], d2 = i[8], p2 = i[9], m = i[10], f = i[11], g2 = i[12], v = i[13], _ = i[14], x = i[15];
-      if (n2[0].setComponents(o - r, u2 - l, f - d2, x - g2).normalize(), n2[1].setComponents(o + r, u2 + l, f + d2, x + g2).normalize(), n2[2].setComponents(o + s, u2 + c2, f + p2, x + v).normalize(), n2[3].setComponents(o - s, u2 - c2, f - p2, x - v).normalize(), n2[4].setComponents(o - a, u2 - h, f - m, x - _).normalize(), e === On) n2[5].setComponents(o + a, u2 + h, f + m, x + _).normalize();
+      const n2 = this.planes, i = t2.elements, r = i[0], s = i[1], a = i[2], o = i[3], l = i[4], c2 = i[5], h = i[6], u2 = i[7], d2 = i[8], p2 = i[9], m = i[10], f = i[11], g2 = i[12], v = i[13], _ = i[14], x2 = i[15];
+      if (n2[0].setComponents(o - r, u2 - l, f - d2, x2 - g2).normalize(), n2[1].setComponents(o + r, u2 + l, f + d2, x2 + g2).normalize(), n2[2].setComponents(o + s, u2 + c2, f + p2, x2 + v).normalize(), n2[3].setComponents(o - s, u2 - c2, f - p2, x2 - v).normalize(), n2[4].setComponents(o - a, u2 - h, f - m, x2 - _).normalize(), e === On) n2[5].setComponents(o + a, u2 + h, f + m, x2 + _).normalize();
       else {
         if (e !== Fn) throw new Error("THREE.Frustum.setFromProjectionMatrix(): Invalid coordinate system: " + e);
         n2[5].setComponents(a, h, m, _).normalize();
@@ -4562,15 +4565,15 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
             n3.push(s2);
             let o = 1 / s2;
             a > t3 - 4 ? o = Ta[a - t3 + 4 - 1] : 0 === a && (o = 0), i3.push(o);
-            const l = 1 / (s2 - 2), c2 = -l, h = 1 + l, u2 = [c2, c2, h, c2, h, h, c2, c2, h, h, c2, h], d2 = 6, p2 = 6, m = 3, f = 2, g2 = 1, v = new Float32Array(m * p2 * d2), _ = new Float32Array(f * p2 * d2), x = new Float32Array(g2 * p2 * d2);
+            const l = 1 / (s2 - 2), c2 = -l, h = 1 + l, u2 = [c2, c2, h, c2, h, h, c2, c2, h, h, c2, h], d2 = 6, p2 = 6, m = 3, f = 2, g2 = 1, v = new Float32Array(m * p2 * d2), _ = new Float32Array(f * p2 * d2), x2 = new Float32Array(g2 * p2 * d2);
             for (let t4 = 0; t4 < d2; t4++) {
               const e3 = t4 % 3 * 2 / 3 - 1, n4 = t4 > 2 ? 0 : -1, i4 = [e3, n4, 0, e3 + 2 / 3, n4, 0, e3 + 2 / 3, n4 + 1, 0, e3, n4, 0, e3 + 2 / 3, n4 + 1, 0, e3, n4 + 1, 0];
               v.set(i4, m * p2 * t4), _.set(u2, f * p2 * t4);
               const r2 = [t4, t4, t4, t4, t4, t4];
-              x.set(r2, g2 * p2 * t4);
+              x2.set(r2, g2 * p2 * t4);
             }
             const y2 = new Es();
-            y2.setAttribute("position", new cs(v, m)), y2.setAttribute("uv", new cs(_, f)), y2.setAttribute("faceIndex", new cs(x, g2)), e2.push(y2), r > 4 && r--;
+            y2.setAttribute("position", new cs(v, m)), y2.setAttribute("uv", new cs(_, f)), y2.setAttribute("faceIndex", new cs(x2, g2)), e2.push(y2), r > 4 && r--;
           }
           return { lodPlanes: e2, sizeLods: n3, sigmas: i3 };
         })(i2)), this._blurMaterial = (function(t3, e2, n3) {
@@ -4847,19 +4850,19 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const d2 = void 0 !== a.morphAttributes.position, p2 = void 0 !== a.morphAttributes.normal, m = void 0 !== a.morphAttributes.color, f = a.morphAttributes.position || [], g2 = a.morphAttributes.normal || [], v = a.morphAttributes.color || [];
         let _ = 0;
         true === d2 && (_ = 1), true === p2 && (_ = 2), true === m && (_ = 3);
-        let x = a.attributes.position.count * _, y2 = 1;
-        x > e.maxTextureSize && (y2 = Math.ceil(x / e.maxTextureSize), x = e.maxTextureSize);
-        const M2 = new Float32Array(x * y2 * 4 * h), S3 = new Ti(M2, x, y2, h);
+        let x2 = a.attributes.position.count * _, y2 = 1;
+        x2 > e.maxTextureSize && (y2 = Math.ceil(x2 / e.maxTextureSize), x2 = e.maxTextureSize);
+        const M2 = new Float32Array(x2 * y2 * 4 * h), S3 = new Ti(M2, x2, y2, h);
         S3.type = Lt, S3.needsUpdate = true;
         const b = 4 * _;
         for (let w2 = 0; w2 < h; w2++) {
-          const E2 = f[w2], A3 = g2[w2], R2 = v[w2], C2 = x * y2 * 4 * w2;
+          const E2 = f[w2], A3 = g2[w2], R2 = v[w2], C2 = x2 * y2 * 4 * w2;
           for (let I2 = 0; I2 < E2.count; I2++) {
             const P2 = I2 * b;
             true === d2 && (r.fromBufferAttribute(E2, I2), M2[C2 + P2 + 0] = r.x, M2[C2 + P2 + 1] = r.y, M2[C2 + P2 + 2] = r.z, M2[C2 + P2 + 3] = 0), true === p2 && (r.fromBufferAttribute(A3, I2), M2[C2 + P2 + 4] = r.x, M2[C2 + P2 + 5] = r.y, M2[C2 + P2 + 6] = r.z, M2[C2 + P2 + 7] = 0), true === m && (r.fromBufferAttribute(R2, I2), M2[C2 + P2 + 8] = r.x, M2[C2 + P2 + 9] = r.y, M2[C2 + P2 + 10] = r.z, M2[C2 + P2 + 11] = 4 === R2.itemSize ? r.w : 1);
           }
         }
-        u2 = { count: h, texture: S3, size: new Jn(x, y2) }, i.set(a, u2), a.addEventListener("dispose", T2);
+        u2 = { count: h, texture: S3, size: new Jn(x2, y2) }, i.set(a, u2), a.addEventListener("dispose", T2);
       }
       if (true === s.isInstancedMesh && null !== s.morphTexture) o.getUniforms().setValue(t2, "morphTexture", s.morphTexture, n2);
       else {
@@ -5504,7 +5507,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     })(s), f = r.createProgram();
     let g2, v, _ = n2.glslVersion ? "#version " + n2.glslVersion + "\n" : "";
     n2.isRawShaderMaterial ? (g2 = ["#define SHADER_TYPE " + n2.shaderType, "#define SHADER_NAME " + n2.shaderName, m].filter(cl).join("\n"), g2.length > 0 && (g2 += "\n"), v = ["#define SHADER_TYPE " + n2.shaderType, "#define SHADER_NAME " + n2.shaderName, m].filter(cl).join("\n"), v.length > 0 && (v += "\n")) : (g2 = [xl(n2), "#define SHADER_TYPE " + n2.shaderType, "#define SHADER_NAME " + n2.shaderName, m, n2.extensionClipCullDistance ? "#define USE_CLIP_DISTANCE" : "", n2.batching ? "#define USE_BATCHING" : "", n2.batchingColor ? "#define USE_BATCHING_COLOR" : "", n2.instancing ? "#define USE_INSTANCING" : "", n2.instancingColor ? "#define USE_INSTANCING_COLOR" : "", n2.instancingMorph ? "#define USE_INSTANCING_MORPH" : "", n2.useFog && n2.fog ? "#define USE_FOG" : "", n2.useFog && n2.fogExp2 ? "#define FOG_EXP2" : "", n2.map ? "#define USE_MAP" : "", n2.envMap ? "#define USE_ENVMAP" : "", n2.envMap ? "#define " + h : "", n2.lightMap ? "#define USE_LIGHTMAP" : "", n2.aoMap ? "#define USE_AOMAP" : "", n2.bumpMap ? "#define USE_BUMPMAP" : "", n2.normalMap ? "#define USE_NORMALMAP" : "", n2.normalMapObjectSpace ? "#define USE_NORMALMAP_OBJECTSPACE" : "", n2.normalMapTangentSpace ? "#define USE_NORMALMAP_TANGENTSPACE" : "", n2.displacementMap ? "#define USE_DISPLACEMENTMAP" : "", n2.emissiveMap ? "#define USE_EMISSIVEMAP" : "", n2.anisotropy ? "#define USE_ANISOTROPY" : "", n2.anisotropyMap ? "#define USE_ANISOTROPYMAP" : "", n2.clearcoatMap ? "#define USE_CLEARCOATMAP" : "", n2.clearcoatRoughnessMap ? "#define USE_CLEARCOAT_ROUGHNESSMAP" : "", n2.clearcoatNormalMap ? "#define USE_CLEARCOAT_NORMALMAP" : "", n2.iridescenceMap ? "#define USE_IRIDESCENCEMAP" : "", n2.iridescenceThicknessMap ? "#define USE_IRIDESCENCE_THICKNESSMAP" : "", n2.specularMap ? "#define USE_SPECULARMAP" : "", n2.specularColorMap ? "#define USE_SPECULAR_COLORMAP" : "", n2.specularIntensityMap ? "#define USE_SPECULAR_INTENSITYMAP" : "", n2.roughnessMap ? "#define USE_ROUGHNESSMAP" : "", n2.metalnessMap ? "#define USE_METALNESSMAP" : "", n2.alphaMap ? "#define USE_ALPHAMAP" : "", n2.alphaHash ? "#define USE_ALPHAHASH" : "", n2.transmission ? "#define USE_TRANSMISSION" : "", n2.transmissionMap ? "#define USE_TRANSMISSIONMAP" : "", n2.thicknessMap ? "#define USE_THICKNESSMAP" : "", n2.sheenColorMap ? "#define USE_SHEEN_COLORMAP" : "", n2.sheenRoughnessMap ? "#define USE_SHEEN_ROUGHNESSMAP" : "", n2.mapUv ? "#define MAP_UV " + n2.mapUv : "", n2.alphaMapUv ? "#define ALPHAMAP_UV " + n2.alphaMapUv : "", n2.lightMapUv ? "#define LIGHTMAP_UV " + n2.lightMapUv : "", n2.aoMapUv ? "#define AOMAP_UV " + n2.aoMapUv : "", n2.emissiveMapUv ? "#define EMISSIVEMAP_UV " + n2.emissiveMapUv : "", n2.bumpMapUv ? "#define BUMPMAP_UV " + n2.bumpMapUv : "", n2.normalMapUv ? "#define NORMALMAP_UV " + n2.normalMapUv : "", n2.displacementMapUv ? "#define DISPLACEMENTMAP_UV " + n2.displacementMapUv : "", n2.metalnessMapUv ? "#define METALNESSMAP_UV " + n2.metalnessMapUv : "", n2.roughnessMapUv ? "#define ROUGHNESSMAP_UV " + n2.roughnessMapUv : "", n2.anisotropyMapUv ? "#define ANISOTROPYMAP_UV " + n2.anisotropyMapUv : "", n2.clearcoatMapUv ? "#define CLEARCOATMAP_UV " + n2.clearcoatMapUv : "", n2.clearcoatNormalMapUv ? "#define CLEARCOAT_NORMALMAP_UV " + n2.clearcoatNormalMapUv : "", n2.clearcoatRoughnessMapUv ? "#define CLEARCOAT_ROUGHNESSMAP_UV " + n2.clearcoatRoughnessMapUv : "", n2.iridescenceMapUv ? "#define IRIDESCENCEMAP_UV " + n2.iridescenceMapUv : "", n2.iridescenceThicknessMapUv ? "#define IRIDESCENCE_THICKNESSMAP_UV " + n2.iridescenceThicknessMapUv : "", n2.sheenColorMapUv ? "#define SHEEN_COLORMAP_UV " + n2.sheenColorMapUv : "", n2.sheenRoughnessMapUv ? "#define SHEEN_ROUGHNESSMAP_UV " + n2.sheenRoughnessMapUv : "", n2.specularMapUv ? "#define SPECULARMAP_UV " + n2.specularMapUv : "", n2.specularColorMapUv ? "#define SPECULAR_COLORMAP_UV " + n2.specularColorMapUv : "", n2.specularIntensityMapUv ? "#define SPECULAR_INTENSITYMAP_UV " + n2.specularIntensityMapUv : "", n2.transmissionMapUv ? "#define TRANSMISSIONMAP_UV " + n2.transmissionMapUv : "", n2.thicknessMapUv ? "#define THICKNESSMAP_UV " + n2.thicknessMapUv : "", n2.vertexTangents && false === n2.flatShading ? "#define USE_TANGENT" : "", n2.vertexColors ? "#define USE_COLOR" : "", n2.vertexAlphas ? "#define USE_COLOR_ALPHA" : "", n2.vertexUv1s ? "#define USE_UV1" : "", n2.vertexUv2s ? "#define USE_UV2" : "", n2.vertexUv3s ? "#define USE_UV3" : "", n2.pointsUvs ? "#define USE_POINTS_UV" : "", n2.flatShading ? "#define FLAT_SHADED" : "", n2.skinning ? "#define USE_SKINNING" : "", n2.morphTargets ? "#define USE_MORPHTARGETS" : "", n2.morphNormals && false === n2.flatShading ? "#define USE_MORPHNORMALS" : "", n2.morphColors ? "#define USE_MORPHCOLORS" : "", n2.morphTargetsCount > 0 ? "#define MORPHTARGETS_TEXTURE_STRIDE " + n2.morphTextureStride : "", n2.morphTargetsCount > 0 ? "#define MORPHTARGETS_COUNT " + n2.morphTargetsCount : "", n2.doubleSided ? "#define DOUBLE_SIDED" : "", n2.flipSided ? "#define FLIP_SIDED" : "", n2.shadowMapEnabled ? "#define USE_SHADOWMAP" : "", n2.shadowMapEnabled ? "#define " + l : "", n2.sizeAttenuation ? "#define USE_SIZEATTENUATION" : "", n2.numLightProbes > 0 ? "#define USE_LIGHT_PROBES" : "", n2.logarithmicDepthBuffer ? "#define USE_LOGDEPTHBUF" : "", n2.reverseDepthBuffer ? "#define USE_REVERSEDEPTHBUF" : "", "uniform mat4 modelMatrix;", "uniform mat4 modelViewMatrix;", "uniform mat4 projectionMatrix;", "uniform mat4 viewMatrix;", "uniform mat3 normalMatrix;", "uniform vec3 cameraPosition;", "uniform bool isOrthographic;", "#ifdef USE_INSTANCING", "	attribute mat4 instanceMatrix;", "#endif", "#ifdef USE_INSTANCING_COLOR", "	attribute vec3 instanceColor;", "#endif", "#ifdef USE_INSTANCING_MORPH", "	uniform sampler2D morphTexture;", "#endif", "attribute vec3 position;", "attribute vec3 normal;", "attribute vec2 uv;", "#ifdef USE_UV1", "	attribute vec2 uv1;", "#endif", "#ifdef USE_UV2", "	attribute vec2 uv2;", "#endif", "#ifdef USE_UV3", "	attribute vec2 uv3;", "#endif", "#ifdef USE_TANGENT", "	attribute vec4 tangent;", "#endif", "#if defined( USE_COLOR_ALPHA )", "	attribute vec4 color;", "#elif defined( USE_COLOR )", "	attribute vec3 color;", "#endif", "#ifdef USE_SKINNING", "	attribute vec4 skinIndex;", "	attribute vec4 skinWeight;", "#endif", "\n"].filter(cl).join("\n"), v = [xl(n2), "#define SHADER_TYPE " + n2.shaderType, "#define SHADER_NAME " + n2.shaderName, m, n2.useFog && n2.fog ? "#define USE_FOG" : "", n2.useFog && n2.fogExp2 ? "#define FOG_EXP2" : "", n2.alphaToCoverage ? "#define ALPHA_TO_COVERAGE" : "", n2.map ? "#define USE_MAP" : "", n2.matcap ? "#define USE_MATCAP" : "", n2.envMap ? "#define USE_ENVMAP" : "", n2.envMap ? "#define " + c2 : "", n2.envMap ? "#define " + h : "", n2.envMap ? "#define " + u2 : "", d2 ? "#define CUBEUV_TEXEL_WIDTH " + d2.texelWidth : "", d2 ? "#define CUBEUV_TEXEL_HEIGHT " + d2.texelHeight : "", d2 ? "#define CUBEUV_MAX_MIP " + d2.maxMip + ".0" : "", n2.lightMap ? "#define USE_LIGHTMAP" : "", n2.aoMap ? "#define USE_AOMAP" : "", n2.bumpMap ? "#define USE_BUMPMAP" : "", n2.normalMap ? "#define USE_NORMALMAP" : "", n2.normalMapObjectSpace ? "#define USE_NORMALMAP_OBJECTSPACE" : "", n2.normalMapTangentSpace ? "#define USE_NORMALMAP_TANGENTSPACE" : "", n2.emissiveMap ? "#define USE_EMISSIVEMAP" : "", n2.anisotropy ? "#define USE_ANISOTROPY" : "", n2.anisotropyMap ? "#define USE_ANISOTROPYMAP" : "", n2.clearcoat ? "#define USE_CLEARCOAT" : "", n2.clearcoatMap ? "#define USE_CLEARCOATMAP" : "", n2.clearcoatRoughnessMap ? "#define USE_CLEARCOAT_ROUGHNESSMAP" : "", n2.clearcoatNormalMap ? "#define USE_CLEARCOAT_NORMALMAP" : "", n2.dispersion ? "#define USE_DISPERSION" : "", n2.iridescence ? "#define USE_IRIDESCENCE" : "", n2.iridescenceMap ? "#define USE_IRIDESCENCEMAP" : "", n2.iridescenceThicknessMap ? "#define USE_IRIDESCENCE_THICKNESSMAP" : "", n2.specularMap ? "#define USE_SPECULARMAP" : "", n2.specularColorMap ? "#define USE_SPECULAR_COLORMAP" : "", n2.specularIntensityMap ? "#define USE_SPECULAR_INTENSITYMAP" : "", n2.roughnessMap ? "#define USE_ROUGHNESSMAP" : "", n2.metalnessMap ? "#define USE_METALNESSMAP" : "", n2.alphaMap ? "#define USE_ALPHAMAP" : "", n2.alphaTest ? "#define USE_ALPHATEST" : "", n2.alphaHash ? "#define USE_ALPHAHASH" : "", n2.sheen ? "#define USE_SHEEN" : "", n2.sheenColorMap ? "#define USE_SHEEN_COLORMAP" : "", n2.sheenRoughnessMap ? "#define USE_SHEEN_ROUGHNESSMAP" : "", n2.transmission ? "#define USE_TRANSMISSION" : "", n2.transmissionMap ? "#define USE_TRANSMISSIONMAP" : "", n2.thicknessMap ? "#define USE_THICKNESSMAP" : "", n2.vertexTangents && false === n2.flatShading ? "#define USE_TANGENT" : "", n2.vertexColors || n2.instancingColor || n2.batchingColor ? "#define USE_COLOR" : "", n2.vertexAlphas ? "#define USE_COLOR_ALPHA" : "", n2.vertexUv1s ? "#define USE_UV1" : "", n2.vertexUv2s ? "#define USE_UV2" : "", n2.vertexUv3s ? "#define USE_UV3" : "", n2.pointsUvs ? "#define USE_POINTS_UV" : "", n2.gradientMap ? "#define USE_GRADIENTMAP" : "", n2.flatShading ? "#define FLAT_SHADED" : "", n2.doubleSided ? "#define DOUBLE_SIDED" : "", n2.flipSided ? "#define FLIP_SIDED" : "", n2.shadowMapEnabled ? "#define USE_SHADOWMAP" : "", n2.shadowMapEnabled ? "#define " + l : "", n2.premultipliedAlpha ? "#define PREMULTIPLIED_ALPHA" : "", n2.numLightProbes > 0 ? "#define USE_LIGHT_PROBES" : "", n2.decodeVideoTexture ? "#define DECODE_VIDEO_TEXTURE" : "", n2.decodeVideoTextureEmissive ? "#define DECODE_VIDEO_TEXTURE_EMISSIVE" : "", n2.logarithmicDepthBuffer ? "#define USE_LOGDEPTHBUF" : "", n2.reverseDepthBuffer ? "#define USE_REVERSEDEPTHBUF" : "", "uniform mat4 viewMatrix;", "uniform vec3 cameraPosition;", "uniform bool isOrthographic;", 0 !== n2.toneMapping ? "#define TONE_MAPPING" : "", 0 !== n2.toneMapping ? ua.tonemapping_pars_fragment : "", 0 !== n2.toneMapping ? al("toneMapping", n2.toneMapping) : "", n2.dithering ? "#define DITHERING" : "", n2.opaque ? "#define OPAQUE" : "", ua.colorspace_pars_fragment, sl("linearToOutputTexel", n2.outputColorSpace), ll(), n2.useDepthPacking ? "#define DEPTH_PACKING " + n2.depthPacking : "", "\n"].filter(cl).join("\n")), a = pl(a), a = hl(a, n2), a = ul(a, n2), o = pl(o), o = hl(o, n2), o = ul(o, n2), a = vl(a), o = vl(o), true !== n2.isRawShaderMaterial && (_ = "#version 300 es\n", g2 = [p2, "#define attribute in", "#define varying out", "#define texture2D texture"].join("\n") + "\n" + g2, v = ["#define varying in", n2.glslVersion === Nn ? "" : "layout(location = 0) out highp vec4 pc_fragColor;", n2.glslVersion === Nn ? "" : "#define gl_FragColor pc_fragColor", "#define gl_FragDepthEXT gl_FragDepth", "#define texture2D texture", "#define textureCube texture", "#define texture2DProj textureProj", "#define texture2DLodEXT textureLod", "#define texture2DProjLodEXT textureProjLod", "#define textureCubeLodEXT textureLod", "#define texture2DGradEXT textureGrad", "#define texture2DProjGradEXT textureProjGrad", "#define textureCubeGradEXT textureGrad"].join("\n") + "\n" + v);
-    const x = _ + g2 + a, y2 = _ + v + o, M2 = el(r, r.VERTEX_SHADER, x), S3 = el(r, r.FRAGMENT_SHADER, y2);
+    const x2 = _ + g2 + a, y2 = _ + v + o, M2 = el(r, r.VERTEX_SHADER, x2), S3 = el(r, r.FRAGMENT_SHADER, y2);
     function b(e2) {
       if (t2.debug.checkShaderErrors) {
         const n3 = r.getProgramInfoLog(f).trim(), i2 = r.getShaderInfoLog(M2).trim(), s2 = r.getShaderInfoLog(S3).trim();
@@ -5587,18 +5590,18 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return c2.add(t3), 0 === t3 ? "uv" : `uv${t3}`;
     }
     return { getParameters: function(s2, o2, h2, g2, v) {
-      const _ = g2.fog, x = v.geometry, y2 = s2.isMeshStandardMaterial ? g2.environment : null, M2 = (s2.isMeshStandardMaterial ? n2 : e).get(s2.envMap || y2), S3 = M2 && M2.mapping === dt ? M2.image.height : null, b = m[s2.type];
+      const _ = g2.fog, x2 = v.geometry, y2 = s2.isMeshStandardMaterial ? g2.environment : null, M2 = (s2.isMeshStandardMaterial ? n2 : e).get(s2.envMap || y2), S3 = M2 && M2.mapping === dt ? M2.image.height : null, b = m[s2.type];
       null !== s2.precision && (p2 = r.getMaxPrecision(s2.precision), p2 !== s2.precision && console.warn("THREE.WebGLProgram.getParameters:", s2.precision, "not supported, using", p2, "instead."));
-      const T2 = x.morphAttributes.position || x.morphAttributes.normal || x.morphAttributes.color, w2 = void 0 !== T2 ? T2.length : 0;
+      const T2 = x2.morphAttributes.position || x2.morphAttributes.normal || x2.morphAttributes.color, w2 = void 0 !== T2 ? T2.length : 0;
       let E2, A3, R2, C2, I2 = 0;
-      if (void 0 !== x.morphAttributes.position && (I2 = 1), void 0 !== x.morphAttributes.normal && (I2 = 2), void 0 !== x.morphAttributes.color && (I2 = 3), b) {
+      if (void 0 !== x2.morphAttributes.position && (I2 = 1), void 0 !== x2.morphAttributes.normal && (I2 = 2), void 0 !== x2.morphAttributes.color && (I2 = 3), b) {
         const t3 = pa[b];
         E2 = t3.vertexShader, A3 = t3.fragmentShader;
       } else E2 = s2.vertexShader, A3 = s2.fragmentShader, l.update(s2), R2 = l.getVertexShaderID(s2), C2 = l.getFragmentShaderID(s2);
       const P2 = t2.getRenderTarget(), L2 = t2.state.buffers.depth.getReversed(), U2 = true === v.isInstancedMesh, D2 = true === v.isBatchedMesh, N2 = !!s2.map, O2 = !!s2.matcap, F2 = !!M2, B3 = !!s2.aoMap, z2 = !!s2.lightMap, k2 = !!s2.bumpMap, V2 = !!s2.normalMap, H2 = !!s2.displacementMap, G2 = !!s2.emissiveMap, W2 = !!s2.metalnessMap, X2 = !!s2.roughnessMap, j2 = s2.anisotropy > 0, q2 = s2.clearcoat > 0, Y = s2.dispersion > 0, Z = s2.iridescence > 0, J = s2.sheen > 0, K = s2.transmission > 0, $2 = j2 && !!s2.anisotropyMap, Q = q2 && !!s2.clearcoatMap, tt = q2 && !!s2.clearcoatNormalMap, et = q2 && !!s2.clearcoatRoughnessMap, nt = Z && !!s2.iridescenceMap, it = Z && !!s2.iridescenceThicknessMap, rt2 = J && !!s2.sheenColorMap, st2 = J && !!s2.sheenRoughnessMap, at = !!s2.specularMap, ot2 = !!s2.specularColorMap, lt2 = !!s2.specularIntensityMap, ct2 = K && !!s2.transmissionMap, ht2 = K && !!s2.thicknessMap, ut2 = !!s2.gradientMap, pt2 = !!s2.alphaMap, mt2 = s2.alphaTest > 0, ft2 = !!s2.alphaHash, gt2 = !!s2.extensions;
       let vt2 = 0;
       s2.toneMapped && (null !== P2 && true !== P2.isXRRenderTarget || (vt2 = t2.toneMapping));
-      const _t = { shaderID: b, shaderType: s2.type, shaderName: s2.name, vertexShader: E2, fragmentShader: A3, defines: s2.defines, customVertexShaderID: R2, customFragmentShaderID: C2, isRawShaderMaterial: true === s2.isRawShaderMaterial, glslVersion: s2.glslVersion, precision: p2, batching: D2, batchingColor: D2 && null !== v._colorsTexture, instancing: U2, instancingColor: U2 && null !== v.instanceColor, instancingMorph: U2 && null !== v.morphTexture, supportsVertexTextures: d2, outputColorSpace: null === P2 ? t2.outputColorSpace : true === P2.isXRRenderTarget ? P2.texture.colorSpace : Ke, alphaToCoverage: !!s2.alphaToCoverage, map: N2, matcap: O2, envMap: F2, envMapMode: F2 && M2.mapping, envMapCubeUVHeight: S3, aoMap: B3, lightMap: z2, bumpMap: k2, normalMap: V2, displacementMap: d2 && H2, emissiveMap: G2, normalMapObjectSpace: V2 && 1 === s2.normalMapType, normalMapTangentSpace: V2 && 0 === s2.normalMapType, metalnessMap: W2, roughnessMap: X2, anisotropy: j2, anisotropyMap: $2, clearcoat: q2, clearcoatMap: Q, clearcoatNormalMap: tt, clearcoatRoughnessMap: et, dispersion: Y, iridescence: Z, iridescenceMap: nt, iridescenceThicknessMap: it, sheen: J, sheenColorMap: rt2, sheenRoughnessMap: st2, specularMap: at, specularColorMap: ot2, specularIntensityMap: lt2, transmission: K, transmissionMap: ct2, thicknessMap: ht2, gradientMap: ut2, opaque: false === s2.transparent && 1 === s2.blending && false === s2.alphaToCoverage, alphaMap: pt2, alphaTest: mt2, alphaHash: ft2, combine: s2.combine, mapUv: N2 && f(s2.map.channel), aoMapUv: B3 && f(s2.aoMap.channel), lightMapUv: z2 && f(s2.lightMap.channel), bumpMapUv: k2 && f(s2.bumpMap.channel), normalMapUv: V2 && f(s2.normalMap.channel), displacementMapUv: H2 && f(s2.displacementMap.channel), emissiveMapUv: G2 && f(s2.emissiveMap.channel), metalnessMapUv: W2 && f(s2.metalnessMap.channel), roughnessMapUv: X2 && f(s2.roughnessMap.channel), anisotropyMapUv: $2 && f(s2.anisotropyMap.channel), clearcoatMapUv: Q && f(s2.clearcoatMap.channel), clearcoatNormalMapUv: tt && f(s2.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: et && f(s2.clearcoatRoughnessMap.channel), iridescenceMapUv: nt && f(s2.iridescenceMap.channel), iridescenceThicknessMapUv: it && f(s2.iridescenceThicknessMap.channel), sheenColorMapUv: rt2 && f(s2.sheenColorMap.channel), sheenRoughnessMapUv: st2 && f(s2.sheenRoughnessMap.channel), specularMapUv: at && f(s2.specularMap.channel), specularColorMapUv: ot2 && f(s2.specularColorMap.channel), specularIntensityMapUv: lt2 && f(s2.specularIntensityMap.channel), transmissionMapUv: ct2 && f(s2.transmissionMap.channel), thicknessMapUv: ht2 && f(s2.thicknessMap.channel), alphaMapUv: pt2 && f(s2.alphaMap.channel), vertexTangents: !!x.attributes.tangent && (V2 || j2), vertexColors: s2.vertexColors, vertexAlphas: true === s2.vertexColors && !!x.attributes.color && 4 === x.attributes.color.itemSize, pointsUvs: true === v.isPoints && !!x.attributes.uv && (N2 || pt2), fog: !!_, useFog: true === s2.fog, fogExp2: !!_ && _.isFogExp2, flatShading: true === s2.flatShading, sizeAttenuation: true === s2.sizeAttenuation, logarithmicDepthBuffer: u2, reverseDepthBuffer: L2, skinning: true === v.isSkinnedMesh, morphTargets: void 0 !== x.morphAttributes.position, morphNormals: void 0 !== x.morphAttributes.normal, morphColors: void 0 !== x.morphAttributes.color, morphTargetsCount: w2, morphTextureStride: I2, numDirLights: o2.directional.length, numPointLights: o2.point.length, numSpotLights: o2.spot.length, numSpotLightMaps: o2.spotLightMap.length, numRectAreaLights: o2.rectArea.length, numHemiLights: o2.hemi.length, numDirLightShadows: o2.directionalShadowMap.length, numPointLightShadows: o2.pointShadowMap.length, numSpotLightShadows: o2.spotShadowMap.length, numSpotLightShadowsWithMaps: o2.numSpotLightShadowsWithMaps, numLightProbes: o2.numLightProbes, numClippingPlanes: a.numPlanes, numClipIntersection: a.numIntersection, dithering: s2.dithering, shadowMapEnabled: t2.shadowMap.enabled && h2.length > 0, shadowMapType: t2.shadowMap.type, toneMapping: vt2, decodeVideoTexture: N2 && true === s2.map.isVideoTexture && ai.getTransfer(s2.map.colorSpace) === Qe, decodeVideoTextureEmissive: G2 && true === s2.emissiveMap.isVideoTexture && ai.getTransfer(s2.emissiveMap.colorSpace) === Qe, premultipliedAlpha: s2.premultipliedAlpha, doubleSided: 2 === s2.side, flipSided: 1 === s2.side, useDepthPacking: s2.depthPacking >= 0, depthPacking: s2.depthPacking || 0, index0AttributeName: s2.index0AttributeName, extensionClipCullDistance: gt2 && true === s2.extensions.clipCullDistance && i.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (gt2 && true === s2.extensions.multiDraw || D2) && i.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: i.has("KHR_parallel_shader_compile"), customProgramCacheKey: s2.customProgramCacheKey() };
+      const _t = { shaderID: b, shaderType: s2.type, shaderName: s2.name, vertexShader: E2, fragmentShader: A3, defines: s2.defines, customVertexShaderID: R2, customFragmentShaderID: C2, isRawShaderMaterial: true === s2.isRawShaderMaterial, glslVersion: s2.glslVersion, precision: p2, batching: D2, batchingColor: D2 && null !== v._colorsTexture, instancing: U2, instancingColor: U2 && null !== v.instanceColor, instancingMorph: U2 && null !== v.morphTexture, supportsVertexTextures: d2, outputColorSpace: null === P2 ? t2.outputColorSpace : true === P2.isXRRenderTarget ? P2.texture.colorSpace : Ke, alphaToCoverage: !!s2.alphaToCoverage, map: N2, matcap: O2, envMap: F2, envMapMode: F2 && M2.mapping, envMapCubeUVHeight: S3, aoMap: B3, lightMap: z2, bumpMap: k2, normalMap: V2, displacementMap: d2 && H2, emissiveMap: G2, normalMapObjectSpace: V2 && 1 === s2.normalMapType, normalMapTangentSpace: V2 && 0 === s2.normalMapType, metalnessMap: W2, roughnessMap: X2, anisotropy: j2, anisotropyMap: $2, clearcoat: q2, clearcoatMap: Q, clearcoatNormalMap: tt, clearcoatRoughnessMap: et, dispersion: Y, iridescence: Z, iridescenceMap: nt, iridescenceThicknessMap: it, sheen: J, sheenColorMap: rt2, sheenRoughnessMap: st2, specularMap: at, specularColorMap: ot2, specularIntensityMap: lt2, transmission: K, transmissionMap: ct2, thicknessMap: ht2, gradientMap: ut2, opaque: false === s2.transparent && 1 === s2.blending && false === s2.alphaToCoverage, alphaMap: pt2, alphaTest: mt2, alphaHash: ft2, combine: s2.combine, mapUv: N2 && f(s2.map.channel), aoMapUv: B3 && f(s2.aoMap.channel), lightMapUv: z2 && f(s2.lightMap.channel), bumpMapUv: k2 && f(s2.bumpMap.channel), normalMapUv: V2 && f(s2.normalMap.channel), displacementMapUv: H2 && f(s2.displacementMap.channel), emissiveMapUv: G2 && f(s2.emissiveMap.channel), metalnessMapUv: W2 && f(s2.metalnessMap.channel), roughnessMapUv: X2 && f(s2.roughnessMap.channel), anisotropyMapUv: $2 && f(s2.anisotropyMap.channel), clearcoatMapUv: Q && f(s2.clearcoatMap.channel), clearcoatNormalMapUv: tt && f(s2.clearcoatNormalMap.channel), clearcoatRoughnessMapUv: et && f(s2.clearcoatRoughnessMap.channel), iridescenceMapUv: nt && f(s2.iridescenceMap.channel), iridescenceThicknessMapUv: it && f(s2.iridescenceThicknessMap.channel), sheenColorMapUv: rt2 && f(s2.sheenColorMap.channel), sheenRoughnessMapUv: st2 && f(s2.sheenRoughnessMap.channel), specularMapUv: at && f(s2.specularMap.channel), specularColorMapUv: ot2 && f(s2.specularColorMap.channel), specularIntensityMapUv: lt2 && f(s2.specularIntensityMap.channel), transmissionMapUv: ct2 && f(s2.transmissionMap.channel), thicknessMapUv: ht2 && f(s2.thicknessMap.channel), alphaMapUv: pt2 && f(s2.alphaMap.channel), vertexTangents: !!x2.attributes.tangent && (V2 || j2), vertexColors: s2.vertexColors, vertexAlphas: true === s2.vertexColors && !!x2.attributes.color && 4 === x2.attributes.color.itemSize, pointsUvs: true === v.isPoints && !!x2.attributes.uv && (N2 || pt2), fog: !!_, useFog: true === s2.fog, fogExp2: !!_ && _.isFogExp2, flatShading: true === s2.flatShading, sizeAttenuation: true === s2.sizeAttenuation, logarithmicDepthBuffer: u2, reverseDepthBuffer: L2, skinning: true === v.isSkinnedMesh, morphTargets: void 0 !== x2.morphAttributes.position, morphNormals: void 0 !== x2.morphAttributes.normal, morphColors: void 0 !== x2.morphAttributes.color, morphTargetsCount: w2, morphTextureStride: I2, numDirLights: o2.directional.length, numPointLights: o2.point.length, numSpotLights: o2.spot.length, numSpotLightMaps: o2.spotLightMap.length, numRectAreaLights: o2.rectArea.length, numHemiLights: o2.hemi.length, numDirLightShadows: o2.directionalShadowMap.length, numPointLightShadows: o2.pointShadowMap.length, numSpotLightShadows: o2.spotShadowMap.length, numSpotLightShadowsWithMaps: o2.numSpotLightShadowsWithMaps, numLightProbes: o2.numLightProbes, numClippingPlanes: a.numPlanes, numClipIntersection: a.numIntersection, dithering: s2.dithering, shadowMapEnabled: t2.shadowMap.enabled && h2.length > 0, shadowMapType: t2.shadowMap.type, toneMapping: vt2, decodeVideoTexture: N2 && true === s2.map.isVideoTexture && ai.getTransfer(s2.map.colorSpace) === Qe, decodeVideoTextureEmissive: G2 && true === s2.emissiveMap.isVideoTexture && ai.getTransfer(s2.emissiveMap.colorSpace) === Qe, premultipliedAlpha: s2.premultipliedAlpha, doubleSided: 2 === s2.side, flipSided: 1 === s2.side, useDepthPacking: s2.depthPacking >= 0, depthPacking: s2.depthPacking || 0, index0AttributeName: s2.index0AttributeName, extensionClipCullDistance: gt2 && true === s2.extensions.clipCullDistance && i.has("WEBGL_clip_cull_distance"), extensionMultiDraw: (gt2 && true === s2.extensions.multiDraw || D2) && i.has("WEBGL_multi_draw"), rendererExtensionParallelShaderCompile: i.has("KHR_parallel_shader_compile"), customProgramCacheKey: s2.customProgramCacheKey() };
       return _t.vertexUv1s = c2.has(1), _t.vertexUv2s = c2.has(2), _t.vertexUv3s = c2.has(3), c2.clear(), _t;
     }, getProgramCacheKey: function(e2) {
       const n3 = [];
@@ -5790,46 +5793,46 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       for (let t3 = 0; t3 < 9; t3++) i.probe[t3].set(0, 0, 0);
       let l = 0, c2 = 0, h = 0, u2 = 0, d2 = 0, p2 = 0, m = 0, f = 0, g2 = 0, v = 0, _ = 0;
       r2.sort(Ll);
-      for (let t3 = 0, x2 = r2.length; t3 < x2; t3++) {
-        const x3 = r2[t3], y2 = x3.color, M2 = x3.intensity, S3 = x3.distance, b = x3.shadow && x3.shadow.map ? x3.shadow.map.texture : null;
-        if (x3.isAmbientLight) s2 += y2.r * M2, a2 += y2.g * M2, o += y2.b * M2;
-        else if (x3.isLightProbe) {
-          for (let t4 = 0; t4 < 9; t4++) i.probe[t4].addScaledVector(x3.sh.coefficients[t4], M2);
+      for (let t3 = 0, x3 = r2.length; t3 < x3; t3++) {
+        const x4 = r2[t3], y2 = x4.color, M2 = x4.intensity, S3 = x4.distance, b = x4.shadow && x4.shadow.map ? x4.shadow.map.texture : null;
+        if (x4.isAmbientLight) s2 += y2.r * M2, a2 += y2.g * M2, o += y2.b * M2;
+        else if (x4.isLightProbe) {
+          for (let t4 = 0; t4 < 9; t4++) i.probe[t4].addScaledVector(x4.sh.coefficients[t4], M2);
           _++;
-        } else if (x3.isDirectionalLight) {
-          const t4 = e.get(x3);
-          if (t4.color.copy(x3.color).multiplyScalar(x3.intensity), x3.castShadow) {
-            const t5 = x3.shadow, e2 = n2.get(x3);
-            e2.shadowIntensity = t5.intensity, e2.shadowBias = t5.bias, e2.shadowNormalBias = t5.normalBias, e2.shadowRadius = t5.radius, e2.shadowMapSize = t5.mapSize, i.directionalShadow[l] = e2, i.directionalShadowMap[l] = b, i.directionalShadowMatrix[l] = x3.shadow.matrix, p2++;
+        } else if (x4.isDirectionalLight) {
+          const t4 = e.get(x4);
+          if (t4.color.copy(x4.color).multiplyScalar(x4.intensity), x4.castShadow) {
+            const t5 = x4.shadow, e2 = n2.get(x4);
+            e2.shadowIntensity = t5.intensity, e2.shadowBias = t5.bias, e2.shadowNormalBias = t5.normalBias, e2.shadowRadius = t5.radius, e2.shadowMapSize = t5.mapSize, i.directionalShadow[l] = e2, i.directionalShadowMap[l] = b, i.directionalShadowMatrix[l] = x4.shadow.matrix, p2++;
           }
           i.directional[l] = t4, l++;
-        } else if (x3.isSpotLight) {
-          const t4 = e.get(x3);
-          t4.position.setFromMatrixPosition(x3.matrixWorld), t4.color.copy(y2).multiplyScalar(M2), t4.distance = S3, t4.coneCos = Math.cos(x3.angle), t4.penumbraCos = Math.cos(x3.angle * (1 - x3.penumbra)), t4.decay = x3.decay, i.spot[h] = t4;
-          const r3 = x3.shadow;
-          if (x3.map && (i.spotLightMap[g2] = x3.map, g2++, r3.updateMatrices(x3), x3.castShadow && v++), i.spotLightMatrix[h] = r3.matrix, x3.castShadow) {
-            const t5 = n2.get(x3);
+        } else if (x4.isSpotLight) {
+          const t4 = e.get(x4);
+          t4.position.setFromMatrixPosition(x4.matrixWorld), t4.color.copy(y2).multiplyScalar(M2), t4.distance = S3, t4.coneCos = Math.cos(x4.angle), t4.penumbraCos = Math.cos(x4.angle * (1 - x4.penumbra)), t4.decay = x4.decay, i.spot[h] = t4;
+          const r3 = x4.shadow;
+          if (x4.map && (i.spotLightMap[g2] = x4.map, g2++, r3.updateMatrices(x4), x4.castShadow && v++), i.spotLightMatrix[h] = r3.matrix, x4.castShadow) {
+            const t5 = n2.get(x4);
             t5.shadowIntensity = r3.intensity, t5.shadowBias = r3.bias, t5.shadowNormalBias = r3.normalBias, t5.shadowRadius = r3.radius, t5.shadowMapSize = r3.mapSize, i.spotShadow[h] = t5, i.spotShadowMap[h] = b, f++;
           }
           h++;
-        } else if (x3.isRectAreaLight) {
-          const t4 = e.get(x3);
-          t4.color.copy(y2).multiplyScalar(M2), t4.halfWidth.set(0.5 * x3.width, 0, 0), t4.halfHeight.set(0, 0.5 * x3.height, 0), i.rectArea[u2] = t4, u2++;
-        } else if (x3.isPointLight) {
-          const t4 = e.get(x3);
-          if (t4.color.copy(x3.color).multiplyScalar(x3.intensity), t4.distance = x3.distance, t4.decay = x3.decay, x3.castShadow) {
-            const t5 = x3.shadow, e2 = n2.get(x3);
-            e2.shadowIntensity = t5.intensity, e2.shadowBias = t5.bias, e2.shadowNormalBias = t5.normalBias, e2.shadowRadius = t5.radius, e2.shadowMapSize = t5.mapSize, e2.shadowCameraNear = t5.camera.near, e2.shadowCameraFar = t5.camera.far, i.pointShadow[c2] = e2, i.pointShadowMap[c2] = b, i.pointShadowMatrix[c2] = x3.shadow.matrix, m++;
+        } else if (x4.isRectAreaLight) {
+          const t4 = e.get(x4);
+          t4.color.copy(y2).multiplyScalar(M2), t4.halfWidth.set(0.5 * x4.width, 0, 0), t4.halfHeight.set(0, 0.5 * x4.height, 0), i.rectArea[u2] = t4, u2++;
+        } else if (x4.isPointLight) {
+          const t4 = e.get(x4);
+          if (t4.color.copy(x4.color).multiplyScalar(x4.intensity), t4.distance = x4.distance, t4.decay = x4.decay, x4.castShadow) {
+            const t5 = x4.shadow, e2 = n2.get(x4);
+            e2.shadowIntensity = t5.intensity, e2.shadowBias = t5.bias, e2.shadowNormalBias = t5.normalBias, e2.shadowRadius = t5.radius, e2.shadowMapSize = t5.mapSize, e2.shadowCameraNear = t5.camera.near, e2.shadowCameraFar = t5.camera.far, i.pointShadow[c2] = e2, i.pointShadowMap[c2] = b, i.pointShadowMatrix[c2] = x4.shadow.matrix, m++;
           }
           i.point[c2] = t4, c2++;
-        } else if (x3.isHemisphereLight) {
-          const t4 = e.get(x3);
-          t4.skyColor.copy(x3.color).multiplyScalar(M2), t4.groundColor.copy(x3.groundColor).multiplyScalar(M2), i.hemi[d2] = t4, d2++;
+        } else if (x4.isHemisphereLight) {
+          const t4 = e.get(x4);
+          t4.skyColor.copy(x4.color).multiplyScalar(M2), t4.groundColor.copy(x4.groundColor).multiplyScalar(M2), i.hemi[d2] = t4, d2++;
         }
       }
       u2 > 0 && (true === t2.has("OES_texture_float_linear") ? (i.rectAreaLTC1 = da.LTC_FLOAT_1, i.rectAreaLTC2 = da.LTC_FLOAT_2) : (i.rectAreaLTC1 = da.LTC_HALF_1, i.rectAreaLTC2 = da.LTC_HALF_2)), i.ambient[0] = s2, i.ambient[1] = a2, i.ambient[2] = o;
-      const x = i.hash;
-      x.directionalLength === l && x.pointLength === c2 && x.spotLength === h && x.rectAreaLength === u2 && x.hemiLength === d2 && x.numDirectionalShadows === p2 && x.numPointShadows === m && x.numSpotShadows === f && x.numSpotMaps === g2 && x.numLightProbes === _ || (i.directional.length = l, i.spot.length = h, i.rectArea.length = u2, i.point.length = c2, i.hemi.length = d2, i.directionalShadow.length = p2, i.directionalShadowMap.length = p2, i.pointShadow.length = m, i.pointShadowMap.length = m, i.spotShadow.length = f, i.spotShadowMap.length = f, i.directionalShadowMatrix.length = p2, i.pointShadowMatrix.length = m, i.spotLightMatrix.length = f + g2 - v, i.spotLightMap.length = g2, i.numSpotLightShadowsWithMaps = v, i.numLightProbes = _, x.directionalLength = l, x.pointLength = c2, x.spotLength = h, x.rectAreaLength = u2, x.hemiLength = d2, x.numDirectionalShadows = p2, x.numPointShadows = m, x.numSpotShadows = f, x.numSpotMaps = g2, x.numLightProbes = _, i.version = Pl++);
+      const x2 = i.hash;
+      x2.directionalLength === l && x2.pointLength === c2 && x2.spotLength === h && x2.rectAreaLength === u2 && x2.hemiLength === d2 && x2.numDirectionalShadows === p2 && x2.numPointShadows === m && x2.numSpotShadows === f && x2.numSpotMaps === g2 && x2.numLightProbes === _ || (i.directional.length = l, i.spot.length = h, i.rectArea.length = u2, i.point.length = c2, i.hemi.length = d2, i.directionalShadow.length = p2, i.directionalShadowMap.length = p2, i.pointShadow.length = m, i.pointShadowMap.length = m, i.spotShadow.length = f, i.spotShadowMap.length = f, i.directionalShadowMatrix.length = p2, i.pointShadowMatrix.length = m, i.spotLightMatrix.length = f + g2 - v, i.spotLightMap.length = g2, i.numSpotLightShadowsWithMaps = v, i.numLightProbes = _, x2.directionalLength = l, x2.pointLength = c2, x2.spotLength = h, x2.rectAreaLength = u2, x2.hemiLength = d2, x2.numDirectionalShadows = p2, x2.numPointShadows = m, x2.numSpotShadows = f, x2.numSpotMaps = g2, x2.numLightProbes = _, i.version = Pl++);
     }, setupView: function(t3, e2) {
       let n3 = 0, o = 0, l = 0, c2 = 0, h = 0;
       const u2 = e2.matrixWorldInverse;
@@ -5907,7 +5910,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     g2.defines.HORIZONTAL_PASS = 1;
     const v = new Es();
     v.setAttribute("position", new cs(new Float32Array([-1, -1, 0.5, 3, -1, 0.5, -1, 3, 0.5]), 3));
-    const _ = new Bs(v, f), x = this;
+    const _ = new Bs(v, f), x2 = this;
     this.enabled = false, this.autoUpdate = true, this.needsUpdate = false, this.type = 1;
     let y2 = this.type;
     function M2(n3, i2) {
@@ -5962,8 +5965,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       }
     }
     this.render = function(e2, n3, o2) {
-      if (false === x.enabled) return;
-      if (false === x.autoUpdate && false === x.needsUpdate) return;
+      if (false === x2.enabled) return;
+      if (false === x2.autoUpdate && false === x2.needsUpdate) return;
       if (0 === e2.length) return;
       const l2 = t2.getRenderTarget(), c3 = t2.getActiveCubeFace(), u2 = t2.getActiveMipmapLevel(), d2 = t2.state;
       d2.setBlending(0), d2.buffers.color.setClear(1, 1, 1, 1), d2.buffers.depth.setTest(true), d2.setScissorTest(false);
@@ -5989,7 +5992,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         }
         true !== u3.isPointLightShadow && 3 === this.type && M2(u3, o2), u3.needsUpdate = false;
       }
-      y2 = this.type, x.needsUpdate = false, t2.setRenderTarget(l2, c3, u2);
+      y2 = this.type, x2.needsUpdate = false, t2.setRenderTarget(l2, c3, u2);
     };
   }
   var zl = { [k]: 1, [H]: 6, [W]: 7, [G]: 5, [V]: 0, [j]: 2, [q]: 4, [X]: 3 };
@@ -6079,7 +6082,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         e2 = false, n3 = null, i2 = null, r2 = null, s2 = null, a2 = null, o2 = null, l2 = null, c3 = null;
       } };
     }(), s = /* @__PURE__ */ new WeakMap(), a = /* @__PURE__ */ new WeakMap();
-    let o = {}, l = {}, c2 = /* @__PURE__ */ new WeakMap(), h = [], u2 = null, d2 = false, p2 = null, m = null, f = null, g2 = null, v = null, _ = null, x = null, b = new Kr(0, 0, 0), T2 = 0, k2 = false, V2 = null, H2 = null, G2 = null, W2 = null, X2 = null;
+    let o = {}, l = {}, c2 = /* @__PURE__ */ new WeakMap(), h = [], u2 = null, d2 = false, p2 = null, m = null, f = null, g2 = null, v = null, _ = null, x2 = null, b = new Kr(0, 0, 0), T2 = 0, k2 = false, V2 = null, H2 = null, G2 = null, W2 = null, X2 = null;
     const j2 = t2.getParameter(t2.MAX_COMBINED_TEXTURE_IMAGE_UNITS);
     let q2 = false, Y = 0;
     const Z = t2.getParameter(t2.VERSION);
@@ -6105,7 +6108,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     const ot2 = { [w]: t2.ZERO, [E]: t2.ONE, [A]: t2.SRC_COLOR, [C]: t2.SRC_ALPHA, [N]: t2.SRC_ALPHA_SATURATE, [U]: t2.DST_COLOR, [P]: t2.DST_ALPHA, [R]: t2.ONE_MINUS_SRC_COLOR, [I]: t2.ONE_MINUS_SRC_ALPHA, [D]: t2.ONE_MINUS_DST_COLOR, [L]: t2.ONE_MINUS_DST_ALPHA, [O]: t2.CONSTANT_COLOR, [F]: t2.ONE_MINUS_CONSTANT_COLOR, [B]: t2.CONSTANT_ALPHA, [z]: t2.ONE_MINUS_CONSTANT_ALPHA };
     function lt2(e2, n3, i2, r2, s2, a2, o2, l2, c3, h2) {
       if (0 !== e2) {
-        if (false === d2 && (rt2(t2.BLEND), d2 = true), 5 === e2) s2 = s2 || n3, a2 = a2 || i2, o2 = o2 || r2, n3 === m && s2 === v || (t2.blendEquationSeparate(at[n3], at[s2]), m = n3, v = s2), i2 === f && r2 === g2 && a2 === _ && o2 === x || (t2.blendFuncSeparate(ot2[i2], ot2[r2], ot2[a2], ot2[o2]), f = i2, g2 = r2, _ = a2, x = o2), false !== l2.equals(b) && c3 === T2 || (t2.blendColor(l2.r, l2.g, l2.b, c3), b.copy(l2), T2 = c3), p2 = e2, k2 = false;
+        if (false === d2 && (rt2(t2.BLEND), d2 = true), 5 === e2) s2 = s2 || n3, a2 = a2 || i2, o2 = o2 || r2, n3 === m && s2 === v || (t2.blendEquationSeparate(at[n3], at[s2]), m = n3, v = s2), i2 === f && r2 === g2 && a2 === _ && o2 === x2 || (t2.blendFuncSeparate(ot2[i2], ot2[r2], ot2[a2], ot2[o2]), f = i2, g2 = r2, _ = a2, x2 = o2), false !== l2.equals(b) && c3 === T2 || (t2.blendColor(l2.r, l2.g, l2.b, c3), b.copy(l2), T2 = c3), p2 = e2, k2 = false;
         else if (e2 !== p2 || h2 !== k2) {
           if (m === y && v === y || (t2.blendEquation(t2.FUNC_ADD), m = y, v = y), h2) switch (e2) {
             case 1:
@@ -6139,7 +6142,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
             default:
               console.error("THREE.WebGLState: Invalid blending: ", e2);
           }
-          f = null, g2 = null, _ = null, x = null, b.set(0, 0, 0), T2 = 0, p2 = e2, k2 = h2;
+          f = null, g2 = null, _ = null, x2 = null, b.set(0, 0, 0), T2 = 0, p2 = e2, k2 = h2;
         }
       } else true === d2 && (st2(t2.BLEND), d2 = false);
     }
@@ -6259,7 +6262,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     }, viewport: function(e2) {
       false === et.equals(e2) && (t2.viewport(e2.x, e2.y, e2.z, e2.w), et.copy(e2));
     }, reset: function() {
-      t2.disable(t2.BLEND), t2.disable(t2.CULL_FACE), t2.disable(t2.DEPTH_TEST), t2.disable(t2.POLYGON_OFFSET_FILL), t2.disable(t2.SCISSOR_TEST), t2.disable(t2.STENCIL_TEST), t2.disable(t2.SAMPLE_ALPHA_TO_COVERAGE), t2.blendEquation(t2.FUNC_ADD), t2.blendFunc(t2.ONE, t2.ZERO), t2.blendFuncSeparate(t2.ONE, t2.ZERO, t2.ONE, t2.ZERO), t2.blendColor(0, 0, 0, 0), t2.colorMask(true, true, true, true), t2.clearColor(0, 0, 0, 0), t2.depthMask(true), t2.depthFunc(t2.LESS), i.setReversed(false), t2.clearDepth(1), t2.stencilMask(4294967295), t2.stencilFunc(t2.ALWAYS, 0, 4294967295), t2.stencilOp(t2.KEEP, t2.KEEP, t2.KEEP), t2.clearStencil(0), t2.cullFace(t2.BACK), t2.frontFace(t2.CCW), t2.polygonOffset(0, 0), t2.activeTexture(t2.TEXTURE0), t2.bindFramebuffer(t2.FRAMEBUFFER, null), t2.bindFramebuffer(t2.DRAW_FRAMEBUFFER, null), t2.bindFramebuffer(t2.READ_FRAMEBUFFER, null), t2.useProgram(null), t2.lineWidth(1), t2.scissor(0, 0, t2.canvas.width, t2.canvas.height), t2.viewport(0, 0, t2.canvas.width, t2.canvas.height), o = {}, J = null, K = {}, l = {}, c2 = /* @__PURE__ */ new WeakMap(), h = [], u2 = null, d2 = false, p2 = null, m = null, f = null, g2 = null, v = null, _ = null, x = null, b = new Kr(0, 0, 0), T2 = 0, k2 = false, V2 = null, H2 = null, G2 = null, W2 = null, X2 = null, tt.set(0, 0, t2.canvas.width, t2.canvas.height), et.set(0, 0, t2.canvas.width, t2.canvas.height), n2.reset(), i.reset(), r.reset();
+      t2.disable(t2.BLEND), t2.disable(t2.CULL_FACE), t2.disable(t2.DEPTH_TEST), t2.disable(t2.POLYGON_OFFSET_FILL), t2.disable(t2.SCISSOR_TEST), t2.disable(t2.STENCIL_TEST), t2.disable(t2.SAMPLE_ALPHA_TO_COVERAGE), t2.blendEquation(t2.FUNC_ADD), t2.blendFunc(t2.ONE, t2.ZERO), t2.blendFuncSeparate(t2.ONE, t2.ZERO, t2.ONE, t2.ZERO), t2.blendColor(0, 0, 0, 0), t2.colorMask(true, true, true, true), t2.clearColor(0, 0, 0, 0), t2.depthMask(true), t2.depthFunc(t2.LESS), i.setReversed(false), t2.clearDepth(1), t2.stencilMask(4294967295), t2.stencilFunc(t2.ALWAYS, 0, 4294967295), t2.stencilOp(t2.KEEP, t2.KEEP, t2.KEEP), t2.clearStencil(0), t2.cullFace(t2.BACK), t2.frontFace(t2.CCW), t2.polygonOffset(0, 0), t2.activeTexture(t2.TEXTURE0), t2.bindFramebuffer(t2.FRAMEBUFFER, null), t2.bindFramebuffer(t2.DRAW_FRAMEBUFFER, null), t2.bindFramebuffer(t2.READ_FRAMEBUFFER, null), t2.useProgram(null), t2.lineWidth(1), t2.scissor(0, 0, t2.canvas.width, t2.canvas.height), t2.viewport(0, 0, t2.canvas.width, t2.canvas.height), o = {}, J = null, K = {}, l = {}, c2 = /* @__PURE__ */ new WeakMap(), h = [], u2 = null, d2 = false, p2 = null, m = null, f = null, g2 = null, v = null, _ = null, x2 = null, b = new Kr(0, 0, 0), T2 = 0, k2 = false, V2 = null, H2 = null, G2 = null, W2 = null, X2 = null, tt.set(0, 0, t2.canvas.width, t2.canvas.height), et.set(0, 0, t2.canvas.width, t2.canvas.height), n2.reset(), i.reset(), r.reset();
     } };
   }
   function Vl(t2, e, n2, i) {
@@ -6394,7 +6397,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     function _(e2) {
       return e2.isWebGLCubeRenderTarget ? t2.TEXTURE_CUBE_MAP : e2.isWebGL3DRenderTarget ? t2.TEXTURE_3D : e2.isWebGLArrayRenderTarget || e2.isCompressedArrayTexture ? t2.TEXTURE_2D_ARRAY : t2.TEXTURE_2D;
     }
-    function x(n3, i2, r2, s2, a2 = false) {
+    function x2(n3, i2, r2, s2, a2 = false) {
       if (null !== n3) {
         if (void 0 !== t2[n3]) return t2[n3];
         console.warn("THREE.WebGLRenderer: Attempt to use non-existing WebGL internal format '" + n3 + "'");
@@ -6514,7 +6517,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         let p3 = f(a2.image, false, r.maxTextureSize);
         p3 = k2(a2, p3);
         const m2 = s.convert(a2.format, a2.colorSpace), _2 = s.convert(a2.type);
-        let S4, b2 = x(a2.internalFormat, m2, _2, a2.colorSpace, a2.isVideoTexture);
+        let S4, b2 = x2(a2.internalFormat, m2, _2, a2.colorSpace, a2.isVideoTexture);
         I2(l2, a2);
         const T3 = a2.mipmaps, w3 = true !== a2.isVideoTexture, E3 = void 0 === u3.__version || true === c3, A4 = h2.dataReady, R3 = M2(a2, p3);
         if (a2.isDepthTexture) b2 = y2(a2.format === Wt, a2.type), E3 && (w3 ? n2.texStorage2D(t2.TEXTURE_2D, 1, b2, p3.width, p3.height) : n2.texImage2D(t2.TEXTURE_2D, 0, b2, p3.width, p3.height, 0, m2, _2, null));
@@ -6577,7 +6580,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       e2.__version = a2.version;
     }
     function U2(e2, r2, a2, l2, c3, h2) {
-      const u3 = s.convert(a2.format, a2.colorSpace), d3 = s.convert(a2.type), p3 = x(a2.internalFormat, u3, d3, a2.colorSpace), m2 = i.get(r2), f2 = i.get(a2);
+      const u3 = s.convert(a2.format, a2.colorSpace), d3 = s.convert(a2.type), p3 = x2(a2.internalFormat, u3, d3, a2.colorSpace), m2 = i.get(r2), f2 = i.get(a2);
       if (f2.__renderTarget = r2, !m2.__hasExternalTextures) {
         const e3 = Math.max(1, r2.width >> h2), i2 = Math.max(1, r2.height >> h2);
         c3 === t2.TEXTURE_3D || c3 === t2.TEXTURE_2D_ARRAY ? n2.texImage3D(c3, h2, p3, e3, i2, r2.depth, 0, u3, d3, null) : n2.texImage2D(c3, h2, p3, e3, i2, 0, u3, d3, null);
@@ -6591,7 +6594,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       } else {
         const e3 = n3.textures;
         for (let r2 = 0; r2 < e3.length; r2++) {
-          const a2 = e3[r2], l2 = s.convert(a2.format, a2.colorSpace), c3 = s.convert(a2.type), h2 = x(a2.internalFormat, l2, c3, a2.colorSpace), u3 = B3(n3);
+          const a2 = e3[r2], l2 = s.convert(a2.format, a2.colorSpace), c3 = s.convert(a2.type), h2 = x2(a2.internalFormat, l2, c3, a2.colorSpace), u3 = B3(n3);
           i2 && false === z2(n3) ? t2.renderbufferStorageMultisample(t2.RENDERBUFFER, u3, h2, n3.width, n3.height) : z2(n3) ? o.renderbufferStorageMultisampleEXT(t2.RENDERBUFFER, u3, h2, n3.width, n3.height) : t2.renderbufferStorage(t2.RENDERBUFFER, h2, n3.width, n3.height);
         }
       }
@@ -6676,7 +6679,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           t2.pixelStorei(t2.UNPACK_FLIP_Y_WEBGL, a3.flipY), t2.pixelStorei(t2.UNPACK_PREMULTIPLY_ALPHA_WEBGL, a3.premultiplyAlpha), t2.pixelStorei(t2.UNPACK_ALIGNMENT, a3.unpackAlignment), t2.pixelStorei(t2.UNPACK_COLORSPACE_CONVERSION_WEBGL, u3);
           const d3 = a3.isCompressedTexture || a3.image[0].isCompressedTexture, p3 = a3.image[0] && a3.image[0].isDataTexture, m2 = [];
           for (let t3 = 0; t3 < 6; t3++) m2[t3] = d3 || p3 ? p3 ? a3.image[t3].image : a3.image[t3] : f(a3.image[t3], true, r.maxCubemapSize), m2[t3] = k2(a3, m2[t3]);
-          const _2 = m2[0], y3 = s.convert(a3.format, a3.colorSpace), S4 = s.convert(a3.type), b2 = x(a3.internalFormat, y3, S4, a3.colorSpace), T3 = true !== a3.isVideoTexture, w3 = void 0 === h2.__version || true === l2, E3 = c3.dataReady;
+          const _2 = m2[0], y3 = s.convert(a3.format, a3.colorSpace), S4 = s.convert(a3.type), b2 = x2(a3.internalFormat, y3, S4, a3.colorSpace), T3 = true !== a3.isVideoTexture, w3 = void 0 === h2.__version || true === l2, E3 = c3.dataReady;
           let A4, R3 = M2(a3, _2);
           if (I2(t2.TEXTURE_CUBE_MAP, a3), d3) {
             T3 && w3 && n2.texStorage2D(t2.TEXTURE_CUBE_MAP, R3, b2, _2.width, _2.height);
@@ -6738,7 +6741,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           for (let n3 = 0; n3 < c3.length; n3++) {
             const i2 = c3[n3];
             o2.__webglColorRenderbuffer[n3] = t2.createRenderbuffer(), t2.bindRenderbuffer(t2.RENDERBUFFER, o2.__webglColorRenderbuffer[n3]);
-            const r3 = s.convert(i2.format, i2.colorSpace), a2 = s.convert(i2.type), l3 = x(i2.internalFormat, r3, a2, i2.colorSpace, true === e2.isXRRenderTarget), h3 = B3(e2);
+            const r3 = s.convert(i2.format, i2.colorSpace), a2 = s.convert(i2.type), l3 = x2(i2.internalFormat, r3, a2, i2.colorSpace, true === e2.isXRRenderTarget), h3 = B3(e2);
             t2.renderbufferStorageMultisample(t2.RENDERBUFFER, h3, l3, e2.width, e2.height), t2.framebufferRenderbuffer(t2.FRAMEBUFFER, t2.COLOR_ATTACHMENT0 + n3, t2.RENDERBUFFER, o2.__webglColorRenderbuffer[n3]);
           }
           t2.bindRenderbuffer(t2.RENDERBUFFER, null), e2.depthBuffer && (o2.__webglDepthRenderbuffer = t2.createRenderbuffer(), D2(o2.__webglDepthRenderbuffer, e2, true)), n2.bindFramebuffer(t2.FRAMEBUFFER, null);
@@ -6978,7 +6981,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       let i = null, r = 1, s = null, a = "local-floor", o = 1, l = null, c2 = null, h = null, u2 = null, d2 = null, p2 = null;
       const m = new Zl(), f = e.getContextAttributes();
       let g2 = null, v = null;
-      const _ = [], x = [], y2 = new Jn();
+      const _ = [], x2 = [], y2 = new Jn();
       let M2 = null;
       const S3 = new Js();
       S3.viewport = new Mi();
@@ -6987,7 +6990,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       const T2 = [S3, b], w2 = new Xl();
       let E2 = null, A3 = null;
       function R2(t3) {
-        const e2 = x.indexOf(t3.inputSource);
+        const e2 = x2.indexOf(t3.inputSource);
         if (-1 === e2) return;
         const n3 = _[e2];
         void 0 !== n3 && (n3.update(t3.inputSource, t3.frame, l || s), n3.dispatchEvent({ type: t3.type, data: t3.inputSource }));
@@ -6995,27 +6998,27 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       function C2() {
         i.removeEventListener("select", R2), i.removeEventListener("selectstart", R2), i.removeEventListener("selectend", R2), i.removeEventListener("squeeze", R2), i.removeEventListener("squeezestart", R2), i.removeEventListener("squeezeend", R2), i.removeEventListener("end", C2), i.removeEventListener("inputsourceschange", I2);
         for (let t3 = 0; t3 < _.length; t3++) {
-          const e2 = x[t3];
-          null !== e2 && (x[t3] = null, _[t3].disconnect(e2));
+          const e2 = x2[t3];
+          null !== e2 && (x2[t3] = null, _[t3].disconnect(e2));
         }
         E2 = null, A3 = null, m.reset(), t2.setRenderTarget(g2), d2 = null, u2 = null, h = null, i = null, v = null, N2.stop(), n2.isPresenting = false, t2.setPixelRatio(M2), t2.setSize(y2.width, y2.height, false), n2.dispatchEvent({ type: "sessionend" });
       }
       function I2(t3) {
         for (let e2 = 0; e2 < t3.removed.length; e2++) {
-          const n3 = t3.removed[e2], i2 = x.indexOf(n3);
-          i2 >= 0 && (x[i2] = null, _[i2].disconnect(n3));
+          const n3 = t3.removed[e2], i2 = x2.indexOf(n3);
+          i2 >= 0 && (x2[i2] = null, _[i2].disconnect(n3));
         }
         for (let e2 = 0; e2 < t3.added.length; e2++) {
           const n3 = t3.added[e2];
-          let i2 = x.indexOf(n3);
+          let i2 = x2.indexOf(n3);
           if (-1 === i2) {
             for (let t4 = 0; t4 < _.length; t4++) {
-              if (t4 >= x.length) {
-                x.push(n3), i2 = t4;
+              if (t4 >= x2.length) {
+                x2.push(n3), i2 = t4;
                 break;
               }
-              if (null === x[t4]) {
-                x[t4] = n3, i2 = t4;
+              if (null === x2[t4]) {
+                x2[t4] = n3, i2 = t4;
                 break;
               }
             }
@@ -7128,7 +7131,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           }
         }
         for (let t3 = 0; t3 < _.length; t3++) {
-          const e3 = x[t3], n3 = _[t3];
+          const e3 = x2[t3], n3 = _[t3];
           null !== e3 && void 0 !== n3 && n3.update(e3, r2, l || s);
         }
         D2 && D2(e2, r2), r2.detectedPlanes && n2.dispatchEvent({ type: "planesdetected", data: r2 }), p2 = null;
@@ -7282,7 +7285,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       } else p2 = a;
       const m = new Uint32Array(4), f = new Int32Array(4);
       let g2 = null, v = null;
-      const _ = [], x = [];
+      const _ = [], x2 = [];
       this.domElement = n2, this.debug = { checkShaderErrors: true, onShaderError: null }, this.autoClear = true, this.autoClearColor = true, this.autoClearDepth = true, this.autoClearStencil = true, this.sortObjects = true, this.clippingPlanes = [], this.localClippingEnabled = false, this._outputColorSpace = Je, this.toneMapping = 0, this.toneMappingExposure = 1;
       const y2 = this;
       let M2 = false, S3 = 0, b = 0, T2 = null, w2 = -1, E2 = null;
@@ -7420,13 +7423,13 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           const s3 = e3.fog, a3 = i3.isMeshStandardMaterial ? e3.environment : null, o3 = null === T2 ? y2.outputColorSpace : true === T2.isXRRenderTarget ? T2.texture.colorSpace : Ke, l3 = (i3.isMeshStandardMaterial ? it : nt).get(i3.envMap || a3), c4 = true === i3.vertexColors && !!n4.attributes.color && 4 === n4.attributes.color.itemSize, h3 = !!n4.attributes.tangent && (!!i3.normalMap || i3.anisotropy > 0), u4 = !!n4.morphAttributes.position, d4 = !!n4.morphAttributes.normal, p4 = !!n4.morphAttributes.color;
           let m3 = 0;
           i3.toneMapped && (null !== T2 && true !== T2.isXRRenderTarget || (m3 = y2.toneMapping));
-          const f3 = n4.morphAttributes.position || n4.morphAttributes.normal || n4.morphAttributes.color, g4 = void 0 !== f3 ? f3.length : 0, _2 = tt.get(i3), x2 = v.state.lights;
+          const f3 = n4.morphAttributes.position || n4.morphAttributes.normal || n4.morphAttributes.color, g4 = void 0 !== f3 ? f3.length : 0, _2 = tt.get(i3), x3 = v.state.lights;
           if (true === V2 && (true === H2 || t3 !== E2)) {
             const e4 = t3 === E2 && i3.id === w2;
             ut2.setState(i3, t3, e4);
           }
           let M3 = false;
-          i3.version === _2.__version ? _2.needsLights && _2.lightsStateVersion !== x2.state.version || _2.outputColorSpace !== o3 || r3.isBatchedMesh && false === _2.batching ? M3 = true : r3.isBatchedMesh || true !== _2.batching ? r3.isBatchedMesh && true === _2.batchingColor && null === r3.colorTexture || r3.isBatchedMesh && false === _2.batchingColor && null !== r3.colorTexture || r3.isInstancedMesh && false === _2.instancing ? M3 = true : r3.isInstancedMesh || true !== _2.instancing ? r3.isSkinnedMesh && false === _2.skinning ? M3 = true : r3.isSkinnedMesh || true !== _2.skinning ? r3.isInstancedMesh && true === _2.instancingColor && null === r3.instanceColor || r3.isInstancedMesh && false === _2.instancingColor && null !== r3.instanceColor || r3.isInstancedMesh && true === _2.instancingMorph && null === r3.morphTexture || r3.isInstancedMesh && false === _2.instancingMorph && null !== r3.morphTexture || _2.envMap !== l3 || true === i3.fog && _2.fog !== s3 ? M3 = true : void 0 === _2.numClippingPlanes || _2.numClippingPlanes === ut2.numPlanes && _2.numIntersection === ut2.numIntersection ? (_2.vertexAlphas !== c4 || _2.vertexTangents !== h3 || _2.morphTargets !== u4 || _2.morphNormals !== d4 || _2.morphColors !== p4 || _2.toneMapping !== m3 || _2.morphTargetsCount !== g4) && (M3 = true) : M3 = true : M3 = true : M3 = true : M3 = true : (M3 = true, _2.__version = i3.version);
+          i3.version === _2.__version ? _2.needsLights && _2.lightsStateVersion !== x3.state.version || _2.outputColorSpace !== o3 || r3.isBatchedMesh && false === _2.batching ? M3 = true : r3.isBatchedMesh || true !== _2.batching ? r3.isBatchedMesh && true === _2.batchingColor && null === r3.colorTexture || r3.isBatchedMesh && false === _2.batchingColor && null !== r3.colorTexture || r3.isInstancedMesh && false === _2.instancing ? M3 = true : r3.isInstancedMesh || true !== _2.instancing ? r3.isSkinnedMesh && false === _2.skinning ? M3 = true : r3.isSkinnedMesh || true !== _2.skinning ? r3.isInstancedMesh && true === _2.instancingColor && null === r3.instanceColor || r3.isInstancedMesh && false === _2.instancingColor && null !== r3.instanceColor || r3.isInstancedMesh && true === _2.instancingMorph && null === r3.morphTexture || r3.isInstancedMesh && false === _2.instancingMorph && null !== r3.morphTexture || _2.envMap !== l3 || true === i3.fog && _2.fog !== s3 ? M3 = true : void 0 === _2.numClippingPlanes || _2.numClippingPlanes === ut2.numPlanes && _2.numIntersection === ut2.numIntersection ? (_2.vertexAlphas !== c4 || _2.vertexTangents !== h3 || _2.morphTargets !== u4 || _2.morphNormals !== d4 || _2.morphColors !== p4 || _2.toneMapping !== m3 || _2.morphTargetsCount !== g4) && (M3 = true) : M3 = true : M3 = true : M3 = true : M3 = true : (M3 = true, _2.__version = i3.version);
           let S4 = _2.currentProgram;
           true === M3 && (S4 = qt2(i3, e3, r3));
           let b2 = false, A4 = false, R3 = false;
@@ -7499,7 +7502,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           g3.renderInstances(d3, m2, e3);
         } else g3.render(d3, m2);
       }, this.compile = function(t2, e2, n3 = null) {
-        null === n3 && (n3 = t2), v = ht2.get(n3), v.init(e2), x.push(v), n3.traverseVisible((function(t3) {
+        null === n3 && (n3 = t2), v = ht2.get(n3), v.init(e2), x2.push(v), n3.traverseVisible((function(t3) {
           t3.isLight && t3.layers.test(e2.layers) && (v.pushLight(t3), t3.castShadow && v.pushShadow(t3));
         })), t2 !== n3 && t2.traverseVisible((function(t3) {
           t3.isLight && t3.layers.test(e2.layers) && (v.pushLight(t3), t3.castShadow && v.pushShadow(t3));
@@ -7513,7 +7516,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
             Lt2(s2, n3, t3), i2.add(s2);
           }
           else Lt2(e3, n3, t3), i2.add(e3);
-        })), x.pop(), v = null, i2;
+        })), x2.pop(), v = null, i2;
       }, this.compileAsync = function(t2, e2, n3 = null) {
         const i2 = this.compile(t2, e2, n3);
         return new Promise(((e3) => {
@@ -7628,7 +7631,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       }, bt.addEventListener("sessionstart", Bt2), bt.addEventListener("sessionend", zt2), this.render = function(t2, e2) {
         if (void 0 !== e2 && true !== e2.isCamera) return void console.error("THREE.WebGLRenderer.render: camera is not an instance of THREE.Camera.");
         if (true === M2) return;
-        if (true === t2.matrixWorldAutoUpdate && t2.updateMatrixWorld(), null === e2.parent && true === e2.matrixWorldAutoUpdate && e2.updateMatrixWorld(), true === bt.enabled && true === bt.isPresenting && (true === bt.cameraAutoUpdate && bt.updateCamera(e2), e2 = bt.getCamera()), true === t2.isScene && t2.onBeforeRender(y2, t2, e2, T2), v = ht2.get(t2, x.length), v.init(e2), x.push(v), W2.multiplyMatrices(e2.projectionMatrix, e2.matrixWorldInverse), k2.setFromProjectionMatrix(W2), H2 = this.localClippingEnabled, V2 = ut2.init(this.clippingPlanes, H2), g2 = ct2.get(t2, _.length), g2.init(), _.push(g2), true === bt.enabled && true === bt.isPresenting) {
+        if (true === t2.matrixWorldAutoUpdate && t2.updateMatrixWorld(), null === e2.parent && true === e2.matrixWorldAutoUpdate && e2.updateMatrixWorld(), true === bt.enabled && true === bt.isPresenting && (true === bt.cameraAutoUpdate && bt.updateCamera(e2), e2 = bt.getCamera()), true === t2.isScene && t2.onBeforeRender(y2, t2, e2, T2), v = ht2.get(t2, x2.length), v.init(e2), x2.push(v), W2.multiplyMatrices(e2.projectionMatrix, e2.matrixWorldInverse), k2.setFromProjectionMatrix(W2), H2 = this.localClippingEnabled, V2 = ut2.init(this.clippingPlanes, H2), g2 = ct2.get(t2, _.length), g2.init(), _.push(g2), true === bt.enabled && true === bt.isPresenting) {
           const t3 = y2.xr.getDepthSensingMesh();
           null !== t3 && Vt2(t3, e2, -1 / 0, y2.sortObjects);
         }
@@ -7647,7 +7650,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
             Ht2(g2, t2, i4, i4.viewport);
           }
         } else r2.length > 0 && Gt2(i2, r2, t2, e2), Y && pt2.render(t2), Ht2(g2, t2, e2);
-        null !== T2 && (et.updateMultisampleRenderTarget(T2), et.updateRenderTargetMipmap(T2)), true === t2.isScene && t2.onAfterRender(y2, t2, e2), _t.resetDefaultState(), w2 = -1, E2 = null, x.pop(), x.length > 0 ? (v = x[x.length - 1], true === V2 && ut2.setGlobalState(y2.clippingPlanes, v.state.camera)) : v = null, _.pop(), g2 = _.length > 0 ? _[_.length - 1] : null;
+        null !== T2 && (et.updateMultisampleRenderTarget(T2), et.updateRenderTargetMipmap(T2)), true === t2.isScene && t2.onAfterRender(y2, t2, e2), _t.resetDefaultState(), w2 = -1, E2 = null, x2.pop(), x2.length > 0 ? (v = x2[x2.length - 1], true === V2 && ut2.setGlobalState(y2.clippingPlanes, v.state.camera)) : v = null, _.pop(), g2 = _.length > 0 ? _[_.length - 1] : null;
       }, this.getActiveCubeFace = function() {
         return S3;
       }, this.getActiveMipmapLevel = function() {
@@ -7749,7 +7752,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const f2 = vt2.convert(e2.format), g3 = vt2.convert(e2.type);
         let v2;
         e2.isData3DTexture ? (et.setTexture3D(e2, 0), v2 = yt.TEXTURE_3D) : e2.isDataArrayTexture || e2.isCompressedArrayTexture ? (et.setTexture2DArray(e2, 0), v2 = yt.TEXTURE_2D_ARRAY) : (et.setTexture2D(e2, 0), v2 = yt.TEXTURE_2D), yt.pixelStorei(yt.UNPACK_FLIP_Y_WEBGL, e2.flipY), yt.pixelStorei(yt.UNPACK_PREMULTIPLY_ALPHA_WEBGL, e2.premultiplyAlpha), yt.pixelStorei(yt.UNPACK_ALIGNMENT, e2.unpackAlignment);
-        const _2 = yt.getParameter(yt.UNPACK_ROW_LENGTH), x2 = yt.getParameter(yt.UNPACK_IMAGE_HEIGHT), y3 = yt.getParameter(yt.UNPACK_SKIP_PIXELS), M3 = yt.getParameter(yt.UNPACK_SKIP_ROWS), S4 = yt.getParameter(yt.UNPACK_SKIP_IMAGES);
+        const _2 = yt.getParameter(yt.UNPACK_ROW_LENGTH), x3 = yt.getParameter(yt.UNPACK_IMAGE_HEIGHT), y3 = yt.getParameter(yt.UNPACK_SKIP_PIXELS), M3 = yt.getParameter(yt.UNPACK_SKIP_ROWS), S4 = yt.getParameter(yt.UNPACK_SKIP_IMAGES);
         yt.pixelStorei(yt.UNPACK_ROW_LENGTH, m2.width), yt.pixelStorei(yt.UNPACK_IMAGE_HEIGHT, m2.height), yt.pixelStorei(yt.UNPACK_SKIP_PIXELS, l2), yt.pixelStorei(yt.UNPACK_SKIP_ROWS, c3), yt.pixelStorei(yt.UNPACK_SKIP_IMAGES, h2);
         const b2 = t2.isDataArrayTexture || t2.isData3DTexture, T3 = e2.isDataArrayTexture || e2.isData3DTexture;
         if (t2.isRenderTargetTexture || t2.isDepthTexture) {
@@ -7758,7 +7761,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           for (let n5 = 0; n5 < o2; n5++) b2 && yt.framebufferTextureLayer(yt.READ_FRAMEBUFFER, yt.COLOR_ATTACHMENT0, tt.get(t2).__webglTexture, r2, h2 + n5), t2.isDepthTexture ? (T3 && yt.framebufferTextureLayer(yt.DRAW_FRAMEBUFFER, yt.COLOR_ATTACHMENT0, tt.get(e2).__webglTexture, r2, p3 + n5), yt.blitFramebuffer(l2, c3, s2, a2, u3, d3, s2, a2, yt.DEPTH_BUFFER_BIT, yt.NEAREST)) : T3 ? yt.copyTexSubImage3D(v2, r2, u3, d3, p3 + n5, l2, c3, s2, a2) : yt.copyTexSubImage2D(v2, r2, u3, d3, p3 + n5, l2, c3, s2, a2);
           $2.bindFramebuffer(yt.READ_FRAMEBUFFER, null), $2.bindFramebuffer(yt.DRAW_FRAMEBUFFER, null);
         } else T3 ? t2.isDataTexture || t2.isData3DTexture ? yt.texSubImage3D(v2, r2, u3, d3, p3, s2, a2, o2, f2, g3, m2.data) : e2.isCompressedArrayTexture ? yt.compressedTexSubImage3D(v2, r2, u3, d3, p3, s2, a2, o2, f2, m2.data) : yt.texSubImage3D(v2, r2, u3, d3, p3, s2, a2, o2, f2, g3, m2) : t2.isDataTexture ? yt.texSubImage2D(yt.TEXTURE_2D, r2, u3, d3, s2, a2, f2, g3, m2.data) : t2.isCompressedTexture ? yt.compressedTexSubImage2D(yt.TEXTURE_2D, r2, u3, d3, m2.width, m2.height, f2, m2.data) : yt.texSubImage2D(yt.TEXTURE_2D, r2, u3, d3, s2, a2, f2, g3, m2);
-        yt.pixelStorei(yt.UNPACK_ROW_LENGTH, _2), yt.pixelStorei(yt.UNPACK_IMAGE_HEIGHT, x2), yt.pixelStorei(yt.UNPACK_SKIP_PIXELS, y3), yt.pixelStorei(yt.UNPACK_SKIP_ROWS, M3), yt.pixelStorei(yt.UNPACK_SKIP_IMAGES, S4), 0 === r2 && e2.generateMipmaps && yt.generateMipmap(v2), $2.unbindTexture();
+        yt.pixelStorei(yt.UNPACK_ROW_LENGTH, _2), yt.pixelStorei(yt.UNPACK_IMAGE_HEIGHT, x3), yt.pixelStorei(yt.UNPACK_SKIP_PIXELS, y3), yt.pixelStorei(yt.UNPACK_SKIP_ROWS, M3), yt.pixelStorei(yt.UNPACK_SKIP_IMAGES, S4), 0 === r2 && e2.generateMipmaps && yt.generateMipmap(v2), $2.unbindTexture();
       }, this.copyTextureToTexture3D = function(t2, e2, n3 = null, i2 = null, r2 = 0) {
         return true !== t2.isTexture && (si("WebGLRenderer: copyTextureToTexture3D function signature has changed."), n3 = arguments[0] || null, i2 = arguments[1] || null, t2 = arguments[2], e2 = arguments[3], r2 = arguments[4] || 0), si('WebGLRenderer: copyTextureToTexture3D function has been deprecated. Use "copyTextureToTexture" instead.'), this.copyTextureToTexture(t2, e2, n3, i2, r2);
       }, this.initRenderTarget = function(t2) {
@@ -8488,12 +8491,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       function v(n3) {
         const r2 = p2, s2 = new Jn(), m2 = new Ci();
         let v2 = 0;
-        const _ = true === n3 ? t2 : e, x = true === n3 ? 1 : -1;
-        for (let t3 = 1; t3 <= i; t3++) h.push(0, f * x, 0), u2.push(0, x, 0), d2.push(0.5, 0.5), p2++;
+        const _ = true === n3 ? t2 : e, x2 = true === n3 ? 1 : -1;
+        for (let t3 = 1; t3 <= i; t3++) h.push(0, f * x2, 0), u2.push(0, x2, 0), d2.push(0.5, 0.5), p2++;
         const y2 = p2;
         for (let t3 = 0; t3 <= i; t3++) {
           const e2 = t3 / i * o + a, n4 = Math.cos(e2), r3 = Math.sin(e2);
-          m2.x = _ * r3, m2.y = f * x, m2.z = _ * n4, h.push(m2.x, m2.y, m2.z), u2.push(0, x, 0), s2.x = 0.5 * n4 + 0.5, s2.y = 0.5 * r3 * x + 0.5, d2.push(s2.x, s2.y), p2++;
+          m2.x = _ * r3, m2.y = f * x2, m2.z = _ * n4, h.push(m2.x, m2.y, m2.z), u2.push(0, x2, 0), s2.x = 0.5 * n4 + 0.5, s2.y = 0.5 * r3 * x2 + 0.5, d2.push(s2.x, s2.y), p2++;
         }
         for (let t3 = 0; t3 < i; t3++) {
           const e2 = r2 + t3, i2 = y2 + t3;
@@ -8504,12 +8507,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       !(function() {
         const s2 = new Ci(), v2 = new Ci();
         let _ = 0;
-        const x = (e - t2) / n2;
+        const x2 = (e - t2) / n2;
         for (let l2 = 0; l2 <= r; l2++) {
           const c3 = [], g3 = l2 / r, _2 = g3 * (e - t2) + t2;
           for (let t3 = 0; t3 <= i; t3++) {
             const e2 = t3 / i, r2 = e2 * o + a, l3 = Math.sin(r2), m2 = Math.cos(r2);
-            v2.x = _2 * l3, v2.y = -g3 * n2 + f, v2.z = _2 * m2, h.push(v2.x, v2.y, v2.z), s2.set(l3, x, m2).normalize(), u2.push(s2.x, s2.y, s2.z), d2.push(e2, 1 - g3), c3.push(p2++);
+            v2.x = _2 * l3, v2.y = -g3 * n2 + f, v2.z = _2 * m2, h.push(v2.x, v2.y, v2.z), s2.set(l3, x2, m2).normalize(), u2.push(s2.x, s2.y, s2.z), d2.push(e2, 1 - g3), c3.push(p2++);
           }
           m.push(c3);
         }
@@ -8757,15 +8760,15 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     const r = t2.prev, s = t2, a = t2.next;
     if (Bu(r, s, a) >= 0) return false;
     const o = r.x, l = s.x, c2 = a.x, h = r.y, u2 = s.y, d2 = a.y, p2 = o < l ? o < c2 ? o : c2 : l < c2 ? l : c2, m = h < u2 ? h < d2 ? h : d2 : u2 < d2 ? u2 : d2, f = o > l ? o > c2 ? o : c2 : l > c2 ? l : c2, g2 = h > u2 ? h > d2 ? h : d2 : u2 > d2 ? u2 : d2, v = Du(p2, m, e, n2, i), _ = Du(f, g2, e, n2, i);
-    let x = t2.prevZ, y2 = t2.nextZ;
-    for (; x && x.z >= v && y2 && y2.z <= _; ) {
-      if (x.x >= p2 && x.x <= f && x.y >= m && x.y <= g2 && x !== r && x !== a && Ou(o, h, l, u2, c2, d2, x.x, x.y) && Bu(x.prev, x, x.next) >= 0) return false;
-      if (x = x.prevZ, y2.x >= p2 && y2.x <= f && y2.y >= m && y2.y <= g2 && y2 !== r && y2 !== a && Ou(o, h, l, u2, c2, d2, y2.x, y2.y) && Bu(y2.prev, y2, y2.next) >= 0) return false;
+    let x2 = t2.prevZ, y2 = t2.nextZ;
+    for (; x2 && x2.z >= v && y2 && y2.z <= _; ) {
+      if (x2.x >= p2 && x2.x <= f && x2.y >= m && x2.y <= g2 && x2 !== r && x2 !== a && Ou(o, h, l, u2, c2, d2, x2.x, x2.y) && Bu(x2.prev, x2, x2.next) >= 0) return false;
+      if (x2 = x2.prevZ, y2.x >= p2 && y2.x <= f && y2.y >= m && y2.y <= g2 && y2 !== r && y2 !== a && Ou(o, h, l, u2, c2, d2, y2.x, y2.y) && Bu(y2.prev, y2, y2.next) >= 0) return false;
       y2 = y2.nextZ;
     }
-    for (; x && x.z >= v; ) {
-      if (x.x >= p2 && x.x <= f && x.y >= m && x.y <= g2 && x !== r && x !== a && Ou(o, h, l, u2, c2, d2, x.x, x.y) && Bu(x.prev, x, x.next) >= 0) return false;
-      x = x.prevZ;
+    for (; x2 && x2.z >= v; ) {
+      if (x2.x >= p2 && x2.x <= f && x2.y >= m && x2.y <= g2 && x2 !== r && x2 !== a && Ou(o, h, l, u2, c2, d2, x2.x, x2.y) && Bu(x2.prev, x2, x2.next) >= 0) return false;
+      x2 = x2.prevZ;
     }
     for (; y2 && y2.z <= _; ) {
       if (y2.x >= p2 && y2.x <= f && y2.y >= m && y2.y <= g2 && y2 !== r && y2 !== a && Ou(o, h, l, u2, c2, d2, y2.x, y2.y) && Bu(y2.prev, y2, y2.next) >= 0) return false;
@@ -8927,8 +8930,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const s2 = [], a = void 0 !== e.curveSegments ? e.curveSegments : 12, o = void 0 !== e.steps ? e.steps : 1, l = void 0 !== e.depth ? e.depth : 1;
         let c2 = void 0 === e.bevelEnabled || e.bevelEnabled, h = void 0 !== e.bevelThickness ? e.bevelThickness : 0.2, u2 = void 0 !== e.bevelSize ? e.bevelSize : h - 0.1, d2 = void 0 !== e.bevelOffset ? e.bevelOffset : 0, p2 = void 0 !== e.bevelSegments ? e.bevelSegments : 3;
         const m = e.extrudePath, f = void 0 !== e.UVGenerator ? e.UVGenerator : $u;
-        let g2, v, _, x, y2, M2 = false;
-        m && (g2 = m.getSpacedPoints(o), M2 = true, c2 = false, v = m.computeFrenetFrames(o, false), _ = new Ci(), x = new Ci(), y2 = new Ci()), c2 || (p2 = 0, h = 0, u2 = 0, d2 = 0);
+        let g2, v, _, x2, y2, M2 = false;
+        m && (g2 = m.getSpacedPoints(o), M2 = true, c2 = false, v = m.computeFrenetFrames(o, false), _ = new Ci(), x2 = new Ci(), y2 = new Ci()), c2 || (p2 = 0, h = 0, u2 = 0, d2 = 0);
         const S3 = t3.extractPoints(a);
         let b = S3.shape;
         const T2 = S3.holes;
@@ -8991,11 +8994,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const N2 = u2 + d2;
         for (let t4 = 0; t4 < R2; t4++) {
           const e2 = c2 ? A3(b[t4], D2[t4], N2) : b[t4];
-          M2 ? (x.copy(v.normals[0]).multiplyScalar(e2.x), _.copy(v.binormals[0]).multiplyScalar(e2.y), y2.copy(g2[0]).add(x).add(_), F2(y2.x, y2.y, y2.z)) : F2(e2.x, e2.y, 0);
+          M2 ? (x2.copy(v.normals[0]).multiplyScalar(e2.x), _.copy(v.binormals[0]).multiplyScalar(e2.y), y2.copy(g2[0]).add(x2).add(_), F2(y2.x, y2.y, y2.z)) : F2(e2.x, e2.y, 0);
         }
         for (let t4 = 1; t4 <= o; t4++) for (let e2 = 0; e2 < R2; e2++) {
           const n3 = c2 ? A3(b[e2], D2[e2], N2) : b[e2];
-          M2 ? (x.copy(v.normals[t4]).multiplyScalar(n3.x), _.copy(v.binormals[t4]).multiplyScalar(n3.y), y2.copy(g2[t4]).add(x).add(_), F2(y2.x, y2.y, y2.z)) : F2(n3.x, n3.y, l / o * t4);
+          M2 ? (x2.copy(v.normals[t4]).multiplyScalar(n3.x), _.copy(v.binormals[t4]).multiplyScalar(n3.y), y2.copy(g2[t4]).add(x2).add(_), F2(y2.x, y2.y, y2.z)) : F2(n3.x, n3.y, l / o * t4);
         }
         for (let t4 = p2 - 1; t4 >= 0; t4--) {
           const e2 = t4 / p2, n3 = h * Math.cos(e2 * Math.PI / 2), i2 = u2 * Math.sin(e2 * Math.PI / 2) + d2;
@@ -9492,8 +9495,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       this._weightPrev = l / (e - a), this._weightNext = l / (o - n2), this._offsetPrev = r * c2, this._offsetNext = s * c2;
     }
     interpolate_(t2, e, n2, i) {
-      const r = this.resultBuffer, s = this.sampleValues, a = this.valueSize, o = t2 * a, l = o - a, c2 = this._offsetPrev, h = this._offsetNext, u2 = this._weightPrev, d2 = this._weightNext, p2 = (n2 - e) / (i - e), m = p2 * p2, f = m * p2, g2 = -u2 * f + 2 * u2 * m - u2 * p2, v = (1 + u2) * f + (-1.5 - 2 * u2) * m + (-0.5 + u2) * p2 + 1, _ = (-1 - d2) * f + (1.5 + d2) * m + 0.5 * p2, x = d2 * f - d2 * m;
-      for (let t3 = 0; t3 !== a; ++t3) r[t3] = g2 * s[c2 + t3] + v * s[l + t3] + _ * s[o + t3] + x * s[h + t3];
+      const r = this.resultBuffer, s = this.sampleValues, a = this.valueSize, o = t2 * a, l = o - a, c2 = this._offsetPrev, h = this._offsetNext, u2 = this._weightPrev, d2 = this._weightNext, p2 = (n2 - e) / (i - e), m = p2 * p2, f = m * p2, g2 = -u2 * f + 2 * u2 * m - u2 * p2, v = (1 + u2) * f + (-1.5 - 2 * u2) * m + (-0.5 + u2) * p2 + 1, _ = (-1 - d2) * f + (1.5 + d2) * m + 0.5 * p2, x2 = d2 * f - d2 * m;
+      for (let t3 = 0; t3 !== a; ++t3) r[t3] = g2 * s[c2 + t3] + v * s[l + t3] + _ * s[o + t3] + x2 * s[h + t3];
       return r;
     }
   };
@@ -12161,6 +12164,15 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     steps: 0,
     dots: 0,
     dotSize: 2,
+    glowLook: "none",
+    glow: 0.5,
+    glowReach: 0.6,
+    glowRoom: 0.4,
+    glowHaze: 0.3,
+    glowDim: 0.3,
+    glowFlicker: 0,
+    glowOwn: true,
+    cGlow: "#4a7dff",
     light: 1.08,
     fill: 0.9,
     lightTurn: -27,
@@ -12248,6 +12260,17 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       pc2("matMix", "Mix in your case colours", { when: "material", only: ["onyx", "terrazzo"] }),
       pc2("mirror", "Screen reflection")
     ] },
+    { id: "glow", label: "Screen glow", open: true, note: "The screen lights up the keys, the case and the card like an old TV. The picture itself stays as it is.", items: [
+      { k: "glowLook", label: "Glow", type: "swatches", options: [["none", "Off"], ["soft", "Soft"], ["tv", "Old TV"], ["night", "Dark room"]] },
+      pc2("glow", "Strength", { when: "glowLook" }),
+      pc2("glowReach", "How far it spreads", { when: "glowLook" }),
+      pc2("glowRoom", "Light on the card", { when: "glowLook" }),
+      pc2("glowHaze", "Haze around the screen", { when: "glowLook" }),
+      pc2("glowDim", "Dim the other lights", { when: "glowLook" }),
+      pc2("glowFlicker", "Flicker", { when: "glowLook" }),
+      { k: "glowOwn", label: "Take the colour from the picture", type: "switch", when: "glowLook" },
+      col("cGlow", "Glow colour", { when: "glowLook", unless: "glowOwn" })
+    ] },
     { id: "colours", label: "Colours", open: true, items: [
       col("cCase", "Case"),
       col("cSides", "Case edges"),
@@ -12304,6 +12327,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     ] }
   ];
   var MATERIALS = { satin: { metal: 1, shine: 0.66, mirror: 0.7 }, gloss: { metal: 0, shine: 0.9, mirror: 1 }, rubber: { metal: 0, shine: 0.12, mirror: 0 }, onyx: { metal: 0, shine: 0.92, mirror: 1 }, terrazzo: { metal: 0, shine: 0.8, mirror: 0.8 } };
+  var GLOWS = { soft: { glow: 0.35, glowReach: 0.55, glowRoom: 0.25, glowHaze: 0.2, glowDim: 0.1, glowFlicker: 0 }, tv: { glow: 0.65, glowReach: 0.65, glowRoom: 0.5, glowHaze: 0.5, glowDim: 0.55, glowFlicker: 0.3 }, night: { glow: 0.9, glowReach: 0.8, glowRoom: 0.8, glowHaze: 0.35, glowDim: 0.9, glowFlicker: 0 } };
   var TILE = { onyx: 34, terrazzo: 24 };
   var VIEW = ["turn", "tip", "lean", "size", "height", "hoverTurn", "hoverSize", "hoverLight", "card", "cDark", "cLight"];
   var MADE = {
@@ -12604,14 +12628,14 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   var clamp = (v, a, b) => Math.max(a, Math.min(b, v));
   var mix = (a, b, t2) => a + (b - a) * t2;
   var PIC = 2048 / 1330;
-  function hash(x, y2, z2, s) {
-    let h = Math.imul(x, 374761393) + Math.imul(y2, 668265263) + Math.imul(z2, 1440662683) + Math.imul(s, 1274126177) | 0;
+  function hash(x2, y2, z2, s) {
+    let h = Math.imul(x2, 374761393) + Math.imul(y2, 668265263) + Math.imul(z2, 1440662683) + Math.imul(s, 1274126177) | 0;
     h = Math.imul(h ^ h >>> 13, 1274126177);
     return ((h ^ h >>> 16) >>> 0) / 4294967296;
   }
-  function noise(x, y2, z2, s) {
-    const i = Math.floor(x), j2 = Math.floor(y2), k2 = Math.floor(z2);
-    let a = x - i, b = y2 - j2, c2 = z2 - k2;
+  function noise(x2, y2, z2, s) {
+    const i = Math.floor(x2), j2 = Math.floor(y2), k2 = Math.floor(z2);
+    let a = x2 - i, b = y2 - j2, c2 = z2 - k2;
     a = a * a * (3 - 2 * a);
     b = b * b * (3 - 2 * b);
     c2 = c2 * c2 * (3 - 2 * c2);
@@ -12671,8 +12695,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       this.n = [];
     }
     tri(a, b, c2, na2, nb, nc) {
-      const x = (b[1] - a[1]) * (c2[2] - a[2]) - (b[2] - a[2]) * (c2[1] - a[1]), y2 = (b[2] - a[2]) * (c2[0] - a[0]) - (b[0] - a[0]) * (c2[2] - a[2]), z2 = (b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]);
-      if (x * x + y2 * y2 + z2 * z2 < 1e-14) return;
+      const x2 = (b[1] - a[1]) * (c2[2] - a[2]) - (b[2] - a[2]) * (c2[1] - a[1]), y2 = (b[2] - a[2]) * (c2[0] - a[0]) - (b[0] - a[0]) * (c2[2] - a[2]), z2 = (b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]);
+      if (x2 * x2 + y2 * y2 + z2 * z2 < 1e-14) return;
       this.p.push(a, b, c2);
       this.n.push(na2, nb, nc);
     }
@@ -12698,12 +12722,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     }
   }
   function fan(m, pts, z2, up2 = 1) {
-    let x = 0, y2 = 0;
+    let x2 = 0, y2 = 0;
     for (const p2 of pts) {
-      x += p2[0];
+      x2 += p2[0];
       y2 += p2[1];
     }
-    const c2 = [x / pts.length, y2 / pts.length, z2], n2 = [0, 0, up2];
+    const c2 = [x2 / pts.length, y2 / pts.length, z2], n2 = [0, 0, up2];
     pts.forEach((p2, j2) => {
       const q2 = pts[(j2 + 1) % pts.length], a = [p2[0], p2[1], z2], b = [q2[0], q2[1], z2];
       if (up2 > 0) m.tri(c2, a, b, n2, n2, n2);
@@ -12722,7 +12746,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     const near = P2.map((p2) => {
       let best = 1e18, t2 = 0;
       for (let i = 0; i < N2; i++) {
-        const a = Q[i], b = Q[(i + 1) % N2], x = b[0] - a[0], y2 = b[1] - a[1], f = clamp(((p2[0] - a[0]) * x + (p2[1] - a[1]) * y2) / (x * x + y2 * y2), 0, 1), d2 = (a[0] + x * f - p2[0]) ** 2 + (a[1] + y2 * f - p2[1]) ** 2;
+        const a = Q[i], b = Q[(i + 1) % N2], x2 = b[0] - a[0], y2 = b[1] - a[1], f = clamp(((p2[0] - a[0]) * x2 + (p2[1] - a[1]) * y2) / (x2 * x2 + y2 * y2), 0, 1), d2 = (a[0] + x2 * f - p2[0]) ** 2 + (a[1] + y2 * f - p2[1]) ** 2;
         if (d2 < best - 1e-9) {
           best = d2;
           t2 = i + f;
@@ -12779,10 +12803,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       const o = new Mesh();
       let more = false;
       for (let i = 0; i < m.p.length; i += 3) {
-        const [a, b, c2] = [m.p[i], m.p[i + 1], m.p[i + 2]], [x, y2, z2] = [m.n[i], m.n[i + 1], m.n[i + 2]], P2 = [a, b, c2], N2 = [x, y2, z2], s = [d2(a, b) > L2, d2(b, c2) > L2, d2(c2, a) > L2], n2 = s[0] + s[1] + s[2];
+        const [a, b, c2] = [m.p[i], m.p[i + 1], m.p[i + 2]], [x2, y2, z2] = [m.n[i], m.n[i + 1], m.n[i + 2]], P2 = [a, b, c2], N2 = [x2, y2, z2], s = [d2(a, b) > L2, d2(b, c2) > L2, d2(c2, a) > L2], n2 = s[0] + s[1] + s[2];
         if (!n2) {
           o.p.push(a, b, c2);
-          o.n.push(x, y2, z2);
+          o.n.push(x2, y2, z2);
           continue;
         }
         more = true;
@@ -12807,16 +12831,16 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       if (!more) break;
     }
   }
-  function slope(x, y2, z2, s) {
-    const i = Math.floor(x), j2 = Math.floor(y2), k2 = Math.floor(z2), u2 = x - i, v = y2 - j2, w2 = z2 - k2, a = u2 * u2 * (3 - 2 * u2), b = v * v * (3 - 2 * v), c2 = w2 * w2 * (3 - 2 * w2), da2 = 6 * u2 * (1 - u2), db2 = 6 * v * (1 - v), dc2 = 6 * w2 * (1 - w2);
+  function slope(x2, y2, z2, s) {
+    const i = Math.floor(x2), j2 = Math.floor(y2), k2 = Math.floor(z2), u2 = x2 - i, v = y2 - j2, w2 = z2 - k2, a = u2 * u2 * (3 - 2 * u2), b = v * v * (3 - 2 * v), c2 = w2 * w2 * (3 - 2 * w2), da2 = 6 * u2 * (1 - u2), db2 = 6 * v * (1 - v), dc2 = 6 * w2 * (1 - w2);
     const p2 = hash(i, j2, k2, s), q2 = hash(i + 1, j2, k2, s), r = hash(i, j2 + 1, k2, s), t2 = hash(i + 1, j2 + 1, k2, s), P2 = hash(i, j2, k2 + 1, s), Q = hash(i + 1, j2, k2 + 1, s), R2 = hash(i, j2 + 1, k2 + 1, s), Z = hash(i + 1, j2 + 1, k2 + 1, s);
     const f0 = mix(p2, q2, a), f1 = mix(r, t2, a), g0 = mix(P2, Q, a), g1 = mix(R2, Z, a), lo2 = mix(f0, f1, b), hi2 = mix(g0, g1, b);
     return [mix(lo2, hi2, c2) * 2 - 1, 2 * da2 * mix(mix(q2 - p2, t2 - r, b), mix(Q - P2, Z - R2, b), c2), 2 * db2 * mix(f1 - f0, g1 - g0, c2), 2 * dc2 * (hi2 - lo2)];
   }
   function uneven(m, amount) {
     const k2 = 0.23, at = (p2) => {
-      const x = p2[0] * k2, y2 = p2[1] * k2, z2 = p2[2] * k2;
-      return [slope(x, y2, z2, 11), slope(x, y2, z2, 12), slope(x, y2, z2, 13)];
+      const x2 = p2[0] * k2, y2 = p2[1] * k2, z2 = p2[2] * k2;
+      return [slope(x2, y2, z2, 11), slope(x2, y2, z2, 12), slope(x2, y2, z2, 13)];
     };
     for (let i = 0; i < m.p.length; i++) {
       const p2 = m.p[i], n2 = m.n[i], f = at(p2), e = amount * 1.7 * k2, v = [0, 1, 2].map((a) => n2[a] - (f[0][a + 1] * n2[0] + f[1][a + 1] * n2[1] + f[2][a + 1] * n2[2]) * e), l = Math.hypot(v[0], v[1], v[2]) || 1;
@@ -12832,9 +12856,9 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   }
   function flatten(m, k2) {
     for (let i = 0; i < m.p.length; i += 3) {
-      const [a, b, c2] = [m.p[i], m.p[i + 1], m.p[i + 2]], x = (b[1] - a[1]) * (c2[2] - a[2]) - (b[2] - a[2]) * (c2[1] - a[1]), y2 = (b[2] - a[2]) * (c2[0] - a[0]) - (b[0] - a[0]) * (c2[2] - a[2]), z2 = (b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]), l = Math.hypot(x, y2, z2) || 1;
+      const [a, b, c2] = [m.p[i], m.p[i + 1], m.p[i + 2]], x2 = (b[1] - a[1]) * (c2[2] - a[2]) - (b[2] - a[2]) * (c2[1] - a[1]), y2 = (b[2] - a[2]) * (c2[0] - a[0]) - (b[0] - a[0]) * (c2[2] - a[2]), z2 = (b[0] - a[0]) * (c2[1] - a[1]) - (b[1] - a[1]) * (c2[0] - a[0]), l = Math.hypot(x2, y2, z2) || 1;
       for (let j2 = 0; j2 < 3; j2++) {
-        const n2 = m.n[i + j2], v = [mix(n2[0], x / l, k2), mix(n2[1], y2 / l, k2), mix(n2[2], z2 / l, k2)], q2 = Math.hypot(...v) || 1;
+        const n2 = m.n[i + j2], v = [mix(n2[0], x2 / l, k2), mix(n2[1], y2 / l, k2), mix(n2[2], z2 / l, k2)], q2 = Math.hypot(...v) || 1;
         m.n[i + j2] = v.map((w2) => w2 / q2);
       }
     }
@@ -12888,13 +12912,13 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     const fx = (d2.kw + S3.gapX) / (REF.x1 - REF.x0 + REF.gx), fy = (d2.kh + S3.gapY) / (REF.y1 - REF.y0 + REF.gy);
     return data.keys.map(([x0, x1, y0, y1, label], i) => {
       const half = y1 - y0 < 1, gy = half ? S3.gapY * 0.32 : S3.gapY, hy = half ? 0.08 : REF.gy;
-      let w2 = Math.max(0.12, (x1 - x0 + REF.gx) * fx - S3.gapX), h = Math.max(0.12, (y1 - y0 + hy) * fy - gy), x = d2.kx + ((x0 + x1) / 2 - mx) * fx, y2 = d2.ky + ((y0 + y1) / 2 - my) * fy, a = 0;
+      let w2 = Math.max(0.12, (x1 - x0 + REF.gx) * fx - S3.gapX), h = Math.max(0.12, (y1 - y0 + hy) * fy - gy), x2 = d2.kx + ((x0 + x1) / 2 - mx) * fx, y2 = d2.ky + ((y0 + y1) / 2 - my) * fy, a = 0;
       if (S3.clay > 0) {
-        x += noise(i * 1.7, 0.5, 0.5, 31) * 0.1 * S3.clay;
+        x2 += noise(i * 1.7, 0.5, 0.5, 31) * 0.1 * S3.clay;
         y2 += noise(i * 1.7, 5.5, 0.5, 31) * 0.1 * S3.clay;
         a = noise(i * 1.7, 9.5, 0.5, 31) * 0.09 * S3.clay;
       }
-      return { i, x, y: y2, w: w2, h, a, label };
+      return { i, x: x2, y: y2, w: w2, h, a, label };
     });
   }
   var keyGroup = (i) => i < 14 ? 2 : i === 72 ? 3 : i === 27 || i === 28 || i === 42 || i === 54 || i === 55 || i > 65 ? 1 : 0;
@@ -12913,11 +12937,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   }
   function letters(S3, data, rects) {
     const out = [], tris = [], t2 = (S3.letterWeight - 100) / 800, adv = (c2) => mix(data.thin[c2][0], data.heavy[c2][0], t2), z2 = S3.letterSize;
-    const word = (k2, s, size, x, y2, align) => {
+    const word = (k2, s, size, x2, y2, align) => {
       const gap = S3.letterSpace * size, w2 = [...s].reduce((q2, c2) => q2 + adv(c2) * size, 0) + gap * (s.length - 1);
       let p2 = align === 0 ? -w2 / 2 : align < 0 ? 0 : -w2;
       for (const c2 of s) {
-        out.push({ c: c2, size, ox: k2.x, oy: k2.y, a: k2.a, x: x + p2, y: y2 });
+        out.push({ c: c2, size, ox: k2.x, oy: k2.y, a: k2.a, x: x2 + p2, y: y2 });
         p2 += adv(c2) * size + gap;
       }
     };
@@ -12974,7 +12998,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       const v = (q2) => {
         const a2 = q2 / n2 * HALF * 4;
         return [0, Math.cos(a2), Math.sin(a2)];
-      }, a = v(j2), b = v(j2 + 1), P2 = (x, q2) => [x, d2.hingeY + r * q2[1], d2.hingeZ + r * q2[2]];
+      }, a = v(j2), b = v(j2 + 1), P2 = (x2, q2) => [x2, d2.hingeY + r * q2[1], d2.hingeZ + r * q2[2]];
       bar.quad(P2(-len, b), P2(len, b), P2(len, a), P2(-len, a), b, b, a, a);
       bar.tri([len, d2.hingeY, d2.hingeZ], P2(len, a), P2(len, b), [1, 0, 0], [1, 0, 0], [1, 0, 0]);
       bar.tri([-len, d2.hingeY, d2.hingeZ], P2(-len, b), P2(-len, a), [-1, 0, 0], [-1, 0, 0], [-1, 0, 0]);
@@ -13092,9 +13116,24 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     env = new Na(gl2).fromScene(new RoomEnvironment(), 0.04).texture;
     return gl2;
   }
-  var HEAD = `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
+  var LAMP = `uniform sampler2D uScreen; uniform vec4 uRect; uniform vec2 uUv; uniform vec3 uGlow, uGlowC; uniform float uGlowOwn;
+vec3 lampEdge(vec3 a, vec3 b){ float x = dot(a, b), y = abs(x), v = (.8543985 + (.4965155 + .0145206 * y) * y) / (3.417594 + (4.1616724 + y) * y); return cross(a, b) * (x > 0. ? v : .5 * inversesqrt(max(1. - x * x, 1e-7)) - v); }
+vec3 lampColour(vec2 h, float away){ vec2 s = uRect.zw * .5; return mix(uGlowC, textureLod(uScreen, .5 + clamp(h, -s * .92, s * .92) * uUv, log2(max(1., (away * 1.6 + 2.) * uUv.x * 2048.))).rgb, uGlowOwn); }
+float lampSeen(vec3 p, vec3 n){ if (p.z <= .001) return 0.; vec2 s = uRect.zw * .5; vec3 a = normalize(vec3(-s, 0.) - p), b = normalize(vec3(s.x, -s.y, 0.) - p), c = normalize(vec3(s, 0.) - p), d = normalize(vec3(-s.x, s.y, 0.) - p);
+  vec3 f = lampEdge(a, b) + lampEdge(b, c) + lampEdge(c, d) + lampEdge(d, a); if (f.z > 0.) f = -f; float l = length(f), e = max((l * l + dot(f, n)) / (l + 1.), 0.); return pow(e * 5., uGlow.y) * .2; }
+`;
+  var SKY = `varying vec3 vL; varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vL = position; gl_Position = projectionMatrix * viewMatrix * w; }`;
+  var OUT = `vec3 s8(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); } float d8(vec2 p){ return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 160.; }
+`;
+  var POOL = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform mat4 uToW; uniform vec3 uFoot, uUp; uniform float uRoom, uPale;
+void main(){ vec3 p = (uToW * vec4(vW, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uToW) * uUp); float e = lampSeen(p, n) * uGlow.x * uRoom * smoothstep(0., 16., p.z); vec2 q = max(abs(vL.xy) - uFoot.xy, 0.);
+  float a = (1. - exp(-e * 3.2)) * mix(smoothstep(-.2, uFoot.z * 1.6 + .6, length(q)), 1., uPale) * (1. - smoothstep(90., 190., length(vL.xy))); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(p.xy, p.z)) * a, a); }`;
+  var HAZE = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform float uHaze, uRound; uniform vec4 uLid; uniform float uBend;
+void main(){ vec2 h = vL.xy - uRect.xy, k = abs(h) - uRect.zw * .5 + uRound; float d = length(max(k, 0.)) + min(max(k.x, k.y), 0.) - uRound; if (d < .1) discard; vec3 c = (hazeTo * vec4(cameraPosition, 1.)).xyz; float face = smoothstep(.02, .45, normalize(c - vL).z);
+  vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 2.5 + 11. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .45) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace("uniform float uHaze", "uniform mat4 hazeTo; uniform float uHaze");
+  var HEAD = LAMP + `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
 uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
-uniform float uPat, uTile, uMix, uMir; uniform sampler2D uTex, uScreen; uniform mat4 uTo; uniform vec4 uRect; uniform vec2 uUv;
+uniform float uPat, uTile, uMix, uMir; uniform float uOpen; uniform sampler2D uTex; uniform mat4 uTo;
 float h31(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
 float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
@@ -13112,6 +13151,9 @@ if (uGrain > 0.) { vec3 q = vP * 6.; float a = n3(q); vec3 g = vec3(n3(q + vec3(
 if (uMir > 0.) { vec3 V = normalize(vViewPosition), R = reflect(-V, normal), o = (uTo * vec4(-vViewPosition, 1.)).xyz, d = mat3(uTo) * R; float t = -o.z / min(d.z, -1e-4);
   if (o.z > 0. && d.z < 0.) { vec2 h = o.xy + d.xy * t - uRect.xy; float soft = roughnessFactor * roughnessFactor * t * .85 + .03; vec2 e = smoothstep(vec2(-soft), vec2(soft), uRect.zw * .5 - abs(h)); float f = pow(1. - clamp(dot(normal, V), 0., 1.), 5.);
     vec3 F = mix(vec3(.04 + .96 * f), diffuseColor.rgb + (1. - diffuseColor.rgb) * f, metalnessFactor); float on = e.x * e.y * uMir; outgoingLight -= reflectedLight.indirectSpecular * on; outgoingLight += textureLod(uScreen, .5 + h * uUv, log2(max(1., soft * 2. * uUv.x * 2048.))).rgb * F * on; } }
+`;
+  var LIT = `
+if (uGlow.x > 0.) { vec3 p = (uTo * vec4(-vViewPosition, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uTo) * normal); float e = lampSeen(p, n) * uGlow.x * uOpen; outgoingLight += lampColour(p.xy, p.z) * e * (diffuseColor.rgb + .045); }
 `;
   var LAST = `
 if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
@@ -13134,6 +13176,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   function lightColour(S3) {
     const c2 = new Kr("#ffffff"), t2 = new Kr(S3.warmth > 0 ? "#ffb26b" : "#7fa8ff");
     return c2.lerp(t2, Math.abs(S3.warmth));
+  }
+  function flicker(t2, k2) {
+    const w2 = (f, p2) => Math.sin(t2 * f + p2), dip = Math.max(0, w2(1.7, 0) * w2(2.9, 1) * w2(7.3, 2) - 0.35) * 1.6;
+    return Math.max(0.1, 1 - k2 * (0.3 + 0.16 * w2(3.1, 0.4) + 0.2 * w2(23, 1.3) * w2(5.3, 0) + 0.12 * w2(61, 2) + dip * 1.4));
   }
   var Laptop = class _Laptop {
     static today = 0.59962;
@@ -13168,7 +13214,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       this.groups = { base: new jl(), keys: new jl(), letters: new jl(), lid: new jl() };
       this.root.add(this.groups.base, this.groups.keys, this.groups.letters);
       this.lidGroup.add(this.groups.lid);
-      this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new Kr() }, uTile: { value: 24 }, uMix: { value: 0 }, uTex: { value: null }, uScreen: { value: null }, uTo: { value: new sr() }, uRect: { value: new Mi() }, uUv: { value: new Jn() } };
+      this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new Kr() }, uTile: { value: 24 }, uMix: { value: 0 }, uTex: { value: null }, uScreen: { value: null }, uTo: { value: new sr() }, uRect: { value: new Mi() }, uUv: { value: new Jn() }, uGlow: { value: new Ci(0, 1, 0) }, uGlowC: { value: new Kr() }, uGlowOwn: { value: 1 } };
       this.patterns = {};
       for (const k2 in patterns) {
         const t2 = this.patterns[k2] = new yi(patterns[k2]);
@@ -13182,7 +13228,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         const m = this.mats[k2] = new pd();
         m.name = k2;
         m.side = p;
-        m.userData.u = { uPat: { value: 0 }, uMir: { value: 0 } };
+        m.userData.u = { uPat: { value: 0 }, uMir: { value: 0 }, uOpen: { value: 1 } };
         m.onBeforeCompile = (s) => this.inject(s, m.userData.u);
       }
       const tex = this.tex = new yi(picture);
@@ -13206,18 +13252,33 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       this.floor.position.z = -0.02;
       this.floor.receiveShadow = true;
       this.root.add(this.floor);
+      const air = (fragmentShader, uniforms, order) => {
+        const m = new Bs(new ha(1, 1), new Xs({ vertexShader: SKY, fragmentShader, uniforms: { uScreen: this.u.uScreen, uRect: this.u.uRect, uUv: this.u.uUv, uGlow: this.u.uGlow, uGlowC: this.u.uGlowC, uGlowOwn: this.u.uGlowOwn, ...uniforms }, side: p, transparent: true, depthWrite: false, toneMapped: false, blending: x, blendSrc: E, blendDst: I, blendSrcAlpha: E, blendDstAlpha: I }));
+        m.renderOrder = order;
+        m.frustumCulled = false;
+        m.visible = false;
+        return m;
+      };
+      this.pool = air(POOL, { uToW: { value: new sr() }, uFoot: { value: new Ci() }, uRoom: { value: 0 }, uPale: { value: 0 }, uUp: { value: new Ci() } }, -1);
+      this.pool.geometry = new ha(400, 400);
+      this.pool.position.z = -0.015;
+      this.root.add(this.pool);
+      this.haze = air(HAZE, { hazeTo: { value: new sr() }, uHaze: { value: 0 }, uRound: { value: 0 }, uLid: { value: new Mi() }, uBend: { value: 0 } }, 9);
+      this.haze.material.depthTest = false;
+      this.groups.lid.add(this.haze);
       this.memo = {};
       this.pts = {};
     }
     inject(s, own) {
       Object.assign(s.uniforms, this.u, own);
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 vP; varying vec3 vO;").replace("#include <begin_vertex>", "#include <begin_vertex>\nvP = position; vO = normal;");
-      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + HEAD).replace("#include <color_fragment>", "#include <color_fragment>" + COLOUR).replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>" + NORMAL).replace("#include <opaque_fragment>", MIRROR + "#include <opaque_fragment>").replace("#include <dithering_fragment>", "#include <dithering_fragment>" + LAST);
+      s.fragmentShader = s.fragmentShader.replace("#include <common>", "#include <common>\n" + HEAD).replace("#include <color_fragment>", "#include <color_fragment>" + COLOUR).replace("#include <normal_fragment_maps>", "#include <normal_fragment_maps>" + NORMAL).replace("#include <opaque_fragment>", MIRROR + LIT + "#include <opaque_fragment>").replace("#include <dithering_fragment>", "#include <dithering_fragment>" + LAST);
     }
     fill(name, parts) {
       const g2 = this.groups[name];
-      for (const o of g2.children) o.geometry.dispose();
+      for (const o of g2.children) if (o !== this.haze) o.geometry.dispose();
       g2.clear();
+      if (name === "lid") g2.add(this.haze);
       const pts = [];
       for (const m of parts) {
         const geo = new Es(), N2 = m.p.length, p2 = new Float32Array(N2 * 3), n2 = new Float32Array(N2 * 3);
@@ -13291,16 +13352,34 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       const l = lightDir(S3);
       this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90);
       this.sun.color.copy(lightColour(S3));
-      this.sun.intensity = S3.light;
-      this.scene.environmentIntensity = S3.fill;
+      const lit = S3.glowLook !== "none" && S3.glow > 0, room = S3.glowLook !== "none" ? 1 - S3.glowDim * 0.94 : 1;
+      this.sun.intensity = S3.light * room;
+      this.scene.environmentIntensity = S3.fill * room;
       this.sun.castShadow = S3.shadow > 0;
       this.sun.shadow.intensity = Math.min(1, S3.shadow * 1.4);
       this.floor.material.opacity = S3.shadow * 0.55;
       this.floor.visible = S3.shadow > 0;
       this.rim.color.set(S3.cEdge);
-      this.rim.intensity = S3.edgeLight * 5;
+      this.rim.intensity = S3.edgeLight * 5 * room;
       this.u.uEdge.value = S3.edgeLight;
       this.u.uEdgeC.value.copy(new Kr(S3.cEdge)).convertLinearToSRGB();
+      this.glow = lit ? S3.glow * 5 : 0;
+      this.u.uGlow.value.set(this.glow, 1.9 - S3.glowReach * 1.45, S3.glowReach);
+      this.u.uGlowOwn.value = S3.glowOwn ? 1 : 0;
+      this.u.uGlowC.value.set(S3.cGlow);
+      this.mats.bed.userData.u.uOpen.value = S3.gapY / (S3.gapY + S3.keyHeight * 1.5 + 0.05);
+      this.pool.visible = lit && S3.glowRoom > 0;
+      this.pool.material.uniforms.uRoom.value = S3.glowRoom;
+      this.pool.material.uniforms.uFoot.value.set(d2.W / 2, d2.D / 2, d2.T);
+      this.haze.visible = lit && S3.glowHaze > 0;
+      this.haze.material.uniforms.uHaze.value = S3.glowHaze;
+      this.haze.material.uniforms.uRound.value = d2.sr;
+      this.haze.material.uniforms.uLid.value.set(0, d2.low + d2.LH / 2, d2.W / 2, d2.LH / 2);
+      this.haze.material.uniforms.uBend.value = Math.min(S3.corner, d2.W / 2, d2.LH / 2);
+      this.once("haze", LID, S3, () => {
+        this.haze.geometry.dispose();
+        this.haze.geometry = new ha(d2.sw + 80, d2.sh + 80).translate(d2.sx, d2.sy, 0.012);
+      });
       this.u.uGrain.value = S3.grain;
       this.u.uWorn.value = S3.worn;
       this.u.uDots.value = S3.dots;
@@ -13333,8 +13412,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         q2.beginPath();
         A3.forEach((s, i) => {
           s.forEach((p2, j2) => {
-            const x = l.x + (p2[0] + (B3[i][j2][0] - p2[0]) * t2) * l.size, y2 = l.y + (p2[1] + (B3[i][j2][1] - p2[1]) * t2) * l.size;
-            j2 ? q2.lineTo(x, y2) : q2.moveTo(x, y2);
+            const x2 = l.x + (p2[0] + (B3[i][j2][0] - p2[0]) * t2) * l.size, y2 = l.y + (p2[1] + (B3[i][j2][1] - p2[1]) * t2) * l.size;
+            j2 ? q2.lineTo(x2, y2) : q2.moveTo(x2, y2);
           });
           q2.closePath();
         });
@@ -13415,18 +13494,18 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       const rest = this.pose(S3), q2 = this.pose(S3, hover2, look2), sc = 1 + (S3.hoverSize / 100 - 1) * hover2;
       const w2 = _Laptop.today * S3.size / 100, r = this.extents(rest, 1), room = Math.min(CARD.w * 0.97 / (w2 * (r.x1 - r.x0) / 2 * CARD.w), (CARD.foot - 8) / (w2 * (r.y1 - r.y0) / 2 * CARD.h), 1), zoom = w2 * room;
       const e = this.extents(q2, sc), flat = this.extents(q2, 1), grow = (e.y1 - e.y0 - (flat.y1 - flat.y0)) * 0.14, foot = 1 - 2 * (CARD.foot - S3.height) / CARD.h;
-      let x = -zoom * (r.x0 + r.x1) / 2, y2 = foot - zoom * e.y0 - zoom * grow;
+      let x2 = -zoom * (r.x0 + r.x1) / 2, y2 = foot - zoom * e.y0 - zoom * grow;
       if (look2) {
-        x = -zoom * (e.x0 + e.x1) / 2;
+        x2 = -zoom * (e.x0 + e.x1) / 2;
         const mid = foot + zoom * (r.y1 - r.y0) / 2;
         y2 = mid - zoom * (e.y0 + e.y1) / 2;
       }
       if (close2 !== 1) {
         const cy = foot + zoom * (r.y1 - r.y0) / 2;
-        x *= close2;
+        x2 *= close2;
         y2 = (y2 - cy) * close2 + cy;
       }
-      return { q: q2, sc, zoom: zoom * close2, x, y: y2 };
+      return { q: q2, sc, zoom: zoom * close2, x: x2, y: y2 };
     }
     render(S3, W2, H2, o = {}) {
       const fine = this.u.uFine.value = o.fine || 1;
@@ -13440,7 +13519,13 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       m[8] -= f.x + (o.panX || 0);
       m[9] -= f.y + (o.panY || 0);
       cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+      this.u.uGlow.value.x = this.glow * (o.time == null ? 1 : flicker(o.time, S3.glowFlicker));
+      const h = S3.hoverLight ? o.hover || 0 : 0;
+      this.pool.material.uniforms.uPale.value = S3.card === "light" ? 1 - h : h;
       this.pivot.updateMatrixWorld(true);
+      const back = this.pool.material.uniforms.uToW.value.copy(this.groups.lid.matrixWorld).invert();
+      this.haze.material.uniforms.hazeTo.value.copy(back);
+      this.pool.material.uniforms.uUp.value.set(0, 0, 1).transformDirection(this.root.matrixWorld);
       this.u.uTo.value.copy(this.groups.lid.matrixWorld).invert().multiply(cam.matrixWorld);
       this.u.uDotPx.value = Math.max(1, Math.round(S3.dotSize * W2 / fine / CARD.w)) * fine;
       gl2.render(this.scene, cam);
@@ -13474,10 +13559,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
 
   // src/app.js
   var $ = (i) => document.getElementById(i);
-  var el2 = (t2, c2, x) => {
+  var el2 = (t2, c2, x2) => {
     const e = document.createElement(t2);
     if (c2) e.className = c2;
-    if (x !== void 0) e.textContent = x;
+    if (x2 !== void 0) e.textContent = x2;
     return e;
   };
   var st = window.Tool.store("laptop-designer-v1", { s: TODAY, from: "today", at: 0, versions: [], gone: [], compare: "", open: {} });
@@ -13504,9 +13589,17 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   var future = [];
   var lastKey = "";
   var lastAt = 0;
+  var held = false;
+  addEventListener("pointerdown", () => {
+    held = true;
+    lastKey = "";
+  }, true);
+  for (const e of ["pointerup", "pointercancel", "blur"]) addEventListener(e, () => {
+    held = false;
+  }, true);
   function change(patch, key) {
     const t2 = Date.now();
-    if (key !== lastKey || t2 - lastAt > 700) {
+    if (key !== lastKey || !held && t2 - lastAt > 700) {
       past.push({ s: S2, from: g().from });
       if (past.length > 200) past.shift();
     }
@@ -13577,7 +13670,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         S2 = clean(now.data().s);
         st.set({ s: S2, from: now.data().from || "today", at: now.data().at });
       }
-      const all = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }]));
+      const all = new Map(vs.docs.map((x2) => [x2.id, { id: x2.id, ...x2.data() }]));
       for (const id2 of g().gone) if (all.delete(id2)) d2.doc("versions/" + id2).delete().catch(() => {
       });
       for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) {
@@ -13599,8 +13692,12 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     const s = start(), m = v === s.material ? s : MATERIALS[v] || TODAY;
     return { material: v, metal: m.metal, shine: m.shine, mirror: m.mirror };
   };
+  var glowTo = (v) => {
+    const s = start(), m = v === s.glowLook ? s : GLOWS[v];
+    return { glowLook: v, ...v !== "none" && m ? Object.fromEntries(Object.keys(GLOWS.tv).map((k2) => [k2, m[k2]])) : {} };
+  };
   var val = (i) => i.made ? MADE[i.k].get(S2) : S2[i.k];
-  var put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
+  var put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "glowLook" ? glowTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
   var shown = (i, v) => +(v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0);
   function resetButton(i, get, name) {
     const b = el2("button", "rs");
@@ -13611,7 +13708,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     b.onclick = () => {
       const s = start();
       if (i.made) change(i.k === "screenW" ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, "r" + i.k);
-      else change(i.k === "material" ? materialTo(s.material) : i.k === "cCase" ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, "r" + i.k);
+      else change(i.k === "material" ? materialTo(s.material) : i.k === "glowLook" ? glowTo(s.glowLook) : i.k === "cCase" ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, "r" + i.k);
     };
     return b;
   }
@@ -13786,11 +13883,11 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         if (e.pointerType === "touch") return;
         e.preventDefault();
         n2.setPointerCapture(e.pointerId);
-        const x = e.clientX, v0 = val(i);
+        const x2 = e.clientX, v0 = val(i);
         let moved = false;
         n2.onpointermove = (m) => {
           moved = true;
-          put(i, Math.max(i.min, Math.min(i.max, v0 + Math.round((m.clientX - x) / 2) * i.step * (m.shiftKey ? 10 : 1))));
+          put(i, Math.max(i.min, Math.min(i.max, v0 + Math.round((m.clientX - x2) / 2) * i.step * (m.shiftKey ? 10 : 1))));
         };
         n2.onpointerup = () => {
           n2.onpointermove = n2.onpointerup = null;
@@ -13845,7 +13942,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       r.sync(v);
       const was = i.made ? MADE[i.k].get(q2) : q2[i.k];
       r.rs.disabled = typeof v === "number" ? Math.abs(v - was) < 1e-6 : v === was;
-      r.row.hidden = i.when ? !S2[i.when] || S2[i.when] === "none" || i.only && !i.only.includes(S2[i.when]) : false;
+      r.row.hidden = i.when ? !S2[i.when] || S2[i.when] === "none" || i.only && !i.only.includes(S2[i.when]) || !!(i.unless && S2[i.unless]) : false;
     }
     for (const gr2 of GROUPS) gr2.b.hidden = gr2.items.every((i) => {
       const v = val(i), w2 = i.made ? MADE[i.k].get(q2) : q2[i.k];
@@ -13865,17 +13962,21 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   var paint = () => {
     if (!due) due = requestAnimationFrame(frame);
   };
-  var EASE = (x) => {
+  var EASE = (x2) => {
     const f = (a, b, t3) => ((1 - 3 * b + 3 * a) * t3 + (3 * b - 6 * a)) * t3 * t3 + 3 * a * t3;
-    let lo2 = 0, hi2 = 1, t2 = x;
+    let lo2 = 0, hi2 = 1, t2 = x2;
     for (let i = 0; i < 24; i++) {
       t2 = (lo2 + hi2) / 2;
-      if (f(0.25, 0.5, t2) < x) lo2 = t2;
+      if (f(0.25, 0.5, t2) < x2) lo2 = t2;
       else hi2 = t2;
     }
-    return x <= 0 ? 0 : x >= 1 ? 1 : f(1, 1, t2);
+    return x2 <= 0 ? 0 : x2 >= 1 ? 1 : f(1, 1, t2);
   };
   var move = null;
+  var clock = null;
+  var tick = 0;
+  var calm = matchMedia("(prefers-reduced-motion: reduce)");
+  var flickers = (s) => s && s !== "site" && s.glowLook !== "none" && s.glow > 0 && s.glowFlicker > 0;
   function setHover(h) {
     if (hoverTo === h) return;
     const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -13904,7 +14005,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       cv.height = H2;
     }
     lap.update(s);
-    const fine = 2, c2 = lap.render(s, W2 * fine, H2 * fine, { fine, hover, look, close, panX: pan[0], panY: pan[1] }), q2 = cv.getContext("2d");
+    const fine = 2, c2 = lap.render(s, W2 * fine, H2 * fine, { fine, time: clock, hover, look, close, panX: pan[0], panY: pan[1] }), q2 = cv.getContext("2d");
     q2.imageSmoothingEnabled = true;
     q2.imageSmoothingQuality = "high";
     q2.clearRect(0, 0, W2, H2);
@@ -13922,6 +14023,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   function frame(now) {
     due = 0;
     if (!A2) return;
+    const vs = other();
+    clock = !calm.matches && (flickers(S2) || flickers(vs)) ? now / 1e3 : null;
+    clearTimeout(tick);
+    if (clock !== null) tick = setTimeout(paint, 33);
     if (move) {
       const e = (now - move.t) / 668;
       hover = move.a + (hoverTo - move.a) * EASE(Math.max(0, e));
@@ -13992,10 +14097,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     T ??= new Laptop(data_default, pic, pats);
     const s = { ...q2.s, ...Object.fromEntries(["turn", "tip", "lean", "size", "height"].map((k2) => [k2, TODAY[k2]])) };
     T.update(s);
-    const c2 = T.render(s, 480, 508, { fine: 2 }), x = q2.cv.getContext("2d");
-    x.clearRect(0, 0, 156, 132);
-    x.imageSmoothingQuality = "high";
-    x.drawImage(c2, 72, 132, 340, 288, 0, 0, 156, 132);
+    const c2 = T.render(s, 480, 508, { fine: 2 }), x2 = q2.cv.getContext("2d");
+    x2.clearRect(0, 0, 156, 132);
+    x2.imageSmoothingQuality = "high";
+    x2.drawImage(c2, 72, 132, 340, 288, 0, 0, 156, 132);
     const keep = el2("canvas");
     keep.width = 156;
     keep.height = 132;
@@ -14167,11 +14272,11 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     const head = (sig, more) => {
       const v = new DataView(new ArrayBuffer(more ? 46 : 30));
       let o = 0;
-      const w2 = (x) => {
-        v.setUint16(o, x, true);
+      const w2 = (x2) => {
+        v.setUint16(o, x2, true);
         o += 2;
-      }, d2 = (x) => {
-        v.setUint32(o, x, true);
+      }, d2 = (x2) => {
+        v.setUint32(o, x2, true);
         o += 4;
       };
       d2(sig);
@@ -14206,7 +14311,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   async function glb() {
     const L2 = new Laptop(data_default, pic);
     L2.update(S2);
-    L2.root.remove(L2.floor);
+    L2.root.remove(L2.floor, L2.pool);
+    L2.groups.lid.remove(L2.haze);
     const wrap = new jl();
     wrap.name = "laptop";
     L2.root.position.set(0, 0, 0);
@@ -14249,9 +14355,9 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     cv.addEventListener("pointerdown", (e) => {
       if (e.button) return;
       cv.setPointerCapture(e.pointerId);
-      const x = e.clientX, y2 = e.clientY, from = look || { turn: 0, tip: 0 }, slide = e.shiftKey, p0 = pan;
+      const x2 = e.clientX, y2 = e.clientY, from = look || { turn: 0, tip: 0 }, slide = e.shiftKey, p0 = pan;
       const go3 = (m) => {
-        const dx = m.clientX - x, dy = m.clientY - y2;
+        const dx = m.clientX - x2, dy = m.clientY - y2;
         if (Math.abs(dx) + Math.abs(dy) < 3) return;
         if (slide) pan = [p0[0] + dx / cv.clientWidth * 2, p0[1] - dy / cv.clientHeight * 2];
         else look = { turn: from.turn + dx * 0.45, tip: Math.max(-100, Math.min(100, from.tip + dy * 0.35)) };

@@ -1,14 +1,14 @@
 // Moves every control on the real page to both ends and checks the drawn picture changes, and that its reset brings it back.
 // Usage: node controls.cjs <part 0..n-1> <n>      parts can run at the same time
 const { open } = require('./lib.cjs'); const [, , part = 0, of = 1] = process.argv;
-const NEED = { notchW: {}, dotSize: { dots: .7 }, cEdge: { edgeLight: .8 }, cAcc1: { accentKeys: 'sweep' }, cAcc2: { accentKeys: 'sweep' }, cAcc3: { accentKeys: 'sweep' }, cBack: { turn: 150 }, cLight: { card: 'light' }, hoverTurn: 1, hoverSize: 1, hoverLight: 1, lightTurn: { light: 3 }, lightUp: { light: 3 }, warmth: { light: 3 }, metal: { cCase: '#b0b0b8' }, matKeys: { material: 'onyx' }, matSize: { material: 'onyx' }, matMix: { material: 'terrazzo', cCase: '#ff5030' }, mirror: { shine: .8 } };
+const TV = { glowLook: 'tv', glow: .65, glowReach: .65, glowRoom: .5, glowHaze: .5, glowDim: .5 }, NEED = { glow: TV, glowReach: TV, glowRoom: TV, glowHaze: TV, glowDim: TV, glowOwn: TV, cGlow: { ...TV, glowOwn: false }, notchW: {}, dotSize: { dots: .7 }, cEdge: { edgeLight: .8 }, cAcc1: { accentKeys: 'sweep' }, cAcc2: { accentKeys: 'sweep' }, cAcc3: { accentKeys: 'sweep' }, cBack: { turn: 150 }, cLight: { card: 'light' }, hoverTurn: 1, hoverSize: 1, hoverLight: 1, lightTurn: { light: 3 }, lightUp: { light: 3 }, warmth: { light: 3 }, metal: { cCase: '#b0b0b8' }, matKeys: { material: 'onyx' }, matSize: { material: 'onyx' }, matMix: { material: 'terrazzo', cCase: '#ff5030' }, mirror: { shine: .8 } };
 (async () => {
   const { b, p } = await open(1440, 900); const list = await p.evaluate(() => [...document.querySelectorAll('.ctl')].map((r) => [r.dataset.k, r.closest('details').dataset.g])); const fails = []; let n = 0;
   await p.evaluate(() => { document.querySelectorAll('details.group').forEach((d) => { d.open = true; });
     window.snap = () => { const c = document.getElementById('viewA'), q = document.createElement('canvas'); const W = q.width = c.width, H = q.height = c.height; /* full size: shrunk, the smooth drawing hides the smallest moves */ const x = q.getContext('2d', { willReadFrequently: true }); x.fillStyle = getComputedStyle(document.getElementById('cardA')).backgroundColor; x.fillRect(0, 0, W, H); x.drawImage(c, 0, 0); return x.getImageData(0, 0, W, H).data; };
     window.diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) n++; return n; }; });
   await p.emulateMedia({ reducedMotion: 'reduce' }); const base = await p.evaluate(() => ({ ...__designer.S }));
-  for (const [i, [k, group]] of list.entries()) { if (i % of !== +part) continue; n++;
+  for (const [i, [k, group]] of list.entries()) { if (i % of !== +part || k === 'glowFlicker') continue; n++; // flicker is movement, so glow.cjs checks it
     const need = NEED[k], r = await p.evaluate(async ({ k, group, need, base }) => {
       __designer.set({ ...base, ...(typeof need === 'object' ? need : {}) }); document.querySelector(`[data-h="${need === 1 ? 1 : 0}"]`).click(); await __designer.settle();
       const row = document.querySelector(`details[data-g="${group}"] .ctl[data-k="${k}"]`), a = snap(), out = [], was = __designer.S[k]; if (row.hidden) return { hidden: true };

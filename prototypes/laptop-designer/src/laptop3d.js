@@ -15,9 +15,28 @@ export function renderer() {
   gl.setClearColor(0, 0); gl.toneMapping = THREE.NeutralToneMapping; gl.outputColorSpace = THREE.SRGBColorSpace; gl.shadowMap.enabled = true; gl.shadowMap.type = THREE.PCFSoftShadowMap; gl.setPixelRatio(1);
   env = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture; return gl;
 }
-const HEAD = `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
+// the screen as a lamp: how much of it a point can see and which part of the picture is nearest. The haze round the
+// screen, the light on the card and the light on the laptop all ask here. Points are in the lid's own space.
+const LAMP = `uniform sampler2D uScreen; uniform vec4 uRect; uniform vec2 uUv; uniform vec3 uGlow, uGlowC; uniform float uGlowOwn;
+vec3 lampEdge(vec3 a, vec3 b){ float x = dot(a, b), y = abs(x), v = (.8543985 + (.4965155 + .0145206 * y) * y) / (3.417594 + (4.1616724 + y) * y); return cross(a, b) * (x > 0. ? v : .5 * inversesqrt(max(1. - x * x, 1e-7)) - v); }
+vec3 lampColour(vec2 h, float away){ vec2 s = uRect.zw * .5; return mix(uGlowC, textureLod(uScreen, .5 + clamp(h, -s * .92, s * .92) * uUv, log2(max(1., (away * 1.6 + 2.) * uUv.x * 2048.))).rgb, uGlowOwn); }
+float lampSeen(vec3 p, vec3 n){ if (p.z <= .001) return 0.; vec2 s = uRect.zw * .5; vec3 a = normalize(vec3(-s, 0.) - p), b = normalize(vec3(s.x, -s.y, 0.) - p), c = normalize(vec3(s, 0.) - p), d = normalize(vec3(-s.x, s.y, 0.) - p);
+  vec3 f = lampEdge(a, b) + lampEdge(b, c) + lampEdge(c, d) + lampEdge(d, a); if (f.z > 0.) f = -f; float l = length(f), e = max((l * l + dot(f, n)) / (l + 1.), 0.); return pow(e * 5., uGlow.y) * .2; }
+`;
+const SKY = `varying vec3 vL; varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vL = position; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const OUT = `vec3 s8(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); } float d8(vec2 p){ return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 160.; }
+`;
+// light falling on the card round the laptop
+const POOL = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform mat4 uToW; uniform vec3 uFoot, uUp; uniform float uRoom, uPale;
+void main(){ vec3 p = (uToW * vec4(vW, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uToW) * uUp); float e = lampSeen(p, n) * uGlow.x * uRoom * smoothstep(0., 16., p.z); vec2 q = max(abs(vL.xy) - uFoot.xy, 0.);
+  float a = (1. - exp(-e * 3.2)) * mix(smoothstep(-.2, uFoot.z * 1.6 + .6, length(q)), 1., uPale) * (1. - smoothstep(90., 190., length(vL.xy))); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(p.xy, p.z)) * a, a); }`;
+// the soft light in the air round the screen; it starts at the picture's edge and never crosses it
+const HAZE = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform float uHaze, uRound; uniform vec4 uLid; uniform float uBend;
+void main(){ vec2 h = vL.xy - uRect.xy, k = abs(h) - uRect.zw * .5 + uRound; float d = length(max(k, 0.)) + min(max(k.x, k.y), 0.) - uRound; if (d < .1) discard; vec3 c = (hazeTo * vec4(cameraPosition, 1.)).xyz; float face = smoothstep(.02, .45, normalize(c - vL).z);
+  vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 2.5 + 11. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .45) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace('uniform float uHaze', 'uniform mat4 hazeTo; uniform float uHaze');
+const HEAD = LAMP + `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
 uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
-uniform float uPat, uTile, uMix, uMir; uniform sampler2D uTex, uScreen; uniform mat4 uTo; uniform vec4 uRect; uniform vec2 uUv;
+uniform float uPat, uTile, uMix, uMir; uniform float uOpen; uniform sampler2D uTex; uniform mat4 uTo;
 float h31(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
 float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
@@ -37,6 +56,10 @@ if (uMir > 0.) { vec3 V = normalize(vViewPosition), R = reflect(-V, normal), o =
   if (o.z > 0. && d.z < 0.) { vec2 h = o.xy + d.xy * t - uRect.xy; float soft = roughnessFactor * roughnessFactor * t * .85 + .03; vec2 e = smoothstep(vec2(-soft), vec2(soft), uRect.zw * .5 - abs(h)); float f = pow(1. - clamp(dot(normal, V), 0., 1.), 5.);
     vec3 F = mix(vec3(.04 + .96 * f), diffuseColor.rgb + (1. - diffuseColor.rgb) * f, metalnessFactor); float on = e.x * e.y * uMir; outgoingLight -= reflectedLight.indirectSpecular * on; outgoingLight += textureLod(uScreen, .5 + h * uUv, log2(max(1., soft * 2. * uUv.x * 2048.))).rgb * F * on; } }
 `;
+// the screen's light on the laptop itself
+const LIT = `
+if (uGlow.x > 0.) { vec3 p = (uTo * vec4(-vViewPosition, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uTo) * normal); float e = lampSeen(p, n) * uGlow.x * uOpen; outgoingLight += lampColour(p.xy, p.z) * e * (diffuseColor.rgb + .045); }
+`;
 const LAST = `
 if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
@@ -54,6 +77,9 @@ const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL f
 export function lightDir(S) { const a = rad(S.lightTurn), e = rad(S.lightUp); return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]; }
 export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new THREE.Color(S.warmth > 0 ? '#ffb26b' : '#7fa8ff'); return c.lerp(t, Math.abs(S.warmth)); }
 
+// an old tube: a slow drift, a quick buzz and now and then a dip
+export function flicker(t, k) { const w = (f, p) => Math.sin(t * f + p), dip = Math.max(0, w(1.7, 0) * w(2.9, 1) * w(7.3, 2) - .35) * 1.6; return Math.max(.1, 1 - k * (.3 + .16 * w(3.1, .4) + .2 * w(23, 1.3) * w(5.3, 0) + .12 * w(61, 2) + dip * 1.4)); }
+
 export class Laptop {
   static today = .59962; // the zoom at which today's laptop is as wide on the card as it is on the site (setToday works it out)
   constructor(data, picture, patterns = {}) {
@@ -64,23 +90,26 @@ export class Laptop {
     this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.root = new THREE.Group(); this.root.rotation.x = -Math.PI / 2; this.root.position.set(0, -CAMERA.mid[2], CAMERA.mid[1]); this.pivot.add(this.root);
     this.lidGroup = new THREE.Group(); this.root.add(this.lidGroup); this.groups = { base: new THREE.Group(), keys: new THREE.Group(), letters: new THREE.Group(), lid: new THREE.Group() };
     this.root.add(this.groups.base, this.groups.keys, this.groups.letters); this.lidGroup.add(this.groups.lid);
-    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() }, uTile: { value: 24 }, uMix: { value: 0 }, uTex: { value: null }, uScreen: { value: null }, uTo: { value: new THREE.Matrix4() }, uRect: { value: new THREE.Vector4() }, uUv: { value: new THREE.Vector2() } };
+    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() }, uTile: { value: 24 }, uMix: { value: 0 }, uTex: { value: null }, uScreen: { value: null }, uTo: { value: new THREE.Matrix4() }, uRect: { value: new THREE.Vector4() }, uUv: { value: new THREE.Vector2() }, uGlow: { value: new THREE.Vector3(0, 1, 0) }, uGlowC: { value: new THREE.Color() }, uGlowOwn: { value: 1 } };
     this.patterns = {}; for (const k in patterns) { const t = this.patterns[k] = new THREE.Texture(patterns[k]); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = gl.capabilities.getMaxAnisotropy(); t.needsUpdate = true; }
-    this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.userData.u = { uPat: { value: 0 }, uMir: { value: 0 } }; m.onBeforeCompile = (s) => this.inject(s, m.userData.u); }
+    this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.userData.u = { uPat: { value: 0 }, uMir: { value: 0 }, uOpen: { value: 1 } }; m.onBeforeCompile = (s) => this.inject(s, m.userData.u); }
     const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true; this.u.uScreen.value = this.u.uTex.value = tex;
     this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
     this.sheet = document.createElement('canvas'); this.sheetTex = new THREE.CanvasTexture(this.sheet); this.sheetTex.colorSpace = THREE.SRGBColorSpace; this.sheetTex.anisotropy = tex.anisotropy;
     this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters'; for (const n of ['lettersMod', 'lettersTop']) { this.mats[n] = this.mats.letters.clone(); this.mats[n].name = n; }
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0 })); this.floor.position.z = -.02; this.floor.receiveShadow = true; this.root.add(this.floor);
+    const air = (fragmentShader, uniforms, order) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: SKY, fragmentShader, uniforms: { uScreen: this.u.uScreen, uRect: this.u.uRect, uUv: this.u.uUv, uGlow: this.u.uGlow, uGlowC: this.u.uGlowC, uGlowOwn: this.u.uGlowOwn, ...uniforms }, side: THREE.DoubleSide, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor })); m.renderOrder = order; m.frustumCulled = false; m.visible = false; return m; };
+    this.pool = air(POOL, { uToW: { value: new THREE.Matrix4() }, uFoot: { value: new THREE.Vector3() }, uRoom: { value: 0 }, uPale: { value: 0 }, uUp: { value: new THREE.Vector3() } }, -1); this.pool.geometry = new THREE.PlaneGeometry(400, 400); this.pool.position.z = -.015; this.root.add(this.pool);
+    this.haze = air(HAZE, { hazeTo: { value: new THREE.Matrix4() }, uHaze: { value: 0 }, uRound: { value: 0 }, uLid: { value: new THREE.Vector4() }, uBend: { value: 0 } }, 9); this.haze.material.depthTest = false; this.groups.lid.add(this.haze);
     this.memo = {}; this.pts = {};
   }
   inject(s, own) {
     Object.assign(s.uniforms, this.u, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP; varying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position; vO = normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', '#include <color_fragment>' + COLOUR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + NORMAL).replace('#include <opaque_fragment>', MIRROR + '#include <opaque_fragment>').replace('#include <dithering_fragment>', '#include <dithering_fragment>' + LAST);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', '#include <color_fragment>' + COLOUR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + NORMAL).replace('#include <opaque_fragment>', MIRROR + LIT + '#include <opaque_fragment>').replace('#include <dithering_fragment>', '#include <dithering_fragment>' + LAST);
   }
   fill(name, parts) {
-    const g = this.groups[name]; for (const o of g.children) o.geometry.dispose(); g.clear(); const pts = [];
+    const g = this.groups[name]; for (const o of g.children) if (o !== this.haze) o.geometry.dispose(); g.clear(); if (name === 'lid') g.add(this.haze); const pts = [];
     for (const m of parts) {
       const geo = new THREE.BufferGeometry(), N = m.p.length, p = new Float32Array(N * 3), n = new Float32Array(N * 3);
       for (let i = 0; i < N; i++) { const a = m.p[i], b = m.n[i], j = i * 3; p[j] = a[0]; p[j + 1] = a[1]; p[j + 2] = a[2]; n[j] = b[0]; n[j + 1] = b[1]; n[j + 2] = b[2]; }
@@ -103,9 +132,13 @@ export class Laptop {
     for (const k in PARTS) { const m = this.mats[k], worn = METAL[k] || (S.matKeys && on && /^(keys|accent)/.test(k)), metal = on && !worn ? .3 : S.metal, shine = on && !worn ? .2 : S.shine; m.color.set(S[PARTS[k]]); m.metalness = metal * (worn ? 1 : DARK[k] || .2); m.roughness = worn ? 1 - shine * .95 : 1 - shine * .8; m.userData.u.uPat.value = worn && pat ? 1 : 0; m.userData.u.uMir.value = worn && k !== 'lidBack' && k !== 'lidRim' ? S.mirror : 0; }
     const pk = Math.min(d.sw / PIC, d.sh); this.u.uRect.value.set(d.sx, d.sy, d.sw, d.sh); this.u.uUv.value.set(1 / (pk * PIC), 1 / pk);
     this.mats.letters.color.set(S.cLetters); this.mats.lettersMod.color.set(S.cLettersMod); this.mats.lettersTop.color.set(S.cLettersTop); this.groups.letters.visible = S.letters;
-    const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); this.sun.intensity = S.light; this.scene.environmentIntensity = S.fill;
+    const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); const lit = S.glowLook !== 'none' && S.glow > 0, room = S.glowLook !== 'none' ? 1 - S.glowDim * .94 : 1; this.sun.intensity = S.light * room; this.scene.environmentIntensity = S.fill * room;
     this.sun.castShadow = S.shadow > 0; this.sun.shadow.intensity = Math.min(1, S.shadow * 1.4); this.floor.material.opacity = S.shadow * .55; this.floor.visible = S.shadow > 0;
-    this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
+    this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5 * room; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
+    this.glow = lit ? S.glow * 5 : 0; this.u.uGlow.value.set(this.glow, 1.9 - S.glowReach * 1.45, S.glowReach); this.u.uGlowOwn.value = S.glowOwn ? 1 : 0; this.u.uGlowC.value.set(S.cGlow);
+    this.mats.bed.userData.u.uOpen.value = S.gapY / (S.gapY + S.keyHeight * 1.5 + .05); // light has to get down between the keys
+    this.pool.visible = lit && S.glowRoom > 0; this.pool.material.uniforms.uRoom.value = S.glowRoom; this.pool.material.uniforms.uFoot.value.set(d.W / 2, d.D / 2, d.T);
+    this.haze.visible = lit && S.glowHaze > 0; this.haze.material.uniforms.uHaze.value = S.glowHaze; this.haze.material.uniforms.uRound.value = d.sr; this.haze.material.uniforms.uLid.value.set(0, d.low + d.LH / 2, d.W / 2, d.LH / 2); this.haze.material.uniforms.uBend.value = Math.min(S.corner, d.W / 2, d.LH / 2); this.once('haze', LID, S, () => { this.haze.geometry.dispose(); this.haze.geometry = new THREE.PlaneGeometry(d.sw + 80, d.sh + 80).translate(d.sx, d.sy, .012); });
     this.u.uGrain.value = S.grain; this.u.uWorn.value = S.worn; this.u.uDots.value = S.dots;
   }
   letter(S) { // the letters are one see-through sheet laid over the key tops
@@ -149,7 +182,10 @@ export class Laptop {
     if (gl.domElement.width !== W || gl.domElement.height !== H) gl.setSize(W, H, false);
     const f = this.frame(S, o.hover || 0, o.look, o.close || 1), cam = this.camera; this.pivot.quaternion.copy(f.q); this.pivot.scale.setScalar(f.sc);
     cam.zoom = f.zoom; cam.updateProjectionMatrix(); const m = cam.projectionMatrix.elements; m[8] -= f.x + (o.panX || 0); m[9] -= f.y + (o.panY || 0); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    this.pivot.updateMatrixWorld(true); this.u.uTo.value.copy(this.groups.lid.matrixWorld).invert().multiply(cam.matrixWorld); this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
+    this.u.uGlow.value.x = this.glow * (o.time == null ? 1 : flicker(o.time, S.glowFlicker));
+    const h = S.hoverLight ? o.hover || 0 : 0; this.pool.material.uniforms.uPale.value = S.card === 'light' ? 1 - h : h; // a shadow at the laptop's foot would read as a white gap on a light card
+    this.pivot.updateMatrixWorld(true); const back = this.pool.material.uniforms.uToW.value.copy(this.groups.lid.matrixWorld).invert(); this.haze.material.uniforms.hazeTo.value.copy(back); this.pool.material.uniforms.uUp.value.set(0, 0, 1).transformDirection(this.root.matrixWorld);
+    this.u.uTo.value.copy(this.groups.lid.matrixWorld).invert().multiply(cam.matrixWorld); this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
   }
   // the zoom at which today's laptop is as wide on the card as it is on the site
   static setToday(l, S) { l.camera.aspect = CARD.w / CARD.h; const e = l.extents(l.pose(S), 1); Laptop.today = CARD.laptop / ((e.x1 - e.x0) / 2 * CARD.w); }

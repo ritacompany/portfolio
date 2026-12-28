@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { GLTFExporter } from '../vendor/GLTFExporter.js';
 import { Laptop, CARD } from './laptop3d.js';
-import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, clean } from './settings.js';
+import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, GLOWS, clean } from './settings.js';
 import data from './data.json';
 import picture from '../../../site/assets/work/laptop-screen.webp';
 import onyx from './img/onyx.webp';
@@ -19,10 +19,10 @@ const start = () => { const p = presetOf(g().from); if (p) return clean({ ...p.s
 const rootOf = (id) => presetOf(id)?.id || g().versions.find((v) => v.id === id)?.root || 'today';
 const nameOf = (id) => presetOf(id)?.name || g().versions.find((v) => v.id === id)?.name || 'Today’s laptop';
 
-// ---- undo: one step per move of a slider
-const past = [], future = []; let lastKey = '', lastAt = 0;
+// ---- undo: one step per drag of a slider, however long he holds it
+const past = [], future = []; let lastKey = '', lastAt = 0, held = false; addEventListener('pointerdown', () => { held = true; lastKey = ''; }, true); for (const e of ['pointerup', 'pointercancel', 'blur']) addEventListener(e, () => { held = false; }, true);
 function change(patch, key) {
-  const t = Date.now(); if (key !== lastKey || t - lastAt > 700) { past.push({ s: S, from: g().from }); if (past.length > 200) past.shift(); } lastKey = key; lastAt = t; future.length = 0;
+  const t = Date.now(); if (key !== lastKey || (!held && t - lastAt > 700)) { past.push({ s: S, from: g().from }); if (past.length > 200) past.shift(); } lastKey = key; lastAt = t; future.length = 0;
   S = clean({ ...S, ...patch }); keepIt(); paintAll();
 }
 function step(from, to) { const p = from.pop(); if (!p) return; to.push({ s: S, from: g().from }); S = p.s; lastKey = ''; keepIt({ from: p.from }); paintAll(); lists(); }
@@ -51,9 +51,10 @@ const PATTERNS = { onyx, terrazzo }, rows = [], RESET = '<svg viewBox="0 0 20 20
 const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides === TODAY.cSides ? { cSides: q.cSides || c } : {}), ...(S.cBack === S.cCase ? { cBack: q.cBack || c } : {}), ...(S.cRim === S.cCase ? { cRim: q.cRim || c } : {}) });
 // a material brings its own shine, metal look and reflection; going back to what he started from brings those back too
 const materialTo = (v) => { const s = start(), m = v === s.material ? s : MATERIALS[v] || TODAY; return { material: v, metal: m.metal, shine: m.shine, mirror: m.mirror }; };
-const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+const glowTo = (v) => { const s = start(), m = v === s.glowLook ? s : GLOWS[v]; return { glowLook: v, ...(v !== 'none' && m ? Object.fromEntries(Object.keys(GLOWS.tv).map((k) => [k, m[k]])) : {}) }; };
+const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'glowLook' ? glowTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
 const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
-function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
+function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'glowLook' ? glowTo(s.glowLook) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
 // copying a colour: every other colour then offers a paste button filled with it, as often as he likes
 let copied = null; const icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const COPY = icon('<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V6a2 2 0 00-2-2H6a2 2 0 00-2 2v5a2 2 0 002 2h1"/>'), PASTE = icon('<rect x="4.5" y="4.5" width="11" height="12" rx="2"/><path d="M8 4.5a2 2 0 014 0M10 8.5v5M7.8 11.4L10 13.5l2.2-2.1"/>'), TICK = icon('<path d="M5 10.5l3.3 3.3L15 7"/>');
@@ -100,7 +101,7 @@ function buildPanel() {
 }
 function syncPanel() {
   const q = start();
-  for (const r of rows) { const { i } = r, v = val(i); r.sync(v); const was = i.made ? MADE[i.k].get(q) : q[i.k]; r.rs.disabled = typeof v === 'number' ? Math.abs(v - was) < 1e-6 : v === was; r.row.hidden = i.when ? !S[i.when] || S[i.when] === 'none' || (i.only && !i.only.includes(S[i.when])) : false; }
+  for (const r of rows) { const { i } = r, v = val(i); r.sync(v); const was = i.made ? MADE[i.k].get(q) : q[i.k]; r.rs.disabled = typeof v === 'number' ? Math.abs(v - was) < 1e-6 : v === was; r.row.hidden = i.when ? !S[i.when] || S[i.when] === 'none' || (i.only && !i.only.includes(S[i.when])) || !!(i.unless && S[i.unless]) : false; }
   for (const gr of GROUPS) gr.b.hidden = gr.items.every((i) => { const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; return typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w; });
   $('undo').disabled = !past.length; $('redo').disabled = !future.length; $('undo').style.opacity = past.length ? 1 : .35; $('redo').style.opacity = future.length ? 1 : .35;
 }
@@ -109,17 +110,19 @@ function syncPanel() {
 let due = 0, panelDue = false;
 const paintAll = () => { panelDue = true; paint(); }, paint = () => { if (!due) due = requestAnimationFrame(frame); };
 const EASE = (x) => { const f = (a, b, t) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t; let lo = 0, hi = 1, t = x; for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (f(.25, .5, t) < x) lo = t; else hi = t; } return x <= 0 ? 0 : x >= 1 ? 1 : f(1, 1, t); };
-let move = null;
+let move = null, clock = null, tick = 0;
+const calm = matchMedia('(prefers-reduced-motion: reduce)'), flickers = (s) => s && s !== 'site' && s.glowLook !== 'none' && s.glow > 0 && s.glowFlicker > 0;
 function setHover(h) { if (hoverTo === h) return; const still = matchMedia('(prefers-reduced-motion: reduce)').matches; hoverTo = h; for (const c of ['cardA', 'cardB']) $(c).classList.toggle('fade', !still); move = still ? null : { t: performance.now(), a: hover }; if (still) hover = h; document.querySelectorAll('[data-h]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.h === h))); paint(); }
 const lum = (h) => { const [r, q, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16) / 255); return .299 * r + .587 * q + .114 * b; };
 function dress(card, s) { const light = (s.card === 'light') !== (hoverTo === 1 && s.hoverLight), c = light ? s.cLight : s.cDark; card.style.backgroundColor = c; card.style.color = lum(c) > .55 ? '#040405' : '#fff'; }
 function drawTo(cv, lap, s) {
   const w = cv.clientWidth; if (!w) return; const k = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * k), H = Math.round(W * CARD.h / CARD.w); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  lap.update(s); const fine = 2, c = lap.render(s, W * fine, H * fine, { fine, hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0, W, H);
+  lap.update(s); const fine = 2, c = lap.render(s, W * fine, H * fine, { fine, time: clock, hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0, W, H);
 }
 const other = () => { const c = g().compare; if (!c) return null; if (c === 'site') return 'site'; const p = presetOf(c); if (p) return { ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }; const v = g().versions.find((q) => q.id === c); return v ? clean(v.s) : null; };
 function frame(now) {
-  due = 0; if (!A) return;
+  due = 0; if (!A) return; const vs = other(); clock = !calm.matches && (flickers(S) || flickers(vs)) ? now / 1000 : null;
+  clearTimeout(tick); if (clock !== null) tick = setTimeout(paint, 33); // about 30 pictures a second while it flickers, none when it does not
   if (move) { const e = (now - move.t) / 668; hover = move.a + (hoverTo - move.a) * EASE(Math.max(0, e)); if (e >= 1) { hover = hoverTo; move = null; for (const c of ['cardA', 'cardB']) $(c).classList.remove('fade'); } else due = requestAnimationFrame(frame); }
   if (panelDue) { syncPanel(); panelDue = false; }
   dress($('cardA'), S); drawTo($('viewA'), A, S); const o = other();
@@ -170,7 +173,7 @@ function zip(name, bytes) { // one file, stored as it is: the page may hand over
   const a = head(0x04034b50), b = head(0x02014b50, true), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, 1, true); e.setUint16(10, 1, true); e.setUint32(12, 46 + n.length, true); e.setUint32(16, 30 + n.length + L, true); return new Blob([a, n, bytes, b, n, e.buffer]);
 }
 async function glb() {
-  const L = new Laptop(data, pic); L.update(S); L.root.remove(L.floor); const wrap = new THREE.Group(); wrap.name = 'laptop'; L.root.position.set(0, 0, 0); wrap.add(L.root); wrap.scale.setScalar(.01); for (const m of L.groups.letters.children) m.position.z = .01; wrap.updateMatrixWorld(true);
+  const L = new Laptop(data, pic); L.update(S); L.root.remove(L.floor, L.pool); L.groups.lid.remove(L.haze); const wrap = new THREE.Group(); wrap.name = 'laptop'; L.root.position.set(0, 0, 0); wrap.add(L.root); wrap.scale.setScalar(.01); for (const m of L.groups.letters.children) m.position.z = .01; wrap.updateMatrixWorld(true);
   return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
 }
 function words() {

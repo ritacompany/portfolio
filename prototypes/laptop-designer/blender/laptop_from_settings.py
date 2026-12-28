@@ -273,11 +273,19 @@ def lid(S):
 TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
 
 
+# the screen as a lamp, the same sums as LAMP in ../src/laptop3d.js
+def lamp(np, p, n, half, bend):  # how much of the screen each point sees
+    c = [np.array([x * half[0], y * half[1], 0]) - p for x, y in ((-1, -1), (1, -1), (1, 1), (-1, 1))]; c = [v / np.linalg.norm(v, axis=-1, keepdims=True) for v in c]; f = 0
+    for a, b in zip(c, c[1:] + c[:1]): x = (a * b).sum(-1, keepdims=True); y = abs(x); v = (.8543985 + (.4965155 + .0145206 * y) * y) / (3.417594 + (4.1616724 + y) * y); f = f + np.cross(a, b) * np.where(x > 0, v, .5 / np.sqrt(np.maximum(1 - x * x, 1e-7)) - v)
+    f = f * np.where(f[..., 2:] > 0, -1, 1); l = np.linalg.norm(f, axis=-1); e = np.maximum((l * l + (f * n).sum(-1)) / (l + 1), 0); return np.where(p[..., 2] > .001, (e * 5) ** bend * .2, 0)
+
+
 def render(S, out, samples=48, H=1014, hover=0, blend=False):
     import bpy, numpy as np
     from mathutils import Matrix, Vector, Quaternion as Q
+    glow = S['glow'] * 5 if S['glowLook'] != 'none' else 0; dim = 1 - S['glowDim'] * .94 if S['glowLook'] != 'none' else 1; S = dict(S, light=S['light'] * dim, fill=S['fill'] * dim); PICTURE = os.path.abspath(os.path.join(HERE, '../../../site/assets/work/laptop-screen.webp'))
     lin = lambda h: [((c + .055) / 1.055) ** 2.4 if c > .04045 else c / 12.92 for c in [int(h[i:i + 2], 16) / 255 for i in (1, 3, 5)]] + [1]
-    bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene; d = Sizes(S); parts, tops = keys(S); groups = dict(base=base(S) + parts, lid=lid(S))
+    bpy.ops.wm.read_factory_settings(use_empty=True); scn = bpy.context.scene; scn.render.engine = 'CYCLES'; d = Sizes(S); parts, tops = keys(S); groups = dict(base=base(S) + parts, lid=lid(S))
     ax, ay, az = Vector((1, 0, 0)), Vector((0, 1, 0)), Vector((0, 0, 1)); up = Matrix.Rotation(HALF, 4, 'X')  # the page has y up, Blender has z up
     rest = Q(az, radians(S['lean'])) @ Q(ax, radians(S['tip'])) @ Q(ay, radians(S['turn'])); q = Q(ay, radians(S['hoverTurn'] * hover)) @ rest; grow = 1 + (S['hoverSize'] / 100 - 1) * hover
     root = Matrix.Translation((0, -12.6, 4.37)) @ Matrix.Rotation(-HALF, 4, 'X'); hinge = root @ Matrix.Translation((0, d.hinge_y, d.hinge_z)) @ Matrix.Rotation(radians(180 - S['lidAngle']), 4, 'X') @ Matrix.Translation((0, 0, d.lift)); local = dict(base=root, lid=hinge)
@@ -288,6 +296,19 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     r, now, still = extents(rest, 1), extents(q, grow), extents(q, 1); w = .59962 * S['size'] / 100; zoom = w * min(480 * .97 / (w * (r[1] - r[0]) / 2 * 480), (385.4 - 8) / (w * (r[3] - r[2]) / 2 * 507), 1)
     x = -zoom * (r[0] + r[1]) / 2; y = 1 - 2 * (385.4 - S['height']) / 507 - zoom * now[2] - zoom * ((now[3] - now[2]) - (still[3] - still[2])) * .14
     c = bpy.data.objects.new('camera', bpy.data.cameras.new('camera')); scn.collection.objects.link(c); scn.camera = c; c.matrix_world = up @ cam; c.data.sensor_fit = 'VERTICAL'; c.data.sensor_height = 24; c.data.lens = 12 * f * zoom; c.data.shift_x, c.data.shift_y, c.data.clip_start, c.data.clip_end = -x * asp / 2, -y / 2, 1, 1000
+
+    x_, y_ = x, y; half, bend, pk = (d.sw / 2, d.sh / 2), 1.9 - S['glowReach'] * 1.45, min(d.sw / PIC, d.sh)
+    if glow:
+        im = bpy.data.images.load(PICTURE); im.colorspace_settings.name = 'Non-Color'; im.alpha_mode = 'CHANNEL_PACKED'; a_ = np.empty(im.size[0] * im.size[1] * 4, 'f4'); im.pixels.foreach_get(a_); small = a_.reshape(im.size[1], im.size[0], 4)[:1328, :, :3].reshape(83, 16, 128, 16, 3).mean((1, 3)); small = np.where(small > .04045, ((small + .055) / 1.055) ** 2.4, small / 12.92)
+    def colour(px, py, away):  # the part of the picture nearest to a point, softer the further away
+        if not S['glowOwn']: return np.broadcast_to(np.array(lin(S['cGlow'])[:3]), px.shape + (3,))
+        t = 0; m = (away * 1.6 + 2) / 2
+        for i in range(-2, 3):
+            for j in range(-2, 3): u, v = .5 + (np.clip(px, -half[0] * .92, half[0] * .92) + i * m * .5) / (pk * PIC), .5 + (np.clip(py, -half[1] * .92, half[1] * .92) + j * m * .5) / pk; t = t + small[np.clip(v * 83, 0, 82).astype(int), np.clip(u * 128, 0, 127).astype(int)]
+        return t / 25
+    def light_on(me, m, g):  # how much of the screen's light lands on every point of a piece
+        T = np.array((local['lid'] @ Matrix.Translation((d.sx, d.sy, .012))).inverted() @ local[g]); P, N = np.array(m.p) @ T[:3, :3].T + T[:3, 3], np.array(m.n) @ T[:3, :3].T; open_ = S['gapY'] / (S['gapY'] + S['keyHeight'] * 1.5 + .05) if m.mat == 'bed' else 1
+        e = lamp(np, P, N / np.linalg.norm(N, axis=-1, keepdims=True), half, bend) * glow * open_; c = me.color_attributes.new('glow', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.concatenate([colour(P[:, 0], P[:, 1], np.maximum(P[:, 2], 0)) * e[:, None], np.ones((len(P), 1))], 1).astype('f4').ravel())
 
     def material(k):
         m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; col = lin(S[COLOUR[k]]); on = S['material'] != 'none'; worn = k in CASE or (S['matKeys'] and on and k.startswith(('keys', 'accent'))); metal, shine = (.3, .2) if on and not worn else (S['metal'], S['shine']); pattern = S['material'] if worn and S['material'] in TILE else None
@@ -312,18 +333,25 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
             geo = new('NewGeometry'); t = new('VectorTransform', vector_type='NORMAL', convert_from='WORLD', convert_to='CAMERA'); L.new(geo.outputs['Normal'], t.inputs[0]); xyz = new('SeparateXYZ'); L.new(t.outputs[0], xyz.inputs[0]); dot = new('VectorMath', operation='DOT_PRODUCT'); L.new(geo.outputs['Normal'], dot.inputs[0]); L.new(geo.outputs['Incoming'], dot.inputs[1])
             side = new('MapRange', interpolation_type='SMOOTHSTEP'); L.new(math('ADD', math('MULTIPLY', xyz.outputs[0], .8), math('MULTIPLY', xyz.outputs[1], .5)), side.inputs['Value']); side.inputs['From Min'].default_value, side.inputs['From Max'].default_value = -.2, .9
             amount = math('MINIMUM', math('MULTIPLY', math('MULTIPLY', math('POWER', math('SUBTRACT', 1, dot.outputs['Value'], True), 3.2), side.outputs[0]), S['edgeLight'] * 1.3), .92); em = new('Emission'); em.inputs[0].default_value = lin(S['cEdge']); mx = new('MixShader'); L.new(amount, mx.inputs[0]); L.new(b.outputs[0], mx.inputs[1]); L.new(em.outputs[0], mx.inputs[2]); L.new(mx.outputs[0], N['Material Output'].inputs[0])
+        if glow:
+            g = new('VertexColor'); g.layer_name = 'glow'
+            skin = b.inputs['Base Color']; add = new('VectorMath', operation='ADD'); add.inputs[1].default_value = (.045,) * 3
+            if skin.links: L.new(skin.links[0].from_socket, add.inputs[0])
+            else: add.inputs[0].default_value = skin.default_value[:3]
+            mul = new('VectorMath', operation='MULTIPLY'); L.new(g.outputs['Color'], mul.inputs[0]); L.new(add.outputs[0], mul.inputs[1]); L.new(mul.outputs[0], b.inputs['Emission Color']); b.inputs['Emission Strength'].default_value = 1
         return m
 
-    def glow(name, colour=None, image=None):
+    def shine(name, colour=None, image=None):
         m = bpy.data.materials.new(name); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; N.remove(N['Principled BSDF']); em = N.new('ShaderNodeEmission'); L.new(em.outputs[0], N['Material Output'].inputs[0])
         if image: im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(image); im.extension = 'EXTEND'; im.image.alpha_mode = 'NONE'; L.new(im.outputs[0], em.inputs[0]); lp, a, c = N.new('ShaderNodeLightPath'), N.new('ShaderNodeMath'), N.new('ShaderNodeMath'); a.operation = 'MULTIPLY'; c.operation = 'MAXIMUM'; L.new(lp.outputs['Is Glossy Ray'], a.inputs[0]); a.inputs[1].default_value = S['mirror']; L.new(a.outputs[0], c.inputs[0]); L.new(lp.outputs['Is Camera Ray'], c.inputs[1]); L.new(c.outputs[0], em.inputs[1])
         else: em.inputs[0].default_value = lin(colour)
         return m
 
-    mats = {k: material(k) for k in COLOUR}; mats['screen'] = glow('screen', image=os.path.abspath(os.path.join(HERE, '../../../site/assets/work/laptop-screen.webp'))); pose = up @ q.to_matrix().to_4x4() @ Matrix.Scale(grow, 4); solid, screen = [], None
+    pose = up @ q.to_matrix().to_4x4() @ Matrix.Scale(grow, 4); mats = {k: material(k) for k in COLOUR}; mats['screen'] = shine('screen', image=os.path.abspath(os.path.join(HERE, '../../../site/assets/work/laptop-screen.webp'))); solid, screen = [], None
     for g in groups:
         for m in groups[g]:
-            me = bpy.data.meshes.new(m.name); me.from_pydata(m.p, [], [(i, i + 1, i + 2) for i in range(0, len(m.p), 3)]); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.normals_split_custom_set(m.n); o = bpy.data.objects.new(m.name, me); scn.collection.objects.link(o); o.matrix_world = pose @ local[g]; me.materials.append(mats[m.mat])
+            if glow and m.name in ('body', 'edges', 'trackpad', 'bed', 'thumb', 'hinge'): subdivide(m, 1.2)
+            me = bpy.data.meshes.new(m.name); me.from_pydata(m.p, [], [(i, i + 1, i + 2) for i in range(0, len(m.p), 3)]); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.normals_split_custom_set(m.n); glow and m.mat != 'screen' and light_on(me, m, g); o = bpy.data.objects.new(m.name, me); scn.collection.objects.link(o); o.matrix_world = pose @ local[g]; me.materials.append(mats[m.mat])
             if m.name == 'screen': screen = o; u = me.uv_layers.new(); [setattr(u.data[i], 'uv', v) for i, v in enumerate(m.uv)]
             else: solid.append(o)
     if S['letters']:
@@ -334,12 +362,12 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
             ink = ('letters', 'lettersMod', 'lettersTop', 'letters')[g]
             cu = bpy.data.curves.new('letters', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
             for l in loops: s = cu.splines.new('POLY'); s.points.add(len(l) - 1); s.use_cyclic_u = True; [setattr(p, 'co', (a[0], a[1], 0, 1)) for p, a in zip(s.points, l)]
-            cu.materials.append(mats.get(ink) or mats.setdefault(ink, glow(ink, S['c' + ink[0].upper() + ink[1:]]))); o = bpy.data.objects.new('letters', cu); scn.collection.objects.link(o); o.matrix_world = pose @ root @ Matrix.Translation((0, 0, z + .004)); solid.append(o)
+            cu.materials.append(mats.get(ink) or mats.setdefault(ink, shine(ink, S['c' + ink[0].upper() + ink[1:]]))); o = bpy.data.objects.new('letters', cu); scn.collection.objects.link(o); o.matrix_world = pose @ root @ Matrix.Translation((0, 0, z + .004)); solid.append(o)
     # light: the page's own soft room, one main light and the coloured edge light from behind
     def sun(direction, colour, strength, shadow): l = bpy.data.lights.new('light', 'SUN'); l.energy = strength; l.color = colour; l.angle = .03; l.use_shadow = shadow; o = bpy.data.objects.new('light', l); scn.collection.objects.link(o); o.rotation_euler = (up.to_3x3() @ Vector(direction)).to_track_quat('Z', 'Y').to_euler(); return o
     a, e, s = radians(S['lightTurn']), radians(S['lightUp']), min(1, S['shadow'] * 1.4); to = (sin(a) * cos(e), sin(e), cos(a) * cos(e)); warm = [mix(1, v, abs(S['warmth'])) for v in lin('#ffb26b' if S['warmth'] > 0 else '#7fa8ff')[:3]]; suns = [sun(to, warm, S['light'] * (1 - s), False)]
     if s > 0: suns.append(sun(to, warm, S['light'] * s, True))
-    if S['edgeLight'] > 0: suns.append(sun((60, 13, -34), lin(S['cEdge'])[:3], S['edgeLight'] * 5, False))
+    if S['edgeLight'] > 0: suns.append(sun((60, 13, -34), lin(S['cEdge'])[:3], S['edgeLight'] * 5 * dim, False))
     wd = bpy.data.worlds.new('room'); scn.world = wd; wd.use_nodes = True; bg = wd.node_tree.nodes['Background']; bg.inputs[1].default_value = S['fill']; im = wd.node_tree.nodes.new('ShaderNodeTexEnvironment'); im.image = bpy.data.images.load(os.path.join(HERE, 'room.hdr')); wd.node_tree.links.new(im.outputs[0], bg.inputs[0])
     for o in solid + [screen]: o.visible_diffuse = o.visible_glossy = o.visible_shadow = s > 0
     screen.visible_diffuse, screen.visible_glossy = False, S['mirror'] > 0
@@ -365,13 +393,21 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     if S['grain'] > 0: c = np.clip(c + (np.random.default_rng(3).random((h, W, 1)) - .5) * S['grain'] * .09, 0, 1)
     pa = np.clip(pic[..., 3:], 0, 1); pc = srgb(np.clip(pic[..., :3] / np.maximum(pa, 1e-6), 0, 1)); A = np.clip(al + pa, 0, 1); C = c * al + pc * pa
     if under is not None: A = A + under[..., None] * (1 - A)
+    if glow:  # the light on the card and the haze round the screen, worked out for every point of the picture
+        M = np.array((pose @ local['lid'] @ Matrix.Translation((d.sx, d.sy, .012))).inverted()); R = np.array((pose @ root).inverted()); w = np.array(up @ cam); jj, ii = np.mgrid[0:h, 0:W]
+        ray = np.stack([((ii + .5) / W * 2 - 1 - x_) * asp / (f * zoom), ((jj + .5) / h * 2 - 1 - y_) / (f * zoom), -np.ones((h, W))], -1) @ w[:3, :3].T; eye = w[:3, 3]
+        smooth = lambda a, b, v: (lambda t: t * t * (3 - 2 * t))(np.clip((v - a) / (b - a), 0, 1)); hit = lambda T, z: (lambda o, r: (o + r * ((z - o[2]) / r[..., 2:]), (z - o[2]) / r[..., 2]))(T[:3, :3] @ eye + T[:3, 3], ray @ T[:3, :3].T)
+        fl, ahead = hit(R, -.015); wp = eye + ray * ahead[..., None]; p = wp @ M[:3, :3].T + M[:3, 3]; n = M[:3, :3] @ np.array((pose @ root).to_3x3() @ az); n = n / np.linalg.norm(n); e = lamp(np, p, n, half, bend) * glow * S['glowRoom'] * smooth(0, 16, p[..., 2]); away = np.hypot(np.maximum(abs(fl[..., 0]) - d.W / 2, 0), np.maximum(abs(fl[..., 1]) - d.D / 2, 0))
+        k = np.clip((1 - np.exp(-e * 3.2)) * (1 if (S['card'] == 'light') != bool(hover and S['hoverLight']) else smooth(-.2, d.T * 1.6 + .6, away)) * (1 - smooth(90, 190, np.hypot(fl[..., 0], fl[..., 1]))) * (ahead > 0) * (np.maximum(abs(fl[..., 0]), abs(fl[..., 1])) < 200), 0, .9)[..., None]; k = k * (1 - np.clip(al + pa, 0, 1)); C = C + srgb(colour(p[..., 0], p[..., 1], np.maximum(p[..., 2], 0))) * k; A = k + A * (1 - k) if under is not None else A + k
+        pl, ahead = hit(M, 0); g = np.maximum(abs(pl[..., 0]) - half[0] + d.sr, 0), np.maximum(abs(pl[..., 1]) - half[1] + d.sr, 0); far = np.hypot(*g) + np.minimum(np.maximum(abs(pl[..., 0]) - half[0], abs(pl[..., 1]) - half[1]) + d.sr, 0) - d.sr; c3 = M[:3, :3] @ eye + M[:3, 3] - pl; face = smooth(.02, .45, c3[..., 2] / np.linalg.norm(c3, axis=-1)); bend2 = min(S['corner'], d.W / 2, d.LH / 2); ox, oy = abs(pl[..., 0] + d.sx) - d.W / 2 + bend2, abs(pl[..., 1] + d.sy - d.low - d.LH / 2) - d.LH / 2 + bend2
+        on = mix(.4, 1, smooth(-.3, .5, np.hypot(np.maximum(ox, 0), np.maximum(oy, 0)) + np.minimum(np.maximum(ox, oy), 0) - bend2)); k = np.clip(on * S['glowHaze'] * min(1, glow * .45) * (.55 * np.exp(-far / 1.1) + .5 * np.exp(-far / (2.5 + 11 * S['glowReach']))) * face * (1 - smooth(22, 38, far)) * (far >= .1) * (ahead > 0), 0, .9)[..., None]; C = C * (1 - k) + srgb(colour(pl[..., 0], pl[..., 1], np.maximum(far, 0))) * k; A = k + A * (1 - k)
     done = np.concatenate([np.clip(C / np.maximum(A, 1e-6), 0, 1), A], -1).astype('f4'); im = bpy.data.images.new('out', W, h, alpha=True); im.pixels.foreach_set(done.ravel()); im.filepath_raw = os.path.abspath(out); im.file_format = 'PNG'; im.save()
 
 
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
     [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
-    [S.setdefault(k, v) for k, v in dict(material='none', matKeys=False, matSize=1, matMix=0, mirror=0).items()]
+    [S.setdefault(k, v) for k, v in dict(material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))
