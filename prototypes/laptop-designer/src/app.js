@@ -11,16 +11,18 @@ import terrazzo from './img/terrazzo.webp';
 import siteRest from './img/site-rest.webp';
 import siteHover from './img/site-hover.webp';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-const st = window.Tool.store('laptop-designer-v1', { s: clean(PRESETS[0].s), from: PRESETS[0].id, at: 0, home: 0, versions: [], gone: [], compare: '', tab: 'shape', sub: {} });
+const st = window.Tool.store('laptop-designer-v1', { s: clean(PRESETS[0].s), from: PRESETS[0].id, at: 0, home: 0, seeded: 0, view: 'card', wide: 1440, versions: [], gone: [], compare: '', tab: 'shape', sub: {} });
 const g = () => st.get(), presetOf = (id) => PRESETS.find((p) => p.id === id), sameLook = (a, b) => Object.keys(TODAY).every((k) => a[k] === b[k]);
 // the page used to start from the laptop on the site; anyone still on that start moves to his own laptop, so resets go there. Nothing on screen changes
-if (!g().home) st.set({ home: 1, from: g().from === 'today' ? PRESETS[0].id : g().from });
+if (!g().home) st.set({ home: 1, from: g().from === 'today' ? 'mine' : g().from });
+const OWN = PRESETS.filter((p) => p.own).map((p, i) => ({ id: p.id, name: p.name, s: clean(p.s), root: p.id, at: i + 1 })), atHome = (from, s) => (from === 'mine' && sameLook(clean(s), OWN[0].s) ? OWN[0].id : from);
+if (!g().seeded) st.set({ seeded: 1, versions: [...OWN.filter((v) => !g().versions.some((q) => q.id === v.id)), ...g().versions], from: atHome(g().from, g().s) });
 let S = clean(g().s), hover = 0, hoverTo = 0, look = null, close = 1, pan = [0, 0], A, B, T;
 
 // ---- what "reset" goes back to: the look or version he started from
-const start = () => { const p = presetOf(g().from); if (p) return clean({ ...p.s }); const v = g().versions.find((q) => q.id === g().from); return v ? clean(v.s) : clean(PRESETS[0].s); };
+const verOf = (id) => g().versions.find((v) => v.id === id), start = () => clean((verOf(g().from) || presetOf(g().from) || PRESETS[0]).s);
 const rootOf = (id) => presetOf(id)?.id || g().versions.find((v) => v.id === id)?.root || 'today';
-const nameOf = (id) => presetOf(id)?.name || g().versions.find((v) => v.id === id)?.name || 'Your laptop';
+const nameOf = (id) => verOf(id)?.name || presetOf(id)?.name || PRESETS[0].name;
 
 // ---- undo: one step per drag of a slider, however long he holds it
 const past = [], future = []; let lastKey = '', lastAt = 0, held = false; addEventListener('pointerdown', () => { held = true; lastKey = ''; }, true); for (const e of ['pointerup', 'pointercancel', 'blur']) addEventListener(e, () => { held = false; }, true);
@@ -36,14 +38,15 @@ function begin(s, from) { change(s, 'begin' + from + Date.now()); st.set({ from 
 let db = null, later, dirty = false;
 function keepIt(more = {}) { st.set({ ...more, s: S, at: Date.now() }); dirty = true; clearTimeout(later); later = setTimeout(push, 700); }
 let pushing = false;
-async function push() { if (!db || pushing || !dirty) return; pushing = true; dirty = false; try { await db.doc('designer/state').set({ s: S, from: g().from, at: g().at, home: 1 }); } catch { } pushing = false; if (dirty) later = setTimeout(push, 700); }
+async function push() { if (!db || pushing || !dirty) return; pushing = true; dirty = false; try { await db.doc('designer/state').set({ s: S, from: g().from, at: g().at, home: 1, seeded: 1 }); } catch { } pushing = false; if (dirty) later = setTimeout(push, 700); }
 async function saveVersion(v) { if (db) try { await db.doc('versions/' + v.id).set({ name: v.name, s: v.s, root: v.root || 'today', at: v.at }); } catch { } }
 async function connect() {
   if (!window.claude?.use) return; let d; try { d = await window.claude.use('db'); } catch { return; } if (!d) return;
   try {
     const [now, vs] = await Promise.all([d.doc('designer/state').get(), d.collection('versions').get()]); db = d;
-    if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); const f = now.data().from || 'today'; st.set({ s: S, from: f === 'today' && !now.data().home ? PRESETS[0].id : f, at: now.data().at }); }
+    if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); const f = now.data().from || 'today'; st.set({ s: S, from: atHome(f === 'today' && !now.data().home ? 'mine' : f, S), at: now.data().at }); }
     const all = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const id of g().gone) if (all.delete(id)) d.doc('versions/' + id).delete().catch(() => {});
+    if (now.exists && now.data().seeded) st.set({ versions: g().versions.filter((v) => v.at > OWN.length || all.has(v.id)) }); else { dirty = true; setTimeout(push); } // on another computer: one he deleted stays deleted
     for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) { all.set(v.id, v); saveVersion(v); }
     st.set({ versions: [...all.values()].map((v) => ({ id: v.id, name: String(v.name || 'Version'), s: clean(v.s), root: presetOf(v.root) ? v.root : 'today', at: v.at || 0 })).sort((a, b) => a.at - b.at) }); paintAll(); lists();
   } catch { db = d; }
@@ -137,6 +140,7 @@ function syncPanel() {
   for (const r of rows) { const { i } = r, v = val(i); r.sync(v); const was = i.made ? MADE[i.k].get(q) : q[i.k]; r.rs.disabled = typeof v === 'number' ? Math.abs(v - was) < 1e-6 : v === was; r.row.hidden = i.when ? !S[i.when] || S[i.when] === 'none' || (i.only && !i.only.includes(S[i.when])) || !!(i.unless && S[i.unless]) : false; }
   for (const gr of GROUPS) gr.b.hidden = gr.items.every((i) => { const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; return typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w; });
   for (const gr of GROUPS) $('sub-' + gr.id).classList.toggle('did', !gr.b.hidden); for (const [t] of TABS) $('top-' + t).classList.toggle('did', inTab(t).some((q) => !q.b.hidden)); // a dot on every tab he has changed something in
+  const mine = verOf(g().from), moved = mine && !sameLook(clean(mine.s), S); $('saveOver').hidden = !moved; $('saveNew').textContent = moved ? 'Save as new' : 'Save as a preset'; if (mine) $('saveOver').setAttribute('aria-label', 'Save changes to ' + mine.name);
   $('undo').disabled = !past.length; $('redo').disabled = !future.length; $('undo').style.opacity = past.length ? 1 : .35; $('redo').style.opacity = future.length ? 1 : .35;
 }
 
@@ -153,17 +157,19 @@ function drawTo(cv, lap, s) {
   const w = cv.clientWidth; if (!w) return; const k = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * k), H = Math.round(W * CARD.h / CARD.w); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
   lap.update(s); const fine = 2, c = lap.render(s, W * fine, H * fine, { fine, time: clock, hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0, W, H);
 }
-const other = () => { const c = g().compare; if (!c) return null; if (c === 'site') return 'site'; const p = presetOf(c); if (p) return { ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }; const v = g().versions.find((q) => q.id === c); return v ? clean(v.s) : null; };
+const other = () => { const c = g().compare; if (!c) return null; if (c === 'site') return 'site'; const v = verOf(c); if (v) return clean(v.s); const p = presetOf(c); return p ? { ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) } : null; };
 function frame(now) {
   due = 0; if (!A) return; const vs = other(); clock = !calm.matches && (flickers(S) || flickers(vs)) ? now / 1000 : null;
   clearTimeout(tick); if (clock !== null) tick = setTimeout(paint, 33); // about 30 pictures a second while it flickers, none when it does not
   if (move) { const e = (now - move.t) / 668; hover = move.a + (hoverTo - move.a) * EASE(Math.max(0, e)); if (e >= 1) { hover = hoverTo; move = null; for (const c of ['cardA', 'cardB']) $(c).classList.remove('fade'); } else due = requestAnimationFrame(frame); }
   if (panelDue) { syncPanel(); panelDue = false; }
+  if (onSite()) { if (drawSite(now) && !due) due = requestAnimationFrame(frame); return; }
   dress($('cardA'), S); drawTo($('viewA'), A, S); const o = other();
   if (o === 'site') { $('siteB').src = hoverTo ? siteHover : siteRest; dress($('cardB'), TODAY); } else if (o) { B ??= new Laptop(data, pic, pats); dress($('cardB'), o); drawTo($('viewB'), B, o); }
   for (const c of ['cardA', 'cardB']) $(c).classList.toggle('near', close > 1 || !!look); $('looks').hidden = !look && close === 1; $('keep').hidden = !look;
 }
 function fit() {
+  if (onSite()) { const s = $('home'), W = g().wide, w = s.clientWidth, h = s.clientHeight; if (!w) return; const k = site.scale = Math.min(1, w / W), f = $('homeFrame').style; f.width = W + 'px'; f.height = Math.round(h / k) + 'px'; f.transform = `scale(${k})`; f.left = Math.max(0, (w - W * k) / 2) + 'px'; document.querySelectorAll('[data-wide]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.wide === W))); return paint(); }
   const o = other(), two = !!o, s = $('stage'), c = getComputedStyle(s), w = s.clientWidth - parseFloat(c.paddingLeft) * 2, h = s.clientHeight - parseFloat(c.paddingTop) - parseFloat(c.paddingBottom) - (two ? 30 : 0);
   $('cards').classList.toggle('two', two); $('slotB').hidden = !two; $('viewB').hidden = o === 'site'; $('siteB').hidden = o !== 'site'; $('capB').textContent = o === 'site' ? 'On your site today' : two ? nameOf(g().compare) : '';
   $('cards').style.setProperty('--cw', Math.max(120, Math.floor(Math.min(two ? (w - 20) / 2 : w, h * CARD.w / CARD.h, 760))) + 'px'); paint();
@@ -177,21 +183,56 @@ function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) 
 let renaming = '';
 function lists() {
   const at = g().from, box = $('starts'); box.textContent = '';
-  for (const p of PRESETS) { const b = el('button', 'look'); b.type = 'button'; b.setAttribute('aria-current', String(at === p.id)); b.append(thumb(p.id, clean(p.s)), el('span', '', p.name)); b.onclick = () => begin({ ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }, p.id); box.append(b); }
-  const vs = $('versions'); vs.textContent = ''; if (!g().versions.length) vs.append(Object.assign(el('p', 'hint', 'Save a version to keep it here and compare it with others.'), { style: 'padding:0 8px' }));
+  for (const p of PRESETS) { if (p.own) continue; const b = el('button', 'look'); b.type = 'button'; b.setAttribute('aria-current', String(at === p.id)); b.append(thumb(p.id, clean(p.s)), el('span', '', p.name)); b.onclick = () => begin({ ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }, p.id); box.append(b); }
+  const vs = $('versions'); vs.textContent = ''; if (!g().versions.length) vs.append(Object.assign(el('p', 'hint', 'Nothing saved yet. Save the laptop you have now and it stays here.'), { style: 'padding:0 8px' }));
   for (const v of g().versions) {
     const on = at === v.id;
-    if (renaming === v.id) { const i = el('input', 'rename'); i.value = v.name; i.maxLength = 60; i.setAttribute('aria-label', 'New name'); const done = (ok) => { if (renaming !== v.id) return; renaming = ''; const n = i.value.trim(); if (ok && n) editVersion(v.id, { name: n }); lists(); fit(); }; i.onkeydown = (e) => { if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); }; i.onblur = () => done(true); vs.append(i); setTimeout(() => i.select()); continue; }
-    const b = el('button', 'look'); b.type = 'button'; b.setAttribute('aria-current', String(on)); b.append(thumb(v.id, v.s), el('span', '', v.name)); b.onclick = () => begin(v.s, v.id);
+    const b = el('button', 'look'), name = el('span', '', v.name); b.type = 'button'; b.setAttribute('aria-current', String(on)); b.append(thumb(v.id, v.s), name); b.onclick = () => begin(v.s, v.id); vs.append(b);
+    if (renaming === v.id) { // the name turns into a field in its own row, so nothing else in the list moves under the mouse
+      const r = el('div', 'look'), i = el('input', 'rename'); r.append(b.firstChild, i); b.replaceWith(r); i.value = v.name; i.maxLength = 60; i.setAttribute('aria-label', 'New name');
+      const done = (ok) => { if (renaming !== v.id) return; renaming = ''; const n = i.value.trim(), named = ok && n && n !== v.name; if (named) { v.name = name.textContent = n; editVersion(v.id, { name: n }); for (const q of a.children) q.setAttribute('aria-label', q.textContent + ' ' + n); strip(); options(); } b.prepend(r.firstChild); r.replaceWith(b); fit(); };
+      i.onkeydown = (e) => { if (e.key === 'Enter') done(true); if (e.key === 'Escape') done(false); }; i.onblur = () => done(true); i.focus(); i.select(); }
     const a = el('div', 'acts2'), act = (t, f) => { const q = el('button', '', t); q.type = 'button'; q.setAttribute('aria-label', t + ' ' + v.name); q.onclick = f; a.append(q); };
-    act('Compare', () => { compareWith(v.id); }); if (on) act('Update', () => { editVersion(v.id, { s: S }); lists(); paintAll(); say('Updated ' + v.name); }); act('Rename', () => { renaming = v.id; lists(); }); act('Delete', () => remove(v)); vs.append(b, a);
+    act('Compare', () => { compareWith(v.id); }); act('Rename', () => { renaming = v.id; lists(); }); act('Delete', () => remove(v)); vs.append(a);
   }
-  const c = $('compare'); c.textContent = ''; const add = (p, v, t) => { const o = el('option', '', t); o.value = v; p.append(o); }; add(c, '', 'Off'); add(c, 'site', 'Your site today'); if (g().versions.length) { const q = el('optgroup'); q.label = 'Your versions'; for (const v of g().versions) add(q, v.id, v.name); c.append(q); } const q = el('optgroup'); q.label = 'Starting looks'; for (const p of PRESETS) add(q, p.id, p.name); c.append(q); c.value = g().compare; if (c.selectedIndex < 0) c.value = '';
+  options(); strip();
+}
+function options() { // the Compare menu
+  const c = $('compare'); c.textContent = ''; const add = (p, v, t) => { const o = el('option', '', t); o.value = v; p.append(o); }; add(c, '', 'Off'); add(c, 'site', 'Your site today'); if (g().versions.length) { const q = el('optgroup'); q.label = 'Your presets'; for (const v of g().versions) add(q, v.id, v.name); c.append(q); } const q = el('optgroup'); q.label = 'Starting looks'; for (const p of PRESETS) if (!p.own) add(q, p.id, p.name); c.append(q); c.value = g().compare; if (c.selectedIndex < 0) c.value = '';
+}
+// a new preset is saved on the click, with a name he can type over at once
+function saveNew() {
+  let n = g().versions.length + 1; while (g().versions.some((v) => v.name === 'Preset ' + n)) n++; const v = { id: 'v' + Date.now().toString(36), name: 'Preset ' + n, s: S, root: rootOf(g().from), at: Date.now() };
+  st.set({ versions: [...g().versions, v], from: v.id }); saveVersion(v); keepIt(); renaming = v.id; lists(); paintAll(); say('Saved. Type a name for it, or keep ' + v.name);
+}
+function saveOver() { const v = verOf(g().from); if (!v) return; const was = v.s; editVersion(v.id, { s: S }); lists(); paintAll(); say('Saved into ' + v.name, 'Undo', () => { editVersion(v.id, { s: was }); lists(); paintAll(); }); }
+// the row of his presets over the picture, in both views
+function strip() {
+  const box = $('strip'), had = box.contains(document.activeElement); box.textContent = ''; for (const v of g().versions) { const b = el('button', '', v.name); b.type = 'button'; b.dataset.id = v.id; b.setAttribute('aria-pressed', String(v.id === g().from)); b.onclick = () => begin(v.s, v.id); box.append(b); }
+  box.onkeydown = (e) => { const bs = [...box.children], i = bs.indexOf(e.target), k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (i < 0 || !k) return; e.preventDefault(); bs[(i + k + bs.length) % bs.length].click(); };
+  const on = box.querySelector('[aria-pressed=true]'); if (on && had) on.focus({ preventScroll: true }); if (on) box.scrollLeft = Math.max(0, on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2);
+}
+
+// ---- his real home page, with this laptop on its Framework card. The page (home/, a copy of site/) says how big the card is and when a mouse is on it
+const site = { size: null, h: 0, to: 0, move: null, busy: false, again: false, n: 0 }, onSite = () => g().view === 'site';
+function showView(v) {
+  st.set({ view: v }); document.querySelectorAll('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v))); $('app').classList.toggle('onsite', v === 'site'); $('home').hidden = v !== 'site';
+  if (v === 'site' && !$('homeFrame').src) { $('homeFrame').src = 'home/page.html'; setTimeout(() => { if (!site.size) $('homeWait').textContent = 'Your home page did not load here. Reload this page to try again.'; }, 15000); } fit();
+}
+function heard(e) {
+  if (e.source !== $('homeFrame').contentWindow || !e.data?.laptop) return; const m = e.data;
+  if (Array.isArray(m.size)) { site.size = m.size.map((q) => Math.max(1, Math.min(4000, +q || 1))); $('homeWait').hidden = true; } if ((m.hover === 0 || m.hover === 1) && !calm.matches) { site.move = { t: performance.now(), a: site.h }; site.to = m.hover; } paint();
+}
+function drawSite(now) { // true while the laptop on the page is still moving
+  if (site.move) { const e = (now - site.move.t) / 668; site.h = site.move.a + (site.to - site.move.a) * EASE(Math.max(0, e)); if (e >= 1) { site.h = site.to; site.move = null; } }
+  if (!site.size) return false; if (site.busy) { site.again = true; return !!site.move; } site.busy = true; const [w, h] = site.size, k = Math.min(2, 1000 / w, Math.max(1, (devicePixelRatio || 1) * site.scale)), W = Math.round(w * k), H = Math.round(h * k), cv = site.cv ??= el('canvas'); cv.width = W; cv.height = H;
+  A.update(S); const c = A.render(S, W * 2, H * 2, { fine: 2, time: clock, hover: site.h }), q = cv.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, W, H);
+  createImageBitmap(cv).then((picture) => { $('homeFrame').contentWindow.postMessage({ picture, n: ++site.n }, '*', [picture]); }).catch(() => {}).finally(() => { site.busy = false; if (site.again) { site.again = false; paint(); } }); return !!site.move;
 }
 function editVersion(id, patch) { const vs = g().versions.map((v) => (v.id === id ? { ...v, ...patch, at: Date.now() } : v)); st.set({ versions: vs }); saveVersion(vs.find((v) => v.id === id)); }
 function remove(v) { const was = g(); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? PRESETS[0].id : was.from, compare: was.compare === v.id ? '' : was.compare }); if (db) db.doc('versions/' + v.id).delete().catch(() => {}); lists(); fit(); paintAll();
   say('Deleted ' + v.name, 'Undo', () => { st.set({ versions: [...g().versions, v].sort((a, b) => a.at - b.at), gone: g().gone.filter((q) => q !== v.id) }); saveVersion(v); lists(); }); }
-function compareWith(id) { st.set({ compare: id }); $('compare').value = id; fit(); }
+function compareWith(id) { if (id && onSite()) showView('card'); /* two laptops only fit side by side on the card */ st.set({ compare: id }); $('compare').value = id; fit(); }
 let msgT; function say(t, act, f) { const m = $('msg'); m.textContent = t; if (act) { const b = el('button', 'tb', act); b.type = 'button'; b.style.cssText = 'height:26px;margin-left:8px;color:var(--text)'; b.onclick = () => { m.hidden = true; f(); }; m.append(b); } m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, act ? 8000 : 3500); }
 
 // ---- files and handing back
@@ -215,7 +256,7 @@ function words() {
   return out;
 }
 function sendBack() {
-  const w = words(), text = ['Laptop designer, my pick', ...(presetOf(g().from) ? [] : ['Version: ' + nameOf(g().from)]), 'Started from: ' + presetOf(rootOf(g().from)).name, ...(w.length ? ['Changed:', ...w] : ['No changes to it.']), '', 'Settings file:', JSON.stringify(file())].join('\n');
+  const w = words(), text = ['Laptop designer, my pick', ...(verOf(g().from) ? ['Preset: ' + nameOf(g().from)] : []), 'Started from: ' + presetOf(rootOf(g().from)).name, ...(w.length ? ['Changed:', ...w] : ['No changes to it.']), '', 'Settings file:', JSON.stringify(file())].join('\n');
   window.Tool.send('Send back to the chat', text); if (db) db.doc('designer/sent').set({ text, s: S, at: Date.now() }).catch(() => {});
 }
 
@@ -236,13 +277,13 @@ async function go() {
   buildPanel(); lists(); window.Tool.shell(st); fit(); syncPanel();
   document.querySelectorAll('[data-h]').forEach((b) => { b.onclick = () => setHover(+b.dataset.h); }); $('undo').onclick = () => step(past, future); $('redo').onclick = () => step(future, past);
   $('in').onclick = () => zoomTo(close * 1.4); $('out').onclick = () => zoomTo(close / 1.4); $('back').onclick = () => { look = null; close = 1; pan = [0, 0]; paint(); }; $('keep').onclick = keepAngle; $('compare').oninput = (e) => compareWith(e.target.value);
-  $('saveForm').onsubmit = (e) => { e.preventDefault(); const n = $('verName').value.trim() || 'Version ' + (g().versions.length + 1), v = { id: 'v' + Date.now().toString(36), name: n, s: S, root: rootOf(g().from), at: Date.now() }; st.set({ versions: [...g().versions, v], from: v.id }); $('verName').value = ''; saveVersion(v); keepIt(); lists(); paintAll(); say('Saved ' + n); };
+  $('saveNew').onclick = saveNew; $('saveOver').onclick = saveOver; document.querySelectorAll('[data-view]').forEach((b) => { b.onclick = () => showView(b.dataset.view); }); document.querySelectorAll('[data-wide]').forEach((b) => { b.onclick = () => { st.set({ wide: +b.dataset.wide }); fit(); }; }); addEventListener('message', heard); showView(g().view);
   const menu = (o) => { $('fileMenu').hidden = !o; $('files').setAttribute('aria-expanded', String(o)); }; $('files').onclick = (e) => { e.stopPropagation(); menu($('fileMenu').hidden); }; document.addEventListener('click', () => menu(false));
   $('dlSet').onclick = () => give(slug() + '.json', JSON.stringify(file(), null, 1)); $('opSet').onclick = () => $('file').click(); $('dlGlb').onclick = async () => { say('Making the 3D file'); const b = await glb(); if (window.claude?.use) give(slug() + '.zip', zip(slug() + '.glb', b)); else give(slug() + '.glb', new Blob([b])); };
   $('file').onchange = async (e) => { const f = e.target.files[0]; e.target.value = ''; if (!f) return; try { const j = JSON.parse(await f.text()), s = j.settings || j; if (!Object.keys(TODAY).some((k) => Object.hasOwn(s, k))) throw 0; change(clean(s), 'file' + Date.now()); say('Opened ' + f.name); } catch { say('That file has no laptop settings in it. Pick one saved from this page.'); } };
   $('send').onclick = sendBack;
   document.addEventListener('keydown', (e) => { if (!(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || (/^(text|number)$/.test(e.target.type) && !e.target.closest('.ctl'))) return; e.preventDefault(); if (e.target.blur && e.target !== document.body) e.target.blur(); e.shiftKey ? step(future, past) : step(past, future); });
-  new ResizeObserver(fit).observe($('stage')); hands($('viewA')); hands($('viewB'));
+  const seen = new ResizeObserver(fit); seen.observe($('stage')); seen.observe($('home')); hands($('viewA')); hands($('viewB'));
   pic = new Image(); pic.src = picture; await pic.decode(); await Promise.all(Object.entries(PATTERNS).map(async ([k, v]) => { const p = pats[k] = new Image(); p.src = v; await p.decode(); }));
   try { A = new Laptop(data, pic, pats); } catch { say('This browser cannot draw in 3D, so the laptop cannot show here.'); return; }
   paintAll(); soon(); connect();

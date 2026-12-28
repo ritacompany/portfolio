@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Laptop designer</title>
-<meta name="claude:search" content="A laptop designer with a live 3D laptop on a card and sliders for everything about how it looks: size, screen, frame, keyboard spacing, letters, trackpad, colours, surface and light. It starts from seven looks, keeps named versions side by side and saves a settings file or a 3D file. A dark tool with a right control panel, like a product configurator or a character creator.">
+<meta name="claude:search" content="A laptop designer with a live 3D laptop on a card and sliders for everything about how it looks: size, screen, frame, keyboard spacing, letters, trackpad, colours, surface and light. It starts from seven looks, saves presets, shows them on the real home page and saves a settings file or a 3D file. A dark tool with a right control panel, like a product configurator or a character creator.">
 <style>
 /* Tool starter: the look he picked for the Swipe library page (8 Dec 2026, round 2 board A) and the
    page builder reused (9 Dec). Aspekta, dark, rounded, quiet: no accent colour, selection is a lighter
@@ -212,9 +212,9 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .look span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.look i{font-style:normal;font-size:var(--fs-s);color:var(--dim)}
 .acts2{display:flex;gap:2px;padding:0 4px 8px 4px;flex-wrap:wrap}
 .acts2 button{font-size:var(--fs-s);color:var(--dim);padding:4px 6px;border-radius:var(--r-small)}.acts2 button:hover{color:var(--text);background:var(--fill2)}.acts2 button:active{background:var(--fill3)}
-.savebox{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:0 8px;margin-bottom:8px}
-.savebox input,.rename{height:34px;border-radius:var(--r-field);background:var(--fill);border:1px solid transparent;padding:0 10px;outline:none;width:100%}
-.savebox input:focus,.rename:focus{border-color:var(--line3)}
+.savebox{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;padding:0 8px;margin-bottom:8px}
+.rename{height:34px;border-radius:var(--r-field);background:var(--fill);border:1px solid transparent;padding:0 10px;outline:none;width:100%}
+.rename:focus{border-color:var(--line3)}
 /* controls: the name (drag it to change the value), then number, then a slider under both */
 .phead{border-bottom:0;padding-bottom:4px}
 /* top tabs: one solid block of icon buttons. Lower tabs: plain words on a line */
@@ -229,6 +229,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .group{border:0}.ghead{display:flex;align-items:center;justify-content:space-between;min-height:28px;margin-bottom:10px}.ghead h2{margin:0;font-size:inherit;font-weight:500}
 .ghead .gr{font-size:var(--fs-s);color:var(--muted);padding:5px 8px;border-radius:var(--r-small)}.ghead .gr:hover{color:var(--text);background:var(--fill2)}.ghead .gr:active{background:var(--fill3)}
 .rail .rl{display:none}
+.savebox .solid{padding:0 6px}.savebox .solid[hidden]{display:none}
+.views{display:flex;align-items:center;gap:12px;padding:8px 12px;border-bottom:1px solid var(--line);min-width:0}.views .seg{flex:none}.wides{display:none}.onsite .wides{display:inline-flex}
+.strip{display:flex;gap:4px;flex:1;min-width:0;overflow-x:auto;scrollbar-width:none}.strip::-webkit-scrollbar{display:none}.strip button{flex:none;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:7px 11px;border-radius:var(--r-ctl);color:var(--muted);border:1px solid var(--line)}.strip button:hover{color:var(--text);background:var(--fill)}.strip button:active{background:var(--fill2)}.strip button[aria-pressed=true]{color:var(--text);background:var(--fill3);border-color:transparent}.strip button:focus-visible{outline:2px solid #fff;outline-offset:-2px}
+#home{position:relative;flex:1;min-height:0;overflow:hidden;background:#141414}#home[hidden]{display:none}#homeFrame{position:absolute;top:0;border:0;transform-origin:0 0;background:#0f0f0f}#homeWait{position:absolute;inset:40% 0 auto;text-align:center;color:var(--muted)}
+.onsite .stage,.onsite .top .sel,.onsite .top .seg{display:none}
+.look .rename{flex:1;min-width:0;height:32px;margin:0 -2px 0 -11px}
 .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:var(--fs-s);color:var(--muted);margin-top:-2px;padding-bottom:4px}
 .group .hint{padding-bottom:12px}
 .ctl{display:grid;grid-template-columns:minmax(0,1fr) 28px 88px;align-items:center;column-gap:6px;padding-bottom:10px}
@@ -266,10 +272,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 @media (min-width:901px){.two .slot{width:var(--cw)}}
 @media (max-width:900px){
   body{overflow:visible}.centre{display:contents}
-  .top{order:0;position:relative;z-index:8}.stage{order:1;position:sticky;top:0;z-index:6;padding:12px 12px 60px;height:min(50dvh,470px);flex:none;overflow:hidden;border-bottom:1px solid var(--line);background:var(--stage)}
+  .top{order:0;position:relative;z-index:8}.views{order:1;flex-wrap:wrap}.strip{order:3;flex-basis:100%}.strip button,.views .seg button{min-height:40px}#home{order:1;flex:none;height:72dvh;border-bottom:1px solid var(--line)}.onsite #panelTabs{position:static}.stage{order:1;position:sticky;top:0;z-index:6;padding:12px 12px 60px;height:min(50dvh,470px);flex:none;overflow:hidden;border-bottom:1px solid var(--line);background:var(--stage)}
   .side{order:2;border:0}.panel{order:3}.looks{bottom:8px;right:112px;left:12px;justify-content:flex-start}.looks button{padding:0 10px}.top .saved{margin-left:auto}.top .sel{flex:1 1 100px;height:44px;order:3}.top .sp{display:none}.top .hold{order:4}.top #send{order:5}.top .hold .ghost,.top .solid{flex:none}.top .saved{order:1}.top .what{display:none}
   #starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hold .menu{right:0;top:50px}
-  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.savebox input,.savebox .solid{height:44px}.ctl .cp{width:34px;height:40px}.ctl.clr .cf input[type=text]{width:86px;padding:0 6px;font-size:15px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
+  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.savebox .solid{height:44px}.ctl .cp{width:34px;height:40px}.ctl.clr .cf input[type=text]{width:86px;padding:0 6px;font-size:15px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.rename{font-size:16px!important}.acts2 button{padding:9px 8px}
   /* on a phone or small tablet each side folds to one bar, on its own */
   .side[hidden],.panel[hidden]{display:none!important}.tabs .ib,.side [data-collapse]{display:grid}
   .rail:not([hidden]){display:block!important;width:auto;padding:6px 12px;border:0;border-bottom:1px solid var(--line)}.rail[data-rail=side]{order:2}.rail[data-rail=panel]{order:3}.rail .ib{width:100%;display:flex;align-items:center;justify-content:space-between;padding:0 8px}.rail .rl{display:block;font-weight:500}
@@ -280,15 +286,15 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 </style>
 </head>
 <body>
-<div class="app">
-  <aside class="side" data-part="side" aria-label="Looks and versions" data-scroll-ok>
-    <div class="brandrow"><span class="brand">Laptop designer</span><button class="ib" type="button" data-collapse="side" aria-label="Hide looks and versions" title="Hide looks and versions"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
-    <div><span class="label">Your versions</span>
-      <form class="savebox" id="saveForm"><input id="verName" type="text" maxlength="60" aria-label="Name for this version" placeholder="Name this version" autocomplete="off"><button class="solid" type="submit">Save</button></form>
+<div class="app" id="app">
+  <aside class="side" data-part="side" aria-label="Presets" data-scroll-ok>
+    <div class="brandrow"><span class="brand">Laptop designer</span><button class="ib" type="button" data-collapse="side" aria-label="Hide your presets" title="Hide your presets"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <div><span class="label">Your presets</span>
+      <div class="savebox"><button class="solid" type="button" id="saveOver" hidden>Save changes</button><button class="solid" type="button" id="saveNew">Save as a preset</button></div>
       <div id="versions"></div></div>
     <div><span class="label">Start from</span><div id="starts" class="nav"></div></div>
   </aside>
-  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show looks and versions" title="Show looks and versions"><span class="rl">Looks and versions</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show your presets" title="Show your presets"><span class="rl">Presets</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
   <main class="centre">
     <div class="top">
       <div class="seg" role="group" aria-label="Card state"><button type="button" data-h="0" aria-pressed="true">At rest</button><button type="button" data-h="1" aria-pressed="false">Hovered</button></div>
@@ -301,6 +307,9 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       <button class="solid" type="button" id="send">Send back</button>
       <input type="file" id="file" accept=".json,application/json" hidden>
     </div>
+    <div class="views"><div class="seg" role="group" aria-label="Where to see it"><button type="button" data-view="card" aria-pressed="true">Card</button><button type="button" data-view="site" aria-pressed="false">Your site</button></div>
+      <div class="strip" id="strip" role="group" aria-label="Your presets" data-scroll-ok></div>
+      <div class="seg wides" role="group" aria-label="Page width"><button type="button" data-wide="390">Phone</button><button type="button" data-wide="768">Tablet</button><button type="button" data-wide="1440">Desktop</button></div></div>
     <div class="stage" id="stage"><div class="cards" id="cards">
       <figure class="slot"><div class="card3d" id="cardA"><b>Mondai<br>Framework</b><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg><canvas id="viewA" role="img" aria-label="Your laptop. Drag to turn it."></canvas><em>Visual design<i>|</i>AI product<i>|</i>Web-first</em></div><figcaption>What you are changing</figcaption></figure>
       <figure class="slot" id="slotB" hidden><div class="card3d" id="cardB"><b>Mondai<br>Framework</b><svg class="go" viewBox="0 0 14 14" aria-hidden="true"><path d="M1.07693 0V2.15386H10.3277L0 12.4816L1.51847 14L11.8462 3.67232V12.9231H14V0H1.07693Z"/></svg><canvas id="viewB" role="img" aria-label="The laptop you are comparing with"></canvas><img id="siteB" alt="The laptop on your site today" hidden><em>Visual design<i>|</i>AI product<i>|</i>Web-first</em></div><figcaption id="capB"></figcaption></figure>
@@ -308,6 +317,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       <div class="zoom">      <button class="ib" type="button" id="out" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5"/></svg></button><button class="ib" type="button" id="in" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="9" r="5.5"/><path d="M13 13l4 4M6.5 9h5M9 6.5v5"/></svg></button></div>
       <div class="looks" id="looks" hidden><button class="solid" type="button" id="back">Back to card view</button><button class="solid" type="button" id="keep">Keep this angle</button></div>
     </div>
+    <div id="home" hidden><p id="homeWait">Opening your home page</p><iframe id="homeFrame" title="Your home page with this laptop on it"></iframe></div>
     <div id="msg" role="status" hidden></div>
   </main>
   <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls" tabindex="0"></div>
@@ -10211,7 +10221,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
      * @param  {Function} onError  Callback on errors
      * @param  {Object} options options
      */
-    parse(input, onDone, onError, options) {
+    parse(input, onDone, onError, options2) {
       const writer = new GLTFWriter();
       const plugins = [];
       for (let i = 0, il2 = this.pluginCallbacks.length; i < il2; i++) {
@@ -10219,12 +10229,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       }
       writer.setPlugins(plugins);
       writer.setTextureUtils(this.textureUtils);
-      writer.writeAsync(input, onDone, options).catch(onError);
+      writer.writeAsync(input, onDone, options2).catch(onError);
     }
-    parseAsync(input, options) {
+    parseAsync(input, options2) {
       const scope = this;
       return new Promise(function(resolve, reject) {
-        scope.parse(input, resolve, reject, options);
+        scope.parse(input, resolve, reject, options2);
       });
     }
   };
@@ -10395,7 +10405,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
      * @param  {Function} onDone  Callback on completed
      * @param  {Object} options options
      */
-    async writeAsync(input, onDone, options = {}) {
+    async writeAsync(input, onDone, options2 = {}) {
       this.options = Object.assign({
         // default options
         binary: false,
@@ -10404,7 +10414,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         maxTextureSize: Infinity,
         animations: [],
         includeCustomExtensions: false
-      }, options);
+      }, options2);
       if (this.options.animations.length > 0) {
         this.options.trs = true;
       }
@@ -10413,7 +10423,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       const writer = this;
       const buffers = writer.buffers;
       const json = writer.json;
-      options = writer.options;
+      options2 = writer.options;
       const extensionsUsed = writer.extensionsUsed;
       const extensionsRequired = writer.extensionsRequired;
       const blob = new Blob(buffers, { type: "application/octet-stream" });
@@ -10422,7 +10432,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       if (extensionsUsedList.length > 0) json.extensionsUsed = extensionsUsedList;
       if (extensionsRequiredList.length > 0) json.extensionsRequired = extensionsRequiredList;
       if (json.buffers && json.buffers.length > 0) json.buffers[0].byteLength = blob.size;
-      if (options.binary === true) {
+      if (options2.binary === true) {
         const reader = new FileReader();
         reader.readAsArrayBuffer(blob);
         reader.onloadend = function() {
@@ -10475,11 +10485,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
      */
     serializeUserData(object, objectDef) {
       if (Object.keys(object.userData).length === 0) return;
-      const options = this.options;
+      const options2 = this.options;
       const extensionsUsed = this.extensionsUsed;
       try {
         const json = JSON.parse(JSON.stringify(object.userData));
-        if (options.includeCustomExtensions && json.gltfExtensions) {
+        if (options2.includeCustomExtensions && json.gltfExtensions) {
           if (objectDef.extensions === void 0) objectDef.extensions = {};
           for (const extensionName in json.gltfExtensions) {
             objectDef.extensions[extensionName] = json.gltfExtensions[extensionName];
@@ -10830,7 +10840,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const writer = this;
         const cache = writer.cache;
         const json = writer.json;
-        const options = writer.options;
+        const options2 = writer.options;
         const pending = writer.pending;
         if (!cache.images.has(image)) cache.images.set(image, {});
         const cachedImages = cache.images.get(image);
@@ -10839,8 +10849,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         if (!json.images) json.images = [];
         const imageDef = { mimeType };
         const canvas = getCanvas();
-        canvas.width = Math.min(image.width, options.maxTextureSize);
-        canvas.height = Math.min(image.height, options.maxTextureSize);
+        canvas.width = Math.min(image.width, options2.maxTextureSize);
+        canvas.height = Math.min(image.height, options2.maxTextureSize);
         const ctx = canvas.getContext("2d", {
           willReadFrequently: true
         });
@@ -10852,7 +10862,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
           if (format !== kt) {
             console.error("GLTFExporter: Only RGBAFormat is supported.", format);
           }
-          if (image.width > options.maxTextureSize || image.height > options.maxTextureSize) {
+          if (image.width > options2.maxTextureSize || image.height > options2.maxTextureSize) {
             console.warn("GLTFExporter: Image size is bigger than maxTextureSize", image);
           }
           const data = new Uint8ClampedArray(image.height * image.width * 4);
@@ -10870,7 +10880,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
             throw new Error("THREE.GLTFExporter: Invalid image type. Use HTMLImageElement, HTMLCanvasElement, ImageBitmap or OffscreenCanvas.");
           }
         }
-        if (options.binary === true) {
+        if (options2.binary === true) {
           pending.push(
             getToBlobPromise(canvas, mimeType).then((blob) => writer.processBufferViewImage(blob)).then((bufferViewIndex) => {
               imageDef.bufferView = bufferViewIndex;
@@ -10917,13 +10927,13 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
      */
     async processTextureAsync(map) {
       const writer = this;
-      const options = writer.options;
+      const options2 = writer.options;
       const cache = this.cache;
       const json = this.json;
       if (cache.textures.has(map)) return cache.textures.get(map);
       if (!json.textures) json.textures = [];
       if (map instanceof Bh) {
-        map = await this.decompressTextureAsync(map, options.maxTextureSize);
+        map = await this.decompressTextureAsync(map, options2.maxTextureSize);
       }
       let mimeType = map.userData.mimeType;
       if (mimeType === "image/webp") mimeType = "image/png";
@@ -11391,11 +11401,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
      */
     async processNodeAsync(object) {
       const json = this.json;
-      const options = this.options;
+      const options2 = this.options;
       const nodeMap = this.nodeMap;
       if (!json.nodes) json.nodes = [];
       const nodeDef = {};
-      if (options.trs) {
+      if (options2.trs) {
         const rotation = object.quaternion.toArray();
         const position = object.position.toArray();
         const scale = object.scale.toArray();
@@ -11429,7 +11439,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         const children = [];
         for (let i = 0, l = object.children.length; i < l; i++) {
           const child = object.children[i];
-          if (child.visible || options.onlyVisible === false) {
+          if (child.visible || options2.onlyVisible === false) {
             const nodeIndex2 = await this.processNodeAsync(child);
             if (nodeIndex2 !== null) children.push(nodeIndex2);
           }
@@ -11449,7 +11459,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
      */
     async processSceneAsync(scene) {
       const json = this.json;
-      const options = this.options;
+      const options2 = this.options;
       if (!json.scenes) {
         json.scenes = [];
         json.scene = 0;
@@ -11460,7 +11470,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       const nodes = [];
       for (let i = 0, l = scene.children.length; i < l; i++) {
         const child = scene.children[i];
-        if (child.visible || options.onlyVisible === false) {
+        if (child.visible || options2.onlyVisible === false) {
           const nodeIndex = await this.processNodeAsync(child);
           if (nodeIndex !== null) nodes.push(nodeIndex);
         }
@@ -11484,7 +11494,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
      * @param {THREE.Object3D|Array<THREE.Object3D>} input
      */
     async processInputAsync(input) {
-      const options = this.options;
+      const options2 = this.options;
       input = input instanceof Array ? input : [input];
       await this._invokeAllAsync(function(ext) {
         ext.beforeParse && ext.beforeParse(input);
@@ -11503,8 +11513,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       for (let i = 0; i < this.skins.length; ++i) {
         this.processSkin(this.skins[i]);
       }
-      for (let i = 0; i < options.animations.length; ++i) {
-        this.processAnimation(options.animations[i], input[0]);
+      for (let i = 0; i < options2.animations.length; ++i) {
+        this.processAnimation(options2.animations[i], input[0]);
       }
       await this._invokeAllAsync(function(ext) {
         ext.afterParse && ext.afterParse(input);
@@ -12410,10 +12420,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   };
   var pre = (o) => ({ metal: 0, rim: 0.1, ...o });
   var PRESETS = [
-    { id: "mine", name: "Your laptop", s: { width: 37.65, depth: 26.6, baseThick: 2.1, corner: 1.3, edge: 0.74, lidHeight: 23.9, lidThick: 0.6, lidAngle: 99, thumb: 4.05, frameL: 0.2, frameR: 0.2, frameT: 0.54, frameB: 2.16, rim: 0.24, screenRound: 0, screenDepth: 0.2, notchW: 3.4, notchH: 0.9, kbW: 29.5, kbY: 3.65, gapX: 0.28, gapY: 0.28, keyHeight: 0.43, keyEdge: 0.04, keySink: 0.17, keyLayout: "popspace", padW: 15.6, padH: 10, padY: -9.3, padRound: 1.64, padDepth: -0.03, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.25, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.1, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
-    // his settings of 28 December: what the page opens with and resets go back to
+    // his own laptops of 28 December, put in his presets once; after that they are his to rename or delete. The first is what the page opens with
+    { id: "slim", own: true, name: "Slim and sharp", s: { width: 38.05, depth: 26.6, baseThick: 1.25, corner: 0.55, edge: 0, lidHeight: 29.55, lidThick: 0.65, lidAngle: 99, thumb: 4.05, frameL: 0.425, frameR: 0.425, frameT: 3.91, frameB: 3.01, rim: 0.28, screenRound: 0.51, screenDepth: 0.19, notchW: 3.55, notchH: 0.9, kbW: 31.3, kbH: 12.15, kbY: 3.7, gapX: 0.16, gapY: 0.31, keyHeight: 0.21, keyRound: 0.09, keyEdge: 0.04, keyTaper: 0.13, keySink: 0.15, keyLayout: "one", letterSize: 0.74, letterSpace: -0.03, letterWeight: 380, padW: 14.5, padH: 7.7, padY: -7.8, padRound: 0.57, padDepth: -0.09, cCase: "#18191b", cSides: "#27282a", cBack: "#18191b", cRim: "#0c0d0d", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.18, shine: 0.37, metal: 0.16, glowLook: "soft", glow: 0.23, glowReach: 0.4, glowRoom: 0.15, glowHaze: 0.15, glowDim: 0.35, glowFlicker: 0 } },
+    { id: "mine", own: true, name: "Thick and rounded", s: { width: 37.65, depth: 26.6, baseThick: 2.1, corner: 1.3, edge: 0.74, lidHeight: 23.9, lidThick: 0.6, lidAngle: 99, thumb: 4.05, frameL: 0.2, frameR: 0.2, frameT: 0.54, frameB: 2.16, rim: 0.24, screenRound: 0, screenDepth: 0.2, notchW: 3.4, notchH: 0.9, kbW: 29.5, kbY: 3.65, gapX: 0.28, gapY: 0.28, keyHeight: 0.43, keyEdge: 0.04, keySink: 0.17, keyLayout: "popspace", padW: 15.6, padH: 10, padY: -9.3, padRound: 1.64, padDepth: -0.03, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.25, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.1, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
     { id: "today", name: "Laptop on the site", s: {} },
-    { id: "pick1228", name: "Your earlier pick", s: { width: 37.2, depth: 25.2, rim: 0.21, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.13, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.17, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
+    { id: "pick1228", own: true, name: "First pick", s: { width: 37.2, depth: 25.2, rim: 0.21, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.13, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.17, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
     { id: "lowpoly", name: "Low-poly", s: pre({
       width: 36.5,
       depth: 25.9,
@@ -13718,11 +13729,14 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     if (x2 !== void 0) e.textContent = x2;
     return e;
   };
-  var st = window.Tool.store("laptop-designer-v1", { s: clean(PRESETS[0].s), from: PRESETS[0].id, at: 0, home: 0, versions: [], gone: [], compare: "", tab: "shape", sub: {} });
+  var st = window.Tool.store("laptop-designer-v1", { s: clean(PRESETS[0].s), from: PRESETS[0].id, at: 0, home: 0, seeded: 0, view: "card", wide: 1440, versions: [], gone: [], compare: "", tab: "shape", sub: {} });
   var g = () => st.get();
   var presetOf = (id2) => PRESETS.find((p2) => p2.id === id2);
   var sameLook = (a, b) => Object.keys(TODAY).every((k2) => a[k2] === b[k2]);
-  if (!g().home) st.set({ home: 1, from: g().from === "today" ? PRESETS[0].id : g().from });
+  if (!g().home) st.set({ home: 1, from: g().from === "today" ? "mine" : g().from });
+  var OWN = PRESETS.filter((p2) => p2.own).map((p2, i) => ({ id: p2.id, name: p2.name, s: clean(p2.s), root: p2.id, at: i + 1 }));
+  var atHome = (from, s) => from === "mine" && sameLook(clean(s), OWN[0].s) ? OWN[0].id : from;
+  if (!g().seeded) st.set({ seeded: 1, versions: [...OWN.filter((v) => !g().versions.some((q2) => q2.id === v.id)), ...g().versions], from: atHome(g().from, g().s) });
   var S2 = clean(g().s);
   var hover = 0;
   var hoverTo = 0;
@@ -13732,14 +13746,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   var A2;
   var B2;
   var T;
-  var start = () => {
-    const p2 = presetOf(g().from);
-    if (p2) return clean({ ...p2.s });
-    const v = g().versions.find((q2) => q2.id === g().from);
-    return v ? clean(v.s) : clean(PRESETS[0].s);
-  };
+  var verOf = (id2) => g().versions.find((v) => v.id === id2);
+  var start = () => clean((verOf(g().from) || presetOf(g().from) || PRESETS[0]).s);
   var rootOf = (id2) => presetOf(id2)?.id || g().versions.find((v) => v.id === id2)?.root || "today";
-  var nameOf = (id2) => presetOf(id2)?.name || g().versions.find((v) => v.id === id2)?.name || "Your laptop";
+  var nameOf = (id2) => verOf(id2)?.name || presetOf(id2)?.name || PRESETS[0].name;
   var past = [];
   var future = [];
   var lastKey = "";
@@ -13801,7 +13811,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     pushing = true;
     dirty = false;
     try {
-      await db.doc("designer/state").set({ s: S2, from: g().from, at: g().at, home: 1 });
+      await db.doc("designer/state").set({ s: S2, from: g().from, at: g().at, home: 1, seeded: 1 });
     } catch {
     }
     pushing = false;
@@ -13828,11 +13838,16 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       if (now.exists && (now.data().at || 0) > g().at && !past.length) {
         S2 = clean(now.data().s);
         const f = now.data().from || "today";
-        st.set({ s: S2, from: f === "today" && !now.data().home ? PRESETS[0].id : f, at: now.data().at });
+        st.set({ s: S2, from: atHome(f === "today" && !now.data().home ? "mine" : f, S2), at: now.data().at });
       }
       const all = new Map(vs.docs.map((x2) => [x2.id, { id: x2.id, ...x2.data() }]));
       for (const id2 of g().gone) if (all.delete(id2)) d2.doc("versions/" + id2).delete().catch(() => {
       });
+      if (now.exists && now.data().seeded) st.set({ versions: g().versions.filter((v) => v.at > OWN.length || all.has(v.id)) });
+      else {
+        dirty = true;
+        setTimeout(push);
+      }
       for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) {
         all.set(v.id, v);
         saveVersion(v);
@@ -14202,6 +14217,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     });
     for (const gr2 of GROUPS) $("sub-" + gr2.id).classList.toggle("did", !gr2.b.hidden);
     for (const [t2] of TABS) $("top-" + t2).classList.toggle("did", inTab(t2).some((q3) => !q3.b.hidden));
+    const mine = verOf(g().from), moved = mine && !sameLook(clean(mine.s), S2);
+    $("saveOver").hidden = !moved;
+    $("saveNew").textContent = moved ? "Save as new" : "Save as a preset";
+    if (mine) $("saveOver").setAttribute("aria-label", "Save changes to " + mine.name);
     $("undo").disabled = !past.length;
     $("redo").disabled = !future.length;
     $("undo").style.opacity = past.length ? 1 : 0.35;
@@ -14269,10 +14288,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     const c2 = g().compare;
     if (!c2) return null;
     if (c2 === "site") return "site";
+    const v = verOf(c2);
+    if (v) return clean(v.s);
     const p2 = presetOf(c2);
-    if (p2) return { ...clean(p2.s), ...Object.fromEntries(VIEW.map((k2) => [k2, S2[k2]])) };
-    const v = g().versions.find((q2) => q2.id === c2);
-    return v ? clean(v.s) : null;
+    return p2 ? { ...clean(p2.s), ...Object.fromEntries(VIEW.map((k2) => [k2, S2[k2]])) } : null;
   };
   function frame(now) {
     due = 0;
@@ -14294,6 +14313,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       syncPanel();
       panelDue = false;
     }
+    if (onSite()) {
+      if (drawSite(now) && !due) due = requestAnimationFrame(frame);
+      return;
+    }
     dress($("cardA"), S2);
     drawTo($("viewA"), A2, S2);
     const o = other();
@@ -14310,6 +14333,17 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     $("keep").hidden = !look;
   }
   function fit() {
+    if (onSite()) {
+      const s2 = $("home"), W2 = g().wide, w3 = s2.clientWidth, h2 = s2.clientHeight;
+      if (!w3) return;
+      const k2 = site.scale = Math.min(1, w3 / W2), f = $("homeFrame").style;
+      f.width = W2 + "px";
+      f.height = Math.round(h2 / k2) + "px";
+      f.transform = `scale(${k2})`;
+      f.left = Math.max(0, (w3 - W2 * k2) / 2) + "px";
+      document.querySelectorAll("[data-wide]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.wide === W2)));
+      return paint();
+    }
     const o = other(), two = !!o, s = $("stage"), c2 = getComputedStyle(s), w2 = s.clientWidth - parseFloat(c2.paddingLeft) * 2, h = s.clientHeight - parseFloat(c2.paddingTop) - parseFloat(c2.paddingBottom) - (two ? 30 : 0);
     $("cards").classList.toggle("two", two);
     $("slotB").hidden = !two;
@@ -14367,6 +14401,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     const at2 = g().from, box = $("starts");
     box.textContent = "";
     for (const p2 of PRESETS) {
+      if (p2.own) continue;
       const b = el2("button", "look");
       b.type = "button";
       b.setAttribute("aria-current", String(at2 === p2.id));
@@ -14376,20 +14411,35 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     }
     const vs = $("versions");
     vs.textContent = "";
-    if (!g().versions.length) vs.append(Object.assign(el2("p", "hint", "Save a version to keep it here and compare it with others."), { style: "padding:0 8px" }));
+    if (!g().versions.length) vs.append(Object.assign(el2("p", "hint", "Nothing saved yet. Save the laptop you have now and it stays here."), { style: "padding:0 8px" }));
     for (const v of g().versions) {
       const on = at2 === v.id;
+      const b = el2("button", "look"), name = el2("span", "", v.name);
+      b.type = "button";
+      b.setAttribute("aria-current", String(on));
+      b.append(thumb(v.id, v.s), name);
+      b.onclick = () => begin(v.s, v.id);
+      vs.append(b);
       if (renaming === v.id) {
-        const i = el2("input", "rename");
+        const r = el2("div", "look"), i = el2("input", "rename");
+        r.append(b.firstChild, i);
+        b.replaceWith(r);
         i.value = v.name;
         i.maxLength = 60;
         i.setAttribute("aria-label", "New name");
         const done = (ok) => {
           if (renaming !== v.id) return;
           renaming = "";
-          const n2 = i.value.trim();
-          if (ok && n2) editVersion(v.id, { name: n2 });
-          lists();
+          const n2 = i.value.trim(), named = ok && n2 && n2 !== v.name;
+          if (named) {
+            v.name = name.textContent = n2;
+            editVersion(v.id, { name: n2 });
+            for (const q2 of a.children) q2.setAttribute("aria-label", q2.textContent + " " + n2);
+            strip();
+            options();
+          }
+          b.prepend(r.firstChild);
+          r.replaceWith(b);
           fit();
         };
         i.onkeydown = (e) => {
@@ -14397,38 +14447,30 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
           if (e.key === "Escape") done(false);
         };
         i.onblur = () => done(true);
-        vs.append(i);
-        setTimeout(() => i.select());
-        continue;
+        i.focus();
+        i.select();
       }
-      const b = el2("button", "look");
-      b.type = "button";
-      b.setAttribute("aria-current", String(on));
-      b.append(thumb(v.id, v.s), el2("span", "", v.name));
-      b.onclick = () => begin(v.s, v.id);
       const a = el2("div", "acts2"), act = (t2, f) => {
-        const q3 = el2("button", "", t2);
-        q3.type = "button";
-        q3.setAttribute("aria-label", t2 + " " + v.name);
-        q3.onclick = f;
-        a.append(q3);
+        const q2 = el2("button", "", t2);
+        q2.type = "button";
+        q2.setAttribute("aria-label", t2 + " " + v.name);
+        q2.onclick = f;
+        a.append(q2);
       };
       act("Compare", () => {
         compareWith(v.id);
-      });
-      if (on) act("Update", () => {
-        editVersion(v.id, { s: S2 });
-        lists();
-        paintAll();
-        say("Updated " + v.name);
       });
       act("Rename", () => {
         renaming = v.id;
         lists();
       });
       act("Delete", () => remove(v));
-      vs.append(b, a);
+      vs.append(a);
     }
+    options();
+    strip();
+  }
+  function options() {
     const c2 = $("compare");
     c2.textContent = "";
     const add = (p2, v, t2) => {
@@ -14440,16 +14482,124 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     add(c2, "site", "Your site today");
     if (g().versions.length) {
       const q3 = el2("optgroup");
-      q3.label = "Your versions";
+      q3.label = "Your presets";
       for (const v of g().versions) add(q3, v.id, v.name);
       c2.append(q3);
     }
     const q2 = el2("optgroup");
     q2.label = "Starting looks";
-    for (const p2 of PRESETS) add(q2, p2.id, p2.name);
+    for (const p2 of PRESETS) if (!p2.own) add(q2, p2.id, p2.name);
     c2.append(q2);
     c2.value = g().compare;
     if (c2.selectedIndex < 0) c2.value = "";
+  }
+  function saveNew() {
+    let n2 = g().versions.length + 1;
+    while (g().versions.some((v2) => v2.name === "Preset " + n2)) n2++;
+    const v = { id: "v" + Date.now().toString(36), name: "Preset " + n2, s: S2, root: rootOf(g().from), at: Date.now() };
+    st.set({ versions: [...g().versions, v], from: v.id });
+    saveVersion(v);
+    keepIt();
+    renaming = v.id;
+    lists();
+    paintAll();
+    say("Saved. Type a name for it, or keep " + v.name);
+  }
+  function saveOver() {
+    const v = verOf(g().from);
+    if (!v) return;
+    const was = v.s;
+    editVersion(v.id, { s: S2 });
+    lists();
+    paintAll();
+    say("Saved into " + v.name, "Undo", () => {
+      editVersion(v.id, { s: was });
+      lists();
+      paintAll();
+    });
+  }
+  function strip() {
+    const box = $("strip"), had = box.contains(document.activeElement);
+    box.textContent = "";
+    for (const v of g().versions) {
+      const b = el2("button", "", v.name);
+      b.type = "button";
+      b.dataset.id = v.id;
+      b.setAttribute("aria-pressed", String(v.id === g().from));
+      b.onclick = () => begin(v.s, v.id);
+      box.append(b);
+    }
+    box.onkeydown = (e) => {
+      const bs2 = [...box.children], i = bs2.indexOf(e.target), k2 = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (i < 0 || !k2) return;
+      e.preventDefault();
+      bs2[(i + k2 + bs2.length) % bs2.length].click();
+    };
+    const on = box.querySelector("[aria-pressed=true]");
+    if (on && had) on.focus({ preventScroll: true });
+    if (on) box.scrollLeft = Math.max(0, on.offsetLeft - box.offsetLeft - (box.clientWidth - on.offsetWidth) / 2);
+  }
+  var site = { size: null, h: 0, to: 0, move: null, busy: false, again: false, n: 0 };
+  var onSite = () => g().view === "site";
+  function showView(v) {
+    st.set({ view: v });
+    document.querySelectorAll("[data-view]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.view === v)));
+    $("app").classList.toggle("onsite", v === "site");
+    $("home").hidden = v !== "site";
+    if (v === "site" && !$("homeFrame").src) {
+      $("homeFrame").src = "home/page.html";
+      setTimeout(() => {
+        if (!site.size) $("homeWait").textContent = "Your home page did not load here. Reload this page to try again.";
+      }, 15e3);
+    }
+    fit();
+  }
+  function heard(e) {
+    if (e.source !== $("homeFrame").contentWindow || !e.data?.laptop) return;
+    const m = e.data;
+    if (Array.isArray(m.size)) {
+      site.size = m.size.map((q2) => Math.max(1, Math.min(4e3, +q2 || 1)));
+      $("homeWait").hidden = true;
+    }
+    if ((m.hover === 0 || m.hover === 1) && !calm.matches) {
+      site.move = { t: performance.now(), a: site.h };
+      site.to = m.hover;
+    }
+    paint();
+  }
+  function drawSite(now) {
+    if (site.move) {
+      const e = (now - site.move.t) / 668;
+      site.h = site.move.a + (site.to - site.move.a) * EASE(Math.max(0, e));
+      if (e >= 1) {
+        site.h = site.to;
+        site.move = null;
+      }
+    }
+    if (!site.size) return false;
+    if (site.busy) {
+      site.again = true;
+      return !!site.move;
+    }
+    site.busy = true;
+    const [w2, h] = site.size, k2 = Math.min(2, 1e3 / w2, Math.max(1, (devicePixelRatio || 1) * site.scale)), W2 = Math.round(w2 * k2), H2 = Math.round(h * k2), cv = site.cv ??= el2("canvas");
+    cv.width = W2;
+    cv.height = H2;
+    A2.update(S2);
+    const c2 = A2.render(S2, W2 * 2, H2 * 2, { fine: 2, time: clock, hover: site.h }), q2 = cv.getContext("2d");
+    q2.imageSmoothingQuality = "high";
+    q2.drawImage(c2, 0, 0, W2, H2);
+    createImageBitmap(cv).then((picture) => {
+      $("homeFrame").contentWindow.postMessage({ picture, n: ++site.n }, "*", [picture]);
+    }).catch(() => {
+    }).finally(() => {
+      site.busy = false;
+      if (site.again) {
+        site.again = false;
+        paint();
+      }
+    });
+    return !!site.move;
   }
   function editVersion(id2, patch) {
     const vs = g().versions.map((v) => v.id === id2 ? { ...v, ...patch, at: Date.now() } : v);
@@ -14471,6 +14621,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     });
   }
   function compareWith(id2) {
+    if (id2 && onSite()) showView("card");
     st.set({ compare: id2 });
     $("compare").value = id2;
     fit();
@@ -14591,7 +14742,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     return out;
   }
   function sendBack() {
-    const w2 = words(), text = ["Laptop designer, my pick", ...presetOf(g().from) ? [] : ["Version: " + nameOf(g().from)], "Started from: " + presetOf(rootOf(g().from)).name, ...w2.length ? ["Changed:", ...w2] : ["No changes to it."], "", "Settings file:", JSON.stringify(file())].join("\n");
+    const w2 = words(), text = ["Laptop designer, my pick", ...verOf(g().from) ? ["Preset: " + nameOf(g().from)] : [], "Started from: " + presetOf(rootOf(g().from)).name, ...w2.length ? ["Changed:", ...w2] : ["No changes to it."], "", "Settings file:", JSON.stringify(file())].join("\n");
     window.Tool.send("Send back to the chat", text);
     if (db) db.doc("designer/sent").set({ text, s: S2, at: Date.now() }).catch(() => {
     });
@@ -14659,17 +14810,19 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     };
     $("keep").onclick = keepAngle;
     $("compare").oninput = (e) => compareWith(e.target.value);
-    $("saveForm").onsubmit = (e) => {
-      e.preventDefault();
-      const n2 = $("verName").value.trim() || "Version " + (g().versions.length + 1), v = { id: "v" + Date.now().toString(36), name: n2, s: S2, root: rootOf(g().from), at: Date.now() };
-      st.set({ versions: [...g().versions, v], from: v.id });
-      $("verName").value = "";
-      saveVersion(v);
-      keepIt();
-      lists();
-      paintAll();
-      say("Saved " + n2);
-    };
+    $("saveNew").onclick = saveNew;
+    $("saveOver").onclick = saveOver;
+    document.querySelectorAll("[data-view]").forEach((b) => {
+      b.onclick = () => showView(b.dataset.view);
+    });
+    document.querySelectorAll("[data-wide]").forEach((b) => {
+      b.onclick = () => {
+        st.set({ wide: +b.dataset.wide });
+        fit();
+      };
+    });
+    addEventListener("message", heard);
+    showView(g().view);
     const menu = (o) => {
       $("fileMenu").hidden = !o;
       $("files").setAttribute("aria-expanded", String(o));
@@ -14707,7 +14860,9 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       if (e.target.blur && e.target !== document.body) e.target.blur();
       e.shiftKey ? step(future, past) : step(past, future);
     });
-    new ResizeObserver(fit).observe($("stage"));
+    const seen = new ResizeObserver(fit);
+    seen.observe($("stage"));
+    seen.observe($("home"));
     hands($("viewA"));
     hands($("viewB"));
     pic = new Image();
