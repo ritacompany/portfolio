@@ -1,0 +1,17 @@
+// Proves the turning page: all 144 angles load, dragging and arrows turn it, backgrounds differ, the screen's green never changes, it fits a phone.  node turn.cjs [black]
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), web = require('http').createServer((q, r) => { const f = path.join(__dirname, 'page', path.normalize(q.url.split('?')[0])); fs.readFile(f, (e, d) => { r.writeHead(e ? 404 : 200, { 'content-type': f.endsWith('.webp') ? 'image/webp' : 'text/html' }); r.end(d); }); });
+(async () => {
+  await new Promise((r) => web.listen(0, '127.0.0.1', r));
+  const only = process.argv[2] ? [process.argv[2]] : ['black', 'white', 'grey'], b = await chromium.launch(), bad = [], say = (ok, t) => { console.log((ok ? 'ok   ' : 'FAIL ') + t); if (!ok) bad.push(t); }, p = await b.newPage({ viewport: { width: 1280, height: 860 } }), errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.on('response', (r) => { if (r.status() > 399 && r.url().includes('turn/') && only.length > 1) errs.push(r.url().slice(-20)); });
+  await p.goto(`http://127.0.0.1:${web.address().port}/index.html`); const at = () => p.evaluate(() => document.getElementById('turn').dataset.frame), shot = async () => (await p.locator('#turn').screenshot()).toString('base64'), seen = {};
+  for (const bg of only) {
+    await p.click(`[data-bg=${bg}]`); await p.click('[data-a="32"]'); await p.waitForFunction(() => document.getElementById('wait').hidden, null, { timeout: 30000 }); await p.waitForTimeout(1200);
+    const n = await p.evaluate(async (bg) => { let n = 0; for (let i = 0; i < 48; i++) { const q = new Image(); q.src = `turn/${bg}-${String(i).padStart(2, '0')}.webp`; await q.decode().then(() => n++, () => {}); } return n; }, bg); say(n === 48, `${bg}: ${n} of 48 angles load`);
+    const f = await p.evaluate(async (bg) => { const q = new Image(); q.src = `turn/${bg}-04.webp`; await q.decode(); const c = document.createElement('canvas'); c.width = q.width; c.height = q.height; const x = c.getContext('2d'); x.drawImage(q, 0, 0); return [...x.getImageData(Math.round(q.width * .5), Math.round(q.height * .28), 1, 1).data].slice(0, 3); }, bg); seen[bg] = f; say(Math.hypot(f[0] - 58, f[1] - 241, f[2] - 70) < 14, `${bg}: screen green is ${f}`);
+    const s = await at(), q = await p.locator('#turn').boundingBox(); await p.mouse.move(q.x + 200, q.y + 300); await p.mouse.down(); await p.mouse.move(q.x + 420, q.y + 300, { steps: 6 }); await p.mouse.up(); await p.waitForTimeout(1200); say(s !== await at() && (await at()).startsWith(bg), `${bg}: dragging turns it (${s} to ${await at()})`);
+    seen[bg + 'pic'] = await shot();
+  }
+  if (only.length > 1) say(new Set(only.map((k) => seen[k + 'pic'])).size === 3, 'the three backgrounds look different');
+  const a = await at(); await p.locator('#turn').focus(); await p.keyboard.press('ArrowRight'); await p.waitForTimeout(200); say(a !== await at(), 'arrow keys turn it'); await p.click('[data-a="212"]'); await p.waitForTimeout(1500); say(/-28$/.test(await at()), 'Back goes to the back');
+  await p.setViewportSize({ width: 390, height: 844 }); await p.waitForTimeout(300); say(await p.evaluate(() => document.documentElement.scrollWidth <= 390), 'fits a phone'); say(!errs.length, 'no errors ' + errs.slice(0, 3)); await b.close(); console.log(bad.length ? 'NOT PROVED' : 'TURN PROVED'); process.exit(bad.length ? 1 : 0);
+})();

@@ -2,12 +2,13 @@
 # Sizes were worked out from the photo: seen from 32 degrees to the side and 18 above. Centimetres.
 # Usage: python computer.py <laptop-designer folder> <out.png> key=value...   (spin tip close aim=x,y,z size samples bg)
 import os, sys
-here = os.path.dirname(os.path.abspath(__file__)); A = dict(finish='clear', tint='#ffffff', deep='0', bg='#bdbebb', spin='32', tip='18', close='1', aim='-.5,0,22.6', size='735', samples='48', blend='', tex=''); des, out = sys.argv[1:3]; A.update(a.split('=', 1) for a in sys.argv[3:])
+here = os.path.dirname(os.path.abspath(__file__)); A = dict(finish='clear', tint='#ffffff', deep='0', bg='#bdbebb', spin='32', tip='18', close='1', aim='-.5,0,22.6', size='735', samples='48', blend='', tex='', stage='grey', frames='0', only=''); des, out = sys.argv[1:3]; A.update(a.split('=', 1) for a in sys.argv[3:])
 cdir = os.path.join(here, '../laptop-clear'); sys.argv = [sys.argv[0], des, os.path.join(cdir, 'settings.json'), out]; src = open(os.path.join(cdir, 'clear.py')).read(); exec(compile(src[:src.index('# ---- base: a hollow clear case')], 'clear.py', 'exec')); FROST, IOR, tex = False, 1.49, ''
 s_ = open(os.path.join(cdir, 'real/laptop.py')).read(); exec(compile(s_[s_.index('# ---- materials'):s_.index('# ---- moulding')], 'materials', 'exec'))
 CASE = poly('case', 0, 0, .035); FINE = poly('fine', 0, 0, .1); KW_, KB_ = solid_('white key', '#e9e8e3', .42, 0, .25, 90, .0015), solid_('black key', '#121214', .42, 0, .25, 90, .0015); GREY = solid_('grey', '#2b2d31', .45); DARK = solid_('dark', '#060607', .34, 0, .1, 30, .002); PLAS = solid_('black', '#08080a', .45, 0, .3, 90, .002); INK = solid_('ink', '#d6d7d3', .6); BLU, ORG, RED2 = solid_('blue', '#3f6fb5', .4), solid_('orange', '#d9925a', .4), solid_('red', '#c0312f', .4)
 GLOSS = solid_('gloss', '#09090a', .16, 0, .06, 12, .003, coat=1)
 for m_, a_, b_ in ((GLOSS, .3, .3), (DARK, .2, 0), (PLAS, .3, 0)): q_ = m_.node_tree.nodes['Principled BSDF'].inputs; q_['Specular IOR Level'].default_value = a_; q_['Coat Weight'].default_value = b_  # less mirror, so black stays black
+JET = solid_('jet', '#030304', .22, 0, .05, 12, .002); JET.node_tree.nodes['Principled BSDF'].inputs['Specular IOR Level'].default_value = .1
 SMOKE = poly('smoke', 0, 0, .05, '#8b8b8c', .32); MIST = poly('mist', .16, .2, 0, '#e4e6e5', .1); CHR = solid_('chrome', '#dfe1e3', .1, 1, .05, 8); SAT = solid_('satin', '#8f9293', .36, .5); PALE = solid_('pale', '#c9cbc8', .45)
 EDGE = solid_('edge', '#b9bcbc', .3, .6)
 W, H, D = 48, 34.6, 29; BW, BD, BH, FRONT, REAR = 48, 50.5, 16.6, 5.0, 9.0; BF = -2.6; WL = .9  # monitor, then base: width, depth, block height, front lip, back of the key deck, where the block starts, wall
@@ -61,12 +62,24 @@ s_h = s_[s_.index('def sheet('):s_.index('# ---- keyboard: their own')]; exec(co
 def cbox(x, y, z, w, e, h, m=FINE, bev=.4): return mod(x, y, z, w, e, h, m, bev)
 def cyl(q, h, x, y, z, m, ax='Z', b=None): return rod(q, h, x, y, z, m, base, ax, 44, b or q * .16)
 # one glossy black drive floating on the left with open space round it, a smoked end you can half see through, a smaller block under it
-mod(-16.2, 12.4, 5.6, 9.6, 17, 5.0, GLOSS, .16); mod(-16.2, 2.7, 5.7, 9.4, 2.2, 4.8, SMOKE, .16); mod(-16.2, 1.2, 5.6, 9.6, .7, 5.0, GLOSS, .1); mod(-15.0, 13.2, 1.7, 6.2, 11, 3.8, PLAS, .2); mod(-15.0, 6.6, 1.8, 6.0, 1.9, 3.6, CHR, .14)
+mod(-16.2, 12.4, 5.6, 9.6, 17, 5.0, JET, .16); mod(-16.2, 2.7, 5.7, 9.4, 2.2, 4.8, SMOKE, .16); mod(-16.2, 1.2, 5.6, 9.6, .7, 5.0, JET, .1); mod(-15.0, 13.2, 1.7, 6.2, 11, 3.8, JET, .2); mod(-15.0, 6.6, 1.8, 6.0, 1.9, 3.6, CHR, .14)
 box(-21.03, 14, 7.0, .06, 9, .08, CHR, base, 0); box(-21.03, 14, 9.6, .06, 12, .06, SAT, base, 0); [cyl(.22, .14, -21.05, y, z, CHR, 'X') for y in (5, 20) for z in (6.3, 9.9)]
 for z in (5.62, 10.56): box(-21.0, 12.4, z, .09, 16.6, .07, EDGE, base, 0)
 for y in (9.5, 16.5): box(-21.03, y, 5.8, .06, .07, 4.6, EDGE, base, 0)
 mod(-20.6, 18.4, 6.6, 1.1, 3.4, 2.8, SMOKE, .1); mod(-20.7, 6.4, 6.6, .9, 3.0, 2.6, SAT, .1)
 cbox(-16.4, 15.6, 10.75, 7.4, 8, 1.3, FINE, .5); cyl(1.0, 3.6, -18.2, 7.4, 12.6, FINE); cyl(.62, 3.2, -18.2, 7.4, 12.4, SMOKE); cyl(.9, 3.0, -15.4, 8.6, 12.2, CHR); hoop(5.2, 4.0, 1.9, .42, (-13.6, 4.4, 11.2), (0, 0, 0), base); hoop(4.0, 3.0, 1.4, .2, (-13.6, 4.4, 11.7), (0, 0, 0), base); drop(.8, -19.8, 3.4, 11.4, FINE, base)
+for y, w in ((7.2, 1.0), (13.0, 2.6)): box(-21.05, y, 8.0, .05, w, .5, SAT, base, .01)
+[box(-21.05, 12.0 + i * .34, 6.4, .05, .12, 1.0, CHR, base, 0) for i in range(8)]; [drop(.42, -21.4, y, z, FINE, base, (.6, 1, 1.3)) for y, z in ((10.4, 8.8), (15.2, 7.2), (19.6, 9.6))]
+# melted folds where the monitor sits down into the base: loose loops of clear plastic running round the seam
+Rf = random.Random(4)
+for q in range(6):
+    cu = bpy.data.curves.new('fold', 'CURVE'); cu.dimensions = '3D'; cu.bevel_depth = .24 + Rf.random() * .34; cu.bevel_resolution = 5; P_ = ring(W + .2 - q * .9, 2 * 13.6 - q * .7, 3.2, 5, 1.0, 10.2); n_ = [P_[0]]
+    for a in P_[1:] + P_[:1]:
+        b = n_[-1]; k_ = max(1, int(math.hypot(a[0] - b[0], a[1] - b[1]) / 4.2)); n_ += [(b[0] + (a[0] - b[0]) * f / k_, b[1] + (a[1] - b[1]) * f / k_) for f in range(1, k_ + 1)]
+    sp_ = cu.splines.new('NURBS'); sp_.points.add(len(n_) - 2); sp_.use_cyclic_u = True; sp_.order_u = 4
+    for pt, a in zip(sp_.points, n_): pt.co = (a[0] + Rf.uniform(-.42, .42), a[1] + Rf.uniform(-.42, .42), BH + .15 + Rf.uniform(-.25, .5), 1); pt.radius = Rf.uniform(.55, 1.35)
+    cu.materials.append(FINE); link(bpy.data.objects.new('fold', cu), base)
+for x, y, q in ((-22.6, 2, 1.0), (-22.8, 9, .7), (-21.8, 18, .85), (-14, -3.0, .6), (4, -3.1, .75), (17, -3.0, .65), (24.0, 6, .9), (24.0, 15, .7)): drop(q, x, y, BH + .35, FINE, base, (1.2, 1.2, .8))
 # a stack of clear bottles low on the near corner, where the photo is busiest
 for x, y, q, h in ((-19.2, -.8, 1.35, 6.0), (-16.4, -1.0, .95, 4.4), (-20.4, 1.6, .7, 8)): cyl(q, h, x, y, 1.1 + h / 2, FINE, b=q * .5); cyl(q * .55, h * .6, x, y, 1.3 + h * .3, [CHR, SMOKE, FINE][int(q * 7) % 3])
 pipe([(-20.8, -2.4, 1.6), (-21.4, -.9, 4.4), (-20.6, -.6, 9.4), (-18.6, .2, 12.6), (-14.8, 2.0, 13.6), (-11, 3.0, 12.4)], .3, FINE, base); pipe([(-18, -2.6, 1.4), (-17.4, -1.6, 4.4), (-15.4, -.6, 8.0), (-13.6, .4, 9.0)], .2, RUBR, base)
@@ -120,7 +133,7 @@ done(slab('unit', SW + .44, SH + .44, 1.35, -3.6, -2.62, mon, sx, sy, n=12), PLA
 for l in scr.data.loops: v = scr.data.vertices[l.vertex_index].co; uv.data[l.index].uv = (.5 + (v.x - sx) / (k * L.PIC), .5 + (v.y - sy) / k)
 # behind the screen: a dark chassis with coils and capacitors, wires looping down the open left side
 def mm(x, y, z0, z1, w, h, m=PLAS, r=.4): return done(slab('mm', w, h, r, z0, z1, mon, x, y, n=5), m, .14, 3)
-mm(sx, sy, -5.2, -3.7, SW - 1, SH - 1, DARK, 1); mm(-3, 0, -13.5, -5.3, 11, 15, PLAS, 1); mm(-3, 0, -18.5, -13.6, 6.4, 7.6, DARK, 2); rod(1.7, 5, -3, 0, -20.6, ZINC, mon, 'Z', 48, .2); mm(9.6, -1, -11, -5.3, 8, 17, DARK); 
+mm(sx, sy, -5.2, -3.7, SW - 1, SH - 1, DARK, 1); mm(-3, 0, -13.5, -5.3, 9, 10, GREY, 1); mm(-3, 0, -20.5, -13.6, 3.0, 3.0, DARK, 1.2); rod(1.0, 5, -3, 0, -20.6, ZINC, mon, 'Z', 48, .2); mm(9.6, -1, -11, -5.3, 8, 17, DARK); 
 # the tall stack you see through the open left side: a glossy black spine with clear pods, a bulb and drops moulded over it
 sm = lambda x, y, z0, z1, w, h, m=PLAS, r=.4: done(slab('mm', w, h, r, z0, z1, st, x, y, n=5), m, .14, 3)
 st = empty('stack', mon); st.location = (0, 0, -3.8)
@@ -133,6 +146,16 @@ mrod(1.15, 1.3, -21.0, -4.4, -14.6, PLAS, 'X', .3); sm(-18.6, -8.0, -13.6, -7.4,
 pipe([(-21.4, -4.3, -14.8), (-21.8, -3.8, -17.0), (-21.8, -6.4, -19.0), (-21.6, -9.6, -18.4), (-21.6, -9.4, -17.0), (-21.6, -5.6, -15.4)], .23, RUBR, st); pipe([(-21.4, -4.6, -14.8), (-21.6, -5.4, -16.4), (-21.4, -9.4, -16.0), (-20.8, -13.2, -13.2), (-20.0, -13.8, -10.6), (-19.4, -12.6, -9.2)], .23, RUBR, st)
 pipe([(-19, 9.8, -14.4), (-19.6, 12.6, -13.6), (-18, 14.6, -11), (-15, 15.2, -8)], .42, FINE, st)
 mm(-16.6, -1.0, -9.6, -5.4, 7.4, 20, GLOSS); mm(-19.9, 7.0, -8.6, -6, 1.0, 4.6, SAT, .3); mm(-20.4, -8.4, -9.0, -6.2, .8, 5.0, CHR, .2)
+# from behind: a copper winding, a small round board on the neck, sockets, fine wiring
+for i in range(9): rod(3.9 - i * .16, .3, -3, 0, -13.9 - i * .42, COPR if i % 4 else PLAS, mon, 'Z', 64, .1)
+rod(2.6, .3, -3, 0, -21.4, solid_('neck', '#1d3a2c', .45), mon, 'Z', 48, .05); [rod(.24, 1.1, -3 + 1.7 * math.cos(a), 1.7 * math.sin(a), -21.9, CHR, mon, 'Z', 20, .06) for a in [i * pi / 4 for i in range(8)]]; rod(.8, 1.4, -3, 0, -22.2, FINE, mon, 'Z', 36, .25)
+for a, b in ((-1, .3), (1, -.2), (-.6, -.8)): pipe([(-3 + a * 1.5, b * 2, -22.2), (-3 + a * 4, b * 5 + 1, -22.6), (-3 + a * 7.4, b * 7 - 1, -19), (-3 + a * 8.6, b * 9, -13), (-3 + a * 8, b * 8, -9)], .19, RUBR if a < 0 else REDP, mon)
+for x, y, w, h, m_ in ((6.2, 6.4, 3.4, 2.4, SAT), (6.4, 2.8, 2.8, 2.8, GLOSS), (10.6, -5.6, 3.0, 3.4, CHR), (-9.4, -6.4, 3.4, 2.6, SAT), (2.6, -6.2, 3.0, 1.8, PALE)): mm(x, y, -13.2, -10.6, w, h, m_)
+for i in range(6): rod(.55, 2.4, 5.6 + i * 1.35, -10.2, -11.6, [CHR, FINE, PLAS, SAT, FINE, CHR][i], mon, 'Z', 32, .1)
+for i in range(10): mm(8.2, 9.6 - i * .36, -13.0, -9.0, 5.2, .13, SAT, .05)
+for x, w, m_ in ((-19, 2.2, CHR), (-15.6, 3.0, PLAS), (-11.6, 2.0, SAT), (-8.6, 2.0, SAT), (-4.4, 3.6, PLAS), (.6, 2.2, CHR)): mod(x, yb - 1.9, 2.0, w, 1.2, 1.5, m_, .1); box(x, yb - 1.26, 2.4, w * .6, .06, .7, PLAS if m_ is not PLAS else CHR, base, .03)
+rod(2.5, .8, -13.6, yb - 2.2, 7.6, PLAS, base, 'Y', 60, .15); rod(2.1, .9, -13.6, yb - 2.2, 7.6, SMOKE, base, 'Y', 60, .1); [box(-13.6 + 1.2 * math.cos(a), yb - 1.7, 7.5 + 1.2 * math.sin(a), 1.5, .1, .2, SAT, base, .02) for a in [i * pi / 3.5 for i in range(7)]]; rod(.6, 1.0, -13.6, yb - 2.1, 7.6, CHR, base, 'Y', 36, .12)
+
 # and on the right side
 mm(17.0, -1.5, -13.0, -5.4, 7.6, 18, GLOSS); mm(18.4, 0, -15.6, -13.1, 5.0, 9, SMOKE); mm(18.6, 8.6, -12.8, -7, 6, 2.2, ZINC); mm(21.2, 2.0, -12.0, -8, .5, 5.4, SAT, .3); [mm(20.6, -6.4 - i * .45, -13, -6.6, 2.4, .13, ZINC, .05) for i in range(9)]; [rod(.95, 3.0, 21.0, -3.4, -12.6 + i * 2.3, [ZINC, PLAS, ZINC][i], mon, 'Y', 40, .2) for i in range(3)]
 pipe([(21, 5, -13.4), (21.8, 4.4, -17), (21.6, -.5, -20), (21.4, -6, -19), (20.6, -9.4, -14)], .27, RUBR, mon); done(slab('wrap', 3.0, 7.6, 1.2, -14, -6.8, mon, 21.5, 2.4, n=8), FINE, .7, 5)
@@ -140,19 +163,28 @@ pipe([(21, 5, -13.4), (21.8, 4.4, -17), (21.6, -.5, -20), (21.4, -6, -19), (20.6
 
 # ---- camera, matched to the photo
 root.rotation_mode = 'QUATERNION'; root.rotation_quaternion = Q((0, 0, 1), rad(float(A['spin']))); cam = link(bpy.data.objects.new('c', bpy.data.cameras.new('c'))); scn.camera = cam; e = rad(float(A['tip'])); dist = 210; mid = Vector([float(v) for v in A['aim'].split(',')]); cam.location = mid + Vector((0, -math.cos(e) * dist, math.sin(e) * dist)); cam.rotation_euler = (pi / 2 - e, 0, 0); cam.data.sensor_fit = 'HORIZONTAL'; cam.data.lens_unit = 'FOV'; cam.data.angle = 2 * math.atan(38.5 / dist / float(A['close']) / 1.04); cam.data.clip_end = 3000
-s_l = s_[s_.index('def hide(o)'):s_.index("B = lin(A['bg'])")]; exec(compile(s_l, 'studio', 'exec')); B = lin(A['bg'])[:3]; world = bpy.data.worlds.new('w'); scn.world = world; world.use_nodes = True; bg = world.node_tree.nodes['Background'].inputs; bg[0].default_value = (*B, 1); bg[1].default_value = .8; N_, K_ = world.node_tree.nodes, world.node_tree.links; lp_, m_ = N_.new('ShaderNodeLightPath'), N_.new('ShaderNodeMapRange'); m_.inputs['To Min'].default_value = .8; m_.inputs['To Max'].default_value = .07; K_.new(lp_.outputs['Is Glossy Ray'], m_.inputs['Value']); K_.new(m_.outputs[0], bg[1])  # the studio walls are dark, so clear sides do not wash out what is behind them
-bm = bmesh.new(); prof = [(-400, 0), (60, 0), (100, 3), (140, 18), (170, 50), (180, 100), (180, 400)]; P_, G_ = [bm.verts.new((-600, y, z - 1.0)) for y, z in prof], [bm.verts.new((600, y, z - 1.0)) for y, z in prof]; [bm.faces.new((P_[i], G_[i], G_[i + 1], P_[i + 1])) for i in range(len(prof) - 1)]; me = bpy.data.meshes.new('sweep'); bm.to_mesh(me); bm.free(); sw_ = link(bpy.data.objects.new('sweep', me)); s = sw_.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = 3; m_, N_, K_ = nodes('backdrop'); N_.clear(); tc, sp, mr, em, df, ad, ou = [N_.new('ShaderNode' + n) for n in ('TexCoord', 'SeparateXYZ', 'MixRGB', 'Emission', 'BsdfDiffuse', 'AddShader', 'OutputMaterial')]; K_.new(tc.outputs['Window'], sp.inputs[0]); K_.new(sp.outputs['Y'], mr.inputs['Fac']); mr.inputs['Color1'].default_value = lin('#c4c6c1'); mr.inputs['Color2'].default_value = lin('#a5a7a2'); K_.new(mr.outputs[0], em.inputs[0]); em.inputs[1].default_value = .4; df.inputs[0].default_value = lin('#8f908d'); K_.new(em.outputs[0], ad.inputs[0]); K_.new(df.outputs[0], ad.inputs[1]); K_.new(ad.outputs[0], ou.inputs[0]); done(sw_, m_); sw_.visible_glossy = False
-light((80, 20, 130), 90, 90, 84000, '#fffdf8'); light((-40, 90, 120), 90, 40, 90000, '#fbfcff'); light((-100, -60, 60), 14, 90, 26000)
+s_l = s_[s_.index('def hide(o)'):s_.index("B = lin(A['bg'])")]; exec(compile(s_l, 'studio', 'exec')); B = lin(A['bg'])[:3]; world = bpy.data.worlds.new('w'); scn.world = world; world.use_nodes = True; bg = world.node_tree.nodes['Background'].inputs; bg[0].default_value = (*B, 1); bg[1].default_value = .8; N_, K_ = world.node_tree.nodes, world.node_tree.links; lp_, m_ = N_.new('ShaderNodeLightPath'), N_.new('ShaderNodeMapRange'); m_.inputs['To Min'].default_value = {'black': .012, 'white': .8}.get(A['stage'], .8); m_.inputs['To Max'].default_value = {'black': .03}.get(A['stage'], .07); K_.new(lp_.outputs['Is Glossy Ray'], m_.inputs['Value']); K_.new(m_.outputs[0], bg[1])  # the studio walls are dark, so clear sides do not wash out what is behind them
+bm = bmesh.new(); prof = [(-400, 0), (60, 0), (100, 3), (140, 18), (170, 50), (180, 100), (180, 400)]; P_, G_ = [bm.verts.new((-600, y, z - 1.0)) for y, z in prof], [bm.verts.new((600, y, z - 1.0)) for y, z in prof]; [bm.faces.new((P_[i], G_[i], G_[i + 1], P_[i + 1])) for i in range(len(prof) - 1)]; me = bpy.data.meshes.new('sweep'); bm.to_mesh(me); bm.free(); sw_ = link(bpy.data.objects.new('sweep', me)); s = sw_.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = 3; m_, N_, K_ = nodes('backdrop'); N_.clear(); tc, sp, mr, em, df, ad, ou = [N_.new('ShaderNode' + n) for n in ('TexCoord', 'SeparateXYZ', 'MixRGB', 'Emission', 'BsdfDiffuse', 'AddShader', 'OutputMaterial')]; dark, lite = A['stage'] == 'black', A['stage'] == 'white'; K_.new(tc.outputs['Window'], sp.inputs[0]); K_.new(sp.outputs['Y'], mr.inputs['Fac']); mr.inputs['Color1'].default_value = lin('#ffffff' if lite else '#c4c6c1'); mr.inputs['Color2'].default_value = lin('#ffffff' if lite else '#a5a7a2'); K_.new(mr.outputs[0], em.inputs[0]); em.inputs[1].default_value = 0 if dark else 1.0 if lite else .4; df.inputs[0].default_value = lin('#000000' if dark or lite else '#8f908d'); K_.new(em.outputs[0], ad.inputs[0]); K_.new(df.outputs[0], ad.inputs[1]); K_.new(ad.outputs[0], ou.inputs[0]); done(sw_, m_); sw_.visible_glossy = False
+light((80, 20, 130), 90, 90, 84000, '#fffdf8'); light((-40, 90, 120), 90, 40, 90000, '#fbfcff'); light((-100, -60, 92), 14, 90, 30000)
 # black boards and white strips just out of shot: this is what draws the dark and bright lines in clear edges
 for at, w, h in (((-74, -30, 30), 30, 120), ((0, -110, 2), 240, 16), ((58, -84, 46), 26, 110), ((100, 40, 40), 60, 120), ((-96, 66, 46), 34, 120), ((-30, -76, 92), 90, 26)): panel(at, w, h, '#000000')
-for at, w, h, k in (((-58, -62, 34), 6, 110, 6), ((26, -104, 50), 6, 120, 5), ((80, -38, 40), 1.3, 120, 3.5), ((0, -104, 20), 200, 5, 4.5)): panel(at, w, h, '#ffffff', k)
+for at, w, h, k in (((-58, -62, 92), 6, 116, 6.5), ((26, -104, 92), 6, 116, 5.5), ((80, -38, 92), 5, 116, 5), ((0, -104, 40), 200, 7, 5)): panel(at, w, h, '#ffffff', k)  # all above eye level: flat sides look down at the floor, so only curved edges catch these
 q_ = panel((0, 170, 74), 300, 90, '#c9cbc7', 1.5); q_.visible_transmission = False  # a pale wall behind, seen only as a shine on the top
-r = scn.render; r.engine = 'CYCLES'; C = scn.cycles; C.device = 'CPU'; C.samples = int(A['samples']); C.use_adaptive_sampling = True; C.adaptive_threshold = .04; C.use_denoising = True; C.denoising_prefilter = 'ACCURATE'; C.max_bounces = 24; C.transmission_bounces = 22; C.transparent_max_bounces = 24; C.glossy_bounces = 6; C.diffuse_bounces = 2; C.caustics_reflective = C.caustics_refractive = False; C.sample_clamp_indirect = 6
+r = scn.render; r.use_persistent_data = True; r.engine = 'CYCLES'; C = scn.cycles; C.device = 'CPU'; C.samples = int(A['samples']); C.use_adaptive_sampling = True; C.adaptive_threshold = .04; C.use_denoising = True; C.denoising_prefilter = 'ACCURATE'; C.max_bounces = 24; C.transmission_bounces = 22; C.transparent_max_bounces = 24; C.glossy_bounces = 6; C.diffuse_bounces = 2; C.caustics_reflective = C.caustics_refractive = False; C.sample_clamp_indirect = 6
 scn.view_settings.view_transform = 'Standard'; r.resolution_x, r.resolution_y = int(A['size']), round(int(A['size']) * 976 / 735); r.filepath = os.path.abspath(out)
 if A['blend']: bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A['blend']))
 else:
-    bpy.ops.render.render(write_still=True)
-    # the photo's faded print: warm soft blacks, no pure white, little colour. The screen is left exactly as it is
     from bpy_extras.object_utils import world_to_camera_view as see; from PIL import Image, ImageDraw; import numpy as np
-    im = Image.open(r.filepath).convert('RGB'); w, h = im.size; bpy.context.view_layer.update(); top = [v.co for v in scr.data.vertices if v.co.z > -2.595]; n = len(top); pts = [see(scn, cam, scr.matrix_world @ c) for c in top]; k = 4; mk = Image.new('L', (w * k, h * k), 0); ImageDraw.Draw(mk).polygon([(q.x * w * k, (1 - q.y) * h * k) for q in pts], fill=255); mk = np.asarray(mk.resize((w, h), 3))[..., None] / 255.
-    a = np.asarray(im).astype(float); g = a @ [.3, .59, .11]; f = g[..., None] + (a - g[..., None]) * .6; t = f / 255; t = t ** .86; lo, hi = np.array([36, 34, 33.]), np.array([246, 248, 247.]); t = np.clip((t - .07) / .88, 0, 1); t = t + .16 * np.sin(2 * np.pi * (t - .5)) * .8; out_ = lo + (hi - lo) * np.clip(t, 0, 1); Image.fromarray((a * mk + out_ * (1 - mk)).round().clip(0, 255).astype('uint8')).save(r.filepath)
+    def finish_print():
+        # the photo's faded print: warm soft blacks, no pure white, little colour. The screen is left exactly as it is
+        im = Image.open(r.filepath).convert('RGB'); w, h = im.size; bpy.context.view_layer.update(); M = scr.matrix_world; facing = (M.to_3x3() @ Vector((0, 0, 1))).normalized().dot((cam.location - M.translation).normalized()); a = np.asarray(im).astype(float); mk = np.zeros((h, w, 1))
+        if facing > .3: k = 4; pts = [see(scn, cam, M @ v.co) for v in scr.data.vertices if v.co.z > -2.595]; q = Image.new('L', (w * k, h * k), 0); ImageDraw.Draw(q).polygon([(c.x * w * k, (1 - c.y) * h * k) for c in pts], fill=255); mk = np.asarray(q.resize((w, h), 3))[..., None] / 255.
+        mk = np.maximum(mk, np.clip((a[..., 1:2] - np.maximum(a[..., :1], a[..., 2:]) - 60) / 60, 0, 1)); g = a @ [.3, .59, .11]; f = g[..., None] + (a - g[..., None]) * .6; t = np.clip((f / 255 - .07) / (.925 if A['stage'] == 'white' else .88), 0, 1) if A['stage'] != 'black' else np.clip(f - 4, 0, 255) / 251 * 1.12; t = t + .16 * np.sin(2 * np.pi * (t - .5)) * .8 if A['stage'] != 'black' else t; t = np.clip(t, 0, 1) ** {'black': .74, 'white': 1.15}.get(A['stage'], .86)
+        lo, hi = {'black': ([0, 0, 0], [250, 251, 251]), 'white': ([30, 28, 28], [255, 255, 255])}.get(A['stage'], ([36, 34, 33], [246, 248, 247])); lo, hi = np.array(lo, float), np.array(hi, float); Image.fromarray((a * mk + (lo + (hi - lo) * t) * (1 - mk)).round().clip(0, 255).astype('uint8')).save(r.filepath)
+    n = int(A['frames'])
+    for i in range(max(1, n)):  # frames=48 makes a full turn, one picture per step; only=a-b does part of it
+        if n:
+            a_, b_ = [int(v) for v in A['only'].split('-')] if A['only'] else (0, n - 1); f_ = os.path.abspath(out).replace('.png', f'-{i:02d}.png')
+            if not a_ <= i <= b_ or os.path.exists(f_): continue
+            r.filepath = f_; root.rotation_quaternion = Q((0, 0, 1), rad(float(A['spin']) - i * 360 / n))
+        bpy.ops.render.render(write_still=True); finish_print()
