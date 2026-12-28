@@ -79,6 +79,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR actual
   EXPECT: ACTUAL_OK
   EVIDENCE: 28 Dec, ACTUAL_OK
+- [ ] F1t: his "i was put into some weird home screen ... the work got deleted": the editor's tabs and home screen are out of reach, only his own file is ever saved, older copies are kept beside the page and Claude can put one back
+  CHECK: node check.mjs BUILD_DIR home
+  EXPECT: HOME_OK
+  EVIDENCE: 28 Dec, HOME_OK. His board of 21:50 UTC waits in board/restore. Open until he says it is back
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong

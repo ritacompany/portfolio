@@ -14,9 +14,17 @@ window.BoardKeep = (function () {
   var shelf = null; function cloud() { return shelf || (shelf = (async function () { try { return window.claude && window.claude.use ? await window.claude.use('db') : null; } catch (e) { return null; } })()); }
   // one entry beside the page holds 256 KB at most, so a bigger board goes in pieces: new pieces first, then the entry that points at them, so a cut off save leaves the last one whole
   var ROOM = window.__room || 200000, slot = 0;
+  // beside the page too, one older copy every five minutes, the last twenty four, so one bad save can never be the only one there
+  var kept = 0; async function older(c, t, at) { var n = Math.floor(at / 300000); if (n === kept || t.length > 250000) return; await c.doc('history/' + n % 24).set({ fig: t, at: at }); kept = n; }
+  // Claude can put a copy back: it opens once, and what was there before is kept with the earlier copies
+  async function putBack() {
+    var c = await cloud(); if (!c) return false; var s = await c.doc('board/restore').get(), d = s.exists ? s.data() : null; if (!d || !d.fig || d.stamp <= ((await get('restored')) || 0)) return false;
+    state.hold = true; var old = await get('file'); if (old && old.fig) await ask((await db()).transaction('copies', 'readwrite').objectStore('copies').put({ fig: old.fig, cover: null }, old.at || Date.now()));
+    var f = { fig: from64(d.fig), at: Date.now() }; await put('file', f); await put('restored', d.stamp); return true;
+  }
   async function share(f) {
     var c = await cloud(); if (!c) return false;
-    var t = to64(f.fig), n = Math.ceil(t.length / ROOM); if (n < 2) { await c.doc('board/current').set({ fig: t, at: f.at }); return true; }
+    var t = to64(f.fig), n = Math.ceil(t.length / ROOM); await older(c, t, f.at).catch(function (e) { console.warn('board: no older copy', e); }); if (n < 2) { await c.doc('board/current').set({ fig: t, at: f.at }); return true; }
     var was = await c.doc('board/current').get(); slot = was.exists && was.data().slot === 1 ? 2 : 1;
     for (var i = 0; i < n; i++) await c.doc('pieces/' + slot + '-' + i).set({ fig: t.slice(i * ROOM, (i + 1) * ROOM), at: f.at });
     await c.doc('board/current').set({ slot: slot, pieces: n, at: f.at }); return true;
@@ -29,8 +37,9 @@ window.BoardKeep = (function () {
   async function open(c) { var b; if (c.mine) { b = await ask((await db()).transaction('copies').objectStore('copies').get(c.id)); b = b && (b.fig || b); } else { var d = await editor(); b = await bytes(d, c.id); d.close(); } if (!b) return false; await put('file', { fig: b, at: Date.now() }); return true; }
   async function clear() { return ask((await db()).transaction('now', 'readwrite').objectStore('now').delete('file')); }
   // the page asks for the shipped file; it gets his own when there is one: this browser's, or the one beside the page if this browser has none
-  var real = window.fetch, state = { used: null, ready: null }, wait = function (p, ms) { return Promise.race([p, new Promise(function (ok) { setTimeout(function () { ok(null); }, ms); })]); };
-  state.ready = get('file').then(function (f) { if (f) { state.used = f; return; } return wait(shared(), 12000).then(function (c) { if (c && c.fig) state.used = { fig: from64(c.fig), at: c.at, far: true }; }); }).catch(function (e) { console.warn('board: no kept file', e); });
+  var real = window.fetch, state = { used: null, ready: null, back: false, hold: false }, wait = function (p, ms) { return Promise.race([p, new Promise(function (ok) { setTimeout(function () { ok(null); }, ms); })]); };
+  var late = false, back = putBack().then(function (yes) { if (!yes) { state.hold = false; return; } state.back = true; if (late) location.reload(); else state.hold = false; }, function (e) { state.hold = false; console.warn('board: nothing put back', e); });
+  state.ready = wait(back, 9000).then(function () { late = true; return get('file'); }).then(function (f) { if (f) { state.used = f; return; } return wait(shared(), 12000).then(function (c) { if (c && c.fig) state.used = { fig: from64(c.fig), at: c.at, far: true }; }); }).catch(function (e) { console.warn('board: no kept file', e); });
   window.fetch = function (u) { if (!/open-fig\.txt$/.test(String(u && u.url || u))) return real.apply(this, arguments); var a = arguments, me = this; return state.ready.then(function () { return state.used ? new Response(to64(state.used.fig)) : real.apply(me, a); }); };
   return { state: state, save: save, share: share, shared: shared, cloud: cloud, list: list, open: open, clear: clear, get: get, put: put };
 })();
