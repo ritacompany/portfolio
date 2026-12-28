@@ -19,6 +19,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR kept   (needs the page from before this change saved as old.html in the build)
   EXPECT: KEPT_OK
   EVIDENCE: 28 Dec, KEPT_OK: edits made in the earlier page read back in the new one
+- [x] F1e: his "add a layout grid ... preset ... hide or reveal ... our grid for the portfolio": the grid from docs/PROJECT_CONTEXT.md lies over the board at every window width, one click or Shift G hides it, layers snap to it while it shows and one button puts the boxes on it
+  CHECK: node check.mjs BUILD_DIR grid
+  EXPECT: GRID_OK
+  EVIDENCE: 28 Dec, GRID_OK
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
