@@ -3,10 +3,18 @@
 His words, 28 Dec 2026: "like editor this view, like this original initial view, where it's like flat, so I can play with like the font ... Can we just put this in there and I can like make my edits there."
 And on the question box: "somehow make it clean like that instead rather than just having two duplicates almost of the same thing".
 
-- [x] F1: the flat board opens in the Swipe editor as real layers, a tidied copy and the board as it is now, every name still text; his fonts and five mono fonts work with the web cut off; one click selects all names; edits survive a reload and copy back as text
-  CHECK: node check.mjs BUILD_DIR
-  EXPECT: FLAT_OK
-  EVIDENCE: 28 Dec, FLAT_OK on a local copy of the files behind the link. The link itself is private, so only he can open it there
+- [x] F1: the flat board opens in the Swipe editor as real layers; one click selects all boxes, names or pictures; dragging all boxes keeps names in their corner, pictures in the middle and the spaces even; edits survive a reload and copy back as text
+  CHECK: node check.mjs BUILD_DIR hand
+  EXPECT: HAND_OK
+  EVIDENCE: 28 Dec, HAND_OK on a local copy with the web cut off. The link itself is private, so only he can open it there
+- [x] F1b: his "resize all the boxes at once like together": one slider for the whole board, one each for box width, box height, spaces, corners, pictures and names; undo, typed numbers and hand moves all hold; it says when the board no longer fits
+  CHECK: node check.mjs BUILD_DIR sizes
+  EXPECT: SIZES_OK
+  EVIDENCE: 28 Dec, SIZES_OK
+- [x] F1c: his "I need to actually see this on like the viewport": the board opens on a screen the size of his window and real size shows it one to one, still editable
+  CHECK: node check.mjs BUILD_DIR real
+  EXPECT: REAL_OK
+  EVIDENCE: 28 Dec, REAL_OK
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
@@ -23,5 +31,5 @@ Link: https://claude.ai/artifact/766TwonVgAjZjmx8omaBwB
 2. In a Swipe checkout: `node fonts.mjs <swipe>/editor`, then `bash editor/swipe/cloud.sh`.
 3. `node doc.mjs tidy.svg now.svg <dir>` writes the calls that draw both boards (`import_svg` twice, then `op eval` with words.js); `opsave harness-board.fig`. The file is kept here.
 4. `editor/swipe/artifact.py <build> harness-board.fig`, with the first scripts packed together: in `vite.config.ts`, `output: { chunkFileNames, codeSplitting: { groups: [{ name: "pack", tags: ["$initial"] }] } }`.
-5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, `node check.mjs <out>`.
+5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, `node check.mjs <out> hand`, then `sizes` and `real`. handback.js is the bar, sizes.js the arithmetic.
 6. Put the Swipe checkout back as it was. Nothing in that repo changes.

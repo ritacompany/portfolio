@@ -27,6 +27,10 @@ Constant across the three: the opening, the rooms (Reliability, Loop engineering
   CHECK: node check.mjs link D
   EXPECT: LINK_OK
   EVIDENCE: 28 Dec, LINK_OK, with WHOLE_OK, STEADY_OK, USE_OK and SCROLL_OK for D
+- [x] V9: his "it's like not filling the whole screen": the page fills the window at every size, 1280 to 2560 wide, with the words clear of the drawing
+  CHECK: node check.mjs fill
+  EXPECT: FILL_OK
+  EVIDENCE: 28 Dec, FILL_OK, with STEADY_OK at six window sizes
 - [ ] V8: he scrolled D and said it is the one to build the other rooms on
   EVIDENCE: pending
 
