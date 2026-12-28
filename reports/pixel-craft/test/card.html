@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Card test</title>
+<link rel="stylesheet" href="/site/css/tokens.css"><link rel="stylesheet" href="/site/css/base.css"><link rel="stylesheet" href="/site/css/work-grid.css">
+<style>html,body{margin:0;background:#040405}.wg__title{display:none!important}.wg{padding-block:0!important}.wg-card,.wg-card *{transition:none!important}</style></head>
+<body><div id="here"></div>
+<script type="module">
+import { mount } from './lib.js'; import './versions.js';
+const html = await (await fetch('/site/index.html')).text(); document.getElementById('here').innerHTML = html.match(/<section class="wg"[\s\S]*?<\/section>/)[0];
+const card = document.querySelector('.wg-card'), media = card.querySelector('.wg-card__media'); let d;
+// show(style, hover 0 or 1, light card or dark, switches)
+window.show = (id, h, light, p = {}) => { d?.dispose(); media.querySelectorAll('canvas').forEach((c) => c.remove()); d = mount(media, id, p); card.classList.toggle('is-hover', !!light); d.h = h; d.model.hover?.(h); d.redraw(); window.d = d; return new Promise((r) => requestAnimationFrame(() => { d.redraw(); r(true); })); };
+window.ready = true;
+</script></body></html>

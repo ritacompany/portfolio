@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixels without boxes</title>
+<meta name="claude:search" content="A research page on why pixel and voxel visuals come out as visible boxes, with four versions of one 3D laptop compared side by side. Buttons switch the pictures between rest and hover, dark and light card, and card size and enlarged. Below are the measured causes, a checklist and sources. Dark, quiet layout with a sidebar that folds away.">
+<link rel="stylesheet" href="tool.css">
+<style>
+.doc{display:grid;gap:72px;padding-bottom:40px}
+.doc section{display:grid;gap:20px;scroll-margin-top:24px}
+.doc h1{font-size:var(--fs-title);font-weight:500;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;max-width:20ch}
+.doc h2{font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.doc p,.doc li{font-size:var(--fs-l);color:var(--muted);max-width:66ch}
+.doc strong{color:var(--text);font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+figure{display:grid;gap:12px;align-content:start}
+figure img{display:block;width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--line)}
+figcaption{display:grid;gap:4px;font-size:var(--fs-m);color:var(--muted)}
+figcaption b{color:var(--text);font-weight:500;font-size:var(--fs-l)}
+figcaption i{font-style:normal;color:var(--muted)}
+.bars{display:grid;gap:10px;max-width:760px}
+.bars div{display:grid;grid-template-columns:210px minmax(0,1fr) 44px;gap:14px;align-items:center;font-size:var(--fs-m);color:var(--muted)}
+.bars s{display:block;height:12px;border-radius:4px;background:var(--fill3);text-decoration:none;overflow:hidden}
+.bars s::before{content:"";display:block;height:100%;width:var(--v);background:#c9c9c6;border-radius:4px}
+.bars em{font-style:normal;color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
+ol.list{display:grid;gap:12px;padding-left:28px}
+ol.list li::marker{color:var(--text)}
+.nav a.row{text-decoration:none}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}.doc{gap:56px}.bars div{grid-template-columns:minmax(0,1fr) 44px}.bars s{grid-column:1/-1;grid-row:2}}
+/* a reading page: the page itself scrolls, the sidebar and the bar stay put */
+@media(min-width:901px){html,body{height:auto}body{overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail{position:sticky;top:0;height:100dvh}.stage{overflow:visible}.doc section{scroll-margin-top:80px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Sections">
+    <div class="brandrow"><span class="brand">Pixels without boxes</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" aria-label="Sections">
+      <a class="row" href="#compare">Before and after</a><a class="row" href="#why">Why boxes show</a><a class="row" href="#others">How others do it</a><a class="row" href="#checklist">Checklist</a><a class="row" href="#next">What to do</a>
+    </nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Laptop"><button type="button" data-k="pose" data-v="rest">At rest</button><button type="button" data-k="pose" data-v="hover">Hovered</button></div>
+      <div class="seg" role="group" aria-label="Card"><button type="button" data-k="ground" data-v="dark">Dark card</button><button type="button" data-k="ground" data-v="light">Light card</button></div>
+      <div class="seg" role="group" aria-label="Size"><button type="button" data-k="size" data-v="big">Enlarged</button><button type="button" data-k="size" data-v="card">Whole card</button></div>
+    </div>
+    <div class="stage"><div class="wrap"><div class="doc">
+      <section id="compare">
+        <h1>Draw the laptop first, then let the pixels show</h1>
+        <p>Our blocks are each their own object, so you count boxes before you see a laptop. Here is F as it is now and three other ways to make its screen and broken corner. My pick is <strong>Drawn</strong>.</p>
+        <div class="two" id="four"></div>
+      </section>
+      <section id="why">
+        <h2>The gaps and the rounded edges each draw the whole grid</h2>
+        <p>I measured every border between neighbouring blocks on F's screen, with one cause switched on at a time. Random tint adds a patchwork. Random height hardly shows straight on. Take away only one cause and all the borders still show, because another one still draws them.</p>
+        <div class="bars" id="bars"></div>
+        <div class="three">
+          <figure><img src="img/cause-f-now.webp" alt="F's screen seen straight on, a grid of green blocks with dark lines between them"><figcaption><b>F now</b>Every border shows</figcaption></figure>
+          <figure><img src="img/cause-f-with-only-rounded-edges.webp" alt="The same screen with faint lines still visible round each block"><figcaption><b>Only rounded edges</b>Every border still shows, more faintly</figcaption></figure>
+          <figure><img src="img/cause-f-with-all-four-off.webp" alt="The same screen as a flat green panel with a stepped black mark"><figcaption><b>All four gone</b>No boxes, but flat. It needs large areas of tone</figcaption></figure>
+        </div>
+        <p><strong>C has a different fault.</strong> It has no blocks. Its dots cover everything at full strength, and stray pink and white ones appear. <strong>D does not have the box problem.</strong> It mixes two pixel sizes, so it looks muddy.</p>
+      </section>
+      <section id="others">
+        <h2>What people with strong results do</h2>
+        <p><strong>They work in clusters.</strong> Pixel artists treat a lone pixel as noise and design with <a href="https://pixeljoint.com/forum/forum_posts.asp?TID=11299">groups of one colour</a>. Raymond Schlitter says <a href="https://slynyrd.com/blog/2018/2/15/pixelblog-2-texture">drawing every brick</a> in a wall is noisy. Our green screen is that wall.</p>
+        <p><strong>They draw a simple 3D model very small.</strong> <a href="https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-">Dead Cells</a> was made this way. The Drawn version is the same idea.</p>
+        <p><strong>They keep dots to a narrow strip.</strong> <a href="https://raw.githubusercontent.com/mankidev/codixel/main/README.md">Codixel</a>, a Claude skill, shows one ball drawn four ways. The best has dots only where two tones meet.</p>
+        <p><strong>With Claude, they go several rounds.</strong> The clearest proof is <a href="https://www.tripo3d.ai/3d-prompts/voxel-sky-turtle-threejs-scene">a voxel turtle island</a>. Its first attempt has our exact problem. The final one has much smaller blocks, shade in the joins and warm light. Makers also start from a real reference and have Claude look at its own pictures.</p>
+        <p>This evidence is thin: makers show their best work, and I found no fair test of one method against another.</p>
+      </section>
+      <section id="checklist">
+        <h2>Checklist for the next pixel piece</h2>
+        <ol class="list">
+          <li>Find one real reference. Note its smallest unit, its colours and where its dots sit.</li>
+          <li>Fill the shape with one colour. If you cannot name the object, fix the shape first.</li>
+          <li>One light direction, three to five tones per colour, and the hue turns as they lighten.</li>
+          <li>At least 100 units across the main object, or so few that each is placed on purpose.</li>
+          <li>No block gets its own gap or rounded edge, or a random tint or height.</li>
+          <li>Merge touching blocks into one body and shade the inner corners.</li>
+          <li>Dots only where two tones meet, and they move with the object.</li>
+          <li>One pixel size, in whole screen pixels.</li>
+          <li>Things break into clusters that move together, smallest furthest out.</li>
+          <li>Look at real size and enlarged, at rest, halfway and at the end, on every ground. If you notice units before the object, it has failed.</li>
+          <li>Three rounds of look, criticise and fix before anyone sees it.</li>
+        </ol>
+      </section>
+      <section id="next">
+        <h2>Replace F with the Drawn version</h2>
+        <p>It feels digital without perfect lines or realism, and it still looks digital when the corner closes. If you dislike pixel steps along the edges, take Carved and give its corner another round.</p>
+        <p>Code falls short of a pixel artist on the long shallow edges, where a few steps are uneven. An artist could clean about a dozen frames by hand. I would only do that if those edges bother you on the real card.</p>
+        <p><strong>Not proven yet:</strong> an independent check of the sources has not been done, because the project's agent limit refused it. I judged the hover from still frames, so motion and speed on a real phone or laptop are open.</p>
+      </section>
+    </div></div></div>
+  </main>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+  const V = [
+    ['hybrid', 'F now', '100% of borders show', 'A wall of separate blocks. Boxes everywhere.'],
+    ['drawn', 'Drawn, my pick', '4% of borders show', 'A smooth model drawn as a small picture in a few colours. It reads as one drawing. Some shallow edges step unevenly.'],
+    ['carved', 'Carved', '3% of borders show', 'One solid body cut in steps. The screen works. A few loose pieces in the corner still look like boxes.'],
+    ['melted', 'Melted', '2% of borders show', 'Blocks softened into one skin. No boxes, but it looks like a soft toy, and the corner is lumpy.']];
+  const B = [['F now', 100], ['Only gaps', 100], ['Only rounded edges', 100], ['Only random tint', 32], ['Only random height', 5], ['None of the four', 0]];
+  const st = Tool.store('pixels-without-boxes-v1', { pose: 'rest', ground: 'dark', size: 'big' }), four = document.getElementById('four');
+  four.innerHTML = V.map((v) => `<figure><img data-id="${v[0]}" alt=""><figcaption><b>${v[1]}</b><i>${v[2]}</i>${v[3]}</figcaption></figure>`).join('');
+  document.getElementById('bars').innerHTML = B.map((b) => `<div><span>${b[0]}</span><s style="--v:${b[1]}%"></s><em>${b[1]}%</em></div>`).join('');
+  const draw = () => { const s = st.get(); four.querySelectorAll('img').forEach((im, i) => { im.src = `img/${im.dataset.id}-${s.pose}-${s.ground}-${s.size}.webp`; im.alt = `${V[i][1]}, ${s.pose === 'rest' ? 'at rest' : 'hovered'} on the ${s.ground} card`; });
+    document.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(s[b.dataset.k] === b.dataset.v))); };
+  document.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { st.set({ [b.dataset.k]: b.dataset.v }); draw(); }; });
+  Tool.shell(st); draw();
+}
+</script>
+</body>
+</html>
