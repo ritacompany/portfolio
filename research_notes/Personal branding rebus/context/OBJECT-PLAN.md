@@ -1,5 +1,9 @@
 # Object plan
 
+> **The current work is not here.** Since 28 December 2026 the rebus objects live in the private repo `ritacompany/Swipe`: read `branding/README.md` there first.
+> What is below is the 18 December plan and the research. The object list and the next step in it are out of date.
+> This repo is public, so new object work, prompts, photos and chats never go in it.
+
 Working list for the rebus objects. Started 2026-12-18 in the object session; updated the same day after the user's first review and again after their reference images. Style is settled: Moody hero (see data.json styles, id "moody"). This file decides what each object is, what it is made of, its accent and its surreal twist. Everything here is a proposal until its status says decided.
 
 **Where it stands (end of 2026-12-18 session):** the working set is the first batch (cap, platform boots, Diet Coke can, PS5 style controller, sunglasses) plus the brain, the brick, the ice cream scoop, the insulin pen and the blank bottle. Everything else is parked or later. Next step is making the first render (the cap) to define the style.

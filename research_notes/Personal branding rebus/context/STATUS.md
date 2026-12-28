@@ -1,5 +1,9 @@
 # Status
 
+> **The current work is not here.** Since 28 December 2026 the rebus objects live in the private repo `ritacompany/Swipe`: read `branding/README.md` there first.
+> What is below is the 18 December plan and the research. The object list and the next step in it are out of date.
+> This repo is public, so new object work, prompts, photos and chats never go in it.
+
 Read context/BRIEF.md first for the project, then context/DECISIONS.md for what is decided.
 
 ## Update of 2026-12-17: decision session
