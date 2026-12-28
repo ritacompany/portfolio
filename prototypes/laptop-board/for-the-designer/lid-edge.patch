@@ -1,0 +1,291 @@
+diff --git a/prototypes/laptop-designer/GATES.md b/prototypes/laptop-designer/GATES.md
+index bb8d219..a3baf92 100644
+--- a/prototypes/laptop-designer/GATES.md
++++ b/prototypes/laptop-designer/GATES.md
+@@ -46,3 +46,8 @@ Scope: one page where Chadwick controls everything about how the laptop looks, s
+ 
+ - [x] G9: Looked at by eye: every slider at both ends on four looks for broken shapes, Blender beside the page, the page at three widths, plain words with no dashes or Oxford commas
+   EVIDENCE: 28 December, looked at contact sheets of every shape and surface slider at both ends on today, low-poly, soft, clay and blocks: no broken shapes left. Blender beside the page for all seven looks: outline shared 99.8 percent or more, colour 3 to 7 of 255 apart. Page seen at 390, 768, 1280 and 1440. Tool check passed. 1,500 random settings: 96 still show a small sliver, nearly all with stepped corners.
++
++- [ ] G10: The thin line round the screen is whole at the furthest zoom on normal and sharp screens, has its own colour and width, no lid back shows from the front, and older saves keep their look
++  CHECK: node checks/lid-edge.cjs
++  EXPECT: lid edge passed
++  EVIDENCE: pending
+diff --git a/prototypes/laptop-designer/README.md b/prototypes/laptop-designer/README.md
+index 4514fad..a65bebe 100644
+--- a/prototypes/laptop-designer/README.md
++++ b/prototypes/laptop-designer/README.md
+@@ -29,5 +29,6 @@ Add `hover` for the hovered pose and `blend` to keep the Blender file. The setti
+ - Shape, pose and colours are the same in both. Grain and worn texture have the same look in Blender with a different random pattern, and Blender's shadows are a little softer in the corners.
+ - The 3D file holds the shape, colours, letters and screen. Grain, worn texture, dots and the edge light are drawn live by the page and are not in it. On the live page it downloads inside a zip, because the page may not hand over a bare 3D file.
+ - Changes save in his browser at once and in the page's own store: `designer/state`, `designer/sent` and `versions/`.
++- The lid has three colours: Lid back (the flat panel behind), Lid edge (its sides and the thin line round the screen, with its own width) and Screen frame. The page draws at twice the size it shows, so that line stays whole when it is about a pixel wide.
+ - `shape.js` and the Blender script must change together. `node checks/same-shape.mjs` fails if they drift.
+ - With stepped corners at their strongest on a very round case, a corner can show a small extra sliver.
+diff --git a/prototypes/laptop-designer/blender/laptop_from_settings.py b/prototypes/laptop-designer/blender/laptop_from_settings.py
+index a6b03c9..afb3430 100644
+--- a/prototypes/laptop-designer/blender/laptop_from_settings.py
++++ b/prototypes/laptop-designer/blender/laptop_from_settings.py
+@@ -166,7 +166,7 @@ class Sizes:
+         d.pad_top = T - min(S['padDepth'], T - .25); d.split = clamp(d.py + d.ph / 2 + .05 + (d.ky - d.kh / 2 - d.margin - d.py - d.ph / 2 - .05) / 2, -straight, straight)
+         d.hinge_y, d.hinge_z, d.lift, d.low, d.LH, d.LT = D / 2 - .52, T - .07, -.72, -clamp(T - .25 - .23 * S['lidThick'], 0, .6), S['lidHeight'], S['lidThick']
+         d.fl, d.fr, d.ft, d.fb = min(S['frameL'], W * .45), min(S['frameR'], W * .45), min(S['frameT'], d.LH * .45), min(S['frameB'], d.LH * .45); thin = min(d.fl, d.fr, d.ft, d.fb)
+-        d.sw, d.sh = W - d.fl - d.fr, d.LH - d.ft - d.fb; d.sx, d.sy = (d.fl - d.fr) / 2, d.low + d.fb + d.sh / 2; d.face = .012 + S['screenDepth']; d.rim = min(.1, thin * .4); lip = thin - d.rim; d.sr = min(max(S['screenRound'], 3.42 * (bite - lip + 1.8 * min(S['edge'] * .6, d.face * .7, lip * .3)) + .05), d.sw / 2, d.sh / 2)
++        d.sw, d.sh = W - d.fl - d.fr, d.LH - d.ft - d.fb; d.sx, d.sy = (d.fl - d.fr) / 2, d.low + d.fb + d.sh / 2; d.face = .012 + S['screenDepth']; d.rim = min(S['rim'], thin * .6); lip = thin - d.rim; d.sr = min(max(S['screenRound'], 3.42 * (bite - lip + 1.8 * min(S['edge'] * .6, d.face * .7, lip * .3)) + .05), d.sw / 2, d.sh / 2)
+ 
+ 
+ X0, X1, Y0, Y1, GX, GY = -13.614, 13.614, -1.23, 9.63, .249, .25
+@@ -246,9 +246,12 @@ def keys(S):
+ def lid(S):
+     d = Sizes(S); out = []
+     def add(*a): out.append(Mesh(*a)); return out[-1]
+-    line, shell = Line(d.W, d.LH, S['corner'], d.n, cy=d.low + d.LH / 2, step=d.step), add('lid', 'lidBack'); plate(shell, line, -d.LT, 0, min(S['edge'], d.LT * .45), d.seg)
+-    if S['facets'] > 0: subdivide(shell, 7); facet(shell, S['facets'] * .42, 8, 0)
+-    if S['clay'] > 0: subdivide(shell, 3); uneven(shell, S['clay'] * .3); shell.p = [(p[0], p[1], min(p[2], -.004)) for p in shell.p]
++    line, shell = Line(d.W, d.LH, S['corner'], d.n, cy=d.low + d.LH / 2, step=d.step), add('lid', 'lidBack'); side, e = add('lidEdge', 'lidRim'), min(S['edge'], d.LT * .45)
++    under = [(i, -d.LT - z, -t) for i, z, t in reversed(round_top(0, 0, e, d.seg))] if e > 0 else [(0, -d.LT, 0)]; even = clamp((.4 - e) / .2, 0, 1); over = [(i, z, mix(t, HALF, even) if k else t) for k, (i, z, t) in enumerate(round_top(0, 0, e, d.seg))] if e > 0 else [(0, 0, 0)]
++    fan(shell, flat(line.at(under[0][0])), -d.LT, -1); loft(side, line, under + over); fan(side, flat(line.at(over[-1][0])), 0)
++    for m in (shell, side):
++        if S['facets'] > 0: subdivide(m, 7); facet(m, S['facets'] * .42, 8, 0)
++        if S['clay'] > 0: subdivide(m, 3); uneven(m, S['clay'] * .3); m.p = [(p[0], p[1], min(p[2], -.004)) for p in m.p]
+     frame, thin = add('frame', 'frame'), min(d.fl, d.fr, d.ft, d.fb) - d.rim; b = min(S['edge'] * .6, d.face * .7, thin * .3); hole = Line(d.sw, d.sh, d.sr, 3 if d.flat else 8, d.sx, d.sy)
+     top = plate(frame, line, -.02, d.face, b, d.seg, inset=d.rim, open=True, foot=False); hb = b * .8; H = [(-hb, d.face, HALF)]
+     if hb > .002: H += [(-hb * (1 - cos(HALF * k / d.seg)), d.face - hb + hb * sin(HALF * k / d.seg), HALF * k / d.seg) for k in range(d.seg - 1, -1, -1)]
+@@ -263,7 +266,7 @@ def lid(S):
+ 
+ 
+ # ---------------------------------------------------------------- the picture
+-CASE = ('case', 'sides', 'lidBack', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', frame='cFrame', keys='cKeys', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
++CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+ 
+ 
+ def render(S, out, samples=48, H=1014, hover=0, blend=False):
+@@ -355,6 +358,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
+ 
+ if __name__ == '__main__':
+     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
++    S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
+     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
+         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))
+     else: render(S, sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 48, int(sys.argv[4]) if len(sys.argv) > 4 else 1014, int('hover' in sys.argv), 'blend' in sys.argv)
+diff --git a/prototypes/laptop-designer/checks/controls.cjs b/prototypes/laptop-designer/checks/controls.cjs
+index 8d5e84d..ddab13e 100644
+--- a/prototypes/laptop-designer/checks/controls.cjs
++++ b/prototypes/laptop-designer/checks/controls.cjs
+@@ -5,7 +5,7 @@ const NEED = { notchW: {}, dotSize: { dots: .7 }, cEdge: { edgeLight: .8 }, cAcc
+ (async () => {
+   const { b, p } = await open(1440, 900); const list = await p.evaluate(() => [...document.querySelectorAll('.ctl')].map((r) => [r.dataset.k, r.closest('details').dataset.g])); const fails = []; let n = 0;
+   await p.evaluate(() => { document.querySelectorAll('details.group').forEach((d) => { d.open = true; });
+-    window.snap = () => { const c = document.getElementById('viewA'), q = document.createElement('canvas'); q.width = 360; q.height = 380; const x = q.getContext('2d', { willReadFrequently: true }); x.fillStyle = getComputedStyle(document.getElementById('cardA')).backgroundColor; x.fillRect(0, 0, 360, 380); x.drawImage(c, 0, 0, 360, 380); return x.getImageData(0, 0, 360, 380).data; };
++    window.snap = () => { const c = document.getElementById('viewA'), q = document.createElement('canvas'); const W = q.width = c.width, H = q.height = c.height; /* full size: shrunk, the smooth drawing hides the smallest moves */ const x = q.getContext('2d', { willReadFrequently: true }); x.fillStyle = getComputedStyle(document.getElementById('cardA')).backgroundColor; x.fillRect(0, 0, W, H); x.drawImage(c, 0, 0); return x.getImageData(0, 0, W, H).data; };
+     window.diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) n++; return n; }; });
+   await p.emulateMedia({ reducedMotion: 'reduce' }); const base = await p.evaluate(() => ({ ...__designer.S }));
+   for (const [i, [k, group]] of list.entries()) { if (i % of !== +part) continue; n++;
+diff --git a/prototypes/laptop-designer/checks/lid-edge.cjs b/prototypes/laptop-designer/checks/lid-edge.cjs
+new file mode 100644
+index 0000000..f56570d
+--- /dev/null
++++ b/prototypes/laptop-designer/checks/lid-edge.cjs
+@@ -0,0 +1,17 @@
++// The thin line round the screen: whole and even at the furthest zoom, its own colour, and older saves keep their look.
++// Usage: node lid-edge.cjs
++const { open } = require('./lib.cjs');
++(async () => { const fails = [];
++  for (const dpr of [1, 2]) { const { b, p } = await open(1440, 820, { deviceScaleFactor: dpr });
++    const r = await p.evaluate(async () => {
++      const cv = document.getElementById('viewA'), shot = () => cv.getContext('2d').getImageData(0, 0, cv.width, cv.height).data, W = cv.width, lum = (d, i) => (d[i] + d[i + 1] + d[i + 2]) / 3 * d[i + 3] / 255;
++      __designer.set({ cRim: '#908b92', cBack: '#908b92' }); await __designer.settle(); const a = shot(), H = cv.height, green = (d, i) => d[i + 1] > 200 && d[i] < 120; let x0 = W, x1 = 0;
++      for (let y = 0; y < H; y += 2) for (let x = 0; x < W; x++) if (green(a, (y * W + x) * 4)) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); }
++      // walk along the top of the lid: how much light the line holds in each column, from the card down to the green
++      const line = (d) => { const o = []; const pad = (x1 - x0) * .06; for (let x = Math.ceil(x0 + pad); x < x1 - pad; x++) { let y = 0; while (y < H && !green(d, (y * W + x) * 4)) y++; if (Math.abs(x - (x0 + x1) / 2) < (x1 - x0) * .08) continue; let s = 0; for (let q = Math.max(0, y - Math.round(W * .02)); q < y - 1; q++) s += Math.max(0, lum(d, (q * W + x) * 4) - 14); o.push(s); } o.sort((m, n) => m - n); return [o[Math.floor(o.length * .02)], o[o.length >> 1]]; };
++      const whole = line(a); __designer.set({ cRim: '#3a383b', cBack: '#3a383b' }); await __designer.settle(); const c = shot(); __designer.set({ cBack: '#ff2020' }); await __designer.settle(); const d = shot(); let moved = 0, red = 0; for (let i = 0; i < c.length; i += 4) { if (Math.abs(c[i] - d[i]) > 8) moved++; if (d[i] > 90 && d[i + 1] < 60) red++; }
++      return { whole, moved, red }; });
++    console.log('at', dpr + 'x', 'faintest part of the line against its middle:', (r.whole[0] / r.whole[1]).toFixed(2), 'pixels of lid back seen from the front:', r.moved); if (!(r.whole[0] / r.whole[1] > .6)) fails.push('line breaks at ' + dpr); if (r.moved > 20 * dpr * dpr) fails.push('lid back shows in front'); if (p.bad.length) fails.push(p.bad[0]);
++    if (dpr === 1) { const o = await p.evaluate(() => { const s = { ...__designer.S, cBack: '#908b92' }; delete s.cRim; delete s.rim; localStorage.setItem([...Object.keys(localStorage)].find((k) => k.includes('laptop-designer')), JSON.stringify({ s, from: 'today', at: 1, versions: [], gone: [], compare: '', open: {} })); }); await p.reload(); await p.waitForFunction(() => window.__designer); const s = await p.evaluate(() => [__designer.S.cRim, __designer.S.rim]); console.log('an older save opens with', s.join(' ')); if (s[0] !== '#908b92') fails.push('older save lost its edge colour'); await p.evaluate(() => __designer.settle()); await p.screenshot({ path: process.argv[2] || '/dev/null', type: 'png' }).catch(() => {}); }
++    await b.close(); }
++  console.log(fails.length ? 'lid edge FAILED: ' + fails.join(' | ') : 'lid edge passed'); process.exit(fails.length ? 1 : 0); })();
+diff --git a/prototypes/laptop-designer/src/app.js b/prototypes/laptop-designer/src/app.js
+index 7fac8e7..151af79 100644
+--- a/prototypes/laptop-designer/src/app.js
++++ b/prototypes/laptop-designer/src/app.js
+@@ -45,8 +45,8 @@ async function connect() {
+ 
+ // ---- controls
+ const rows = [], RESET = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/></svg>';
+-// the case colour takes its edges and the lid's back with it, until he gives those their own colour
+-const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides === TODAY.cSides ? { cSides: q.cSides || c } : {}), ...(S.cBack === S.cCase ? { cBack: q.cBack || c } : {}) });
++// the case colour takes its edges, the lid's back and the lid's edge with it, until he gives those their own colour
++const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides === TODAY.cSides ? { cSides: q.cSides || c } : {}), ...(S.cBack === S.cCase ? { cBack: q.cBack || c } : {}), ...(S.cRim === S.cCase ? { cRim: q.cRim || c } : {}) });
+ const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+ const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
+ function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
+@@ -95,7 +95,7 @@ const lum = (h) => { const [r, q, b] = [1, 3, 5].map((i) => parseInt(h.slice(i,
+ function dress(card, s) { const light = (s.card === 'light') !== (hoverTo === 1 && s.hoverLight), c = light ? s.cLight : s.cDark; card.style.backgroundColor = c; card.style.color = lum(c) > .55 ? '#040405' : '#fff'; }
+ function drawTo(cv, lap, s) {
+   const w = cv.clientWidth; if (!w) return; const k = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * k), H = Math.round(W * CARD.h / CARD.w); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
+-  lap.update(s); const c = lap.render(s, W, H, { hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0);
++  lap.update(s); const fine = 2, c = lap.render(s, W * fine, H * fine, { fine, hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0, W, H);
+ }
+ const other = () => { const c = g().compare; if (!c) return null; if (c === 'site') return 'site'; const p = presetOf(c); if (p) return { ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }; const v = g().versions.find((q) => q.id === c); return v ? clean(v.s) : null; };
+ function frame(now) {
+@@ -116,7 +116,7 @@ function fit() {
+ const thumbs = new Map(); let queue = [];
+ function thumb(id, s) { const cv = el('canvas'), key = JSON.stringify(s), had = thumbs.get(id); cv.width = 156; cv.height = 132; if (had?.key === key) cv.getContext('2d').drawImage(had.cv, 0, 0); else { queue = queue.filter((q) => q.id !== id); queue.push({ id, key, s, cv }); soon(); } return cv; }
+ let busy = false; const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60)); function soon() { if (!busy && queue.length) { busy = true; idle(work, { timeout: 1500 }); } }
+-function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) queue.unshift(q); return; } T ??= new Laptop(data, pic); const s = { ...q.s, ...Object.fromEntries(['turn', 'tip', 'lean', 'size', 'height'].map((k) => [k, TODAY[k]])) }; T.update(s); const c = T.render(s, 240, 254), x = q.cv.getContext('2d'); x.clearRect(0, 0, 156, 132); x.drawImage(c, 36, 66, 170, 144, 0, 0, 156, 132); const keep = el('canvas'); keep.width = 156; keep.height = 132; keep.getContext('2d').drawImage(q.cv, 0, 0); thumbs.set(q.id, { key: q.key, cv: keep }); soon(); }
++function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) queue.unshift(q); return; } T ??= new Laptop(data, pic); const s = { ...q.s, ...Object.fromEntries(['turn', 'tip', 'lean', 'size', 'height'].map((k) => [k, TODAY[k]])) }; T.update(s); const c = T.render(s, 480, 508, { fine: 2 }), x = q.cv.getContext('2d'); x.clearRect(0, 0, 156, 132); x.imageSmoothingQuality = 'high'; x.drawImage(c, 72, 132, 340, 288, 0, 0, 156, 132); const keep = el('canvas'); keep.width = 156; keep.height = 132; keep.getContext('2d').drawImage(q.cv, 0, 0); thumbs.set(q.id, { key: q.key, cv: keep }); soon(); }
+ let renaming = '';
+ function lists() {
+   const at = g().from, box = $('starts'); box.textContent = '';
+@@ -154,7 +154,7 @@ async function glb() {
+   return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
+ }
+ function words() {
+-  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && i.k === 'cLetters') continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
++  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && (i.k === 'cLetters' || i.k === 'cRim')) continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
+   return out;
+ }
+ function sendBack() {
+diff --git a/prototypes/laptop-designer/src/laptop3d.js b/prototypes/laptop-designer/src/laptop3d.js
+index a35cf56..d725de7 100644
+--- a/prototypes/laptop-designer/src/laptop3d.js
++++ b/prototypes/laptop-designer/src/laptop3d.js
+@@ -15,7 +15,7 @@ export function renderer() {
+   env = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture; return gl;
+ }
+ const HEAD = `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
+-uniform float uGrain, uWorn, uDots, uDotPx, uEdge; uniform vec3 uEdgeC;
++uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
+ float h31(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
+ float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
+   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
+@@ -31,16 +31,16 @@ if (uGrain > 0.) { vec3 q = vP * 6.; float a = n3(q); vec3 g = vec3(n3(q + vec3(
+ const LAST = `
+ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
+ if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
+-if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy), 3.)) - .5) * uGrain * .09;
++if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
+ `;
+-const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', frame: 'cFrame', keys: 'cKeys', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
++const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+ // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
+-const METAL = { case: 1, sides: 1, lidBack: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
++const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
+ const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
+ const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth'.split(' ');
+ const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink accentKeys facets clay'.split(' ');
+ const LETTERS = KEYS.concat('letters letterSize letterSpace letterWeight'.split(' '));
+-const LID = 'width lidHeight lidThick corner edge steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth'.split(' ');
++const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth'.split(' ');
+ 
+ export function lightDir(S) { const a = rad(S.lightTurn), e = rad(S.lightUp); return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]; }
+ export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new THREE.Color(S.warmth > 0 ? '#ffb26b' : '#7fa8ff'); return c.lerp(t, Math.abs(S.warmth)); }
+@@ -55,7 +55,7 @@ export class Laptop {
+     this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.root = new THREE.Group(); this.root.rotation.x = -Math.PI / 2; this.root.position.set(0, -CAMERA.mid[2], CAMERA.mid[1]); this.pivot.add(this.root);
+     this.lidGroup = new THREE.Group(); this.root.add(this.lidGroup); this.groups = { base: new THREE.Group(), keys: new THREE.Group(), letters: new THREE.Group(), lid: new THREE.Group() };
+     this.root.add(this.groups.base, this.groups.keys, this.groups.letters); this.lidGroup.add(this.groups.lid);
+-    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() } };
++    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() } };
+     this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.onBeforeCompile = (s) => this.inject(s); }
+     const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
+     this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
+@@ -130,11 +130,12 @@ export class Laptop {
+     if (close !== 1) { const cy = foot + zoom * (r.y1 - r.y0) / 2; x *= close; y = (y - cy) * close + cy; }
+     return { q, sc, zoom: zoom * close, x, y };
+   }
+-  render(S, W, H, o = {}) {
++  render(S, W, H, o = {}) { // o.fine: how many times bigger than the screen this is drawn, before it is scaled down to smooth thin lines
++    const fine = this.u.uFine.value = o.fine || 1;
+     if (gl.domElement.width !== W || gl.domElement.height !== H) gl.setSize(W, H, false);
+     const f = this.frame(S, o.hover || 0, o.look, o.close || 1), cam = this.camera; this.pivot.quaternion.copy(f.q); this.pivot.scale.setScalar(f.sc);
+     cam.zoom = f.zoom; cam.updateProjectionMatrix(); const m = cam.projectionMatrix.elements; m[8] -= f.x + (o.panX || 0); m[9] -= f.y + (o.panY || 0); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
+-    this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / CARD.w)); gl.render(this.scene, cam); return gl.domElement;
++    this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
+   }
+   // the zoom at which today's laptop is as wide on the card as it is on the site
+   static setToday(l, S) { l.camera.aspect = CARD.w / CARD.h; const e = l.extents(l.pose(S), 1); Laptop.today = CARD.laptop / ((e.x1 - e.x0) / 2 * CARD.w); }
+diff --git a/prototypes/laptop-designer/src/settings.js b/prototypes/laptop-designer/src/settings.js
+index f8d9515..eeba3b8 100644
+--- a/prototypes/laptop-designer/src/settings.js
++++ b/prototypes/laptop-designer/src/settings.js
+@@ -2,11 +2,11 @@
+ // Lengths are stored in centimetres; x10 means the page shows millimetres.
+ export const TODAY = {
+   width: 35.46, depth: 24.81, baseThick: 1.1, corner: 1.05, edge: .16, lidHeight: 24.85, lidThick: .55, lidAngle: 103.2, thumb: 4.4,
+-  frameL: .55, frameR: .55, frameT: .55, frameB: 2.03, screenRound: .36, screenDepth: .03, notch: true, notchW: 3.72, notchH: .84,
++  frameL: .55, frameR: .55, frameT: .55, frameB: 2.03, rim: .18, screenRound: .36, screenDepth: .03, notch: true, notchW: 3.72, notchH: .84,
+   kbW: 27.23, kbH: 10.86, kbX: 0, kbY: 4.2, gapX: .249, gapY: .25, keyHeight: .17, keyRound: .2, keyEdge: .03, keyTaper: 0, keySink: .16,
+   letters: true, letterSize: .52, letterSpace: .02, letterWeight: 400,
+   padW: 15.89, padH: 9.94, padX: 0, padY: -6.85, padRound: .5, padDepth: 0,
+-  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cLetters: '#ffffff', cPad: '#302e32', cBed: '#010101',
++  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cLetters: '#ffffff', cPad: '#302e32', cBed: '#010101',
+   accentKeys: 'none', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8',
+   shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
+   light: 1.08, fill: .9, lightTurn: -27, lightUp: 34, warmth: 0, edgeLight: 0, cEdge: '#6a5bff', shadow: 0,
+@@ -22,6 +22,7 @@ export const GROUPS = [
+   { id: 'screen', label: 'Screen', open: true, note: 'The green picture always stays as it is. A bigger screen shows more green around the mark.', items: [
+     cm('screenW', 'Screen width', 8, 48, { made: true }), cm('screenH', 'Screen height', 6, 38, { made: true }),
+     mm('frameL', 'Frame, left side', .15, 6), mm('frameR', 'Frame, right side', .15, 6), mm('frameT', 'Frame, top', .15, 6), mm('frameB', 'Frame, bottom', .15, 8),
++    mm('rim', 'Lid edge, width', 0, 1, { hint: 'The thin line between the screen frame and the card' }), col('cRim', 'Lid edge, colour'),
+     mm('screenRound', 'Screen corner roundness', 0, 4), mm('screenDepth', 'How deep the screen sits', 0, 1.5),
+     { k: 'notch', label: 'Camera notch', type: 'switch' }, cm('notchW', 'Notch width', .5, 14, { when: 'notch' }), mm('notchH', 'Notch height', .2, 4, { when: 'notch' })] },
+   { id: 'keys', label: 'Keyboard', open: true, items: [
+@@ -33,7 +34,7 @@ export const GROUPS = [
+   { id: 'pad', label: 'Trackpad', items: [
+     cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
+   { id: 'colours', label: 'Colours', open: true, items: [
+-    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back and rim'), col('cFrame', 'Screen frame'), col('cKeys', 'Keys'), col('cLetters', 'Letters'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
++    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Keys'), col('cLetters', 'Letters'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
+     { k: 'accentKeys', label: 'Accent keys', type: 'select', options: [['none', 'None'], ['few', 'Escape, return and space'], ['arrows', 'Arrow keys'], ['words', 'Keys with words'], ['top', 'Top row'], ['sweep', 'Three colours across']] },
+     col('cAcc1', 'Accent one', { when: 'accentKeys' }), col('cAcc2', 'Accent two', { when: 'accentKeys', only: ['few', 'sweep'] }), col('cAcc3', 'Accent three', { when: 'accentKeys', only: ['sweep'] }),
+     col('cDark', 'Dark card background'), col('cLight', 'Light card background')] },
+@@ -51,7 +52,7 @@ export const MADE = {
+   screenW: { get: (s) => s.width - s.frameL - s.frameR, set: (s, v) => { const d = (s.width - s.frameL - s.frameR - v) / 2; let l = s.frameL + d, r = s.frameR + d; const low = .15; if (l < low) { r += l - low; l = low; } if (r < low) { l += r - low; r = low; } if (l < low) { const grow = low - l; l = low; return { frameL: l, frameR: r, width: s.width + grow }; } return { frameL: l, frameR: r }; } },
+   screenH: { get: (s) => s.lidHeight - s.frameT - s.frameB, set: (s, v) => { const d = (s.lidHeight - s.frameT - s.frameB - v) / 2; let t = s.frameT + d, b = s.frameB + d; const low = .15; if (t < low) { b += t - low; t = low; } if (b < low) { t += b - low; b = low; } if (t < low) { const grow = low - t; t = low; return { frameT: t, frameB: b, lidHeight: s.lidHeight + grow }; } return { frameT: t, frameB: b }; } },
+ };
+-const pre = (o) => ({ metal: 0, ...o });
++const pre = (o) => ({ metal: 0, rim: .1, ...o });
+ // the six finishes from laptop-board/blender/laptop.py, in centimetres
+ export const PRESETS = [
+   { id: 'today', name: 'Today’s laptop', s: {} },
+@@ -73,6 +74,8 @@ const hex = /^#[0-9a-f]{6}$/i;
+ // settings from anywhere (a file, an older save) made safe: unknown names dropped, numbers held in range
+ export function clean(raw, under = TODAY) {
+   const s = { ...under };
++  // saved before the lid's edge had its own colour and width: it wore the lid back's colour
++  if (raw?.cBack && !raw.cRim) raw = { ...raw, cRim: raw.cBack, rim: raw.rim ?? (raw.edge > .2 ? .1 : TODAY.rim) };
+   for (const k in TODAY) {
+     const v = raw?.[k], t = TODAY[k], it = ITEMS[k]; if (v === undefined || v === null) continue;
+     if (typeof t === 'number') { if (Number.isFinite(+v)) s[k] = Math.max(it.min, Math.min(it.max, +v)); }
+diff --git a/prototypes/laptop-designer/src/shape.js b/prototypes/laptop-designer/src/shape.js
+index a04e607..da507b6 100644
+--- a/prototypes/laptop-designer/src/shape.js
++++ b/prototypes/laptop-designer/src/shape.js
+@@ -152,7 +152,7 @@ export function sizes(S) {
+   d.hingeY = D / 2 - .52; d.hingeZ = T - .07; d.lift = -.72; d.low = -clamp(T - .25 - .23 * S.lidThick, 0, .6); d.LH = S.lidHeight; d.LT = S.lidThick;
+   d.fl = Math.min(S.frameL, W * .45); d.fr = Math.min(S.frameR, W * .45); d.ft = Math.min(S.frameT, d.LH * .45); d.fb = Math.min(S.frameB, d.LH * .45);
+   d.sw = W - d.fl - d.fr; d.sh = d.LH - d.ft - d.fb; d.sx = (d.fl - d.fr) / 2; d.sy = d.low + d.fb + d.sh / 2; d.face = .012 + S.screenDepth;
+-  d.rim = Math.min(.1, d.fl * .4, d.fr * .4, d.ft * .4, d.fb * .4);
++  d.rim = Math.min(S.rim, d.fl * .6, d.fr * .6, d.ft * .6, d.fb * .6);
+   const lip = Math.min(d.fl, d.fr, d.ft, d.fb) - d.rim; d.sr = Math.min(Math.max(S.screenRound, 3.42 * (bite - lip + 1.8 * Math.min(S.edge * .6, d.face * .7, lip * .3)) + .05), d.sw / 2, d.sh / 2); // the picture's corners never poke out of the lid's
+   return d;
+ }
+@@ -235,10 +235,14 @@ export function keys(S, data) {
+ }
+ export function lid(S) {
+   const d = sizes(S), out = [], add = (name, mat) => { const m = new Mesh(); m.name = name; m.mat = mat; out.push(m); return m; };
+-  const at = { cy: d.low + d.LH / 2, step: d.step }, line = outline(d.W, d.LH, S.corner, d.n, at), shell = add('lid', 'lidBack'), e = Math.min(S.edge, d.LT * .45);
+-  plate(shell, line, -d.LT, 0, e, d.seg);
+-  if (S.facets > 0) { subdivide(shell, 7); facet(shell, S.facets * .42, 8, 0); }
+-  if (S.clay > 0) { subdivide(shell, 3); uneven(shell, S.clay * .3); for (const p of shell.p) p[2] = Math.min(p[2], -.004); }
++  const at = { cy: d.low + d.LH / 2, step: d.step }, line = outline(d.W, d.LH, S.corner, d.n, at), shell = add('lid', 'lidBack'), side = add('lidEdge', 'lidRim'), e = Math.min(S.edge, d.LT * .45);
++  // the back is only the flat panel, so its colour never shows from the front; the sides and the thin line round the screen are the lid's edge
++  const under = e > 0 ? roundBottom(0, -d.LT, e, d.seg) : [[0, -d.LT, 0]], even = clamp((.4 - e) / .2, 0, 1), over = e > 0 ? roundTop(0, 0, e, d.seg).map(([i, z, t], k) => [i, z, k ? mix(t, HALF, even) : t]) : [[0, 0, 0]]; // a thin edge is shaded as one flat line, so it is as bright on every side
++  fan(shell, line.at(under[0][0]).flat(), -d.LT, -1); loft(side, line, [...under, ...over]); fan(side, line.at(over[over.length - 1][0]).flat(), 0, 1);
++  for (const m of [shell, side]) {
++    if (S.facets > 0) { subdivide(m, 7); facet(m, S.facets * .42, 8, 0); }
++    if (S.clay > 0) { subdivide(m, 3); uneven(m, S.clay * .3); for (const p of m.p) p[2] = Math.min(p[2], -.004); }
++  }
+   const frame = add('frame', 'frame'), thin = Math.min(d.fl, d.fr, d.ft, d.fb) - d.rim, b = Math.min(S.edge * .6, d.face * .7, thin * .3), hr = d.sr, hole = outline(d.sw, d.sh, hr, d.flat ? 3 : 8, { cx: d.sx, cy: d.sy });
+   const top = plate(frame, line, -.02, d.face, b, d.seg, { inset: d.rim, open: true, flatFoot: true }), hb = b * .8, H = [[-hb, d.face, HALF]];
+   if (hb > .002) for (let k = d.seg - 1; k >= 0; k--) H.push([-hb * (1 - Math.cos(HALF * k / d.seg)), d.face - hb + hb * Math.sin(HALF * k / d.seg), HALF * k / d.seg]);
