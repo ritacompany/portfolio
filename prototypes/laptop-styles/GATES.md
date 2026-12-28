@@ -24,7 +24,7 @@ Running list (his words, 27 Dec): try some different styles for the laptop; the 
 - [x] G4: every control of every style visibly changes the laptop between its two ends
   CHECK: node check.cjs controls
   EXPECT: controls check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/laptop-styles; path=bbc009b23c87/16 entries; EXPECT=matched; output-sha256=d4f01e9e72947d5ff3bb80cf0403ad4881e775db066a4378380e838df8a707de; output-bytes=663
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/laptop-styles; path=bbc009b23c87/16 entries; EXPECT=matched; output-sha256=6cde08b43722f3de8d8517d5ee0cc202ecee36c15dc2096c9670cf75242f4bce; output-bytes=663
 
 - [x] G5: values, notes, the keep switch and the open style survive a reload, Send back lists them in words and Reset restores the style
   CHECK: node check.cjs state
@@ -34,7 +34,7 @@ Running list (his words, 27 Dec): try some different styles for the laptop; the 
 - [x] G6: the tool-defaults checker reports no failure on the built page
   CHECK: node check.cjs tool
   EXPECT: tool check passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/laptop-styles; path=bbc009b23c87/16 entries; EXPECT=matched; output-sha256=335ab6b75486808d3e6a49f23f2e810fa5902a33e6b458647116b808811b6e17; output-bytes=87
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/laptop-styles; path=bbc009b23c87/16 entries; EXPECT=matched; output-sha256=b5c9340c68e1d7a54900cac83865d6d15c9826fd79b440672ac8ac80b4ee44be; output-bytes=87
 
 - [x] G7: nothing under site/ differs from main
   CHECK: node check.cjs site
