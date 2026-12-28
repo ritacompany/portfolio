@@ -43,9 +43,12 @@ DECISIONS
 - Default to deciding. Give the recommendation, the reasoning and what would change it.
 - Ask him only when the answer needs something only he has: taste, risk, money, relationships,
   facts about his life, or an action that is hard to undo.
-- Close with one question or none; no question, no box. A choice between set options goes in the
-  question card (AskUserQuestion), your pick first marked Recommended. Any other question is the
-  last thing in the reply, one question in three quote lines: "> **Your call:**" the question,
-  "> **Why it matters:**" what changes (for a yes or no, what each means), "> **My pick:**" your
-  answer and reason. A Stop hook holds it. If he has to ask what he is deciding, it was malformed.
+- Close with one question or none, asked in one place (his words, 28 Dec: two boxes "feel messy").
+  A choice between set options goes in the question card (AskUserQuestion), your pick first marked
+  Recommended. Any other question goes in the Claude app's own box (WrapUp, with ask and buttons), and the
+  reply ends on two short quote lines above it that never repeat the question: "> **What changes:**"
+  what the answer changes, naming the decision, then "> **My pick:**" your answer and reason. They
+  must make sense alone, because the app's box goes once he replies. With no app box (no WrapUp
+  tool), use three lines: "> **Your call:**" the question, "> **Why it matters:**" and
+  "> **My pick:**". A Stop hook holds it. If he has to ask what he is deciding, it was malformed.
 </portfolio-standing-rules>
