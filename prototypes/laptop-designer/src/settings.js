@@ -4,6 +4,7 @@ export const TODAY = {
   width: 35.46, depth: 24.81, baseThick: 1.1, corner: 1.05, edge: .16, lidHeight: 24.85, lidThick: .55, lidAngle: 103.2, thumb: 4.4,
   frameL: .55, frameR: .55, frameT: .55, frameB: 2.03, rim: .18, screenRound: .36, screenDepth: .03, notch: true, notchW: 3.72, notchH: .84,
   kbW: 27.23, kbH: 10.86, kbX: 0, kbY: 4.2, gapX: .249, gapY: .25, keyHeight: .17, keyRound: .2, keyEdge: .03, keyTaper: 0, keySink: .16,
+  keyStyle: 'flat', keyLayout: 'own', keySwap: false, cRing: '#85858c',
   letters: true, letterSize: .52, letterSpace: .02, letterWeight: 400,
   padW: 15.89, padH: 9.94, padX: 0, padY: -6.85, padRound: .5, padDepth: 0,
   cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cKeysMod: '#0b0b0c', cKeysTop: '#0b0b0c', cKeysSpace: '#0b0b0c', cLetters: '#ffffff', cLettersMod: '#ffffff', cLettersTop: '#ffffff', cPad: '#302e32', cBed: '#010101',
@@ -30,6 +31,11 @@ export const GROUPS = [
     cm('kbW', 'Keyboard width', 14, 46), cm('kbH', 'Keyboard height', 5, 20), cm('kbX', 'Move left or right', -8, 8), cm('kbY', 'Move towards the screen', -6, 9),
     mm('gapX', 'Gap between keys, across', 0, 1.2), mm('gapY', 'Gap between keys, down', 0, 1.2), mm('keyHeight', 'Key height', .05, 2), mm('keyRound', 'Key corner roundness', 0, .85), mm('keyEdge', 'Key edge softness', 0, .4),
     pc('keyTaper', 'Narrower towards the top'), mm('keySink', 'How far keys sink in', .02, 1)] },
+  { id: 'keylook', label: 'Key style and pattern', open: true, note: 'Patterns only use the key colours you already have: letter keys are the plain ones, outer keys are the coloured ones and the top row colour is the second colour.', items: [
+    { k: 'keyStyle', label: 'Key style', type: 'swatches', options: [['flat', 'Laptop'], ['low', 'Low and soft'], ['desk', 'Desktop'], ['tall', 'Old computer'], ['round', 'Typewriter']] },
+    col('cRing', 'Metal rims', { when: 'keyStyle', only: ['round'] }),
+    { k: 'keyLayout', label: 'Colour pattern', type: 'swatches', options: [['own', 'By group'], ['esc', 'Escape only'], ['pair', 'Escape and return'], ['trio', 'With spacebar'], ['arrows', 'With arrows'], ['edge', 'Outer edge'], ['pop', 'Edge and ends'], ['popspace', 'Edge and space'], ['stripe', 'Striped edge'], ['fade', 'Fade across']] },
+    { k: 'keySwap', label: 'Swap plain and coloured', type: 'switch' }] },
   { id: 'letters', label: 'Letters on the keys', items: [
     { k: 'letters', label: 'Show letters', type: 'switch' }, mm('letterSize', 'Letter size', .15, 1.2, { when: 'letters' }), pc('letterSpace', 'Space between letters', { min: -.05, max: .5, when: 'letters' }), n('letterWeight', 'Letter weight', 100, 900, 10, { when: 'letters' }), col('cLetters', 'Letter colour', { when: 'letters' })] },
   { id: 'pad', label: 'Trackpad', items: [
@@ -59,6 +65,8 @@ export const GROUPS = [
 export const MATERIALS = { satin: { metal: 1, shine: .66, mirror: .7 }, gloss: { metal: 0, shine: .9, mirror: 1 }, rubber: { metal: 0, shine: .12, mirror: 0 }, onyx: { metal: 0, shine: .92, mirror: 1 }, terrazzo: { metal: 0, shine: .8, mirror: .8 } };
 // where each glow starts its sliders
 export const GLOWS = { soft: { glow: .4, glowReach: .4, glowRoom: .15, glowHaze: .15, glowDim: .35, glowFlicker: 0 }, tv: { glow: .7, glowReach: .5, glowRoom: .3, glowHaze: .2, glowDim: .65, glowFlicker: .3 }, night: { glow: .9, glowReach: .6, glowRoom: .25, glowHaze: .15, glowDim: .95, glowFlicker: 0 } };
+// what each key style does to the keyboard's sliders; its own top, stem and rims are in shape.js
+export const KEYSTYLES = { low: { keyHeight: .4, keyRound: .5, keyEdge: .18, keyTaper: .2, keySink: .16, gapX: .16, gapY: .16 }, desk: { keyHeight: .75, keyRound: .2, keyEdge: .1, keyTaper: .75, keySink: .2, gapX: .1, gapY: .1 }, tall: { keyHeight: 1.2, keyRound: .3, keyEdge: .16, keyTaper: 1, keySink: .2, gapX: .08, gapY: .08 }, round: { keyHeight: .95, keyRound: .85, keyEdge: .08, keyTaper: 0, keySink: .25, gapX: .24, gapY: .24 } };
 export const TILE = { onyx: 34, terrazzo: 24 }; // centimetres one tile covers at 100%
 export const VIEW = ['turn', 'tip', 'lean', 'size', 'height', 'hoverTurn', 'hoverSize', 'hoverLight', 'card', 'cDark', 'cLight'];
 // the screen's size is what the lid leaves once the frame is taken off, so its two sliders move the frame
@@ -70,6 +78,7 @@ const pre = (o) => ({ metal: 0, rim: .1, ...o });
 // the six finishes from laptop-board/blender/laptop.py, in centimetres
 export const PRESETS = [
   { id: 'today', name: 'Today’s laptop', s: {} },
+  { id: 'pick1228', name: 'Your pick, 28 Dec', s: { width: 37.2, depth: 25.2, rim: 0.21, cCase: '#18191b', cSides: '#18191b', cBack: '#18191b', cRim: '#18191b', cFrame: '#000000', cKeys: '#18181b', cKeysMod: '#305a37', cKeysTop: '#305a4a', cKeysSpace: '#050505', cPad: '#000000', cBed: '#2f3032', material: 'gloss', mirror: 0.13, shine: 0.9, metal: 0, glowLook: 'soft', glow: 0.17, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
   { id: 'lowpoly', name: 'Low-poly', s: pre({ width: 36.5, depth: 25.9, lidHeight: 24.4, baseThick: 1.8, corner: 1.8, edge: .3, lidThick: 1.05, thumb: 0, frameL: 1.35, frameR: 1.35, frameT: 1.4, frameB: 1.55, screenDepth: .4, notch: true, keyHeight: .64, keySink: .05, keyRound: .16, keyEdge: .13, keyTaper: .4, padDepth: -.13, padRound: .5, kbY: 4.6,
     cCase: '#e48fd6', cSides: '#e48fd6', cBack: '#e48fd6', cFrame: '#8f43a6', cKeys: '#54479c', cPad: '#d07fd4', cBed: '#24153f', cLetters: '#e9c9f5', accentKeys: 'few', cAcc1: '#ffb52e', cAcc2: '#f2503f', shine: .4, facets: .72, light: 2.4, fill: .5, warmth: .45, edgeLight: .5, cEdge: '#6a5bff', shadow: .5 }) },
   { id: 'soft', name: 'Soft and puffy', s: pre({ width: 38.2, depth: 26.2, lidHeight: 26, baseThick: 2.9, corner: 2.8, edge: 1.05, lidThick: 1.8, thumb: 0, frameL: 2.2, frameR: 2.2, frameT: 2.2, frameB: 2.3, screenDepth: .5, keyHeight: .8, keySink: .05, keyRound: .54, keyEdge: .32, gapX: .22, gapY: .22, padDepth: -.37, padRound: 1.3,

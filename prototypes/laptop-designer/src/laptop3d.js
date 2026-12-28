@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { TILE } from './settings.js';
-import { base, keys, keyGroup, lid, letters, sizes, PIC } from './shape.js';
+import { base, keys, wears, lid, letters, sizes, PIC } from './shape.js';
 const rad = THREE.MathUtils.degToRad, AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
 // measured from the real model: its middle and its size decide the camera
 export const CAMERA = { fov: 24, dist: 28.39 * 4, up: 17.7, mid: [0, 4.37, 12.6] };
@@ -76,12 +76,12 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
 if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', keyRing: 'cRing', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
 // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
-const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
+const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, RING = { metal: .95, rough: .28 }, DARK = { frame: .9, bed: .9 };
 const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
 const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth'.split(' ');
-const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink accentKeys facets clay'.split(' ');
+const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap accentKeys facets clay'.split(' ');
 const LETTERS = KEYS.concat('letters letterSize letterSpace letterWeight'.split(' '));
 const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth'.split(' ');
 
@@ -144,7 +144,7 @@ export class Laptop {
     // a material goes on the case, and on the keys when he asks; the rest keeps the quiet look it has on the starting laptop
     const on = S.material !== 'none', pat = this.patterns[S.material]; this.u.uTile.value = (TILE[S.material] || 24) * S.matSize; this.u.uMix.value = S.matMix; if (pat) this.u.uTex.value = pat;
     for (const k in PARTS) { const m = this.mats[k], worn = METAL[k] || (S.matKeys && on && /^(keys|accent)/.test(k)), metal = on && !worn ? .3 : S.metal, shine = on && !worn ? .2 : S.shine; m.color.set(S[PARTS[k]]); m.metalness = metal * (worn ? 1 : DARK[k] || .2); m.roughness = worn ? 1 - shine * .95 : 1 - shine * .8; m.userData.u.uPat.value = worn && pat ? 1 : 0; m.userData.u.uMir.value = worn && k !== 'lidBack' && k !== 'lidRim' ? S.mirror : 0; }
-    const pk = Math.min(d.sw / PIC, d.sh); this.u.uRect.value.set(d.sx, d.sy, d.sw, d.sh); this.u.uUv.value.set(1 / (pk * PIC), 1 / pk);
+    this.mats.keyRing.metalness = RING.metal; this.mats.keyRing.roughness = RING.rough; const pk = Math.min(d.sw / PIC, d.sh); this.u.uRect.value.set(d.sx, d.sy, d.sw, d.sh); this.u.uUv.value.set(1 / (pk * PIC), 1 / pk);
     this.mats.letters.color.set(S.cLetters); this.mats.lettersMod.color.set(S.cLettersMod); this.mats.lettersTop.color.set(S.cLettersTop); this.groups.letters.visible = S.letters;
     const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); const lit = S.glowLook !== 'none' && S.glow > 0, room = S.glowLook !== 'none' ? 1 - S.glowDim * .94 : 1; this.sun.intensity = S.light * room; this.scene.environmentIntensity = S.fill * room;
     this.sun.castShadow = S.shadow > 0; this.sun.shadow.intensity = Math.min(1, S.shadow * 1.4); this.floor.material.opacity = S.shadow * .55; this.floor.visible = S.shadow > 0;
@@ -165,7 +165,7 @@ export class Laptop {
     for (const l of L.tris) { put(l); q.beginPath(); l.pts.forEach((p, j) => (j ? q.lineTo(...p) : q.moveTo(...p))); q.closePath(); q.fill(); }
     this.sheetTex.needsUpdate = true; ['letters', 'lettersMod', 'lettersTop'].forEach((name, group) => {
     const p = [], uv = [], n = [];
-    for (const o of this.tops) { if (keyGroup(o.i) !== group) continue; const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [o.x + i * o.tw / 2 * a - j * o.th / 2 * b, o.y + i * o.tw / 2 * b + j * o.th / 2 * a, o.z + .004]); for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); n.push(0, 0, 1); uv.push((v[i][0] - X) / W, (v[i][1] - Y) / H); } }
+    for (const o of this.tops) { if (wears(S, o.i) !== group) continue; const a = Math.cos(o.a), b = Math.sin(o.a); if (o.bend) { for (let y = 0; y < 6; y++) for (let x = 0; x < 6; x++) for (const [i, j] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) { const u = ((x + i) / 3 - 1) * o.tw / 2, w = ((y + j) / 3 - 1) * o.th / 2, X_ = o.x + u * a - w * b, Y_ = o.y + u * b + w * a; p.push(X_, Y_, o.z + o.bend(u, w) + .014); n.push(0, 0, 1); uv.push((X_ - X) / W, (Y_ - Y) / H); } continue; } const v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [o.x + i * o.tw / 2 * a - j * o.th / 2 * b, o.y + i * o.tw / 2 * b + j * o.th / 2 * a, o.z + .004]); for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); n.push(0, 0, 1); uv.push((v[i][0] - X) / W, (v[i][1] - Y) / H); } }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
     const m = new THREE.Mesh(geo, this.mats[name]); m.name = name; m.receiveShadow = false; g.add(m); });
   }

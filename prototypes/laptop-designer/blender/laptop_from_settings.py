@@ -183,7 +183,25 @@ def key_rects(S, d):
 
 
 key_group = lambda i: 2 if i < 14 else 3 if i == 72 else 1 if i in (27, 28, 42, 54, 55) or i > 65 else 0
-def key_colour(S, k, i, d): return accent(S, k, i, d) or (3 + key_group(i) if key_group(i) else 0)
+def wears(S, i):  # a pattern shares his own key colours out differently
+    m, g, end, arrow = S['keyLayout'], key_group(i), i in (0, 54), i == 67 or i > 74; edge = (g == 1 and not arrow) or 4 < i < 9 or i == 13
+    if m == 'own': w = g
+    elif m == 'esc': w = int(i == 0)
+    elif m == 'pair': w = int(end)
+    elif m == 'trio': w = int(end or i == 72)
+    elif m == 'arrows': w = int(end or arrow)
+    elif m == 'edge': w = int(edge)
+    elif m == 'pop': w = 2 if end else int(edge)
+    elif m == 'popspace': w = 2 if end or i == 72 else int(edge)
+    elif m == 'stripe': w = 1 + sum(i >= q for q in (0, 14, 28, 42, 55, 68)) % 2 if i in (0, 13) or (g == 1 and not arrow) else 0
+    else: at = [0, 14, 28, 42, 55, 68, 78]; r = sum(i >= q for q in at) - 1; t = (i - at[r]) / (at[r + 1] - at[r] - 1) + (hsh(i, 3, 0, 61) - .5) * .14; w = 0 if t < .3 else 2 if t < .64 else 1
+    return 1 - w if S['keySwap'] and w < 2 else w
+def key_colour(S, k, i, d): return accent(S, k, i, d) or (3 + wears(S, i) if wears(S, i) else 0)
+def dish(S, d, k, x, y):  # the top of a styled key: how far a point sits above or below a flat one, with its slope
+    m, H = S['keyStyle'], S['keyHeight']; t = clamp((k['y'] - d.ky) / (d.kh / 2), -1, 1); i = S['keyTaper'] * .25 * min(k['w'], k['h']); X, Y = k['w'] / 2 - i, k['h'] / 2 - i; s = min(X, Y); a, b = clamp(x / X, -1, 1), clamp(y / Y, -1, 1); A, B = 1 - a * a, 1 - b * b
+    lift = .22 * H * (t + 1) / 2 if m == 'round' else 0 if m == 'low' else .12 * H * t * t; lean = .16 * t if m == 'desk' else .22 * t if m == 'tall' else 0; e = .07 * s if m == 'low' else -.13 * s if m == 'desk' else -.2 * s
+    if m == 'desk': return (lift + lean * y + e * A, -2 * e * a / X, lean)
+    return (lift + lean * y + e * A * B, -2 * e * a * B / X, lean - 2 * e * b * A / Y)
 
 
 def accent(S, k, i, d):
@@ -198,7 +216,7 @@ def accent(S, k, i, d):
 
 def letters(S, rects, who=None):  # each letter as closed outlines on its key, then the arrow triangles
     out, t, z = [], (S['letterWeight'] - 100) / 800, S['letterSize']; adv = lambda c: mix(DATA['thin'][c][0], DATA['heavy'][c][0], t)
-    def put(k, loops): c, q = cos(k['a']), sin(k['a']); who is not None and who.append(key_group(k['i'])); out.append([[(k['x'] + x * c - y * q, k['y'] + x * q + y * c, k['z'] + .004) for x, y in l] for l in loops])
+    def put(k, loops): c, q = cos(k['a']), sin(k['a']); who is not None and who.append(wears(S, k['i'])); out.append([[(k['x'] + x * c - y * q, k['y'] + x * q + y * c, k['z'] + .004 + (k['bend'](x, y) if 'bend' in k else 0)) for x, y in l] for l in loops])
     def word(k, s, size, x, y, align):
         gap = S['letterSpace'] * size; w = sum(adv(c) * size for c in s) + gap * (len(s) - 1); p = -w / 2 if align == 0 else 0 if align < 0 else -w
         for c in s: put(k, [[(x + p + mix(a[0], b[0], t) * size, y + mix(a[1], b[1], t) * size) for a, b in zip(A, B)] for A, B in zip(DATA['thin'][c][1], DATA['heavy'][c][1])]); p += adv(c) * size + gap
@@ -238,12 +256,22 @@ def base(S):
 
 
 def keys(S):
-    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
+    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
     for i, k in enumerate(tops):
-        m, s = Mesh(), min(k['w'], k['h']); plate(m, Line(k['w'], k['h'], min(S['keyRound'], s * .48), 1 if d.flat else 4), z0, z1, min(S['keyEdge'], s * .22), 1 if d.flat else 3, foot=False, taper=S['keyTaper'] * .25 * s); lift = 0
+        m, rim, stem, s, up, seg = Mesh(), Mesh(), Mesh(), min(k['w'], k['h']), 0, 1 if d.flat else 3; R, b = min(S['keyRound'], s * .48), min(S['keyEdge'], s * .22); lift = 0
+        if S['keyStyle'] == 'round':  # a cap on a stem, held in a metal rim
+            r, T, n = min(.12, s * .1), min(.34, S['keyHeight'] * .45), 2 if d.flat else 5; e = r / 2
+            plate(stem, Line(s * .36, s * .36, s * .17, 2), z0, z1 - T, 0, 1, foot=False, open=True); plate(m, Line(k['w'] - 2 * r, k['h'] - 2 * r, max(.02, R - r), n), z1 - T, z1, min(b, .05), seg)
+            loft(rim, Line(k['w'], k['h'], R, n), [(0, z1 - T, 0)] + round_top(0, z1 + .05, e, seg) + [(r * .85, z1 + .05 - e * .4, HALF * 1.5), (r, z1 - .1, HALF * 2)])
+        else: plate(m, Line(k['w'], k['h'], R, 1 if d.flat else 4), z0, z1, b, seg, foot=False, taper=S['keyTaper'] * .25 * s)
+        if S['keyStyle'] != 'flat':
+            subdivide(m, max(.4, s * .4)); m.p += stem.p; m.n += stem.n; up = dish(S, d, k, 0, 0)[0]; k['bend'] = lambda x, y, k=dict(k), up=up: dish(S, d, k, x, y)[0] - up + .01
+            for q in (m, rim):
+                for j, (p, v) in enumerate(zip(q.p, q.n)): f = clamp((p[2] - z0) / (z1 - z0), 0, 1); g = dish(S, d, k, p[0], p[1]); q.p[j] = (p[0], p[1], p[2] + f * g[0]); q.n[j] = unit((v[0] - f * g[1] * v[2], v[1] - f * g[2] * v[2], v[2]))
         if S['clay'] > 0: f = field((k['x'], k['y'], d.T), .23, 11); lift = f[2] * S['clay'] * .3; k['x'] += f[0] * S['clay'] * .3; k['y'] += f[1] * S['clay'] * .3
-        if d.flat: flatten(m, min(1, S['facets'] * 5))
-        c, q, o = cos(k['a']), sin(k['a']), out[key_colour(S, k, i, d)]; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in m.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in m.n]; k['z'] = z1 + lift
+        if d.flat: flatten(m, min(1, S['facets'] * 5)); flatten(rim, min(1, S['facets'] * 5))
+        c, q, o = cos(k['a']), sin(k['a']), out[key_colour(S, k, i, d)]; k['z'] = z1 + lift + up; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in m.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in m.n]
+        o = out[7]; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in rim.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in rim.n]
     return [m for m in out if m.p], tops
 
 
@@ -270,7 +298,7 @@ def lid(S):
 
 
 # ---------------------------------------------------------------- the picture
-TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', keyRing='cRing', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
 
 
 # the screen as a lamp, the same sums as LAMP in ../src/laptop3d.js
@@ -319,6 +347,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 
     def material(k):
         m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; col = lin(S[COLOUR[k]]); on = S['material'] != 'none'; worn = k in CASE or (S['matKeys'] and on and k.startswith(('keys', 'accent'))); metal, shine = (.3, .2) if on and not worn else (S['metal'], S['shine']); pattern = S['material'] if worn and S['material'] in TILE else None
+        if k == 'keyRing': metal, shine, worn = .95, .72 / .95, True
         b.inputs['Metallic'].default_value = metal * (1 if worn else .9 if k in ('frame', 'bed') else .2); b.inputs['Roughness'].default_value = 1 - shine * (.95 if worn else .8)
         def new(t, **a): n = N.new('ShaderNode' + t); [setattr(n, i, v) for i, v in a.items()]; return n
         def math(op, a, z=0, clamp=False): n = new('Math', operation=op, use_clamp=clamp); [L.new(v, n.inputs[i]) if hasattr(v, 'links') else setattr(n.inputs[i], 'default_value', v) for i, v in enumerate((a, z))]; return n.outputs[0]
@@ -423,7 +452,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
     [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
-    [S.setdefault(k, v) for k, v in dict(material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
+    [S.setdefault(k, v) for k, v in dict(keyStyle='flat', keyLayout='own', keySwap=False, cRing='#85858c', material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))

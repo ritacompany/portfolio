@@ -244,6 +244,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .swb{display:grid;gap:6px;padding:6px 6px 8px;border-radius:var(--r-ctl);background:var(--fill);border:1px solid transparent;color:var(--muted);font-size:var(--fs-s);line-height:1.25;text-align:center}.swb:hover{background:var(--fill2);color:var(--text)}.swb[aria-pressed=true]{border-color:rgba(255,255,255,.7);background:var(--fill3);color:var(--text)}.swb:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .chip{display:block;height:44px;border-radius:var(--r-small);background:#55535a center/150px}.chip[data-m=satin]{background:linear-gradient(105deg,#6f6f78,#c9c9d2 38%,#8b8b94 60%,#e4e4ea 82%,#90909a)}.chip[data-m=gloss]{background:linear-gradient(168deg,#fff 0 34%,#d3d1d8 35%,#f1f0f4)}.chip[data-m=rubber]{background:radial-gradient(circle at 35% 20%,#4a4a52,#29292f 75%)}
 .chip[data-m=soft]{background:radial-gradient(ellipse at 50% 0,#2b6b33,#1b1b1e 75%)}.chip[data-m=tv]{background:radial-gradient(ellipse at 50% 20%,#8dff97 0 12%,#2fae3b 30%,#0c1a0e 80%)}.chip[data-m=night]{background:radial-gradient(ellipse at 50% 0,#36dd42,#07300b 50%,#030303 82%)}
+.chip.keyStyle,.chip.keyLayout{background:var(--fill2);display:grid;place-items:center}.chip.keyStyle svg{width:62px;color:var(--muted)}.swb[aria-pressed=true] .keyStyle svg{color:var(--text)}.chip.keyLayout{height:auto;padding:5px;background:#55555c}.chip.keyLayout svg{width:100%;display:block}.w0{fill:var(--w0)}.w1{fill:var(--w1)}.w2{fill:var(--w2)}.w3{fill:var(--w3)}
 .swbox:has(> :nth-child(4):last-child){grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
 .ctl .cp{width:28px;height:28px;border-radius:var(--r-small);color:var(--muted);display:grid;place-items:center}.ctl .cp[hidden]{display:none}.ctl .cp svg{width:17px;height:17px}
 .ctl .cp:hover{background:var(--fill2);color:var(--text)}.ctl .cp[aria-pressed=true]{background:var(--fill3);color:var(--text)}.ctl .cp:active{transform:scale(.94)}.ctl .ps{border:1px solid var(--line3)}.ctl .ps:hover{border-color:var(--text)}.ctl .ps:disabled{cursor:default;border-color:var(--line)}
@@ -12122,6 +12123,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     keyEdge: 0.03,
     keyTaper: 0,
     keySink: 0.16,
+    keyStyle: "flat",
+    keyLayout: "own",
+    keySwap: false,
+    cRing: "#85858c",
     letters: true,
     letterSize: 0.52,
     letterSpace: 0.02,
@@ -12238,6 +12243,12 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       pc2("keyTaper", "Narrower towards the top"),
       mm("keySink", "How far keys sink in", 0.02, 1)
     ] },
+    { id: "keylook", label: "Key style and pattern", open: true, note: "Patterns only use the key colours you already have: letter keys are the plain ones, outer keys are the coloured ones and the top row colour is the second colour.", items: [
+      { k: "keyStyle", label: "Key style", type: "swatches", options: [["flat", "Laptop"], ["low", "Low and soft"], ["desk", "Desktop"], ["tall", "Old computer"], ["round", "Typewriter"]] },
+      col("cRing", "Metal rims", { when: "keyStyle", only: ["round"] }),
+      { k: "keyLayout", label: "Colour pattern", type: "swatches", options: [["own", "By group"], ["esc", "Escape only"], ["pair", "Escape and return"], ["trio", "With spacebar"], ["arrows", "With arrows"], ["edge", "Outer edge"], ["pop", "Edge and ends"], ["popspace", "Edge and space"], ["stripe", "Striped edge"], ["fade", "Fade across"]] },
+      { k: "keySwap", label: "Swap plain and coloured", type: "switch" }
+    ] },
     { id: "letters", label: "Letters on the keys", items: [
       { k: "letters", label: "Show letters", type: "switch" },
       mm("letterSize", "Letter size", 0.15, 1.2, { when: "letters" }),
@@ -12328,6 +12339,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   ];
   var MATERIALS = { satin: { metal: 1, shine: 0.66, mirror: 0.7 }, gloss: { metal: 0, shine: 0.9, mirror: 1 }, rubber: { metal: 0, shine: 0.12, mirror: 0 }, onyx: { metal: 0, shine: 0.92, mirror: 1 }, terrazzo: { metal: 0, shine: 0.8, mirror: 0.8 } };
   var GLOWS = { soft: { glow: 0.4, glowReach: 0.4, glowRoom: 0.15, glowHaze: 0.15, glowDim: 0.35, glowFlicker: 0 }, tv: { glow: 0.7, glowReach: 0.5, glowRoom: 0.3, glowHaze: 0.2, glowDim: 0.65, glowFlicker: 0.3 }, night: { glow: 0.9, glowReach: 0.6, glowRoom: 0.25, glowHaze: 0.15, glowDim: 0.95, glowFlicker: 0 } };
+  var KEYSTYLES = { low: { keyHeight: 0.4, keyRound: 0.5, keyEdge: 0.18, keyTaper: 0.2, keySink: 0.16, gapX: 0.16, gapY: 0.16 }, desk: { keyHeight: 0.75, keyRound: 0.2, keyEdge: 0.1, keyTaper: 0.75, keySink: 0.2, gapX: 0.1, gapY: 0.1 }, tall: { keyHeight: 1.2, keyRound: 0.3, keyEdge: 0.16, keyTaper: 1, keySink: 0.2, gapX: 0.08, gapY: 0.08 }, round: { keyHeight: 0.95, keyRound: 0.85, keyEdge: 0.08, keyTaper: 0, keySink: 0.25, gapX: 0.24, gapY: 0.24 } };
   var TILE = { onyx: 34, terrazzo: 24 };
   var VIEW = ["turn", "tip", "lean", "size", "height", "hoverTurn", "hoverSize", "hoverLight", "card", "cDark", "cLight"];
   var MADE = {
@@ -12373,6 +12385,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   var pre = (o) => ({ metal: 0, rim: 0.1, ...o });
   var PRESETS = [
     { id: "today", name: "Today’s laptop", s: {} },
+    { id: "pick1228", name: "Your pick, 28 Dec", s: { width: 37.2, depth: 25.2, rim: 0.21, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.13, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.17, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
     { id: "lowpoly", name: "Low-poly", s: pre({
       width: 36.5,
       depth: 25.9,
@@ -12922,7 +12935,31 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     });
   }
   var keyGroup = (i) => i < 14 ? 2 : i === 72 ? 3 : i === 27 || i === 28 || i === 42 || i === 54 || i === 55 || i > 65 ? 1 : 0;
-  var keyColour = (S3, k2, i) => accent(S3, k2, i) || (keyGroup(i) ? 3 + keyGroup(i) : 0);
+  function wears(S3, i) {
+    const m = S3.keyLayout, g2 = keyGroup(i), end = i === 0 || i === 54, arrow = i === 67 || i > 74, edge = g2 === 1 && !arrow || i > 4 && i < 9 || i === 13;
+    let w2 = 0;
+    if (m === "own") w2 = g2;
+    else if (m === "esc") w2 = i === 0 ? 1 : 0;
+    else if (m === "pair") w2 = end ? 1 : 0;
+    else if (m === "trio") w2 = end || i === 72 ? 1 : 0;
+    else if (m === "arrows") w2 = end || arrow ? 1 : 0;
+    else if (m === "edge") w2 = edge ? 1 : 0;
+    else if (m === "pop") w2 = end ? 2 : edge ? 1 : 0;
+    else if (m === "popspace") w2 = end || i === 72 ? 2 : edge ? 1 : 0;
+    else if (m === "stripe") w2 = i === 0 || i === 13 || g2 === 1 && !arrow ? 1 + [0, 14, 28, 42, 55, 68].filter((q2) => i >= q2).length % 2 : 0;
+    else {
+      const at = [0, 14, 28, 42, 55, 68, 999], r = at.findIndex((q2) => i < q2) - 1, n2 = Math.min(at[r + 1], 78) - at[r], t2 = (i - at[r]) / (n2 - 1) + (hash(i, 3, 0, 61) - 0.5) * 0.14;
+      w2 = t2 < 0.3 ? 0 : t2 < 0.64 ? 2 : 1;
+    }
+    return S3.keySwap && w2 < 2 ? 1 - w2 : w2;
+  }
+  var keyColour = (S3, k2, i) => accent(S3, k2, i) || (wears(S3, i) ? 3 + wears(S3, i) : 0);
+  function dish(S3, d2, k2, x2, y2) {
+    const m = S3.keyStyle, H2 = S3.keyHeight, t2 = clamp((k2.y - d2.ky) / (d2.kh / 2), -1, 1), in_ = S3.keyTaper * 0.25 * Math.min(k2.w, k2.h), X2 = k2.w / 2 - in_, Y = k2.h / 2 - in_, s = Math.min(X2, Y), a = clamp(x2 / X2, -1, 1), b = clamp(y2 / Y, -1, 1), A3 = 1 - a * a, B3 = 1 - b * b;
+    const lift = m === "round" ? 0.22 * H2 * (t2 + 1) / 2 : m === "low" ? 0 : 0.12 * H2 * t2 * t2, lean = m === "desk" ? 0.16 * t2 : m === "tall" ? 0.22 * t2 : 0, e = m === "low" ? 0.07 * s : m === "desk" ? -0.13 * s : -0.2 * s;
+    if (m === "desk") return [lift + lean * y2 + e * A3, -2 * e * a / X2, lean];
+    return [lift + lean * y2 + e * A3 * B3, -2 * e * a * B3 / X2, lean - 2 * e * b * A3 / Y];
+  }
   function accent(S3, k2, i) {
     const m = S3.accentKeys;
     if (m === "few") return i === 0 ? 2 : k2.label === ">return" || i === 72 ? 1 : 0;
@@ -13017,7 +13054,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     return out;
   }
   function keys(S3, data) {
-    const d2 = sizes(S3), out = ["keys", "accent1", "accent2", "accent3", "keysMod", "keysTop", "keysSpace"].map((mat) => {
+    const d2 = sizes(S3), out = ["keys", "accent1", "accent2", "accent3", "keysMod", "keysTop", "keysSpace", "keyRing"].map((mat) => {
       const m = new Mesh();
       m.name = mat;
       m.mat = mat;
@@ -13025,7 +13062,27 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     }), z0 = d2.T - d2.sink, z1 = z0 + S3.keyHeight, tops = [];
     keyRects(S3, data, d2).forEach((k2, i) => {
       const m = new Mesh(), s = Math.min(k2.w, k2.h), taper = S3.keyTaper * 0.25 * s, b = Math.min(S3.keyEdge, s * 0.22);
-      plate(m, outline(k2.w, k2.h, Math.min(S3.keyRound, s * 0.48), d2.flat ? 1 : 4), z0, z1, b, d2.flat ? 1 : 3, { flatFoot: true, taper });
+      const R2 = Math.min(S3.keyRound, s * 0.48), rim = new Mesh(), stem = new Mesh();
+      let up2 = 0;
+      if (S3.keyStyle === "round") {
+        const r = Math.min(0.12, s * 0.1), T2 = Math.min(0.34, S3.keyHeight * 0.45), n2 = d2.flat ? 2 : 5, e = r / 2;
+        k2.rim = r;
+        plate(stem, outline(s * 0.36, s * 0.36, s * 0.17, 2), z0, z1 - T2, 0, 1, { flatFoot: true, open: true });
+        plate(m, outline(k2.w - 2 * r, k2.h - 2 * r, Math.max(0.02, R2 - r), n2), z1 - T2, z1, Math.min(b, 0.05), d2.flat ? 1 : 3);
+        loft(rim, outline(k2.w, k2.h, R2, n2), [[0, z1 - T2, 0], ...roundTop(0, z1 + 0.05, e, d2.flat ? 1 : 3), [r * 0.85, z1 + 0.05 - e * 0.4, HALF * 1.5], [r, z1 - 0.1, HALF * 2]]);
+      } else plate(m, outline(k2.w, k2.h, R2, d2.flat ? 1 : 4), z0, z1, b, d2.flat ? 1 : 3, { flatFoot: true, taper });
+      if (S3.keyStyle !== "flat") {
+        subdivide(m, Math.max(0.4, s * 0.4));
+        m.p.push(...stem.p);
+        m.n.push(...stem.n);
+        up2 = dish(S3, d2, k2, 0, 0)[0];
+        k2.bend = (x2, y2) => dish(S3, d2, k2, x2, y2)[0] - up2;
+        for (const q3 of [m, rim]) for (let j2 = 0; j2 < q3.p.length; j2++) {
+          const p2 = q3.p[j2], v = q3.n[j2], f = clamp((p2[2] - z0) / (z1 - z0), 0, 1), g2 = dish(S3, d2, k2, p2[0], p2[1]), w2 = [v[0] - f * g2[1] * v[2], v[1] - f * g2[2] * v[2], v[2]], l = Math.hypot(...w2) || 1;
+          q3.p[j2] = [p2[0], p2[1], p2[2] + f * g2[0]];
+          q3.n[j2] = [w2[0] / l, w2[1] / l, w2[2] / l];
+        }
+      }
       let lift = 0;
       if (S3.clay > 0) {
         const f = field([k2.x, k2.y, d2.T], 0.23, 11);
@@ -13034,13 +13091,15 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
         k2.y += f[1] * S3.clay * 0.3;
       }
       const c2 = Math.cos(k2.a), q2 = Math.sin(k2.a);
-      if (d2.flat) flatten(m, Math.min(1, S3.facets * 5));
-      const o = out[keyColour(S3, k2, i)];
-      for (const p2 of m.p) o.p.push([k2.x + p2[0] * c2 - p2[1] * q2, k2.y + p2[0] * q2 + p2[1] * c2, p2[2] + lift]);
-      for (const v of m.n) o.n.push([v[0] * c2 - v[1] * q2, v[0] * q2 + v[1] * c2, v[2]]);
-      k2.z = z1 + lift;
-      k2.tw = k2.w - 2 * (taper + b * 0.6);
-      k2.th = k2.h - 2 * (taper + b * 0.6);
+      if (d2.flat) for (const w2 of [m, rim]) flatten(w2, Math.min(1, S3.facets * 5));
+      for (const [m_, o] of [[m, out[keyColour(S3, k2, i)]], [rim, out[7]]]) {
+        for (const p2 of m_.p) o.p.push([k2.x + p2[0] * c2 - p2[1] * q2, k2.y + p2[0] * q2 + p2[1] * c2, p2[2] + lift]);
+        for (const v of m_.n) o.n.push([v[0] * c2 - v[1] * q2, v[0] * q2 + v[1] * c2, v[2]]);
+      }
+      k2.z = z1 + lift + up2;
+      const edge = taper + b * 0.6 + (k2.rim || 0);
+      k2.tw = k2.w - 2 * edge;
+      k2.th = k2.h - 2 * edge;
       tops.push(k2);
     });
     return { parts: out.filter((m) => m.p.length), tops };
@@ -13169,13 +13228,14 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
 if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-  var PARTS = { case: "cCase", sides: "cSides", lidBack: "cBack", lidRim: "cRim", frame: "cFrame", keys: "cKeys", keysMod: "cKeysMod", keysTop: "cKeysTop", keysSpace: "cKeysSpace", accent1: "cAcc1", accent2: "cAcc2", accent3: "cAcc3", pad: "cPad", bed: "cBed" };
+  var PARTS = { case: "cCase", sides: "cSides", lidBack: "cBack", lidRim: "cRim", frame: "cFrame", keys: "cKeys", keysMod: "cKeysMod", keysTop: "cKeysTop", keysSpace: "cKeysSpace", keyRing: "cRing", accent1: "cAcc1", accent2: "cAcc2", accent3: "cAcc3", pad: "cPad", bed: "cBed" };
   var METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 };
+  var RING = { metal: 0.95, rough: 0.28 };
   var DARK = { frame: 0.9, bed: 0.9 };
   var fast = (v) => JSON.stringify(v);
   var pick = (s, ks2) => ks2.map((k2) => s[k2]);
   var BASE = "width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth".split(" ");
-  var KEYS = "width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink accentKeys facets clay".split(" ");
+  var KEYS = "width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap accentKeys facets clay".split(" ");
   var LETTERS = KEYS.concat("letters letterSize letterSpace letterWeight".split(" "));
   var LID = "width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth".split(" ");
   function lightDir(S3) {
@@ -13363,6 +13423,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         m.userData.u.uPat.value = worn && pat ? 1 : 0;
         m.userData.u.uMir.value = worn && k2 !== "lidBack" && k2 !== "lidRim" ? S3.mirror : 0;
       }
+      this.mats.keyRing.metalness = RING.metal;
+      this.mats.keyRing.roughness = RING.rough;
       const pk = Math.min(d2.sw / PIC, d2.sh);
       this.u.uRect.value.set(d2.sx, d2.sy, d2.sw, d2.sh);
       this.u.uUv.value.set(1 / (pk * PIC), 1 / pk);
@@ -13451,8 +13513,18 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       ["letters", "lettersMod", "lettersTop"].forEach((name, group) => {
         const p2 = [], uv = [], n2 = [];
         for (const o of this.tops) {
-          if (keyGroup(o.i) !== group) continue;
-          const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j2]) => [o.x + i * o.tw / 2 * a - j2 * o.th / 2 * b, o.y + i * o.tw / 2 * b + j2 * o.th / 2 * a, o.z + 4e-3]);
+          if (wears(S3, o.i) !== group) continue;
+          const a = Math.cos(o.a), b = Math.sin(o.a);
+          if (o.bend) {
+            for (let y2 = 0; y2 < 6; y2++) for (let x2 = 0; x2 < 6; x2++) for (const [i, j2] of [[0, 0], [1, 0], [1, 1], [0, 0], [1, 1], [0, 1]]) {
+              const u2 = ((x2 + i) / 3 - 1) * o.tw / 2, w2 = ((y2 + j2) / 3 - 1) * o.th / 2, X_ = o.x + u2 * a - w2 * b, Y_ = o.y + u2 * b + w2 * a;
+              p2.push(X_, Y_, o.z + o.bend(u2, w2) + 0.014);
+              n2.push(0, 0, 1);
+              uv.push((X_ - X2) / W2, (Y_ - Y) / H2);
+            }
+            continue;
+          }
+          const v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j2]) => [o.x + i * o.tw / 2 * a - j2 * o.th / 2 * b, o.y + i * o.tw / 2 * b + j2 * o.th / 2 * a, o.z + 4e-3]);
           for (const i of [0, 1, 2, 0, 2, 3]) {
             p2.push(...v[i]);
             n2.push(0, 0, 1);
@@ -13748,8 +13820,19 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     const s = start(), m = v === s.glowLook ? s : GLOWS[v];
     return { glowLook: v, ...v !== "none" && m ? Object.fromEntries(Object.keys(GLOWS.tv).map((k2) => [k2, m[k2]])) : {} };
   };
+  var styleTo = (v) => {
+    const s = start(), m = v === s.keyStyle ? s : KEYSTYLES[v] || TODAY;
+    return { keyStyle: v, ...Object.fromEntries(Object.keys(KEYSTYLES.tall).map((k2) => [k2, m[k2]])) };
+  };
+  var DRAW = { flat: '<path d="M8 27h20v5H8zM33 27h20v5H33zM58 27h20v5H58z"/>', low: '<path d="M8 32v-7q0-5 10-5t10 5v7zM33 32v-7q0-5 10-5t10 5v7zM58 32v-7q0-5 10-5t10 5v7z"/>', desk: '<path d="M8 32l3-16q7 3 14 0l3 16zM33 32l3-16q7 3 14 0l3 16zM58 32l3-16q7 3 14 0l3 16z"/>', tall: '<path d="M7 32l5-25q6 5 12 0l5 25zM32 32l5-25q6 5 12 0l5 25zM57 32l5-25q6 5 12 0l5 25z"/>', round: '<path d="M15 32V20h6v12zM40 32V20h6v12zM65 32V20h6v12z"/><path d="M8 12h20v8H8zM33 12h20v8H33zM58 12h20v8H58z" fill="none" stroke="currentColor" stroke-width="2"/>' };
+  function drawing(i, v) {
+    if (i.k === "keyStyle") return '<svg viewBox="0 0 86 40" fill="currentColor" aria-hidden="true">' + DRAW[v] + "</svg>";
+    if (i.k !== "keyLayout") return "";
+    const s = { keyLayout: v, keySwap: false };
+    return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + data_default.keys.map(([a, b, c2, d2], n2) => `<rect class="w${wears(s, n2)}" x="${a.toFixed(2)}" y="${(-d2).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d2 - c2).toFixed(2)}" rx=".25"/>`).join("") + "</svg>";
+  }
   var val = (i) => i.made ? MADE[i.k].get(S2) : S2[i.k];
-  var put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "glowLook" ? glowTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
+  var put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "glowLook" ? glowTo(v) : i.k === "keyStyle" ? styleTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
   var shown = (i, v) => +(v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0);
   function resetButton(i, get, name) {
     const b = el2("button", "rs");
@@ -13760,7 +13843,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     b.onclick = () => {
       const s = start();
       if (i.made) change(i.k === "screenW" ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, "r" + i.k);
-      else change(i.k === "material" ? materialTo(s.material) : i.k === "glowLook" ? glowTo(s.glowLook) : i.k === "cCase" ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, "r" + i.k);
+      else change(i.k === "material" ? materialTo(s.material) : i.k === "glowLook" ? glowTo(s.glowLook) : i.k === "keyStyle" ? styleTo(s.keyStyle) : i.k === "cCase" ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, "r" + i.k);
     };
     return b;
   }
@@ -13870,16 +13953,25 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         b.type = "button";
         b.dataset.v = v;
         c2.dataset.m = v;
+        c2.innerHTML = drawing(i, v);
+        if (c2.firstChild) c2.className = "chip " + i.k;
         if (PATTERNS[v]) c2.style.backgroundImage = "url(" + PATTERNS[v] + ")";
         b.append(c2, el2("span", "", t2));
         b.onclick = () => put(i, v, "mat" + v + Date.now());
         box.append(b);
         return b;
       });
+      const tip = i.k === "keyLayout" && el2("p", "hint", "Your outer keys and letter keys are the same colour, so patterns barely show. Give the outer keys their own colour under Colours.");
+      if (tip) {
+        tip.style.gridColumn = "1/-1";
+        box.prepend(tip);
+      }
       row.append(el2("span", "nl", full));
       r.after = box;
       r.sync = (v) => {
         for (const b of bs2) b.setAttribute("aria-pressed", String(b.dataset.v === v));
+        if (tip) tip.hidden = S2.cKeys !== S2.cKeysMod;
+        if (i.k === "keyLayout") ["cKeys", "cKeysMod", "cKeysTop", "cKeysSpace"].forEach((k2, n2) => box.style.setProperty("--w" + (S2.keySwap && n2 < 2 ? 1 - n2 : n2), S2[k2]));
       };
     } else if (i.type === "select") {
       row.classList.add("wide1");
@@ -13975,6 +14067,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         const q2 = start(), p2 = {};
         for (const i of gr2.items) if (!i.made) p2[i.k] = q2[i.k];
         if (gr2.id === "material") Object.assign(p2, materialTo(q2.material));
+        if (gr2.id === "keylook") Object.assign(p2, styleTo(q2.keyStyle));
         if (gr2.id === "screen") Object.assign(p2, { width: S2.width, lidHeight: S2.lidHeight });
         change(p2, "g" + gr2.id);
       };

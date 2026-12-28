@@ -8,7 +8,7 @@ It starts as the laptop on his site today, drawn from sliders, and lies over the
 
 ## What is here
 
-- `src/settings.js`: every control with its name, range and starting value, plus the seven starting looks.
+- `src/settings.js`: every control with its name, range and starting value, plus the starting looks (his own pick of 28 December among them).
 - `src/shape.js`: settings in, triangles out, in centimetres. It uses no 3D library.
 - `src/laptop3d.js`: draws it with three.js, using the camera, light and pose of `site/js/work-devices.js`.
 - `src/app.js` and `src/page.html`: the page. `vendor/kit/` is the tool starter from the harness repo.
@@ -34,4 +34,5 @@ Add `hover` for the hovered pose and `blend` to keep the Blender file. The setti
 - The lid has three colours: Lid back (the flat panel behind), Lid edge (its sides and the thin line round the screen, with its own width) and Screen frame. The page draws at twice the size it shows, so that line stays whole when it is about a pixel wide.
 - `shape.js` and the Blender script must change together. `node checks/same-shape.mjs` fails if they drift.
 - With stepped corners at their strongest on a very round case, a corner can show a small extra sliver.
+- Key styles and colour patterns: `KEYSTYLES` in `settings.js` sets the sliders, `dish` and `keys` in `shape.js` make the shape. The patterns (`wears` in `shape.js`) were read off Keychron's best sellers on keychron.com, 28 December: escape only (K3 Max), escape and return (K2 HE, K10 HE), an outer edge with F5 to F8 (Q1 Max, Q6 Max), bright ends and spacebar (their retro keycap sets), escape, return and arrows (their Cherry sets), a striped edge and a fade. They take which keys are coloured, never the colours: everything is drawn in his own four key colours.
 - Screen glow: the screen is treated as a lamp. `LAMP` in `laptop3d.js` works out how much of it each point on the laptop can see and which part of the picture is nearest, so the light takes the picture's own colour. The haze starts at the picture's edge and never crosses it. What is close to the screen gets far more light than what is far from it. The light in the air (`BEAM`) is worked out in 3D too: it only leaves the front of the screen and the laptop's body blocks it, so it is dark behind the lid and under the base, whichever way the laptop is turned. The laptop floats, so nothing here may suggest a floor, and the shadow under it is off while the glow is on. It can flicker, but not for people who ask their computer for less motion. The Blender script draws a still glow. The 3D file does not hold it.

@@ -169,8 +169,31 @@ export function keyRects(S, data, d = sizes(S)) {
 }
 // the four groups of keys: 0 letters, numbers and symbols, 1 tab, shift, arrows and the rest of the edge, 2 the top row, 3 the spacebar
 export const keyGroup = (i) => (i < 14 ? 2 : i === 72 ? 3 : i === 27 || i === 28 || i === 42 || i === 54 || i === 55 || i > 65 ? 1 : 0);
-// which colour each key takes: 1 to 3 are the accents, which win; 0 and 4 to 6 are the four groups
-export const keyColour = (S, k, i) => accent(S, k, i) || (keyGroup(i) ? 3 + keyGroup(i) : 0);
+// a pattern shares his own key colours out differently: 0 wears the letter keys' colour, 1 the outer keys', 2 the top row's.
+// Read off Keychron's best sellers: which keys are coloured there, not which colours they are
+export function wears(S, i) {
+  const m = S.keyLayout, g = keyGroup(i), end = i === 0 || i === 54, arrow = i === 67 || i > 74, edge = (g === 1 && !arrow) || (i > 4 && i < 9) || i === 13; let w = 0;
+  if (m === 'own') w = g;
+  else if (m === 'esc') w = i === 0 ? 1 : 0;
+  else if (m === 'pair') w = end ? 1 : 0;
+  else if (m === 'trio') w = end || i === 72 ? 1 : 0;
+  else if (m === 'arrows') w = end || arrow ? 1 : 0;
+  else if (m === 'edge') w = edge ? 1 : 0;
+  else if (m === 'pop') w = end ? 2 : edge ? 1 : 0;
+  else if (m === 'popspace') w = end || i === 72 ? 2 : edge ? 1 : 0;
+  else if (m === 'stripe') w = i === 0 || i === 13 || (g === 1 && !arrow) ? 1 + [0, 14, 28, 42, 55, 68].filter((q) => i >= q).length % 2 : 0;
+  else { const at = [0, 14, 28, 42, 55, 68, 999], r = at.findIndex((q) => i < q) - 1, n = Math.min(at[r + 1], 78) - at[r], t = (i - at[r]) / (n - 1) + (hash(i, 3, 0, 61) - .5) * .14; w = t < .3 ? 0 : t < .64 ? 2 : 1; }
+  return S.keySwap && w < 2 ? 1 - w : w;
+}
+// which colour each key takes: 1 to 3 are the accents, which win; 0 and 4 to 6 are the four colours above
+export const keyColour = (S, k, i) => accent(S, k, i) || (wears(S, i) ? 3 + wears(S, i) : 0);
+// the top of a styled key: how far each point on it sits above or below a flat one, with its slope: [up, along x, along y]
+function dish(S, d, k, x, y) {
+  const m = S.keyStyle, H = S.keyHeight, t = clamp((k.y - d.ky) / (d.kh / 2), -1, 1), in_ = S.keyTaper * .25 * Math.min(k.w, k.h), X = k.w / 2 - in_, Y = k.h / 2 - in_, s = Math.min(X, Y), a = clamp(x / X, -1, 1), b = clamp(y / Y, -1, 1), A = 1 - a * a, B = 1 - b * b;
+  const lift = m === 'round' ? .22 * H * (t + 1) / 2 : m === 'low' ? 0 : .12 * H * t * t, lean = m === 'desk' ? .16 * t : m === 'tall' ? .22 * t : 0, e = m === 'low' ? .07 * s : m === 'desk' ? -.13 * s : -.2 * s;
+  if (m === 'desk') return [lift + lean * y + e * A, -2 * e * a / X, lean];
+  return [lift + lean * y + e * A * B, -2 * e * a * B / X, lean - 2 * e * b * A / Y];
+}
 function accent(S, k, i) {
   const m = S.accentKeys;
   if (m === 'few') return i === 0 ? 2 : k.label === '>return' || i === 72 ? 1 : 0;
@@ -225,14 +248,24 @@ export function base(S) {
   return out;
 }
 export function keys(S, data) {
-  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
+  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
   keyRects(S, data, d).forEach((k, i) => {
     const m = new Mesh(), s = Math.min(k.w, k.h), taper = S.keyTaper * .25 * s, b = Math.min(S.keyEdge, s * .22);
-    plate(m, outline(k.w, k.h, Math.min(S.keyRound, s * .48), d.flat ? 1 : 4), z0, z1, b, d.flat ? 1 : 3, { flatFoot: true, taper });
+    const R = Math.min(S.keyRound, s * .48), rim = new Mesh(), stem = new Mesh(); let up = 0;
+    if (S.keyStyle === 'round') { // a cap on a stem, held in a metal rim
+      const r = Math.min(.12, s * .1), T = Math.min(.34, S.keyHeight * .45), n = d.flat ? 2 : 5, e = r / 2; k.rim = r;
+      plate(stem, outline(s * .36, s * .36, s * .17, 2), z0, z1 - T, 0, 1, { flatFoot: true, open: true });
+      plate(m, outline(k.w - 2 * r, k.h - 2 * r, Math.max(.02, R - r), n), z1 - T, z1, Math.min(b, .05), d.flat ? 1 : 3);
+      loft(rim, outline(k.w, k.h, R, n), [[0, z1 - T, 0], ...roundTop(0, z1 + .05, e, d.flat ? 1 : 3), [r * .85, z1 + .05 - e * .4, HALF * 1.5], [r, z1 - .1, HALF * 2]]);
+    } else plate(m, outline(k.w, k.h, R, d.flat ? 1 : 4), z0, z1, b, d.flat ? 1 : 3, { flatFoot: true, taper });
+    if (S.keyStyle !== 'flat') {
+      subdivide(m, Math.max(.4, s * .4)); m.p.push(...stem.p); m.n.push(...stem.n); up = dish(S, d, k, 0, 0)[0]; k.bend = (x, y) => dish(S, d, k, x, y)[0] - up;
+      for (const q of [m, rim]) for (let j = 0; j < q.p.length; j++) { const p = q.p[j], v = q.n[j], f = clamp((p[2] - z0) / (z1 - z0), 0, 1), g = dish(S, d, k, p[0], p[1]), w = [v[0] - f * g[1] * v[2], v[1] - f * g[2] * v[2], v[2]], l = Math.hypot(...w) || 1; q.p[j] = [p[0], p[1], p[2] + f * g[0]]; q.n[j] = [w[0] / l, w[1] / l, w[2] / l]; }
+    }
     let lift = 0; if (S.clay > 0) { const f = field([k.x, k.y, d.T], .23, 11); lift = f[2] * S.clay * .3; k.x += f[0] * S.clay * .3; k.y += f[1] * S.clay * .3; }
-    const c = Math.cos(k.a), q = Math.sin(k.a); if (d.flat) flatten(m, Math.min(1, S.facets * 5));
-    const o = out[keyColour(S, k, i)]; for (const p of m.p) o.p.push([k.x + p[0] * c - p[1] * q, k.y + p[0] * q + p[1] * c, p[2] + lift]); for (const v of m.n) o.n.push([v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]]);
-    k.z = z1 + lift; k.tw = k.w - 2 * (taper + b * .6); k.th = k.h - 2 * (taper + b * .6); tops.push(k);
+    const c = Math.cos(k.a), q = Math.sin(k.a); if (d.flat) for (const w of [m, rim]) flatten(w, Math.min(1, S.facets * 5));
+    for (const [m_, o] of [[m, out[keyColour(S, k, i)]], [rim, out[7]]]) { for (const p of m_.p) o.p.push([k.x + p[0] * c - p[1] * q, k.y + p[0] * q + p[1] * c, p[2] + lift]); for (const v of m_.n) o.n.push([v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]]); }
+    k.z = z1 + lift + up; const edge = taper + b * .6 + (k.rim || 0); k.tw = k.w - 2 * edge; k.th = k.h - 2 * edge; tops.push(k);
   });
   return { parts: out.filter((m) => m.p.length), tops };
 }

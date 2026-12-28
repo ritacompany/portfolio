@@ -2,8 +2,9 @@
 import * as THREE from 'three';
 import { GLTFExporter } from '../vendor/GLTFExporter.js';
 import { Laptop, CARD } from './laptop3d.js';
-import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, GLOWS, clean } from './settings.js';
+import { TODAY, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, GLOWS, KEYSTYLES, clean } from './settings.js';
 import data from './data.json';
+import { wears } from './shape.js';
 import picture from '../../../site/assets/work/laptop-screen.webp';
 import onyx from './img/onyx.webp';
 import terrazzo from './img/terrazzo.webp';
@@ -52,9 +53,18 @@ const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides 
 // a material brings its own shine, metal look and reflection; going back to what he started from brings those back too
 const materialTo = (v) => { const s = start(), m = v === s.material ? s : MATERIALS[v] || TODAY; return { material: v, metal: m.metal, shine: m.shine, mirror: m.mirror }; };
 const glowTo = (v) => { const s = start(), m = v === s.glowLook ? s : GLOWS[v]; return { glowLook: v, ...(v !== 'none' && m ? Object.fromEntries(Object.keys(GLOWS.tv).map((k) => [k, m[k]])) : {}) }; };
-const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'glowLook' ? glowTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+// a key style brings its own height, shape and gaps; going back to what he started from brings those back too
+const styleTo = (v) => { const s = start(), m = v === s.keyStyle ? s : KEYSTYLES[v] || TODAY; return { keyStyle: v, ...Object.fromEntries(Object.keys(KEYSTYLES.tall).map((k) => [k, m[k]])) }; };
+// little drawings for the pickers: each key style from the side, each pattern as a tiny keyboard in his own key colours
+const DRAW = { flat: '<path d="M8 27h20v5H8zM33 27h20v5H33zM58 27h20v5H58z"/>', low: '<path d="M8 32v-7q0-5 10-5t10 5v7zM33 32v-7q0-5 10-5t10 5v7zM58 32v-7q0-5 10-5t10 5v7z"/>', desk: '<path d="M8 32l3-16q7 3 14 0l3 16zM33 32l3-16q7 3 14 0l3 16zM58 32l3-16q7 3 14 0l3 16z"/>', tall: '<path d="M7 32l5-25q6 5 12 0l5 25zM32 32l5-25q6 5 12 0l5 25zM57 32l5-25q6 5 12 0l5 25z"/>', round: '<path d="M15 32V20h6v12zM40 32V20h6v12zM65 32V20h6v12z"/><path d="M8 12h20v8H8zM33 12h20v8H33zM58 12h20v8H58z" fill="none" stroke="currentColor" stroke-width="2"/>' };
+function drawing(i, v) {
+  if (i.k === 'keyStyle') return '<svg viewBox="0 0 86 40" fill="currentColor" aria-hidden="true">' + DRAW[v] + '</svg>';
+  if (i.k !== 'keyLayout') return ''; const s = { keyLayout: v, keySwap: false };
+  return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + data.keys.map(([a, b, c, d], n) => `<rect class="w${wears(s, n)}" x="${a.toFixed(2)}" y="${(-d).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d - c).toFixed(2)}" rx=".25"/>`).join('') + '</svg>';
+}
+const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'glowLook' ? glowTo(v) : i.k === 'keyStyle' ? styleTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
 const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
-function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'glowLook' ? glowTo(s.glowLook) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
+function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'glowLook' ? glowTo(s.glowLook) : i.k === 'keyStyle' ? styleTo(s.keyStyle) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
 // copying a colour: every other colour then offers a paste button filled with it, as often as he likes
 let copied = null; const icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const COPY = icon('<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V6a2 2 0 00-2-2H6a2 2 0 00-2 2v5a2 2 0 002 2h1"/>'), PASTE = icon('<rect x="4.5" y="4.5" width="11" height="12" rx="2"/><path d="M8 4.5a2 2 0 014 0M10 8.5v5M7.8 11.4L10 13.5l2.2-2.1"/>'), TICK = icon('<path d="M5 10.5l3.3 3.3L15 7"/>');
@@ -77,8 +87,8 @@ function control(i, group) {
   } else if (i.type === 'switch') {
     row.classList.add('wide1'); const c = el('label', 'sw', full), b = el('input'); b.type = 'checkbox'; b.id = id; c.append(b); row.append(c); b.oninput = () => put(i, b.checked); r.sync = (v) => { b.checked = v; };
   } else if (i.type === 'swatches') {
-    row.classList.add('wide1', 'sws'); const box = el('div', 'swbox'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', full); const bs = i.options.map(([v, t]) => { const b = el('button', 'swb'), c = el('span', 'chip'); b.type = 'button'; b.dataset.v = v; c.dataset.m = v; if (PATTERNS[v]) c.style.backgroundImage = 'url(' + PATTERNS[v] + ')'; b.append(c, el('span', '', t)); b.onclick = () => put(i, v, 'mat' + v + Date.now()); box.append(b); return b; });
-    row.append(el('span', 'nl', full)); r.after = box; r.sync = (v) => { for (const b of bs) b.setAttribute('aria-pressed', String(b.dataset.v === v)); };
+    row.classList.add('wide1', 'sws'); const box = el('div', 'swbox'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', full); const bs = i.options.map(([v, t]) => { const b = el('button', 'swb'), c = el('span', 'chip'); b.type = 'button'; b.dataset.v = v; c.dataset.m = v; c.innerHTML = drawing(i, v); if (c.firstChild) c.className = 'chip ' + i.k; if (PATTERNS[v]) c.style.backgroundImage = 'url(' + PATTERNS[v] + ')'; b.append(c, el('span', '', t)); b.onclick = () => put(i, v, 'mat' + v + Date.now()); box.append(b); return b; });
+    const tip = i.k === 'keyLayout' && el('p', 'hint', 'Your outer keys and letter keys are the same colour, so patterns barely show. Give the outer keys their own colour under Colours.'); if (tip) { tip.style.gridColumn = '1/-1'; box.prepend(tip); } row.append(el('span', 'nl', full)); r.after = box; r.sync = (v) => { for (const b of bs) b.setAttribute('aria-pressed', String(b.dataset.v === v)); if (tip) tip.hidden = S.cKeys !== S.cKeysMod; if (i.k === 'keyLayout') ['cKeys', 'cKeysMod', 'cKeysTop', 'cKeysSpace'].forEach((k, n) => box.style.setProperty('--w' + (S.keySwap && n < 2 ? 1 - n : n), S[k])); };
   } else if (i.type === 'select') {
     row.classList.add('wide1'); const c = el('label', 'pick'), s = el('select'); c.append(el('span', '', full), s); s.id = id; for (const [v, t] of i.options) { const o = el('option', '', t); o.value = v; s.append(o); } row.append(c); s.oninput = () => put(i, s.value); r.sync = (v) => { s.value = v; };
   } else {
@@ -95,7 +105,7 @@ function buildPanel() {
   for (const gr of GROUPS) {
     const d = el('details', 'group'), s = el('summary'), b = el('button', 'gr', 'Reset'); d.open = g().open[gr.id] ?? !!gr.open; b.type = 'button'; b.setAttribute('aria-label', 'Reset ' + gr.label.toLowerCase());
     s.append(el('span', '', gr.label), b); s.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg>');
-    b.onclick = (e) => { e.preventDefault(); const q = start(), p = {}; for (const i of gr.items) if (!i.made) p[i.k] = q[i.k]; if (gr.id === 'material') Object.assign(p, materialTo(q.material)); if (gr.id === 'screen') Object.assign(p, { width: S.width, lidHeight: S.lidHeight }); change(p, 'g' + gr.id); };
+    b.onclick = (e) => { e.preventDefault(); const q = start(), p = {}; for (const i of gr.items) if (!i.made) p[i.k] = q[i.k]; if (gr.id === 'material') Object.assign(p, materialTo(q.material)); if (gr.id === 'keylook') Object.assign(p, styleTo(q.keyStyle)); if (gr.id === 'screen') Object.assign(p, { width: S.width, lidHeight: S.lidHeight }); change(p, 'g' + gr.id); };
     d.append(s); if (gr.note) d.append(el('p', 'hint', gr.note)); for (const i of gr.items) d.append(control(i, gr.id)); d.ontoggle = () => st.set({ open: { ...g().open, [gr.id]: d.open } }); d.dataset.g = gr.id; $('paneDesign').append(d); gr.b = b;
   }
 }
