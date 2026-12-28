@@ -22,5 +22,5 @@
   CHECK: node reports/coding-tools-2026-12-28/check-report.mjs scope
   EXPECT: SCOPE_OK
   EVIDENCE: 28 Dec, SCOPE_OK. Trials ran in a scratch folder
-- [ ] G8: pushed, the page is published privately and the session that asked has the pick and the link
-  EVIDENCE: pending
+- [x] G8: pushed, the page is published privately and the session that asked has the pick and the link
+  EVIDENCE: 28 Dec, pushed, page private at https://claude.ai/artifact/YFF96TXDkS7rivvGE5VdUv, message sent to the session that asked
