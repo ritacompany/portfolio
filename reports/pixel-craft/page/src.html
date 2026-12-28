@@ -42,7 +42,7 @@ ol.list li::marker{color:var(--text)}
     <div class="brandrow"><span class="brand">Pixels without boxes</span>
       <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
     <nav class="nav" aria-label="Sections">
-      <a class="row" href="#blender">Blender laptop</a><a class="row" href="#others">What others use</a><a class="row" href="#why">Why boxes show</a><a class="row" href="#compare">Our tests</a><a class="row" href="#next">What to do</a>
+      <a class="row" href="#same">Your laptop, modified</a><a class="row" href="#blender">Blender laptop</a><a class="row" href="#others">What others use</a><a class="row" href="#why">Why boxes show</a><a class="row" href="#compare">Our tests</a><a class="row" href="#next">What to do</a>
     </nav>
   </aside>
   <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
@@ -53,8 +53,16 @@ ol.list li::marker{color:var(--text)}
       <div class="seg" role="group" aria-label="Size"><button type="button" data-k="size" data-v="big">Enlarged</button><button type="button" data-k="size" data-v="card">Whole card</button></div>
     </div>
     <div class="stage"><div class="wrap"><div class="doc">
+      <section id="same">
+        <h1>Your own laptop, modified in Blender</h1>
+        <p>This is the laptop file already on the site, in the site's real card. A script cut one corner into joined pixel clusters and I swapped the screen picture for a pixel version of the mark. Everything else is as it was. Point at the card, or tap it.</p>
+        <div class="two">
+          <figure><button class="card pic" type="button" id="md" aria-label="The modified laptop, press to turn"><img alt="The site's laptop with a pixel mark and its top right corner breaking into pixel pieces"></button><figcaption><b>The site's laptop, modified</b>It is still live 3D on the card. This page shows two pictures of it. When hovered it closes into the normal laptop.</figcaption></figure>
+        </div>
+        <p><strong>Still rough:</strong> one faint hairline shows on the screen at rest, and the dark case disappears against the dark card.</p>
+      </section>
       <section id="blender">
-        <h1>The Blender laptop beats everything I made in code</h1>
+        <h2>The laptop built from nothing in Blender</h2>
         <p>Claude wrote one script and Blender did the rest, for free. The parts are smooth, rounded solids. Pixels show only in the mark and where the corner comes apart. Point at a card, or tap it.</p>
         <div class="two">
           <figure><button class="card" type="button" id="bl" aria-label="Blender laptop, press to turn"><canvas width="720" height="720"></canvas></button><figcaption><b>Made in Blender</b>Second pass. The hover plays eleven pictures.</figcaption></figure>
@@ -90,11 +98,11 @@ ol.list li::marker{color:var(--text)}
       </section>
       
       <section id="next">
-        <h2>Use Blender for the laptop</h2>
-        <p>Keep the smooth body and the stepped mark, then do a few more rounds with a reference picture you like. Put it in the card as a short run of pictures on hover, which is how the current laptop already sits on the comparison page.</p>
-        <p>Blender is free. The cost is Claude usage: more rounds and more detail use more of it. One maker spent about a fifth of a top plan's week on a very detailed jet engine. This laptop is far simpler.</p>
+        <h2>Modify the laptop you have</h2>
+        <p>It keeps the live 3D, the hover and the size and position you already set. The site needs the new laptop file, the new screen picture and a few lines that move the loose pieces.</p>
+        <p>The laptop built from nothing is the fallback if you want a softer, more colourful object.</p>
         <p>For CHDWCK and other flat pixel work, try pixelcore before writing a skill of our own. It should be inspected first.</p>
-        <p><strong>Still open:</strong> none of this has been tried on the real site or a real phone. Two readers checked my first set of sources and I fixed what they found. The newer finds have not had that second read.</p>
+        <p><strong>Still open:</strong> nothing on the site has changed, and none of this has been tried on a real phone. The laptop model came from Sketchfab and I found no licence noted in the project, so check it before going live.</p>
       </section>
     </div></div></div>
   </main>
@@ -120,8 +128,9 @@ ol.list li::marker{color:var(--text)}
   const paint = () => { const i = F[Math.round(h * 10)]; if (i.complete && i.naturalWidth) { g.clearRect(0, 0, 720, 720); g.drawImage(i, 0, 0, 720, 720); } }; F.forEach((i) => { i.onload = paint; });
   const go = (on) => { bl.classList.toggle('on', on); const a = h, b = on ? 1 : 0, t0 = performance.now(); cancelAnimationFrame(raf); if (still) { h = b; paint(); return; } const step = () => { const t = Math.min(1, (performance.now() - t0) / 668); h = a + (b - a) * (1 - (1 - t) ** 4); paint(); if (t < 1) raf = requestAnimationFrame(step); }; step(); };
   const swap = (on) => { fn.classList.toggle('on', on); pic.src = on ? 'img/hybrid-hover-light-card.webp' : 'img/hybrid-rest-dark-card.webp'; };
-  for (const [el, f] of [[bl, go], [fn, swap]]) { el.onpointerenter = (e) => { if (e.pointerType !== 'touch') f(true); }; el.onpointerleave = (e) => { if (e.pointerType !== 'touch') f(false); }; let touch = false; el.onpointerdown = (e) => { touch = e.pointerType === 'touch'; }; el.onclick = (e) => { if (touch || e.detail === 0) f(!el.classList.contains('on')); }; }
-  swap(false); paint();
+  const md = document.getElementById('md'), turn = (on) => { md.classList.toggle('on', on); md.firstChild.src = on ? 'img/m-hover.webp' : 'img/m-rest.webp'; };
+  for (const [el, f] of [[bl, go], [fn, swap], [md, turn]]) { el.onpointerenter = (e) => { if (e.pointerType !== 'touch') f(true); }; el.onpointerleave = (e) => { if (e.pointerType !== 'touch') f(false); }; let touch = false; el.onpointerdown = (e) => { touch = e.pointerType === 'touch'; }; el.onclick = (e) => { if (touch || e.detail === 0) f(!el.classList.contains('on')); }; }
+  swap(false); turn(false); paint();
   Tool.shell(st); draw();
 }
 </script>

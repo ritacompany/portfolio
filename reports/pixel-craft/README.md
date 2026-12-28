@@ -8,7 +8,7 @@ Other people do get far better results, and they use things we have not tried. T
 
 Our boxes come from drawing every block as its own object, with its own gap and edge. The craft advice points the other way: settle the form, the light and a few large areas of colour first.
 
-My three hand coded tests remove the boxes, but none is as good as those two. A fourth, made in Blender after Chadwick asked about it, is the best laptop so far and is the one to continue. See `blender/`.
+My three hand coded tests remove the boxes, but none is as good as those two. A fourth, made in Blender after Chadwick asked about it, beats all three. The best route is simpler still: modify the laptop already on the site. See the two Blender sections.
 
 ## Why it happens
 
@@ -146,13 +146,23 @@ It beats every version above: real soft light, solid parts and no box wall. Some
 
 Blender is free, open source software. The cost is Claude usage. The jet engine maker reports about 20 percent of a Max 20 week for a far more complex model.
 
+## Modifying the site's own laptop
+
+Chadwick asked why we would not just modify the laptop we already have. That works, and it is the better route.
+
+`blender/modify.py` opens `site/assets/work/laptop.glb`, cuts the top right corner of the lid into eight joined pixel clusters and saves a new file in about two seconds. `blender/laptop-screen-pixel.webp` is the current screen picture with the mark in pixels. `blender/site-test.cjs` loads both in the real home page, swapped in on the way to the browser, so nothing in `site/` changes. Pictures: `blender/site-card-rest.png` and `site-card-hover.png`.
+
+The laptop stays live 3D with the same pose, size and hover, and it closes into the normal laptop when hovered. The card's code needs a few extra lines to move the loose pieces. The file grows from 7.3 MB to 8.9 MB. It is not committed, because the script makes it again.
+
+Still rough: one faint hairline on the screen at rest, and the dark case disappears against the dark card. The model came from Sketchfab and I found no licence noted in the repository, so that should be checked before going live.
+
 ## Recommendation
 
-Use Blender for the laptop. Pick one reference picture, do a few more rounds, then play it in the card as pictures on hover.
+Modify the laptop on the site. The laptop built from nothing in Blender is the fallback if a softer, more colourful object is wanted.
 
 For the CHDWCK type and other flat pixel work, try the pixelcore skill. It should be inspected before anyone installs it. The skill has not been installed.
 
-What would change this: if visitors must be able to drag the laptop round, or if the look should be crisp pixels all over. Then rebuild it on the Pixel Plays rules.
+What would change this: if the look should be crisp pixels all over. Then rebuild it on the Pixel Plays rules.
 
 ## Checked and not proven
 
