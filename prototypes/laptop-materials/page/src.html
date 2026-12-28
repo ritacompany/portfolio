@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Materials on your laptop</title>
+<meta name="claude:search" content="A board for choosing materials for the laptop on the Framework card. His own laptop is shown in nine materials: satin metal, brushed metal, glossy plastic, tinted plastic, soft rubber, leather, terrazzo, onyx and wool. Each opens large. One comparison shows flat light against studio light. You mark the ones you like, add a note and send it back.">
+<link rel="stylesheet" href="tool.css">
+<style>
+@font-face{font-family:Satoshi;src:url(SATOSHI) format("woff2");font-weight:500}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.one{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.item{display:grid;gap:14px;align-content:start}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:32px 20px}
+.mat{display:block;width:100%;aspect-ratio:1/.84;border-radius:var(--r-card);border:1px solid var(--line);background:#040405;overflow:hidden;position:relative}.mat.light{background:#f1f0f7}
+.mat img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}button.mat:hover{border-color:var(--line3)}.mat:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:14px}.why{margin-top:52px}.why h2{font-size:var(--fs-l);font-weight:500}.why p,.item p{color:var(--muted)}.item p{font-size:13px}
+.pane b{font-weight:500;color:var(--text)}.item .seg{display:flex}.item .seg button{flex:1}
+.head{display:flex;align-items:center;gap:10px;font-size:var(--fs-l);font-weight:500}
+.head button{font-weight:500;color:var(--text);text-align:left;border-radius:6px}.head button:hover{color:var(--muted)}
+.under{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.under img,.ref img{display:block;width:100%;height:auto;border-radius:var(--r-ctl);border:1px solid var(--line)}
+.under .seg{width:100%}.under .seg button{flex:1}
+.under p,.ref p{font-size:var(--fs-s);color:var(--muted);margin-bottom:8px}
+.ref{display:grid;gap:10px}.ref h2,.pane h2{font-size:var(--fs-l);font-weight:500}
+.pane .seg{display:flex;width:100%;margin:10px 0 18px}.pane .seg button{flex:1}
+.pane ul{padding-left:18px;display:grid;gap:8px;color:var(--muted);margin:10px 0 20px}
+.pane label{display:block;margin-bottom:8px;color:var(--muted)}
+.intro{margin-bottom:28px}.intro h1{font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;margin-bottom:6px}.intro p{color:var(--muted);max-width:70ch}
+@media(max-width:1180px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.one{grid-template-columns:minmax(0,1fr)}.ref{max-width:420px}}
+@media(max-width:640px){.two{grid-template-columns:minmax(0,1fr)}.pair{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){html,body{height:auto}body{overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail,.panel{position:sticky;top:0;height:100dvh}.stage{overflow:visible}}
+@media(prefers-reduced-motion:reduce){.wg,.wg img{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Materials">
+    <div class="brandrow"><span class="brand">Materials</span><button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" id="nav" aria-label="Materials"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Card colour"><button type="button" data-g="dark">Dark card</button><button type="button" data-g="light">Light card</button></div>
+      <span class="what" id="what"></span><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="send">Send back</button>
+    </div>
+    <div class="stage"><div class="wrap" id="view"></div></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the notes panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Notes">
+    <div class="tabs"><span style="padding:7px 8px;font-weight:500">Your picks</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the notes panel" title="Hide the notes panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div class="pane" id="pane"></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the notes panel" title="Show the notes panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+  const L = [
+    ['satin', 'Satin metal', 'The closest to a real MacBook.', ['<b>Reads small:</b> yes, through soft highlights.', '<b>Made from:</b> settings only, no texture file.']],
+    ['brushed', 'Brushed metal', 'Fine lines that catch the light.', ['<b>Reads small:</b> only as a faint grain.', '<b>Made from:</b> a scanned texture, ambientCG Metal 009.']],
+    ['gloss', 'Glossy plastic', 'Shiny enough to mirror your screen.', ['<b>Reads small:</b> yes. The reflection does the work.', '<b>Made from:</b> settings only.']],
+    ['clear', 'Tinted plastic', 'Lets some light in, like an old iMac.', ['<b>Reads small:</b> as a colour more than as see through.', '<b>To go further:</b> you would want parts inside to look at.', '<b>Made from:</b> settings only.']],
+    ['rubber', 'Soft rubber', 'Matte and quiet, with no reflections.', ['<b>Reads small:</b> yes, because nothing shines.', '<b>Made from:</b> settings only.']],
+    ['leather', 'Leather', 'Warm and a little worn.', ['<b>Reads small:</b> the colour does. The grain mostly disappears.', '<b>Made from:</b> a scanned texture, ambientCG Leather 033 A.']],
+    ['terrazzo', 'Terrazzo', 'Big colourful chips.', ['<b>Reads small:</b> yes, the clearest pattern of the nine.', '<b>Made from:</b> a scanned texture, ambientCG Terrazzo 018.']],
+    ['onyx', 'Onyx', 'Polished black stone with pale veins.', ['<b>Reads small:</b> yes. Your screen reflects in it.', '<b>Made from:</b> a scanned texture, ambientCG Onyx 013.']],
+    ['wool', 'Wool', 'Checked cloth wrapped round the case.', ['<b>Reads small:</b> the check does. The threads do not.', '<b>Made from:</b> a scanned texture, Poly Haven Wool Boucle.']]];
+  const by = Object.fromEntries(L.map((l) => [l[0], l])), $ = (i) => document.getElementById(i);
+  const st = Tool.store('laptop-materials-v1', { open: 'all', ground: 'dark', likes: {}, notes: {} });
+  let db = null, t = 0; const push = () => { if (!db) return; clearTimeout(t); t = setTimeout(() => { const s = st.get(); db.doc('board/materials').set({ likes: s.likes, notes: s.notes, at: new Date().toISOString() }).catch(() => {}); }, 600); };
+  const lt = () => st.get().ground === 'light' ? ' light' : '';
+  const like = (id) => `<div class="seg"><button type="button" data-like="${id}" aria-pressed="false">Like</button></div>`;
+  const marks = () => { const s = st.get(), n = L.filter((l) => s.likes[l[0]]).length; $('nav').innerHTML = [['all', 'All together']].concat(L).map((l) => `<button class="row" type="button" data-go="${l[0]}" aria-current="${s.open === l[0]}"><span>${l[1]}</span><i>${s.likes[l[0]] ? 'Liked' : ''}</i></button>`).join('');
+    document.querySelectorAll('[data-like]').forEach((b) => { const y = !!s.likes[b.dataset.like]; b.setAttribute('aria-pressed', String(y)); b.textContent = y ? 'Liked' : 'Like'; }); document.querySelectorAll('[data-g]').forEach((b) => b.setAttribute('aria-pressed', String(s.ground === b.dataset.g))); $('what').textContent = n ? n + ' liked' : 'Nothing liked yet'; };
+  const draw = () => { const s = st.get(), id = s.open;
+    $('view').innerHTML = id === 'all' ? `<div class="intro"><h1>Materials on your laptop</h1><p>This is the laptop from your designer, in the shape you have now. Only the case changes material. The keys and screen frame are plain, to suit it. Press a picture to see it large.</p></div><div class="set">${L.map((l) => `<div class="item"><button class="mat${lt()}" type="button" data-go="${l[0]}" aria-label="See ${l[1]} large"><img src="${IMG[l[0]]}" alt="Laptop in ${l[1].toLowerCase()}"></button><div><div class="head">${l[1]}</div><p>${l[2]}</p></div>${like(l[0])}</div>`).join('')}</div>
+      <section class="why"><h2>Light matters as much as the material</h2><p>Both pictures use the same satin metal. Without a clear light and something to reflect, metal looks like grey paint.</p><div class="two"><div class="item"><div class="mat${lt()}"><img src="${IMG['satin-flat']}" alt="Satin metal in flat light"></div><p>Flat light from everywhere</p></div><div class="item"><div class="mat${lt()}"><img src="${IMG.satin}" alt="Satin metal in studio light"></div><p>One big soft light and two behind</p></div></div></section>` : `<div class="item" style="max-width:900px;margin:auto"><div class="head">${by[id][1]}</div><div class="mat${lt()}"><img src="${IMG[id]}" alt="Laptop in ${by[id][1].toLowerCase()}"></div></div>`;
+    $('pane').innerHTML = id === 'all' ? `<h2>My picks: satin metal, onyx and terrazzo</h2><ul><li>On the card the laptop is small, so fine texture is lost. Shine, colour and big patterns still show.</li><li>Satin metal is the safe one. Onyx has the most depth. Terrazzo is the one people would remember.</li></ul><label for="note">Anything about materials</label><textarea id="note" data-n="all" rows="6" placeholder="Something you want to see, or parts that should differ"></textarea>` : `<h2>${by[id][1]}</h2>${like(id)}<ul>${by[id][3].map((x) => `<li>${x}</li>`).join('')}</ul><label for="note">What would you change?</label><textarea id="note" data-n="${id}" rows="6" placeholder="Colour, shine, pattern size or which parts wear it"></textarea>`;
+    $('note').value = s.notes[id] || ''; marks(); };
+  document.addEventListener('click', (e) => { const f = (q) => e.target.closest(q), g = f('[data-go]'), p = f('[data-like]'), c = f('[data-g]');
+    if (g) { st.set({ open: g.dataset.go }); draw(); scrollTo(0, 0); } if (p) { const l = { ...st.get().likes }; l[p.dataset.like] ? delete l[p.dataset.like] : l[p.dataset.like] = true; st.set({ likes: l }); marks(); push(); } if (c) { st.set({ ground: c.dataset.g }); document.querySelectorAll('.mat').forEach((x) => x.classList.toggle('light', c.dataset.g === 'light')); marks(); } });
+  document.addEventListener('input', (e) => { const k = e.target.dataset.n; if (k) { st.set({ notes: { ...st.get().notes, [k]: e.target.value } }); push(); } });
+  document.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.closest('textarea,[role=separator]')) return; const o = ['all', ...L.map((l) => l[0])], i = o.indexOf(st.get().open); st.set({ open: o[(i + (e.key === 'ArrowRight' ? 1 : o.length - 1)) % o.length] }); draw(); });
+  $('send').onclick = () => { const s = st.get(), k = L.filter((l) => s.likes[l[0]]).map((l) => l[1]), a = [k.length ? 'I like: ' + k.join(', ') : 'Nothing liked yet']; for (const l of L) if (s.notes[l[0]]) a.push(`${l[1]}: ${s.notes[l[0]]}`); if (s.notes.all) a.push('In general: ' + s.notes.all); push(); Tool.send('Materials on your laptop', a.join('\n')); };
+  Tool.shell(st); draw();
+  self.claude?.use?.('db').then(async (d) => { if (!d) return; db = d; try { const s = await d.doc('board/materials').get(), m = st.get(); if (s.exists && !s.metadata?.fromCache && !Object.keys(m.likes).length && !Object.keys(m.notes).length) { const v = s.data(); st.set({ likes: { ...v.likes }, notes: { ...v.notes } }); draw(); } } catch { } }).catch(() => {});
+}
+</script>
+</body>
+</html>
