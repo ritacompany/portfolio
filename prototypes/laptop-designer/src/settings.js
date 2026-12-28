@@ -37,9 +37,9 @@ export const GROUPS = [
   { id: 'material', label: 'Material', open: true, note: 'A material sets shine and metal look for you. You can still change them under Surface.', items: [
     { k: 'material', label: 'Case material', type: 'swatches', options: [['none', 'Plain'], ['satin', 'Satin metal'], ['gloss', 'Glossy plastic'], ['rubber', 'Soft rubber'], ['onyx', 'Onyx'], ['terrazzo', 'Terrazzo']] },
     { k: 'matKeys', label: 'On the keys too', type: 'switch', when: 'material' }, n('matSize', 'Pattern size', .3, 3, .01, { x: 100, unit: '%', when: 'material', only: ['onyx', 'terrazzo'] }), pc('matMix', 'Mix in your case colours', { when: 'material', only: ['onyx', 'terrazzo'] }), pc('mirror', 'Screen reflection')] },
-  { id: 'glow', label: 'Screen glow', open: true, note: 'The screen lights up the keys, the case and the card like an old TV. The picture itself stays as it is.', items: [
+  { id: 'glow', label: 'Screen glow', open: true, note: 'The screen lights up the keys, the case and the air around them like an old TV. The picture itself stays as it is.', items: [
     { k: 'glowLook', label: 'Glow', type: 'swatches', options: [['none', 'Off'], ['soft', 'Soft'], ['tv', 'Old TV'], ['night', 'Dark room']] },
-    pc('glow', 'Strength', { when: 'glowLook' }), pc('glowReach', 'How far it spreads', { when: 'glowLook' }), pc('glowRoom', 'Light on the card', { when: 'glowLook' }), pc('glowHaze', 'Haze around the screen', { when: 'glowLook' }), pc('glowDim', 'Dim the other lights', { when: 'glowLook' }), pc('glowFlicker', 'Flicker', { when: 'glowLook' }),
+    pc('glow', 'Strength', { when: 'glowLook' }), pc('glowReach', 'How far it spreads', { when: 'glowLook' }), pc('glowRoom', 'Light around the laptop', { when: 'glowLook' }), pc('glowHaze', 'Haze around the screen', { when: 'glowLook' }), pc('glowDim', 'Dim the other lights', { when: 'glowLook' }), pc('glowFlicker', 'Flicker', { when: 'glowLook' }),
     { k: 'glowOwn', label: 'Take the colour from the picture', type: 'switch', when: 'glowLook' }, col('cGlow', 'Glow colour', { when: 'glowLook', unless: 'glowOwn' })] },
   { id: 'colours', label: 'Colours', open: true, items: [
     col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Letter keys', { hint: 'Numbers, symbols' }), col('cKeysMod', 'Outer keys', { hint: 'Tab, shift, arrows' }), col('cKeysTop', 'Top row keys'), col('cKeysSpace', 'Spacebar'),
@@ -58,7 +58,7 @@ export const GROUPS = [
 // what each material does to the sliders; the pattern itself is a picture laid on the case (src/img, both CC0 from ambientCG)
 export const MATERIALS = { satin: { metal: 1, shine: .66, mirror: .7 }, gloss: { metal: 0, shine: .9, mirror: 1 }, rubber: { metal: 0, shine: .12, mirror: 0 }, onyx: { metal: 0, shine: .92, mirror: 1 }, terrazzo: { metal: 0, shine: .8, mirror: .8 } };
 // where each glow starts its sliders
-export const GLOWS = { soft: { glow: .35, glowReach: .55, glowRoom: .25, glowHaze: .2, glowDim: .1, glowFlicker: 0 }, tv: { glow: .65, glowReach: .65, glowRoom: .5, glowHaze: .5, glowDim: .55, glowFlicker: .3 }, night: { glow: .9, glowReach: .8, glowRoom: .8, glowHaze: .35, glowDim: .9, glowFlicker: 0 } };
+export const GLOWS = { soft: { glow: .35, glowReach: .55, glowRoom: .25, glowHaze: .2, glowDim: .1, glowFlicker: 0 }, tv: { glow: .65, glowReach: .65, glowRoom: .42, glowHaze: .5, glowDim: .55, glowFlicker: .3 }, night: { glow: .9, glowReach: .8, glowRoom: .4, glowHaze: .35, glowDim: .9, glowFlicker: 0 } };
 export const TILE = { onyx: 34, terrazzo: 24 }; // centimetres one tile covers at 100%
 export const VIEW = ['turn', 'tip', 'lean', 'size', 'height', 'hoverTurn', 'hoverSize', 'hoverLight', 'card', 'cDark', 'cLight'];
 // the screen's size is what the lid leaves once the frame is taken off, so its two sliders move the frame

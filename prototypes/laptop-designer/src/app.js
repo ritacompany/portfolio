@@ -173,7 +173,7 @@ function zip(name, bytes) { // one file, stored as it is: the page may hand over
   const a = head(0x04034b50), b = head(0x02014b50, true), e = new DataView(new ArrayBuffer(22)); e.setUint32(0, 0x06054b50, true); e.setUint16(8, 1, true); e.setUint16(10, 1, true); e.setUint32(12, 46 + n.length, true); e.setUint32(16, 30 + n.length + L, true); return new Blob([a, n, bytes, b, n, e.buffer]);
 }
 async function glb() {
-  const L = new Laptop(data, pic); L.update(S); L.root.remove(L.floor, L.pool); L.groups.lid.remove(L.haze); const wrap = new THREE.Group(); wrap.name = 'laptop'; L.root.position.set(0, 0, 0); wrap.add(L.root); wrap.scale.setScalar(.01); for (const m of L.groups.letters.children) m.position.z = .01; wrap.updateMatrixWorld(true);
+  const L = new Laptop(data, pic); L.update(S); L.root.remove(L.floor, L.air); L.groups.lid.remove(L.haze); const wrap = new THREE.Group(); wrap.name = 'laptop'; L.root.position.set(0, 0, 0); wrap.add(L.root); wrap.scale.setScalar(.01); for (const m of L.groups.letters.children) m.position.z = .01; wrap.updateMatrixWorld(true);
   return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
 }
 function words() {

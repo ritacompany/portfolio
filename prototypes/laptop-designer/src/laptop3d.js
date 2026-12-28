@@ -26,10 +26,11 @@ float lampSeen(vec3 p, vec3 n){ if (p.z <= .001) return 0.; vec2 s = uRect.zw * 
 const SKY = `varying vec3 vL; varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vL = position; gl_Position = projectionMatrix * viewMatrix * w; }`;
 const OUT = `vec3 s8(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); } float d8(vec2 p){ return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 160.; }
 `;
-// light falling on the card round the laptop
-const POOL = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform mat4 uToW; uniform vec3 uFoot, uUp; uniform float uRoom, uPale;
-void main(){ vec3 p = (uToW * vec4(vW, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uToW) * uUp); float e = lampSeen(p, n) * uGlow.x * uRoom * smoothstep(0., 16., p.z); vec2 q = max(abs(vL.xy) - uFoot.xy, 0.);
-  float a = (1. - exp(-e * 3.2)) * mix(smoothstep(-.2, uFoot.z * 1.6 + .6, length(q)), 1., uPale) * (1. - smoothstep(90., 190., length(vL.xy))); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(p.xy, p.z)) * a, a); }`;
+// light hanging in the air round the laptop: even on every side and with no floor in it, because the laptop floats
+const AIR = LAMP + OUT + `varying vec2 vN; uniform vec4 uAt; uniform float uRoom, uFace, uAspect;
+void main(){ vec2 q = (vN - uAt.xy) * vec2(uAspect, 1.) / uAt.w, k = abs(q) - vec2(uAt.z, 1.) + .7; float d = max(length(max(k, 0.)) + min(max(k.x, k.y), 0.) - .7, 0.), wide = .55 + 1.7 * uGlow.z;
+  float a = (1. - exp(-uGlow.x * uRoom * .26 * exp(-pow(d / wide, 1.25)))) * uFace; a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(vec2(0.), 14.)) * a, a); }`;
+const BACKDROP = `varying vec2 vN; void main(){ vN = position.xy * 2.; gl_Position = vec4(vN, .9999, 1.); }`;
 // the soft light in the air round the screen; it starts at the picture's edge and never crosses it
 const HAZE = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform float uHaze, uRound; uniform vec4 uLid; uniform float uBend;
 void main(){ vec2 h = vL.xy - uRect.xy, k = abs(h) - uRect.zw * .5 + uRound; float d = length(max(k, 0.)) + min(max(k.x, k.y), 0.) - uRound; if (d < .1) discard; vec3 c = (hazeTo * vec4(cameraPosition, 1.)).xyz; float face = smoothstep(.02, .45, normalize(c - vL).z);
@@ -99,7 +100,7 @@ export class Laptop {
     this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters'; for (const n of ['lettersMod', 'lettersTop']) { this.mats[n] = this.mats.letters.clone(); this.mats[n].name = n; }
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0 })); this.floor.position.z = -.02; this.floor.receiveShadow = true; this.root.add(this.floor);
     const air = (fragmentShader, uniforms, order) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), new THREE.ShaderMaterial({ vertexShader: SKY, fragmentShader, uniforms: { uScreen: this.u.uScreen, uRect: this.u.uRect, uUv: this.u.uUv, uGlow: this.u.uGlow, uGlowC: this.u.uGlowC, uGlowOwn: this.u.uGlowOwn, ...uniforms }, side: THREE.DoubleSide, transparent: true, depthWrite: false, toneMapped: false, blending: THREE.CustomBlending, blendSrc: THREE.OneFactor, blendDst: THREE.OneMinusSrcAlphaFactor, blendSrcAlpha: THREE.OneFactor, blendDstAlpha: THREE.OneMinusSrcAlphaFactor })); m.renderOrder = order; m.frustumCulled = false; m.visible = false; return m; };
-    this.pool = air(POOL, { uToW: { value: new THREE.Matrix4() }, uFoot: { value: new THREE.Vector3() }, uRoom: { value: 0 }, uPale: { value: 0 }, uUp: { value: new THREE.Vector3() } }, -1); this.pool.geometry = new THREE.PlaneGeometry(400, 400); this.pool.position.z = -.015; this.root.add(this.pool);
+    this.air = air(AIR, { uAt: { value: new THREE.Vector4() }, uRoom: { value: 0 }, uFace: { value: 1 }, uAspect: { value: 1 } }, -1); this.air.material.vertexShader = BACKDROP; this.root.add(this.air);
     this.haze = air(HAZE, { hazeTo: { value: new THREE.Matrix4() }, uHaze: { value: 0 }, uRound: { value: 0 }, uLid: { value: new THREE.Vector4() }, uBend: { value: 0 } }, 9); this.haze.material.depthTest = false; this.groups.lid.add(this.haze);
     this.memo = {}; this.pts = {};
   }
@@ -137,7 +138,7 @@ export class Laptop {
     this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5 * room; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
     this.glow = lit ? S.glow * 5 : 0; this.u.uGlow.value.set(this.glow, 1.9 - S.glowReach * 1.45, S.glowReach); this.u.uGlowOwn.value = S.glowOwn ? 1 : 0; this.u.uGlowC.value.set(S.cGlow);
     this.mats.bed.userData.u.uOpen.value = S.gapY / (S.gapY + S.keyHeight * 1.5 + .05); // light has to get down between the keys
-    this.pool.visible = lit && S.glowRoom > 0; this.pool.material.uniforms.uRoom.value = S.glowRoom; this.pool.material.uniforms.uFoot.value.set(d.W / 2, d.D / 2, d.T);
+    this.air.visible = lit && S.glowRoom > 0; this.air.material.uniforms.uRoom.value = S.glowRoom; this.floor.visible = S.shadow > 0 && !lit; // a shadow under it would give it a floor too
     this.haze.visible = lit && S.glowHaze > 0; this.haze.material.uniforms.uHaze.value = S.glowHaze; this.haze.material.uniforms.uRound.value = d.sr; this.haze.material.uniforms.uLid.value.set(0, d.low + d.LH / 2, d.W / 2, d.LH / 2); this.haze.material.uniforms.uBend.value = Math.min(S.corner, d.W / 2, d.LH / 2); this.once('haze', LID, S, () => { this.haze.geometry.dispose(); this.haze.geometry = new THREE.PlaneGeometry(d.sw + 80, d.sh + 80).translate(d.sx, d.sy, .012); });
     this.u.uGrain.value = S.grain; this.u.uWorn.value = S.worn; this.u.uDots.value = S.dots;
   }
@@ -183,9 +184,13 @@ export class Laptop {
     const f = this.frame(S, o.hover || 0, o.look, o.close || 1), cam = this.camera; this.pivot.quaternion.copy(f.q); this.pivot.scale.setScalar(f.sc);
     cam.zoom = f.zoom; cam.updateProjectionMatrix(); const m = cam.projectionMatrix.elements; m[8] -= f.x + (o.panX || 0); m[9] -= f.y + (o.panY || 0); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
     this.u.uGlow.value.x = this.glow * (o.time == null ? 1 : flicker(o.time, S.glowFlicker));
-    const h = S.hoverLight ? o.hover || 0 : 0; this.pool.material.uniforms.uPale.value = S.card === 'light' ? 1 - h : h; // a shadow at the laptop's foot would read as a white gap on a light card
-    this.pivot.updateMatrixWorld(true); const back = this.pool.material.uniforms.uToW.value.copy(this.groups.lid.matrixWorld).invert(); this.haze.material.uniforms.hazeTo.value.copy(back); this.pool.material.uniforms.uUp.value.set(0, 0, 1).transformDirection(this.root.matrixWorld);
+    this.pivot.updateMatrixWorld(true); const back = this.haze.material.uniforms.hazeTo.value.copy(this.groups.lid.matrixWorld).invert(); if (this.glow) this.around(S, back);
     this.u.uTo.value.copy(this.groups.lid.matrixWorld).invert().multiply(cam.matrixWorld); this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
+  }
+  around(S, back) { // where the screen lands on the card: its middle, its shape and how much it faces us
+    const r = this.u.uRect.value, cam = this.camera, v = new THREE.Vector3(), x = [], y = [], u = this.air.material.uniforms; for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) { v.set(r.x + i * r.z / 2, r.y + j * r.w / 2, .012).applyMatrix4(this.groups.lid.matrixWorld).project(cam); x.push(v.x); y.push(v.y); }
+    const w = (Math.max(...x) - Math.min(...x)) / 2 * cam.aspect, h = Math.max((Math.max(...y) - Math.min(...y)) / 2, w * .35), c = v.copy(cam.position).applyMatrix4(back); c.set(c.x - r.x, c.y - r.y, c.z).normalize(); u.uAspect.value = cam.aspect; u.uFace.value = .35 + .65 * THREE.MathUtils.smoothstep(c.z, -.1, .4);
+    u.uAt.value.set((Math.max(...x) + Math.min(...x)) / 2, (Math.max(...y) + Math.min(...y)) / 2 - h * .25, w / h, h); // a touch lower than the screen, so it wraps the whole laptop
   }
   // the zoom at which today's laptop is as wide on the card as it is on the site
   static setToday(l, S) { l.camera.aspect = CARD.w / CARD.h; const e = l.extents(l.pose(S), 1); Laptop.today = CARD.laptop / ((e.x1 - e.x0) / 2 * CARD.w); }

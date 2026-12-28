@@ -12260,11 +12260,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       pc2("matMix", "Mix in your case colours", { when: "material", only: ["onyx", "terrazzo"] }),
       pc2("mirror", "Screen reflection")
     ] },
-    { id: "glow", label: "Screen glow", open: true, note: "The screen lights up the keys, the case and the card like an old TV. The picture itself stays as it is.", items: [
+    { id: "glow", label: "Screen glow", open: true, note: "The screen lights up the keys, the case and the air around them like an old TV. The picture itself stays as it is.", items: [
       { k: "glowLook", label: "Glow", type: "swatches", options: [["none", "Off"], ["soft", "Soft"], ["tv", "Old TV"], ["night", "Dark room"]] },
       pc2("glow", "Strength", { when: "glowLook" }),
       pc2("glowReach", "How far it spreads", { when: "glowLook" }),
-      pc2("glowRoom", "Light on the card", { when: "glowLook" }),
+      pc2("glowRoom", "Light around the laptop", { when: "glowLook" }),
       pc2("glowHaze", "Haze around the screen", { when: "glowLook" }),
       pc2("glowDim", "Dim the other lights", { when: "glowLook" }),
       pc2("glowFlicker", "Flicker", { when: "glowLook" }),
@@ -12327,7 +12327,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     ] }
   ];
   var MATERIALS = { satin: { metal: 1, shine: 0.66, mirror: 0.7 }, gloss: { metal: 0, shine: 0.9, mirror: 1 }, rubber: { metal: 0, shine: 0.12, mirror: 0 }, onyx: { metal: 0, shine: 0.92, mirror: 1 }, terrazzo: { metal: 0, shine: 0.8, mirror: 0.8 } };
-  var GLOWS = { soft: { glow: 0.35, glowReach: 0.55, glowRoom: 0.25, glowHaze: 0.2, glowDim: 0.1, glowFlicker: 0 }, tv: { glow: 0.65, glowReach: 0.65, glowRoom: 0.5, glowHaze: 0.5, glowDim: 0.55, glowFlicker: 0.3 }, night: { glow: 0.9, glowReach: 0.8, glowRoom: 0.8, glowHaze: 0.35, glowDim: 0.9, glowFlicker: 0 } };
+  var GLOWS = { soft: { glow: 0.35, glowReach: 0.55, glowRoom: 0.25, glowHaze: 0.2, glowDim: 0.1, glowFlicker: 0 }, tv: { glow: 0.65, glowReach: 0.65, glowRoom: 0.42, glowHaze: 0.5, glowDim: 0.55, glowFlicker: 0.3 }, night: { glow: 0.9, glowReach: 0.8, glowRoom: 0.4, glowHaze: 0.35, glowDim: 0.9, glowFlicker: 0 } };
   var TILE = { onyx: 34, terrazzo: 24 };
   var VIEW = ["turn", "tip", "lean", "size", "height", "hoverTurn", "hoverSize", "hoverLight", "card", "cDark", "cLight"];
   var MADE = {
@@ -13125,9 +13125,10 @@ float lampSeen(vec3 p, vec3 n){ if (p.z <= .001) return 0.; vec2 s = uRect.zw * 
   var SKY = `varying vec3 vL; varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.); vW = w.xyz; vL = position; gl_Position = projectionMatrix * viewMatrix * w; }`;
   var OUT = `vec3 s8(vec3 c){ return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c)); } float d8(vec2 p){ return (fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453) - .5) / 160.; }
 `;
-  var POOL = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform mat4 uToW; uniform vec3 uFoot, uUp; uniform float uRoom, uPale;
-void main(){ vec3 p = (uToW * vec4(vW, 1.)).xyz - vec3(uRect.xy, .012), n = normalize(mat3(uToW) * uUp); float e = lampSeen(p, n) * uGlow.x * uRoom * smoothstep(0., 16., p.z); vec2 q = max(abs(vL.xy) - uFoot.xy, 0.);
-  float a = (1. - exp(-e * 3.2)) * mix(smoothstep(-.2, uFoot.z * 1.6 + .6, length(q)), 1., uPale) * (1. - smoothstep(90., 190., length(vL.xy))); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(p.xy, p.z)) * a, a); }`;
+  var AIR = LAMP + OUT + `varying vec2 vN; uniform vec4 uAt; uniform float uRoom, uFace, uAspect;
+void main(){ vec2 q = (vN - uAt.xy) * vec2(uAspect, 1.) / uAt.w, k = abs(q) - vec2(uAt.z, 1.) + .7; float d = max(length(max(k, 0.)) + min(max(k.x, k.y), 0.) - .7, 0.), wide = .55 + 1.7 * uGlow.z;
+  float a = (1. - exp(-uGlow.x * uRoom * .26 * exp(-pow(d / wide, 1.25)))) * uFace; a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(vec2(0.), 14.)) * a, a); }`;
+  var BACKDROP = `varying vec2 vN; void main(){ vN = position.xy * 2.; gl_Position = vec4(vN, .9999, 1.); }`;
   var HAZE = LAMP + OUT + `varying vec3 vL; varying vec3 vW; uniform float uHaze, uRound; uniform vec4 uLid; uniform float uBend;
 void main(){ vec2 h = vL.xy - uRect.xy, k = abs(h) - uRect.zw * .5 + uRound; float d = length(max(k, 0.)) + min(max(k.x, k.y), 0.) - uRound; if (d < .1) discard; vec3 c = (hazeTo * vec4(cameraPosition, 1.)).xyz; float face = smoothstep(.02, .45, normalize(c - vL).z);
   vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 2.5 + 11. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .45) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace("uniform float uHaze", "uniform mat4 hazeTo; uniform float uHaze");
@@ -13259,10 +13260,9 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         m.visible = false;
         return m;
       };
-      this.pool = air(POOL, { uToW: { value: new sr() }, uFoot: { value: new Ci() }, uRoom: { value: 0 }, uPale: { value: 0 }, uUp: { value: new Ci() } }, -1);
-      this.pool.geometry = new ha(400, 400);
-      this.pool.position.z = -0.015;
-      this.root.add(this.pool);
+      this.air = air(AIR, { uAt: { value: new Mi() }, uRoom: { value: 0 }, uFace: { value: 1 }, uAspect: { value: 1 } }, -1);
+      this.air.material.vertexShader = BACKDROP;
+      this.root.add(this.air);
       this.haze = air(HAZE, { hazeTo: { value: new sr() }, uHaze: { value: 0 }, uRound: { value: 0 }, uLid: { value: new Mi() }, uBend: { value: 0 } }, 9);
       this.haze.material.depthTest = false;
       this.groups.lid.add(this.haze);
@@ -13368,9 +13368,9 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       this.u.uGlowOwn.value = S3.glowOwn ? 1 : 0;
       this.u.uGlowC.value.set(S3.cGlow);
       this.mats.bed.userData.u.uOpen.value = S3.gapY / (S3.gapY + S3.keyHeight * 1.5 + 0.05);
-      this.pool.visible = lit && S3.glowRoom > 0;
-      this.pool.material.uniforms.uRoom.value = S3.glowRoom;
-      this.pool.material.uniforms.uFoot.value.set(d2.W / 2, d2.D / 2, d2.T);
+      this.air.visible = lit && S3.glowRoom > 0;
+      this.air.material.uniforms.uRoom.value = S3.glowRoom;
+      this.floor.visible = S3.shadow > 0 && !lit;
       this.haze.visible = lit && S3.glowHaze > 0;
       this.haze.material.uniforms.uHaze.value = S3.glowHaze;
       this.haze.material.uniforms.uRound.value = d2.sr;
@@ -13520,16 +13520,26 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       m[9] -= f.y + (o.panY || 0);
       cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
       this.u.uGlow.value.x = this.glow * (o.time == null ? 1 : flicker(o.time, S3.glowFlicker));
-      const h = S3.hoverLight ? o.hover || 0 : 0;
-      this.pool.material.uniforms.uPale.value = S3.card === "light" ? 1 - h : h;
       this.pivot.updateMatrixWorld(true);
-      const back = this.pool.material.uniforms.uToW.value.copy(this.groups.lid.matrixWorld).invert();
-      this.haze.material.uniforms.hazeTo.value.copy(back);
-      this.pool.material.uniforms.uUp.value.set(0, 0, 1).transformDirection(this.root.matrixWorld);
+      const back = this.haze.material.uniforms.hazeTo.value.copy(this.groups.lid.matrixWorld).invert();
+      if (this.glow) this.around(S3, back);
       this.u.uTo.value.copy(this.groups.lid.matrixWorld).invert().multiply(cam.matrixWorld);
       this.u.uDotPx.value = Math.max(1, Math.round(S3.dotSize * W2 / fine / CARD.w)) * fine;
       gl2.render(this.scene, cam);
       return gl2.domElement;
+    }
+    around(S3, back) {
+      const r = this.u.uRect.value, cam = this.camera, v = new Ci(), x2 = [], y2 = [], u2 = this.air.material.uniforms;
+      for (const [i, j2] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) {
+        v.set(r.x + i * r.z / 2, r.y + j2 * r.w / 2, 0.012).applyMatrix4(this.groups.lid.matrixWorld).project(cam);
+        x2.push(v.x);
+        y2.push(v.y);
+      }
+      const w2 = (Math.max(...x2) - Math.min(...x2)) / 2 * cam.aspect, h = Math.max((Math.max(...y2) - Math.min(...y2)) / 2, w2 * 0.35), c2 = v.copy(cam.position).applyMatrix4(back);
+      c2.set(c2.x - r.x, c2.y - r.y, c2.z).normalize();
+      u2.uAspect.value = cam.aspect;
+      u2.uFace.value = 0.35 + 0.65 * Zn.smoothstep(c2.z, -0.1, 0.4);
+      u2.uAt.value.set((Math.max(...x2) + Math.min(...x2)) / 2, (Math.max(...y2) + Math.min(...y2)) / 2 - h * 0.25, w2 / h, h);
     }
     // the zoom at which today's laptop is as wide on the card as it is on the site
     static setToday(l, S3) {
@@ -14311,7 +14321,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   async function glb() {
     const L2 = new Laptop(data_default, pic);
     L2.update(S2);
-    L2.root.remove(L2.floor, L2.pool);
+    L2.root.remove(L2.floor, L2.air);
     L2.groups.lid.remove(L2.haze);
     const wrap = new jl();
     wrap.name = "laptop";
