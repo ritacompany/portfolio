@@ -73,7 +73,7 @@ The leadership CS is after launch (C4).
 | H3 | "Homosexual 1991 to current" line: keep, tune or cut | C | 1 | nothing | open |
 | H4 | Chicago and New York in the hero. His earlier ruling: Chicago out of the hero, into contact; if it appears sooner, New York leads and Chicago is the aside. Reopening it is his call | C | 1 | nothing | decision |
 | H16 | Footer: pick the black and white animated transition from his options and finish the footer frame (transition and footer in one frame) | C | 1 | nothing | decision: options ready, awaiting his pick: `prototypes/homepage-foundations/footer-transitions.html` (A stripes from his reference, B his own bar study 3744:3304; AI recommends B) |
-| H19 | Final colors, including the contact button | C | 1 | nothing | open |
+| H19 | Final colors, including the contact button. The five accent colors are set (23 Dec, `docs/PALETTE.md`); roles are still to define | C | 1 | nothing | open |
 | F2 | Footer email reads CHADWICK@CHADWICKFENER.COM, missing an N; confirm the real address | C | 1 | nothing | open |
 | F3 | Superpower lines are worded differently in the About section and the superpowers frame; pick one | C | 1 | nothing | open |
 | F9 | Collection page: list layout or card layout | C | 1 | nothing | decision: AI recommends list (two studies read complete with no new imagery; cards need covers that do not exist and look unfinished at two). Built on list in `prototypes/homepage-foundations/collection-page.html` |
