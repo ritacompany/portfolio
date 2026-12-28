@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Your laptop, between real and pixel</title>
-<meta name="claude:search" content="A board for choosing how the laptop on the Framework card should look. Five cards run from the laptop as it is on the site today to the same laptop drawn in pixels, with three steps between. Each card plays its hover. You pick one, add a note and send it back.">
+<title>Your laptop in six styles</title>
+<meta name="claude:search" content="A board for choosing how the laptop on the Framework card should look. Today's laptop sits beside six styles modelled in Blender: soft, clay, low-poly, retro, dotted light and blocks. The screen is the same in all of them. Buttons switch between the style colours and a black case, and between a dark and a light card. You pick one, add a note and send it back.">
 <link rel="stylesheet" href="tool.css">
 <style>
 @font-face{font-family:Satoshi;src:url(SATOSHI) format("woff2");font-weight:500}
@@ -12,12 +12,13 @@
 .one{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
 .item{display:grid;gap:14px;align-content:start}
 /* the card, as on the site */
-.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 20px}
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:36px 20px}
 .wg{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:.9468;border-radius:var(--r-card);border:1px solid var(--line);background:#040405;color:#fff;overflow:hidden;font-family:Satoshi,var(--sans);font-weight:500;text-align:left;transition:background-color .668s cubic-bezier(.25,1,.5,1),color .668s cubic-bezier(.25,1,.5,1)}
 .wg.on{background:#f1f0f7;color:#121214}.wg:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .wg b{position:absolute;left:8.3%;top:7.6%;font-size:max(12px,4.17cqw);line-height:1.32;letter-spacing:-.02em;font-weight:500}
 .wg em{position:absolute;left:0;right:0;bottom:7.6%;text-align:center;font-style:normal;font-size:max(11px,2.5cqw);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
-.wg i{position:absolute;left:8.339%;top:15.091%;width:83.321%;height:74.732%;background-size:400% 300%;background-position:0 0}
+.wg img.lap{position:absolute;left:50%;top:51%;width:77%;transform:translate(-50%,-50%)}.wg img.now{width:89%}
+.from{display:grid;grid-template-columns:104px minmax(0,1fr);gap:14px;align-items:center}.from img{display:block;width:100%;border-radius:var(--r-ctl);border:1px solid var(--line)}.pane .from{margin-bottom:18px;color:var(--muted)}
 .pane b{font-weight:500;color:var(--text)}.item .seg{display:flex}.item .seg button{flex:1}
 .head{display:flex;align-items:center;gap:10px;font-size:var(--fs-l);font-weight:500}
 .head button{font-weight:500;color:var(--text);text-align:left;border-radius:6px}.head button:hover{color:var(--muted)}
@@ -45,7 +46,8 @@
   <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
   <main class="centre">
     <div class="top">
-      <div class="seg" role="group" aria-label="Card state"><button type="button" data-h="0">At rest</button><button type="button" data-h="1">Hovered</button></div>
+      <div class="seg" role="group" aria-label="Colours"><button type="button" data-ink="colour">Style colours</button><button type="button" data-ink="black">Black case</button></div>
+      <div class="seg" role="group" aria-label="Card colour"><button type="button" data-g="dark">Dark card</button><button type="button" data-g="light">Light card</button></div>
       <span class="what" id="what"></span><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="send">Send back</button>
     </div>
     <div class="stage"><div class="wrap" id="view"></div></div>
@@ -61,37 +63,34 @@
 <script>
 {
   const L = [
-    ['now', '', 'On the site today', 'Real metal, real light and smooth edges.'],
-    ['surface', 'A', 'Pixel surface', 'The real shape, with small pixels lying flat on it. The mark, the metal and the light are pixels. The outline stays smooth.'],
-    ['dots', 'B', 'Dotted light', 'The real shape, with the light on the metal and keys made of dots. The mark stays smooth.'],
-    ['stepped', 'C', 'Stepped shape', 'The laptop itself is built from small steps, with no lines between them. You can see the steps in the corners, the keys and the mark. The corners are cut a little rounder than on the real one.'],
-    ['low', 'D', 'Low resolution', 'The whole laptop drawn with few pixels, like an old game. The furthest from real.']];
-  const by = Object.fromEntries(L.map((l) => [l[0], l])), $ = (i) => document.getElementById(i), O = L.slice(1), name = (l) => (l[1] ? l[1] + '\u2002' : '') + l[2];
-  const st = Tool.store('laptop-between-v1', { open: 'all', hovered: '0', pick: '', notes: {} });
-  let db = null, t = 0; const push = () => { if (!db) return; clearTimeout(t); t = setTimeout(() => { const s = st.get(); db.doc('board/between').set({ pick: s.pick, notes: s.notes, at: new Date().toISOString() }).catch(() => {}); }, 600); };
-  const show = (i, k) => { const f = Math.round(k * 10); i.style.backgroundPosition = `${f % 4 / 3 * 100}% ${Math.floor(f / 4) / 2 * 100}%`; i.dataset.k = k; };
-  // the card's own hover: 668 ms on its own curve
-  const ease = (x) => { let a = 0, b = 1, u = x; for (let i = 0; i < 20; i++) { u = (a + b) / 2; (.75 * (1 - u) * (1 - u) * u + 1.5 * (1 - u) * u * u + u * u * u) < x ? a = u : b = u; } return 3 * (1 - u) * (1 - u) * u + 3 * (1 - u) * u * u + u * u * u; };
-  const go = (w, to) => { const i = w.querySelector('i'), from = +i.dataset.k || 0, t0 = performance.now(), id = w.run = (w.run || 0) + 1; w.classList.toggle('on', to === 1); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return show(i, to);
-    const step = () => { if (w.run !== id) return; const x = Math.min(1, (performance.now() - t0) / 668); show(i, from + (to - from) * ease(x)); if (x < 1) requestAnimationFrame(step); }; step(); };
-  const card = (id) => { const h = +st.get().hovered; return `<div class="wg ${h ? 'on' : ''}" data-card role="img" aria-label="Framework card, ${by[id][2]}"><b>Mondai<br>Framework</b><i data-k="${h}" style="background-image:url(${IMG[id]});background-position:${h ? '66.667% 100%' : '0 0'}"></i><em>Visual design &nbsp;|&nbsp; AI product &nbsp;|&nbsp; Web-first</em></div>`; };
+    ['now', '', 'On the site today', ['Thin metal, sharp edges and real light.']],
+    ['soft', 'A', 'Soft', ['<b>Shape:</b> thicker, with every edge rounded off.', '<b>Surface:</b> smooth plastic under soft studio light.', '<b>Keys:</b> all 78, a little fatter.'], 'soft-voxel'],
+    ['clay', 'B', 'Clay', ['<b>Shape:</b> the puffiest of the six.', '<b>Surface:</b> matte and slightly uneven, with fine grain.', '<b>Keys:</b> small pillows, each turned a touch.'], 'clay'],
+    ['low-poly', 'C', 'Low-poly', ['<b>Shape:</b> flat planes and cut corners.', '<b>Surface:</b> plain colour with no texture.', '<b>Light:</b> warm from one side and violet from the other.'], 'low-poly'],
+    ['retro', 'D', 'Retro', ['<b>Shape:</b> a heavy box with tall keys.', '<b>Surface:</b> worn plastic, like an old game model.', '<b>Light:</b> flat and plain.'], 'retro'],
+    ['dotted', 'E', 'Dotted light', ['<b>Shape:</b> the closest to your laptop today.', '<b>Surface:</b> all the shading is made of fine dots.', '<b>Light:</b> two colours that fade into each other.'], 'dithered'],
+    ['blocks', 'F', 'Blocks', ['<b>Shape:</b> corners cut in square steps, with square keys.', '<b>Surface:</b> smooth. The steps are real shapes with real light on them.', '<b>Colour:</b> the brightest of the six.'], 'hybrid']];
+  const by = Object.fromEntries(L.map((l) => [l[0], l])), $ = (i) => document.getElementById(i), name = (l) => (l[1] ? l[1] + '\u2002' : '') + l[2];
+  const st = Tool.store('laptop-six-v1', { open: 'all', ink: 'colour', ground: 'dark', pick: '', notes: {} });
+  let db = null, t = 0; const push = () => { if (!db) return; clearTimeout(t); t = setTimeout(() => { const s = st.get(); db.doc('board/six').set({ pick: s.pick, ink: s.ink, notes: s.notes, at: new Date().toISOString() }).catch(() => {}); }, 600); };
+  const src = (id) => IMG[id === 'now' ? 'now' : id + '-' + st.get().ink];
+  const card = (id) => `<div class="wg ${st.get().ground === 'light' ? 'on' : ''}" data-card><b>Mondai<br>Framework</b><img class="lap ${id === 'now' ? 'now' : ''}" data-id="${id}" src="${src(id)}" alt="Laptop, ${by[id][2]}"><em>Visual design &nbsp;|&nbsp; AI product &nbsp;|&nbsp; Web-first</em></div>`;
   const btn = (id) => id === 'now' ? '' : `<div class="seg"><button type="button" data-pick="${id}" aria-pressed="false">Pick ${by[id][1]}</button></div>`;
+  const from = (id) => id === 'now' ? '' : `<div class="from"><img src="${IMG['ref-' + by[id][4]]}" alt="Your picture for ${by[id][2]}">${st.get().open === 'all' ? btn(id) : '<span>The style in your screenshot</span>'}</div>`;
   const marks = () => { const s = st.get(); $('nav').innerHTML = [['all', '', 'All together']].concat(L).map((l) => `<button class="row" type="button" data-go="${l[0]}" aria-current="${s.open === l[0]}"><span>${name(l)}</span><i>${s.pick === l[0] ? 'Picked' : ''}</i></button>`).join('');
-    document.querySelectorAll('[data-pick]').forEach((b) => { const y = s.pick === b.dataset.pick; b.setAttribute('aria-pressed', String(y)); b.textContent = (y ? 'Picked ' : 'Pick ') + by[b.dataset.pick][1]; }); document.querySelectorAll('[data-h]').forEach((b) => b.setAttribute('aria-pressed', String(s.hovered === b.dataset.h))); $('what').textContent = s.pick ? 'Your pick: ' + name(by[s.pick]) : 'Nothing picked yet'; };
+    document.querySelectorAll('[data-pick]').forEach((b) => { const y = s.pick === b.dataset.pick; b.setAttribute('aria-pressed', String(y)); b.textContent = (y ? 'Picked ' : 'Pick ') + by[b.dataset.pick][1]; }); document.querySelectorAll('[data-g]').forEach((b) => b.setAttribute('aria-pressed', String(s.ground === b.dataset.g))); document.querySelectorAll('[data-ink]').forEach((b) => b.setAttribute('aria-pressed', String(s.ink === b.dataset.ink))); $('what').textContent = s.pick ? 'Your pick: ' + name(by[s.pick]) : 'Nothing picked yet'; };
   const draw = () => { const s = st.get(), id = s.open;
-    $('view').innerHTML = id === 'all' ? `<div class="intro"><h1>Your laptop, between real and pixel</h1><p>Each one starts from the laptop on your site, in its own card at its own angle. They run from most real to most pixel. All four add a little green light from the screen onto the keyboard. Point at a card or tap it to see its hover.</p></div><div class="set">${L.map((l) => `<div class="item"><div class="head"><button type="button" data-go="${l[0]}">${name(l)}</button></div>${card(l[0])}${btn(l[0])}</div>`).join('')}</div>` : `<div class="item" style="max-width:760px;margin:auto"><div class="head">${name(by[id])}</div>${card(id)}</div>`;
-    $('pane').innerHTML = id === 'all' ? `<h2>My pick: C, stepped shape</h2><ul><li>It is the only one where the object itself changes. The others change how it is drawn.</li><li>It still reads as your laptop at a glance, and as digital when you look closer.</li></ul><label for="note">Anything about the set</label><textarea id="note" data-n="all" rows="6" placeholder="More real, more pixel, mix two or none of these"></textarea>` : `<h2>${name(by[id])}</h2>${btn(id)}<ul><li>${by[id][3]}</li></ul><label for="note">What would you change?</label><textarea id="note" data-n="${id}" rows="6" placeholder="Pixel size, light, edges or anything else"></textarea>`;
+    $('view').innerHTML = id === 'all' ? `<div class="intro"><h1>Your laptop in six styles</h1><p>Each style comes from one of the pictures you sent, shown small under its card. The laptop is modelled in Blender from the measurements of the one on your site. Your screen is the same in every one.</p></div><div class="set">${L.map((l) => `<div class="item"><div class="head"><button type="button" data-go="${l[0]}">${name(l)}</button></div>${card(l[0])}${from(l[0])}</div>`).join('')}</div>` : `<div class="item" style="max-width:760px;margin:auto"><div class="head">${name(by[id])}</div>${card(id)}</div>`;
+    $('pane').innerHTML = id === 'all' ? `<h2>My pick: A, soft</h2><ul><li>It sits in the middle. It is clearly drawn, but it still reads as a real object.</li><li>It works in black, so it can stay close to the laptop you have.</li></ul><label for="note">Anything about the set</label><textarea id="note" data-n="all" rows="6" placeholder="Mix two, change a colour or say none of these"></textarea>` : `<h2>${name(by[id])}</h2>${from(id)}${btn(id)}<ul>${by[id][3].map((x) => `<li>${x}</li>`).join('')}</ul><label for="note">What would you change?</label><textarea id="note" data-n="${id}" rows="6" placeholder="Shape, surface, light, colour or anything else"></textarea>`;
     $('note').value = s.notes[id] || ''; marks(); };
-  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), p = e.target.closest('[data-pick]'), h = e.target.closest('[data-h]'), w = e.target.closest('[data-card]');
+  document.addEventListener('click', (e) => { const f = (q) => e.target.closest(q), g = f('[data-go]'), p = f('[data-pick]'), c = f('[data-g]'), k = f('[data-ink]');
     if (g) { st.set({ open: g.dataset.go }); draw(); scrollTo(0, 0); } if (p) { st.set({ pick: st.get().pick === p.dataset.pick ? '' : p.dataset.pick }); marks(); push(); }
-    if (h) { st.set({ hovered: h.dataset.h }); document.querySelectorAll('[data-card]').forEach((x) => go(x, +h.dataset.h)); marks(); } if (w && !matchMedia('(hover:hover)').matches) go(w, w.classList.contains('on') ? 0 : 1); });
-  document.addEventListener('pointerover', (e) => { const w = e.target.closest('[data-card]'); if (e.pointerType !== 'touch' && w && !w.contains(e.relatedTarget)) go(w, 1); });
-  document.addEventListener('pointerout', (e) => { const w = e.target.closest('[data-card]'); if (e.pointerType !== 'touch' && w && !w.contains(e.relatedTarget)) go(w, +st.get().hovered); });
+    if (c) { st.set({ ground: c.dataset.g }); document.querySelectorAll('[data-card]').forEach((x) => x.classList.toggle('on', c.dataset.g === 'light')); marks(); } if (k) { st.set({ ink: k.dataset.ink }); document.querySelectorAll('img[data-id]').forEach((i) => { i.src = src(i.dataset.id); }); marks(); push(); } });
   document.addEventListener('input', (e) => { const k = e.target.dataset.n; if (k) { st.set({ notes: { ...st.get().notes, [k]: e.target.value } }); push(); } });
   document.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.closest('textarea,[role=separator]')) return; const o = ['all', ...L.map((l) => l[0])], i = o.indexOf(st.get().open); st.set({ open: o[(i + (e.key === 'ArrowRight' ? 1 : o.length - 1)) % o.length] }); draw(); });
-  $('send').onclick = () => { const s = st.get(), a = [s.pick ? 'Pick: ' + by[s.pick][1] + ' ' + by[s.pick][2] : 'No pick yet']; for (const l of L) if (s.notes[l[0]]) a.push(`${l[1]} ${l[2]}: ${s.notes[l[0]]}`.trim()); if (s.notes.all) a.push('The set: ' + s.notes.all); push(); Tool.send('Your laptop, between real and pixel', a.join('\n')); };
+  $('send').onclick = () => { const s = st.get(), a = [s.pick ? `Pick: ${by[s.pick][1]} ${by[s.pick][2]}, ${s.ink === 'black' ? 'black case' : 'style colours'}` : 'No pick yet']; for (const l of L) if (s.notes[l[0]]) a.push(`${l[1]} ${l[2]}: ${s.notes[l[0]]}`.trim()); if (s.notes.all) a.push('The set: ' + s.notes.all); push(); Tool.send('Your laptop in six styles', a.join('\n')); };
   Tool.shell(st); draw();
-  self.claude?.use?.('db').then(async (d) => { if (!d) return; db = d; try { const s = await d.doc('board/between').get(), m = st.get(); if (s.exists && !s.metadata?.fromCache && !m.pick && !Object.keys(m.notes).length) { const v = s.data(); st.set({ pick: v.pick || '', notes: { ...v.notes } }); draw(); } } catch { } }).catch(() => {});
+  self.claude?.use?.('db').then(async (d) => { if (!d) return; db = d; try { const s = await d.doc('board/six').get(), m = st.get(); if (s.exists && !s.metadata?.fromCache && !m.pick && !Object.keys(m.notes).length) { const v = s.data(); st.set({ pick: v.pick || '', notes: { ...v.notes } }); draw(); } } catch { } }).catch(() => {});
 }
 </script>
 </body>

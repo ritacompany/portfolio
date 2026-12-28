@@ -1,18 +1,21 @@
-# Laptop, between real and pixel
+# Laptop styles
 
-Chadwick wants the laptop already on the Framework card changed so its style sits between pixel and the realistic look it has now. His words, 28 December: "something that stylistically was in between pixel and like more of a realistic" look, and "not to copy these designs". The six pictures he sent were only suggested directions. Nothing under `site/` is changed.
+Chadwick wants the laptop on the Framework card to sit between pixel art and the realistic look it has now, using the range of styles in the six pictures they sent. Nothing under `site/` is changed.
 
-- `between/looks.js`: redraws the site's own laptop in four ways, on top of the card's normal render. A is pixel surface, B dotted light, C stepped shape and D low resolution.
-- `between/voxels.js`: C's body, built from small steps measured off the real model.
-- `between/shoot.cjs`: opens the real home page with a look switched on and saves pictures. `node shoot.cjs <folder> <looks> <hover steps>`.
-- `between/check.cjs` and `between/GATES.md`: the checks.
-- `page/src.html` and `build.py`: the board. `page/index.html` is the built file. The pick is kept in the page's database at `board/between`.
+Their notes on 28 December, which hold for any next round:
 
-Not tested yet: how smoothly the looks run on a real graphics card.
+- The picture on the screen never changes with the style.
+- The last round (`between/`) was "super pixel heavy" with "nothing in between". Use the different styles in the pictures.
+- Make them in Blender.
+- They want sliders for every dimension. That is a separate piece of work in `prototypes/laptop-designer/`, on branch `claude/laptop-designer`.
 
-Earlier rounds, all rejected and kept for reference:
+What is here:
 
-- `first-attempt/`: six different laptops.
-- `match/`: one of the pictures copied exactly.
-- `styles/`: one laptop drawn in the six picture styles. Its board is in `styles/board/`.
+- `blender/laptop.py`: the laptop in six finishes, modelled from the real one's measurements with all 78 keys. `python laptop.py <finish> <folder> <black|colour> [samples] [size]`, after `pip install bpy numpy pillow`.
+- `blender/kit.py`: the shapes, materials and lights it uses.
+- `blender/finish.py`: dots for E, grain for clay, the darker black and the shadow fade. The screen is masked out of all of it.
+- `blender/check.cjs` and `blender/GATES.md`: the checks, including one that reads the screen back out of every render and compares it with the site's own picture.
+- `page/src.html` and `build.py`: the board. `page/index.html` is the built file. The pick is kept in the page's database at `board/six`.
 - `reference/`: the six pictures.
+
+Earlier rounds, all rejected and kept for reference: `first-attempt/`, `match/`, `styles/` and `between/`. `styles/keys.json` is still used.

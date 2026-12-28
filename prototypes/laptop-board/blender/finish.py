@@ -6,8 +6,9 @@ for _ in range(3): b = np.block([[4 * b, 4 * b + 2], [4 * b + 3, 4 * b + 1]])
 B = (b + .5) / 64 - .5
 for f in sorted(g[:-9] + '.png' for g in glob.glob(src + '/*-mask.png')):
     n = os.path.basename(f)[:-4]; im = Image.open(f).convert('RGBA'); W = im.width; a = np.array(im, float); m = np.array(Image.open(f[:-4] + '-mask.png').convert('RGBA'), float); m = (m[..., 0] * m[..., 3] / 65025)[..., None]; c = a[..., :3].copy()
+    if n.endswith('black'): c *= .6; im = Image.fromarray(np.dstack([c, a[..., 3]]).astype('uint8'))   # down to the site laptop's own black
     if n.startswith('dotted'):
-        k = 2; w = W // k; q = np.array(im.convert('RGB').resize((w, w), Image.BOX), float); st = 255 / (5 if n.endswith('colour') else 9); t = np.tile(B, (w // 8 + 1, w // 8 + 1))[:w, :w, None]
+        k = 2; w = W // k; q = np.array(im.convert('RGB').resize((w, w), Image.BOX), float); st = 255 / (5 if n.endswith('colour') else 12); t = np.tile(B, (w // 8 + 1, w // 8 + 1))[:w, :w, None]
         q = np.clip(np.round(q / st + t) * st, 0, 255); c = np.array(Image.fromarray(q.astype('uint8')).resize((w * k, w * k), Image.NEAREST), float)
     if n.startswith('clay'): c += (np.random.default_rng(5).normal(0, 1, (W, W)) * 7)[..., None]
     a[..., :3] = np.clip(c * (1 - m) + a[..., :3] * m, 0, 255)
