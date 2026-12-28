@@ -8,19 +8,19 @@ Scope: a free transform tool for the rebus boards that meets every row of ASKS.m
   CHECK: node check/fidelity.mjs
   EXPECT: fidelity ok: 57 boards
   CWD: .
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/rebus-composer; path=ea6ba438a2a9/16 entries; EXPECT=matched; output-sha256=199c2517d8fb50031adc79bb744977c742fd6ee50870c0b4eaedcd9cee432f5e; output-bytes=286
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/rebus-composer; path=70b0c361f68a/16 entries; EXPECT=matched; output-sha256=199c2517d8fb50031adc79bb744977c742fd6ee50870c0b4eaedcd9cee432f5e; output-bytes=286
 
-- [x] G2: every ask A2 to A36 works by hand in a browser, one test each (test names G2 to G30 in check/asks.mjs)
+- [x] G2: every ask A2 to A37 works by hand in a browser, one test each (test names G2 to G30 in check/asks.mjs)
   CHECK: node check/asks.mjs
   EXPECT: asks ok: 28 of 28
   CWD: .
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/rebus-composer; path=ea6ba438a2a9/16 entries; EXPECT=matched; output-sha256=da829a516ef9f3d433e7d820292a7f542a999199d955eb2f531e34c5dbd8632c; output-bytes=290
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/rebus-composer; path=70b0c361f68a/16 entries; EXPECT=matched; output-sha256=da829a516ef9f3d433e7d820292a7f542a999199d955eb2f531e34c5dbd8632c; output-bytes=290
 
 - [x] G3: the tests can fail: one planted mistake per test, all noticed (A20)
   CHECK: node check/asks.mjs --plant
   EXPECT: plants ok: all 28 planted mistakes were caught
   CWD: .
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/rebus-composer; path=ea6ba438a2a9/16 entries; EXPECT=matched; output-sha256=d96423845a1efa4d4b44a5f07de87b4d03467fb696a1dbeff0975752ef9ea1fd; output-bytes=2065
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/tools/rebus-composer; path=70b0c361f68a/16 entries; EXPECT=matched; output-sha256=aa029592cf55317c36b4ba7dcb6a01a32709e1a8cb21d7903fb43d154761f4f2; output-bytes=2057
 
 - [x] G4: looked at by eye at phone, tablet, laptop and wide widths, with words, a picture and a loose piece selected
   EVIDENCE: looked at 51, 52b and 58 at 390, 820, 1100, 1440 and 2200 wide, whole board, a cutout and a loose piece selected, all six interactions in full screen
