@@ -63,6 +63,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR views, align, random "" 1 to 6
   EXPECT: VIEWS_OK, ALIGN_OK, RANDOM_OK
   EVIDENCE: 28 Dec, all
+- [x] F1p: the faults two fresh testers found in the bar before this one (reports/coding-tools-2026-12-28 on claude/coding-tools-research) and that could still happen here: a renamed, duplicated or grouped box still follows, a box dropped on another stays on the board, name size there and back moves nothing, a second page survives a reload. The rest belonged to controls that are gone
+  CHECK: node check.mjs BUILD_DIR outside
+  EXPECT: OUTSIDE_OK
+  EVIDENCE: 28 Dec, OUTSIDE_OK. Before the fix the name size, rename and duplicate parts failed
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
