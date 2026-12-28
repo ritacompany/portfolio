@@ -71,6 +71,14 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR testers
   EXPECT: TESTERS_OK
   EVIDENCE: 28 Dec, TESTERS_OK
+- [x] F1r: what a third fresh tester found with the mouse: resizing the main box leaves a box he moved where he put it, a picture made bigger stays in the middle. Bigger boxes can still run under the words; the words are his to move
+  CHECK: node check.mjs BUILD_DIR mouse
+  EXPECT: MOUSE_OK
+  EVIDENCE: 28 Dec, MOUSE_OK
+- [x] F1s: his "command 0 it shortcuts for zooming to full 100% size" and an icon button that does the same
+  CHECK: node check.mjs BUILD_DIR actual
+  EXPECT: ACTUAL_OK
+  EVIDENCE: 28 Dec, ACTUAL_OK
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
