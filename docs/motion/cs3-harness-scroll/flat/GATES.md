@@ -87,6 +87,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR panels
   EXPECT: PANELS_OK
   EVIDENCE: 28 Dec, PANELS_OK
+- [x] F1v: his "i thoguht modifying the safety net was supposed to change the rest": the box he put beside the board leads by itself, no button. What he had already changed in it, its name centred, goes to the eleven when the page opens. Centred names stay centred at any size
+  CHECK: node check.mjs BUILD_DIR leads
+  EXPECT: LEADS_OK
+  EVIDENCE: 28 Dec, LEADS_OK on copies of his real board
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
