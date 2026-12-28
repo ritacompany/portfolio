@@ -45,8 +45,8 @@ async function connect() {
 
 // ---- controls
 const rows = [], RESET = '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/></svg>';
-// the case colour takes its edges and the lid's back with it, until he gives those their own colour
-const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides === TODAY.cSides ? { cSides: q.cSides || c } : {}), ...(S.cBack === S.cCase ? { cBack: q.cBack || c } : {}) });
+// the case colour takes its edges, the lid's back and the lid's edge with it, until he gives those their own colour
+const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides === TODAY.cSides ? { cSides: q.cSides || c } : {}), ...(S.cBack === S.cCase ? { cBack: q.cBack || c } : {}), ...(S.cRim === S.cCase ? { cRim: q.cRim || c } : {}) });
 const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
 const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
 function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
@@ -95,7 +95,7 @@ const lum = (h) => { const [r, q, b] = [1, 3, 5].map((i) => parseInt(h.slice(i, 
 function dress(card, s) { const light = (s.card === 'light') !== (hoverTo === 1 && s.hoverLight), c = light ? s.cLight : s.cDark; card.style.backgroundColor = c; card.style.color = lum(c) > .55 ? '#040405' : '#fff'; }
 function drawTo(cv, lap, s) {
   const w = cv.clientWidth; if (!w) return; const k = Math.min(devicePixelRatio || 1, 2), W = Math.round(w * k), H = Math.round(W * CARD.h / CARD.w); if (cv.width !== W || cv.height !== H) { cv.width = W; cv.height = H; }
-  lap.update(s); const c = lap.render(s, W, H, { hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0);
+  lap.update(s); const fine = 2, c = lap.render(s, W * fine, H * fine, { fine, hover, look, close, panX: pan[0], panY: pan[1] }), q = cv.getContext('2d'); q.imageSmoothingEnabled = true; q.imageSmoothingQuality = 'high'; q.clearRect(0, 0, W, H); q.drawImage(c, 0, 0, W, H);
 }
 const other = () => { const c = g().compare; if (!c) return null; if (c === 'site') return 'site'; const p = presetOf(c); if (p) return { ...clean(p.s), ...Object.fromEntries(VIEW.map((k) => [k, S[k]])) }; const v = g().versions.find((q) => q.id === c); return v ? clean(v.s) : null; };
 function frame(now) {
@@ -116,7 +116,7 @@ function fit() {
 const thumbs = new Map(); let queue = [];
 function thumb(id, s) { const cv = el('canvas'), key = JSON.stringify(s), had = thumbs.get(id); cv.width = 156; cv.height = 132; if (had?.key === key) cv.getContext('2d').drawImage(had.cv, 0, 0); else { queue = queue.filter((q) => q.id !== id); queue.push({ id, key, s, cv }); soon(); } return cv; }
 let busy = false; const idle = window.requestIdleCallback || ((f) => setTimeout(f, 60)); function soon() { if (!busy && queue.length) { busy = true; idle(work, { timeout: 1500 }); } }
-function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) queue.unshift(q); return; } T ??= new Laptop(data, pic); const s = { ...q.s, ...Object.fromEntries(['turn', 'tip', 'lean', 'size', 'height'].map((k) => [k, TODAY[k]])) }; T.update(s); const c = T.render(s, 240, 254), x = q.cv.getContext('2d'); x.clearRect(0, 0, 156, 132); x.drawImage(c, 36, 66, 170, 144, 0, 0, 156, 132); const keep = el('canvas'); keep.width = 156; keep.height = 132; keep.getContext('2d').drawImage(q.cv, 0, 0); thumbs.set(q.id, { key: q.key, cv: keep }); soon(); }
+function work() { busy = false; const q = queue.shift(); if (!q || !A) { if (q) queue.unshift(q); return; } T ??= new Laptop(data, pic); const s = { ...q.s, ...Object.fromEntries(['turn', 'tip', 'lean', 'size', 'height'].map((k) => [k, TODAY[k]])) }; T.update(s); const c = T.render(s, 480, 508, { fine: 2 }), x = q.cv.getContext('2d'); x.clearRect(0, 0, 156, 132); x.imageSmoothingQuality = 'high'; x.drawImage(c, 72, 132, 340, 288, 0, 0, 156, 132); const keep = el('canvas'); keep.width = 156; keep.height = 132; keep.getContext('2d').drawImage(q.cv, 0, 0); thumbs.set(q.id, { key: q.key, cv: keep }); soon(); }
 let renaming = '';
 function lists() {
   const at = g().from, box = $('starts'); box.textContent = '';
@@ -154,7 +154,7 @@ async function glb() {
   return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
 }
 function words() {
-  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && i.k === 'cLetters') continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
+  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && (i.k === 'cLetters' || i.k === 'cRim')) continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
   return out;
 }
 function sendBack() {

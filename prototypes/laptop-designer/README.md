@@ -29,5 +29,6 @@ Add `hover` for the hovered pose and `blend` to keep the Blender file. The setti
 - Shape, pose and colours are the same in both. Grain and worn texture have the same look in Blender with a different random pattern, and Blender's shadows are a little softer in the corners.
 - The 3D file holds the shape, colours, letters and screen. Grain, worn texture, dots and the edge light are drawn live by the page and are not in it. On the live page it downloads inside a zip, because the page may not hand over a bare 3D file.
 - Changes save in his browser at once and in the page's own store: `designer/state`, `designer/sent` and `versions/`.
+- The lid has three colours: Lid back (the flat panel behind), Lid edge (its sides and the thin line round the screen, with its own width) and Screen frame. The page draws at twice the size it shows, so that line stays whole when it is about a pixel wide.
 - `shape.js` and the Blender script must change together. `node checks/same-shape.mjs` fails if they drift.
 - With stepped corners at their strongest on a very round case, a corner can show a small extra sliver.

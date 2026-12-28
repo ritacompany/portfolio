@@ -15,7 +15,7 @@ export function renderer() {
   env = new THREE.PMREMGenerator(gl).fromScene(new RoomEnvironment(), .04).texture; return gl;
 }
 const HEAD = `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
-uniform float uGrain, uWorn, uDots, uDotPx, uEdge; uniform vec3 uEdgeC;
+uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
 float h31(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
 float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
@@ -31,16 +31,16 @@ if (uGrain > 0.) { vec3 q = vP * 6.; float a = n3(q); vec3 g = vec3(n3(q + vec3(
 const LAST = `
 if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vViewPosition)), 0., 1.), 3.2) * smoothstep(-.2, .9, normalize(vNormal).x * .8 + normalize(vNormal).y * .5); gl_FragColor.rgb = mix(gl_FragColor.rgb, uEdgeC, clamp(f * uEdge * 1.3, 0., .92)); }
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
-if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy), 3.)) - .5) * uGrain * .09;
+if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', frame: 'cFrame', keys: 'cKeys', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
 // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
-const METAL = { case: 1, sides: 1, lidBack: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
+const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
 const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
 const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth'.split(' ');
 const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink accentKeys facets clay'.split(' ');
 const LETTERS = KEYS.concat('letters letterSize letterSpace letterWeight'.split(' '));
-const LID = 'width lidHeight lidThick corner edge steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth'.split(' ');
+const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth'.split(' ');
 
 export function lightDir(S) { const a = rad(S.lightTurn), e = rad(S.lightUp); return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]; }
 export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new THREE.Color(S.warmth > 0 ? '#ffb26b' : '#7fa8ff'); return c.lerp(t, Math.abs(S.warmth)); }
@@ -55,7 +55,7 @@ export class Laptop {
     this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.root = new THREE.Group(); this.root.rotation.x = -Math.PI / 2; this.root.position.set(0, -CAMERA.mid[2], CAMERA.mid[1]); this.pivot.add(this.root);
     this.lidGroup = new THREE.Group(); this.root.add(this.lidGroup); this.groups = { base: new THREE.Group(), keys: new THREE.Group(), letters: new THREE.Group(), lid: new THREE.Group() };
     this.root.add(this.groups.base, this.groups.keys, this.groups.letters); this.lidGroup.add(this.groups.lid);
-    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() } };
+    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() } };
     this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.onBeforeCompile = (s) => this.inject(s); }
     const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
     this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
@@ -130,11 +130,12 @@ export class Laptop {
     if (close !== 1) { const cy = foot + zoom * (r.y1 - r.y0) / 2; x *= close; y = (y - cy) * close + cy; }
     return { q, sc, zoom: zoom * close, x, y };
   }
-  render(S, W, H, o = {}) {
+  render(S, W, H, o = {}) { // o.fine: how many times bigger than the screen this is drawn, before it is scaled down to smooth thin lines
+    const fine = this.u.uFine.value = o.fine || 1;
     if (gl.domElement.width !== W || gl.domElement.height !== H) gl.setSize(W, H, false);
     const f = this.frame(S, o.hover || 0, o.look, o.close || 1), cam = this.camera; this.pivot.quaternion.copy(f.q); this.pivot.scale.setScalar(f.sc);
     cam.zoom = f.zoom; cam.updateProjectionMatrix(); const m = cam.projectionMatrix.elements; m[8] -= f.x + (o.panX || 0); m[9] -= f.y + (o.panY || 0); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert();
-    this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / CARD.w)); gl.render(this.scene, cam); return gl.domElement;
+    this.u.uDotPx.value = Math.max(1, Math.round(S.dotSize * W / fine / CARD.w)) * fine; gl.render(this.scene, cam); return gl.domElement;
   }
   // the zoom at which today's laptop is as wide on the card as it is on the site
   static setToday(l, S) { l.camera.aspect = CARD.w / CARD.h; const e = l.extents(l.pose(S), 1); Laptop.today = CARD.laptop / ((e.x1 - e.x0) / 2 * CARD.w); }

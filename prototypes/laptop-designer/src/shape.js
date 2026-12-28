@@ -152,7 +152,7 @@ export function sizes(S) {
   d.hingeY = D / 2 - .52; d.hingeZ = T - .07; d.lift = -.72; d.low = -clamp(T - .25 - .23 * S.lidThick, 0, .6); d.LH = S.lidHeight; d.LT = S.lidThick;
   d.fl = Math.min(S.frameL, W * .45); d.fr = Math.min(S.frameR, W * .45); d.ft = Math.min(S.frameT, d.LH * .45); d.fb = Math.min(S.frameB, d.LH * .45);
   d.sw = W - d.fl - d.fr; d.sh = d.LH - d.ft - d.fb; d.sx = (d.fl - d.fr) / 2; d.sy = d.low + d.fb + d.sh / 2; d.face = .012 + S.screenDepth;
-  d.rim = Math.min(.1, d.fl * .4, d.fr * .4, d.ft * .4, d.fb * .4);
+  d.rim = Math.min(S.rim, d.fl * .6, d.fr * .6, d.ft * .6, d.fb * .6);
   const lip = Math.min(d.fl, d.fr, d.ft, d.fb) - d.rim; d.sr = Math.min(Math.max(S.screenRound, 3.42 * (bite - lip + 1.8 * Math.min(S.edge * .6, d.face * .7, lip * .3)) + .05), d.sw / 2, d.sh / 2); // the picture's corners never poke out of the lid's
   return d;
 }
@@ -235,10 +235,14 @@ export function keys(S, data) {
 }
 export function lid(S) {
   const d = sizes(S), out = [], add = (name, mat) => { const m = new Mesh(); m.name = name; m.mat = mat; out.push(m); return m; };
-  const at = { cy: d.low + d.LH / 2, step: d.step }, line = outline(d.W, d.LH, S.corner, d.n, at), shell = add('lid', 'lidBack'), e = Math.min(S.edge, d.LT * .45);
-  plate(shell, line, -d.LT, 0, e, d.seg);
-  if (S.facets > 0) { subdivide(shell, 7); facet(shell, S.facets * .42, 8, 0); }
-  if (S.clay > 0) { subdivide(shell, 3); uneven(shell, S.clay * .3); for (const p of shell.p) p[2] = Math.min(p[2], -.004); }
+  const at = { cy: d.low + d.LH / 2, step: d.step }, line = outline(d.W, d.LH, S.corner, d.n, at), shell = add('lid', 'lidBack'), side = add('lidEdge', 'lidRim'), e = Math.min(S.edge, d.LT * .45);
+  // the back is only the flat panel, so its colour never shows from the front; the sides and the thin line round the screen are the lid's edge
+  const under = e > 0 ? roundBottom(0, -d.LT, e, d.seg) : [[0, -d.LT, 0]], even = clamp((.4 - e) / .2, 0, 1), over = e > 0 ? roundTop(0, 0, e, d.seg).map(([i, z, t], k) => [i, z, k ? mix(t, HALF, even) : t]) : [[0, 0, 0]]; // a thin edge is shaded as one flat line, so it is as bright on every side
+  fan(shell, line.at(under[0][0]).flat(), -d.LT, -1); loft(side, line, [...under, ...over]); fan(side, line.at(over[over.length - 1][0]).flat(), 0, 1);
+  for (const m of [shell, side]) {
+    if (S.facets > 0) { subdivide(m, 7); facet(m, S.facets * .42, 8, 0); }
+    if (S.clay > 0) { subdivide(m, 3); uneven(m, S.clay * .3); for (const p of m.p) p[2] = Math.min(p[2], -.004); }
+  }
   const frame = add('frame', 'frame'), thin = Math.min(d.fl, d.fr, d.ft, d.fb) - d.rim, b = Math.min(S.edge * .6, d.face * .7, thin * .3), hr = d.sr, hole = outline(d.sw, d.sh, hr, d.flat ? 3 : 8, { cx: d.sx, cy: d.sy });
   const top = plate(frame, line, -.02, d.face, b, d.seg, { inset: d.rim, open: true, flatFoot: true }), hb = b * .8, H = [[-hb, d.face, HALF]];
   if (hb > .002) for (let k = d.seg - 1; k >= 0; k--) H.push([-hb * (1 - Math.cos(HALF * k / d.seg)), d.face - hb + hb * Math.sin(HALF * k / d.seg), HALF * k / d.seg]);

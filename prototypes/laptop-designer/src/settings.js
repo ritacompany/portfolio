@@ -2,11 +2,11 @@
 // Lengths are stored in centimetres; x10 means the page shows millimetres.
 export const TODAY = {
   width: 35.46, depth: 24.81, baseThick: 1.1, corner: 1.05, edge: .16, lidHeight: 24.85, lidThick: .55, lidAngle: 103.2, thumb: 4.4,
-  frameL: .55, frameR: .55, frameT: .55, frameB: 2.03, screenRound: .36, screenDepth: .03, notch: true, notchW: 3.72, notchH: .84,
+  frameL: .55, frameR: .55, frameT: .55, frameB: 2.03, rim: .18, screenRound: .36, screenDepth: .03, notch: true, notchW: 3.72, notchH: .84,
   kbW: 27.23, kbH: 10.86, kbX: 0, kbY: 4.2, gapX: .249, gapY: .25, keyHeight: .17, keyRound: .2, keyEdge: .03, keyTaper: 0, keySink: .16,
   letters: true, letterSize: .52, letterSpace: .02, letterWeight: 400,
   padW: 15.89, padH: 9.94, padX: 0, padY: -6.85, padRound: .5, padDepth: 0,
-  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cLetters: '#ffffff', cPad: '#302e32', cBed: '#010101',
+  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cLetters: '#ffffff', cPad: '#302e32', cBed: '#010101',
   accentKeys: 'none', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8',
   shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
   light: 1.08, fill: .9, lightTurn: -27, lightUp: 34, warmth: 0, edgeLight: 0, cEdge: '#6a5bff', shadow: 0,
@@ -22,6 +22,7 @@ export const GROUPS = [
   { id: 'screen', label: 'Screen', open: true, note: 'The green picture always stays as it is. A bigger screen shows more green around the mark.', items: [
     cm('screenW', 'Screen width', 8, 48, { made: true }), cm('screenH', 'Screen height', 6, 38, { made: true }),
     mm('frameL', 'Frame, left side', .15, 6), mm('frameR', 'Frame, right side', .15, 6), mm('frameT', 'Frame, top', .15, 6), mm('frameB', 'Frame, bottom', .15, 8),
+    mm('rim', 'Lid edge, width', 0, 1, { hint: 'The thin line between the screen frame and the card' }), col('cRim', 'Lid edge, colour'),
     mm('screenRound', 'Screen corner roundness', 0, 4), mm('screenDepth', 'How deep the screen sits', 0, 1.5),
     { k: 'notch', label: 'Camera notch', type: 'switch' }, cm('notchW', 'Notch width', .5, 14, { when: 'notch' }), mm('notchH', 'Notch height', .2, 4, { when: 'notch' })] },
   { id: 'keys', label: 'Keyboard', open: true, items: [
@@ -33,7 +34,7 @@ export const GROUPS = [
   { id: 'pad', label: 'Trackpad', items: [
     cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
   { id: 'colours', label: 'Colours', open: true, items: [
-    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back and rim'), col('cFrame', 'Screen frame'), col('cKeys', 'Keys'), col('cLetters', 'Letters'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
+    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Keys'), col('cLetters', 'Letters'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
     { k: 'accentKeys', label: 'Accent keys', type: 'select', options: [['none', 'None'], ['few', 'Escape, return and space'], ['arrows', 'Arrow keys'], ['words', 'Keys with words'], ['top', 'Top row'], ['sweep', 'Three colours across']] },
     col('cAcc1', 'Accent one', { when: 'accentKeys' }), col('cAcc2', 'Accent two', { when: 'accentKeys', only: ['few', 'sweep'] }), col('cAcc3', 'Accent three', { when: 'accentKeys', only: ['sweep'] }),
     col('cDark', 'Dark card background'), col('cLight', 'Light card background')] },
@@ -51,7 +52,7 @@ export const MADE = {
   screenW: { get: (s) => s.width - s.frameL - s.frameR, set: (s, v) => { const d = (s.width - s.frameL - s.frameR - v) / 2; let l = s.frameL + d, r = s.frameR + d; const low = .15; if (l < low) { r += l - low; l = low; } if (r < low) { l += r - low; r = low; } if (l < low) { const grow = low - l; l = low; return { frameL: l, frameR: r, width: s.width + grow }; } return { frameL: l, frameR: r }; } },
   screenH: { get: (s) => s.lidHeight - s.frameT - s.frameB, set: (s, v) => { const d = (s.lidHeight - s.frameT - s.frameB - v) / 2; let t = s.frameT + d, b = s.frameB + d; const low = .15; if (t < low) { b += t - low; t = low; } if (b < low) { t += b - low; b = low; } if (t < low) { const grow = low - t; t = low; return { frameT: t, frameB: b, lidHeight: s.lidHeight + grow }; } return { frameT: t, frameB: b }; } },
 };
-const pre = (o) => ({ metal: 0, ...o });
+const pre = (o) => ({ metal: 0, rim: .1, ...o });
 // the six finishes from laptop-board/blender/laptop.py, in centimetres
 export const PRESETS = [
   { id: 'today', name: 'Today’s laptop', s: {} },
@@ -73,6 +74,8 @@ const hex = /^#[0-9a-f]{6}$/i;
 // settings from anywhere (a file, an older save) made safe: unknown names dropped, numbers held in range
 export function clean(raw, under = TODAY) {
   const s = { ...under };
+  // saved before the lid's edge had its own colour and width: it wore the lid back's colour
+  if (raw?.cBack && !raw.cRim) raw = { ...raw, cRim: raw.cBack, rim: raw.rim ?? (raw.edge > .2 ? .1 : TODAY.rim) };
   for (const k in TODAY) {
     const v = raw?.[k], t = TODAY[k], it = ITEMS[k]; if (v === undefined || v === null) continue;
     if (typeof t === 'number') { if (Number.isFinite(+v)) s[k] = Math.max(it.min, Math.min(it.max, +v)); }

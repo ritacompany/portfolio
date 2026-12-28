@@ -166,7 +166,7 @@ class Sizes:
         d.pad_top = T - min(S['padDepth'], T - .25); d.split = clamp(d.py + d.ph / 2 + .05 + (d.ky - d.kh / 2 - d.margin - d.py - d.ph / 2 - .05) / 2, -straight, straight)
         d.hinge_y, d.hinge_z, d.lift, d.low, d.LH, d.LT = D / 2 - .52, T - .07, -.72, -clamp(T - .25 - .23 * S['lidThick'], 0, .6), S['lidHeight'], S['lidThick']
         d.fl, d.fr, d.ft, d.fb = min(S['frameL'], W * .45), min(S['frameR'], W * .45), min(S['frameT'], d.LH * .45), min(S['frameB'], d.LH * .45); thin = min(d.fl, d.fr, d.ft, d.fb)
-        d.sw, d.sh = W - d.fl - d.fr, d.LH - d.ft - d.fb; d.sx, d.sy = (d.fl - d.fr) / 2, d.low + d.fb + d.sh / 2; d.face = .012 + S['screenDepth']; d.rim = min(.1, thin * .4); lip = thin - d.rim; d.sr = min(max(S['screenRound'], 3.42 * (bite - lip + 1.8 * min(S['edge'] * .6, d.face * .7, lip * .3)) + .05), d.sw / 2, d.sh / 2)
+        d.sw, d.sh = W - d.fl - d.fr, d.LH - d.ft - d.fb; d.sx, d.sy = (d.fl - d.fr) / 2, d.low + d.fb + d.sh / 2; d.face = .012 + S['screenDepth']; d.rim = min(S['rim'], thin * .6); lip = thin - d.rim; d.sr = min(max(S['screenRound'], 3.42 * (bite - lip + 1.8 * min(S['edge'] * .6, d.face * .7, lip * .3)) + .05), d.sw / 2, d.sh / 2)
 
 
 X0, X1, Y0, Y1, GX, GY = -13.614, 13.614, -1.23, 9.63, .249, .25
@@ -246,9 +246,12 @@ def keys(S):
 def lid(S):
     d = Sizes(S); out = []
     def add(*a): out.append(Mesh(*a)); return out[-1]
-    line, shell = Line(d.W, d.LH, S['corner'], d.n, cy=d.low + d.LH / 2, step=d.step), add('lid', 'lidBack'); plate(shell, line, -d.LT, 0, min(S['edge'], d.LT * .45), d.seg)
-    if S['facets'] > 0: subdivide(shell, 7); facet(shell, S['facets'] * .42, 8, 0)
-    if S['clay'] > 0: subdivide(shell, 3); uneven(shell, S['clay'] * .3); shell.p = [(p[0], p[1], min(p[2], -.004)) for p in shell.p]
+    line, shell = Line(d.W, d.LH, S['corner'], d.n, cy=d.low + d.LH / 2, step=d.step), add('lid', 'lidBack'); side, e = add('lidEdge', 'lidRim'), min(S['edge'], d.LT * .45)
+    under = [(i, -d.LT - z, -t) for i, z, t in reversed(round_top(0, 0, e, d.seg))] if e > 0 else [(0, -d.LT, 0)]; even = clamp((.4 - e) / .2, 0, 1); over = [(i, z, mix(t, HALF, even) if k else t) for k, (i, z, t) in enumerate(round_top(0, 0, e, d.seg))] if e > 0 else [(0, 0, 0)]
+    fan(shell, flat(line.at(under[0][0])), -d.LT, -1); loft(side, line, under + over); fan(side, flat(line.at(over[-1][0])), 0)
+    for m in (shell, side):
+        if S['facets'] > 0: subdivide(m, 7); facet(m, S['facets'] * .42, 8, 0)
+        if S['clay'] > 0: subdivide(m, 3); uneven(m, S['clay'] * .3); m.p = [(p[0], p[1], min(p[2], -.004)) for p in m.p]
     frame, thin = add('frame', 'frame'), min(d.fl, d.fr, d.ft, d.fb) - d.rim; b = min(S['edge'] * .6, d.face * .7, thin * .3); hole = Line(d.sw, d.sh, d.sr, 3 if d.flat else 8, d.sx, d.sy)
     top = plate(frame, line, -.02, d.face, b, d.seg, inset=d.rim, open=True, foot=False); hb = b * .8; H = [(-hb, d.face, HALF)]
     if hb > .002: H += [(-hb * (1 - cos(HALF * k / d.seg)), d.face - hb + hb * sin(HALF * k / d.seg), HALF * k / d.seg) for k in range(d.seg - 1, -1, -1)]
@@ -263,7 +266,7 @@ def lid(S):
 
 
 # ---------------------------------------------------------------- the picture
-CASE = ('case', 'sides', 'lidBack', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', frame='cFrame', keys='cKeys', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
 
 
 def render(S, out, samples=48, H=1014, hover=0, blend=False):
@@ -355,6 +358,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
+    S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))
     else: render(S, sys.argv[2], int(sys.argv[3]) if len(sys.argv) > 3 else 48, int(sys.argv[4]) if len(sys.argv) > 4 else 1014, int('hover' in sys.argv), 'blend' in sys.argv)

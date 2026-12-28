@@ -5,7 +5,7 @@ const NEED = { notchW: {}, dotSize: { dots: .7 }, cEdge: { edgeLight: .8 }, cAcc
 (async () => {
   const { b, p } = await open(1440, 900); const list = await p.evaluate(() => [...document.querySelectorAll('.ctl')].map((r) => [r.dataset.k, r.closest('details').dataset.g])); const fails = []; let n = 0;
   await p.evaluate(() => { document.querySelectorAll('details.group').forEach((d) => { d.open = true; });
-    window.snap = () => { const c = document.getElementById('viewA'), q = document.createElement('canvas'); q.width = 360; q.height = 380; const x = q.getContext('2d', { willReadFrequently: true }); x.fillStyle = getComputedStyle(document.getElementById('cardA')).backgroundColor; x.fillRect(0, 0, 360, 380); x.drawImage(c, 0, 0, 360, 380); return x.getImageData(0, 0, 360, 380).data; };
+    window.snap = () => { const c = document.getElementById('viewA'), q = document.createElement('canvas'); const W = q.width = c.width, H = q.height = c.height; /* full size: shrunk, the smooth drawing hides the smallest moves */ const x = q.getContext('2d', { willReadFrequently: true }); x.fillStyle = getComputedStyle(document.getElementById('cardA')).backgroundColor; x.fillRect(0, 0, W, H); x.drawImage(c, 0, 0); return x.getImageData(0, 0, W, H).data; };
     window.diff = (a, b) => { let n = 0; for (let i = 0; i < a.length; i += 4) if (Math.abs(a[i] - b[i]) + Math.abs(a[i + 1] - b[i + 1]) + Math.abs(a[i + 2] - b[i + 2]) > 6) n++; return n; }; });
   await p.emulateMedia({ reducedMotion: 'reduce' }); const base = await p.evaluate(() => ({ ...__designer.S }));
   for (const [i, [k, group]] of list.entries()) { if (i % of !== +part) continue; n++;
