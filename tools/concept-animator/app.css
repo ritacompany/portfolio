@@ -1,0 +1,128 @@
+/* Concept animator: the tool's own parts. The chrome comes from tool.css (the tool-defaults starter). */
+/* Mondai's faces: loaded from Google Fonts in the page head; these copies from the portfolio keep the preview right offline */
+@font-face{font-family:"Heebo";src:url(fonts/heebo-var-latin.woff2) format("woff2");font-weight:100 900;font-display:swap}
+@font-face{font-family:"IBM Plex Mono";src:url(fonts/plex-mono-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/instrument-sans-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(fonts/satoshi-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Satoshi";src:url(fonts/satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
+
+/* concept tabs across the top */
+.tabsbar{gap:8px;padding:8px 10px;flex-wrap:wrap;align-items:flex-start}
+.ctabs{display:flex;flex-wrap:wrap;gap:4px;flex:1 1 320px;min-width:0}
+.tabsbar .acts{display:flex;gap:8px;flex:none}
+.ctab{display:inline-flex;align-items:center;height:34px;border-radius:var(--r-ctl);color:var(--muted);max-width:240px}
+.ctab:hover{background:var(--fill);color:var(--text)}
+.ctab[aria-selected=true]{background:var(--fill2);color:var(--text)}
+.ctab>button.name{height:100%;padding:0 6px 0 12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:200px}
+.ctab>button.name:only-child{padding-right:12px}
+.ctab .kind{font-size:var(--fs-s);color:var(--dim);margin-left:6px}
+.ctab .more{width:28px;height:28px;margin-right:3px;border-radius:var(--r-small)}
+.ctab input{height:28px;margin:0 4px;padding:0 8px;border-radius:var(--r-small);background:var(--fill2);color:var(--text);outline:none;width:180px}
+.addwrap{position:relative}
+.menu{min-width:240px;display:flex;flex-direction:column;gap:2px}
+.menu .row{min-height:36px}
+.menu .row small{display:block;font-size:var(--fs-s);color:var(--dim);white-space:normal}
+.menu .row.stack{flex-direction:column;align-items:flex-start;gap:0}
+.menu hr{border:0;border-top:1px solid var(--line);margin:4px 2px}
+.menu .row.danger[data-armed=true]{background:var(--fill3);color:var(--text)}
+
+/* view bar */
+.viewbar{gap:10px}
+.viewbar .saved{margin-left:auto}
+.viewbar .sw{min-height:34px;gap:8px;font-size:var(--fs-m)}
+
+/* preview */
+.stage{flex-direction:column;align-items:stretch;gap:20px}
+.frames{display:flex;flex-direction:column;gap:22px;width:100%;max-width:1120px;margin:0 auto}
+.fwrap{display:flex;flex-direction:column;gap:8px}
+.ftitle{font-size:var(--fs-s);color:var(--dim);display:flex;justify-content:space-between;gap:12px}
+.fit{position:relative;width:100%;overflow:hidden;border-radius:var(--r-card)}
+.frame{position:absolute;left:0;top:0;transform-origin:0 0}
+.page{background:var(--pg,#faf8f4);padding:24px 16px;box-shadow:inset 0 0 0 1px var(--line)}
+.page .ca__node{cursor:pointer}
+.page .ca__node.is-sel .ca__card{outline:1.5px dashed rgba(127,127,127,.9);outline-offset:3px}
+.note{font-size:var(--fs-s);color:var(--dim);text-align:center}
+
+/* transport: play, replay, step and scrub */
+.transport{display:flex;align-items:center;gap:6px;padding:8px 12px;border-top:1px solid var(--line);background:var(--bg);flex-wrap:wrap}
+.scrub{position:relative;flex:1 1 220px;display:flex;align-items:center;height:34px;min-width:160px}
+.scrub input{width:100%;appearance:none;height:34px;background:none;cursor:pointer;position:relative;z-index:1}
+.scrub input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--fill3)}
+.scrub input::-moz-range-track{height:4px;border-radius:2px;background:var(--fill3)}
+.scrub input::-webkit-slider-thumb{appearance:none;width:14px;height:14px;border-radius:50%;background:var(--text);margin-top:-5px}
+.scrub input::-moz-range-thumb{width:14px;height:14px;border:0;border-radius:50%;background:var(--text)}
+.scrub .tk{position:absolute;top:9px;width:1px;height:16px;background:var(--line3);pointer-events:none}
+.clock{font-size:var(--fs-s);color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap;min-width:92px;text-align:right}
+.stepname{font-size:var(--fs-s);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:240px}
+
+/* control rows: label you can drag, slider, typed value */
+.ctls{display:grid;gap:6px;padding-bottom:14px}
+.ctl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr) 96px;align-items:center;gap:8px}
+.ctl.full{grid-template-columns:minmax(0,1fr)}
+.ctl .cl{font-size:13px;color:var(--muted);cursor:ew-resize;user-select:none;touch-action:none;line-height:1.3}
+.ctl .cl.plain{cursor:default}
+.ctl .nf{height:32px}
+.ctl .nf input{padding-left:9px;font-size:13px}
+.ctl .nf .u{flex:none;padding-right:8px;font-size:var(--fs-s);color:var(--dim)}
+.ctl input[type=range]{width:100%;appearance:none;height:24px;background:none;cursor:pointer}
+.ctl input[type=range]::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:var(--fill3)}
+.ctl input[type=range]::-moz-range-track{height:3px;border-radius:2px;background:var(--fill3)}
+.ctl input[type=range]::-webkit-slider-thumb{appearance:none;width:13px;height:13px;border-radius:50%;background:var(--muted);margin-top:-5px}
+.ctl input[type=range]::-moz-range-thumb{width:13px;height:13px;border:0;border-radius:50%;background:var(--muted)}
+.ctl input[type=range]:hover::-webkit-slider-thumb{background:var(--text)}
+.ctl .wide2{grid-column:2/-1}
+.ctl .seg{justify-self:start;flex-wrap:wrap}
+.ctl .seg button{font-size:13px;padding:4px 9px}
+.ctl select{width:100%;height:32px;border-radius:var(--r-field);background:var(--fill);padding:0 8px;color:var(--text);cursor:pointer}
+.ctl select option{background:var(--raise)}
+.ctl .cf{height:32px}
+.cpick{display:grid;gap:6px}
+.cpick select{height:32px}
+.ctl .sw{min-height:28px}
+.ctl .tx{width:100%;height:32px;border-radius:var(--r-field);background:var(--fill);border:1px solid transparent;padding:0 9px;color:var(--text);outline:none}
+.ctl .tx:focus{border-color:var(--line3)}
+.ctl .hint{grid-column:1/-1;margin-top:-2px}
+.ease{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center;grid-column:2/-1}
+.ease svg{width:56px;height:56px;border-radius:var(--r-small);background:var(--fill)}
+.ease svg path{fill:none;stroke:var(--text);stroke-width:1.5}
+.ease svg .ax{stroke:var(--line2);stroke-width:1}
+.ease .cust{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;grid-column:1/-1}
+.ease .cust .nf input{padding:0 6px;text-align:center}
+.pane .label{padding:0;margin:4px 0 8px}
+.btnrow{display:flex;flex-wrap:wrap;gap:6px;padding:4px 0 14px}
+.btnrow .ghost{height:32px;padding:0 11px}
+.sec{display:flex;flex-direction:column;gap:6px}
+.side .row .tag{font-style:normal;font-size:var(--fs-s);color:var(--dim)}
+.side .row .x{width:26px;height:26px;border-radius:var(--r-small);display:inline-grid;place-items:center;color:var(--dim)}
+.side .row .x:hover{background:var(--fill2);color:var(--text)}
+.side .add{justify-content:flex-start;margin:2px 0 0;width:100%}
+.export pre{max-height:44vh}
+.export .seg{margin-bottom:10px}
+.export .acts{flex-wrap:wrap}
+
+@media (max-width:900px){
+  /* the page scrolls as a whole, so the timeline bar can stay pinned to the bottom of the screen */
+  body{overflow:visible}
+  /* two bars pinned to the same top edge would cover each other and the drawing, so they scroll with the page */
+  .top{position:static}
+  .transport{position:sticky;bottom:0;z-index:6}
+  .centre{order:1}
+  .panel{order:2}
+  .side{order:3;border-bottom:0;border-top:1px solid var(--line)}
+  .tabsbar .acts{flex:1 1 100%}
+  .tabsbar .acts>*{flex:1}
+  .ctab{max-width:100%}
+  .ctl{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 96px}
+  .ctl input[type=range]{height:40px}
+  .side .row .x{width:40px;height:40px}
+  .ctab .more{width:40px;height:40px}
+  .stage{padding:16px 12px}
+  .page{padding:16px}
+}
+@media (max-width:480px){
+  .ctl{grid-template-columns:minmax(0,1fr) 96px}
+  .ctl input[type=range]{grid-column:1/-1;grid-row:2}
+  .ctl .wide2,.ctl .seg,.ctl select,.ctl .ease{grid-column:1/-1}
+  .clock{min-width:0}
+  .stepname{display:none}
+}
