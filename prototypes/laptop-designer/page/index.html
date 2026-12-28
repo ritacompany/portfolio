@@ -229,6 +229,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .group{border:0}.ghead{display:flex;align-items:center;justify-content:space-between;min-height:28px;margin-bottom:10px}.ghead h2{margin:0;font-size:inherit;font-weight:500}
 .ghead .gr{font-size:var(--fs-s);color:var(--muted);padding:5px 8px;border-radius:var(--r-small)}.ghead .gr:hover{color:var(--text);background:var(--fill2)}.ghead .gr:active{background:var(--fill3)}
 .rail .rl{display:none}
+.ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:var(--fs-s);color:var(--muted);margin-top:-2px;padding-bottom:4px}
 .group .hint{padding-bottom:12px}
 .ctl{display:grid;grid-template-columns:minmax(0,1fr) 28px 88px;align-items:center;column-gap:6px;padding-bottom:10px}
 .ctl .nm{color:var(--muted);font-size:13px;line-height:1.3;cursor:ew-resize;user-select:none;touch-action:pan-y}
@@ -12301,16 +12302,17 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       col("cFrame", "Screen frame"),
       col("cPad", "Trackpad")
     ] },
-    { id: "material", tab: "finish", short: "Material", label: "Material", note: "A material sets shine and metal look for you. You can still change them under Surface.", items: [
+    { id: "material", tab: "finish", short: "Material", label: "Material", note: "Pick a material, then slide it from matte to glossy. The three sliders under it are for fine tuning.", items: [
       { k: "material", label: "Case material", type: "swatches", options: [["none", "Plain"], ["satin", "Satin metal"], ["gloss", "Glossy plastic"], ["rubber", "Soft rubber"], ["onyx", "Onyx"], ["terrazzo", "Terrazzo"]] },
+      pc2("gloss", "Matte to glossy", { made: true, ends: ["Matte", "Glossy"], hint: "Moves shine and screen reflection together" }),
+      pc2("shine", "Shine"),
+      pc2("mirror", "Screen reflection"),
+      pc2("metal", "Metal look"),
       { k: "matKeys", label: "On the keys too", type: "switch", when: "material" },
       n("matSize", "Pattern size", 0.3, 3, 0.01, { x: 100, unit: "%", when: "material", only: ["onyx", "terrazzo"] }),
-      pc2("matMix", "Mix in your case colours", { when: "material", only: ["onyx", "terrazzo"] }),
-      pc2("mirror", "Screen reflection")
+      pc2("matMix", "Mix in your case colours", { when: "material", only: ["onyx", "terrazzo"] })
     ] },
     { id: "surface", tab: "finish", short: "Surface", label: "Surface", note: "Each runs from none to strong, and you can mix them.", items: [
-      pc2("shine", "Shine"),
-      pc2("metal", "Metal look"),
       pc2("grain", "Grain"),
       pc2("clay", "Uneven clay feel"),
       pc2("facets", "Flat facets"),
@@ -12359,7 +12361,14 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   var KEYSTYLES = { low: { keyHeight: 0.4, keyRound: 0.5, keyEdge: 0.18, keyTaper: 0.2, keySink: 0.16, gapX: 0.16, gapY: 0.16 }, desk: { keyHeight: 0.75, keyRound: 0.2, keyEdge: 0.1, keyTaper: 0.75, keySink: 0.2, gapX: 0.1, gapY: 0.1 }, tall: { keyHeight: 1.2, keyRound: 0.3, keyEdge: 0.16, keyTaper: 1, keySink: 0.2, gapX: 0.08, gapY: 0.08 }, round: { keyHeight: 0.95, keyRound: 0.85, keyEdge: 0.08, keyTaper: 0, keySink: 0.25, gapX: 0.24, gapY: 0.24 } };
   var TILE = { onyx: 34, terrazzo: 24 };
   var VIEW = ["turn", "tip", "lean", "size", "height", "hoverTurn", "hoverSize", "hoverLight", "card", "cDark", "cLight"];
+  var GLOSS = 0.7;
+  var SHINE = 0.9;
+  var glossAt = (shine) => shine <= SHINE ? shine / SHINE * GLOSS : GLOSS + (shine - SHINE) / (1 - SHINE) * (1 - GLOSS);
   var MADE = {
+    gloss: { get: (s) => glossAt(s.shine), set: (s, v, from) => {
+      const t2 = glossAt(from.shine);
+      return { shine: v <= GLOSS ? v / GLOSS * SHINE : SHINE + (v - GLOSS) / (1 - GLOSS) * (1 - SHINE), mirror: v <= t2 ? from.mirror * (v / (t2 || 1)) ** 2 : from.mirror + (1 - from.mirror) * (v - t2) / (1 - t2) };
+    } },
     screenW: { get: (s) => s.width - s.frameL - s.frameR, set: (s, v) => {
       const d2 = (s.width - s.frameL - s.frameR - v) / 2;
       let l = s.frameL + d2, r = s.frameR + d2;
@@ -12401,8 +12410,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   };
   var pre = (o) => ({ metal: 0, rim: 0.1, ...o });
   var PRESETS = [
-    { id: "today", name: "Today’s laptop", s: {} },
-    { id: "pick1228", name: "Your pick, 28 Dec", s: { width: 37.2, depth: 25.2, rim: 0.21, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.13, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.17, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
+    { id: "mine", name: "Your laptop", s: { width: 37.65, depth: 26.6, baseThick: 2.1, corner: 1.3, edge: 0.74, lidHeight: 23.9, lidThick: 0.6, lidAngle: 99, thumb: 4.05, frameL: 0.2, frameR: 0.2, frameT: 0.54, frameB: 2.16, rim: 0.24, screenRound: 0, screenDepth: 0.2, notchW: 3.4, notchH: 0.9, kbW: 29.5, kbY: 3.65, gapX: 0.28, gapY: 0.28, keyHeight: 0.43, keyEdge: 0.04, keySink: 0.17, keyLayout: "popspace", padW: 15.6, padH: 10, padY: -9.3, padRound: 1.64, padDepth: -0.03, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.25, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.1, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
+    // his settings of 28 December: what the page opens with and resets go back to
+    { id: "today", name: "Laptop on the site", s: {} },
+    { id: "pick1228", name: "Your earlier pick", s: { width: 37.2, depth: 25.2, rim: 0.21, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.13, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.17, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
     { id: "lowpoly", name: "Low-poly", s: pre({
       width: 36.5,
       depth: 25.9,
@@ -13707,9 +13718,11 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     if (x2 !== void 0) e.textContent = x2;
     return e;
   };
-  var st = window.Tool.store("laptop-designer-v1", { s: TODAY, from: "today", at: 0, versions: [], gone: [], compare: "", tab: "shape", sub: {} });
+  var st = window.Tool.store("laptop-designer-v1", { s: clean(PRESETS[0].s), from: PRESETS[0].id, at: 0, home: 0, versions: [], gone: [], compare: "", tab: "shape", sub: {} });
   var g = () => st.get();
   var presetOf = (id2) => PRESETS.find((p2) => p2.id === id2);
+  var sameLook = (a, b) => Object.keys(TODAY).every((k2) => a[k2] === b[k2]);
+  if (!g().home) st.set({ home: 1, from: g().from === "today" ? PRESETS[0].id : g().from });
   var S2 = clean(g().s);
   var hover = 0;
   var hoverTo = 0;
@@ -13723,10 +13736,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     const p2 = presetOf(g().from);
     if (p2) return clean({ ...p2.s });
     const v = g().versions.find((q2) => q2.id === g().from);
-    return v ? clean(v.s) : TODAY;
+    return v ? clean(v.s) : clean(PRESETS[0].s);
   };
   var rootOf = (id2) => presetOf(id2)?.id || g().versions.find((v) => v.id === id2)?.root || "today";
-  var nameOf = (id2) => presetOf(id2)?.name || g().versions.find((v) => v.id === id2)?.name || "Today’s laptop";
+  var nameOf = (id2) => presetOf(id2)?.name || g().versions.find((v) => v.id === id2)?.name || "Your laptop";
   var past = [];
   var future = [];
   var lastKey = "";
@@ -13740,6 +13753,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     held = false;
   }, true);
   function change(patch, key) {
+    if (sameLook(clean({ ...S2, ...patch }), S2)) {
+      paintAll();
+      return;
+    }
     const t2 = Date.now();
     if (key !== lastKey || !held && t2 - lastAt > 700) {
       past.push({ s: S2, from: g().from });
@@ -13784,7 +13801,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     pushing = true;
     dirty = false;
     try {
-      await db.doc("designer/state").set({ s: S2, from: g().from, at: g().at });
+      await db.doc("designer/state").set({ s: S2, from: g().from, at: g().at, home: 1 });
     } catch {
     }
     pushing = false;
@@ -13810,7 +13827,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       db = d2;
       if (now.exists && (now.data().at || 0) > g().at && !past.length) {
         S2 = clean(now.data().s);
-        st.set({ s: S2, from: now.data().from || "today", at: now.data().at });
+        const f = now.data().from || "today";
+        st.set({ s: S2, from: f === "today" && !now.data().home ? PRESETS[0].id : f, at: now.data().at });
       }
       const all = new Map(vs.docs.map((x2) => [x2.id, { id: x2.id, ...x2.data() }]));
       for (const id2 of g().gone) if (all.delete(id2)) d2.doc("versions/" + id2).delete().catch(() => {
@@ -13850,8 +13868,12 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + data_default.keys.map(([a, b, c2, d2], n2) => `<rect class="w${wears(s, n2)}" x="${a.toFixed(2)}" y="${(-d2).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d2 - c2).toFixed(2)}" rx=".25"/>`).join("") + "</svg>";
   }
   var layoutTo = (v) => ({ keyLayout: v, ...v === "one" ? { accentKeys: "none" } : {} });
+  var glossFrom = () => {
+    const s = start();
+    return S2.material === s.material ? s : MATERIALS[S2.material] || TODAY;
+  };
   var val = (i) => i.made ? MADE[i.k].get(S2) : S2[i.k];
-  var put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "glowLook" ? glowTo(v) : i.k === "keyStyle" ? styleTo(v) : i.k === "keyLayout" ? layoutTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
+  var put = (i, v, key = i.k) => change(i.k === "gloss" ? MADE.gloss.set(S2, v, glossFrom()) : i.made ? MADE[i.k].set(S2, v) : i.k === "material" ? materialTo(v) : i.k === "glowLook" ? glowTo(v) : i.k === "keyStyle" ? styleTo(v) : i.k === "keyLayout" ? layoutTo(v) : i.k === "cCase" ? caseTo(v) : { [i.k]: v }, key);
   var shown = (i, v) => +(v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0);
   function resetButton(i, get, name) {
     const b = el2("button", "rs");
@@ -13861,7 +13883,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     b.setAttribute("aria-label", "Reset " + name);
     b.onclick = () => {
       const s = start();
-      if (i.made) change(i.k === "screenW" ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, "r" + i.k);
+      if (i.made) change(i.k === "gloss" ? { shine: s.shine, mirror: s.mirror } : i.k === "screenW" ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, "r" + i.k);
       else change(i.k === "material" ? materialTo(s.material) : i.k === "glowLook" ? glowTo(s.glowLook) : i.k === "keyStyle" ? styleTo(s.keyStyle) : i.k === "cCase" ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, "r" + i.k);
     };
     return b;
@@ -14065,11 +14087,16 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       };
       r.sl = sl2;
       r.box = box;
+      if (i.ends) {
+        r.after2 = el2("div", "ends");
+        r.after2.append(el2("span", "", i.ends[0]), el2("span", "", i.ends[1]));
+      }
     }
     r.rs = resetButton(i, null, full);
     row.append(r.rs);
     if (r.after) row.append(r.after);
     if (r.sl) row.append(r.box, r.sl);
+    if (r.after2) row.append(r.after2);
     rows.push(r);
     return row;
   }
@@ -14431,7 +14458,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   }
   function remove(v) {
     const was = g();
-    st.set({ versions: was.versions.filter((q2) => q2.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? "today" : was.from, compare: was.compare === v.id ? "" : was.compare });
+    st.set({ versions: was.versions.filter((q2) => q2.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? PRESETS[0].id : was.from, compare: was.compare === v.id ? "" : was.compare });
     if (db) db.doc("versions/" + v.id).delete().catch(() => {
     });
     lists();

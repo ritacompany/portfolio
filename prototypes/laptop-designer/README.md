@@ -8,7 +8,7 @@ It starts as the laptop on his site today, drawn from sliders, and lies over the
 
 ## What is here
 
-- `src/settings.js`: every control with its name, range and starting value, plus the starting looks (his own pick of 28 December among them).
+- `src/settings.js`: every control with its name, range and starting value, plus the starting looks (the first, `mine`, is his laptop of 28 December: the page opens with it and resets go back to it).
 - `src/shape.js`: settings in, triangles out, in centimetres. It uses no 3D library.
 - `src/laptop3d.js`: draws it with three.js, using the camera, light and pose of `site/js/work-devices.js`.
 - `src/app.js` and `src/page.html`: the page. `vendor/kit/` is the tool starter from the harness repo.

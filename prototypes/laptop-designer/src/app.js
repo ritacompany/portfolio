@@ -11,18 +11,21 @@ import terrazzo from './img/terrazzo.webp';
 import siteRest from './img/site-rest.webp';
 import siteHover from './img/site-hover.webp';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; };
-const st = window.Tool.store('laptop-designer-v1', { s: TODAY, from: 'today', at: 0, versions: [], gone: [], compare: '', tab: 'shape', sub: {} });
+const st = window.Tool.store('laptop-designer-v1', { s: clean(PRESETS[0].s), from: PRESETS[0].id, at: 0, home: 0, versions: [], gone: [], compare: '', tab: 'shape', sub: {} });
 const g = () => st.get(), presetOf = (id) => PRESETS.find((p) => p.id === id), sameLook = (a, b) => Object.keys(TODAY).every((k) => a[k] === b[k]);
+// the page used to start from the laptop on the site; anyone still on that start moves to his own laptop, so resets go there. Nothing on screen changes
+if (!g().home) st.set({ home: 1, from: g().from === 'today' ? PRESETS[0].id : g().from });
 let S = clean(g().s), hover = 0, hoverTo = 0, look = null, close = 1, pan = [0, 0], A, B, T;
 
 // ---- what "reset" goes back to: the look or version he started from
-const start = () => { const p = presetOf(g().from); if (p) return clean({ ...p.s }); const v = g().versions.find((q) => q.id === g().from); return v ? clean(v.s) : TODAY; };
+const start = () => { const p = presetOf(g().from); if (p) return clean({ ...p.s }); const v = g().versions.find((q) => q.id === g().from); return v ? clean(v.s) : clean(PRESETS[0].s); };
 const rootOf = (id) => presetOf(id)?.id || g().versions.find((v) => v.id === id)?.root || 'today';
-const nameOf = (id) => presetOf(id)?.name || g().versions.find((v) => v.id === id)?.name || 'Today’s laptop';
+const nameOf = (id) => presetOf(id)?.name || g().versions.find((v) => v.id === id)?.name || 'Your laptop';
 
 // ---- undo: one step per drag of a slider, however long he holds it
 const past = [], future = []; let lastKey = '', lastAt = 0, held = false; addEventListener('pointerdown', () => { held = true; lastKey = ''; }, true); for (const e of ['pointerup', 'pointercancel', 'blur']) addEventListener(e, () => { held = false; }, true);
 function change(patch, key) {
+  if (sameLook(clean({ ...S, ...patch }), S)) { paintAll(); return; } // leaving a field without changing it is not a step to undo
   const t = Date.now(); if (key !== lastKey || (!held && t - lastAt > 700)) { past.push({ s: S, from: g().from }); if (past.length > 200) past.shift(); } lastKey = key; lastAt = t; future.length = 0;
   S = clean({ ...S, ...patch }); keepIt(); paintAll();
 }
@@ -33,13 +36,13 @@ function begin(s, from) { change(s, 'begin' + from + Date.now()); st.set({ from 
 let db = null, later, dirty = false;
 function keepIt(more = {}) { st.set({ ...more, s: S, at: Date.now() }); dirty = true; clearTimeout(later); later = setTimeout(push, 700); }
 let pushing = false;
-async function push() { if (!db || pushing || !dirty) return; pushing = true; dirty = false; try { await db.doc('designer/state').set({ s: S, from: g().from, at: g().at }); } catch { } pushing = false; if (dirty) later = setTimeout(push, 700); }
+async function push() { if (!db || pushing || !dirty) return; pushing = true; dirty = false; try { await db.doc('designer/state').set({ s: S, from: g().from, at: g().at, home: 1 }); } catch { } pushing = false; if (dirty) later = setTimeout(push, 700); }
 async function saveVersion(v) { if (db) try { await db.doc('versions/' + v.id).set({ name: v.name, s: v.s, root: v.root || 'today', at: v.at }); } catch { } }
 async function connect() {
   if (!window.claude?.use) return; let d; try { d = await window.claude.use('db'); } catch { return; } if (!d) return;
   try {
     const [now, vs] = await Promise.all([d.doc('designer/state').get(), d.collection('versions').get()]); db = d;
-    if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); st.set({ s: S, from: now.data().from || 'today', at: now.data().at }); }
+    if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); const f = now.data().from || 'today'; st.set({ s: S, from: f === 'today' && !now.data().home ? PRESETS[0].id : f, at: now.data().at }); }
     const all = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const id of g().gone) if (all.delete(id)) d.doc('versions/' + id).delete().catch(() => {});
     for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) { all.set(v.id, v); saveVersion(v); }
     st.set({ versions: [...all.values()].map((v) => ({ id: v.id, name: String(v.name || 'Version'), s: clean(v.s), root: presetOf(v.root) ? v.root : 'today', at: v.at || 0 })).sort((a, b) => a.at - b.at) }); paintAll(); lists();
@@ -64,9 +67,10 @@ function drawing(i, v) {
 }
 // one colour for all means all: the accent keys come off too
 const layoutTo = (v) => ({ keyLayout: v, ...(v === 'one' ? { accentKeys: 'none' } : {}) });
-const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'glowLook' ? glowTo(v) : i.k === 'keyStyle' ? styleTo(v) : i.k === 'keyLayout' ? layoutTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+const glossFrom = () => { const s = start(); return S.material === s.material ? s : MATERIALS[S.material] || TODAY; };
+const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.k === 'gloss' ? MADE.gloss.set(S, v, glossFrom()) : i.made ? MADE[i.k].set(S, v) : i.k === 'material' ? materialTo(v) : i.k === 'glowLook' ? glowTo(v) : i.k === 'keyStyle' ? styleTo(v) : i.k === 'keyLayout' ? layoutTo(v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
 const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
-function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'glowLook' ? glowTo(s.glowLook) : i.k === 'keyStyle' ? styleTo(s.keyStyle) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
+function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'gloss' ? { shine: s.shine, mirror: s.mirror } : i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'material' ? materialTo(s.material) : i.k === 'glowLook' ? glowTo(s.glowLook) : i.k === 'keyStyle' ? styleTo(s.keyStyle) : i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
 // copying a colour: every other colour then offers a paste button filled with it, as often as he likes
 let copied = null; const icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const COPY = icon('<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V6a2 2 0 00-2-2H6a2 2 0 00-2 2v5a2 2 0 002 2h1"/>'), PASTE = icon('<rect x="4.5" y="4.5" width="11" height="12" rx="2"/><path d="M8 4.5a2 2 0 014 0M10 8.5v5M7.8 11.4L10 13.5l2.2-2.1"/>'), TICK = icon('<path d="M5 10.5l3.3 3.3L15 7"/>');
@@ -99,9 +103,9 @@ function control(i, group) {
     sl.oninput = () => put(i, +sl.value); num.oninput = () => { if (num.value !== '' && Number.isFinite(+num.value) && +num.value >= +num.min && +num.value <= +num.max) put(i, +num.value / k); }; num.onchange = () => { if (num.value !== '') put(i, Math.max(i.min, Math.min(i.max, +num.value / k))); num.value = shown(i, val(i)); }; num.onblur = () => { num.value = shown(i, val(i)); };
     num.onkeydown = (e) => { if (e.key !== 'ArrowUp' && e.key !== 'ArrowDown') return; e.preventDefault(); put(i, Math.max(i.min, Math.min(i.max, val(i) + (e.key === 'ArrowUp' ? 1 : -1) * i.step * (e.shiftKey ? 10 : 1)))); num.value = shown(i, val(i)); };
     n.onpointerdown = (e) => { if (e.pointerType === 'touch') return; e.preventDefault(); n.setPointerCapture(e.pointerId); const x = e.clientX, v0 = val(i); let moved = false; n.onpointermove = (m) => { moved = true; put(i, Math.max(i.min, Math.min(i.max, v0 + Math.round((m.clientX - x) / 2) * i.step * (m.shiftKey ? 10 : 1)))); }; n.onpointerup = () => { n.onpointermove = n.onpointerup = null; if (!moved) num.select(); }; };
-    r.sync = (v) => { sl.value = v; sl.style.setProperty('--p', ((v - i.min) / (i.max - i.min) * 100).toFixed(1) + '%'); if (document.activeElement !== num) num.value = shown(i, v); sl.setAttribute('aria-valuetext', shown(i, v) + ' ' + (i.unit || '')); }; r.sl = sl; r.box = box;
+    r.sync = (v) => { sl.value = v; sl.style.setProperty('--p', ((v - i.min) / (i.max - i.min) * 100).toFixed(1) + '%'); if (document.activeElement !== num) num.value = shown(i, v); sl.setAttribute('aria-valuetext', shown(i, v) + ' ' + (i.unit || '')); }; r.sl = sl; r.box = box; if (i.ends) { r.after2 = el('div', 'ends'); r.after2.append(el('span', '', i.ends[0]), el('span', '', i.ends[1])); }
   }
-  r.rs = resetButton(i, null, full); row.append(r.rs); if (r.after) row.append(r.after); if (r.sl) row.append(r.box, r.sl); rows.push(r); return row;
+  r.rs = resetButton(i, null, full); row.append(r.rs); if (r.after) row.append(r.after); if (r.sl) row.append(r.box, r.sl); if (r.after2) row.append(r.after2); rows.push(r); return row;
 }
 // two rows of tabs: the top row picks a part of the laptop, the row under it picks what about it. Each top tab remembers where he was in it
 const ICONS = { shape: '<path d="M4 14V5.5h12V14M2 14.5h16"/>', keyboard: '<rect x="2" y="5" width="16" height="10" rx="2"/><path d="M5 8.4h.1M8.3 8.4h.1M11.6 8.4h.1M14.9 8.4h.1M6 11.8h8"/>', finish: '<path d="M10 2.8s5 5.4 5 9a5 5 0 01-10 0c0-3.6 5-9 5-9z"/>', scene: '<circle cx="10" cy="10" r="3.2"/><path d="M10 2.6v1.8M10 15.6v1.8M2.6 10h1.8M15.6 10h1.8M4.8 4.8L6 6M14 14l1.2 1.2M15.2 4.8L14 6M6 14l-1.2 1.2"/>' };
@@ -185,7 +189,7 @@ function lists() {
   const c = $('compare'); c.textContent = ''; const add = (p, v, t) => { const o = el('option', '', t); o.value = v; p.append(o); }; add(c, '', 'Off'); add(c, 'site', 'Your site today'); if (g().versions.length) { const q = el('optgroup'); q.label = 'Your versions'; for (const v of g().versions) add(q, v.id, v.name); c.append(q); } const q = el('optgroup'); q.label = 'Starting looks'; for (const p of PRESETS) add(q, p.id, p.name); c.append(q); c.value = g().compare; if (c.selectedIndex < 0) c.value = '';
 }
 function editVersion(id, patch) { const vs = g().versions.map((v) => (v.id === id ? { ...v, ...patch, at: Date.now() } : v)); st.set({ versions: vs }); saveVersion(vs.find((v) => v.id === id)); }
-function remove(v) { const was = g(); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? 'today' : was.from, compare: was.compare === v.id ? '' : was.compare }); if (db) db.doc('versions/' + v.id).delete().catch(() => {}); lists(); fit(); paintAll();
+function remove(v) { const was = g(); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? PRESETS[0].id : was.from, compare: was.compare === v.id ? '' : was.compare }); if (db) db.doc('versions/' + v.id).delete().catch(() => {}); lists(); fit(); paintAll();
   say('Deleted ' + v.name, 'Undo', () => { st.set({ versions: [...g().versions, v].sort((a, b) => a.at - b.at), gone: g().gone.filter((q) => q !== v.id) }); saveVersion(v); lists(); }); }
 function compareWith(id) { st.set({ compare: id }); $('compare').value = id; fit(); }
 let msgT; function say(t, act, f) { const m = $('msg'); m.textContent = t; if (act) { const b = el('button', 'tb', act); b.type = 'button'; b.style.cssText = 'height:26px;margin-left:8px;color:var(--text)'; b.onclick = () => { m.hidden = true; f(); }; m.append(b); } m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, act ? 8000 : 3500); }
