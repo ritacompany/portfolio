@@ -23,6 +23,14 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR grid
   EXPECT: GRID_OK
   EVIDENCE: 28 Dec, GRID_OK
+- [x] F1f: his "it left lines up so they're all on top of each other instead of ... to their boxes": the align buttons put each selected name or picture to a side of its own box. Cause: the editor lines a selection up with itself, as Figma does
+  CHECK: node check.mjs BUILD_DIR align
+  EXPECT: ALIGN_OK
+  EVIDENCE: 28 Dec, ALIGN_OK
+- [x] F1g: his "I don't want anything moved around": his pasted layout, rebuilt in the page before this change, opens in the new one with every part in place, and the full window and dragging all boxes keep his arrangement
+  CHECK: node check.mjs BUILD_DIR still   (needs the page from before this change saved as live.html in the build)
+  EXPECT: STILL_OK
+  EVIDENCE: 28 Dec, STILL_OK. Rebuilt from his numbers, not his own browser. His list is kept in his-edits.md
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
