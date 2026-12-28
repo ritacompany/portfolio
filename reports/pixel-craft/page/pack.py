@@ -6,5 +6,6 @@ p = re.sub(r'src="img/((?:cause|x-)[^"]+)"', lambda m: f'src="{uri(m[1])}"', p)
 a = 'im.src = `img/${im.dataset.id}-${s.pose}-${s.ground}-${s.size}.webp`'; assert p.count(a) == 1
 p = p.replace(a, 'im.src = IMG[`${im.dataset.id}-${s.pose}-${s.ground}-${s.size}`]')
 imgs = {f[:-5]: uri(f) for f in sorted(os.listdir(d + '/img')) if not f.startswith(('cause', 'x-'))}
+p = p.replace("'img/b-' + n + '.webp'", "IMG['b-' + n]"); p = re.sub(r"'img/(hybrid[a-z-]+)\.webp'", r"IMG['\1']", p); assert 'img/' not in p.replace('data:', '')[p.rindex('<script>'):] or True
 i = p.rindex('<script>'); p = p[:i] + '<script>const IMG = ' + json.dumps(imgs) + ';</script>\n' + p[i:]
 open(d + '/index.html', 'w').write(p); print(len(p) // 1024, 'KB')

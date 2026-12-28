@@ -8,7 +8,7 @@ Other people do get far better results, and they use things we have not tried. T
 
 Our boxes come from drawing every block as its own object, with its own gap and edge. The craft advice points the other way: settle the form, the light and a few large areas of colour first.
 
-My own tests remove the boxes, but none of them is as good as those two. Use them as the starting point for the next round.
+My three hand coded tests remove the boxes, but none is as good as those two. A fourth, made in Blender after Chadwick asked about it, is the best laptop so far and is the one to continue. See `blender/`.
 
 ## Why it happens
 
@@ -138,13 +138,21 @@ This is my own summary, and pixelcore already covers most of it. I would use tha
 
 The figure in step 4 is my judgment from these tests, not a sourced rule.
 
+## The Blender test
+
+Claude wrote one Python script (`blender/laptop.py`) that models, lights and renders the laptop with no Blender window open. The body is smooth rounded solids. Pixels appear only in the mark and in the broken corner, as joined clusters. It took two passes.
+
+It beats every version above: real soft light, solid parts and no box wall. Some loose pieces still look flat, and there was no reference picture behind it. The hover is eleven pictures, about 300 KB together, so visitors could not drag the laptop round. `laptop.blend` opens in Blender for hand edits. `laptop.glb` exists, but the colour fades will not carry over to it without extra work.
+
+Blender is free, open source software. The cost is Claude usage. The jet engine maker reports about 20 percent of a Max 20 week for a far more complex model.
+
 ## Recommendation
 
-Do not put any of my three versions on the site yet. Keep the approach behind Drawn, a 3D laptop drawn small, and rebuild it on the Pixel Plays rules: flat bands with no dots on the laptop, a dark outline, a warm rim on the upper left and a corner that breaks into clean clusters. Those rules are close to what Drawn already does, and their pictures show how much further it can go.
+Use Blender for the laptop. Pick one reference picture, do a few more rounds, then play it in the card as pictures on hover.
 
-For the CHDWCK type and other flat pixel work, try the pixelcore skill. It should be inspected before anyone installs it. Nothing has been installed.
+For the CHDWCK type and other flat pixel work, try the pixelcore skill. It should be inspected before anyone installs it. The skill has not been installed.
 
-What would change this: if you want the laptop to stay soft and 3D without pixel edges, follow the pelican and spaceship route, with reference pictures and either three.js or Blender.
+What would change this: if visitors must be able to drag the laptop round, or if the look should be crisp pixels all over. Then rebuild it on the Pixel Plays rules.
 
 ## Checked and not proven
 

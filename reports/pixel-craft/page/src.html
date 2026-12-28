@@ -28,6 +28,9 @@ figcaption a{color:var(--text)}figcaption i{font-style:normal;color:var(--muted)
 ol.list{display:grid;gap:12px;padding-left:28px}
 ol.list li::marker{color:var(--text)}
 .nav a.row{text-decoration:none}
+.card{display:grid;place-items:center;width:100%;aspect-ratio:480/507;border-radius:var(--r-card);border:1px solid var(--line);background:#040405;overflow:hidden;transition:background-color .668s cubic-bezier(.25,1,.5,1)}
+.card.on{background:#f1f0f7}.card canvas{width:86%;height:auto;display:block}.card.pic img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+.card:focus-visible{outline:2px solid #fff;outline-offset:3px}
 @media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}.doc{gap:56px}.bars div{grid-template-columns:minmax(0,1fr) 44px}.bars s{grid-column:1/-1;grid-row:2}}
 /* a reading page: the page itself scrolls, the sidebar and the bar stay put */
 @media(min-width:901px){html,body{height:auto}body{overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail{position:sticky;top:0;height:100dvh}.stage{overflow:visible}.doc section{scroll-margin-top:80px}}
@@ -39,7 +42,7 @@ ol.list li::marker{color:var(--text)}
     <div class="brandrow"><span class="brand">Pixels without boxes</span>
       <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
     <nav class="nav" aria-label="Sections">
-      <a class="row" href="#others">What others use</a><a class="row" href="#why">Why boxes show</a><a class="row" href="#compare">Our tests</a><a class="row" href="#next">What to do</a>
+      <a class="row" href="#blender">Blender laptop</a><a class="row" href="#others">What others use</a><a class="row" href="#why">Why boxes show</a><a class="row" href="#compare">Our tests</a><a class="row" href="#next">What to do</a>
     </nav>
   </aside>
   <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
@@ -50,9 +53,18 @@ ol.list li::marker{color:var(--text)}
       <div class="seg" role="group" aria-label="Size"><button type="button" data-k="size" data-v="big">Enlarged</button><button type="button" data-k="size" data-v="card">Whole card</button></div>
     </div>
     <div class="stage"><div class="wrap"><div class="doc">
+      <section id="blender">
+        <h1>The Blender laptop beats everything I made in code</h1>
+        <p>Claude wrote one script and Blender did the rest, for free. The parts are smooth, rounded solids. Pixels show only in the mark and where the corner comes apart. Point at a card, or tap it.</p>
+        <div class="two">
+          <figure><button class="card" type="button" id="bl" aria-label="Blender laptop, press to turn"><canvas width="720" height="720"></canvas></button><figcaption><b>Made in Blender</b>Second pass. The hover plays eleven pictures.</figcaption></figure>
+          <figure><button class="card pic" type="button" id="fn" aria-label="F as it is now, press to turn"><img alt="F now, a laptop built from separate blocks"></button><figcaption><b>F as it is now</b>Built from separate blocks in three.js.</figcaption></figure>
+        </div>
+        <p><strong>What is still rough:</strong> some loose pieces look flat, and the corner is my own arrangement with no reference picture behind it. On the site it would play as pictures, so visitors could not drag it round.</p>
+      </section>
       <section id="others">
-        <h1>Other people get much further, and here is what they use</h1>
-        <p>The closest match to our laptop is Pixel Plays, which draws small 3D scenes as pixels in the browser. The strongest pictures from a Claude skill come from pixelcore. My own test versions, further down, are not at this level yet.</p>
+        <h2>Other people get much further, and here is what they use</h2>
+        <p>The closest match to our laptop is Pixel Plays, which draws small 3D scenes as pixels in the browser. The strongest pictures from a Claude skill come from pixelcore. The three versions I coded by hand, further down, are not at this level.</p>
         <h2>Pixels</h2>
         <div class="two"><figure><img src="img/x-pixelplays.webp" alt="A stone bridge over blue water drawn in fine pixels, clearly three dimensional"><figcaption><b><a href="https://raw.githubusercontent.com/amirmushichge/pixel-plays/main/README.md">Pixel Plays</a></b><i>Free code. Does not say Claude made it</i>Real 3D in four shade levels. Dark edges in front, a warm rim on the upper left and no dots on the main figures.</figcaption></figure><figure><img src="img/x-pixelcore2.webp" alt="A blacksmith hammering at an anvil beside a glowing forge, in pixel art"><figcaption><b><a href="https://raw.githubusercontent.com/xikhar/pixelcore/main/README.md">pixelcore</a></b><i>Free Claude Code skill</i>Each picture took one agent one to two hours. It computes the light, holds a fixed palette and looks after every change. Made for flat scenes, not 3D objects.</figcaption></figure></div>
         <h2>3D objects</h2>
@@ -72,17 +84,17 @@ ol.list li::marker{color:var(--text)}
         <p><strong>C has a different fault.</strong> It has no blocks. Its dots cover everything at full strength, and stray pink and white ones appear. <strong>D does not have the box problem.</strong> It mixes two pixel sizes, so it looks muddy.</p>
       </section>
       <section id="compare">
-        <h2>My three tests remove the boxes, but need another round</h2>
+        <h2>The three I coded by hand</h2>
         <p>This is F's screen and broken corner made four ways. The buttons at the top switch the pose, the card and the size. F also has coloured keys and a second broken corner, which my three leave out.</p>
         <div class="two" id="four"></div>
       </section>
       
       <section id="next">
-        <h2>Rebuild the laptop on the Pixel Plays rules</h2>
-        <p>Do not use any of my three versions yet. Keep the idea behind Drawn, a 3D laptop drawn small, and redo it with flat bands, no dots on the laptop, a dark outline, a warm rim and a corner that breaks into clean clusters.</p>
-        <p>For CHDWCK and other flat pixel work, try pixelcore before writing a skill of our own. It should be inspected first. Nothing has been installed.</p>
-        <p>If you want the laptop soft and 3D with no pixel edges, take the spaceship and pelican route: reference pictures with three.js or Blender.</p>
-        <p><strong>Still open:</strong> I judged the hover from still frames, so motion and speed on a real phone or laptop are untested. Two readers checked my first set of sources and I fixed what they found. The newer finds on this page have not had that second read.</p>
+        <h2>Use Blender for the laptop</h2>
+        <p>Keep the smooth body and the stepped mark, then do a few more rounds with a reference picture you like. Put it in the card as a short run of pictures on hover, which is how the current laptop already sits on the comparison page.</p>
+        <p>Blender is free. The cost is Claude usage: more rounds and more detail use more of it. One maker spent about a fifth of a top plan's week on a very detailed jet engine. This laptop is far simpler.</p>
+        <p>For CHDWCK and other flat pixel work, try pixelcore before writing a skill of our own. It should be inspected first.</p>
+        <p><strong>Still open:</strong> none of this has been tried on the real site or a real phone. Two readers checked my first set of sources and I fixed what they found. The newer finds have not had that second read.</p>
       </section>
     </div></div></div>
   </main>
@@ -102,6 +114,14 @@ ol.list li::marker{color:var(--text)}
   const draw = () => { const s = st.get(); four.querySelectorAll('img').forEach((im, i) => { im.src = `img/${im.dataset.id}-${s.pose}-${s.ground}-${s.size}.webp`; im.alt = `${V[i][1]}, ${s.pose === 'rest' ? 'at rest' : 'hovered'} on the ${s.ground} card`; });
     document.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(s[b.dataset.k] === b.dataset.v))); };
   document.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { st.set({ [b.dataset.k]: b.dataset.v }); draw(); }; });
+  // the two hover cards: Blender plays its pictures, F swaps between its two
+  const F = ['000', '010', '020', '030', '040', '050', '060', '070', '080', '090', '100'].map((n) => { const i = new Image(); i.src = 'img/b-' + n + '.webp'; return i; });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, bl = document.getElementById('bl'), fn = document.getElementById('fn'), g = bl.firstChild.getContext('2d'), pic = fn.firstChild; let h = 0, raf = 0;
+  const paint = () => { const i = F[Math.round(h * 10)]; if (i.complete && i.naturalWidth) { g.clearRect(0, 0, 720, 720); g.drawImage(i, 0, 0, 720, 720); } }; F.forEach((i) => { i.onload = paint; });
+  const go = (on) => { bl.classList.toggle('on', on); const a = h, b = on ? 1 : 0, t0 = performance.now(); cancelAnimationFrame(raf); if (still) { h = b; paint(); return; } const step = () => { const t = Math.min(1, (performance.now() - t0) / 668); h = a + (b - a) * (1 - (1 - t) ** 4); paint(); if (t < 1) raf = requestAnimationFrame(step); }; step(); };
+  const swap = (on) => { fn.classList.toggle('on', on); pic.src = on ? 'img/hybrid-hover-light-card.webp' : 'img/hybrid-rest-dark-card.webp'; };
+  for (const [el, f] of [[bl, go], [fn, swap]]) { el.onpointerenter = (e) => { if (e.pointerType !== 'touch') f(true); }; el.onpointerleave = (e) => { if (e.pointerType !== 'touch') f(false); }; let touch = false; el.onpointerdown = (e) => { touch = e.pointerType === 'touch'; }; el.onclick = (e) => { if (touch || e.detail === 0) f(!el.classList.contains('on')); }; }
+  swap(false); paint();
   Tool.shell(st); draw();
 }
 </script>
