@@ -1,0 +1,154 @@
+http://localhost:7103/  seed 42, 6 runs of up to 25 steps
+run 1 (25 actions, 95 s): slider, reload, select, undo
+run 2 (25 actions, 105 s): cover
+run 3 (25 actions, 133 s): select
+run 4 (25 actions, 197 s): reload
+run 5 (25 actions, 269 s): undo, reach
+run 6 (25 actions, 297 s): undo, reach, cover
+
+BROKEN: Every button of the bar, and the whole Sizes panel, can be seen and clicked at any time.
+  What happened: "Full window" is under something else; "Sizes" is under something else; "Grid" is under something else (window 1800 x 860).  [reach, run 5, 6]
+  Shortest list (not cut, no time left):
+    1. Sizes: drag Board from the left to 0% of its slider
+    2. Real size / Full window, on or off
+    3. Sizes: drag Name from the edge to 40% of its slider
+    4. Real size / Full window, on or off
+    5. open the Arrange menu and close it
+    6. click the box "The test drive"
+    7. Start over, and confirm
+    8. click the box "The dashboard"
+    9. key Ctrl X (cut)
+    10. drag the box "The cycle" by 120, 0 on the screen
+    11. Select all All text
+    12. Copy my changes
+    13. Copy my changes
+    14. Sizes: drag Box height to 100% of its slider
+    15. Real size / Full window, on or off
+    16. Sizes: type Board from the left, 25% of the way
+    17. Undo (Ctrl Z)
+    18. Start over, and confirm
+
+BROKEN: The bar never sits on top of the editor's own buttons.
+  What happened: the bar covers "Settings", "Toggle UI (Ctrl+Backslash)", "Lock", "Hide", "Lock" (window 1100 x 700).  [cover, run 2, 6]
+  Shortest list (not cut, no time left):
+    1. click the box "The test drive" with Shift
+    2. layers list: click row 5
+    3. Sizes: type Box corners, 100% of the way
+    4. Copy my changes
+    5. reload the page
+    6. scroll with the wheel down
+    7. make the window 1920 x 1080
+    8. Select all Boxes
+    9. double click the name in "The dashboard", type "É 2", then click beside the board
+    10. Sizes: drag Names to 10% of its slider
+    11. Select all Names
+    12. Design panel: Flip horizontal
+    13. Sizes, open or close
+    14. Undo (Ctrl Z)
+    15. Undo (Ctrl Z)
+    16. drag the box "The safety net" by -9, 0 on the screen
+    17. make the window 1100 x 700
+
+BROKEN: Select all picks exactly the things it names, all of them, on the page he is looking at.
+  What happened: Select all Pictures left out 1 of 10, first "The conductor > Picture".  [select, run 1, 3]
+  Shortest list (not cut, no time left):
+    1. drag the box "The briefing" by 40, 0 on the screen
+    2. Sizes: drag Board from the left to 50% of its slider
+    3. slider keys: Pictures, ArrowRight three times
+    4. right click the box "The safety net", Delete
+    5. right click the box "The notebook", Delete
+    6. right click the box "The conductor", Duplicate
+    7. Sizes: drag Box corners to 0% of its slider
+    8. reload the page
+    9. Undo (Ctrl Z)
+    10. Sizes: screen size button 2
+    11. Sizes: drag Name from the edge to 65% of its slider
+    12. Sizes: drag Name from the edge to 40% of its slider
+    13. Select all Pictures
+
+BROKEN: A slider changes the thing it names on every box and leaves the other sizes alone.
+  What happened: Box corners was set to 0 but "The conductor" has 8.0.  [slider, run 1]
+  Shortest list (not cut, no time left):
+    1. drag the box "The briefing" by 40, 0 on the screen
+    2. Sizes: drag Board from the left to 50% of its slider
+    3. slider keys: Pictures, ArrowRight three times
+    4. right click the box "The safety net", Delete
+    5. right click the box "The notebook", Delete
+    6. right click the box "The conductor", Duplicate
+    7. Sizes: drag Box corners to 0% of its slider
+
+BROKEN: Undo takes back exactly his last change, and redo puts it back.
+  What happened: after "Sizes: drag Box corners to 10% of its slider" and undo, "The safety net" has other corners (8 became 5); "The cycle" has other corners (8 became 5); "The briefing" has other corners (8 became 5); and 8 more.  [undo/sizes, run 1, 5, 6]
+  Shortest list (not cut, no time left):
+    1. Copy my changes
+    2. reload the page
+    3. double click the name in "The cycle", type "The new name", then Escape
+    4. Sizes: drag Space before the words to 40% of its slider
+    5. Sizes: type Space before the words, 0% of the way
+    6. Sizes: type Names, 10% of the way
+    7. open the File menu and close it
+    8. Select all Boxes
+    9. Sizes: drag Names to 40% of its slider
+    10. Sizes: drag Space between boxes to 100% of its slider
+    11. Sizes: type Board from the left, 100% of the way
+    12. Sizes: drag Box corners to 10% of its slider
+    13. Undo (Ctrl Z)
+
+BROKEN: Everything he changed is back after a reload.
+  What happened: "The conductor" is in another order; "Eyebrow" is in another order; "Headline" is in another order; and 1 more.  [reload/order, run 1]
+  Shortest list (not cut, no time left):
+    1. drag the box "The briefing" by 40, 0 on the screen
+    2. Sizes: drag Board from the left to 50% of its slider
+    3. slider keys: Pictures, ArrowRight three times
+    4. right click the box "The safety net", Delete
+    5. right click the box "The notebook", Delete
+    6. right click the box "The conductor", Duplicate
+    7. Sizes: drag Box corners to 0% of its slider
+    8. reload the page
+  What happened: 1 page he added is gone.  [reload/pages, run 4]
+  Shortest list (not cut, no time left):
+    1. draw a rectangle of 30 x 80 on the board
+    2. right click the box "The conductor", Flip horizontal
+    3. Design panel: Flip vertical
+    4. drag the box "The dashboard" by 7, 11 on the screen
+    5. Sizes: drag Names to 100% of its slider
+    6. Sizes: drag Whole board to 10% of its slider
+    7. Design panel: Flip horizontal
+    8. Sizes: drag Space before the words to 65% of its slider
+    9. Sizes: screen size button 1
+    10. click the box "The cycle" with Shift
+    11. drag the box "The cycle" by 40, 11 on the screen
+    12. Sizes: drag Pictures to 40% of its slider
+    13. Copy my changes
+    14. key ] (bring to front)
+    15. Undo (Ctrl Z)
+    16. Select all Boxes
+    17. Sizes: drag Pictures to 50% of its slider
+    18. add a page
+    19. Real size / Full window, on or off
+    20. reload the page
+  What happened: "The dashboard" is turned or flipped; "The conductor" is turned or flipped.  [reload/turn, run 4]
+  Shortest list (not cut, no time left):
+    1. draw a rectangle of 30 x 80 on the board
+    2. right click the box "The conductor", Flip horizontal
+    3. Design panel: Flip vertical
+    4. drag the box "The dashboard" by 7, 11 on the screen
+    5. Sizes: drag Names to 100% of its slider
+    6. Sizes: drag Whole board to 10% of its slider
+    7. Design panel: Flip horizontal
+    8. Sizes: drag Space before the words to 65% of its slider
+    9. Sizes: screen size button 1
+    10. click the box "The cycle" with Shift
+    11. drag the box "The cycle" by 40, 11 on the screen
+    12. Sizes: drag Pictures to 40% of its slider
+    13. Copy my changes
+    14. key ] (bring to front)
+    15. Undo (Ctrl Z)
+    16. Select all Boxes
+    17. Sizes: drag Pictures to 50% of its slider
+    18. add a page
+    19. Real size / Full window, on or off
+    20. reload the page
+
+6 of 16 rules broken, 297 s
+took 298s

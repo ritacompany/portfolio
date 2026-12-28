@@ -1,0 +1,109 @@
+{
+  "faults": [
+    {
+      "title": "The typeface changes by itself the first time he uses Full window, a screen size or most sliders",
+      "steps": ["Open the page fresh and look at the headline and paragraph: they are drawn in Satoshi", "Press Full window, or open Sizes and set Box width to 240", "Look at the words again, then press Back to 1440"],
+      "expected": "The same typeface at every size, since he came here to judge the font",
+      "seen": "The words, and in Full window the names too, are redrawn in Inter with different line breaks (the headline breaks after 'expect' instead of 'and'). The font box still says Satoshi. Going back to 1440 does not bring Satoshi back. A strip says '2 font faces are unavailable or substituted' (Satoshi Medium and Regular to Inter) and Retry fonts does not fix it. Sometimes only one name changes, so two typefaces sit side by side. This was on a machine without Satoshi installed; it may not happen on his if he has it.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "After duplicating a box, the sliders move the copy and leave the original behind",
+      "steps": ["Click The conductor and press Ctrl D", "Press Shift and the down arrow 18 times so the copy sits below", "Open Sizes and set Box width to 210 and Box corners to 24", "Press Full window", "Press Copy my changes"],
+      "expected": "All twelve boxes get the new width and corners and keep their places",
+      "seen": "The copy takes the new size. The original stays at 186 wide with corners of 8, out of its column. In Full window it stays small and lands on top of The checkpoint, leaving a hole where it was. The copied text says he moved The conductor 72 left and resized it by hand, which he did not do.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Boxes, words and shapes he adds are left out of Select all and do not scale in Full window",
+      "steps": ["Duplicate a box, then press Boxes and Names", "Fresh page: press T, click above the boxes and type some words, then draw a rectangle under the paragraph", "Press All text and Words", "Press Full window at 1800 x 860"],
+      "expected": "Select all includes the new things, and they grow and move with the rest of the board",
+      "seen": "Boxes and Names still select 11, All text 14 and Words 3. In Full window the added words and rectangle keep their old size and position while everything else scales, so the rectangle covers part of The conductor.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Dragging a box onto another to swap them puts it inside the other box",
+      "steps": ["Drag The safety net onto The cycle", "Look at the board and the layers list", "Press Copy my changes"],
+      "expected": "The two boxes swap, or at least both stay on the board as separate boxes",
+      "seen": "The safety net goes inside The cycle and hides it, its old place is empty and it leaves the board's list of layers. The copied text says 'The safety net: moved 38 left and 194 up' although it moved 210 right, so the edit he hands over is wrong.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "After he swaps two boxes, the next Box width change makes them overlap",
+      "steps": ["Swap The checkpoint and The conductor by typing their X positions (668 and 458)", "Open Sizes and set Box width to 200"],
+      "expected": "The swapped boxes sit in the two columns with the same 24 px space as the others",
+      "seen": "They land at 500 and 696 instead of 486 and 710. They overlap by 4 px and no longer line up with the columns above.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Name from the edge moves names by different amounts once the names are bigger",
+      "steps": ["Open Sizes and set Names to 16", "Set Name from the edge to 20", "Press Copy my changes"],
+      "expected": "Every name sits 20 px from the edge it belongs to",
+      "seen": "Most names start 20 px in, but The checkpoint starts at 4 and The dashboard at 9. The copied text lists six names as moved by hand, some 'now in the bottom right corner', though he only used sliders. At 20 and 24 it is worse: several names go to 0, and long ones run past the box. Line up every name, bottom left puts the positions right but also shrinks many pictures, and the copied text still lists names in the wrong corners.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A shorter headline leaves a hole above the paragraph",
+      "steps": ["Double click the headline, select all, type 'Short headline' and press Escape", "Set Box height to 160 in Sizes", "Press Full window"],
+      "expected": "The paragraph moves up to keep the same space under the headline, as on a web page",
+      "seen": "The paragraph stays where it was, about 138 px below the headline instead of 18. The slider and Full window both keep the hole.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The Sizes panel covers the words he is adjusting",
+      "steps": ["Open Sizes at 1800 x 860", "Set Space before the words to 90", "Try to drag the panel away, then repeat in a 1366 x 700 window"],
+      "expected": "He can see the whole board while he moves a slider",
+      "seen": "The panel hides most of the words, and in the smaller window the fourth column of boxes too. It cannot be dragged. He has to close it to see each result.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Full window has a cream warning strip across the top",
+      "steps": ["Press Full window", "Open the arrow at the right of the strip and look for a way to close it", "Press Retry fonts"],
+      "expected": "Only the board and the tool's own bar, close to what a visitor sees",
+      "seen": "A 33 px strip about missing fonts covers the top of the board. Opening it makes it taller and there is no close button. It comes from the font fault above.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser warns about leaving although the bar says the edits are saved",
+      "steps": ["Make any edit and wait for 'Saved in this browser'", "Reload the page", "Separately, press Start over and then Clear my edits?"],
+      "expected": "No warning, because the edits are kept and Start over already asked him",
+      "seen": "The browser's leave page question appears both times. The edits do come back after the reload.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The bar still acts on the board when he is on another page",
+      "steps": ["Press the plus beside Pages", "Press Names or Boxes", "Press Full window"],
+      "expected": "The bar takes him back to the board or says it is on Page 1",
+      "seen": "The empty page shows the red grid and floating outlines and says '11 names selected'. Full window shows only the grid on black, so the board looks lost.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Select all boxes (11), names (11), words (3), all text (14) and pictures (11) on the original board",
+    "Changing the font of all names at once: it shows, copies and comes back after a reload",
+    "Box width, box height, space between boxes, corners and pictures sliders on the original eleven boxes",
+    "Colouring all boxes and the board: right on screen and in the copied text; the board colour also came back after a reload",
+    "Fill the space beside the words and Put the boxes on the grid: boxes land on the columns at 1440 and in Full window",
+    "Full window follows the window at 1800 x 860, 1200 x 700 and 800 x 900",
+    "1920 x 1080, 1280 x 800 and back to 1440: sizes return and nothing false is listed as moved by hand",
+    "Moving a box in Full window, resizing the window and reloading: the copied text stays right",
+    "Shift G hides the grid",
+    "Undo and redo of slider changes, one step at a time",
+    "Start over asks once and brings the original board back",
+    "Deleting a box, then changing the space: the others stay in place and the text says Removed",
+    "Resizing one box by hand, then using Box height: the hand edit is kept",
+    "Moving all pictures with the arrow keys, and replacing one picture with a copy of another"
+  ],
+  "not_tried": ["Placing a new image file", "Renaming a box on the board", "A machine that has Satoshi installed"]
+}

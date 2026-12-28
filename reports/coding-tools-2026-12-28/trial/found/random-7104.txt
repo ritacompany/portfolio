@@ -1,0 +1,99 @@
+http://localhost:7104/  seed 44, 6 runs of up to 25 steps
+run 1 (25 actions, 63 s): cover, undo, panel, slider
+run 2 (25 actions, 91 s): reload, cover
+run 3 (25 actions, 132 s): undo, cover
+run 4 (25 actions, 158 s): cover
+run 5 (25 actions, 223 s): reload, undo
+run 6 (25 actions, 233 s): reload
+
+BROKEN: The bar never sits on top of the editor's own buttons.
+  What happened: the bar covers "Settings", "Toggle UI (Ctrl+Backslash)" (window 1440 x 900).  [cover, run 1, 2, 3, 4]
+  Shortest list (not cut, no time left):
+    1. Undo (Ctrl Z)
+    2. Select all Names
+    3. Sizes: drag Name from the edge to 65% of its slider
+    4. Start over, and confirm
+    5. Undo (Ctrl Z)
+    6. add a page
+    7. Sizes: type Box width, 10% of the way
+    8. Ctrl backslash (hide or show the panels)
+    9. Sizes: type Space before the words, 50% of the way
+    10. go back to the first page
+    11. make the window 1440 x 900
+
+BROKEN: The numbers in the Sizes panel are the sizes on the board.
+  What happened: the panel says Box height 156 and on the board it is 220.0.  [panel, run 1]
+  Shortest list (not cut, no time left):
+    1. Undo (Ctrl Z)
+    2. Select all Names
+    3. Sizes: drag Name from the edge to 65% of its slider
+    4. Start over, and confirm
+    5. Undo (Ctrl Z)
+    6. add a page
+    7. Sizes: type Box width, 10% of the way
+    8. Ctrl backslash (hide or show the panels)
+    9. Sizes: type Space before the words, 50% of the way
+    10. go back to the first page
+    11. make the window 1440 x 900
+    12. Ctrl backslash (hide or show the panels)
+    13. Sizes: drag Board from the left to 80% of its slider
+    14. drag the box "AI draws the screen here" by 7, 60 on the screen
+    15. Sizes: type Box height, 40% of the way
+    16. Undo (Ctrl Z)
+    17. Undo (Ctrl Z)
+
+BROKEN: A slider changes the thing it names on every box and leaves the other sizes alone.
+  What happened: moving Space between boxes from 24 to 100 also changed Box height from 156 to 220.  [slider/others, run 1]
+  Shortest list (not cut, no time left):
+    1. Undo (Ctrl Z)
+    2. Select all Names
+    3. Sizes: drag Name from the edge to 65% of its slider
+    4. Start over, and confirm
+    5. Undo (Ctrl Z)
+    6. add a page
+    7. Sizes: type Box width, 10% of the way
+    8. Ctrl backslash (hide or show the panels)
+    9. Sizes: type Space before the words, 50% of the way
+    10. go back to the first page
+    11. make the window 1440 x 900
+    12. Ctrl backslash (hide or show the panels)
+    13. Sizes: drag Board from the left to 80% of its slider
+    14. drag the box "AI draws the screen here" by 7, 60 on the screen
+    15. Sizes: type Box height, 40% of the way
+    16. Undo (Ctrl Z)
+    17. Undo (Ctrl Z)
+    18. Sizes: drag Space between boxes to 100% of its slider
+
+BROKEN: Undo takes back exactly his last change, and redo puts it back.
+  What happened: after "Sizes: drag Box width to 80% of its slider" and undo, "The safety net" has another size (186.0 x 156.0 became 467.0 x 156.0); "The safety net > Picture" is in another place (31.7, 21.9 became 172.2, 21.9); "The cycle" is in another place (248.0, 210.0 became 529.0, 210.0); and 32 more.  [undo/sizes, run 1, 3, 5]
+  Shortest list (not cut, no time left):
+    1. Sizes: drag Box width to 80% of its slider
+    2. Undo (Ctrl Z)
+
+BROKEN: Everything he changed is back after a reload.
+  What happened: "Rectangle 1" has another size (47.0 x 125.0 became 19.0 x 50.0).  [reload/size, run 2]
+  Shortest list (not cut, no time left):
+    1. add a page
+    2. Preview, then Escape
+    3. Start over, once, then leave it
+    4. go back to the first page
+    5. click the box "The briefing"
+    6. Undo (Ctrl Z)
+    7. click the box "The test drive"
+    8. Start over, and confirm
+    9. click the box "The dashboard"
+    10. drag the box "The notebook" by -9, -50 on the screen
+    11. draw a rectangle of 30 x 80 on the board
+    12. reload the page
+  What happened: 1 page he added is gone.  [reload/pages, run 5, 6]
+  Shortest list (not cut, no time left):
+    1. Sizes: Put the boxes on the grid
+    2. scroll with the wheel up
+    3. draw a rectangle of 30 x 30 on the board
+    4. Sizes: type Names, 25% of the way
+    5. Select all All text
+    6. add a page
+    7. reload the page
+
+5 of 16 rules broken, 233 s
+took 233s

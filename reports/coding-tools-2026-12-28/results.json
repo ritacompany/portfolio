@@ -1,0 +1,314 @@
+{
+ "versions": {
+  "A": "bc6a549",
+  "B": "d242d99",
+  "C": "6977450",
+  "today": "56a773a"
+ },
+ "faults": {
+  "board": {
+   "name": "Controls changed the wrong board",
+   "in": [
+    "A"
+   ]
+  },
+  "sides": {
+   "name": "White bands at the sides",
+   "in": [
+    "A"
+   ]
+  },
+  "align": {
+   "name": "Align stacked all the names",
+   "in": [
+    "A",
+    "B"
+   ]
+  },
+  "margins": {
+   "name": "No way to set margins",
+   "in": [
+    "A",
+    "B"
+   ]
+  },
+  "grid": {
+   "name": "The grid would not hide",
+   "in": [
+    "B",
+    "C"
+   ]
+  },
+  "lost": {
+   "name": "Work moved or gone after a reload",
+   "in": [
+    "A",
+    "B",
+    "C"
+   ]
+  }
+ },
+ "tools": [
+  {
+   "id": "jobs",
+   "name": "Cold tester, doing your jobs",
+   "runs": [
+    {
+     "v": "A",
+     "minutes": 12.6,
+     "caught": [
+      "align",
+      "sides"
+     ],
+     "near": [],
+     "reported": 13
+    },
+    {
+     "v": "B",
+     "minutes": 23.6,
+     "caught": [],
+     "near": [],
+     "reported": 11
+    },
+    {
+     "v": "B",
+     "minutes": 13.5,
+     "caught": [
+      "align"
+     ],
+     "near": [],
+     "reported": 10
+    },
+    {
+     "v": "C",
+     "minutes": 16.0,
+     "caught": [],
+     "near": [],
+     "reported": 13
+    }
+   ]
+  },
+  {
+   "id": "odd",
+   "name": "Cold tester, odd orders",
+   "runs": [
+    {
+     "v": "A",
+     "minutes": 16.3,
+     "caught": [],
+     "near": [],
+     "reported": 10
+    },
+    {
+     "v": "B",
+     "minutes": 14.0,
+     "caught": [
+      "lost",
+      "grid"
+     ],
+     "near": [],
+     "reported": 10
+    },
+    {
+     "v": "B",
+     "minutes": 19.1,
+     "caught": [],
+     "near": [
+      "grid"
+     ],
+     "reported": 12
+    },
+    {
+     "v": "C",
+     "minutes": 17.8,
+     "caught": [
+      "lost"
+     ],
+     "near": [],
+     "reported": 17
+    },
+    {
+     "v": "today",
+     "minutes": 27.2,
+     "caught": [],
+     "near": [],
+     "reported": 10
+    }
+   ]
+  },
+  {
+   "id": "reader",
+   "name": "Second reader",
+   "runs": [
+    {
+     "v": "A",
+     "minutes": 2.5,
+     "caught": [],
+     "near": [
+      "lost"
+     ],
+     "reported": 10
+    },
+    {
+     "v": "B",
+     "minutes": 1.7,
+     "caught": [
+      "grid"
+     ],
+     "near": [],
+     "reported": 9
+    },
+    {
+     "v": "C",
+     "minutes": 1.8,
+     "caught": [],
+     "near": [],
+     "reported": 9
+    }
+   ]
+  },
+  {
+   "id": "random",
+   "name": "Random use with rules",
+   "setup_minutes": 45,
+   "runs": [
+    {
+     "v": "A",
+     "minutes": 4.1,
+     "caught": [],
+     "near": [
+      "lost"
+     ],
+     "reported": 4
+    },
+    {
+     "v": "B",
+     "minutes": 4.3,
+     "caught": [
+      "lost"
+     ],
+     "near": [],
+     "reported": 6
+    },
+    {
+     "v": "C",
+     "minutes": 5.0,
+     "caught": [
+      "lost"
+     ],
+     "near": [],
+     "reported": 6
+    },
+    {
+     "v": "today",
+     "minutes": 3.9,
+     "caught": [],
+     "near": [],
+     "reported": 5
+    }
+   ]
+  },
+  {
+   "id": "crash",
+   "name": "Crash finder",
+   "runs": [
+    {
+     "v": "A",
+     "minutes": 1.5,
+     "caught": [],
+     "near": [],
+     "reported": 0
+    },
+    {
+     "v": "B",
+     "minutes": 1.5,
+     "caught": [],
+     "near": [
+      "grid"
+     ],
+     "reported": 47
+    },
+    {
+     "v": "C",
+     "minutes": 1.5,
+     "caught": [],
+     "near": [
+      "grid"
+     ],
+     "reported": 8
+    },
+    {
+     "v": "today",
+     "minutes": 1.5,
+     "caught": [],
+     "near": [],
+     "reported": 35
+    }
+   ]
+  },
+  {
+   "id": "spelling",
+   "name": "Code spelling checks",
+   "runs": [
+    {
+     "v": "A",
+     "minutes": 0.1,
+     "caught": [],
+     "near": [],
+     "reported": 40
+    },
+    {
+     "v": "B",
+     "minutes": 0.1,
+     "caught": [],
+     "near": [],
+     "reported": 49
+    },
+    {
+     "v": "C",
+     "minutes": 0.1,
+     "caught": [],
+     "near": [],
+     "reported": 48
+    }
+   ]
+  },
+  {
+   "id": "picture",
+   "name": "Picture compare",
+   "runs": [
+    {
+     "v": "A",
+     "minutes": 0.6,
+     "caught": [],
+     "near": [],
+     "reported": 0
+    },
+    {
+     "v": "B",
+     "minutes": 0.6,
+     "caught": [],
+     "near": [],
+     "reported": 4
+    },
+    {
+     "v": "C",
+     "minutes": 0.6,
+     "caught": [],
+     "near": [],
+     "reported": 4
+    }
+   ]
+  }
+ ],
+ "confirmed_by_hand": {
+  "reader": {
+   "tried": 9,
+   "true": 8
+  },
+  "testers": {
+   "tried": 12,
+   "true": 12
+  }
+ }
+}

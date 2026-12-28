@@ -1,0 +1,69 @@
+```json
+[
+  {
+    "file": "flat/sizes.js",
+    "line": 18,
+    "summary": "If he changes a size while the window is under 1200 px wide, going back to 1440 throws the change away and shrinks everything else. `read` leaves `grid` true below 1200 (line 44), so `view` divides by the edited box width and `toGrid` then overwrites width, gap, left and space. Fix: clear the grid flag when w, gap, left or space is edited below 1200, or take the scale from the screen sizes instead of `P.w`.",
+    "failure_scenario": "Put the boxes on the grid at 1440, open Full window at 1000 x 800 (box width is about 134) and set Box width to 200. Click Back to 1440 or Copy my changes: k = 193.33 / 200 = 0.97 instead of about 1.44. Box width returns to 193.33, so the edit is lost. Box height falls from 156 to about 105, and pictures and names shrink by the same factor. A Whole board change made there is cancelled out in the same way.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 18,
+    "summary": "On the grid, the board runs off the top and bottom of a wide, short window. The new branch in `view` scales box height only by column width and drops the `h * .875 / 516` height limit that the normal path uses. Fix: cap the height scale so that `tall(o)` stays within the screen height while the widths stay on the columns.",
+    "failure_scenario": "Put the boxes on the grid, then open Full window at 1920 x 700. Box width is 273.3 and box height about 220.5, so the board is about 742 px tall in a 700 px window. The top and bottom rows are cut off, and scrolling is blocked in full window. 2560 x 1000 overflows too. Before this change every window size fitted.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 10,
+    "summary": "Moving a slider after using the grid makes the copy back list text box changes he never made. The slider handler in handback.js copies `grid: true` into the new settings, so `apply` places the words with the 40 px margin. `read` then finds the board is off the grid and measures the same words with the 3.7% margin. Fix: recompute `grid` with `onGrid(B)` before `apply` uses and stores B.",
+    "failure_scenario": "At 1440, click Put the boxes on the grid, type 220 in Box width, then Copy my changes. Eyebrow and Body are 13.3 px wider than `words(P).w` expects, so both appear under By hand as 'text box ... wide'. The extra width is then treated as a hand edit: clicking the grid button again leaves the text 13 px past the right margin. The Space, Gap, Left, Whole board and Fill controls do the same.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 57,
+    "summary": "Clicking Put the boxes on the grid in a full window narrower than 1200 px leaves a cropped 1440 board that cannot be scrolled. The handler calls `see(1440, 900)` directly, so full window mode stays on while the board no longer matches the window. Fix: call `screen(1440, 900)`, which leaves full window first as the screen buttons do.",
+    "failure_scenario": "In a 1000 x 800 window, click Full window, open Sizes and click Put the boxes on the grid. The frame becomes 1440 x 900 at 1:1 pinned to the left edge, so the right 440 px, including most of the words, is off screen. The wheel handler blocks scrolling because `on` is still true, and the bar still says Back to 1440.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 56,
+    "summary": "On the grid, the Sizes panel gives the wrong width for the words. `words` now uses the 40 px gutter as the right margin, but `fits` still subtracts `P.W * .037`, and so does `fill` on line 58. Fix: put the right margin in one helper and use it in `words`, `fits` and `fill`.",
+    "failure_scenario": "Put the boxes on the grid at 1440: the panel says 'The words get 413 px' while the text boxes are 427 px wide. At 1920 it says 556 px while they are 587 px. Fill the space beside the words also works from the wrong margin.",
+    "severity": "nit"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 46,
+    "summary": "Dragging all the boxes taller while they are on the grid nudges them off the columns, yet the copy back still says they are on it. `settle` rounds width, gap and left to whole pixels, and the 0.6 px tolerance in `onGrid` accepts the rounded width. Fix: when `A.grid` is true, keep the exact grid values in `settle` and round only the height.",
+    "failure_scenario": "At 1440 on the grid (box width 193.33), select all boxes and drag the bottom edge down. `settle` sets the width to 193, so the fourth column of boxes starts at 739 instead of 740 and ends at 932 instead of 933.33. The copy back still says 'On the 12 column grid'.",
+    "severity": "nit"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 44,
+    "summary": "The copy back can say the boxes are on the grid after he has dragged them off it. `onGrid` checks the stored left, gap and space, and `read` refreshes left and gap from the layers only when the box width changed. Fix: check the real box positions before keeping `grid` true, or word the line as the starting layout.",
+    "failure_scenario": "Put the boxes on the grid, select all 11 and drag them 60 px right without resizing. The stored left stays 40, so the text says 'On the 12 column grid: each box is 2 columns, the board 8 and the words 4' and also lists 'All boxes: moved 60 right'. The two lines contradict each other.",
+    "severity": "nit"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 63,
+    "summary": "The red columns stay on screen when the board itself is gone. `drawGrid` returns early when `here()` or `frame()` finds nothing, before it reaches the line that hides the overlay. Fix: set `sheet.hidden = true` and reset `drawn` before that early return.",
+    "failure_scenario": "With the grid showing, select the board frame and press Delete. The columns stay frozen over the empty canvas, do not follow pan or zoom, and the Grid button and Shift G no longer hide them until the delete is undone.",
+    "severity": "nit"
+  },
+  {
+    "file": "flat/GATES.md",
+    "line": 42,
+    "summary": "Anyone rebuilding the board from these steps will skip the new grid check. Step 5 still says to run `hand`, then `sizes` and `full`, although this change adds a `grid` mode and gate F1e depends on it. Fix: add `grid` to the list in step 5.",
+    "failure_scenario": "Someone follows 'Making it again' after a later edit and runs only the three listed checks. A broken grid overlay, snap or grid button ships without being noticed.",
+    "severity": "nit"
+  }
+]
+```
+
+[skills: none]

@@ -1,0 +1,76 @@
+```json
+[
+  {
+    "file": "flat/handback.js",
+    "line": 68,
+    "summary": "After board 1 is renamed or deleted, the next reload breaks the editor bar and edits stop saving. `frame()` finds the board only by a name starting \"1. Tidied\", so once `restore(s)` replays the rename or delete, startup calls `Z.look(s, undefined)` and throws before the save timer, the history handler and `window.__board` are set up. Fix: find the board by its id from `base` rather than its name, and guard every use of `frame()` (`P`, `all`, `oneToOne`, `screen`, startup) for a missing board.",
+    "failure_scenario": "He renames \"1. Tidied, edit this one\" to \"My board\" in the layers panel. The rename is saved because `name` is in KEEP. On reload `frame()` is undefined, `parts(g, undefined)` throws a TypeError on `frame.id`, `setInterval(save, 1000)` is never reached and all later edits are silently lost. The old code used `boards(s.graph)[0]` and survived this.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 30,
+    "summary": "Letter spacing changed by hand on the names is never listed in the copied text. The check skips `letterSpacing` whenever the expected font size differs from the shipped 12.41, and `start()` rounds the name size to the nearest half pixel, so it always differs. Fix: scale the expected letter spacing by `k` in `expected()` and compare it with a small tolerance, instead of skipping it.",
+    "failure_scenario": "On a fresh board he clicks Names, sets letter spacing to 2 and clicks Copy my changes. The names are at 12.5 or another half step, `far(a.fontSize, base[id].fontSize, .01)` is true and the line is skipped. The text says \"Nothing moved or changed by hand\".",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 27,
+    "summary": "Moving, resizing, rotating or reshaping a shape inside a picture is missing from the copied text. Shapes directly inside a Picture have depth 3, where only fill, outline, visibility, opacity, text and font are compared. The `vectorNetwork` test applies only when `deep > 3`, and at a picture size other than 100% it flags unchanged shapes instead. Fix: compare position, size, rotation and geometry for depth 3 and deeper against the base scaled by `P.pic / 100`.",
+    "failure_scenario": "He opens The cycle's picture, drags one arrow 20 px and clicks Copy my changes. The edit is saved, but the text says \"Nothing moved or changed by hand\". The old code reported \"1 shapes inside changed\".",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 12,
+    "summary": "A name or picture dragged out of its box can land in the wrong place after a reload and be reported with a wrong move. Rooms are now frames, so an editor that reparents on drag will change the layer's parent, but `diff()` never records `parentId` and `restore()` applies the new parent's x and y under the old parent. `lines()` also now compares parent-relative x and y instead of the absolute `at`. Fix: save and restore parent changes and report moves from absolute positions. Check whether the Swipe editor reparents when a layer is dropped outside its frame.",
+    "failure_scenario": "He drags \"THE NOTEBOOK\" just below its box and the editor moves it into the board frame, so its x becomes about 680 instead of 13. The copied text says it moved about 667 right. After a reload it is drawn 680 px from the left of The notebook box, far from where he put it.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 28,
+    "summary": "Editing the headline's words, font or size makes the copied text claim that the eyebrow, headline and body were moved by hand. The expected positions are restacked using the current text heights, but the editor does not restack the text when a height changes. Fix: restack the words when one of their heights changes, or work out the expected positions from the heights at the last sizes change.",
+    "failure_scenario": "He raises the headline size so it becomes 40 px taller and moves nothing. The expected stack is recentred, so the text lists the Eyebrow as \"moved 20 down\", the Headline as \"moved 20 down\" and the Body as \"moved 20 up\" under By hand.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 34,
+    "summary": "Resizing all boxes together by their corner throws away any box position he set by hand. `settle()` places every room at the exact grid spot from `box(B, n)` and always recentres the rows vertically, unlike `apply()`, which keeps the offsets. Fix: measure each box's offset from its expected spot before the drag and add it back after settling.",
+    "failure_scenario": "He nudges The cycle up 30 px, then clicks Boxes and drags the corner to enlarge them all. The cycle snaps back to the grid row and the nudge disappears from the copied text. If the moved box is The safety net or The toolbox, the space between all boxes is also calculated wrong.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 46,
+    "summary": "Start over does not clear edits saved before this update, so they keep appearing in every copy. `earlier()` appends the `cs3-flat-board-v1` data to the copied text, but Start over removes only the v2 key and nothing else removes v1. Fix: also remove `cs3-flat-board-v1` in the Start over handler.",
+    "failure_scenario": "A browser holds v1 edits. He clicks Start over, confirms with \"Clear my edits?\" and then copies. The text says nothing was changed by hand, then adds \"From before the update\" with up to 12,000 characters of old edit data, every time.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 33,
+    "summary": "Layers removed, added or changed inside pictures on board 2 read as if they happened on board 1. `where()` now drops the board name with `up.slice(1)`, and neither the Removed and Added lines nor the \"shapes inside changed\" lines on line 32 check which board they belong to. Fix: add the board name, or a \"Board 2\" prefix, whenever `up[0]` is not board 1.",
+    "failure_scenario": "He deletes The cycle's name on \"2. As it is now\". The copied text says \"Removed: The cycle > Name\", exactly what a deletion on board 1 says, so the name is removed from the wrong design when the edits are applied.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 56,
+    "summary": "Clearing a typed size field sets that size to zero for the whole board. An empty number input becomes 0 through `+n.value`, and `act()` rejects 0 only when the minimum is above 0. This affects space between boxes, box corners, board from the left and space before the words. Fix: if `n.value` is empty, put the current value back and return.",
+    "failure_scenario": "He deletes the number in \"Space between boxes\" and clicks elsewhere. The change event calls `act(0)`, the gap becomes 0 and all the boxes close up against each other.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 52,
+    "summary": "A typed size outside the allowed range stays in the field after Enter, although the board uses the limited value. `sync()` skips the number field while it has focus, and nothing syncs again when focus leaves. Fix: write the limited value back to the field in `n.onchange`, or call `sync()` on blur.",
+    "failure_scenario": "He types 900 in \"Box width\" and presses Enter. The boxes become 560 px wide, but the field keeps showing 900, even after he clicks away, until some other change triggers a sync.",
+    "severity": "important"
+  }
+]
+```
+
+[skills: none]
