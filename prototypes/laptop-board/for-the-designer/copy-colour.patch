@@ -1,0 +1,85 @@
+diff --git a/prototypes/laptop-designer/GATES.md b/prototypes/laptop-designer/GATES.md
+index b99d7dd..361d2c4 100644
+--- a/prototypes/laptop-designer/GATES.md
++++ b/prototypes/laptop-designer/GATES.md
+@@ -51,3 +51,8 @@ Scope: one page where Chadwick controls everything about how the laptop looks, s
+   CHECK: node checks/lid-edge.cjs
+   EXPECT: lid edge passed
+   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/laptop-designer; path=05a05ebad342/16 entries; EXPECT=matched; output-sha256=b1be8d2da3a79263345dbfbe18b645c6b16a53cd2b589267376446269521f1ff; output-bytes=252
++
++- [ ] G11: Any colour can be copied and pasted onto others, one undo each, on a desktop and a phone, with nothing cut off
++  CHECK: node checks/copy-colour.cjs
++  EXPECT: copy colour passed
++  EVIDENCE: pending
+diff --git a/prototypes/laptop-designer/checks/copy-colour.cjs b/prototypes/laptop-designer/checks/copy-colour.cjs
+new file mode 100644
+index 0000000..13d6f1b
+--- /dev/null
++++ b/prototypes/laptop-designer/checks/copy-colour.cjs
+@@ -0,0 +1,12 @@
++// Copy a colour from one part and paste it on others, the way he would. Usage: node copy-colour.cjs [shots folder]
++const { open } = require('./lib.cjs');
++(async () => { const fails = [], ok = (n, v) => { if (!v) fails.push(n); }, shots = process.argv[2];
++  for (const [w, h] of [[1440, 900], [390, 844]]) { const { b, p } = await open(w, h), S = () => p.evaluate(() => ({ ...__designer.S })), row = (k, g = 'colours') => p.locator(`details[data-g="${g}"] .ctl[data-k="${k}"]`), copy = (k) => row(k).locator('.cp').first(), paste = (k, g) => row(k, g).locator('.ps');
++    const n = await p.locator('.ctl .cf').count(); ok('every colour can be copied', n > 10 && await p.locator('.ctl .cp:not(.ps)').count() === n); ok('no paste button before a copy', await p.locator('.ps:visible').count() === 0);
++    await row('cCase').locator('input[type=text]').fill('#c86432'); await row('cCase').locator('input[type=text]').press('Enter'); await copy('cCase').click(); ok('it says what was copied', /Copied Case/.test(await p.textContent('#msg'))); ok('no paste on itself', !(await paste('cCase').isVisible())); if (shots) { await p.evaluate(() => __designer.settle()); await row('cBed').scrollIntoViewIfNeeded(); await p.screenshot({ path: `${shots}/copy-${w}.png` }); }
++    const old = (await S()).cBed; await paste('cBed').click(); ok('between the keys takes the case colour', (await S()).cBed === '#c86432'); await paste('cKeys').click(); ok('it pastes again', (await S()).cKeys === '#c86432'); await p.evaluate(() => __designer.settle()); ok('a matched colour shows it', await paste('cKeys').isDisabled());
++    await p.evaluate(() => __designer.settle()); ok('the laptop shows it', await p.evaluate(() => __designer.A.mats.bed.color.getHexString()) === 'c86432');
++    await p.click('#undo'); ok('undo takes back one paste', (await S()).cKeys !== '#c86432' && (await S()).cBed === '#c86432'); await p.click('#undo'); ok('undo takes back the other', (await S()).cBed === old);
++    await copy('cPad').click(); await paste('cFrame').click(); ok('a second copy replaces the first', (await S()).cFrame === (await S()).cPad); await copy('cPad').click(); ok('pressing copy again hides the paste buttons', await p.locator('.ps:visible').count() === 0);
++    await copy('cPad').click(); ok('colour codes are not cut off', await p.evaluate(() => [...document.querySelectorAll('.ctl.clr input[type=text]')].filter((e) => e.offsetParent).every((e) => e.scrollWidth <= e.clientWidth))); ok('columns line up', await p.evaluate(() => new Set([...document.querySelectorAll('details[data-g=colours] .ctl.clr')].filter((r) => r.offsetParent).map((r) => Math.round(r.querySelector('.cp').getBoundingClientRect().left))).size === 1)); ok('names and buttons fit', await p.evaluate(() => [...document.querySelectorAll('.ctl.clr')].filter((r) => r.offsetParent).every((r) => { const e = r.closest('.group').getBoundingClientRect(), n = r.querySelector('.nl'); return [...r.children].every((c) => c.getBoundingClientRect().right <= e.right + 1) && n.scrollWidth <= n.clientWidth + 1 && n.getBoundingClientRect().height < 40; }))); ok('no sideways scroll', await p.evaluate(() => document.scrollingElement.scrollWidth <= innerWidth + 1)); if (p.bad.length) fails.push(p.bad[0]); await b.close(); }
++  console.log(fails.length ? 'copy colour FAILED: ' + [...new Set(fails)].join(' | ') : 'copy colour passed'); process.exit(fails.length ? 1 : 0); })().catch((e) => { console.log('copy colour FAILED: ' + e.message.slice(0, 600)); process.exit(1); });
+diff --git a/prototypes/laptop-designer/src/app.js b/prototypes/laptop-designer/src/app.js
+index 151af79..e1aa77f 100644
+--- a/prototypes/laptop-designer/src/app.js
++++ b/prototypes/laptop-designer/src/app.js
+@@ -50,12 +50,25 @@ const caseTo = (c, q = {}) => ({ cCase: c, ...(S.cSides === S.cCase || S.cSides
+ const val = (i) => (i.made ? MADE[i.k].get(S) : S[i.k]), put = (i, v, key = i.k) => change(i.made ? MADE[i.k].set(S, v) : i.k === 'cCase' ? caseTo(v) : { [i.k]: v }, key);
+ const shown = (i, v) => +((v * (i.x || 1)).toFixed(i.x === 10 ? 1 : i.x === 100 ? 0 : i.step < 1 ? 2 : 0));
+ function resetButton(i, get, name) { const b = el('button', 'rs'); b.type = 'button'; b.innerHTML = RESET; b.title = 'Reset'; b.setAttribute('aria-label', 'Reset ' + name); b.onclick = () => { const s = start(); if (i.made) change(i.k === 'screenW' ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, 'r' + i.k); else change(i.k === 'cCase' ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, 'r' + i.k); }; return b; }
++// copying a colour: every other colour then offers a paste button filled with it, as often as he likes
++let copied = null; const icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
++const COPY = icon('<rect x="7" y="7" width="9" height="9" rx="2"/><path d="M13 7V6a2 2 0 00-2-2H6a2 2 0 00-2 2v5a2 2 0 002 2h1"/>'), PASTE = icon('<rect x="4.5" y="4.5" width="11" height="12" rx="2"/><path d="M8 4.5a2 2 0 014 0M10 8.5v5M7.8 11.4L10 13.5l2.2-2.1"/>'), TICK = icon('<path d="M5 10.5l3.3 3.3L15 7"/>');
++function copyPaste(i, r) {
++  const c = el('button', 'cp'), p = el('button', 'cp ps'); c.type = p.type = 'button'; let was = '';
++  c.onclick = () => { if (copied?.k === i.k && copied.v === S[i.k]) { copied = null; say('Paste buttons hidden'); } else { copied = { k: i.k, v: S[i.k], name: i.label }; try { navigator.clipboard?.writeText(copied.v).catch(() => {}); } catch { } say('Copied ' + copied.name + '. Now press paste on any other colour.'); } syncPanel(); };
++  p.onclick = () => { if (!copied) return; const v = copied.v, from = copied.name; put(i, v, 'paste' + i.k + Date.now()); say(i.label + ' now matches ' + from); };
++  r.clip = (v) => {
++    const mine = copied?.k === i.k && copied.v === v, same = copied?.v === v, key = [mine, same, copied?.v, copied?.name].join(); if (key === was) return; was = key;
++    c.innerHTML = mine ? TICK : COPY; c.setAttribute('aria-label', mine ? 'Stop pasting ' + i.label : 'Copy ' + i.label); c.title = mine ? 'Copied. Press to hide the paste buttons' : 'Copy this colour'; c.setAttribute('aria-pressed', String(mine));
++    p.hidden = !copied; if (!copied) return; p.style.visibility = mine ? 'hidden' : ''; p.innerHTML = same ? TICK : PASTE; p.disabled = same; p.style.background = copied.v; p.style.color = lum(copied.v) > .55 ? '#0a0a0a' : '#fff'; p.setAttribute('aria-label', (same ? 'Already matches ' : 'Paste ') + copied.name + (same ? '' : ' onto ' + i.label)); p.title = same ? 'Already matches ' + copied.name : 'Paste the colour of ' + copied.name;
++  }; return [c, p];
++}
+ function control(i, group) {
+   const row = el('div', 'ctl'), id = group + '-' + i.k, full = i.label, r = { i, row, rs: null }; row.dataset.k = i.k;
+   if (i.type === 'colour') {
+     row.classList.add('wide1'); const c = el('label', 'cf'), n = el('span', 'nl', full), hex = el('input'), sw = el('input'); hex.type = 'text'; hex.maxLength = 7; hex.id = id + '-hex'; hex.setAttribute('aria-label', full + ' as a hex code'); hex.spellcheck = false; sw.type = 'color'; sw.id = id; sw.setAttribute('aria-label', full);
+     c.append(n, hex, sw); row.append(c); sw.oninput = () => put(i, sw.value); const take = () => { let v = hex.value.trim(); if (v[0] !== '#') v = '#' + v; if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((q) => q + q).join(''); if (/^#[0-9a-f]{6}$/i.test(v)) put(i, v); else hex.value = S[i.k]; };
+-    hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; };
++    hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; row.classList.add('clr'); row.append(...copyPaste(i, r)); r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; r.clip(v); };
+   } else if (i.type === 'switch') {
+     row.classList.add('wide1'); const c = el('label', 'sw', full), b = el('input'); b.type = 'checkbox'; b.id = id; c.append(b); row.append(c); b.oninput = () => put(i, b.checked); r.sync = (v) => { b.checked = v; };
+   } else if (i.type === 'select') {
+diff --git a/prototypes/laptop-designer/src/page.html b/prototypes/laptop-designer/src/page.html
+index df73f4b..a6e7b2b 100644
+--- a/prototypes/laptop-designer/src/page.html
++++ b/prototypes/laptop-designer/src/page.html
+@@ -67,6 +67,9 @@
+ .ctl .cf input[type=color]{width:30px;height:30px;border-radius:var(--r-small)}
+ .ctl .pick{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.ctl .pick select{flex:1;height:30px;background:var(--fill);border-radius:var(--r-field);padding:0 10px;color:var(--text);outline:none;cursor:pointer}
+ .ctl .sw{font-size:13px}
++.ctl.clr{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:4px}.ctl.clr .cf{padding-right:2px;gap:8px}.ctl.clr .cf input[type=text]{width:80px}.ctl.clr .cf .nl{line-height:1.3}.ctl.clr .rs{width:22px}.ctl.clr .rs:disabled{display:grid;visibility:hidden}
++.ctl .cp{width:28px;height:28px;border-radius:var(--r-small);color:var(--muted);display:grid;place-items:center}.ctl .cp[hidden]{display:none}.ctl .cp svg{width:17px;height:17px}
++.ctl .cp:hover{background:var(--fill2);color:var(--text)}.ctl .cp[aria-pressed=true]{background:var(--fill3);color:var(--text)}.ctl .cp:active{transform:scale(.94)}.ctl .ps{border:1px solid var(--line3)}.ctl .ps:hover{border-color:var(--text)}.ctl .ps:disabled{cursor:default;border-color:var(--line)}
+ #msg{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);padding:9px 14px;z-index:9;max-width:calc(100% - 32px)}
+ @media (min-width:901px) and (max-width:1400px){.top{gap:6px}.top .sel{width:128px;padding:0 8px}.top .seg button{padding:5px 9px}.top .solid,.top .ghost{padding:0 11px}.top .sp{flex-basis:0}}
+ @media (min-width:901px) and (max-width:1280px){.side{width:232px}.panel{width:min(var(--rw),29vw)}}
+@@ -76,7 +79,7 @@
+   .top{order:0;position:relative;z-index:8}.stage{order:1;position:sticky;top:0;z-index:6;padding:12px 12px 60px;height:min(50dvh,470px);flex:none;overflow:hidden;border-bottom:1px solid var(--line);background:var(--stage)}
+   .side{order:2;border:0}.panel{order:3}.looks{bottom:8px;right:112px;left:12px;justify-content:flex-start}.looks button{padding:0 10px}.top .saved{margin-left:auto}.top .sel{flex:1 1 100px;height:44px;order:3}.top .sp{display:none}.top .hold{order:4}.top #send{order:5}.top .hold .ghost,.top .solid{flex:none}.top .saved{order:1}.top .what{display:none}
+   #starts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.hold .menu{right:0;top:50px}
+-  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.group>summary{position:static}.savebox input,.savebox .solid{height:44px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
++  #msg{position:fixed;top:auto;bottom:16px;width:max-content}.zoom .ib{width:44px}.zoom{bottom:8px}.group>summary{position:static}.savebox input,.savebox .solid{height:44px}.ctl .cp{width:34px;height:40px}.ctl.clr .cf input[type=text]{width:86px;padding:0 6px;font-size:15px}.ctl .rs,.ctl .num,.ctl .cf input[type=text],.ctl .pick select{height:40px}.ctl .cf input[type=color]{height:36px;width:36px}.ctl .cf{height:42px}.ctl input[type=range]{height:34px}.ctl input[type=range]::-webkit-slider-thumb{width:24px;height:24px;margin-top:-10px}.ctl input,.ctl select,.savebox input{font-size:16px!important}.acts2 button{padding:9px 8px}
+   .ctl .num{padding:0 7px}.ctl{grid-template-columns:minmax(0,1fr) 32px 100px}
+ }
+ @media (max-width:900px) and (min-width:600px){#paneDesign{columns:2;column-gap:28px}.group{break-inside:avoid}}
