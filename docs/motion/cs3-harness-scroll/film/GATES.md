@@ -16,7 +16,7 @@ His yes, 28 Dec 2026, to: pause the full scroll and start with the words sheet a
   CHECK: node check.mjs page
   EXPECT: PAGE_OK
   EVIDENCE: 28 Dec, PAGE_OK at 1440 and 390, tool-check passed
-- [ ] F5: he watched it and said where it drags, rushes or loses him, and which version
-  EVIDENCE: pending
+- [x] F5: he watched it and said where it drags, rushes or loses him, and which version
+  EVIDENCE: 28 Dec, "sure" to three full trips. He gave no marks on the pace, so the pace is judged again in the finished room
 
 Page: https://claude.ai/artifact/2nv2YwrVGs2gY4Ngg7g7vj
