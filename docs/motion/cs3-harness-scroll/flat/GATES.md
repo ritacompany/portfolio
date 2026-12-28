@@ -11,10 +11,14 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR sizes
   EXPECT: SIZES_OK
   EVIDENCE: 28 Dec, SIZES_OK
-- [x] F1c: his "I need to actually see this on like the viewport": the board opens on a screen the size of his window and real size shows it one to one, still editable
-  CHECK: node check.mjs BUILD_DIR real
-  EXPECT: REAL_OK
-  EVIDENCE: 28 Dec, REAL_OK
+- [x] F1c: his "white on each side ... make that like a responsive version": the full window view is the 1440 design laid out for whatever window he has, black to every edge, follows the window as it changes and goes back to 1440 with every part where it was
+  CHECK: node check.mjs BUILD_DIR full
+  EXPECT: FULL_OK
+  EVIDENCE: 28 Dec, FULL_OK at five window sizes
+- [x] F1d: his "I don't even need the top one": one board, the 1440 one, every control works on it, and the edits he had made on it are still there
+  CHECK: node check.mjs BUILD_DIR kept   (needs the page from before this change saved as old.html in the build)
+  EXPECT: KEPT_OK
+  EVIDENCE: 28 Dec, KEPT_OK: edits made in the earlier page read back in the new one
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
@@ -31,5 +35,5 @@ Link: https://claude.ai/artifact/766TwonVgAjZjmx8omaBwB
 2. In a Swipe checkout: `node fonts.mjs <swipe>/editor`, then `bash editor/swipe/cloud.sh`.
 3. `node doc.mjs tidy.svg now.svg <dir>` writes the calls that draw both boards (`import_svg` twice, then `op eval` with words.js); `opsave harness-board.fig`. The file is kept here.
 4. `editor/swipe/artifact.py <build> harness-board.fig`, with the first scripts packed together: in `vite.config.ts`, `output: { chunkFileNames, codeSplitting: { groups: [{ name: "pack", tags: ["$initial"] }] } }`.
-5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, `node check.mjs <out> hand`, then `sizes` and `real`. handback.js is the bar, sizes.js the arithmetic.
+5. `node inject.mjs <build>`, `python3 shorten.py <build>`, `bash onefile.sh <build> <out> <esbuild>`, `node check.mjs <out> hand`, then `sizes` and `full`. handback.js is the bar, sizes.js the arithmetic.
 6. Put the Swipe checkout back as it was. Nothing in that repo changes.
