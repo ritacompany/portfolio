@@ -35,6 +35,14 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR margins
   EXPECT: MARGINS_OK
   EVIDENCE: 28 Dec, MARGINS_OK, and STILL_OK again for his layout
+- [x] F1i: his "it's not letting me hide the grid": the grid hides and copying works in every state found, wherever the board sits. Record in fixes/2026-12-28-flat-board-grid-stuck.md
+  CHECK: node check.mjs BUILD_DIR stuck
+  EXPECT: STUCK_OK
+  EVIDENCE: 28 Dec, STUCK_OK. The page before it stays stuck when the board is grouped
+- [x] F1j: nothing he makes is lost: the whole file is kept, sixty random moves at a time survive a reload, earlier copies open again and work done in the stuck page is among them
+  CHECK: node check.mjs BUILD_DIR copies, monkey "" N, rescue
+  EXPECT: COPIES_OK, MONKEY_OK, RESCUE_OK
+  EVIDENCE: 28 Dec, all three, random moves 1 to 3 and 5 to 10
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
