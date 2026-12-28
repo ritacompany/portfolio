@@ -1,0 +1,96 @@
+/* Hero option 3 (his "technically option 2"): Portfolio Design IarvWaqjIwrZ2afQmMxKm6, page VC, frame 5324:19620,
+   1440 by 817, the navbar inside it. Built on its own page in site/dev so the homepage stays as it is.
+   Sizes are the frame's pixels at 1440. --k is one frame pixel: 1 px at 1440, growing to 1920 where it stops, as on
+   the home page (home-mvp.css). From 1200 up the frame's composition holds; under 1200 it stacks (end of file),
+   which Figma does not draw yet: that part is a proposal for his review.
+   Motion hooks for later: data-motion on the section, the stage, the wordmark, the portrait and the copy, and one span
+   per letter in the wordmark (data-letter). */
+
+.hx-page { --navbar-top: 0px; --k: calc(min(100vw, 1920px) / 1440); }
+body:has(> .hx-page) { background: var(--neutral-900); }
+
+/* Navbar 5324:19628: 52 tall, 40 in at the sides. Left group: the logo (Neutral/050 in this frame), then Product
+   Designer 302 after it in Body/16, Neutral/550. Links at the right, 32 apart, Satoshi Bold 14 capitals tracked
+   6 percent in Neutral/100, CNTCT with its down arrow 4 after it. Hover is the site's light block (home-mvp.css). */
+.hx-nav { display: flex; align-items: center; height: 52px; padding-inline: var(--grid-margin); max-width: 1920px; margin-inline: auto; }
+.hx-nav .navbar__role { margin: 0 0 0 302px; }
+.hx-nav .navbar__links { margin: 0 0 0 auto; display: flex; justify-content: flex-end; gap: 32px; }
+.hx-nav .link-nav {
+  display: inline-flex; align-items: center; gap: 4px; padding: 7px 6px; margin-inline: -6px;
+  font: 700 14px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase; color: var(--neutral-100);
+}
+.hx-nav .link-nav img { width: 12px; height: 12px; flex: none; }
+.hx-nav .link-nav:is(:hover, :active) {
+  color: var(--neutral-900); background: var(--neutral-100);
+  -webkit-text-stroke: 0; -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto;
+}
+.hx-nav .link-nav:is(:hover, :active) img { filter: invert(1); }
+
+/* The frame: 817 tall on Neutral/900, cropped at its edges, centred where it stops growing at 1920. */
+.hx { position: relative; height: calc(817 * var(--k)); max-width: 1920px; margin-inline: auto; overflow: hidden; background: var(--neutral-900); }
+.hx__stage { position: absolute; inset: 0; }
+
+/* Wordmark 5324:19644: CHDWCK in Satoshi Medium 388.058, line height 0.83, Neutral/050, tracked -34.93 px (-9 percent),
+   except after the H, which Figma's code export lists as -2.24 but which draws about 54.7 px tighter (-14.1 percent),
+   measured against the frame's own render: the D tucks under the H as drawn. Its box starts 77.29 left of the frame, which crops the C, and runs off the right edge,
+   cropping the K. Top 158.47 is the top of the capitals (Figma trims the text box to cap height). */
+.hx__name {
+  position: absolute; left: calc(-77.29 * var(--k)); top: calc(158.47 * var(--k)); margin: 0;
+  font: 500 calc(388.058 * var(--k))/0.83 var(--font); letter-spacing: -0.09em;
+  color: var(--neutral-050); white-space: nowrap; text-box: trim-both cap alphabetic;
+  user-select: none;
+}
+.hx__lh { letter-spacing: -0.141em; }
+
+/* Portrait 5324:19653: 824.08 by 747.27 at -41.46, 71.53, in front of the wordmark. The picture fills 99.98 percent
+   of the box's width, as in Figma, so it keeps its own proportions. The frame crops its last 1.8 px. */
+.hx__portrait {
+  position: absolute; left: calc(-41.46 * var(--k)); top: calc(71.53 * var(--k));
+  width: calc(823.913 * var(--k)); height: calc(747.269 * var(--k)); max-width: none;
+}
+
+/* Copy at 857 (seven columns plus 17), outside the portrait's right edge (782.6). The line is Heading/20 in
+   Neutral/300, 404.26 wide, its capitals at 522.26. The location group's capitals start at 627. */
+.hx__copy { position: absolute; left: calc(857 * var(--k)); top: calc(522.26 * var(--k)); bottom: 0; width: 404.264px; }
+.hx__lead {
+  margin: 0; font: var(--heading-20); letter-spacing: var(--heading-20-track);
+  color: var(--neutral-300); text-box: trim-both cap alphabetic;
+}
+.hx__meta { position: absolute; top: calc((627 - 522.26) * var(--k)); left: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 14px; }
+/* CHICAGO, IL: Satoshi Regular 14 capitals, tracked 6 percent, Neutral/550. */
+.hx__city {
+  margin: 0; font: 400 14px/1 var(--font); letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--neutral-550); text-box: trim-both cap alphabetic;
+}
+/* The dolly (mdi:dolly, 16) and "Looking to relocate to NYC" in Body/16 M, Neutral/200, 6 apart, centred. */
+.hx__move { margin: 0; display: flex; align-items: center; gap: 6px; }
+.hx__move img { width: 16px; height: 16px; flex: none; }
+.hx__move span {
+  font: var(--body-16-m); letter-spacing: var(--body-16-m-track);
+  color: var(--neutral-200); text-box: trim-both cap alphabetic;
+}
+
+/* Under 1200 (his tablet and phone grids). Not drawn in Figma yet, so this is a proposal: the wordmark keeps the frame's
+   proportion of the width and its crop at both ends; the portrait grows relative to it (--p) so the face still
+   reads, its head over the wordmark as at 1440; the copy follows below. On tablet the copy starts at the middle,
+   echoing its place right of the portrait; on the phone it runs from the margin. */
+@media (max-width: 1199.98px) {
+  .hx-page { --k: calc(100vw / 1440); --p: calc(100vw / 1200); --name-top: calc(52px + 96 * var(--k)); }
+  .hx { height: auto; padding-bottom: 72px; }
+  .hx__stage { position: relative; inset: auto; height: calc(var(--name-top) + 640 * var(--p)); overflow: hidden; }
+  .hx__name { top: var(--name-top); }
+  .hx__portrait {
+    left: calc(-41.46 * var(--p)); top: calc(var(--name-top) - 87 * var(--p));
+    width: calc(823.913 * var(--p)); height: calc(747.269 * var(--p));
+  }
+  .hx__copy { position: relative; left: auto; top: auto; bottom: auto; width: auto; max-width: 404.264px; margin: 40px 0 0 50%; padding-right: var(--grid-margin); }
+  .hx__meta { position: static; margin-top: 32px; }
+  .hx-nav .navbar__role { margin-left: calc(302 * var(--k)); }
+}
+@media (max-width: 767.98px) {
+  .hx-page { --p: calc(100vw / 900); --name-top: 92px; }
+  .hx-nav { padding-top: 0; }
+  .hx-nav .navbar__role { display: none; }
+  .hx-nav .navbar__links { gap: 24px; }
+  .hx__copy { margin: 32px var(--grid-margin) 0; padding-right: 0; }
+}
