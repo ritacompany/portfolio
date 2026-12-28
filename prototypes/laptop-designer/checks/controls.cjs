@@ -17,6 +17,6 @@ const NEED = { notchW: {}, dotSize: { dots: .7 }, cEdge: { edgeLight: .8 }, cAcc
       for (const v of tries) { if (el.type === 'checkbox') el.click(); else { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } await __designer.settle(); const d = diff(a, snap()); out.push(+v === +was ? -1 : d); }
       const rs = row.querySelector('.rs'); const shown = !rs.disabled; if (shown) rs.click(); await __designer.settle(); return { out, shown };
     }, { k, group, need, base });
-    const low = k === 'thumb' || k === 'notchH' || group === 'letters' || k === 'cLetters' ? 4 : group === 'pad' ? 10 : 25; const bad = r.hidden || !r.shown || r.out.some((d) => d >= 0 && d < low) ; if (bad) fails.push(k); console.log(bad ? 'FAIL' : 'ok  ', group, k, JSON.stringify(r)); }
+    const low = k === 'thumb' || k === 'notchH' || group === 'letters' || k.startsWith('cLetters') ? 4 : group === 'pad' ? 10 : 25; const bad = r.hidden || !r.shown || r.out.some((d) => d >= 0 && d < low) ; if (bad) fails.push(k); console.log(bad ? 'FAIL' : 'ok  ', group, k, JSON.stringify(r)); }
   if (p.bad.length) fails.push('errors ' + p.bad[0]); await b.close(); console.log(fails.length ? 'controls FAILED: ' + fails.join(', ') : `controls passed (${n})`); process.exit(fails.length ? 1 : 0);
 })();

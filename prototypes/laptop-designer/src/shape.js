@@ -167,8 +167,11 @@ export function keyRects(S, data, d = sizes(S)) {
     return { i, x, y, w, h, a, label };
   });
 }
-// which colour each key takes: 0 is the plain key colour, 1 to 3 the accents
-export function keyColour(S, k, i) {
+// the four groups of keys: 0 letters, numbers and symbols, 1 tab, shift, arrows and the rest of the edge, 2 the top row, 3 the spacebar
+export const keyGroup = (i) => (i < 14 ? 2 : i === 72 ? 3 : i === 27 || i === 28 || i === 42 || i === 54 || i === 55 || i > 65 ? 1 : 0);
+// which colour each key takes: 1 to 3 are the accents, which win; 0 and 4 to 6 are the four groups
+export const keyColour = (S, k, i) => accent(S, k, i) || (keyGroup(i) ? 3 + keyGroup(i) : 0);
+function accent(S, k, i) {
   const m = S.accentKeys;
   if (m === 'few') return i === 0 ? 2 : k.label === '>return' || i === 72 ? 1 : 0;
   if (m === 'arrows') return Array.isArray(k.label) || k.label[0] !== '*' || k.label.length < 3 ? 0 : 1;
@@ -222,7 +225,7 @@ export function base(S) {
   return out;
 }
 export function keys(S, data) {
-  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
+  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
   keyRects(S, data, d).forEach((k, i) => {
     const m = new Mesh(), s = Math.min(k.w, k.h), taper = S.keyTaper * .25 * s, b = Math.min(S.keyEdge, s * .22);
     plate(m, outline(k.w, k.h, Math.min(S.keyRound, s * .48), d.flat ? 1 : 4), z0, z1, b, d.flat ? 1 : 3, { flatFoot: true, taper });

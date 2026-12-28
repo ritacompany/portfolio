@@ -66,7 +66,7 @@ function copyPaste(i, r) {
 function control(i, group) {
   const row = el('div', 'ctl'), id = group + '-' + i.k, full = i.label, r = { i, row, rs: null }; row.dataset.k = i.k;
   if (i.type === 'colour') {
-    row.classList.add('wide1'); const c = el('label', 'cf'), n = el('span', 'nl', full), hex = el('input'), sw = el('input'); hex.type = 'text'; hex.maxLength = 7; hex.id = id + '-hex'; hex.setAttribute('aria-label', full + ' as a hex code'); hex.spellcheck = false; sw.type = 'color'; sw.id = id; sw.setAttribute('aria-label', full);
+    row.classList.add('wide1'); const c = el('label', 'cf'), n = el('span', 'nl', full), hint = i.hint && n.append(el('small', '', i.hint)), hex = el('input'), sw = el('input'); hex.type = 'text'; hex.maxLength = 7; hex.id = id + '-hex'; hex.setAttribute('aria-label', full + ' as a hex code'); hex.spellcheck = false; sw.type = 'color'; sw.id = id; sw.setAttribute('aria-label', full);
     c.append(n, hex, sw); row.append(c); sw.oninput = () => put(i, sw.value); const take = () => { let v = hex.value.trim(); if (v[0] !== '#') v = '#' + v; if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((q) => q + q).join(''); if (/^#[0-9a-f]{6}$/i.test(v)) put(i, v); else hex.value = S[i.k]; };
     hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; row.classList.add('clr'); row.append(...copyPaste(i, r)); r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; r.clip(v); };
   } else if (i.type === 'switch') {
@@ -167,7 +167,7 @@ async function glb() {
   return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
 }
 function words() {
-  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && (i.k === 'cLetters' || i.k === 'cRim')) continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
+  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && i.k === 'cRim') continue; if (gr.id === 'letters' && i.k === 'cLetters') continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
   return out;
 }
 function sendBack() {

@@ -182,7 +182,11 @@ def key_rects(S, d):
     return out
 
 
-def key_colour(S, k, i, d):
+key_group = lambda i: 2 if i < 14 else 3 if i == 72 else 1 if i in (27, 28, 42, 54, 55) or i > 65 else 0
+def key_colour(S, k, i, d): return accent(S, k, i, d) or (3 + key_group(i) if key_group(i) else 0)
+
+
+def accent(S, k, i, d):
     m, l = S['accentKeys'], k['label']; word = isinstance(l, str)
     if m == 'few': return 2 if i == 0 else 1 if l == '>return' or i == 72 else 0
     if m == 'arrows': return int(word and l[:1] == '*' and len(l) >= 3)
@@ -192,9 +196,9 @@ def key_colour(S, k, i, d):
     return 0
 
 
-def letters(S, rects):  # each letter as closed outlines on its key, then the arrow triangles
+def letters(S, rects, who=None):  # each letter as closed outlines on its key, then the arrow triangles
     out, t, z = [], (S['letterWeight'] - 100) / 800, S['letterSize']; adv = lambda c: mix(DATA['thin'][c][0], DATA['heavy'][c][0], t)
-    def put(k, loops): c, q = cos(k['a']), sin(k['a']); out.append([[(k['x'] + x * c - y * q, k['y'] + x * q + y * c, k['z'] + .004) for x, y in l] for l in loops])
+    def put(k, loops): c, q = cos(k['a']), sin(k['a']); who is not None and who.append(key_group(k['i'])); out.append([[(k['x'] + x * c - y * q, k['y'] + x * q + y * c, k['z'] + .004) for x, y in l] for l in loops])
     def word(k, s, size, x, y, align):
         gap = S['letterSpace'] * size; w = sum(adv(c) * size for c in s) + gap * (len(s) - 1); p = -w / 2 if align == 0 else 0 if align < 0 else -w
         for c in s: put(k, [[(x + p + mix(a[0], b[0], t) * size, y + mix(a[1], b[1], t) * size) for a, b in zip(A, B)] for A, B in zip(DATA['thin'][c][1], DATA['heavy'][c][1])]); p += adv(c) * size + gap
@@ -234,7 +238,7 @@ def base(S):
 
 
 def keys(S):
-    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
+    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
     for i, k in enumerate(tops):
         m, s = Mesh(), min(k['w'], k['h']); plate(m, Line(k['w'], k['h'], min(S['keyRound'], s * .48), 1 if d.flat else 4), z0, z1, min(S['keyEdge'], s * .22), 1 if d.flat else 3, foot=False, taper=S['keyTaper'] * .25 * s); lift = 0
         if S['clay'] > 0: f = field((k['x'], k['y'], d.T), .23, 11); lift = f[2] * S['clay'] * .3; k['x'] += f[0] * S['clay'] * .3; k['y'] += f[1] * S['clay'] * .3
@@ -266,7 +270,7 @@ def lid(S):
 
 
 # ---------------------------------------------------------------- the picture
-CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
 
 
 def render(S, out, samples=48, H=1014, hover=0, blend=False):
@@ -279,7 +283,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     root = Matrix.Translation((0, -12.6, 4.37)) @ Matrix.Rotation(-HALF, 4, 'X'); hinge = root @ Matrix.Translation((0, d.hinge_y, d.hinge_z)) @ Matrix.Rotation(radians(180 - S['lidAngle']), 4, 'X') @ Matrix.Translation((0, 0, d.lift)); local = dict(base=root, lid=hinge)
     # the camera, and where the laptop lands on the card
     dist, e = 28.39 * 4, radians(17.7); cam = Matrix.Translation((0, sin(e) * dist, cos(e) * dist)) @ Matrix.Rotation(-e, 4, 'X'); view = np.array(cam.inverted()); f = 1 / math.tan(radians(12)); asp = 480 / 507
-    cloud = np.array([[*(local[g] @ Vector(m.p[i])), 1] for g in groups for m in groups[g] if m.mat not in ('keys', 'accent1', 'accent2', 'accent3') for i in range(0, len(m.p), max(1, len(m.p) // 900))])
+    cloud = np.array([[*(local[g] @ Vector(m.p[i])), 1] for g in groups for m in groups[g] if not m.mat.startswith(('keys', 'accent')) for i in range(0, len(m.p), max(1, len(m.p) // 900))])
     def extents(q, s): P = cloud @ (view @ np.array(q.to_matrix().to_4x4() @ Matrix.Scale(s, 4))).T; x, y = P[:, 0] * f / asp / -P[:, 2], P[:, 1] * f / -P[:, 2]; return x.min(), x.max(), y.min(), y.max()
     r, now, still = extents(rest, 1), extents(q, grow), extents(q, 1); w = .59962 * S['size'] / 100; zoom = w * min(480 * .97 / (w * (r[1] - r[0]) / 2 * 480), (385.4 - 8) / (w * (r[3] - r[2]) / 2 * 507), 1)
     x = -zoom * (r[0] + r[1]) / 2; y = 1 - 2 * (385.4 - S['height']) / 507 - zoom * now[2] - zoom * ((now[3] - now[2]) - (still[3] - still[2])) * .14
@@ -317,12 +321,14 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
             if m.name == 'screen': screen = o; u = me.uv_layers.new(); [setattr(u.data[i], 'uv', v) for i, v in enumerate(m.uv)]
             else: solid.append(o)
     if S['letters']:
-        flat_z = {}
-        for loops in filter(None, letters(S, tops)): flat_z.setdefault(round(loops[0][0][2], 4), []).extend(loops)
-        for z, loops in flat_z.items():
+        flat_z, who = {}, []; glyphs = letters(S, tops, who)
+        for loops, g in zip(glyphs, who):
+            if loops: flat_z.setdefault((round(loops[0][0][2], 4), g), []).extend(loops)
+        for (z, g), loops in flat_z.items():
+            ink = ('letters', 'lettersMod', 'lettersTop', 'letters')[g]
             cu = bpy.data.curves.new('letters', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
             for l in loops: s = cu.splines.new('POLY'); s.points.add(len(l) - 1); s.use_cyclic_u = True; [setattr(p, 'co', (a[0], a[1], 0, 1)) for p, a in zip(s.points, l)]
-            cu.materials.append(mats.get('letters') or mats.setdefault('letters', glow('letters', S['cLetters']))); o = bpy.data.objects.new('letters', cu); scn.collection.objects.link(o); o.matrix_world = pose @ root @ Matrix.Translation((0, 0, z + .004)); solid.append(o)
+            cu.materials.append(mats.get(ink) or mats.setdefault(ink, glow(ink, S['c' + ink[0].upper() + ink[1:]]))); o = bpy.data.objects.new('letters', cu); scn.collection.objects.link(o); o.matrix_world = pose @ root @ Matrix.Translation((0, 0, z + .004)); solid.append(o)
     # light: the page's own soft room, one main light and the coloured edge light from behind
     def sun(direction, colour, strength, shadow): l = bpy.data.lights.new('light', 'SUN'); l.energy = strength; l.color = colour; l.angle = .03; l.use_shadow = shadow; o = bpy.data.objects.new('light', l); scn.collection.objects.link(o); o.rotation_euler = (up.to_3x3() @ Vector(direction)).to_track_quat('Z', 'Y').to_euler(); return o
     a, e, s = radians(S['lightTurn']), radians(S['lightUp']), min(1, S['shadow'] * 1.4); to = (sin(a) * cos(e), sin(e), cos(a) * cos(e)); warm = [mix(1, v, abs(S['warmth'])) for v in lin('#ffb26b' if S['warmth'] > 0 else '#7fa8ff')[:3]]; suns = [sun(to, warm, S['light'] * (1 - s), False)]
@@ -358,6 +364,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
+    [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))

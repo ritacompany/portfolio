@@ -2,7 +2,7 @@
 // (site/js/work-devices.js), so the starting laptop sits where the real one does.
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { base, keys, lid, letters, sizes } from './shape.js';
+import { base, keys, keyGroup, lid, letters, sizes } from './shape.js';
 const rad = THREE.MathUtils.degToRad, AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
 // measured from the real model: its middle and its size decide the camera
 export const CAMERA = { fov: 24, dist: 28.39 * 4, up: 17.7, mid: [0, 4.37, 12.6] };
@@ -33,7 +33,7 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
 if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
 // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
 const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
 const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
@@ -60,7 +60,7 @@ export class Laptop {
     const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
     this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
     this.sheet = document.createElement('canvas'); this.sheetTex = new THREE.CanvasTexture(this.sheet); this.sheetTex.colorSpace = THREE.SRGBColorSpace; this.sheetTex.anisotropy = tex.anisotropy;
-    this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters';
+    this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters'; for (const n of ['lettersMod', 'lettersTop']) { this.mats[n] = this.mats.letters.clone(); this.mats[n].name = n; }
     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0 })); this.floor.position.z = -.02; this.floor.receiveShadow = true; this.root.add(this.floor);
     this.memo = {}; this.pts = {};
   }
@@ -89,7 +89,7 @@ export class Laptop {
     const d = sizes(S); moved = this.once('hinge', ['lidAngle', 'baseThick', 'depth'], S, () => { this.lidGroup.position.set(0, d.hingeY, d.hingeZ); this.lidGroup.rotation.x = rad(180 - S.lidAngle); this.groups.lid.position.z = d.lift; }) || moved;
     if (moved) this.measure();
     for (const k in PARTS) { const m = this.mats[k]; m.color.set(S[PARTS[k]]); m.metalness = S.metal * (METAL[k] || DARK[k] || .2); m.roughness = METAL[k] ? 1 - S.shine * .95 : 1 - S.shine * .8; }
-    this.mats.letters.color.set(S.cLetters); this.groups.letters.visible = S.letters;
+    this.mats.letters.color.set(S.cLetters); this.mats.lettersMod.color.set(S.cLettersMod); this.mats.lettersTop.color.set(S.cLettersTop); this.groups.letters.visible = S.letters;
     const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); this.sun.intensity = S.light; this.scene.environmentIntensity = S.fill;
     this.sun.castShadow = S.shadow > 0; this.sun.shadow.intensity = Math.min(1, S.shadow * 1.4); this.floor.material.opacity = S.shadow * .55; this.floor.visible = S.shadow > 0;
     this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
@@ -103,10 +103,11 @@ export class Laptop {
     const put = (o) => { const a = Math.cos(o.a), b = Math.sin(o.a); q.setTransform(k * a, -k * b, -k * b, -k * a, (o.ox - X) * k, ch - (o.oy - Y) * k); };
     for (const l of L.glyphs) { put(l); const A = this.data.thin[l.c][1], B = this.data.heavy[l.c][1]; q.beginPath(); A.forEach((s, i) => { s.forEach((p, j) => { const x = l.x + (p[0] + (B[i][j][0] - p[0]) * t) * l.size, y = l.y + (p[1] + (B[i][j][1] - p[1]) * t) * l.size; j ? q.lineTo(x, y) : q.moveTo(x, y); }); q.closePath(); }); q.fill(); }
     for (const l of L.tris) { put(l); q.beginPath(); l.pts.forEach((p, j) => (j ? q.lineTo(...p) : q.moveTo(...p))); q.closePath(); q.fill(); }
+    this.sheetTex.needsUpdate = true; ['letters', 'lettersMod', 'lettersTop'].forEach((name, group) => {
     const p = [], uv = [], n = [];
-    for (const o of this.tops) { const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [o.x + i * o.tw / 2 * a - j * o.th / 2 * b, o.y + i * o.tw / 2 * b + j * o.th / 2 * a, o.z + .004]); for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); n.push(0, 0, 1); uv.push((v[i][0] - X) / W, (v[i][1] - Y) / H); } }
+    for (const o of this.tops) { if (keyGroup(o.i) !== group) continue; const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [o.x + i * o.tw / 2 * a - j * o.th / 2 * b, o.y + i * o.tw / 2 * b + j * o.th / 2 * a, o.z + .004]); for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); n.push(0, 0, 1); uv.push((v[i][0] - X) / W, (v[i][1] - Y) / H); } }
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
-    this.sheetTex.needsUpdate = true; const m = new THREE.Mesh(geo, this.mats.letters); m.name = 'letters'; m.receiveShadow = false; g.add(m);
+    const m = new THREE.Mesh(geo, this.mats[name]); m.name = name; m.receiveShadow = false; g.add(m); });
   }
   measure() {
     const out = [], v = new THREE.Vector3(), q = this.pivot.quaternion.clone(), s = this.pivot.scale.x; this.pivot.quaternion.identity(); this.pivot.scale.setScalar(1); this.pivot.updateMatrixWorld(true);

@@ -6,7 +6,7 @@ export const TODAY = {
   kbW: 27.23, kbH: 10.86, kbX: 0, kbY: 4.2, gapX: .249, gapY: .25, keyHeight: .17, keyRound: .2, keyEdge: .03, keyTaper: 0, keySink: .16,
   letters: true, letterSize: .52, letterSpace: .02, letterWeight: 400,
   padW: 15.89, padH: 9.94, padX: 0, padY: -6.85, padRound: .5, padDepth: 0,
-  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cLetters: '#ffffff', cPad: '#302e32', cBed: '#010101',
+  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cKeysMod: '#0b0b0c', cKeysTop: '#0b0b0c', cKeysSpace: '#0b0b0c', cLetters: '#ffffff', cLettersMod: '#ffffff', cLettersTop: '#ffffff', cPad: '#302e32', cBed: '#010101',
   accentKeys: 'none', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8',
   shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
   light: 1.08, fill: .9, lightTurn: -27, lightUp: 34, warmth: 0, edgeLight: 0, cEdge: '#6a5bff', shadow: 0,
@@ -34,7 +34,8 @@ export const GROUPS = [
   { id: 'pad', label: 'Trackpad', items: [
     cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
   { id: 'colours', label: 'Colours', open: true, items: [
-    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Keys'), col('cLetters', 'Letters'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
+    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Letter keys', { hint: 'Numbers, symbols' }), col('cKeysMod', 'Outer keys', { hint: 'Tab, shift, arrows' }), col('cKeysTop', 'Top row keys'), col('cKeysSpace', 'Spacebar'),
+    col('cLetters', 'Print on letter keys'), col('cLettersMod', 'Print on outer keys'), col('cLettersTop', 'Print on top row'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
     { k: 'accentKeys', label: 'Accent keys', type: 'select', options: [['none', 'None'], ['few', 'Escape, return and space'], ['arrows', 'Arrow keys'], ['words', 'Keys with words'], ['top', 'Top row'], ['sweep', 'Three colours across']] },
     col('cAcc1', 'Accent one', { when: 'accentKeys' }), col('cAcc2', 'Accent two', { when: 'accentKeys', only: ['few', 'sweep'] }), col('cAcc3', 'Accent three', { when: 'accentKeys', only: ['sweep'] }),
     col('cDark', 'Dark card background'), col('cLight', 'Light card background')] },
@@ -76,6 +77,8 @@ export function clean(raw, under = TODAY) {
   const s = { ...under };
   // saved before the lid's edge had its own colour and width: it wore the lid back's colour
   if (raw?.cBack && !raw.cRim) raw = { ...raw, cRim: raw.cBack, rim: raw.rim ?? (raw.edge > .2 ? .1 : TODAY.rim) };
+  // saved when all the keys shared one colour
+  if (raw?.cKeys) raw = { cKeysMod: raw.cKeys, cKeysTop: raw.cKeys, cKeysSpace: raw.cKeys, ...raw }; if (raw?.cLetters) raw = { cLettersMod: raw.cLetters, cLettersTop: raw.cLetters, ...raw };
   for (const k in TODAY) {
     const v = raw?.[k], t = TODAY[k], it = ITEMS[k]; if (v === undefined || v === null) continue;
     if (typeof t === 'number') { if (Number.isFinite(+v)) s[k] = Math.max(it.min, Math.min(it.max, +v)); }

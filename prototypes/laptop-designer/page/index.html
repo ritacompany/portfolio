@@ -239,7 +239,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .ctl .cf input[type=color]{width:30px;height:30px;border-radius:var(--r-small)}
 .ctl .pick{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.ctl .pick select{flex:1;height:30px;background:var(--fill);border-radius:var(--r-field);padding:0 10px;color:var(--text);outline:none;cursor:pointer}
 .ctl .sw{font-size:13px}
-.ctl.clr{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:4px}.ctl.clr .cf{padding-right:2px;gap:8px}.ctl.clr .cf input[type=text]{width:80px}.ctl.clr .cf .nl{line-height:1.3}.ctl.clr .rs{width:22px}.ctl.clr .rs:disabled{display:grid;visibility:hidden}
+.ctl.clr{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:4px}.ctl.clr .cf{padding-right:2px;gap:8px}.ctl.clr .cf input[type=text]{width:80px}.ctl.clr .cf .nl{line-height:1.3}.ctl .cf .nl small{display:block;font-size:var(--fs-s);color:var(--dim);line-height:1.3}.ctl.clr .rs{width:22px}.ctl.clr .rs:disabled{display:grid;visibility:hidden}
 .ctl .cp{width:28px;height:28px;border-radius:var(--r-small);color:var(--muted);display:grid;place-items:center}.ctl .cp[hidden]{display:none}.ctl .cp svg{width:17px;height:17px}
 .ctl .cp:hover{background:var(--fill2);color:var(--text)}.ctl .cp[aria-pressed=true]{background:var(--fill3);color:var(--text)}.ctl .cp:active{transform:scale(.94)}.ctl .ps{border:1px solid var(--line3)}.ctl .ps:hover{border-color:var(--text)}.ctl .ps:disabled{cursor:default;border-color:var(--line)}
 #msg{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);padding:9px 14px;z-index:9;max-width:calc(100% - 32px)}
@@ -12383,7 +12383,9 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return { i, x, y: y2, w: w2, h, a, label };
     });
   }
-  function keyColour(S3, k2, i) {
+  var keyGroup = (i) => i < 14 ? 2 : i === 72 ? 3 : i === 27 || i === 28 || i === 42 || i === 54 || i === 55 || i > 65 ? 1 : 0;
+  var keyColour = (S3, k2, i) => accent(S3, k2, i) || (keyGroup(i) ? 3 + keyGroup(i) : 0);
+  function accent(S3, k2, i) {
     const m = S3.accentKeys;
     if (m === "few") return i === 0 ? 2 : k2.label === ">return" || i === 72 ? 1 : 0;
     if (m === "arrows") return Array.isArray(k2.label) || k2.label[0] !== "*" || k2.label.length < 3 ? 0 : 1;
@@ -12477,7 +12479,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     return out;
   }
   function keys(S3, data) {
-    const d2 = sizes(S3), out = ["keys", "accent1", "accent2", "accent3"].map((mat) => {
+    const d2 = sizes(S3), out = ["keys", "accent1", "accent2", "accent3", "keysMod", "keysTop", "keysSpace"].map((mat) => {
       const m = new Mesh();
       m.name = mat;
       m.mat = mat;
@@ -12595,7 +12597,7 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
 if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-  var PARTS = { case: "cCase", sides: "cSides", lidBack: "cBack", lidRim: "cRim", frame: "cFrame", keys: "cKeys", accent1: "cAcc1", accent2: "cAcc2", accent3: "cAcc3", pad: "cPad", bed: "cBed" };
+  var PARTS = { case: "cCase", sides: "cSides", lidBack: "cBack", lidRim: "cRim", frame: "cFrame", keys: "cKeys", keysMod: "cKeysMod", keysTop: "cKeysTop", keysSpace: "cKeysSpace", accent1: "cAcc1", accent2: "cAcc2", accent3: "cAcc3", pad: "cPad", bed: "cBed" };
   var METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 };
   var DARK = { frame: 0.9, bed: 0.9 };
   var fast = (v) => JSON.stringify(v);
@@ -12665,6 +12667,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       this.sheetTex.anisotropy = tex.anisotropy;
       this.mats.letters = new es({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
       this.mats.letters.name = "letters";
+      for (const n2 of ["lettersMod", "lettersTop"]) {
+        this.mats[n2] = this.mats.letters.clone();
+        this.mats[n2].name = n2;
+      }
       this.floor = new Bs(new ha(400, 400), new ud({ opacity: 0 }));
       this.floor.position.z = -0.02;
       this.floor.receiveShadow = true;
@@ -12739,6 +12745,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         m.roughness = METAL[k2] ? 1 - S3.shine * 0.95 : 1 - S3.shine * 0.8;
       }
       this.mats.letters.color.set(S3.cLetters);
+      this.mats.lettersMod.color.set(S3.cLettersMod);
+      this.mats.lettersTop.color.set(S3.cLettersTop);
       this.groups.letters.visible = S3.letters;
       const l = lightDir(S3);
       this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90);
@@ -12784,8 +12792,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         const A3 = this.data.thin[l.c][1], B3 = this.data.heavy[l.c][1];
         q2.beginPath();
         A3.forEach((s, i) => {
-          s.forEach((p3, j2) => {
-            const x = l.x + (p3[0] + (B3[i][j2][0] - p3[0]) * t2) * l.size, y2 = l.y + (p3[1] + (B3[i][j2][1] - p3[1]) * t2) * l.size;
+          s.forEach((p2, j2) => {
+            const x = l.x + (p2[0] + (B3[i][j2][0] - p2[0]) * t2) * l.size, y2 = l.y + (p2[1] + (B3[i][j2][1] - p2[1]) * t2) * l.size;
             j2 ? q2.lineTo(x, y2) : q2.moveTo(x, y2);
           });
           q2.closePath();
@@ -12795,28 +12803,31 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       for (const l of L2.tris) {
         put2(l);
         q2.beginPath();
-        l.pts.forEach((p3, j2) => j2 ? q2.lineTo(...p3) : q2.moveTo(...p3));
+        l.pts.forEach((p2, j2) => j2 ? q2.lineTo(...p2) : q2.moveTo(...p2));
         q2.closePath();
         q2.fill();
       }
-      const p2 = [], uv = [], n2 = [];
-      for (const o of this.tops) {
-        const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j2]) => [o.x + i * o.tw / 2 * a - j2 * o.th / 2 * b, o.y + i * o.tw / 2 * b + j2 * o.th / 2 * a, o.z + 4e-3]);
-        for (const i of [0, 1, 2, 0, 2, 3]) {
-          p2.push(...v[i]);
-          n2.push(0, 0, 1);
-          uv.push((v[i][0] - X2) / W2, (v[i][1] - Y) / H2);
-        }
-      }
-      const geo = new Es();
-      geo.setAttribute("position", new _s(p2, 3));
-      geo.setAttribute("normal", new _s(n2, 3));
-      geo.setAttribute("uv", new _s(uv, 2));
       this.sheetTex.needsUpdate = true;
-      const m = new Bs(geo, this.mats.letters);
-      m.name = "letters";
-      m.receiveShadow = false;
-      g2.add(m);
+      ["letters", "lettersMod", "lettersTop"].forEach((name, group) => {
+        const p2 = [], uv = [], n2 = [];
+        for (const o of this.tops) {
+          if (keyGroup(o.i) !== group) continue;
+          const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j2]) => [o.x + i * o.tw / 2 * a - j2 * o.th / 2 * b, o.y + i * o.tw / 2 * b + j2 * o.th / 2 * a, o.z + 4e-3]);
+          for (const i of [0, 1, 2, 0, 2, 3]) {
+            p2.push(...v[i]);
+            n2.push(0, 0, 1);
+            uv.push((v[i][0] - X2) / W2, (v[i][1] - Y) / H2);
+          }
+        }
+        const geo = new Es();
+        geo.setAttribute("position", new _s(p2, 3));
+        geo.setAttribute("normal", new _s(n2, 3));
+        geo.setAttribute("uv", new _s(uv, 2));
+        const m = new Bs(geo, this.mats[name]);
+        m.name = name;
+        m.receiveShadow = false;
+        g2.add(m);
+      });
     }
     measure() {
       const out = [], v = new Ci(), q2 = this.pivot.quaternion.clone(), s = this.pivot.scale.x;
@@ -12949,7 +12960,12 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     cRim: "#3a383b",
     cFrame: "#010101",
     cKeys: "#0b0b0c",
+    cKeysMod: "#0b0b0c",
+    cKeysTop: "#0b0b0c",
+    cKeysSpace: "#0b0b0c",
     cLetters: "#ffffff",
+    cLettersMod: "#ffffff",
+    cLettersTop: "#ffffff",
     cPad: "#302e32",
     cBed: "#010101",
     accentKeys: "none",
@@ -13051,8 +13067,13 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       col("cBack", "Lid back"),
       col("cRim", "Lid edge"),
       col("cFrame", "Screen frame"),
-      col("cKeys", "Keys"),
-      col("cLetters", "Letters"),
+      col("cKeys", "Letter keys", { hint: "Numbers, symbols" }),
+      col("cKeysMod", "Outer keys", { hint: "Tab, shift, arrows" }),
+      col("cKeysTop", "Top row keys"),
+      col("cKeysSpace", "Spacebar"),
+      col("cLetters", "Print on letter keys"),
+      col("cLettersMod", "Print on outer keys"),
+      col("cLettersTop", "Print on top row"),
       col("cPad", "Trackpad"),
       col("cBed", "Between the keys"),
       { k: "accentKeys", label: "Accent keys", type: "select", options: [["none", "None"], ["few", "Escape, return and space"], ["arrows", "Arrow keys"], ["words", "Keys with words"], ["top", "Top row"], ["sweep", "Three colours across"]] },
@@ -13373,6 +13394,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   function clean(raw, under = TODAY) {
     const s = { ...under };
     if (raw?.cBack && !raw.cRim) raw = { ...raw, cRim: raw.cBack, rim: raw.rim ?? (raw.edge > 0.2 ? 0.1 : TODAY.rim) };
+    if (raw?.cKeys) raw = { cKeysMod: raw.cKeys, cKeysTop: raw.cKeys, cKeysSpace: raw.cKeys, ...raw };
+    if (raw?.cLetters) raw = { cLettersMod: raw.cLetters, cLettersTop: raw.cLetters, ...raw };
     for (const k2 in TODAY) {
       const v = raw?.[k2], t2 = TODAY[k2], it = ITEMS[k2];
       if (v === void 0 || v === null) continue;
@@ -13591,7 +13614,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     row.dataset.k = i.k;
     if (i.type === "colour") {
       row.classList.add("wide1");
-      const c2 = el2("label", "cf"), n2 = el2("span", "nl", full), hex2 = el2("input"), sw = el2("input");
+      const c2 = el2("label", "cf"), n2 = el2("span", "nl", full), hint = i.hint && n2.append(el2("small", "", i.hint)), hex2 = el2("input"), sw = el2("input");
       hex2.type = "text";
       hex2.maxLength = 7;
       hex2.id = id2 + "-hex";
@@ -14119,7 +14142,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     for (const gr2 of GROUPS) {
       const l = [];
       for (const i of gr2.items) {
-        if (gr2.id === "colours" && (i.k === "cLetters" || i.k === "cRim")) continue;
+        if (gr2.id === "colours" && i.k === "cRim") continue;
+        if (gr2.id === "letters" && i.k === "cLetters") continue;
         const v = val(i), w2 = i.made ? MADE[i.k].get(q2) : q2[i.k];
         if (typeof v === "number" ? Math.abs(v - w2) < 1e-6 : v === w2) continue;
         const f = (z2) => typeof z2 === "number" ? shown(i, z2) + (i.unit ? (/^[°%]/.test(i.unit) ? "" : " ") + i.unit : "") : typeof z2 === "boolean" ? z2 ? "on" : "off" : i.options ? i.options.find((o) => o[0] === z2)[1] : z2;
