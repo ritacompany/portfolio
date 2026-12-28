@@ -91,7 +91,15 @@ for m in parts:
 who = []; glyphs = L.letters(ks, tops, who); ink_ = glow('#b9bcc2')
 area = lambda l: sum(l[i - 1][0] * l[i][1] - l[i][0] * l[i - 1][1] for i in range(len(l)))
 def within(p, l): return sum((l[i - 1][1] > p[1]) != (l[i][1] > p[1]) and p[0] < (l[i][0] - l[i - 1][0]) * (p[1] - l[i - 1][1]) / (l[i][1] - l[i - 1][1]) + l[i - 1][0] for i in range(len(l))) % 2
-for loops in glyphs:
+import pathops
+def merged(loops):
+    # some letters are drawn as strokes that cross themselves: merge them into clean outlines first (outers one way round, holes the other)
+    z, k = loops[0][0][2], 1000.; path = pathops.Path(); pen = path.getPen()
+    for l in loops: pen.moveTo((l[0][0] * k, l[0][1] * k)); [pen.lineTo((a[0] * k, a[1] * k)) for a in l[1:]]; pen.closePath()
+    path.simplify(fix_winding=True); out = [[(x / k, y / k, z) for x, y in [a for _, q in c.segments for a in q]] for c in path.contours]; out = [l[:-1] if l[0] == l[-1] else l for l in out if len(l) > 2]
+    if not out: return loops
+    big = max(out, key=lambda l: abs(area(l))); return [l[::-1] for l in out] if area(big) > 0 else out
+for loops in map(merged, [[l for l in g if len(l) > 2] for g in glyphs if any(len(l) > 2 for l in g)]):
     # strokes overlap, so each is filled by itself, with only its own holes cut out
     for l in [l for l in loops if area(l) < 0] or loops:
         cu = bpy.data.curves.new('l', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'

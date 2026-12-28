@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your laptop, see-through</title>
+<meta name="claude:search" content="A live 3D laptop with a see-through case and real parts inside. You drag to turn it, open and close the lid, put it on black, white or any colour and switch between seven clear materials: clear glass, green acrylic with glowing circuits, frosted glass, bright plastic, jelly, chrome with clear plastic and metallic glass. Sliders change how clear, frosted and glowing it is. Likes and a note can be sent back.">
+<link rel="stylesheet" href="tool.css">
+<style>
+.stage{padding:0;position:relative;overflow:hidden;display:block}#view3d{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y;opacity:0;transition:opacity .4s}#view3d:active{cursor:grabbing}#view3d:focus-visible{outline:2px solid #fff;outline-offset:-4px}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted)}#wait[hidden]{display:none}
+.row span{display:flex;align-items:center;gap:10px}.dot{width:18px;height:18px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.zoom{position:absolute;right:16px;bottom:16px;display:flex;gap:4px;background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);padding:4px}.zoom button{height:32px;min-width:32px;padding:0 10px;border-radius:var(--r-small);color:var(--text)}.zoom button:hover{background:var(--fill2)}.zoom button:focus-visible{outline:2px solid #fff}
+.pane h2{font-size:var(--fs-l);font-weight:500;margin-bottom:4px}.pane p{color:var(--muted);margin-bottom:16px}.sl{display:grid;gap:2px;margin-bottom:12px;color:var(--muted);font-size:13px}.sl[hidden],.cr[hidden]{display:none}.sl input{width:100%;height:22px;accent-color:#dcdcda}
+.cr{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px;margin-bottom:14px;gap:12px}.cr input[type=color],.own{width:34px;height:30px;border-radius:var(--r-small);cursor:pointer}.cr input[type=checkbox]{width:18px;height:18px;accent-color:#dcdcda}
+.acts{display:flex;gap:8px;margin:4px 0 20px}.acts button{flex:1;height:36px;border-radius:var(--r-ctl);background:var(--fill2);color:var(--text)}.acts button:hover{background:var(--fill3)}.acts button[aria-pressed=true]{background:#e9e9e7;color:#111}.acts button[hidden]{display:none}.pane label.nt{display:block;color:var(--muted);margin-bottom:8px;font-size:13px}
+.bgrow{display:flex;gap:8px;align-items:center}@media(max-width:900px){.stage{height:min(78vw,60vh)}.bgrow{flex-wrap:wrap}.zoom button{height:40px;min-width:40px}.sl input{height:34px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Materials">
+    <div class="brandrow"><span class="brand">See-through laptop</span><button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" id="list" aria-label="Materials"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top"><div class="bgrow"><div class="seg" id="bgs" role="group" aria-label="Background"></div><input type="color" class="own" id="bgOwn" aria-label="Any background colour" title="Any background colour"></div><span class="what" id="what"></span><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="send">Send back</button></div>
+    <div class="stage"><canvas id="view3d" tabindex="0" role="img" aria-label="Your laptop in 3D. Drag or use the arrow keys to turn it."></canvas><div id="wait">Loading the 3D laptop</div><div class="zoom" id="zoom"><button type="button" id="out" aria-label="Further away">&minus;</button><button type="button" id="in" aria-label="Closer">+</button><button type="button" id="front">Reset view</button></div></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs"><span style="padding:7px 8px;font-weight:500">Material</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the controls" title="Hide the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div class="pane"><h2 id="mName"></h2><p id="mNote"></p><label class="cr" id="tintRow"><span>Colour</span><input type="color" id="tint"></label><div id="sliders"></div><div class="acts"><button type="button" id="like">Like this one</button><button type="button" id="reset">Reset</button></div>
+      <label class="cr"><span>Show the parts inside</span><input type="checkbox" id="inside"></label><label class="sl"><span>Open and close the lid</span><input type="range" id="s-lid" min="2" max="135" step="1"></label><label class="nt" for="note">What would you change?</label><textarea id="note" rows="4" placeholder="More glow, thinner, another colour"></textarea></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the controls" title="Show the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script>window.MODEL = 'GLBDATA';</script>
+<script>APP</script>
+</body>
+</html>
