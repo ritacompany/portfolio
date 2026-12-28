@@ -1,0 +1,18 @@
+// Opens the site's real home page and draws its own laptop in each look, on the way to the browser only. site/ is not touched.
+// Usage: node shoot.cjs <out folder> [looks, comma separated] [hover steps, comma separated]
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'), [out, only, steps = '0'] = process.argv.slice(2), root = path.resolve(__dirname, '../../../site');
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.glb': 'model/gltf-binary', '.json': 'application/json' };
+const patch = (s) => { const sub = (a, b) => { if (s.split(a).length !== 2) throw new Error('no single match: ' + a); s = s.replace(a, b); }; sub('place(d); renderer.render(scene, camera); };', 'place(d); d.paint ? d.paint() : renderer.render(scene, camera); };'); return s; };
+const srv = http.createServer((q, r) => { try { const u = new URL(q.url, 'http://x').pathname, f = u.startsWith('/between/') ? path.join(__dirname, u.slice(9)) : path.join(root, u.endsWith('/') ? u + 'index.html' : u); let b = fs.readFileSync(f); if (u.endsWith('work-devices.js')) b = patch(b.toString()); r.writeHead(200, { 'content-type': T[path.extname(u) || '.html'] || 'text/plain' }).end(b); } catch { r.writeHead(404).end(); } });
+srv.listen(0, '127.0.0.1', async () => { fs.mkdirSync(out, { recursive: true }); const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), p = await b.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 2, reducedMotion: 'reduce' }); let bad = 0;
+  p.on('pageerror', (e) => { bad++; console.log('ERR', e.message); }); p.on('console', (m) => { if (m.type() === 'error' && !/404/.test(m.text())) { bad++; console.log(m.text().slice(0, 600)); } });
+  await p.goto(`http://127.0.0.1:${srv.address().port}/`); const c = p.locator('.wg-card[data-card=framework]'); await c.scrollIntoViewIfNeeded(); await p.waitForFunction(() => window.__workDevices?.find((d) => d.kind === 'laptop')?.screenIs === 'his', null, { timeout: 60000 }); await p.mouse.move(5, 5); await p.waitForTimeout(500);
+  console.log('card', JSON.stringify(await c.evaluate((e) => { const a = e.getBoundingClientRect(), b = e.querySelector('canvas').getBoundingClientRect(); return [(b.x - a.x) / a.width, (b.y - a.y) / a.height, b.width / a.width, b.height / a.height, a.width / a.height]; })));
+  for (const l of (only || 'now,surface,dots,stepped,low').split(',')) for (const h of steps.split(',')) {
+    const u = await p.evaluate(async ([l, h]) => { const k = await import('/between/looks.js'), d = __workDevices.find((d) => d.kind === 'laptop'); const v = k.LOOKS[l]?.voxels ? (await import('/between/voxels.js')).build : null;
+      window.__paints ??= {}; d.voxShow?.(false); d.paint = window.__paints[l] ??= k.make(d, l, v); d.voxShow?.(!!v); d.h = h; d.x = h; const S = { lift: 1.135, side: 9.4 };
+      // the card's own rest pose, then its hover turn and growth
+      d.pose0 ??= d.pivot.quaternion.clone(); const q = new d.pivot.quaternion.constructor(); q.set(0, Math.sin(S.side * h * Math.PI / 360), 0, Math.cos(S.side * h * Math.PI / 360)); d.pivot.quaternion.copy(d.pose0).premultiply(q); d.pivot.scale.setScalar(1 + (S.lift - 1) * h); d.pivot.updateMatrixWorld(true);
+      d.draw(); const cv = d.renderer.domElement; d.draw(); return cv.toDataURL('image/png'); }, [l, +h]);
+    fs.writeFileSync(`${out}/${l}-${h}.png`, Buffer.from(u.split(',')[1], 'base64')); if (h === '0') await c.screenshot({ path: `${out}/${l}-card.png` }); console.log(l, h); }
+  await b.close(); srv.close(); process.exitCode = bad ? 1 : 0; });

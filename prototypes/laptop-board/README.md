@@ -1,14 +1,18 @@
-# Graphic style board
+# Laptop, between real and pixel
 
-Chadwick picks a graphic style for the site's 3D objects, starting with the laptop on the Framework card. The styles come from the two screenshots of 27 December. Nothing under `site/` is changed.
+Chadwick wants the laptop already on the Framework card changed so its style sits between pixel and the realistic look it has now. His words, 28 December: "something that stylistically was in between pixel and like more of a realistic" look, and "not to copy these designs". The six pictures he sent were only suggested directions. Nothing under `site/` is changed.
 
-The laptop is the same in every option. `styles/keys.json` and the numbers in `styles/styles.py` are measured from `site/assets/work/laptop.glb`: footprint, lid, 78 keys, trackpad and notch, in a pose close to the card's. Only surface, light, colour and drawing treatment change. B and E merge the keys into fewer, fatter ones.
+- `between/looks.js`: redraws the site's own laptop in four ways, on top of the card's normal render. A is pixel surface, B dotted light, C stepped shape and D low resolution.
+- `between/voxels.js`: C's body, built from small steps measured off the real model.
+- `between/shoot.cjs`: opens the real home page with a look switched on and saves pictures. `node shoot.cjs <folder> <looks> <hover steps>`.
+- `between/check.cjs` and `between/GATES.md`: the checks.
+- `page/src.html` and `build.py`: the board. `page/index.html` is the built file. The pick is kept in the page's database at `board/between`.
 
-- `styles/styles.py`: `python styles.py <style> <folder> <picture|green>` renders one style. It needs `pip install bpy numpy pillow`.
-- `styles/finish.py`: `python finish.py <folder> page/img` adds C's dots, E's grain, F's pixels and the shadow fade.
-- `page/src.html` and `build.py`: the board. `page/index.html` is the built file. Picks are kept in the page's database at `board/styles`.
+Not tested yet: how smoothly the looks run on a real graphics card.
+
+Earlier rounds, all rejected and kept for reference:
+
+- `first-attempt/`: six different laptops.
+- `match/`: one of the pictures copied exactly.
+- `styles/`: one laptop drawn in the six picture styles. Its board is in `styles/board/`.
 - `reference/`: the six pictures.
-- `match/`: style A rebuilt to copy its picture's own laptop. Useful as proof, not what was asked.
-- `first-attempt/`: six different laptops, rejected on 28 December.
-
-His correction, 28 December: "the point isnt the laptop. its the styles". Hold the object still and change only the style.
