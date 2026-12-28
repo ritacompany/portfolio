@@ -67,6 +67,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR outside
   EXPECT: OUTSIDE_OK
   EVIDENCE: 28 Dec, OUTSIDE_OK. Before the fix the name size, rename and duplicate parts failed
+- [x] F1q: what two fresh testers found on a copy of this version, each fault repeated and fixed: full window only looks, text he adds can be read, names keep their corner and take the same margin, pictures stay in the middle and keep their shape, the main box is found from another page
+  CHECK: node check.mjs BUILD_DIR testers
+  EXPECT: TESTERS_OK
+  EVIDENCE: 28 Dec, TESTERS_OK
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
