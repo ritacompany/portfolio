@@ -91,6 +91,16 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR leads
   EXPECT: LEADS_OK
   EVIDENCE: 28 Dec, LEADS_OK on copies of his real board
+- [ ] F1w: his "build from where i am": his board of 23:11 UTC opens with nothing moved and is kept as his-board-now.fig
+  CHECK: node check.mjs BUILD_DIR inside
+  EXPECT: INSIDE_OK
+- [ ] F1x: his "changing the stroke of the the net in the safety net object, etc. but for all elements": every visible part of all eleven pictures can be recoloured, made thicker or thinner, hidden and selected, one picture at a time or all together
+  CHECK: node check.mjs BUILD_DIR inside
+  EXPECT: INSIDE_OK
+- [ ] F1y: his "play with these as a grid and control spcing between squares and inner square": the boxes have space across and down, size and room around the picture; the net has squares across and down and their size; repeated pieces in the other pictures have spacing, size and inner size
+  CHECK: node check.mjs BUILD_DIR spacing
+  EXPECT: SPACING_OK
+- [ ] F1z: two fresh testers used it, what they found is fixed
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
