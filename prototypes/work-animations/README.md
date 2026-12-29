@@ -1,6 +1,6 @@
 # Works section motion
 
-Ideas for how the objects in the works section turn in space, on a copy of the real home page. Chadwick's words, 29 December: "the work section animations were for the object itself nott he screen i already have plans for the screen. i am talking about things like the laptop automatically rotating on its x axis in a circle fr instance but then this also has to do with scrolling behavior as well potentialy." The first round, about the screen, is in git history.
+Ideas for how the objects in the works section turn in space, on a copy of the real home page. Chadwick's words, 29 December: "the work section animations were for the object itself nott he screen i already have plans for the screen. i am talking about things like the laptop automatically rotating on its x axis in a circle fr instance but then this also has to do with scrolling behavior as well potentialy." The first round, about the screen, is in git history. The turntable is their favourite so far, and the page opens on it live, without the big title, to compare the three scroll behaviours by hand.
 
 Live page: https://claude.ai/artifact/B9U3RZYiujhdCp25X1sVXH (private to Chadwick).
 

@@ -17,26 +17,26 @@ const SCROLLS = [
 const ARRIVALS = [
   { id: 'none', name: 'As today', what: 'The section is already there when you scroll to it.' },
   { id: 'lines', name: 'Drawn in', what: 'The thin lines draw first, then each card’s words and object fade in, one card after the other.' },
-  { id: 'light', name: 'Passing light', what: 'The title lights up letter by letter, then the hover look passes once through all three cards.' },
+  { id: 'light', name: 'Passing light', what: 'The title lights up letter by letter if it is on, then the hover look passes once through all three cards.' },
   { id: 'open', name: 'Opens up', what: 'As you scroll in, the laptop opens while the square and the phone stand up.' },
 ];
 const LISTS = [['turn', KINDS, 'turns'], ['scroll', SCROLLS, 'scrolls'], ['arrive', ARRIVALS, 'arrivals']];
 const FIELDS = [['lap', 'Once round takes', 4, 40, 1, 's'], ['linger', 'Extra time facing you', 0, .9, .05, ''], ['push', 'Push from scrolling', 0, 4, .1, 'turns'], ['behind', 'Each one follows by', 0, .3, .01, 'turns'], ['turn', 'Hover turn', 0, 40, .1, '°'], ['grow', 'Hover grow', 0, 40, .5, '%'], ['beat', 'Hover takes', 300, 1500, 1, 'ms']];
-const st = Tool.store('works-motion-v2', { view: 'films', turn: 'spin', scroll: 'push', who: 'all', arrive: 'none', move: 'shared', rate: 1, laptop: LAPTOPS[0].name, owns: [], rule: {}, notes: '', w: innerWidth < 700 ? 390 : innerWidth < 1000 ? 768 : 1440, at: 0 });
+const st = Tool.store('works-motion-v3', { view: 'live', title: false, sideHidden: true, panelHidden: true, turn: 'spin', scroll: 'push', who: 'all', arrive: 'none', move: 'shared', rate: 1, laptop: LAPTOPS[0].name, owns: [], rule: {}, notes: '', w: innerWidth < 700 ? 390 : innerWidth < 1000 ? 768 : 1440, at: 0 });
 const S = () => st.get(), rule = () => ({ ...RULE, ...S().rule }), mine = (id) => S().owns.find((l) => 'mine:' + l.name === id), laptop = () => mine(S().laptop) || LAPTOPS.find((l) => l.name === S().laptop) || LAPTOPS[0];
 
 // ---- the live copy
 let ready = false, playFirst = false; const frame = $('frame'), say = (m) => frame.contentWindow?.postMessage({ work: 1, ...m }, '*');
-const push = () => ready && say({ set: { turn: S().turn, scroll: S().scroll, who: S().who, arrive: S().arrive, move: S().move, rate: S().rate, rule: rule(), laptop: laptop().s } });
+const push = () => ready && say({ set: { title: S().title, turn: S().turn, scroll: S().scroll, who: S().who, arrive: S().arrive, move: S().move, rate: S().rate, rule: rule(), laptop: laptop().s } });
 const load = () => { if (!frame.getAttribute('src')) { $('wait').textContent = 'Loading your page'; frame.src = 'home/page.html'; setTimeout(() => { if (!ready) $('wait').textContent = 'Still loading. The 3D parts can take a moment.'; }, 12000); } };
 addEventListener('message', (e) => { if (e.source !== frame.contentWindow || !e.data?.work) return; if (e.data.key) press(e.data.key); if (e.data.ready) { ready = true; push(); say({ home: 1 }); $('wait').hidden = true; if (playFirst) setTimeout(() => say({ play: 1 }), 500); if (e.data.reduced) note = 'Your computer asks for less motion, so everything stays at rest.'; draw(); } });
 let note = '';
-function fit() { if (S().view !== 'live') return; const w = S().w, h = w === 390 ? 844 : w === 768 ? 1024 : 900, live = $('live'), W = live.clientWidth, H = innerWidth > 900 ? live.clientHeight : innerHeight * .5, k = Math.min(1, W / w, H / h); Object.assign(frame.style, { width: w + 'px', height: h + 'px', transform: `scale(${k})` }); Object.assign($('box').style, { width: w * k + 'px', height: h * k + 'px' }); }
+function fit() { if (S().view !== 'live') return; const w = S().w, h = w === 390 ? (innerWidth > 900 ? 844 : 640) : w === 768 ? 1024 : 900, live = $('live'), W = live.clientWidth, H = innerWidth > 900 ? live.clientHeight - $('bar').offsetHeight - 14 : innerHeight * .56, k = Math.min(1, W / w, H / h); Object.assign(frame.style, { width: w + 'px', height: h + 'px', transform: `scale(${k})` }); Object.assign($('box').style, { width: w * k + 'px', height: h * k + 'px' }); }
 new ResizeObserver(fit).observe($('stage')); addEventListener('resize', fit);
 
 // ---- the films
 const reel = (title, sub, list, k) => `<section><h2>${title}</h2><p class="sub">${sub}</p><div class="fgrid ${k}">${list.map((o) => film(o, k)).join('')}</div></section>`;
-$('films').innerHTML = reel('How they turn', 'By themselves, with nobody scrolling. All three cards turn the same way.', KINDS.slice(1), 'turn') + reel('What scrolling does', 'Shown on the turntable. Each one works with any turn.', SCROLLS.slice(1), 'scroll') + reel('How the section arrives', 'The three from last time. They work with any turn.', ARRIVALS.slice(1), 'arrive');
+$('films').innerHTML = reel('How they turn', 'By themselves, with nobody scrolling. All three cards turn the same way.', KINDS.slice(1), 'turn') + reel('What scrolling does', 'Shown on the turntable. Each one works with any turn.', SCROLLS.slice(1), 'scroll') + reel('How the section arrives', 'Filmed with the big title on, because two of them use it. They work without it and with any turn.', ARRIVALS.slice(1), 'arrive');
 function film(o, k) { return `<article class="film"><video src="films/${k}-${o.id}.mp4" poster="films/${k}-${o.id}.jpg" muted loop playsinline preload="metadata" aria-label="${esc(o.name)}, a silent film"></video><div class="t"><h3>${esc(o.name)}</h3><p>${esc(o.what)}</p><button class="solid" type="button" data-try="${k}:${o.id}">Try it on your page</button></div></article>`; }
 const calm = matchMedia('(prefers-reduced-motion: reduce)'); const roll = () => all('.film video').forEach((v) => { v.controls = calm.matches; if (S().view === 'films' && !calm.matches) v.play().catch(() => { v.controls = true; }); else v.pause(); });
 
@@ -46,6 +46,7 @@ $('fields').innerHTML = FIELDS.map(([k, n, a, b, s, u]) => `<label class="nf wid
 function draw() {
   const s = S(), touch = !matchMedia('(hover: hover)').matches;
   for (const [k, list, box] of LISTS) $(box).innerHTML = list.map((o) => row(o, o.id === s[k], k)).join('');
+  $('feel').innerHTML = SCROLLS.slice(1).map((o) => `<button type="button" data-feel="${o.id}" aria-pressed="${o.id === s.scroll}" title="${esc(o.what)}">${esc(o.name)}</button>`).join(''); $('title').checked = s.title;
   $('about').textContent = LISTS.slice(0, 2).map(([k, list]) => list.find((o) => o.id === s[k]).what).join(' '); $('hoverHint').textContent = touch ? 'With no mouse the objects just turn. A tap opens the case study.' : 'Move your mouse over a card and its object comes round to face you.';
  $('stage').dataset.view = document.querySelector('.app').dataset.view = s.view; $('films').hidden = s.view !== 'films'; $('live').hidden = s.view !== 'live'; $('widths').hidden = $('play').hidden = s.view !== 'live'; $('what').textContent = s.view === 'live' ? note : '';
   for (const [k, v] of [['view', s.view], ['w', s.w], ['move', s.move], ['rate', s.rate], ['who', s.who]]) all(`[data-${k}]`).forEach((b) => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', String(b.dataset[k] === String(v))));
@@ -56,11 +57,11 @@ function draw() {
 }
 const change = (p, again) => { st.set({ ...p, at: Date.now() }); draw(); if (ready) { push(); if (again) setTimeout(() => say({ play: 1 }), 60); } else playFirst = !!again; keep(); };
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-    if (d.view) change({ view: d.view }); else if (d.w) { change({ w: +d.w }); setTimeout(() => say({ home: 1 }), 250); } else if (d.move) change({ move: d.move }); else if (d.rate) change({ rate: +d.rate });
-  else if (d.who) change({ who: d.who }); else if (d.turn) pick({ turn: d.turn }); else if (d.scroll) pick({ scroll: d.scroll }, d.scroll !== 'alone'); else if (d.arrive) change({ arrive: d.arrive, view: 'live' }, true); else if (d.drop) { const owns = S().owns.filter((l) => 'mine:' + l.name !== d.drop); change({ owns, laptop: S().laptop === d.drop ? LAPTOPS[0].name : S().laptop }); } else if (d.laptop) change({ laptop: d.laptop, view: 'live' });
+    if (d.feel) pick({ scroll: d.feel }); else if (d.view) change({ view: d.view }); else if (d.w) { change({ w: +d.w }); setTimeout(() => say({ home: 1 }), 250); } else if (d.move) change({ move: d.move }); else if (d.rate) change({ rate: +d.rate });
+  else if (d.who) change({ who: d.who }); else if (d.turn) pick({ turn: d.turn }); else if (d.scroll) pick({ scroll: d.scroll }); else if (d.arrive) change({ arrive: d.arrive, view: 'live' }, true); else if (d.drop) { const owns = S().owns.filter((l) => 'mine:' + l.name !== d.drop); change({ owns, laptop: S().laptop === d.drop ? LAPTOPS[0].name : S().laptop }); } else if (d.laptop) change({ laptop: d.laptop, view: 'live' });
   else if (d.try) { const [k, v] = d.try.split(':'); pick({ [k]: v }, k !== 'turn'); } });
 all('[data-f]').forEach((i) => { i.addEventListener('input', () => { const v = +i.value; if (i.value === '' || !Number.isFinite(v)) return; change({ rule: { ...S().rule, [i.dataset.f]: Math.max(+i.min, Math.min(+i.max, v)) } }); }); i.addEventListener('blur', () => { i.value = rule()[i.dataset.f]; }); });
-$('play').onclick = () => say({ play: 1 }); $('reset').onclick = () => change({ rule: {} }); $('notes').oninput = () => { st.set({ notes: $('notes').value, at: Date.now() }); keep(); };
+$('title').onchange = () => { change({ title: $('title').checked }); setTimeout(() => say({ home: 1 }), 120); }; $('play').onclick = () => say({ play: 1 }); $('reset').onclick = () => change({ rule: {} }); $('notes').oninput = () => { st.set({ notes: $('notes').value, at: Date.now() }); keep(); };
 
 // ---- a laptop from the designer: its settings file, or the whole text of a Send back
 function bring(text, name) { let o = null; const from = text.indexOf('{'); for (let i = from; i >= 0 && i < text.length && !o; i = text.indexOf('{', i + 1)) for (let j = text.lastIndexOf('}'); j > i && !o; j = text.lastIndexOf('}', j - 1)) { try { const r = JSON.parse(text.slice(i, j + 1)); if (r && typeof r === 'object') o = r; } catch { if (i !== from) break; } }
@@ -69,13 +70,13 @@ function bring(text, name) { let o = null; const from = text.indexOf('{'); for (
 $('use').onclick = () => bring($('paste').value); $('open').onclick = () => $('file').click(); $('file').onchange = async () => { const f = $('file').files[0]; if (f) bring(await f.text(), f.name.replace(/\.json$/, '')); $('file').value = ''; };
 
 // ---- hand back
-const words = () => { const s = S(), r = rule(), name = ([k, list]) => list.find((o) => o.id === s[k]).name; return ['Works section motion, my pick', `How they turn: ${name(LISTS[0])}`, `What scrolling does: ${name(LISTS[1])}`, `Who turns: ${s.who === 'all' ? 'all three' : 'the laptop only'}`, `How the section arrives: ${name(LISTS[2])}`, `Hover: ${s.move === 'shared' ? 'all move the same' : 'as today'}`, `Laptop: ${laptop().name}`, `Numbers: ${FIELDS.map(([k, n, , , , u]) => `${n.toLowerCase()} ${r[k]}${u === '°' || u === '%' || !u ? '' : ' '}${u}`).join(', ')}`, ...(s.notes.trim() ? ['', 'Notes:', s.notes.trim()] : []), ...(mine(s.laptop) ? ['', 'Settings file for the laptop:', JSON.stringify({ laptopDesigner: 1, name: laptop().name, settings: laptop().s })] : [])].join('\n'); };
-$('send').onclick = () => { const text = words(); Tool.send('Send back to the chat', text); doc('sent2').then((d) => d?.set({ text, at: Date.now() })).catch(() => {}); };
+const words = () => { const s = S(), r = rule(), name = ([k, list]) => list.find((o) => o.id === s[k]).name; return ['Works section motion, my pick', `How they turn: ${name(LISTS[0])}`, `What scrolling does: ${name(LISTS[1])}`, `The big title: ${s.title ? 'shown' : 'hidden'}`, `Who turns: ${s.who === 'all' ? 'all three' : 'the laptop only'}`, `How the section arrives: ${name(LISTS[2])}`, `Hover: ${s.move === 'shared' ? 'all move the same' : 'as today'}`, `Laptop: ${laptop().name}`, `Numbers: ${FIELDS.map(([k, n, , , , u]) => `${n.toLowerCase()} ${r[k]}${u === '°' || u === '%' || !u ? '' : ' '}${u}`).join(', ')}`, ...(s.notes.trim() ? ['', 'Notes:', s.notes.trim()] : []), ...(mine(s.laptop) ? ['', 'Settings file for the laptop:', JSON.stringify({ laptopDesigner: 1, name: laptop().name, settings: laptop().s })] : [])].join('\n'); };
+$('send').onclick = () => { const text = words(); Tool.send('Send back to the chat', text); doc('sent3').then((d) => d?.set({ text, at: Date.now() })).catch(() => {}); };
 
 // ---- also kept with the page, so another computer opens where he left off
 let db; const doc = async (id) => { db ??= window.claude?.use ? window.claude.use('db').catch(() => null) : Promise.resolve(null); return (await db)?.doc('motion/' + id) || null; }; let t = 0;
-function keep() { clearTimeout(t); t = setTimeout(() => doc('state2').then((d) => d?.set(JSON.parse(JSON.stringify(S())))).catch(() => {}), 900); }
-doc('state2').then((d) => d?.get()).then((x) => { const v = x?.exists && x.data(); if (v && v.turn && v.at > (S().at || 0)) { const { sideHidden, panelHidden, panelW, w, ...rest } = v; st.set(rest); draw(); push(); } }).catch(() => {});
+function keep() { clearTimeout(t); t = setTimeout(() => doc('state3').then((d) => d?.set(JSON.parse(JSON.stringify(S())))).catch(() => {}), 900); }
+doc('state3').then((d) => d?.get()).then((x) => { const v = x?.exists && x.data(); if (v && v.turn && v.at > (S().at || 0)) { const { sideHidden, panelHidden, panelW, w, ...rest } = v; st.set(rest); draw(); push(); } }).catch(() => {});
 addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,dialog') || e.metaKey || e.ctrlKey || e.altKey) return; press(e.key); }); function press(k) { const o = KINDS.find((s) => s.name[1] === '.' && s.name[0].toLowerCase() === String(k).toLowerCase()); if (o) pick({ turn: o.id }); }
 // scrolling can only change something that turns: picking a scroll behaviour starts the turntable, and standing still clears it
 function pick(p, again) { if (p.turn === 'still') p.scroll = 'alone'; if (p.scroll && p.scroll !== 'alone' && S().turn === 'still' && !p.turn) p.turn = 'spin'; change({ ...p, view: 'live' }, again); }

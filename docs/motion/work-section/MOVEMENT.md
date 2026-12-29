@@ -1,7 +1,7 @@
 # How things move in the works section
 
 One rule for all three cards and the objects on them: laptop, square and phone. The numbers live in `prototypes/work-animations/src/rule.js`; `node checks/rule-matches.mjs` there fails if this page and the code disagree.
-Status: proposed on 29 December. Chadwick has not picked a turn yet, so nothing on the live site follows it.
+Status: proposed on 29 December. Chadwick's favourite turn is the turntable ("The turntable is great"). They are still choosing what scrolling does, so nothing on the live site follows this yet.
 The motion belongs to the objects. The picture on the laptop's screen is not part of it: Chadwick has their own plans for the screen.
 
 ## In one line
@@ -33,6 +33,8 @@ Four behaviours to choose from. Each works with any turn.
 - **Brings it to rest.** It comes in with its back to you, makes half a turn and stops facing you when the card is 6 percent of the window below the middle. It starts to turn away again 24 percent above it.
 
 A card that is already in view before anyone scrolls starts out facing you.
+
+The turn follows the site's own smooth scrolling (Lenis in `site/js/home-motion.js`), at its exact position. The browser rounds the page's position to whole pixels, and a turn tied to that would step. With less motion set there is no smooth scrolling, as on the site today.
 
 ## The mouse
 

@@ -20,7 +20,8 @@
 .film h3{font-size:var(--fs-l);letter-spacing:-.01em}
 .film p{color:var(--muted);flex:1}
 .film .solid{margin-top:8px;align-self:start}
-.live{position:relative;flex:1;display:grid;place-items:center;overflow:hidden}
+.live{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
+.bar{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap}.bar .label{padding:0;margin:0}.bar .sw{gap:8px;margin-left:10px}
 .live .box{position:relative;overflow:hidden;border-radius:12px;background:#040405;outline:1px solid var(--line)}
 .live iframe{border:0;display:block;transform-origin:0 0;background:#040405}
 .live .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:#040405}
@@ -34,7 +35,7 @@
 .nf .u{padding-right:10px;font-size:var(--fs-s);color:var(--dim)}
 .msg{font-size:var(--fs-s);color:var(--muted);min-height:18px}
 @media (max-width:900px){body{overflow:visible}.app[data-view=live] .centre{display:contents}.app[data-view=live] .stage{order:-1;position:sticky;top:0;z-index:5;background:var(--stage);border-bottom:1px solid var(--line)}.app[data-view=live] .top{position:static}.stage[data-view=live]{padding:12px}.live{flex:none;width:100%}.fgrid,.fgrid.turn{grid-template-columns:minmax(0,1fr)}.fgrid.turn .film:last-child{flex-direction:column;align-items:stretch;gap:0}.fgrid.turn .film:last-child video{width:100%}.seg button{min-height:38px}.sw{min-height:44px}.nf{height:44px}.nf input{font-size:16px}textarea{font-size:16px}}
-@media (max-width:560px){.fgrid{gap:12px}.film{padding:6px}.film .t{padding:10px 6px 6px}.top .seg{flex:1 1 100%}.top .seg button{flex:1}}
+@media (max-width:560px){.live{gap:8px}.bar .label{display:none}.bar .seg{flex:1 1 100%}.bar .seg button{flex:1}.bar .sw{margin:0;min-height:36px}.fgrid{gap:12px}.film{padding:6px}.film .t{padding:10px 6px 6px}.top .seg{flex:1 1 100%}.top .seg button{flex:1}}
 </style>
 </head>
 <body>
@@ -50,7 +51,7 @@
   <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the ideas" title="Show the ideas"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
   <main class="centre">
     <div class="top">
-      <div class="seg" role="group" aria-label="View"><button type="button" data-view="films">Side by side</button><button type="button" data-view="live">On your page</button></div>
+      <div class="seg" role="group" aria-label="View"><button type="button" data-view="live">On your page</button><button type="button" data-view="films">Films</button></div>
       <div class="seg" role="group" aria-label="Page width" id="widths"><button type="button" data-w="1440">Desktop</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="390">Phone</button></div>
       <button class="ghost" type="button" id="play">Play the scroll</button>
       <span class="what" id="what"></span>
@@ -59,7 +60,7 @@
     </div>
     <div class="stage" id="stage" data-scroll-ok>
       <div class="films" id="films"></div>
-      <div class="live" id="live" hidden><div class="box" id="box"><iframe id="frame" title="Your home page with this motion"></iframe><div class="wait" id="wait">Loading your page</div></div></div>
+      <div class="live" id="live" hidden><div class="bar" id="bar"><span class="label" id="feelLabel">Scrolling</span><div class="seg" role="group" aria-labelledby="feelLabel" id="feel"></div><label class="sw">Big title <input type="checkbox" id="title"></label></div><div class="box" id="box"><iframe id="frame" title="Your home page with this motion"></iframe><div class="wait" id="wait">Loading your page</div></div></div>
     </div>
   </main>
   <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" tabindex="0"></div>

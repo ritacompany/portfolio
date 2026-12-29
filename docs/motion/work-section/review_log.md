@@ -54,3 +54,22 @@ Open:
 - P2: the white square is flat, so it thins to a line when it is edge on.
 - P2: the backs and undersides of the laptops are plain.
 - P2: at the highest hover numbers in the panel the laptop covers the card's name.
+
+## Round 4, feeling the scroll
+
+Chadwick's answer to round 3: the turntable is great, they want to feel the three scroll behaviours by hand, without the big title and with the site's smooth scrolling on.
+
+Changed:
+- The page opens on the live section with the turntable. One control above it switches between Pushes it, Drives it and Brings it to rest. The page stays where it is and the objects carry on from where they are.
+- The big title is hidden and its space is closed, in the copy only. A switch brings it back.
+- The turn follows the smooth scrolling at its exact position. It used the browser's rounded position before, which steps.
+- The three scroll films were made again without the big title.
+
+Measured in the page inside the page, with real wheel events: one wheel tick of 100 pixels eases over 53 frames, the biggest step is 9.5 pixels, and the turn never changes speed by more than 0.4 degrees from one frame to the next. With less motion set, smooth scrolling is off.
+
+Looked at by the builder at 1440, 768 and 390, and in the three films. No new fresh eyes round: the turns themselves are the ones reviewed in round 3.
+
+Open:
+- P1: with Drives it, someone who stops scrolling early is still left looking at a back.
+- P2: the backs of the laptops are still plain. The laptop designer's session is adding detail to them.
+- P2: not felt on a real graphics card or inside claude.ai by the builder. Chadwick's own scroll is that test.

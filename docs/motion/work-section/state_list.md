@@ -5,7 +5,7 @@
 - Turntable, 14 s: facing you, right side, the lid's back, left side, facing you. Slow at the front and quicker at the back.
 - Sway, 8.4 s: 20 degrees one way, back through the middle, 20 degrees the other way, with a small drift up and down.
 
-## What scrolling does (films scroll-*, on the turntable)
+## What scrolling does (films scroll-*, on the turntable, without the big title)
 - 0 to 0.5 s nobody scrolls, to 3.1 s scroll down until the cards are in the middle, to 4.9 s nobody scrolls, to 6 s a little further, to 6.6 s nobody scrolls, to 9.2 s scroll back up.
 - Pushes it: turning all the time, faster while scrolling down, the other way after scrolling up.
 - Drives it: only turns while the page moves and turns back on the way up.

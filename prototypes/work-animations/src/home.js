@@ -11,7 +11,7 @@ import { FreeLaptop, Laptop, TODAY, clean, renderer } from './laptop.js';
 const section = document.querySelector('.wg'), title = section.querySelector('.wg__title'), grid = section.querySelector('.wg__grid'), CARDS = [...section.querySelectorAll('.wg-card')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const tell = (m) => parent.postMessage({ work: 1, ...m }, '*'), rad = (d) => d * Math.PI / 180;
-const O = { turn: 'spin', scroll: 'alone', who: 'all', arrive: 'none', move: 'shared', rate: 1, laptop: clean({}), rule: { ...RULE } };
+const O = { turn: 'spin', scroll: 'push', title: false, who: 'all', arrive: 'none', move: 'shared', rate: 1, laptop: clean({}), rule: { ...RULE } };
 
 // ---- time: one clock for everything here, so slow motion slows all of it
 let T = 0, last = 0, raf = 0; const beat = () => O.rule.beat, stats = window.__work = { draws: 0, frames: 0, O };
@@ -28,7 +28,7 @@ const cv = document.createElement('canvas'), pen = cv.getContext('2d'); cv.setAt
 const st = document.createElement('style'); st.textContent = `[data-card=framework] > :not(canvas){position:relative;z-index:1}[data-card=framework]{overflow:hidden}
 .wg{position:relative}.wg-card .wg-card__ph{transition:background-color var(--wg-fade) var(--ease-quart-out)!important;transform:none}.wg-card__arrow{transition-timing-function:var(--ease-quart-out)!important}
 .wa{position:absolute;inset:0;pointer-events:none;z-index:2}.wa i{position:absolute;background:var(--neutral-675);display:block}.wa b{position:absolute;height:1px;width:34%;left:0;background:linear-gradient(90deg,transparent,var(--neutral-050) 70%,transparent);opacity:0}
-.wg.is-drawing{--wg-rule:transparent}`; document.head.append(st);
+.wg.is-drawing{--wg-rule:transparent}.wg.no-title .wg__title{display:none}`; document.head.append(st);
 lap.el.querySelector('.wg-card__media').classList.add('has-device');
 let L = null, W = 0, H = 0, sharp = 0, slow = 0, gaps = [];
 let tallest = 0; const stand = () => { if (!L) return; L.update(O.laptop); L.own = null; tallest = L.tall(O.laptop); L.centre(); fit(); };
@@ -69,6 +69,9 @@ function drawPhone() {
 
 // ---- turning. One clock turns all three and each follows it a little behind the one before. The mouse brings an object round to face
 // you by the short way; when it leaves, the object catches up with the others. Off screen nothing turns and nothing is drawn
+// where the page is, from the site's own smooth scrolling (Lenis, js/home-motion.js). The browser rounds its own number to whole pixels,
+// which would make a turn that follows it step
+const at_ = () => { const l = window.__hm?.lenis; return l ? l.animatedScroll : scrollY; };
 let round = 0, pushed = 0, way = 1, lastY = scrollY;
 const spins = (c) => O.turn !== 'still' && !reduced && (O.who === 'all' || c === lap), alone = () => O.scroll === 'alone' || O.scroll === 'push';
 function own(c) { return spins(c) || c.turn.t % 1 ? TURNS[O.turn](c.turn.t, O.rule.linger) : null; }
@@ -77,7 +80,7 @@ const inView = (c) => { const r = c.el.getBoundingClientRect(); c.on = r.bottom 
 // a card already in view before anyone scrolls starts out facing you, so the scroll counts from there
 const anchor = () => { for (const c of cards) { const s = inView(c) - scrollY / innerHeight; c.start = s > -.5 ? Math.min(0, s) : 0; } };
 function turning(dt) { // seconds. Says whether anything on screen still turns
-  const y = scrollY, ds = (y - lastY) / innerHeight, self = alone(); lastY = y; let speed = 0, busy = false; const at = cards.map(inView), any = cards.some((c) => c.on);
+  const y = at_(), slip = y - scrollY, ds = (y - lastY) / innerHeight, self = alone(); lastY = y; let speed = 0, busy = false; const at = cards.map((c) => inView(c) + slip / innerHeight), any = cards.some((c) => c.on);
   if (O.scroll === 'push' && Math.abs(ds) > 1e-4 && Math.abs(ds) < .6) { way = Math.sign(ds); pushed += ds * O.rule.push; }
   if (self && any && dt > 0) { const now = pushed * (1 - Math.exp(-dt / .8)); pushed -= now; speed = (O.scroll === 'push' ? way : 1) / (O.rule.lap * (O.turn === 'sway' ? .6 : 1)) + now / dt; round += speed * dt; }
   for (const c of cards) {
@@ -95,7 +98,7 @@ function turning(dt) { // seconds. Says whether anything on screen still turns
 const lay = document.createElement('div'); lay.className = 'wa'; lay.setAttribute('aria-hidden', 'true'); section.append(lay); let lines = [];
 function measure() { const s = section.getBoundingClientRect(), g = grid.getBoundingClientRect(), t = title.getBoundingClientRect(), li = CARDS.map((c) => c.parentElement.getBoundingClientRect()), across = li[1].top < li[0].bottom - 2, was = lines; lay.textContent = '';
   const add = (o, x, y, n, of) => { const e = document.createElement('i'); e.style.cssText = o === 'h' ? `left:${x}px;top:${y}px;width:${n}px;height:1px;transform-origin:0 0` : `left:${x}px;top:${y}px;height:${n}px;width:1px;transform-origin:0 0`; lay.append(e); return { o, e, of }; };
-  lines = [add('h', 0, t.top - s.top, s.width, 'title'), add('h', 0, g.top - s.top, g.width, 0)]; if (across) { li.slice(1).forEach((r, i) => lines.push(add('v', r.left - s.left, g.top - s.top, g.height, i + 1))); lines.push(add('v', g.right - s.left - 1, g.top - s.top, g.height, 3)); } else li.slice(1).forEach((r, i) => lines.push(add('h', 0, r.top - s.top, g.width, i + 1))); lines.push(add('h', 0, g.bottom - s.top - 1, g.width, across ? 'foot' : 3));
+  lines = [...(O.title ? [add('h', 0, t.top - s.top, s.width, 'title')] : []), add('h', 0, g.top - s.top, g.width, 0)]; if (across) { li.slice(1).forEach((r, i) => lines.push(add('v', r.left - s.left, g.top - s.top, g.height, i + 1))); lines.push(add('v', g.right - s.left - 1, g.top - s.top, g.height, 3)); } else li.slice(1).forEach((r, i) => lines.push(add('h', 0, r.top - s.top, g.width, i + 1))); lines.push(add('h', 0, g.bottom - s.top - 1, g.width, across ? 'foot' : 3));
   lines.forEach((l, i) => { l.m = was.length === lines.length ? was[i].m : new Move(1); }); lay.hidden = !section.classList.contains('is-drawing'); lines.across = across; }
 const drawLines = () => { for (const l of lines) l.e.style.transform = l.o === 'h' ? `scaleX(${l.m.v})` : `scaleY(${l.m.v})`; if (section.classList.contains('is-drawing') && lines.every((l) => l.m.v >= 1 && !l.m.on)) { section.classList.remove('is-drawing'); lay.hidden = true; } };
 // the light that runs along the hairlines in Passing light
@@ -126,11 +129,11 @@ const ARRIVE = {
 };
 // Opens up: how far each thing is open is how far it has come into view, and scrolling back closes it
 function scrub() { if (O.arrive !== 'open' || reduced) return; const vh = innerHeight, at = (r, i = 0, n = 1) => { const mid = r.top + r.height / 2, v = clamp((vh - mid) / (vh * .34)); return SCRUB(clamp((v - .09 * i) / (1 - .09 * (n - 1)))); };
-  const across = lines.across, top = title.getBoundingClientRect(), t = clock.title ? clock.title.v : at(top); for (const c of cards) { const r = c.el.getBoundingClientRect(); c.q = clock[c.i] ? clock[c.i].v : at(r, across ? c.i : 0, across ? 3 : 1); c.a.set(c.q - 1); const w = clamp((c.q - .3) / .5); c.w.forEach((x) => x.m.set(.0 + w)); } letters.forEach((l, i) => l.m.set(clamp((t - .12 * i) / .6)));
+  const across = lines.across, t = !O.title ? 1 : clock.title ? clock.title.v : at(title.getBoundingClientRect()); for (const c of cards) { const r = c.el.getBoundingClientRect(); c.q = clock[c.i] ? clock[c.i].v : at(r, across ? c.i : 0, across ? 3 : 1); c.a.set(c.q - 1); const w = clamp((c.q - .3) / .5); c.w.forEach((x) => x.m.set(.0 + w)); } letters.forEach((l, i) => l.m.set(clamp((t - .12 * i) / .6)));
   for (const l of lines) l.m.set(l.of === 'title' ? t : clamp(1.7 * (l.of === 'foot' ? cards[1].q : cards[Math.min(2, l.of || 0)].q))); if (lines.some((l) => l.m.v < 1)) { section.classList.add('is-drawing'); lay.hidden = false; } }
 // on a tall window some of the section is in view before anyone scrolls; that part opens by itself, over the usual arrival
 let clock = {}, opening = false; const lapOpen = () => { if (O.arrive === 'open') for (const c of cards) if (!seen.has(c) && c.q > .7) { seen.add(c); ARRIVE.open.card(c, 0); } }; const tall1 = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 + scrollY < innerHeight * .96; };
-function byItself() { clock = {}; if (O.arrive !== 'open' || reduced) return; if (tall1(title)) clock.title = new Move(0); for (const c of cards) if (tall1(c.el)) clock[c.i] = new Move(0); }
+function byItself() { clock = {}; if (O.arrive !== 'open' || reduced) return; if (O.title && tall1(title)) clock.title = new Move(0); for (const c of cards) if (tall1(c.el)) clock[c.i] = new Move(0); }
 const openUp = () => { if (O.arrive !== 'open') return; clock.title?.to(1, O.rule.arrive * beat(), T, SCRUB); cards.forEach((c) => clock[c.i]?.to(1, O.rule.arrive * 1.25 * beat(), T, SCRUB, O.rule.gap * (1 + (lines.across ? c.i : 0)) * beat())); kick(); };
 function check() { const vh = innerHeight; if (O.turn !== 'still' && !reduced) kick(); if (O.arrive === 'open' && !reduced) { openUp(); scrub(); kick(); }
   const tr = title.getBoundingClientRect(); if (!seen.has('title') && tr.top < vh * .92) { seen.add('title'); ARRIVE[O.arrive].title(); kick(); }
@@ -165,17 +168,21 @@ stats.cards = cards; stats.own = own; stats.dt = 0; stats.laptop = () => L; stat
 function set(m) {
   let again = false; if (m.rule) { O.rule = { ...RULE, ...m.rule }; } if (m.rate) O.rate = m.rate; section.style.setProperty('--wg-fade', O.rule.beat / O.rate + 'ms');
   if (m.move) { O.move = m.move; drawnAs = phoneAs = ''; } if (m.laptop) { O.laptop = clean(m.laptop); drawnAs = ''; if (L) stand(); }
-  if (m.who) O.who = m.who; if (m.turn && TURNS[m.turn] && m.turn !== O.turn) { O.turn = m.turn; again = true; if (L) stand(); } if (m.scroll && SCROLL[m.scroll] && m.scroll !== O.scroll) { O.scroll = m.scroll; again = true; }
+  if (m.who) O.who = m.who; if (m.title !== undefined && (!!m.title !== O.title || !stats.set)) { O.title = !!m.title; again = true; } section.classList.toggle('no-title', !O.title); if (m.turn && TURNS[m.turn] && m.turn !== O.turn) { O.turn = m.turn; round = pushed = 0; for (const c of cards) { c.turn.set(0); c.off = c.want = 0; } if (L) stand(); }
+  // another scroll behaviour takes over from exactly where the objects are: nothing jumps and the page stays put
+  if (m.scroll && SCROLL[m.scroll] && m.scroll !== O.scroll) { O.scroll = m.scroll; pushed = 0; for (const c of cards) { c.off = c.turn.t - (round - c.i * O.rule.behind); c.off -= Math.round(c.off); c.want = alone() ? 0 : SCROLL[O.scroll].at(inView(c), c.start); } }
   if (m.arrive && ARRIVE[m.arrive] && (m.arrive !== O.arrive || !stats.set)) { O.arrive = m.arrive; again = true; }
   stats.set = true; stats.look = (stats.look || 0) + 1; if (again) { reset(); settleAll(); } kick();
 }
 function settleAll() { const vh = innerHeight; if (O.arrive === 'open' && !reduced) { for (const m of Object.values(clock)) m.set(1); scrub(); } else { section.classList.remove('is-drawing'); letters.forEach((l) => l.m.set(1)); lines.forEach((l) => l.m.set(1)); cards.forEach((c) => { c.a.set(0); c.o.set(1); c.w.forEach((w) => w.m.set(1)); }); } seen.add('title'); cards.forEach((c) => seen.add(c)); kick(); }
 // Play it: go back above the section and scroll down into it, as a visitor would
+// the cards in the middle of the window, or the top of the section when they do not fit
+const middle = () => { const g = grid.getBoundingClientRect(); return !O.title && g.height < innerHeight ? g.top + scrollY - (innerHeight - g.height) / 2 : section.getBoundingClientRect().top + scrollY; };
 let ride = 0; const lenis = () => window.__hm?.lenis, jump = (y) => (lenis() ? lenis().scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));
-function play() { cancelAnimationFrame(ride); const s = section.getBoundingClientRect().top + scrollY, g = grid.getBoundingClientRect(), vh = innerHeight, from = Math.max(0, s - vh * 1.02), one = g.height < vh * 1.25, to = one ? Math.min(s, (g.top + g.bottom) / 2 + scrollY - vh * .58) : g.bottom + scrollY - vh * .88; jump(from); reset(); const ms = (one ? 3400 : 7500) / O.rate; let t0 = 0;
+function play() { cancelAnimationFrame(ride); const s = section.getBoundingClientRect().top + scrollY, g = grid.getBoundingClientRect(), vh = innerHeight, from = Math.max(0, s - vh * 1.02), one = g.height < vh * 1.25, to = one ? (O.title ? Math.min(s, (g.top + g.bottom) / 2 + scrollY - vh * .58) : middle()) : g.bottom + scrollY - vh * .88; jump(from); reset(); const ms = (one ? 3400 : 7500) / O.rate; let t0 = 0;
   const go = (t) => { t0 ||= t; const k = clamp((t - t0 - 250) / ms); jump(mix(from, to, SCRUB(k))); check(); if (k < 1) ride = requestAnimationFrame(go); else tell({ played: 1 }); }; ride = requestAnimationFrame(go); }
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => cancelAnimationFrame(ride), { passive: true, capture: true });
-addEventListener('message', (e) => { if (e.source !== parent || !e.data?.work) return; if (e.data.set) set(e.data.set); if (e.data.play) play(); if (e.data.home) { cancelAnimationFrame(ride); jump(section.getBoundingClientRect().top + scrollY); } }); Object.assign(stats, { set1: set, play, reset, check, settleAll });
+addEventListener('message', (e) => { if (e.source !== parent || !e.data?.work) return; if (e.data.set) set(e.data.set); if (e.data.play) play(); if (e.data.home) { cancelAnimationFrame(ride); jump(middle()); } }); Object.assign(stats, { set1: set, play, reset, check, settleAll });
 addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && (a.getAttribute('href') || '#') === '#') { e.preventDefault(); e.stopPropagation(); } }, true); // this copy is one page
 addEventListener('keydown', (e) => { if (/^[a-c]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) tell({ key: e.key }); });
 let tw = innerWidth; const again = () => { fit(); measure(); drawnAs = phoneAs = ''; drawLines(); if (tw !== innerWidth) { tw = innerWidth; } check(); kick(); }; const ro = new ResizeObserver(again); CARDS.forEach((c) => ro.observe(c)); ro.observe(title); addEventListener('scroll', check, { passive: true }); addEventListener('resize', again); document.fonts?.ready.then(again);
