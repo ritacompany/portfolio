@@ -23,7 +23,7 @@
   // Neutral/100 elsewhere).
   const TODAY = {
     // the dot
-    dot: 24, dotPress: 20, dotShape: "circle", dotTurn: 0, dotHold: "middle", dotColor: null, dotLine: 0, dotOpacity: 1, dotBlend: "normal",
+    dot: 24, dotPress: 20, dotShape: "circle", dotTurn: 0, dotHold: "middle", dotColor: null, dotLine: 0, dotLineColor: null, dotClear: false, dotOpacity: 1, dotBlend: "normal",
     shadow: 0.2, shadowY: 12, shadowBlur: 24,
     // how it moves: lerp 1 sits on the pointer, lower trails; swing lets a trailing cursor overshoot a little
     lerp: 1, swing: 0, stiffness: 400, damping: 30, mass: 1,
@@ -161,7 +161,7 @@
       set("--cur-show", O.showMs + "ms"); set("--cur-dot-opacity", O.dotOpacity);
       set("--cur-dot-color", O.dotColor); set("--cur-line-color", O.lineColor); set("--cur-fill-color", O.fillColor); set("--cur-text-color", O.textColor);
       set("--cur-press-fill", O.pressFill); set("--cur-press-text", O.pressText);
-      set("--cur-line", O.labelLine + "px"); set("--cur-dot-line", O.dotLine ? O.dotLine + "px" : null); set("--cur-dot-ring", (O.dotLine || 2) + "px");
+      set("--cur-line", O.labelLine + "px"); const dl = O.dotLine || (O.dotClear ? 2 : 0); set("--cur-dot-line", dl ? dl + "px" : null); set("--cur-dot-edge", dl ? O.dotLineColor : null); flag("data-dotline", dl > 0); flag("data-dotclear", O.dotClear); set("--cur-dot-ring", (O.dotLine || 2) + "px");
       set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
       set("--cur-glass", O.glass ? `blur(${O.glass}px)` : null); flag("data-glass", O.glass > 0); set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
       set("--cur-drop", `0 ${O.shadowY}px ${O.shadowBlur}px rgb(0 0 0 / ${O.shadow})`);
@@ -171,7 +171,7 @@
       flag("data-arrive", O.arrive !== "fade" && O.arrive); flag("data-press", O.press !== "ripple" && O.press);
       flag("data-show", O.showHow !== "fade" && O.showHow); flag("data-lines", O.lines > 1 && "2"); flag("data-icon-first", O.iconSide === "before");
       flag("data-paint", paths() && "path"); flag("data-drain", O.drain); flag("data-bareline", !O.labelLine);
-      set("--cur-dot-in", O.dotLine ? "transparent" : null);
+      set("--cur-dot-in", O.dotClear ? "transparent" : null);
       const swift = O.arrive === "none"; set("--cur-word-ms", (swift ? 0 : O.arriveMs) + "ms");
       if (!paths() && art) { art.svg.remove(); art.glass.remove(); art = null; clip.style.clipPath = ""; from = goal = null; }
       if (paths() && !art) {

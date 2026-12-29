@@ -59,7 +59,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .site-cursor[data-own][data-state="pill"] .site-cursor__shape {
   box-shadow: inset 0 0 0 var(--cur-line) var(--cur-line-color), inset 0 0 0 1000px var(--cur-fill-color), var(--cur-drop); color: var(--cur-text-color); background: none;
 }
-.site-cursor[data-own="drain"][data-state="dot"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-line, var(--cur-line)) var(--cur-dot-color, var(--neutral-100)), inset 0 0 0 1000px var(--cur-dot-in, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
+.site-cursor[data-own="drain"][data-state="dot"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-line, var(--cur-line)) var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))), inset 0 0 0 1000px var(--cur-dot-in, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
 /* With no outline, the ground takes the pressed colour once the flood has covered it, so no dark edge shows round it */
 .site-cursor[data-own][data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__shape {
   box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1000px var(--cur-press-fill, var(--neutral-100)), var(--cur-drop);
@@ -74,8 +74,11 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .site-cursor[data-glass]:not(.is-crossing) { view-transition-name: none; }
 .site-cursor[data-glass]:not([data-paint])[data-state="pill"] .site-cursor__shape, .site-cursor[data-glass][data-state="pill"] .site-cursor__glass { -webkit-backdrop-filter: var(--cur-glass); backdrop-filter: var(--cur-glass); }
 
+/* A dot with a stroke: the fill stays solid under it unless it is told to be clear */
+.site-cursor[data-dotline]:not([data-own="drain"])[data-state="dot"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-line) var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))), inset 0 0 0 1000px var(--cur-dot-in, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
+
 /* Over links, buttons and text */
-.site-cursor[data-state="dot"][data-over="ring"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-ring) var(--cur-dot-color, var(--neutral-100)), var(--cur-drop); }
+.site-cursor[data-state="dot"][data-over="ring"]:not([data-none]) .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-ring) var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
 .site-cursor[data-state="dot"][data-over="soft"] .site-cursor__shape { opacity: 0.35; }
 
 /* The label sits centred at its final size and the opening shape reveals it. */
@@ -145,13 +148,15 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   transition: stroke-width var(--cur-t) var(--ease-quart-out);
 }
 .site-cursor[data-drain] .site-cursor__art path { transition: stroke-width var(--cur-t) var(--ease-quart-out), fill var(--cur-t) var(--ease-quart-out), stroke var(--cur-t) var(--ease-quart-out); }
-.site-cursor[style*="--cur-dot-line"][data-state="dot"] .site-cursor__art path { fill: transparent; }
+.site-cursor[data-dotline][data-state="dot"] .site-cursor__art path { stroke: var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))); }
+.site-cursor[data-dotclear][data-state="dot"] .site-cursor__art path { fill: transparent; }
 .site-cursor[data-state="dot"][data-over="ring"] .site-cursor__art path { fill: transparent; stroke-width: var(--cur-dot-ring); }
 .site-cursor[data-state="pill"] .site-cursor__art path { stroke-width: var(--cur-line); stroke: var(--cur-line-color, var(--neutral-000)); fill: var(--cur-fill-color, var(--neutral-900)); }
 .site-cursor[data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__art path { fill: var(--cur-press-fill, var(--neutral-100)); transition: fill 0s calc(var(--cur-press-dur) * 0.8); }
 .site-cursor__pin { position: absolute; left: 0; top: 0; width: 1px; height: 1px; max-width: none; overflow: visible; opacity: 0; filter: var(--cur-drop-soft); }
 .site-cursor__pin path { fill: var(--cur-pin-color, var(--neutral-900)); stroke: var(--cur-pin-color, var(--neutral-900)); stroke-width: var(--cur-dot-line, 0px); stroke-linejoin: round; transition: scale var(--cur-t) var(--cur-spring); }
-.site-cursor[style*="--cur-dot-line"] .site-cursor__pin path { fill: transparent; }
+.site-cursor[data-dotline] .site-cursor__pin path { stroke: var(--cur-dot-edge, var(--cur-pin-color, var(--neutral-900))); }
+.site-cursor[data-dotclear] .site-cursor__pin path { fill: transparent; }
 .site-cursor[data-state="pill"] .site-cursor__pin { opacity: var(--cur-dot-opacity); }
 .site-cursor[data-state="pill"].is-pressed .site-cursor__pin path { scale: var(--cur-pin-press); }
 

@@ -243,7 +243,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .site-cursor[data-own][data-state="pill"] .site-cursor__shape {
   box-shadow: inset 0 0 0 var(--cur-line) var(--cur-line-color), inset 0 0 0 1000px var(--cur-fill-color), var(--cur-drop); color: var(--cur-text-color); background: none;
 }
-.site-cursor[data-own="drain"][data-state="dot"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-line, var(--cur-line)) var(--cur-dot-color, var(--neutral-100)), inset 0 0 0 1000px var(--cur-dot-in, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
+.site-cursor[data-own="drain"][data-state="dot"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-line, var(--cur-line)) var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))), inset 0 0 0 1000px var(--cur-dot-in, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
 /* With no outline, the ground takes the pressed colour once the flood has covered it, so no dark edge shows round it */
 .site-cursor[data-own][data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__shape {
   box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1000px var(--cur-press-fill, var(--neutral-100)), var(--cur-drop);
@@ -258,8 +258,11 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .site-cursor[data-glass]:not(.is-crossing) { view-transition-name: none; }
 .site-cursor[data-glass]:not([data-paint])[data-state="pill"] .site-cursor__shape, .site-cursor[data-glass][data-state="pill"] .site-cursor__glass { -webkit-backdrop-filter: var(--cur-glass); backdrop-filter: var(--cur-glass); }
 
+/* A dot with a stroke: the fill stays solid under it unless it is told to be clear */
+.site-cursor[data-dotline]:not([data-own="drain"])[data-state="dot"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-line) var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))), inset 0 0 0 1000px var(--cur-dot-in, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
+
 /* Over links, buttons and text */
-.site-cursor[data-state="dot"][data-over="ring"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-ring) var(--cur-dot-color, var(--neutral-100)), var(--cur-drop); }
+.site-cursor[data-state="dot"][data-over="ring"]:not([data-none]) .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-ring) var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
 .site-cursor[data-state="dot"][data-over="soft"] .site-cursor__shape { opacity: 0.35; }
 
 /* The label sits centred at its final size and the opening shape reveals it. */
@@ -329,13 +332,15 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   transition: stroke-width var(--cur-t) var(--ease-quart-out);
 }
 .site-cursor[data-drain] .site-cursor__art path { transition: stroke-width var(--cur-t) var(--ease-quart-out), fill var(--cur-t) var(--ease-quart-out), stroke var(--cur-t) var(--ease-quart-out); }
-.site-cursor[style*="--cur-dot-line"][data-state="dot"] .site-cursor__art path { fill: transparent; }
+.site-cursor[data-dotline][data-state="dot"] .site-cursor__art path { stroke: var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))); }
+.site-cursor[data-dotclear][data-state="dot"] .site-cursor__art path { fill: transparent; }
 .site-cursor[data-state="dot"][data-over="ring"] .site-cursor__art path { fill: transparent; stroke-width: var(--cur-dot-ring); }
 .site-cursor[data-state="pill"] .site-cursor__art path { stroke-width: var(--cur-line); stroke: var(--cur-line-color, var(--neutral-000)); fill: var(--cur-fill-color, var(--neutral-900)); }
 .site-cursor[data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__art path { fill: var(--cur-press-fill, var(--neutral-100)); transition: fill 0s calc(var(--cur-press-dur) * 0.8); }
 .site-cursor__pin { position: absolute; left: 0; top: 0; width: 1px; height: 1px; max-width: none; overflow: visible; opacity: 0; filter: var(--cur-drop-soft); }
 .site-cursor__pin path { fill: var(--cur-pin-color, var(--neutral-900)); stroke: var(--cur-pin-color, var(--neutral-900)); stroke-width: var(--cur-dot-line, 0px); stroke-linejoin: round; transition: scale var(--cur-t) var(--cur-spring); }
-.site-cursor[style*="--cur-dot-line"] .site-cursor__pin path { fill: transparent; }
+.site-cursor[data-dotline] .site-cursor__pin path { stroke: var(--cur-dot-edge, var(--cur-pin-color, var(--neutral-900))); }
+.site-cursor[data-dotclear] .site-cursor__pin path { fill: transparent; }
 .site-cursor[data-state="pill"] .site-cursor__pin { opacity: var(--cur-dot-opacity); }
 .site-cursor[data-state="pill"].is-pressed .site-cursor__pin path { scale: var(--cur-pin-press); }
 
@@ -709,7 +714,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   // Neutral/100 elsewhere).
   const TODAY = {
     // the dot
-    dot: 24, dotPress: 20, dotShape: "circle", dotTurn: 0, dotHold: "middle", dotColor: null, dotLine: 0, dotOpacity: 1, dotBlend: "normal",
+    dot: 24, dotPress: 20, dotShape: "circle", dotTurn: 0, dotHold: "middle", dotColor: null, dotLine: 0, dotLineColor: null, dotClear: false, dotOpacity: 1, dotBlend: "normal",
     shadow: 0.2, shadowY: 12, shadowBlur: 24,
     // how it moves: lerp 1 sits on the pointer, lower trails; swing lets a trailing cursor overshoot a little
     lerp: 1, swing: 0, stiffness: 400, damping: 30, mass: 1,
@@ -847,7 +852,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       set("--cur-show", O.showMs + "ms"); set("--cur-dot-opacity", O.dotOpacity);
       set("--cur-dot-color", O.dotColor); set("--cur-line-color", O.lineColor); set("--cur-fill-color", O.fillColor); set("--cur-text-color", O.textColor);
       set("--cur-press-fill", O.pressFill); set("--cur-press-text", O.pressText);
-      set("--cur-line", O.labelLine + "px"); set("--cur-dot-line", O.dotLine ? O.dotLine + "px" : null); set("--cur-dot-ring", (O.dotLine || 2) + "px");
+      set("--cur-line", O.labelLine + "px"); const dl = O.dotLine || (O.dotClear ? 2 : 0); set("--cur-dot-line", dl ? dl + "px" : null); set("--cur-dot-edge", dl ? O.dotLineColor : null); flag("data-dotline", dl > 0); flag("data-dotclear", O.dotClear); set("--cur-dot-ring", (O.dotLine || 2) + "px");
       set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
       set("--cur-glass", O.glass ? `blur(${O.glass}px)` : null); flag("data-glass", O.glass > 0); set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
       set("--cur-drop", `0 ${O.shadowY}px ${O.shadowBlur}px rgb(0 0 0 / ${O.shadow})`);
@@ -857,7 +862,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       flag("data-arrive", O.arrive !== "fade" && O.arrive); flag("data-press", O.press !== "ripple" && O.press);
       flag("data-show", O.showHow !== "fade" && O.showHow); flag("data-lines", O.lines > 1 && "2"); flag("data-icon-first", O.iconSide === "before");
       flag("data-paint", paths() && "path"); flag("data-drain", O.drain); flag("data-bareline", !O.labelLine);
-      set("--cur-dot-in", O.dotLine ? "transparent" : null);
+      set("--cur-dot-in", O.dotClear ? "transparent" : null);
       const swift = O.arrive === "none"; set("--cur-word-ms", (swift ? 0 : O.arriveMs) + "ms");
       if (!paths() && art) { art.svg.remove(); art.glass.remove(); art = null; clip.style.clipPath = ""; from = goal = null; }
       if (paths() && !art) {
@@ -1197,7 +1202,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   var CARDS = [["framework", "Framework"], ["design-system", "Design system"], ["haven", "Haven"]];
   var ICONS = [["none", "No icon"], ["arrow right", "Arrow"], ["arrow up right", "Arrow, up and right"], ["plus", "Plus"], ["eye", "Eye"], ["play", "Play"], ["lock", "Lock"]];
   var BLENDS = [["normal", "None"], ["difference", "Flip the colours under it"], ["exclusion", "Flip, softer"], ["overlay", "Overlay"], ["soft-light", "Soft light"], ["multiply", "Darken"], ["screen", "Lighten"]];
-  var OVER = [["same", "Nothing"], ["size", "New size"], ["ring", "Outline"], ["soft", "See through"], ["system", "Computer cursor"]];
+  var OVER = [["same", "Nothing"], ["size", "New size"], ["ring", "Stroke only"], ["soft", "See through"], ["system", "Computer cursor"]];
   var n = (k, label, v, min, max, step2, more = {}) => ({ k, label, v, min, max, step: step2, ...more });
   var one = (k, label, v, options2, more = {}) => ({ k, label, v, options: options2, type: "chips", ...more });
   var list = (k, label, v, options2, more = {}) => ({ k, label, v, options: options2, type: "select", ...more });
@@ -1207,12 +1212,12 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   var TABS = [["dot", "Dot"], ["label", "Cards"], ["moves", "Movement"], ["click", "Click"], ["over", "Hover"]];
   var GROUPS = [
     { tab: "dot", id: "dshape", short: "Shape", label: "Shape and size", see: "dot", items: [{ k: "dotDrawing", type: "drawing", label: "Drag the edges" }, { k: "dotShape", type: "shapes", part: "dot", label: "Shape", v: "circle" }, n("dot", "Size", 24, 6, 160, 1, { unit: "px" }), n("dotTurn", "Turned", 0, -180, 180, 1, { unit: "°", when: (s) => s.dotShape !== "circle" }), one("dotHold", "What touches the pointer", "middle", [["middle", "Its middle"], ["corner", "Top left"], ["top", "Top"]])] },
-    { tab: "dot", id: "dcolour", short: "Colour", label: "Colour and shadow", see: "dot", items: [col("dotColor", "Colour", "#e8e7ee"), n("dotLine", "Outline", 0, 0, 12, 0.5, { unit: "px", hint: "0 is a solid dot" }), n("dotOpacity", "Strength", 100, 10, 100, 1, { unit: "%", hint: "Lower lets the page show through" }), list("dotBlend", "Mix with the page", "normal", BLENDS), n("shadow", "Shadow", 20, 0, 80, 1, { unit: "%" }), n("shadowY", "Shadow drop", 12, 0, 40, 1, { unit: "px", when: (s) => s.shadow > 0 }), n("shadowBlur", "Shadow softness", 24, 0, 80, 1, { unit: "px", when: (s) => s.shadow > 0 })] },
+    { tab: "dot", id: "dcolour", short: "Colour", label: "Fill, stroke and shadow", see: "dot", items: [col("dotColor", "Fill", "#e8e7ee", { when: (s) => !s.dotClear }), yes("dotClear", "No fill", false, { hint: "The page shows through the middle" }), n("dotLine", "Stroke", 0, 0, 12, 0.5, { unit: "px", hint: "0 is no stroke" }), col("dotLineColor", "Stroke colour", "#7b7b86"), n("dotOpacity", "Strength", 100, 10, 100, 1, { unit: "%", hint: "Lower lets the page show through" }), list("dotBlend", "Mix with the page", "normal", BLENDS), n("shadow", "Shadow", 20, 0, 80, 1, { unit: "%" }), n("shadowY", "Shadow drop", 12, 0, 40, 1, { unit: "px", when: (s) => s.shadow > 0 }), n("shadowBlur", "Shadow softness", 24, 0, 80, 1, { unit: "px", when: (s) => s.shadow > 0 })] },
     { tab: "dot", id: "dshow", short: "Coming and going", label: "Coming and going", see: "dot", play: "show", note: "When the pointer enters or leaves the page.", items: [one("showHow", "How it shows and hides", "fade", [["fade", "Fades"], ["grow", "Grows"]]), n("showMs", "How long it takes", 150, 0, 1e3, 10, { unit: "ms" }), n("idle", "Hide when still for", 0, 0, 10, 0.5, { unit: "s", hint: "0 never hides it", quiet: true })] },
     { tab: "label", id: "words", short: "Words", label: "Words and icon", see: "label", note: "For an icon on its own, clear the words and pick one. With no words and no icon, the mouse stays a dot on that card.", items: [...CARDS.flatMap(([id, name], i) => [{ k: "word" + i, label: name, type: "words", v: i === 1 ? "Coming soon" : "View case study", card: id, icon: "icon" + i }, { k: "icon" + i, label: name + " icon", v: "none", options: ICONS, type: "select", card: id, part: true }]), one("lines", "Lines", 1, [[1, "One line"], [2, "Two lines"]]), n("iconSize", "Icon size", 14, 6, 60, 1, { unit: "px", when: (s) => hasIcon(s) }), n("iconGap", "Icon distance", 8, 0, 40, 1, { unit: "px", when: (s) => hasIcon(s) }), one("iconSide", "Icon side", "after", [["before", "Before the words"], ["after", "After the words"]], { when: (s) => hasIcon(s) })] },
     { tab: "label", id: "type", short: "Type", label: "Type", see: "label", items: [n("fontSize", "Text size", 16, 8, 64, 1, { unit: "px" }), one("weight", "Weight", 700, [[400, "Regular"], [500, "Medium"], [700, "Bold"]]), one("caps", "Capitals", "upper", [["upper", "ALL"], ["typed", "As typed"], ["lower", "none"]]), n("track", "Letter spacing", -1, -8, 30, 0.5, { unit: "%" })] },
     { tab: "label", id: "lshape", short: "Shape", label: "Shape and size", see: "label", note: "What the mouse turns into over a work card.", items: [one("card", "Over a card, the mouse becomes", "label", [["label", "A shape with words"], ["shape", "A shape alone"], ["dot", "Nothing, it stays a dot"]]), { k: "labelDrawing", type: "drawing", label: "Drag the edges" }, n("labelSize", "Size", 0, 0, 700, 1, { unit: "px", hint: "0 fits it to the words. It never gets too small for them" }), { k: "labelShape", type: "shapes", part: "label", label: "Shape", v: "pill" }, one("labelFit", "How it fits the words", "", [["middle", "Stretch the middle"], ["all", "Stretch all of it"], ["own", "Keep its shape"]], { when: (s) => !["pill", "round", "square"].includes(s.labelShape) }), n("labelRound", "Corners", 12, 0, 60, 1, { unit: "px", when: (s) => s.labelShape === "round" }), n("padX", "Room at the sides", 11, 0, 120, 1, { unit: "px", when: (s) => !s.labelSize }), n("padY", "Room above and below", 8, 0, 80, 1, { unit: "px", when: (s) => !s.labelSize })] },
-    { tab: "label", id: "lcolour", short: "Colour", label: "Colour and outline", see: "label", items: [n("labelLine", "Outline", 3, 0, 16, 0.5, { unit: "px", hint: "0 is no outline" }), col("lineColor", "Outline colour", "#ffffff", { when: (s) => s.labelLine > 0 }), yes("labelClear", "See through inside", false), n("fillStrength", "Inside strength", 100, 5, 100, 1, { unit: "%", hint: "Lower lets the card show through", when: (s) => !s.labelClear }), n("glass", "Frosted glass", 0, 0, 40, 1, { unit: "px", hint: "Blurs what is behind it. 0 is off" }), col("fillColor", "Inside", "#040405", { when: (s) => !s.labelClear }), col("textColor", "Words and icon", "#ffffff"), yes("labelShadow", "Shadow", true, { hint: "The same shadow as the dot" }), list("labelBlend", "Mix with the page", "normal", BLENDS)] },
+    { tab: "label", id: "lcolour", short: "Colour", label: "Fill, stroke and shadow", see: "label", items: [col("fillColor", "Fill", "#040405", { when: (s) => !s.labelClear }), yes("labelClear", "No fill", false, { hint: "The card shows through the middle" }), n("fillStrength", "Fill strength", 100, 5, 100, 1, { unit: "%", hint: "Lower lets the card show through", when: (s) => !s.labelClear }), n("glass", "Frosted glass", 0, 0, 40, 1, { unit: "px", hint: "Blurs what is behind it. 0 is off" }), n("labelLine", "Stroke", 3, 0, 16, 0.5, { unit: "px", hint: "0 is no stroke" }), col("lineColor", "Stroke colour", "#ffffff"), col("textColor", "Words and icon", "#ffffff"), yes("labelShadow", "Shadow", true, { hint: "The same shadow as the dot" }), list("labelBlend", "Mix with the page", "normal", BLENDS)] },
     { tab: "label", id: "place", short: "Place", label: "Where it sits", see: "label", items: [{ k: "placeDrawing", type: "drawing", label: "Drag the shape" }, n("gap", "Distance from the pointer", 16, 0, 80, 1, { unit: "px", when: (s) => s.side !== "middle" }), yes("dotStays", "Keep the dot too", false), col("pinColor", "Colour of that dot", "#040405", { when: (s) => s.dotStays }), yes("inside", "Keep it inside the window", false)] },
     { tab: "moves", id: "follow", short: "Follow", label: "Following the pointer", see: "follow", play: "follow", items: [n("lerp", "How close it follows", 100, 3, 100, 1, { unit: "%", ends: ["Trails behind", "Right on it"] }), n("swing", "Swing past and back", 0, 0, 100, 1, { unit: "%", when: (s) => s.lerp < 100 })] },
     { tab: "moves", id: "spring", short: "Spring", label: "Spring", see: "label", play: "open", note: "This drives every change of size.", items: [one("runs", "Runs on", "spring", [["spring", "A spring"], ["beat", "The cards' timing"]]), n("beat", "How long it takes", 668, 100, 2e3, 1, { unit: "ms", hint: "The work cards take 668 ms to change colour", when: (s) => s.runs === "beat" }), { k: "springDrawing", type: "drawing", label: "Drag the curve", when: spring }, n("stiffness", "Pull", 400, 40, 1500, 5, { when: spring, ends: ["Slow", "Fast"] }), n("damping", "Brake", 30, 4, 100, 1, { when: spring, ends: ["Bouncy", "Steady"] }), n("mass", "Weight", 1, 0.2, 5, 0.1, { when: spring, ends: ["Light", "Heavy"] })] },
@@ -1253,7 +1258,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       const q = find2?.(k);
       if (q) used[k] = { d: q.d, w: q.w, h: q.h, rooms: q.rooms, fit: q.fit, slice: q.slice || null, most: q.most || 6 };
     }
-    const by = (p) => Object.fromEntries(CARDS.map(([id], i) => [id, p === "word" ? s[p + i].trim() : s[p + i]])), same2 = ["dot", "dotPress", "dotShape", "dotTurn", "dotHold", "dotColor", "dotLine", "dotBlend", "shadowY", "shadowBlur", "stiffness", "damping", "mass", "linkLook", "linkSize", "buttonLook", "buttonSize", "textLook", "textSize", "showHow", "showMs", "idle", "card", "iconSize", "iconGap", "iconSide", "fontSize", "weight", "lines", "labelShape", "labelFit", "labelSize", "glass", "labelRound", "padX", "padY", "labelLine", "labelShadow", "labelBlend", "lineColor", "textColor", "side", "gap", "dotStays", "pinColor", "inside", "open", "close", "drain", "arrive", "arriveMs", "swap", "press", "pressDur", "pressFill", "pressText", "hold"];
+    const by = (p) => Object.fromEntries(CARDS.map(([id], i) => [id, p === "word" ? s[p + i].trim() : s[p + i]])), same2 = ["dot", "dotPress", "dotShape", "dotTurn", "dotHold", "dotColor", "dotLine", "dotLineColor", "dotClear", "dotBlend", "shadowY", "shadowBlur", "stiffness", "damping", "mass", "linkLook", "linkSize", "buttonLook", "buttonSize", "textLook", "textSize", "showHow", "showMs", "idle", "card", "iconSize", "iconGap", "iconSide", "fontSize", "weight", "lines", "labelShape", "labelFit", "labelSize", "glass", "labelRound", "padX", "padY", "labelLine", "labelShadow", "labelBlend", "lineColor", "textColor", "side", "gap", "dotStays", "pinColor", "inside", "open", "close", "drain", "arrive", "arriveMs", "swap", "press", "pressDur", "pressFill", "pressText", "hold"];
     return { ...Object.fromEntries(same2.map((k) => [k, s[k]])), dotOpacity: pc(s.dotOpacity), shadow: pc(s.shadow), beat: s.runs === "beat" ? s.beat : 0, lerp: pc(s.lerp), swing: pc(s.swing), openSpeed: pc(s.openSpeed), closeSpeed: pc(s.closeSpeed), arriveAt: pc(s.arriveAt), pressScale: pc(s.pressScale), track: pc(s.track), caps: { upper: true, typed: false, lower: "lowercase" }[s.caps], fillColor: s.labelClear ? "transparent" : s.fillStrength < 100 ? s.fillColor + Math.round(s.fillStrength * 2.55).toString(16).padStart(2, "0") : s.fillColor, words: by("word"), icons: by("icon"), shapes: used };
   }
   var w = (o) => ({ ...TODAY, ...o });
@@ -2224,6 +2229,9 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     }
     if (i.k === "dotShape") return change({ dotShape: v, dotHold: v === "pointer" ? "corner" : S.dotShape === "pointer" ? "middle" : S.dotHold }, key + Date.now());
     if (i.k === "labelShape") return change({ labelShape: v, labelFit: S.labelSize && find(v)?.fit === "all" ? "own" : "" }, key + Date.now());
+    if (i.k === "lineColor" && !S.labelLine) return change({ lineColor: v, labelLine: 2 }, key);
+    if (i.k === "dotLineColor" && !S.dotLine) return change({ dotLineColor: v, dotLine: 2 }, key);
+    if (i.k === "dotClear" && v && !S.dotLine) return change({ dotClear: v, dotLine: 2 }, key);
     if (i.k === "side") return change({ side: v, dotStays: v === "middle" ? false : S.side === "middle" ? true : S.dotStays, inside: v === "middle" ? S.inside : S.side === "middle" ? true : S.inside }, key + (held ? "" : Date.now()));
     change({ [i.k]: v }, key);
   }

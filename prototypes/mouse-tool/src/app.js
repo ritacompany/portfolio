@@ -123,6 +123,9 @@ function set(i, v, key = i.k) {
   if (i.card) { card = i.card; tell({ pose: 'label', which: card }); }
   if (i.k === 'dotShape') return change({ dotShape: v, dotHold: v === 'pointer' ? 'corner' : S.dotShape === 'pointer' ? 'middle' : S.dotHold }, key + Date.now()); // an arrow points with its tip
   if (i.k === 'labelShape') return change({ labelShape: v, labelFit: S.labelSize && find(v)?.fit === 'all' ? 'own' : '' }, key + Date.now()); // each shape starts with the fit that suits it; at a size of its own it keeps its proportions
+  if (i.k === 'lineColor' && !S.labelLine) return change({ lineColor: v, labelLine: 2 }, key); // choosing a stroke colour is asking for a stroke
+  if (i.k === 'dotLineColor' && !S.dotLine) return change({ dotLineColor: v, dotLine: 2 }, key);
+  if (i.k === 'dotClear' && v && !S.dotLine) return change({ dotClear: v, dotLine: 2 }, key); // with neither there would be nothing to see
   if (i.k === 'side') return change({ side: v, dotStays: v === 'middle' ? false : S.side === 'middle' ? true : S.dotStays, inside: v === 'middle' ? S.inside : S.side === 'middle' ? true : S.inside }, key + (held ? '' : Date.now()));
   change({ [i.k]: v }, key);
 }

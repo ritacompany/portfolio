@@ -72,6 +72,11 @@ Written before the build, 29 December. Each check prints its passing line only a
   EXPECT: full screen passed
   EVIDENCE: 29 Dec, run after the last change, passed; the three pictures it takes were looked at
 
+- [x] G15: The mouse is over everything on the page and its fill is solid, with or without a stroke, and the dot and the card shape each have a stroke colour that is always there (Chadwick's catch, 29 December)
+  CHECK: node checks/on-top.cjs
+  EXPECT: on top passed
+  EVIDENCE: 29 Dec, 108 places over the real laptop, phone, text and links, passed
+
 - [ ] G12: Chadwick has felt it and sent settings back or said it feels right. Stays open until Chadwick answers
   EVIDENCE: pending
 
