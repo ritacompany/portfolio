@@ -1,0 +1,72 @@
+// The page around the live copy: which idea, which arrival, which laptop and the shared numbers. The motion itself is in home.js.
+import LAPTOPS from '../data/laptops.json';
+import { RULE } from './rule.js';
+const $ = (id) => document.getElementById(id), all = (s) => [...document.querySelectorAll(s)], esc = (t) => { const p = document.createElement('p'); p.textContent = t; return p.innerHTML; };
+const SCREENS = [
+  { id: 'today', name: 'As today', what: 'Your green picture, still.' },
+  { id: 'line', name: 'A. One line', what: 'The squiggle draws itself when the card arrives. On hover it runs off one side and comes back in from the other.' },
+  { id: 'inside', name: 'B. Look inside', pick: 1, what: 'On hover you go into the black of the line and come out in the product: capacity, the week, the pathways. All from your case study.' },
+  { id: 'colour', name: 'C. New colour', what: 'The picture rolls round in strips to the next Mondai colour, and the keys take that colour. It keeps the new colour when you leave.' },
+  { id: 'pluck', name: 'D. Plucked', what: 'The line is a string. It bends towards your mouse and rings when you let go.' },
+];
+const ARRIVALS = [
+  { id: 'none', name: 'As today', what: 'The section is simply there.' },
+  { id: 'lines', name: 'Drawn in', what: 'The thin lines draw first, then each card’s words fade in and its object turns to face you, one card after the other.' },
+  { id: 'light', name: 'Passing light', what: 'The title lights up letter by letter, then the hover look passes once through all three cards.' },
+  { id: 'open', name: 'Opens up', pick: 1, what: 'Tied to the scroll. The laptop opens, the square and the phone stand up. Scroll back and it closes.' },
+];
+const FIELDS = [['beat', 'One beat', 300, 1500, 1, 'ms'], ['turn', 'Turn', 0, 40, .1, '°'], ['grow', 'Grow', 0, 40, .5, '%'], ['gap', 'Between cards', 0, 1, .05, 'beats'], ['arrive', 'Arriving takes', .5, 4, .25, 'beats']];
+const st = Tool.store('works-motion-v1', { view: 'films', screen: 'inside', arrive: 'open', move: 'shared', rate: 1, laptop: LAPTOPS[0].name, own: null, rule: {}, notes: '', w: innerWidth < 700 ? 390 : innerWidth < 1000 ? 768 : 1440, at: 0 });
+const S = () => st.get(), rule = () => ({ ...RULE, ...S().rule }), laptop = () => (S().laptop === 'mine' && S().own) || LAPTOPS.find((l) => l.name === S().laptop) || LAPTOPS[0];
+
+// ---- the live copy
+let ready = false, after = null; const frame = $('frame'), say = (m) => frame.contentWindow?.postMessage({ work: 1, ...m }, '*');
+const push = () => ready && say({ set: { screen: S().screen, arrive: S().arrive, move: S().move, rate: S().rate, rule: rule(), laptop: laptop().s } });
+const load = () => { if (!frame.getAttribute('src')) { $('wait').textContent = 'Loading your page'; frame.src = 'home/page.html'; setTimeout(() => { if (!ready) $('wait').textContent = 'Still loading. The 3D parts can take a moment.'; }, 12000); } };
+addEventListener('message', (e) => { if (e.source !== frame.contentWindow || !e.data?.work) return; if (e.data.ready) { ready = true; push(); say({ home: 1 }); $('wait').hidden = true; if (e.data.reduced) note = 'Your computer asks for less motion, so everything stays at rest.'; draw(); setTimeout(() => { say({ play: 1 }); }, 350); } });
+let note = '';
+function fit() { if (S().view !== 'live') return; const w = S().w, h = w === 390 ? 844 : w === 768 ? 1024 : 900, live = $('live'), W = live.clientWidth, H = innerWidth > 900 ? live.clientHeight : innerHeight * .78, k = Math.min(1, W / w, H / h); Object.assign(frame.style, { width: w + 'px', height: h + 'px', transform: `scale(${k})` }); Object.assign($('box').style, { width: w * k + 'px', height: h * k + 'px' }); }
+new ResizeObserver(fit).observe($('stage')); addEventListener('resize', fit);
+
+// ---- the films
+$('films').innerHTML = `<section><h2>On the laptop’s screen</h2><p class="sub">Each film arrives, rests, is hovered and let go.</p><div class="fgrid">${SCREENS.slice(1).map((o) => film(o, 'screen')).join('')}</div></section><section><h2>How the section arrives</h2><p class="sub">Each one works with any of the four above. All three cards move the same way.</p><div class="fgrid wide">${ARRIVALS.slice(1).map((o) => film(o, 'arrive')).join('')}</div></section>`;
+function film(o, k) { return `<article class="film"><video src="films/${k}-${o.id}.mp4" poster="films/${k}-${o.id}.jpg" muted loop playsinline preload="metadata" aria-label="${esc(o.name)}, a silent film"></video><div class="t"><h3>${esc(o.name)}</h3><p>${esc(o.what)}</p><button class="solid" type="button" data-try="${k}:${o.id}">Try it on your page</button></div></article>`; }
+const calm = matchMedia('(prefers-reduced-motion: reduce)'); const roll = () => all('.film video').forEach((v) => { v.controls = calm.matches; if (S().view === 'films' && !calm.matches) v.play().catch(() => { v.controls = true; }); else v.pause(); });
+
+// ---- lists, controls
+const row = (o, on, k) => `<button class="row" type="button" data-${k}="${o.id}" aria-current="${on}" title="${esc(o.what)}"><span>${esc(o.name)}</span>${o.pick ? '<i class="pick">my pick</i>' : ''}</button>`;
+$('fields').innerHTML = FIELDS.map(([k, n, a, b, s, u]) => `<label class="nf wide"><span class="nl">${n}</span><input type="number" min="${a}" max="${b}" step="${s}" data-f="${k}" style="text-align:right"><span class="u">${u}</span></label>`).join('');
+function draw() {
+  const s = S(), sc = SCREENS.find((o) => o.id === s.screen), ar = ARRIVALS.find((o) => o.id === s.arrive);
+  $('screens').innerHTML = SCREENS.map((o) => row(o, o.id === s.screen, 'screen')).join(''); $('arrivals').innerHTML = ARRIVALS.map((o) => row(o, o.id === s.arrive, 'arrive')).join('');
+  $('about').textContent = `${sc.what} ${ar.what}`; $('stage').dataset.view = s.view; $('films').hidden = s.view !== 'films'; $('live').hidden = s.view !== 'live'; $('widths').hidden = $('play').hidden = s.view !== 'live'; $('what').textContent = s.view === 'live' ? note || 'Move your mouse over the cards' : '';
+  for (const [k, v] of [['view', s.view], ['w', s.w], ['move', s.move], ['rate', s.rate]]) all(`[data-${k}]`).forEach((b) => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', String(b.dataset[k] === String(v))));
+  $('moveHint').textContent = s.move === 'shared' ? 'Laptop, square and phone turn by the same angle and grow by the same amount, on the same beat.' : 'The laptop turns, the phone tips back and the square only grows.';
+  for (const i of all('[data-f]')) { if (document.activeElement !== i) i.value = rule()[i.dataset.f]; i.disabled = s.move !== 'shared' && /turn|grow/.test(i.dataset.f); }
+  $('laptops').innerHTML = [...(s.own ? [{ name: s.own.name, id: 'mine' }] : []), ...LAPTOPS.map((l) => ({ ...l, id: l.name }))].map((l) => `<button class="row" type="button" data-laptop="${esc(l.id)}" aria-current="${l.id === s.laptop}"><span>${esc(l.name)}</span>${l.mine || l.id === 'mine' ? '<i>yours</i>' : ''}</button>`).join('');
+  if (document.activeElement !== $('notes')) $('notes').value = s.notes; if (s.view === 'live') load(); fit(); roll();
+}
+const change = (p, again) => { st.set({ ...p, at: Date.now() }); draw(); if (ready) { push(); if (again) setTimeout(() => say({ play: 1 }), 60); } keep(); };
+document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  if (d.view) change({ view: d.view }); else if (d.w) { change({ w: +d.w }); setTimeout(() => say({ home: 1 }), 250); } else if (d.move) change({ move: d.move }); else if (d.rate) change({ rate: +d.rate });
+  else if (d.screen) change({ screen: d.screen, view: 'live' }, true); else if (d.arrive) change({ arrive: d.arrive, view: 'live' }, true); else if (d.laptop) change({ laptop: d.laptop, view: 'live' });
+  else if (d.try) { const [k, v] = d.try.split(':'); change({ [k]: v, view: 'live' }, true); } });
+all('[data-f]').forEach((i) => { i.addEventListener('input', () => { const v = +i.value; if (i.value === '' || !Number.isFinite(v)) return; change({ rule: { ...S().rule, [i.dataset.f]: Math.max(+i.min, Math.min(+i.max, v)) } }); }); i.addEventListener('blur', () => { i.value = rule()[i.dataset.f]; }); });
+$('play').onclick = () => say({ play: 1 }); $('reset').onclick = () => change({ rule: {} }); $('notes').oninput = () => { st.set({ notes: $('notes').value, at: Date.now() }); keep(); };
+
+// ---- a laptop from the designer: its settings file, or the whole text of a Send back
+function bring(text, name) { let o = null; const from = text.indexOf('{'); for (let i = from; i >= 0 && i < text.length && !o; i = text.indexOf('{', i + 1)) for (let j = text.lastIndexOf('}'); j > i && !o; j = text.lastIndexOf('}', j - 1)) { try { const r = JSON.parse(text.slice(i, j + 1)); if (r && typeof r === 'object') o = r; } catch { if (i !== from) break; } }
+  const s = o?.settings || o?.s || o; if (!s || typeof s !== 'object' || !['width', 'lidHeight', 'cCase'].some((k) => k in s)) { $('msg').textContent = 'No laptop settings in there. Copy the last line of a Send back, or the whole file.'; return; }
+  change({ own: { name: String(o.name || name || 'Pasted laptop').slice(0, 40), s }, laptop: 'mine', view: 'live' }); $('msg').textContent = 'It is on the card.'; $('paste').value = ''; }
+$('use').onclick = () => bring($('paste').value); $('open').onclick = () => $('file').click(); $('file').onchange = async () => { const f = $('file').files[0]; if (f) bring(await f.text(), f.name.replace(/\.json$/, '')); $('file').value = ''; };
+
+// ---- hand back
+const words = () => { const s = S(), r = rule(), sc = SCREENS.find((o) => o.id === s.screen), ar = ARRIVALS.find((o) => o.id === s.arrive); return [`Works section motion, my pick`, `On the laptop's screen: ${sc.name}`, `How the section arrives: ${ar.name}`, `The cards: ${s.move === 'shared' ? 'all move the same' : 'as today'}`, `Laptop: ${laptop().name}`, `Numbers: ${FIELDS.map(([k, n, , , , u]) => `${n.toLowerCase()} ${r[k]}${u === '°' || u === '%' ? '' : ' '}${u}`).join(', ')}`, ...(s.notes.trim() ? ['', 'Notes:', s.notes.trim()] : [])].join('\n'); };
+$('send').onclick = () => { const text = words(); Tool.send('Send back to the chat', text); doc('sent').then((d) => d?.set({ text, at: Date.now() })).catch(() => {}); };
+
+// ---- also kept with the page, so another computer opens where he left off
+let db; const doc = async (id) => { db ??= window.claude?.use ? window.claude.use('db').catch(() => null) : Promise.resolve(null); return (await db)?.doc('motion/' + id) || null; }; let t = 0;
+function keep() { clearTimeout(t); t = setTimeout(() => doc('state').then((d) => d?.set(JSON.parse(JSON.stringify(S())))).catch(() => {}), 900); }
+doc('state').then((d) => d?.get()).then((x) => { const v = x?.exists && x.data(); if (v && v.at > (S().at || 0)) { const { sideHidden, panelHidden, panelW, w, ...rest } = v; st.set(rest); draw(); push(); } }).catch(() => {});
+addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,dialog') || e.metaKey || e.ctrlKey || e.altKey) return; const o = SCREENS.find((s) => s.name[1] === '.' && s.name[0].toLowerCase() === e.key.toLowerCase()); if (o) change({ screen: o.id, view: 'live' }, true); });
+Tool.shell(st); Tool.tabs(st); Tool.numbers(); draw(); window.__tool = { S, change, words, get ready() { return ready; } };

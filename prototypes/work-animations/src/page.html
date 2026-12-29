@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Works section motion</title>
+<meta name="claude:search" content="A page for comparing motion ideas for the works section of a portfolio home page. Films show four ideas for a laptop screen and three ways the section arrives, and a live view plays any mix on a copy of the real page. A dark tool with a list on the left and movement controls on the right, similar to a motion playground or tuner.">
+<style>/* KIT CSS */</style>
+<style>
+.stage{padding:20px}
+.stage[data-view=live]{overflow:hidden}
+.films{display:grid;gap:36px;width:100%;max-width:1360px;margin:0 auto;align-content:start}
+.films h2{font-size:var(--fs-xl);letter-spacing:-.02em;margin-bottom:4px}
+.films .sub{color:var(--muted);max-width:64ch;margin-bottom:16px}
+.fgrid{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
+.fgrid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.film{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:8px}
+.film video{display:block;width:100%;height:auto;border-radius:8px;background:#040405;aspect-ratio:480/507}
+.wide .film video{aspect-ratio:1440/860}
+.film .t{padding:12px 8px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
+.film h3{font-size:var(--fs-l);letter-spacing:-.01em}
+.film p{color:var(--muted);flex:1}
+.film .solid{margin-top:8px;align-self:start}
+.live{position:relative;flex:1;display:grid;place-items:center;overflow:hidden}
+.live .box{position:relative;overflow:hidden;border-radius:12px;background:#040405;outline:1px solid var(--line)}
+.live iframe{border:0;display:block;transform-origin:0 0;background:#040405}
+.live .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:#040405}
+.row i.pick{color:var(--muted)}
+.panel .fields .hint,.side .hint{padding:0}
+.rows{display:flex;flex-direction:column;gap:2px;margin:0 -8px 14px}
+.block{display:grid;gap:8px;padding-bottom:16px}
+.block>.label{padding:0;margin:0}
+.seg.full{display:flex}.seg.full button{flex:1}
+.nf .u{padding-right:10px;font-size:var(--fs-s);color:var(--dim)}
+.msg{font-size:var(--fs-s);color:var(--muted);min-height:18px}
+@media (max-width:1280px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:900px){.stage[data-view=live]{padding:12px}.live{flex:none;width:100%}.fgrid.wide{grid-template-columns:minmax(0,1fr)}.seg button{min-height:38px}.sw{min-height:44px}.nf{height:44px}.nf input{font-size:16px}textarea{font-size:16px}}
+@media (max-width:560px){.fgrid{gap:12px}.film{padding:6px}.film .t{padding:10px 6px 6px}.top .seg{flex:1 1 100%}.top .seg button{flex:1}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Ideas">
+    <div class="brandrow"><span class="brand">Works section motion</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the ideas" title="Hide the ideas"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <div><span class="label">On the laptop’s screen</span><nav class="nav" id="screens" aria-label="On the laptop’s screen"></nav></div>
+    <div><span class="label">How the section arrives</span><nav class="nav" id="arrivals" aria-label="How the section arrives"></nav></div>
+    <p class="hint" id="about" style="padding:0 8px"></p>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the ideas" title="Show the ideas"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="View"><button type="button" data-view="films">Side by side</button><button type="button" data-view="live">On your page</button></div>
+      <div class="seg" role="group" aria-label="Page width" id="widths"><button type="button" data-w="1440">Desktop</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="390">Phone</button></div>
+      <button class="ghost" type="button" id="play">Play the arrival</button>
+      <span class="what" id="what"></span>
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="solid" type="button" id="send">Send back</button>
+    </div>
+    <div class="stage" id="stage">
+      <div class="films" id="films"></div>
+      <div class="live" id="live" hidden><div class="box" id="box"><iframe id="frame" title="Your home page with this motion"></iframe><div class="wait" id="wait">Loading your page</div></div></div>
+    </div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs" role="tablist" id="tabs" aria-label="Controls">
+      <button role="tab" id="tabMove" aria-controls="paneMove" aria-selected="true">Movement</button><button role="tab" id="tabLap" aria-controls="paneLap" aria-selected="false">Laptop</button><button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
+      <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+    </div>
+    <div class="pane" id="paneMove" role="tabpanel" aria-labelledby="tabMove">
+      <div class="block"><span class="label">How the cards answer the mouse</span><div class="seg full" role="group" aria-label="How the cards answer the mouse"><button type="button" data-move="shared">All the same</button><button type="button" data-move="today">As today</button></div><p class="hint" id="moveHint"></p></div>
+      <div class="block"><span class="label">Watch it at</span><div class="seg full" role="group" aria-label="Speed"><button type="button" data-rate="1">Real speed</button><button type="button" data-rate="0.5">Half</button><button type="button" data-rate="0.25">Quarter</button></div></div>
+      <details class="group" open><summary>Fine tune <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary><div class="fields" id="fields"></div>
+        <button class="ghost" type="button" id="reset">Back to the starting numbers</button></details>
+    </div>
+    <div class="pane" id="paneLap" role="tabpanel" aria-labelledby="tabLap" hidden>
+      <span class="label" style="padding:0">Laptop on the card</span><div class="rows" id="laptops"></div>
+      <details class="group" open><summary>Bring in another one <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary>
+        <div class="fields"><p class="hint wide">Paste a settings file from the laptop designer, or everything from its Send back.</p><textarea class="wide" id="paste" rows="5" aria-label="Settings from the laptop designer" placeholder="Paste here"></textarea><button class="solid" type="button" id="use">Use this laptop</button><button class="ghost" type="button" id="open">Open a file</button><input type="file" id="file" accept=".json,application/json,text/plain" hidden><p class="msg wide" id="msg" role="status"></p></div></details>
+    </div>
+    <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden><label class="label" for="notes" style="padding:0">Your notes, sent with your pick</label><textarea id="notes" rows="10" placeholder="What should change, in your words"></textarea></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the right panel" title="Show the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script>/* KIT JS */</script>
+<script>/* APP */</script>
+</body>
+</html>
