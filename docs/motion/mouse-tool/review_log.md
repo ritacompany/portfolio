@@ -16,7 +16,18 @@ Own review of the strips for ticket, small dot with label, sticker, speech bubbl
 - P2: sticker, closes, 30 ms: the words can be seen very faintly in the white shape for two frames. Left.
 
 ## Round 3
-Own review again, all nine looks. Fresh eyes could not run: the project's limit of three helpers a turn counted four requests made together and stopped every one.
+Fresh eyes: none this round, the limit on helpers stopped them; own review of all nine looks.
 - P0: racing the mouse over the cards after a click left the last card's words up in the preview until the next move. The preview now looks again when the click lets go. Fixed.
 - P1: a drawing in a folded side wrote broken numbers into its path. Fixed.
 - P2: sticker, card to card: it closes to a white dot, which is faint on the light card for about 100 ms. It is that look's own choice of colour. Left.
+
+## Round 4
+Fresh eyes: a Sonnet reviewer on 16 strips, the five big looks among them. It called the arrow's wipe broken, the arrow look two objects, the open ring a different thing from the dot, and crossed over words mush.
+- P1: big arrow, opens, 320 ms: the arrow showed as two loose pieces. It fades in early now. Fixed.
+- P1: arrow only, opens and closes: it faded beside the dot. It grows out of the dot now. Fixed.
+- P1: big ring, closes: the ring became a solid disc first. Look removed, since the mouse itself never changed in it.
+- P1: sticker, card to card: white on a light card. The words roll instead of closing. Fixed.
+- P1: words crossing over printed on top of each other. The old ones leave first. Fixed.
+- P1: small dot with label: corners changed after the size had settled. Fixed.
+- P2: let go: letters vanish under the shrinking flood for a frame or two. That is today's own press. Left.
+- P2: solid big shapes hide most of the laptop. That is Chadwick's call; two looks keep it in view.

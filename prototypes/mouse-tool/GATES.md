@@ -64,8 +64,8 @@ Written before the build, 29 December. Each check prints its passing line only a
 - [x] G10: Frame strips of every state for at least four shapes were looked at, compared with what was meant, and what was off was fixed (docs/motion/mouse-tool/review_log.md)
   EVIDENCE: 29 Dec, nine looks filmed by checks/strips.cjs and looked at by the builder over three rounds; five P0 found and fixed, logged in docs/motion/mouse-tool/review_log.md. Builder's own eyes only
 
-- [ ] G11: Two fresh testers used the tool in a real browser, and what they found is fixed or named
-  EVIDENCE: pending. Asked for on 29 Dec; .claude/hooks/cs2-cost-guard.mjs refused all four helpers of that turn. Run them next turn, three at most
+- [x] G11: Two fresh testers used the tool in a real browser, and what they found is fixed or named
+  EVIDENCE: 29 Dec, two Sonnet testers in a real browser on copies of the page, 48 and 47 steps. Five faults, all repeated and fixed, four of them now in checks/on-page.cjs, own-shapes.cjs and odd-orders.cjs; the fifth is layout (presets row in a narrow window), looked at in a picture. A sixth, the lost first letter of a preset name, was found while fixing
 
 - [ ] G12: Chadwick has felt it and sent settings back or said it feels right. Stays open until Chadwick answers
   EVIDENCE: pending

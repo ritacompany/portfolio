@@ -520,7 +520,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   <div class="addgrid dropz" id="dropz"><div class="cols"><textarea id="svgText" spellcheck="false" aria-label="Paste the SVG here" placeholder="Paste here, or drop an SVG file"></textarea><button class="ghost" type="button" id="pickSvg">Choose a file</button><input type="file" id="svgFile" accept=".svg,image/svg+xml" multiple hidden></div>
     <div class="cols"><span class="show" id="asDot"></span><span class="show light" id="asLabel"></span></div></div>
   <p id="shapeSays" role="status"></p>
-  <div class="addrow"><input class="rename" id="shapeName" aria-label="Name of the shape" placeholder="Name" maxlength="40"><label class="tick"><input type="checkbox" id="forDot" checked>For the dot</label><label class="tick"><input type="checkbox" id="forLabel" checked>For the label</label><button class="solid" type="button" id="keepShape" disabled>Add this shape</button></div>
+  <div class="addrow"><input class="rename" id="shapeName" aria-label="Name of the shape" placeholder="Name" maxlength="40"><label class="tick"><input type="checkbox" id="forDot" checked>For the dot</label><label class="tick"><input type="checkbox" id="forLabel" checked>For the cards</label><button class="solid" type="button" id="keepShape" disabled>Add this shape</button></div>
   <div id="mineBox" hidden><h3>Your shapes</h3><div id="mineList"></div></div>
   <div class="addrow" style="justify-content:flex-end"><button class="ghost" type="button" id="shapeDone">Close</button></div>
 </dialog>
@@ -1196,15 +1196,15 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     { tab: "dot", id: "dshape", short: "Shape", label: "Shape and size", see: "dot", items: [{ k: "dotDrawing", type: "drawing", label: "Drag the edges" }, { k: "dotShape", type: "shapes", part: "dot", label: "Shape", v: "circle" }, n("dot", "Size", 24, 6, 160, 1, { unit: "px" }), n("dotTurn", "Turned", 0, -180, 180, 1, { unit: "°", when: (s) => s.dotShape !== "circle" }), one("dotHold", "What touches the pointer", "middle", [["middle", "Its middle"], ["corner", "Top left"], ["top", "Top"]])] },
     { tab: "dot", id: "dcolour", short: "Colour", label: "Colour and shadow", see: "dot", items: [col("dotColor", "Colour", "#e8e7ee"), n("dotLine", "Outline", 0, 0, 12, 0.5, { unit: "px", hint: "0 is a solid dot" }), n("dotOpacity", "Strength", 100, 10, 100, 1, { unit: "%", hint: "Lower lets the page show through" }), list("dotBlend", "Mix with the page", "normal", BLENDS), n("shadow", "Shadow", 20, 0, 80, 1, { unit: "%" }), n("shadowY", "Shadow drop", 12, 0, 40, 1, { unit: "px", when: (s) => s.shadow > 0 }), n("shadowBlur", "Shadow softness", 24, 0, 80, 1, { unit: "px", when: (s) => s.shadow > 0 })] },
     { tab: "dot", id: "dshow", short: "Coming and going", label: "Coming and going", see: "dot", play: "show", note: "When the pointer enters or leaves the page.", items: [one("showHow", "How it shows and hides", "fade", [["fade", "Fades"], ["grow", "Grows"]]), n("showMs", "How long it takes", 150, 0, 1e3, 10, { unit: "ms" }), n("idle", "Hide when still for", 0, 0, 10, 0.5, { unit: "s", hint: "0 never hides it", quiet: true })] },
-    { tab: "label", id: "words", short: "Words", label: "Words and icon", see: "label", note: "Leave the words empty and pick an icon for an icon on its own. Leave both empty and that card keeps the dot.", items: [...CARDS.flatMap(([id, name], i) => [{ k: "word" + i, label: name, type: "words", v: i === 1 ? "Coming soon" : "View case study", card: id, icon: "icon" + i }, { k: "icon" + i, label: name + " icon", v: "none", options: ICONS, type: "select", card: id, part: true }]), one("lines", "Lines", 1, [[1, "One line"], [2, "Two lines"]]), n("iconSize", "Icon size", 14, 6, 60, 1, { unit: "px", when: (s) => hasIcon(s) }), n("iconGap", "Icon distance", 8, 0, 40, 1, { unit: "px", when: (s) => hasIcon(s) }), one("iconSide", "Icon side", "after", [["before", "Before the words"], ["after", "After the words"]], { when: (s) => hasIcon(s) })] },
+    { tab: "label", id: "words", short: "Words", label: "Words and icon", see: "label", note: "For an icon on its own, clear the words and pick one. With no words and no icon, the mouse stays a dot on that card.", items: [...CARDS.flatMap(([id, name], i) => [{ k: "word" + i, label: name, type: "words", v: i === 1 ? "Coming soon" : "View case study", card: id, icon: "icon" + i }, { k: "icon" + i, label: name + " icon", v: "none", options: ICONS, type: "select", card: id, part: true }]), one("lines", "Lines", 1, [[1, "One line"], [2, "Two lines"]]), n("iconSize", "Icon size", 14, 6, 60, 1, { unit: "px", when: (s) => hasIcon(s) }), n("iconGap", "Icon distance", 8, 0, 40, 1, { unit: "px", when: (s) => hasIcon(s) }), one("iconSide", "Icon side", "after", [["before", "Before the words"], ["after", "After the words"]], { when: (s) => hasIcon(s) })] },
     { tab: "label", id: "type", short: "Type", label: "Type", see: "label", items: [n("fontSize", "Text size", 16, 8, 64, 1, { unit: "px" }), one("weight", "Weight", 700, [[400, "Regular"], [500, "Medium"], [700, "Bold"]]), one("caps", "Capitals", "upper", [["upper", "ALL"], ["typed", "As typed"], ["lower", "none"]]), n("track", "Letter spacing", -1, -8, 30, 0.5, { unit: "%" })] },
-    { tab: "label", id: "lshape", short: "Shape", label: "Shape and size", see: "label", note: "What the mouse turns into over a work card.", items: [one("card", "Over a card, the mouse becomes", "label", [["label", "A shape with words"], ["shape", "A shape alone"], ["dot", "Nothing, it stays a dot"]]), { k: "labelDrawing", type: "drawing", label: "Drag the edges" }, n("labelSize", "Size", 0, 0, 700, 1, { unit: "px", hint: "0 fits the words. It never gets smaller than they need" }), { k: "labelShape", type: "shapes", part: "label", label: "Shape", v: "pill" }, one("labelFit", "How it fits the words", "", [["middle", "Stretch the middle"], ["all", "Stretch all of it"], ["own", "Keep its shape"]], { when: (s) => !["pill", "round", "square"].includes(s.labelShape) }), n("labelRound", "Corners", 12, 0, 60, 1, { unit: "px", when: (s) => s.labelShape === "round" }), n("padX", "Room at the sides", 11, 0, 120, 1, { unit: "px", when: (s) => !s.labelSize }), n("padY", "Room above and below", 8, 0, 80, 1, { unit: "px", when: (s) => !s.labelSize })] },
+    { tab: "label", id: "lshape", short: "Shape", label: "Shape and size", see: "label", note: "What the mouse turns into over a work card.", items: [one("card", "Over a card, the mouse becomes", "label", [["label", "A shape with words"], ["shape", "A shape alone"], ["dot", "Nothing, it stays a dot"]]), { k: "labelDrawing", type: "drawing", label: "Drag the edges" }, n("labelSize", "Size", 0, 0, 700, 1, { unit: "px", hint: "0 fits it to the words. It never gets too small for them" }), { k: "labelShape", type: "shapes", part: "label", label: "Shape", v: "pill" }, one("labelFit", "How it fits the words", "", [["middle", "Stretch the middle"], ["all", "Stretch all of it"], ["own", "Keep its shape"]], { when: (s) => !["pill", "round", "square"].includes(s.labelShape) }), n("labelRound", "Corners", 12, 0, 60, 1, { unit: "px", when: (s) => s.labelShape === "round" }), n("padX", "Room at the sides", 11, 0, 120, 1, { unit: "px", when: (s) => !s.labelSize }), n("padY", "Room above and below", 8, 0, 80, 1, { unit: "px", when: (s) => !s.labelSize })] },
     { tab: "label", id: "lcolour", short: "Colour", label: "Colour and outline", see: "label", items: [n("labelLine", "Outline", 3, 0, 16, 0.5, { unit: "px", hint: "0 is no outline" }), col("lineColor", "Outline colour", "#ffffff", { when: (s) => s.labelLine > 0 }), yes("labelClear", "See through inside", false), n("fillStrength", "Inside strength", 100, 5, 100, 1, { unit: "%", hint: "Lower lets the card show through", when: (s) => !s.labelClear }), n("glass", "Frosted glass", 0, 0, 40, 1, { unit: "px", hint: "Blurs what is behind it. 0 is off" }), col("fillColor", "Inside", "#040405", { when: (s) => !s.labelClear }), col("textColor", "Words and icon", "#ffffff"), yes("labelShadow", "Shadow", true, { hint: "The same shadow as the dot" }), list("labelBlend", "Mix with the page", "normal", BLENDS)] },
-    { tab: "label", id: "place", short: "Place", label: "Where it sits", see: "label", items: [{ k: "placeDrawing", type: "drawing", label: "Drag the label" }, n("gap", "Distance from the pointer", 16, 0, 80, 1, { unit: "px", when: (s) => s.side !== "middle" }), yes("dotStays", "Keep the dot too", false), col("pinColor", "Colour of that dot", "#040405", { when: (s) => s.dotStays }), yes("inside", "Keep it inside the window", false)] },
+    { tab: "label", id: "place", short: "Place", label: "Where it sits", see: "label", items: [{ k: "placeDrawing", type: "drawing", label: "Drag the shape" }, n("gap", "Distance from the pointer", 16, 0, 80, 1, { unit: "px", when: (s) => s.side !== "middle" }), yes("dotStays", "Keep the dot too", false), col("pinColor", "Colour of that dot", "#040405", { when: (s) => s.dotStays }), yes("inside", "Keep it inside the window", false)] },
     { tab: "moves", id: "follow", short: "Follow", label: "Following the pointer", see: "follow", play: "follow", items: [n("lerp", "How close it follows", 100, 3, 100, 1, { unit: "%", ends: ["Trails behind", "Right on it"] }), n("swing", "Swing past and back", 0, 0, 100, 1, { unit: "%", when: (s) => s.lerp < 100 })] },
-    { tab: "moves", id: "spring", short: "Spring", label: "Spring", see: "label", play: "open", note: "Every change of size runs on this.", items: [one("runs", "Runs on", "spring", [["spring", "A spring"], ["beat", "The cards' timing"]]), n("beat", "How long it takes", 668, 100, 2e3, 1, { unit: "ms", hint: "The work cards change colour in 668", when: (s) => s.runs === "beat" }), { k: "springDrawing", type: "drawing", label: "Drag the curve", when: spring }, n("stiffness", "Pull", 400, 40, 1500, 5, { when: spring, ends: ["Slow", "Fast"] }), n("damping", "Brake", 30, 4, 100, 1, { when: spring, ends: ["Bouncy", "Steady"] }), n("mass", "Weight", 1, 0.2, 5, 0.1, { when: spring, ends: ["Light", "Heavy"] })] },
-    { tab: "moves", id: "open", short: "Open", label: "Opening and closing", see: "label", play: "open", items: [one("open", "Opens", "grow", [["grow", "Grows from the dot"], ["unroll", "Unrolls sideways"], ["pop", "Pops in"], ["fade", "Fades in"], ["cut", "At once"]]), n("openSpeed", "Opening speed", 100, 20, 300, 5, { unit: "%", when: (s) => s.open !== "cut" }), one("close", "Closes", "grow", [["grow", "Shrinks to the dot"], ["unroll", "Rolls up"], ["pop", "Pops out"], ["fade", "Fades out"], ["cut", "At once"]]), n("closeSpeed", "Closing speed", 100, 20, 300, 5, { unit: "%", when: (s) => s.close !== "cut" }), yes("drain", "Let the colour change slowly", false, { hint: "Off, the solid dot turns into the outline at once" })] },
-    { tab: "moves", id: "arrive", short: "Words", label: "How the words arrive", see: "label", play: "open", items: [one("arrive", "Words", "fade", [["fade", "Fade in"], ["rise", "Rise up"], ["wipe", "Left to right"], ["letters", "Letter by letter"], ["none", "At once"]]), n("arriveAt", "Start after", 40, 0, 100, 1, { unit: "%", hint: "How far the label is open", when: (s) => s.arrive !== "none" }), n("arriveMs", "How long it takes", 200, 0, 1200, 10, { unit: "ms", when: (s) => s.arrive !== "none" })] },
+    { tab: "moves", id: "spring", short: "Spring", label: "Spring", see: "label", play: "open", note: "This drives every change of size.", items: [one("runs", "Runs on", "spring", [["spring", "A spring"], ["beat", "The cards' timing"]]), n("beat", "How long it takes", 668, 100, 2e3, 1, { unit: "ms", hint: "The work cards take 668 ms to change colour", when: (s) => s.runs === "beat" }), { k: "springDrawing", type: "drawing", label: "Drag the curve", when: spring }, n("stiffness", "Pull", 400, 40, 1500, 5, { when: spring, ends: ["Slow", "Fast"] }), n("damping", "Brake", 30, 4, 100, 1, { when: spring, ends: ["Bouncy", "Steady"] }), n("mass", "Weight", 1, 0.2, 5, 0.1, { when: spring, ends: ["Light", "Heavy"] })] },
+    { tab: "moves", id: "open", short: "Open", label: "Opening and closing", see: "label", play: "open", items: [one("open", "Opens", "grow", [["grow", "Grows from the dot"], ["unroll", "Unrolls sideways"], ["pop", "Pops in"], ["fade", "Fades in"], ["cut", "At once"]]), n("openSpeed", "Opening speed", 100, 20, 300, 5, { unit: "%", when: (s) => s.open !== "cut" }), one("close", "Closes", "grow", [["grow", "Shrinks to the dot"], ["unroll", "Rolls up"], ["pop", "Pops out"], ["fade", "Fades out"], ["cut", "At once"]]), n("closeSpeed", "Closing speed", 100, 20, 300, 5, { unit: "%", when: (s) => s.close !== "cut" }), yes("drain", "Let the colour change slowly", false, { hint: "When this is off, the dot changes colour at once" })] },
+    { tab: "moves", id: "arrive", short: "Words", label: "How the words arrive", see: "label", play: "open", items: [one("arrive", "Words", "fade", [["fade", "Fade in"], ["rise", "Rise up"], ["wipe", "Left to right"], ["letters", "Letter by letter"], ["none", "At once"]]), n("arriveAt", "Start after", 40, 0, 100, 1, { unit: "%", hint: "How open the shape is by then", when: (s) => s.arrive !== "none" }), n("arriveMs", "How long it takes", 200, 0, 1200, 10, { unit: "ms", when: (s) => s.arrive !== "none" })] },
     { tab: "moves", id: "swap", short: "Card to card", label: "From one card to the next", see: "label", play: "between", items: [one("swap", "The words", "cut", [["cut", "Change at once"], ["fade", "Cross over"], ["roll", "Roll up"], ["drop", "Roll down"], ["reopen", "Close and open"]])] },
     { tab: "click", id: "pdot", short: "Dot", label: "Pressing the dot", see: "dot", play: "press", items: [n("dotPress", "Pressed size", 20, 2, 200, 1, { unit: "px" })] },
     { tab: "click", id: "plabel", short: "On cards", label: "Pressing on a card", see: "label", play: "pressLabel", items: [one("press", "The press", "ripple", [["ripple", "Floods from the middle"], ["sweep", "Sweeps across"], ["fill", "Fades over"], ["none", "Only the size"]]), col("pressFill", "Pressed colour", "#e8e7ee", { when: (s) => s.press !== "none" }), col("pressText", "Pressed words", "#040405", { when: (s) => s.press !== "none" }), n("pressScale", "Pressed size", 98, 60, 130, 0.5, { unit: "%" }), n("pressDur", "How long it takes", 140, 0, 800, 10, { unit: "ms" }), yes("hold", "Stay pressed until the next page", true, { when: (s) => s.press !== "none" })] },
@@ -1215,7 +1215,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   var hasIcon = (s) => [0, 1, 2].some((i) => s["icon" + i] !== "none");
   var ITEMS = Object.fromEntries(GROUPS.flatMap((g2) => g2.items).filter((i) => i.type !== "drawing").map((i) => [i.k, i]));
   var SIDES = ["above left", "above", "above right", "left", "middle", "right", "below left", "below", "below right"];
-  ITEMS.side = { k: "side", label: "Where the label sits", v: "middle", type: "side", options: SIDES.map((s) => [s, s[0].toUpperCase() + s.slice(1)]) };
+  ITEMS.side = { k: "side", label: "Where the shape sits", v: "middle", type: "side", options: SIDES.map((s) => [s, s[0].toUpperCase() + s.slice(1)]) };
   var TODAY = Object.fromEntries(Object.values(ITEMS).map((i) => [i.k, i.v]));
   function clean(s, shapes = () => true) {
     const o = { ...TODAY };
@@ -1574,12 +1574,12 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       }
     }
     if (!parts.length) return no(saw.image ? "This SVG only holds a picture (a photo or a PNG), so it has no shape to use. Export the drawing itself as SVG." : saw.text ? "This SVG is made of typed letters, which need their font to show. Turn them into shapes first (in Figma: Flatten, or Outline text), then paste it again." : saw.open ? "This SVG is drawn with open lines, so there is no inside to fill. Turn the lines into shapes first (in Figma: Outline stroke), then paste it again." : saw.use ? "This SVG points to copies of a drawing kept somewhere else. Flatten it before you copy it." : saw.bad ? "The path in this SVG is damaged. Export it again and try once more." : "This SVG has no shape in it.");
-    if (saw.script) notes.push("It had code in it. That was thrown away, only the drawing is kept.");
+    if (saw.script) notes.push("It had code in it. The tool threw that away and kept only the drawing.");
     if (saw.image) notes.push("A picture inside it was left out.");
     if (saw.text) notes.push("Typed letters were left out. Outline them first if you want them.");
     if (saw.open) notes.push("Open lines were left out, because they have no inside.");
-    if (saw.line) notes.push("It was drawn as an outline, so the inside was filled in.");
-    if (saw.mask) notes.push("A mask in it was ignored.");
+    if (saw.line) notes.push("It was drawn as an outline, so the tool filled in the inside.");
+    if (saw.mask) notes.push("The tool ignored a mask in it.");
     if (saw.use) notes.push("Copied parts were left out. Flatten it first if something is missing.");
     let segs = parts.flatMap((p) => p.segs);
     const cmds = segs.length, [x, y, w2, h] = boxOf(segs);
@@ -1771,7 +1771,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   };
   var tidy2 = (s) => clean(s, fits);
   var same = (a, b) => Object.keys(TODAY).every((k) => a[k] === b[k]);
-  var shapeList = (part2) => [...BOXES.map((b) => shape(b[0])), ...Object.values(OWN), ...own.values()].filter((q) => !q.hidden && q[part2] && !(part2 === "label" && q.rooms && !q.rooms.length));
+  var shapeList = (part2) => [...BOXES.map((b) => shape(b[0])), ...Object.values(OWN), ...own.values()].filter((q) => (!q.hidden || S[part2 + "Shape"] === q.id) && q[part2] && !(part2 === "label" && q.rooms && !q.rooms.length));
   var picture = (q) => {
     const [w2, h, d] = q.box ? { circle: [30, 30, "M15 0A15 15 0 1 1 14.99 0Z"], pill: [48, 26, "M13 0H35A13 13 0 0 1 35 26H13A13 13 0 0 1 13 0Z"], round: [40, 28, "M7 0H33Q40 0 40 7V21Q40 28 33 28H7Q0 28 0 21V7Q0 0 7 0Z"], square: [28, 28, "M0 0H28V28H0Z"] }[q.id] : [q.w, q.h, q.d];
     const s = document.createElementNS(NS, "svg"), p = document.createElementNS(NS, "path");
@@ -1822,6 +1822,12 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   function step(from, to) {
     const p = from.pop();
     if (!p) return;
+    if (p.act) {
+      to.push(p);
+      lastKey = "";
+      p.act[from === past ? "undo" : "redo"]();
+      return;
+    }
     to.push({ s: S, from: g().from });
     S = p.s;
     lastKey = "";
@@ -1830,6 +1836,27 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     paintAll();
     lists();
   }
+  function did(undo, redo) {
+    const e = { act: { undo, redo } };
+    past.push(e);
+    future.length = 0;
+    lastKey = "";
+    redo();
+    return () => {
+      const i = past.indexOf(e);
+      if (i < 0) return;
+      if (i === past.length - 1) return step(past, future);
+      past.splice(i, 1);
+      undo();
+      paintAll();
+    };
+  }
+  var wear = (p) => {
+    S = tidy2({ ...S, ...p });
+    keepIt();
+    mineOn();
+    paintAll();
+  };
   function begin(s, from) {
     change(tidy2(s), "begin" + from + Date.now(), true);
     st.set({ from });
@@ -2304,6 +2331,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       shapeRows.push(fill);
       after = [box, under];
       r.sync = (v) => {
+        if (!box.querySelector(`[data-v="${CSS.escape(v)}"]`)) fill();
         for (const b of all("[data-v]", box)) b.setAttribute("aria-pressed", String(b.dataset.v === v));
       };
     } else if (i.type === "drawing") {
@@ -2846,26 +2874,17 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   function saveOver() {
     const v = verOf(g().from);
     if (!v) return;
-    const was = v.s;
-    editVersion(v.id, { s: S });
-    lists();
-    paintAll();
-    say("Saved into " + v.name, "Undo", () => {
-      if (verOf(v.id)) editVersion(v.id, { s: was });
+    const was = v.s, now = S, to = (q) => () => {
+      if (verOf(v.id)) editVersion(v.id, { s: q });
       lists();
       paintAll();
-    });
+    };
+    to(now)();
+    say("Saved into " + v.name, "Undo", to(was));
   }
   function remove(v) {
-    const was = g(), i = was.versions.findIndex((q) => q.id === v.id), del = (id) => line = line.then(() => db && db.doc("presets/" + id).delete()).catch(() => {
-    });
-    st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: { ...was.gone, [v.id]: Date.now() }, from: was.from === v.id ? rootOf(v.id) : was.from, compare: was.compare === v.id ? "" : was.compare });
-    del(v.id);
-    keepIt();
-    live = "mine";
-    lists();
-    paintAll();
-    say("Deleted " + v.name, "Undo", () => {
+    const was = g(), i = was.versions.findIndex((q) => q.id === v.id);
+    say("Deleted " + v.name, "Undo", did(() => {
       const vs = [...g().versions];
       vs.splice(i, 0, { ...v, at: Date.now() + 1 });
       const gone = { ...g().gone };
@@ -2875,7 +2894,16 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       keepIt();
       lists();
       paintAll();
-    });
+    }, () => {
+      const n3 = g();
+      st.set({ versions: n3.versions.filter((q) => q.id !== v.id), gone: { ...n3.gone, [v.id]: Date.now() + 2 }, from: n3.from === v.id ? rootOf(v.id) : n3.from, compare: n3.compare === v.id ? "" : n3.compare });
+      line = line.then(() => db && db.doc("presets/" + v.id).delete()).catch(() => {
+      });
+      keepIt();
+      live = "mine";
+      lists();
+      paintAll();
+    }));
   }
   var msgT;
   function say(t, act, f) {
@@ -2930,7 +2958,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     const text = $("svgText").value, q = readSvg(text), says = $("shapeSays");
     $("asDot").textContent = $("asLabel").textContent = "";
     $("asDot").append(el("span", "cap", "As the dot"));
-    $("asLabel").append(el("span", "cap", "As the label"));
+    $("asLabel").append(el("span", "cap", "On a card"));
     draft = null;
     says.classList.toggle("bad", !!text.trim() && !q.ok);
     $("keepShape").disabled = true;
@@ -2948,7 +2976,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     }
     $("forLabel").disabled = !draft.roomy;
     if (!draft.roomy) $("forLabel").checked = false;
-    says.textContent = ["It works." + (draft.roomy ? "" : " There is no clear space inside it for words, so it can be the dot but not the label."), ...q.notes, ...queue.length ? [queue.length === 1 ? "One more file is waiting after this one." : queue.length + " more files are waiting after this one."] : []].join(" ");
+    says.textContent = ["It works." + (draft.roomy ? "" : " There is no clear space inside it for words, so it can be the dot but not the shape on the cards."), ...q.notes, ...queue.length ? [queue.length === 1 ? "One more file is waiting after this one." : queue.length + " more files are waiting after this one."] : []].join(" ");
     const look = (box, state, more, extra) => {
       const z = el("span", "zoomed");
       box.append(z);
@@ -2975,7 +3003,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     $("shapeBox").close();
     goTab(on === "dot" ? "dshape" : "lshape");
     set(ITEMS[on + "Shape"], q.id);
-    say(`Added ${q.name}. It is on the ${on} now${dot && label ? ", and in the list for the " + (on === "dot" ? "label" : "dot") + " too" : ""}.`);
+    say(`Added ${q.name}. ${on === "dot" ? "It is the dot now" : "The mouse turns into it on the cards now"}${dot && label ? ", and you can pick it for the " + (on === "dot" ? "cards" : "dot") + " too" : ""}.`);
     if (queue.length) {
       openShapes(on);
       takeFile(queue.shift());
@@ -3010,26 +3038,28 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
         if (n3) editShape(q.id, { name: n3 });
         else i.value = q.name;
       };
-      r.append(picture(q), i, tick("dot", "Dot"), tick("label", "Label"), button("ghost", "Remove", () => dropShape(q), "Remove " + q.name));
+      r.append(picture(q), i, tick("dot", "Dot"), tick("label", "Cards"), button("ghost", "Remove", () => dropShape(q), "Remove " + q.name));
       box.append(r);
     }
   }
   function dropShape(q) {
-    editShape(q.id, { hidden: true });
-    const p = {};
+    const p = {}, was = { dotShape: S.dotShape, labelShape: S.labelShape, labelFit: S.labelFit };
     if (S.dotShape === q.id) p.dotShape = "circle";
     if (S.labelShape === q.id) {
       p.labelShape = "pill";
       p.labelFit = "";
     }
-    const was = { dotShape: S.dotShape, labelShape: S.labelShape, labelFit: S.labelFit };
-    if (Object.keys(p).length) change(p, "drop" + Date.now(), true);
-    const uses = g().versions.filter((v) => v.s.dotShape === q.id || v.s.labelShape === q.id).length;
+    const back = did(() => {
+      editShape(q.id, { hidden: false });
+      if (Object.keys(p).length) wear(was);
+    }, () => {
+      if (Object.keys(p).length) wear(p);
+      editShape(q.id, { hidden: true });
+    }), uses = g().versions.filter((v) => v.s.dotShape === q.id || v.s.labelShape === q.id).length;
     $("shapeSays").classList.remove("bad");
     $("shapeSays").textContent = `Removed ${q.name}.${uses ? ` ${uses === 1 ? "One preset uses it and keeps it." : uses + " presets use it and keep it."}` : ""} `;
     $("shapeSays").append(button("tb", "Undo", () => {
-      editShape(q.id, { hidden: false });
-      if (Object.keys(p).length) change(was, "back" + Date.now(), true);
+      back();
       $("shapeSays").textContent = q.name + " is back.";
     }));
   }
