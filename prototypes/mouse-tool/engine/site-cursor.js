@@ -27,6 +27,8 @@
     shadow: 0.2, shadowY: 12, shadowBlur: 24,
     // how it moves: lerp 1 sits on the pointer, lower trails; swing lets a trailing cursor overshoot a little
     lerp: 1, swing: 0, stiffness: 400, damping: 30, mass: 1,
+    // beat over 0 leaves the spring aside: every change takes that many ms on the site's own ease, as the work cards do
+    beat: 0,
     // what it does over other things: same, size, ring, soft, bar (text only) or system (the computer's own cursor)
     linkLook: "same", linkSize: 40, buttonLook: "same", buttonSize: 40, textLook: "same", textSize: 28,
     // coming and going
@@ -51,6 +53,10 @@
   // The reference's spring as a CSS easing: sample the damped spring until it settles within 0.1 percent,
   // then hand CSS a linear() curve and that duration, so CSS transitions move exactly like Framer's spring.
   const spring = (O) => {
+    if (O.beat > 0) {
+      const f = (a, b, t) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t, y = (q) => { if (q >= 1) return 1; let lo = 0, hi = 1, t = q; for (let i = 0; i < 24; i++) { t = (lo + hi) / 2; if (f(0.25, 0.5, t) < q) lo = t; else hi = t; } return f(1, 1, t); };
+      return { ease: QUART, ms: O.beat, x: (t) => y((t * 1000) / O.beat), pts: [0, 1], peak: 0 };
+    }
     const w0 = Math.sqrt(O.stiffness / O.mass), z = O.damping / (2 * Math.sqrt(O.stiffness * O.mass));
     const x = (t) => {
       if (z < 1) { const wd = w0 * Math.sqrt(1 - z * z); return 1 - Math.exp(-z * w0 * t) * (Math.cos(wd * t) + (z * w0 / wd) * Math.sin(wd * t)); }
@@ -228,7 +234,7 @@
     const progress = () => { if (!clock) return 1; const p = clock.effect.getComputedTiming().progress; return p === null ? (clock.playState === "finished" || clock.playState === "idle" ? 1 : 0) : p; };
     const paint = () => {
       if (!art || !goal) return;
-      const cs = getComputedStyle(shape), w = parseFloat(cs.width), h = parseFloat(cs.height), l = parseFloat(getComputedStyle(art.p).strokeWidth) || 0, m = progress(); let d;
+      const cs = getComputedStyle(shape), w = parseFloat(cs.width), h = parseFloat(cs.height), l = parseFloat(getComputedStyle(art.p).strokeWidth) || 0, m = progress(); let d; if (!(w > 0 && h > 0)) return;
       if (m === 1 && !again) from = null;
       if (!from && m === 1) d = write(inset(now.shape, w, h, l, now.turn));
       else d = mix(m).map((o) => { const p = o.pts.map(([x, y]) => round(l / 2 + x * (w - l)) + " " + round(l / 2 + y * (h - l))); return "M" + (o.hole ? p.reverse() : p).join("L") + "Z"; }).join("");
@@ -255,7 +261,7 @@
       flag("data-bare", !text && !!icon);
     };
     // a still view may sit in something zoomed, so its size is read before the zoom
-    const measure = () => { if (!still) { const r = probe.getBoundingClientRect(); return [r.width, r.height]; } const c = getComputedStyle(probe); return [parseFloat(c.width), parseFloat(c.height)]; };
+    const measure = () => { if (!still) { const r = probe.getBoundingClientRect(); return [r.width, r.height]; } const c = getComputedStyle(probe); return [parseFloat(c.width) || O.fontSize * 8, parseFloat(c.height) || O.fontSize * 2]; }; // nothing has a size while its panel is folded away
 
     // ---- one look to the next. Growing changes the one shape in place. The other ways leave a copy of the old look
     // to fade while the new one arrives.
@@ -332,7 +338,8 @@
       if (was === "pill") { set("--cur-t", closeMs + "ms"); return change(O.close, closeMs, go); }
       set("--cur-t", sp.ms + "ms"); go(was && was !== "hidden" ? sp.ms : 0);
     };
-    host.append(root); vars();
+    vars(); { const [w, h] = dotSize(O.dot); set("--cur-w", w + "px"); set("--cur-h", h + "px"); set("--cur-t", sp.ms + "ms"); W = w; H = h; } // a dot until told otherwise, so a label on arrival grows from it
+    host.append(root);
     return {
       root, shape, show, paint, get state() { return state; }, get size() { return [W, H]; }, get ms() { return sp.ms; },
       get offset() { return [parseFloat(root.style.getPropertyValue("--cur-ox")) || 0, parseFloat(root.style.getPropertyValue("--cur-oy")) || 0]; },

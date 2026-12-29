@@ -2,6 +2,8 @@
 
 A page where Chadwick plays with every setting of the site cursor and the label that opens over a work card, on a copy of the real home page. Their words, 29 December: "create a detailed mouse tool where i can play with the mouse settings but at the same time is a tool that allows me to customize the hover effect where the learn more or view case study or whatever the text is ... pops up", "i should be able to update the shape as well. with the option to add more svg shapes later."
 
+Live page: https://claude.ai/artifact/2iMhorpfpkAx3FCVyjtG99 (private to Chadwick).
+
 Nothing under `site/` is changed. It uses the laptop designer's look and way of working instead of the shared edit panel in `site/dev/preview/edit-panel.js`, because Chadwick asked for a detailed tool of its own.
 
 ## What is here
@@ -34,4 +36,4 @@ Serve `page/` over http. Online, `page/index.html` and everything in `page/home/
 - A bouncy spring that shrinks a big label into a small dot would swing it down to nothing, so that swing is held to a quarter of the dot's size. Today's spring is untouched by this.
 - A removed shape leaves the lists but is kept, so a preset that uses it still looks the same.
 - Changes save in the browser at once and in the page's own store: `tool/state`, `tool/sent`, `presets/` and `shapes/`.
-- When `docs/motion/work-section/MOVEMENT.md` exists (the works section session writes it), its way of moving becomes one more look to start from.
+- "Moves with the cards" is the works section's shared way of moving, from `docs/motion/work-section/MOVEMENT.md` on `claude/work-animations`. It was still a proposal on 29 December. If that page changes, change the `cards` look in `src/settings.js`.

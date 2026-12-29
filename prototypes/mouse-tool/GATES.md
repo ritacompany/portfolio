@@ -6,61 +6,66 @@ Scope: part M of reports/work-section-2026-12-29/CHECKLIST.md. A tool where Chad
 
 Written before the build, 29 December. Each check prints its passing line only after every assertion holds.
 
-- [ ] G1: M1. The tool's cursor code at its starting values is today's cursor: the same element sizes, places and colours at every sampled moment, and the same pixels, for the dot, a press, opening over each card, card to card, press on a card, held after a click and leaving, compared with the untouched site
+- [x] G1: M1. The tool's cursor code at its starting values is today's cursor: the same element sizes, places and colours at every sampled moment, and the same pixels, for the dot, a press, opening over each card, card to card, press on a card, held after a click and leaving, compared with the untouched site
   CHECK: node checks/same-as-site.cjs
   EXPECT: same as the site passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=677481ffe55256388e4255ab195b0c0f84449fad29cf9b74cc8a6bc382aab3cb; output-bytes=55
 
-- [ ] G1c: Control for G1: the same comparison fails when one value is off by a little (dot 25 instead of 24, stiffness 380 instead of 400)
+- [x] G1c: Control for G1: the same comparison fails when one value is off by a little (dot 25 instead of 24, stiffness 380 instead of 400)
   CHECK: node checks/same-as-site.cjs control
   EXPECT: control passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=f5fb6f8ea55c16ee9df9e94f816a3d83641f51c78c638a46d8be80600f382df2; output-bytes=223
 
-- [ ] G2: M2. Every control in the tool changes what the cursor over the page does or looks like, at both ends of its range, with no script error
+- [x] G2: M2. Every control in the tool changes what the cursor over the page does or looks like, at both ends of its range, with no script error
   CHECK: node checks/controls.cjs
   EXPECT: controls passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=7cc3c5e7b05336278389d23566079b163bc57391e354f487ec7c420401de2da4; output-bytes=47
 
-- [ ] G3: M3, M4. The label's words change for each card on their own, and every open, close, arrive, card to card and press choice ends in the right words, at rest, with nothing left behind, also when interrupted halfway
+- [x] G3: M3, M4. The label's words change for each card on their own, and every open, close, arrive, card to card and press choice ends in the right words, at rest, with nothing left behind, also when interrupted halfway
   CHECK: node checks/label.cjs
   EXPECT: label passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=9763e0340379c7daea02a5b0c5b4098462c2a1bb27d952a1db8a55c649ba0f32; output-bytes=50
 
-- [ ] G4: M6. Every shape works for the dot and for the label, and in every one the words stay inside the shape and centred, for the shortest and longest words, one line and two
+- [x] G4: M6. Every shape works for the dot and for the label, and in every one the words stay inside the shape and centred, for the shortest and longest words, one line and two
   CHECK: node checks/shapes.cjs
   EXPECT: shapes passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=9b337a64021f09c4a93e542bddd352383c84c228c69e6946051b5b3dbcaabca0; output-bytes=75
 
-- [ ] G5: M7. An SVG pasted or dropped is cleaned, named, joins the lists chosen, is there after a reload, and can be removed; scripts, links, outside files, pictures and typed letters never get through, and each refusal says why in plain words
+- [x] G5: M7. An SVG pasted or dropped is cleaned, named, joins the lists chosen, is there after a reload, and can be removed; scripts, links, outside files, pictures and typed letters never get through, and each refusal says why in plain words
   CHECK: node checks/own-shapes.cjs
   EXPECT: own shapes passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=9d3833f27ef80b05f3e4451deae518cb86bb0de73f25f99bf86500ef927e1c37; output-bytes=18
 
-- [ ] G6: M5. Presets save in one click, rename, switch, delete with undo, survive a reload; undo, redo and compare with today work; Send back gives text that rebuilds the same cursor
+- [x] G6: M5. Presets save in one click, rename, switch, delete with undo, survive a reload; undo, redo and compare with today work; Send back gives text that rebuilds the same cursor
   CHECK: node checks/presets.cjs
   EXPECT: presets passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=549d51787035f8160863d1d63d1d70afb327a4cf6ffb93723a7d9131a3f31f55; output-bytes=15
 
-- [ ] G7: M8. The main view is the real home page's work section with the edited cursor live on the real cards at desktop, tablet and phone width; the play button walks the pointer through every state on a touch screen too; less motion is respected
+- [x] G7: M8. The main view is the real home page's work section with the edited cursor live on the real cards at desktop, tablet and phone width; the play button walks the pointer through every state on a touch screen too; less motion is respected
   CHECK: node checks/on-page.cjs
   EXPECT: on page passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=63ed369668576e132fc55afecf604de9b1f8a41970e260971d15b6e24c3efc33; output-bytes=15
 
-- [ ] G8: The tool meets the standing defaults for a tool (five widths, folding sides, saving, plain words)
+- [x] G8: The tool meets the standing defaults for a tool (five widths, folding sides, saving, plain words)
   CHECK: node checks/tool-check.mjs page/index.html
   EXPECT: tool-check passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=fbf88096c26d8af9d26727b0a70e686c14165b02ab95b43dc43dc07c9ea2d622; output-bytes=91
 
-- [ ] G9: Nothing under site/ or prototypes/laptop-designer/ is changed
+- [x] G9: Nothing under site/ or prototypes/laptop-designer/ is changed
   CHECK: node checks/site-untouched.mjs
   EXPECT: site untouched passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=7435c3451d9d6748050ffdbe749b1a09f39c0bcf7d0f60601ecb82ab810cb3ab; output-bytes=22
 
-- [ ] G10: Frame strips of every state for at least four shapes were looked at, compared with what was meant, and what was off was fixed (docs/motion/mouse-tool/review_log.md)
-  EVIDENCE: pending
+- [x] G13: Things done in odd orders hold: changing settings while it plays, undo in the other view, deleting what is compared with, folding, resizing with a box open, racing the real mouse over the cards
+  CHECK: node checks/odd-orders.cjs
+  EXPECT: odd orders passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/mouse-tool; path=567190cd2c78/16 entries; EXPECT=matched; output-sha256=15ffac5757cc1d5c9d028ea406cec90c29a351fab61af2d16c8de46a38f745c5; output-bytes=18
+
+- [x] G10: Frame strips of every state for at least four shapes were looked at, compared with what was meant, and what was off was fixed (docs/motion/mouse-tool/review_log.md)
+  EVIDENCE: 29 Dec, nine looks filmed by checks/strips.cjs and looked at by the builder over three rounds; five P0 found and fixed, logged in docs/motion/mouse-tool/review_log.md. Builder's own eyes only
 
 - [ ] G11: Two fresh testers used the tool in a real browser, and what they found is fixed or named
-  EVIDENCE: pending
+  EVIDENCE: pending. Asked for on 29 Dec; .claude/hooks/cs2-cost-guard.mjs refused all four helpers of that turn. Run them next turn, three at most
 
 - [ ] G12: Chadwick has felt it and sent settings back or said it feels right. Stays open until Chadwick answers
   EVIDENCE: pending

@@ -50,7 +50,8 @@
   for (const t of ['touchstart', 'touchmove']) addEventListener(t, (e) => { if (!touch) return; e.preventDefault(); if (t === 'touchstart') { halt(); tell({ playing: '' }); } const f = e.touches[0]; go(f.clientX, f.clientY - 46); }, { passive: false }); // a little above the finger, so it can be seen
   // the links stay put. The cursor has seen the click first, so the held look is the real one; then the next page would be here
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a && a.getAttribute('href') === '#' && !a.closest('.wg-card')) { e.preventDefault(); e.stopPropagation(); } }, true);
-  addEventListener('click', (e) => { if (e.target.closest?.('a')) { e.preventDefault(); if (e.isTrusted) setTimeout(() => C.release(), 1200); } });
+  addEventListener('click', (e) => { if (e.target.closest?.('a')) { e.preventDefault(); // the scroll event makes the cursor look again at what is under it
+    if (e.isTrusted) setTimeout(() => { C.release(); dispatchEvent(new Event('scroll')); }, 1200); } });
   addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
   // hold the work section in view while pictures and fonts above it settle, until he scrolls
   let his = false, w = innerWidth; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, (q) => { if (q.isTrusted) his = true; }, { passive: true, capture: true });

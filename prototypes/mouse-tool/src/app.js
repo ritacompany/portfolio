@@ -5,7 +5,7 @@ import { readSvg } from './svg.js';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, all = (s, r = document) => [...r.querySelectorAll(s)];
 const NS = 'http://www.w3.org/2000/svg', icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const button = (c, t, f, name) => { const b = el('button', c, t); b.type = 'button'; if (name) b.setAttribute('aria-label', name); b.onclick = f; return b; };
-const st = window.Tool.store('mouse-tool-v1', { s: TODAY, from: 'today', at: 0, view: 'site', wide: innerWidth < 900 ? 0 : 1440, versions: [], gone: [], shapes: [], compare: '', tab: 'dot', sub: {} }), g = () => st.get();
+const st = window.Tool.store('mouse-tool-v1', { s: TODAY, from: 'today', at: 0, view: 'site', wide: innerWidth < 900 ? 0 : 1440, versions: [], gone: {}, shapes: [], compare: '', tab: 'dot', sub: {} }), g = () => st.get();
 
 // ---- shapes: the ones that come with the tool and his own
 let own = new Map(); const loadShapes = () => { own = new Map((g().shapes || []).map((q) => [q.id, own.get(q.id)?.at === q.at ? { ...own.get(q.id), ...q } : (() => { const c = check(q); return c && { ...c, hidden: !!q.hidden }; })()]).filter((q) => q[1])); };
@@ -40,10 +40,11 @@ async function connect() {
   try {
     const [now, vs, qs] = await Promise.all([d.doc('tool/state').get(), d.collection('presets').get(), d.collection('shapes').get()]); db = d;
     const shapes = new Map(g().shapes.map((q) => [q.id, q])); for (const x of qs.docs) { const q = { id: x.id, ...x.data() }; if ((q.at || 0) > (shapes.get(x.id)?.at || 0)) shapes.set(x.id, q); } st.set({ shapes: [...shapes.values()].sort((a, b) => a.at - b.at) }); loadShapes(); for (const q of g().shapes) if (!qs.docs.some((x) => x.id === q.id && (x.data().at || 0) >= q.at)) saveShape(q.id);
-    const gone = new Set([...g().gone, ...(now.data()?.gone || [])]), had = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const id of gone) if (had.delete(id)) d.doc('presets/' + id).delete().catch(() => {});
+    // a preset deleted on one computer is deleted on all; one brought back after that stays, because it is newer than its deletion
+    const gone = { ...g().gone }, had = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const [id, t] of Object.entries(now.data()?.gone || {})) gone[id] = Math.max(gone[id] || 0, +t || 0); const dead = (v) => (gone[v.id] || 0) >= (v.at || 0); for (const v of [...had.values()]) if (dead(v)) { had.delete(v.id); d.doc('presets/' + v.id).delete().catch(() => {}); }
     if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = tidy(now.data().s); st.set({ s: S, from: now.data().from || 'today', at: now.data().at }); }
-    const send = []; for (const v of g().versions) if (!gone.has(v.id) && (!had.has(v.id) || (had.get(v.id).at || 0) < v.at)) { had.set(v.id, v); send.push(v); }
-    st.set({ gone: [...gone], versions: [...had.values()].map((v) => ({ id: v.id, name: String(v.name || 'Preset').slice(0, 60), s: tidy(v.s), root: startOf(v.root) ? v.root : 'today', at: v.at || 0, made: v.made || v.at || 0 })).sort((a, b) => a.id < b.id ? -1 : 1) }); send.forEach(saveVersion); if (!now.exists || g().at > (now.data().at || 0)) { dirty = true; push(); }
+    const send = []; for (const v of g().versions) if (!dead(v) && (!had.has(v.id) || (had.get(v.id).at || 0) < v.at)) { had.set(v.id, v); send.push(v); }
+    st.set({ gone, versions: [...had.values()].map((v) => ({ id: v.id, name: String(v.name || 'Preset').slice(0, 60), s: tidy(v.s), root: startOf(v.root) ? v.root : 'today', at: v.at || 0, made: v.made || v.at || 0 })).sort((a, b) => a.id < b.id ? -1 : 1) }); send.forEach(saveVersion); if (g().at > (now.data()?.at || 0)) { dirty = true; push(); } // never on a first visit: an empty answer does not mean nothing is stored
     refreshShapes(); paintAll(); lists();
   } catch { db = d; }
 }
@@ -217,8 +218,8 @@ function saveNew() { let n = g().versions.length + 1; while (g().versions.some((
 function editVersion(id, patch) { st.set({ versions: g().versions.map((v) => (v.id === id ? { ...v, ...patch, at: Date.now() } : v)) }); saveVersion({ id }); }
 function saveOver() { const v = verOf(g().from); if (!v) return; const was = v.s; editVersion(v.id, { s: S }); lists(); paintAll(); say('Saved into ' + v.name, 'Undo', () => { if (verOf(v.id)) editVersion(v.id, { s: was }); lists(); paintAll(); }); }
 function remove(v) {
-  const was = g(), i = was.versions.findIndex((q) => q.id === v.id), del = (id) => (line = line.then(() => db && db.doc('presets/' + id).delete()).catch(() => {})); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? rootOf(v.id) : was.from, compare: was.compare === v.id ? '' : was.compare }); del(v.id); keepIt(); live = 'mine'; lists(); paintAll();
-  say('Deleted ' + v.name, 'Undo', () => { const vs = [...g().versions]; vs.splice(i, 0, v); st.set({ versions: vs, gone: g().gone.filter((q) => q !== v.id), ...(was.from === v.id ? { from: v.id } : {}) }); saveVersion(v); keepIt(); lists(); paintAll(); });
+  const was = g(), i = was.versions.findIndex((q) => q.id === v.id), del = (id) => (line = line.then(() => db && db.doc('presets/' + id).delete()).catch(() => {})); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: { ...was.gone, [v.id]: Date.now() }, from: was.from === v.id ? rootOf(v.id) : was.from, compare: was.compare === v.id ? '' : was.compare }); del(v.id); keepIt(); live = 'mine'; lists(); paintAll();
+  say('Deleted ' + v.name, 'Undo', () => { const vs = [...g().versions]; vs.splice(i, 0, { ...v, at: Date.now() + 1 }); const gone = { ...g().gone }; delete gone[v.id]; st.set({ versions: vs, gone, ...(was.from === v.id ? { from: v.id } : {}) }); saveVersion(v); keepIt(); lists(); paintAll(); });
 }
 let msgT; function say(t, act, f) { const m = $('msg'); m.textContent = t; if (act) { const b = button('tb', act, () => { m.hidden = true; f(); }); b.style.cssText = 'height:26px;margin-left:8px;color:var(--text)'; m.append(b); } m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, act ? 8000 : 3500); }
 

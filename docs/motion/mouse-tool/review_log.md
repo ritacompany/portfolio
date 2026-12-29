@@ -14,3 +14,9 @@ Own review of the strips for ticket, small dot with label, sticker, speech bubbl
 - P1: ticket, pressed: a dark hairline round the pressed colour. Fixed.
 - P1: small dot with label, let go: the label went grey on the way back. Fixed.
 - P2: sticker, closes, 30 ms: the words can be seen very faintly in the white shape for two frames. Left.
+
+## Round 3
+Own review again, all nine looks. Fresh eyes could not run: the project's limit of three helpers a turn counted four requests made together and stopped every one.
+- P0: racing the mouse over the cards after a click left the last card's words up in the preview until the next move. The preview now looks again when the click lets go. Fixed.
+- P1: a drawing in a folded side wrote broken numbers into its path. Fixed.
+- P2: sticker, card to card: it closes to a white dot, which is faint on the light card for about 100 ms. It is that look's own choice of colour. Left.
