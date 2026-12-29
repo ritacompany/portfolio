@@ -55,9 +55,9 @@ he is. Mondai product mechanics are background for the case studies and nothing 
   an action that is hard to reverse. Never ask me to arbitrate where neither of us has the
   deciding information.
 - Close with one question or none, never a compound one. A choice between set options goes in
-  the question card; any other question goes in the box at the end (Your call, Why it matters,
-  My pick), as `.claude/portfolio-rules.md` DECISIONS sets out and `.claude/hooks/question-box.py`
-  holds.
+  the question card; any other question is asked once, in the app's own box, with what changes and
+  my pick above it, as `.claude/portfolio-rules.md` DECISIONS sets out and
+  `.claude/hooks/question-box.py` holds.
 
 ## What's in this folder
 

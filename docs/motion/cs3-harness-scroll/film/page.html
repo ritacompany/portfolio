@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CS3: harness rough film</title>
+<meta name="claude:search" content="A rough grey film of a scroll driven animation, in two versions to compare. It has a video player with a list of stops to jump to, buttons to mark a moment that drags, rushes or loses you, and a way to copy the marks. Dark, rounded video review page.">
+<link rel="stylesheet" href="tool.css">
+<style>
+.stage{padding:24px}.wrap{display:grid;gap:18px;align-content:start}
+.screen{position:relative;aspect-ratio:16/10;max-height:calc(100dvh - 250px);margin:0 auto;width:100%;max-width:calc((100dvh - 250px)*1.6);background:#000;border:1px solid var(--line2);border-radius:var(--r-card);overflow:hidden}
+.screen video{width:100%;height:100%;display:block;object-fit:contain}
+.track{display:flex;gap:3px;height:34px}.track button{position:relative;border-radius:6px;background:var(--fill2);overflow:hidden;padding:0;min-width:4px}.track button:hover{background:var(--line3)}.track u{position:absolute;inset:0 auto 0 0;width:0;background:rgba(255,255,255,.6)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.acts .label{margin-right:4px}.acts .now{margin-right:auto;color:var(--muted)}
+.marks{display:grid;gap:6px;max-width:760px}.mk{display:grid;grid-template-columns:58px 92px minmax(0,1fr) auto;gap:8px;align-items:center}.mk input{height:34px;border-radius:var(--r-field);background:var(--fill);padding:0 10px;width:100%}.mk input:hover{background:var(--fill2)}.mk .go{color:var(--text);font-variant-numeric:tabular-nums}
+.row i{min-width:34px;text-align:right}
+@media(max-width:900px){.screen{max-height:none;max-width:none}.stage{padding:16px}.track{height:44px}.mk{grid-template-columns:58px 1fr auto}.mk input{grid-column:1/-1;grid-row:2;height:44px;font-size:16px}.acts .now{flex-basis:100%}}
+</style></head><body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Stops" data-scroll-ok>
+    <div class="brandrow"><h1 class="brand">Harness rough film</h1><button class="ib" type="button" data-collapse="side" aria-label="Hide the list of stops" title="Hide the list of stops">%i%</button></div>
+    <nav class="nav" id="nav" aria-label="Jump to a stop"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the list of stops" title="Show the list of stops">%i%</button></div>
+  <main class="centre">
+    <div class="top"><div class="seg" role="group" aria-label="Version"><button type="button" data-v="three">Three full trips</button><button type="button" data-v="ten">Ten full trips</button></div><span class="what" id="what"></span><button class="solid" type="button" id="send">Copy my marks</button></div>
+    <div class="stage"><div class="wrap">
+      <div class="screen"><video id="v" controls playsinline preload="metadata"></video></div>
+      <div class="track" id="track"></div>
+      <div class="acts"><span class="now n" id="now"></span><button class="ghost" type="button" data-m="Drags">Drags</button><button class="ghost" type="button" data-m="Rushes">Rushes</button><button class="ghost" type="button" data-m="Loses me">Loses me</button><button class="ghost" type="button" data-m="Like this">Like this</button></div>
+      <div class="marks" id="marks"></div>
+    </div></div>
+  </main>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+const PLAN = %%PLAN%%, $ = (i) => document.getElementById(i), v = $('v'), st = Tool.store('cs3-harness-film-v1', { v: 'three', marks: [] }), S = () => st.get(), clock = (t) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`, P = () => PLAN[S().v], NAME = { three: 'Three full trips', ten: 'Ten full trips' };
+Tool.shell(st);
+const stopAt = (t, k = S().v) => PLAN[k].stops.find((s) => t < s.z) || PLAN[k].stops.at(-1);
+function go(t) { v.currentTime = t + .01; v.play().catch(() => {}); }
+function draw() { document.querySelectorAll('[data-v]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.v === S().v)));
+  $('what').textContent = `${clock(P().end)} long. ${S().v === 'three' ? 'Seven rooms get a short stop' : 'Every room lies flat into its picture'}`;
+  $('nav').replaceChildren(...P().stops.map((s) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'row'; b.innerHTML = '<span></span><i></i>'; b.firstChild.textContent = s.name; b.lastChild.textContent = clock(s.a); b.onclick = () => go(s.a); return b; }));
+  $('track').replaceChildren(...P().stops.map((s) => { const b = document.createElement('button'); b.type = 'button'; b.style.flex = `${s.z - s.a} 0 0`; b.title = s.name; b.setAttribute('aria-label', 'Go to ' + s.name); b.innerHTML = '<u></u>'; b.onclick = () => go(s.a); return b; })); marks(); tick(); }
+function load(t) { v.src = S().v + '.mp4'; if (t) v.addEventListener('loadedmetadata', () => { v.currentTime = t; }, { once: true }); draw(); }
+function marks() { $('marks').replaceChildren(...S().marks.map((m, i) => { const r = document.createElement('div'); r.className = 'mk'; r.innerHTML = '<button class="tb go" type="button"></button><span></span><input type="text" maxlength="300" placeholder="Say more, if you want"><button class="tb" type="button">Remove</button>'; const [g, k, n, x] = r.children; g.textContent = clock(m.t); g.setAttribute('aria-label', 'Watch from ' + clock(m.t)); k.textContent = m.k; n.value = m.n; n.id = 'note' + i; n.setAttribute('aria-label', `Note on ${stopAt(m.t, m.v).name}`); r.title = `${stopAt(m.t, m.v).name}, ${NAME[m.v]}`;
+  g.onclick = () => { if (m.v !== S().v) { st.set({ v: m.v }); load(Math.max(0, m.t - 2)); } else go(Math.max(0, m.t - 2)); }; n.oninput = () => st.set({ marks: S().marks.map((q, j) => (j === i ? { ...q, n: n.value } : q)) }); x.onclick = () => { st.set({ marks: S().marks.filter((_, j) => j !== i) }); marks(); }; return r; })); }
+function tick() { const t = v.currentTime || 0, c = stopAt(t); $('now').textContent = `${clock(t)}, ${c.name}`; P().stops.forEach((s, i) => { $('nav').children[i].setAttribute('aria-current', String(s === c)); $('track').children[i].firstChild.style.width = Math.max(0, Math.min(1, (t - s.a) / (s.z - s.a))) * 100 + '%'; }); }
+v.addEventListener('timeupdate', tick); v.addEventListener('seeked', tick);
+document.querySelectorAll('[data-v]').forEach((b) => (b.onclick = () => { if (b.dataset.v === S().v) return; const s = stopAt(v.currentTime), n = v.currentTime > 1 ? PLAN[b.dataset.v].stops.find((q) => q.key === s.key).a : 0; st.set({ v: b.dataset.v }); load(n); }));
+document.querySelectorAll('[data-m]').forEach((b) => (b.onclick = () => { st.set({ marks: [...S().marks, { v: S().v, t: v.currentTime, k: b.dataset.m, n: '' }] }); marks(); }));
+$('send').onclick = () => Tool.send('Harness rough film', S().marks.length ? ['three', 'ten'].filter((k) => S().marks.some((m) => m.v === k)).map((k) => `${NAME[k]}\n` + S().marks.filter((m) => m.v === k).sort((a, b) => a.t - b.t).map((m) => ` - ${clock(m.t)} ${stopAt(m.t, k).name}: ${m.k}${m.n ? '. ' + m.n : ''}`).join('\n')).join('\n\n') : 'No marks yet.');
+load();
+}
+</script></body></html>

@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A better way to make the harness scroll</title>
+<meta name="claude:search" content="A short illustrated research page on how to plan and time a long scroll driven animation. It shows the problem with bar charts and stills, a five step process with who does what, how text fits with motion, a comparison of existing tools and skills, and the sources. Dark, rounded reading page with a collapsible contents sidebar.">
+<link rel="stylesheet" href="tool.css">
+<style>
+html{scroll-behavior:smooth}html,body{height:auto;overflow:visible}body{overflow-x:clip}
+.app{height:auto;min-height:100dvh;align-items:stretch}.stage{overflow:visible}.centre{overflow:clip}
+@media(min-width:901px){.side,.rail{position:sticky;top:0;height:100dvh}}
+.doc{display:grid;gap:88px;padding:24px 0 80px;font-size:16px;line-height:1.55}
+.doc section{display:grid;gap:22px;scroll-margin-top:20px;align-content:start}
+.doc h1{font-size:var(--fs-title);letter-spacing:-.03em;line-height:1.05;max-width:20ch}
+.doc h2{font-size:clamp(24px,3vw,32px);letter-spacing:-.02em;line-height:1.15;max-width:36ch}
+.doc h3{font-size:16px}
+.lead{font-size:clamp(17px,1.6vw,20px);max-width:62ch;color:var(--text)}
+.doc p{max-width:66ch}
+.m{color:var(--muted)}
+.src{font-size:13px;color:var(--dim)}
+.src a{color:var(--dim)}.src a:hover{color:var(--text)}
+.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:clamp(16px,2.4vw,28px);display:grid;gap:18px;align-content:start}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}
+/* one trip */
+.trip{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.trip figure{display:grid;gap:8px;align-content:start}
+.trip img{width:100%;display:block;border-radius:var(--r-ctl);background:#000;border:1px solid var(--line)}
+.trip figcaption{font-size:13px;line-height:1.35;color:var(--muted)}
+.trip .on img{border-color:var(--line3)}.trip .on figcaption{color:var(--text)}
+.bar{display:flex;gap:2px;height:52px}
+.bar i{font-style:normal;border-radius:var(--r-small);background:var(--fill2);display:flex;align-items:center;justify-content:center;font-size:13px;color:var(--muted);overflow:hidden;white-space:nowrap}
+.bar i.on{background:rgba(255,255,255,.72);color:#111}
+.key{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px;color:var(--muted)}
+.key span{display:flex;gap:8px;align-items:center}.key span::before{content:"";width:12px;height:12px;border-radius:4px;background:var(--fill3)}.key .on::before{background:rgba(255,255,255,.72)}
+/* rows of bars */
+.rows{display:grid;gap:9px}
+.rw{display:grid;grid-template-columns:150px minmax(0,1fr) 64px;gap:12px;align-items:center;font-size:14px}
+.rw b{font-weight:400;color:var(--muted)}.rw u{text-decoration:none;display:block;height:16px;border-radius:5px;background:var(--fill3)}.rw.on u{background:rgba(255,255,255,.72)}.rw.on b{color:var(--text)}.rw em{font-style:normal;color:var(--muted);font-variant-numeric:tabular-nums;text-align:right}
+/* steps */
+.steps{display:grid;gap:12px;list-style:none}
+.step{display:grid;grid-template-columns:190px minmax(0,1.1fr) minmax(0,1fr);gap:clamp(16px,2.5vw,32px);align-items:center}
+.pic{border-radius:var(--r-ctl);background:var(--stage);border:1px solid var(--line);aspect-ratio:4/3;overflow:hidden;display:grid;align-content:center;padding:12px;gap:5px;position:relative}
+.pic.im{padding:0}.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.step h3{font-size:20px;font-weight:500;letter-spacing:-.01em;margin-bottom:6px}
+.who{display:grid;gap:10px;font-size:15px}.who div{display:grid;grid-template-columns:62px minmax(0,1fr);gap:10px}.who b{font-weight:500}.who span{color:var(--muted)}
+.sheet i{display:grid;grid-template-columns:1fr 1.7fr .5fr;gap:4px;height:15px}.sheet i::before,.sheet i::after{content:"";border-radius:4px;background:var(--fill3)}.sheet i s{border-radius:4px;background:rgba(255,255,255,.5);order:1}.sheet i::after{order:2}
+.rough{grid-template-columns:1.25fr 1fr;align-items:center;gap:12px}.rough .bx{aspect-ratio:1;border:1.5px dashed var(--line3);border-radius:10px;transform:perspective(200px) rotateX(38deg) rotateZ(-24deg)}.rough .tx{display:grid;gap:6px}.rough .tx s{height:6px;border-radius:3px;background:rgba(255,255,255,.5)}.rough .tx s:last-child{width:60%}
+.nine{grid-template-columns:repeat(3,1fr);gap:7px;align-content:center}.nine s{aspect-ratio:1.5;border-radius:7px;background:var(--fill2);border:1px solid var(--line2)}.nine s:first-child{background:rgba(255,255,255,.72)}
+.mk{align-content:center}.mk div{height:12px;border-radius:6px;background:var(--fill2);position:relative}.mk div::before,.mk div::after,.mk div s{content:"";position:absolute;top:-5px;width:4px;height:22px;border-radius:2px;background:var(--text)}.mk div::before{left:22%}.mk div::after{left:71%}.mk div s{left:48%}
+/* lanes */
+.lane{display:grid;grid-template-columns:76px minmax(0,1fr);gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.lane .bar{height:42px}.lane .bar i.no{background:none;border:1px dashed var(--line2);color:var(--dim)}
+/* tools */
+.tools{display:grid;gap:0}
+.t{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1.7fr) minmax(0,1.1fr);gap:20px;padding:16px 0;border-top:1px solid var(--line);font-size:15px;line-height:1.45}
+.t:first-child{border:0;color:var(--dim);font-size:13px;padding-top:0}
+.t>div{color:var(--muted)}.t:first-child>div{color:var(--dim)}.t b{display:block;font-weight:500;color:var(--text)}.t small{font-size:13px;color:var(--dim)}
+.t.pick>div:last-child{color:var(--text)}
+.src-list{columns:2;column-gap:40px;list-style:none;font-size:14px;line-height:1.45}.src-list li{break-inside:avoid;margin-bottom:12px;color:var(--muted)}
+.plain{padding-left:20px;display:grid;gap:8px;max-width:68ch;color:var(--muted)}.plain b{font-weight:500;color:var(--text)}
+@media(max-width:900px){.trip{grid-template-columns:repeat(4,minmax(0,1fr))}.step{grid-template-columns:150px minmax(0,1fr)}.who{grid-column:1/-1}.t{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.t:first-child{display:none}.doc{gap:64px}.src-list{columns:1}}
+@media(max-width:560px){.trip{grid-template-columns:repeat(2,minmax(0,1fr))}.step{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:2/1}.pic.nine{aspect-ratio:auto}.nine s{aspect-ratio:2.6}.rough{padding:20px 28px}.rough .bx{width:110px;justify-self:center}.t>[data-l]::before{content:attr(data-l) ": ";color:var(--dim)}.pic.im img{object-position:50% 45%}.t{grid-template-columns:minmax(0,1fr);gap:6px}.rw{grid-template-columns:104px minmax(0,1fr) 40px;font-size:13px}.lane{grid-template-columns:minmax(0,1fr)}.bar i{font-size:12px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Contents">
+    <div class="brandrow"><span class="brand">Harness scroll</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" id="items" aria-label="Contents"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre"><div class="stage" id="stage"><div class="wrap"><article class="doc">
+
+  <section id="short" data-n="The short answer">
+    <h1>Agree the timing before building all ten rooms</h1>
+    <p class="lead">Each round so far built the whole scroll first, and you found out the timing was wrong by scrolling it. Write the words and the timing down first, watch them once as a rough film, then finish one room and copy it to the other nine.</p>
+    <div class="two">
+      <div class="box"><h3>Is it already solved?</h3><p class="m">Yes, as a way of working. People who make these pages write and storyboard first, then test one section. I found no tool or skill that fits your drawing and does this for you.</p></div>
+      <div class="box"><h3>Install anything?</h3><p class="m">No. Keep the tuning tool we made, but use it on one room. You already have the script that can film a scroll.</p></div>
+    </div>
+  </section>
+
+  <section id="problem" data-n="The problem">
+    <h2>One trip into one room, as it runs today</h2>
+    <div class="box">
+      <div class="trip" id="trip"></div>
+      <div class="bar" id="tripbar" role="img" aria-label="Of 7.7 screens of scrolling in one room, 3.2 show the object and its picture and 4.5 get you in and out"></div>
+      <div class="key"><span class="on">The object and its picture: 3.2 screens</span><span>Getting in and out: 4.5 screens</span></div>
+      <p class="m">A screen here means one window height of scrolling. This trip runs ten times at the same length, so about 45 of the 81 screens are spent getting in and out of rooms.</p>
+    </div>
+    <div class="two">
+      <div class="box"><h3>Words in each room</h3><div class="rows" id="words"></div></div>
+      <div class="box"><h3>Scrolling each room gets</h3><div class="rows" id="scrolls"></div></div>
+    </div>
+    <p>The words run from 18 to 124 per room, yet every room gets the same 7.7 screens. In the current version the words have no say in the timing, and there is no way to give one room more scrolling than another.</p>
+    <h3>What went wrong in the process</h3>
+    <ul class="plain">
+      <li><b>The full page came first each time.</b> There were three versions of the page, then the tool. The written plan first appears with the third version.</li>
+      <li><b>Your own rule was missed.</b> Since 27 Nov new motion goes to you as a video before it is built. I found no record of a video being sent to you or a yes from you.</li>
+      <li><b>The checks passed while it felt wrong.</b> All 25 checks across the last three rounds are ticked. They test that nothing jumps or breaks. None asks whether the pace feels right to you.</li>
+      <li><b>The tool gave you the whole job.</b> It has 150 sliders across 83 moments. That is useful for finishing one room, and too much for finding out what the pace should be.</li>
+    </ul>
+    <p class="m">Your current motion rules put things in a sensible order. They have two gaps: no step for planning words with the motion, and no step for getting one part right before making the rest.</p>
+  </section>
+
+  <section id="process" data-n="The process">
+    <h2>Five steps, and you are needed in four</h2>
+    <ol class="steps" id="steps"></ol>
+    <p>If a step gets a no, redo that step. Do not start a new version of the page or add to the tool. After two rounds of no on the same step, the idea in that step is wrong and Claude should say so.</p>
+    <p class="src">Where this order comes from: <a href="https://pudding.cool/resources">The Pudding</a> storyboards first and codes last. <a href="https://better-design.com/guides/scroll-website">Better Design</a> and <a href="https://progressionagency.com/what-is-a-scroll-story-website">Progression</a> approve the words, then build one section to test the pace. Animators time a rough video first, called an <a href="https://docs.toonboom.com/help/storyboard-pro-25/storyboard/getting-started/animatic.html">animatic</a>. I found no published studio case that uses a rough film for a scroll page, so step 2 is my link between the two, backed by your own video rule.</p>
+  </section>
+
+  <section id="text" data-n="How text fits">
+    <h2>The words decide how long the picture holds still</h2>
+    <div class="box">
+      <h3>A room with a lot to read, such as Loop engineering</h3>
+      <div class="lane"><span>Picture</span><div class="bar"><i style="flex:1.6">Moves</i><i class="on" style="flex:5">Holds still</i><i style="flex:1.2">Leaves</i></div></div>
+      <div class="lane"><span>Words</span><div class="bar"><i class="no" style="flex:1.6">None</i><i class="on" style="flex:5">124 words, about 31 seconds to read</i><i class="no" style="flex:1.2">None</i></div></div>
+      <h3>A room with one line, such as Orchestration patterns</h3>
+      <div class="lane"><span>Picture</span><div class="bar"><i style="flex:1.6">Moves</i><i class="on" style="flex:1.3">Holds</i><i style="flex:1.2">Leaves</i><i class="no" style="flex:3.7;border:0"></i></div></div>
+      <div class="lane"><span>Words</span><div class="bar"><i class="no" style="flex:1.6">None</i><i class="on" style="flex:1.3">18, 5 s</i><i class="no" style="flex:1.2">None</i><i class="no" style="flex:3.7;border:0"></i></div></div>
+      <p class="src">Drawn to show the idea, not to scale. Reading time uses the <a href="https://www.gwern.net/doc/psychology/linguistics/2019-brysbaert.pdf">average of 238 words a minute</a>.</p>
+    </div>
+    <ul class="plain">
+      <li><b>One thing at a time.</b> Words arrive after the picture settles and leave before it moves. When both move, <a href="https://eagereyes.org/blog/2016/the-scrollytelling-scourge">readers miss one of them</a>.</li>
+      <li><b>One idea for each stop.</b> If the text says two things, the picture changes twice or the text gets cut.</li>
+      <li><b>Text stays on from step 1.</b> Turning it off helped you judge the drawing. Timing set without it will have to be set again.</li>
+    </ul>
+  </section>
+
+  <section id="size" data-n="Is the piece too long?">
+    <h2>81 screens can work. Ten identical trips are the harder part</h2>
+    <div class="box"><h3>Page length in screens</h3><div class="rows" id="lengths"></div>
+      <p class="src">The first three were <a href="https://better-design.com/guides/scroll-website">measured on 19 Dec 2026</a> and are whole pages. The harness is one section inside a case study. The last bar is my estimate.</p></div>
+    <p>Length alone does not rule it out. One of The Pudding's makers warned that pacing that seems fine on a desktop <a href="https://pudding.cool/process/responsive-scrollytelling/">can tire people on a phone</a>, and prefers short pieces. I found no study on repeating the same camera move.</p>
+    <p>My suggestion is to give the full trip to the three rooms with real text: Loop engineering, Guardrails and Human in the loop. The seven one line rooms get a short stop, where the object moves, the line shows and the camera slides to the next room. The cost is that those seven would not lie flat into their pictures. The rough film can show both versions, so you can choose by watching.</p>
+  </section>
+
+  <section id="exists" data-n="What already exists">
+    <h2>What already exists, compared</h2>
+    <h3>Editors with a timeline</h3>
+    <div class="box"><div class="tools" id="tools"></div></div>
+    <h3>Skills and guides for Claude</h3>
+    <div class="box"><div class="tools" id="skills"></div></div>
+    <p class="m">Refero was worth a look for style. It has a stacked isometric section from <a href="https://redis.io/">Redis</a> that is close to yours in spirit. I could only see stills there, and a still does not show pace.</p>
+  </section>
+
+  <section id="next" data-n="What to do next">
+    <h2>Next on the harness</h2>
+    <ol class="plain">
+      <li><b>Pause the full page and the tool.</b> Nothing is thrown away. The drawing, the ten rooms and the sliders all get used again.</li>
+      <li><b>Claude writes the sheet</b> from the words already on your CS3 canvas, one row for each stop.</li>
+      <li><b>You fix the words</b> and say which rooms matter most.</li>
+      <li><b>Claude makes the rough film</b> with the words in it, in both versions: ten full trips, and three full with seven short.</li>
+      <li><b>You watch it once</b> and say where it drags or rushes.</li>
+    </ol>
+    <p><b style="font-weight:500">What would change my mind.</b> If the film feels right and the finished room still feels wrong when you scroll it, film is a poor guide for this piece. Drop step 2 and go from the sheet straight to one finished room. If our tool still fights you on that one room, try DialKit there before adding more to ours.</p>
+  </section>
+
+  <section id="sources" data-n="Sources">
+    <h2>Sources and how they were checked</h2>
+    <p class="m">A script fetched every web source again and found all 42 quotes behind these claims, and it correctly failed on a made up one. That proves the words are there. A second reader did not check my reading of them, because the repo limits how many helpers one session can start in a turn and that limit was used up. Better Design and Progression sell related services, so treat them as working advice, not research. The length advice from scroll-story is one author's rule of thumb.</p>
+    <p class="m">The facts about our own process come from the repo: the saved versions of 24 and 25 Dec, the check lists, the review log, the tool's starting values and the word list.</p>
+    <ul class="src-list" id="srcs"></ul>
+  </section>
+
+  </article></div></div></main>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+const $ = (i) => document.getElementById(i), html = (i, a) => { $(i).innerHTML = a.join(''); };
+const TRIP = [['board','Starts on the board',0],['in','Zooms in, 1.1',0],['move','Object moves, 1.0',1],['lie','Lies flat, 0.9',0],['rest','Picture draws and holds, 2.2',1],['rise','Stands back up, 0.9',0],['wide','Zooms out, 1.1',0],['wide','Waits on the board, 0.5',0]];
+html('trip', TRIP.map(([f, t, on]) => `<figure class="${on ? 'on' : ''}"><img src="%%${f}%%" alt=""><figcaption>${t}</figcaption></figure>`));
+html('tripbar', [[1.1,0,'1.1'],[1,1,'1.0'],[.9,0,'0.9'],[2.2,1,'2.2'],[.9,0,'0.9'],[1.1,0,'1.1'],[.5,0,'0.5']].map(([w, on, t]) => `<i class="${on ? 'on' : ''}" style="flex:${w}">${t}</i>`));
+const R = [['Reliability',21],['Loop engineering',124],['Context engineering',18],['Tool design',21],['Memory',22],['Orchestration',18],['Guardrails',109],['Evals',18],['Human in the loop',92],['Observability',19]];
+const row = (n, v, max, on, t) => `<div class="rw ${on ? 'on' : ''}"><b>${n}</b><span><u style="width:${v / max * 100}%"></u></span><em>${t ?? v}</em></div>`;
+html('words', R.map(([n, v]) => row(n, v, 124, v > 90))); html('scrolls', R.map(([n, v]) => row(n, 7.7, 10, v > 90)));
+html('lengths', [['Apple AirPods Pro',34],['The Pudding, Pi',67],['Every Last Drop',89],['Harness today',81,1],['Harness, 3 full trips',45,1,'45 est.']].map(([n, v, on, t]) => row(n, v, 89, on, t)));
+const STEPS = [
+ ['<div class="pic sheet" aria-hidden="true"><i><s></s></i><i><s></s></i><i><s></s></i><i><s></s></i><i><s></s></i></div>','Words and moves on one sheet','A table with one row for each stop: what it says, what the picture does and how long the words take to read.','Edit the words. Say which rooms matter most.','Drafts the whole sheet from the canvas.'],
+ ['<div class="pic rough" aria-hidden="true"><div class="bx"></div><div class="tx"><s></s><s></s><s></s></div></div>','A rough film of the whole thing','Plain grey shapes and the real words, played at reading speed. It settles the order, the length and what gets cut.','Watch it once. Say where it drags, rushes or loses you.','Makes it and fixes it. No styling yet.'],
+ ['<div class="pic im"><img src="%%lie%%" alt="The Loop engineering room tipping flat"></div>','One finished room you can scroll','Loop engineering, because it has the most words. A film cannot tell you how your own scrolling feels, so this step does.','Tune the speed and size in the tool until it feels right, then say yes.','Builds the room and shows only the sliders that matter for it.'],
+ ['<div class="pic nine" aria-hidden="true"><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s><s></s></div>','Copy it to the other nine','Every room takes your settings. Each hold gets longer or shorter to suit its words.','Nothing.','Does all of it, checks every room and films the result.'],
+ ['<div class="pic mk" aria-hidden="true"><div><s></s></div></div>','One full scroll together','The scroll and mark part of the tool is good for this.','Scroll once and mark what feels off.','Fixes all the marks in one go, then shows you once more.']];
+html('steps', STEPS.map(([p, h, d, you, me]) => `<li class="box step">${p}<div><h3>${h}</h3><p class="m">${d}</p></div><div class="who"><div><b>You</b><span>${you}</span></div><div><b>Claude</b><span>${me}</span></div></div></li>`));
+const T = (a, heads) => [`<div class="t">${heads.map((h) => `<div>${h}</div>`).join('')}</div>`, ...a.map(([n, s, can, cant, v, pick]) => `<div class="t ${pick ? 'pick' : ''}"><div><b>${n}</b><small>${s}</small></div><div data-l="${heads[1]}">${can}</div><div data-l="${heads[2]}">${cant}</div><div>${v}</div></div>`)];
+html('tools', T([
+ ['The tool we made','Yours, free','Edits every value in your drawing, by scroll. Already works.','Cannot give one room its own length. Too many controls for the first look.','Keep, for one room and for marking',1],
+ ['DialKit 3','Free, MIT. Updated 24 Dec 2026','Sliders and a timeline for plain JavaScript values. Can save them back into the code.','Its timeline runs in seconds, not scroll. Version 3 is ten days old. Moving to it is another rebuild.','Best backup'],
+ ['Theatre.js','Free. Editor is AGPL. Last release May 2024','A proper timeline that can drive any value in code, yours included.','No scroll of its own that I could confirm. The public code has not moved since April 2024.','Skip, looks stalled'],
+ ['GSAP GSDevTools','Free. GSAP updated Nov 2026','Play, pause and scrub controls for the animation library you use.','Its own guide says it does not work with scroll driven animation.','Skip'],
+ ['GSAP timeline editor','Free, MIT. Updated Nov 2026','Drag and drop timeline with a scroll mode.','Cannot load your page or drawing. It previews simple shapes, text and images.','Skip'],
+ ['Figma Motion','You have Figma. Open beta','Keyframes on a timeline. Exports video, good for sketching a move.','Cannot run your live drawing, so rooms would be redrawn. I found nothing on scroll.','Optional, for sketching'],
+ ['Motion Studio','Free to edit, paid to apply','Timeline on top of a live page.','Values your code works out are read only, which is most of this drawing.','Skip'],
+ ['Rive and Cavalry','Free plans','Good timelines for artwork made inside them.','You would redraw all ten rooms there.','Skip']],['Tool','What it can do here','What it cannot do','Verdict']));
+html('skills', T([
+ ['scroll-story','Free, MIT. Updated Oct 2026','The closest match. A chapter table you approve before building, plus advice on how long to hold for reading.','Built for React and for product demos. Its films run about 15 screens. No step for finishing one part first.','Borrow the table, do not install',1],
+ ['Your code-motion skill','Already yours','Video before build, a written plan, a fresh reviewer and a review log.','Nothing on words, reading time or one part first.','Keep and fill the two gaps',1],
+ ['HyperFrames','Installed','Films with an agreed storyline and shot list.','Makes video, not a page. Your own film script can already record a scroll, so it is not needed for step 2.','Not needed here'],
+ ['scrollytelling','Installed','Asks which scroll pattern to use and gives code for it.','No timing plan and no approval step.','Little to add'],
+ ['gsap-scrolltrigger and the official GSAP skills','Installed. Official set is free, MIT','Correct code for the library.','Nothing on pacing or approval.','For code questions only'],
+ ['motion-design and motion-system','Installed','Speeds and easing for buttons, menus and screens.','Times are in milliseconds, for interface motion.','Wrong job'],
+ ['figma-use-motion','Installed','Lets Claude animate layers in Figma.','Only touches Figma layers.','Only if you sketch there'],
+ ['variate','Installed','Flips between versions of one page.','Compares looks. Does not set timing.','Not this problem']],['Skill','What it can do here','What it lacks','Verdict']));
+const SRC = %%SRC%%;
+html('srcs', SRC.map(([n, u, t]) => `<li><a href="${u}">${n}</a><br>${t}</li>`));
+const st = Tool.store('harness-scroll-research-v1', {}); Tool.shell(st);
+const secs = [...document.querySelectorAll('.doc section')], nav = $('items');
+secs.forEach((s) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'row'; b.innerHTML = '<span></span>'; b.firstChild.textContent = s.dataset.n; b.onclick = () => s.scrollIntoView(); nav.append(b); s._b = b; });
+const mark = () => { const y = innerHeight * .35; let c = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < y) c = s; const box = document.documentElement; if (scrollY > 40 && scrollY + innerHeight > box.scrollHeight - 4) c = secs.at(-1); secs.forEach((s) => s._b.setAttribute('aria-current', String(s === c))); };
+addEventListener('scroll', mark, { passive: true }); mark();
+}
+</script>
+</body>
+</html>
