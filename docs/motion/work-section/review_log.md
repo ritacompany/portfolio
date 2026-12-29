@@ -67,7 +67,16 @@ Changed:
 
 Measured in the page inside the page, with real wheel events: one wheel tick of 100 pixels eases over 53 frames, the biggest step is 9.5 pixels, and the turn never changes speed by more than 0.4 degrees from one frame to the next. With less motion set, smooth scrolling is off.
 
-Looked at by the builder at 1440, 768 and 390, and in the three films. No new fresh eyes round: the turns themselves are the ones reviewed in round 3.
+Looked at by the builder at 1440, 768 and 390, and in the three films.
+
+Fresh eyes: the three films match the state list, nothing is broken and the space without the title reads naturally at all three widths.
+- P1: Brings it to rest does most of its turning while the cards are cut off at the edge of the window, so it can look almost still.
+- P1: with Pushes it, the turn the other way after scrolling up is easy to miss.
+- P1: Drives it and Brings it to rest look the same until the page moves past the middle.
+- P1: a dark laptop's back is close to the black of the card.
+- P2: the white square thins to a line edge on.
+
+Left as they are until Chadwick has felt them, because their hand on the scroll decides how strong each should be.
 
 Open:
 - P1: with Drives it, someone who stops scrolling early is still left looking at a back.
