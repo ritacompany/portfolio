@@ -50,7 +50,7 @@ export const fill = (name, sh, colour = W, o = {}) => ({ name, d: str(sh), fill:
 export const solid = (name, pl, sh, d, o = {}) => { const near = raw(pl, sh), v = vec(d), body = sweep(near, v), test = P(near), q = segs(near), q2 = segs(sh), kids = [{ name: "Sides", d: body, ...st({ fill: o.side || B, line: o.line || "inner", stroke: o.edge || W }) }], e = [];
   q.forEach((s, i) => { const p = s[s.length - 1], m = q2[i], n = q2[(i + 1) % q2.length], c = m[m.length - 1], a = m[m.length - 2], b = n[1], t = (b[0] - c[0]) * (c[1] - a[1]) - (b[1] - c[1]) * (c[0] - a[0]), L = Math.hypot(b[0] - c[0], b[1] - c[1]) * Math.hypot(c[0] - a[0], c[1] - a[1]); if (Math.hypot(...v) < .5) return; if (Math.abs(t / L) > .12 && !test.contains(new paper.Point(p[0] + v[0] * .1, p[1] + v[1] * .1))) e.push(["M", p], ["L", [p[0] + v[0], p[1] + v[1]]]); });
   if (e.length) kids.push({ name: "Edges", d: str(e), fill: "none", stroke: o.edgeline || W, line: "inner", skip: true });
-  if (pl.seen) kids.push({ name: "Face", d: str(near), ...st({ fill: o.face || B, line: o.line || "inner" }) }); return { name, kids: kids.concat(o.kids || []) }; };
+  if (pl.seen) kids.push({ name: "Face", d: str(near), ...st({ fill: o.face || B, line: o.line || "inner", stroke: o.edge || W }) }); return { name, kids: kids.concat(o.kids || []) }; };
 export const box = (name, x, y, z, w, d, h, o = {}) => solid(name, top(z + h), rect(x, y, w, d, o.r || 0), [0, 0, -h], o);
 export const rod = (name, x, y, z, r, h, o = {}) => solid(name, top(z + h), circ(x, y, r), [0, 0, -h], o);
 export const ball = (name, p, r, o = {}) => { const c = iso(p); return shape(name, circ(c[0], c[1], r * S * 1.12), o); };
@@ -58,14 +58,14 @@ export const cable = (name, sh, w = 3.2) => ({ name, d: str(sh), cable: w, skip:
 export const group = (name, kids, o = {}) => ({ name, kids: kids.filter(Boolean), ...o });
 const solids = (n) => n.skip ? [] : n.kids ? n.kids.flatMap(solids) : n.d && n.fill !== "none" ? [n.d] : [];
 // an object: everything inside it, with one heavy line round the lot
-export const object = (name, kids, o = {}) => { kids = kids.flat().filter(Boolean); const body = kids.flatMap(solids); if (!body.length) return { name, kids }; return { name, kids: [{ name: "Outline", d: tidy(join(body)), fill: B, stroke: W, line: o.line || "outline" }, ...kids], ...o }; };
+export const object = (name, kids, o = {}) => { kids = kids.flat().filter(Boolean); const body = kids.flatMap(solids); if (!body.length) return { name, kids }; return { name, kids: [{ name: "Outline", d: tidy(join(body)), fill: B, stroke: o.stroke || W, line: o.line || "outline" }, ...kids] }; };
 export const bounds = (n) => { let b = null; const go = (q) => { if (q.kids) q.kids.forEach(go); else if (q.d) { const p = P(q.d).bounds; b = b ? b.unite(p) : p; } }; go(n); return b; };
 // layers with nothing to show from this camera are left out
 export const trim = (n) => n.kids ? ((k) => k.length ? { ...n, kids: k } : null)(n.kids.map(trim).filter(Boolean)) : n.d ? n : null;
 const shift = (n, m) => n.kids ? { ...n, kids: n.kids.map((k) => shift(k, m)) } : (() => { const p = P(n.d); p.transform(m); return { ...n, d: p.pathData.replace(/-?\d+\.\d+/g, (v) => n2(+v)) }; })();
 export const nudge = (n, x, y) => shift(n, new paper.Matrix(1, 0, 0, 1, x, y));
-export const WEIGHT = { outline: 4, post: 3, key: 1.6, tick: 3, inner: 1, fine: .7 };
-// outline is 3.6 because its inner half sits behind the object
+export const WEIGHT = { outline: 3.4, post: 2.4, key: 1.3, tick: 2.4, inner: .9, fine: .6 };
+// outline is 3.4 because its inner half sits behind the object
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 export const svg = (n, pad = "") => { const id = `data-name="${esc(n.name)}"`; if (n.kids) return `${pad}<g ${id}>\n${n.kids.map((k) => svg(k, pad + " ")).join("\n")}\n${pad}</g>`;
   if (n.cable) return `${pad}<g ${id}><path data-name="Cable outline" class="cable" d="${n.d}" fill="none" stroke="#fff" stroke-width="${n.cable + 1.8}" stroke-linecap="round"/><path data-name="Cable inside" d="${n.d}" fill="none" stroke="#000" stroke-width="${n.cable - .2}" stroke-linecap="round"/></g>`;

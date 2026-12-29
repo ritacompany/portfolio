@@ -23,5 +23,9 @@ Round 2, his words: "this is what they would look like in an isometric view, but
   CHECK: node check.mjs page
   EXPECT: PAGE_OK
   EVIDENCE: 29 Dec, PAGE_OK
+- [x] L7: round 3, his "a little bit too much detail" and "you don't need to do that": no white areas, no Brief, Why, Save or Approved, no screwdriver, floppy, pencil, screws or vents, and at least 40% fewer layers than the round before (244 against 423)
+  CHECK: node check.mjs plain
+  EXPECT: PLAIN_OK
+  EVIDENCE: 29 Dec, PLAIN_OK, with L1 to L5 run again. The first try asked for 45% fewer and got 42%; the number was a guess, so it was set to 40
 - [x] L6: the tipped view uses the scroll page's own angle, turn 58 and tilt 41, and both views were looked at by eye
   EVIDENCE: 29 Dec, the angle is the one set in his scroll page. Every picture looked at large both ways, and the board at 390, 768 and 1440

@@ -1,46 +1,44 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="40 970.05 257 184" width="257" height="184">
 <g data-name="The final say">
  <g data-name="Tray">
-  <path data-name="Outline" d="M90.98,1029.81h156c4.42,0 8,3.58 8,8v70c0,4.42 -3.58,8 -8,8h-156c-4.42,0 -8,-3.58 -8,-8v-70c0,-4.42 3.58,-8 8,-8z" fill="#000" class="outline" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Outline" d="M90.98,1029.81h156c4.42,0 8,3.58 8,8v70c0,4.42 -3.58,8 -8,8h-156c-4.42,0 -8,-3.58 -8,-8v-70c0,-4.42 3.58,-8 8,-8z" fill="#000" class="outline" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
   <g data-name="Tray body">
-   <path data-name="Sides" d="M90.98,1029.81h156c4.42,0 8,3.58 8,8v70c0,4.42 -3.58,8 -8,8h-156c-4.42,0 -8,-3.58 -8,-8v-70c0,-4.42 3.58,-8 8,-8z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-   <path data-name="Face" d="M90.98 1029.81L246.98 1029.81C251.4 1029.81 254.98 1033.39 254.98 1037.81L254.98 1107.81C254.98 1112.23 251.4 1115.81 246.98 1115.81L90.98 1115.81C86.56 1115.81 82.98 1112.23 82.98 1107.81L82.98 1037.81C82.98 1033.39 86.56 1029.81 90.98 1029.81Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Sides" d="M90.98,1029.81h156c4.42,0 8,3.58 8,8v70c0,4.42 -3.58,8 -8,8h-156c-4.42,0 -8,-3.58 -8,-8v-70c0,-4.42 3.58,-8 8,-8z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M90.98 1029.81L246.98 1029.81C251.4 1029.81 254.98 1033.39 254.98 1037.81L254.98 1107.81C254.98 1112.23 251.4 1115.81 246.98 1115.81L90.98 1115.81C86.56 1115.81 82.98 1112.23 82.98 1107.81L82.98 1037.81C82.98 1033.39 86.56 1029.81 90.98 1029.81Z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <path data-name="Tray edge" d="M91.98 1033.81L245.98 1033.81C248.74 1033.81 250.98 1036.05 250.98 1038.81L250.98 1106.81C250.98 1109.57 248.74 1111.81 245.98 1111.81L91.98 1111.81C89.22 1111.81 86.98 1109.57 86.98 1106.81L86.98 1038.81C86.98 1036.05 89.22 1033.81 91.98 1033.81Z" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
  </g>
  <g data-name="Left card">
-  <path data-name="Outline" d="M95.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Outline" d="M95.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="key" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
   <g data-name="Card body">
-   <path data-name="Sides" d="M95.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-   <path data-name="Face" d="M95.48 1039.81L136.48 1039.81C138.69 1039.81 140.48 1041.6 140.48 1043.81L140.48 1101.81C140.48 1104.02 138.69 1105.81 136.48 1105.81L95.48 1105.81C93.27 1105.81 91.48 1104.02 91.48 1101.81L91.48 1043.81C91.48 1041.6 93.27 1039.81 95.48 1039.81Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Sides" d="M95.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M95.48 1039.81L136.48 1039.81C138.69 1039.81 140.48 1041.6 140.48 1043.81L140.48 1101.81C140.48 1104.02 138.69 1105.81 136.48 1105.81L95.48 1105.81C93.27 1105.81 91.48 1104.02 91.48 1101.81L91.48 1043.81C91.48 1041.6 93.27 1039.81 95.48 1039.81Z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <path data-name="Card heading" d="M100.98 1048.81L114.98 1048.81C115.81 1048.81 116.48 1049.48 116.48 1050.31L116.48 1053.31C116.48 1054.14 115.81 1054.81 114.98 1054.81L100.98 1054.81C100.15 1054.81 99.48 1054.14 99.48 1053.31L99.48 1050.31C99.48 1049.48 100.15 1048.81 100.98 1048.81Z" fill="#fff" stroke="none"/>
-  <path data-name="Card lines" d="M99.48 1064.81L132.48 1064.81M99.48 1073.81L123.48 1073.81M99.48 1082.81L129.48 1082.81M99.48 1091.81L117.48 1091.81" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Card lines" d="M101.48 1057.81L130.48 1057.81M101.48 1072.81L130.48 1072.81M101.48 1087.81L119.48 1087.81" fill="none" class="key" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
  </g>
  <g data-name="Middle card">
-  <path data-name="Outline" d="M148.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Outline" d="M148.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="key" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
   <g data-name="Card body">
-   <path data-name="Sides" d="M148.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-   <path data-name="Face" d="M148.48 1039.81L189.48 1039.81C191.69 1039.81 193.48 1041.6 193.48 1043.81L193.48 1101.81C193.48 1104.02 191.69 1105.81 189.48 1105.81L148.48 1105.81C146.27 1105.81 144.48 1104.02 144.48 1101.81L144.48 1043.81C144.48 1041.6 146.27 1039.81 148.48 1039.81Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Sides" d="M148.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M148.48 1039.81L189.48 1039.81C191.69 1039.81 193.48 1041.6 193.48 1043.81L193.48 1101.81C193.48 1104.02 191.69 1105.81 189.48 1105.81L148.48 1105.81C146.27 1105.81 144.48 1104.02 144.48 1101.81L144.48 1043.81C144.48 1041.6 146.27 1039.81 148.48 1039.81Z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <path data-name="Card lines" d="M153.98 1090.81L183.98 1090.81C184.81 1090.81 185.48 1091.48 185.48 1092.31L185.48 1092.31C185.48 1093.14 184.81 1093.81 183.98 1093.81L153.98 1093.81C153.15 1093.81 152.48 1093.14 152.48 1092.31L152.48 1092.31C152.48 1091.48 153.15 1090.81 153.98 1090.81ZM153.98 1098.31L172.98 1098.31C173.81 1098.31 174.48 1098.98 174.48 1099.81L174.48 1099.81C174.48 1100.64 173.81 1101.31 172.98 1101.31L153.98 1101.31C153.15 1101.31 152.48 1100.64 152.48 1099.81L152.48 1099.81C152.48 1098.98 153.15 1098.31 153.98 1098.31Z" fill="#000" stroke="none"/>
+  <path data-name="Card lines" d="M154.48 1093.81L183.48 1093.81" fill="none" class="key" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
  </g>
  <g data-name="Right card">
-  <path data-name="Outline" d="M201.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Outline" d="M201.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="key" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
   <g data-name="Card body">
-   <path data-name="Sides" d="M201.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-   <path data-name="Face" d="M201.48 1039.81L242.48 1039.81C244.69 1039.81 246.48 1041.6 246.48 1043.81L246.48 1101.81C246.48 1104.02 244.69 1105.81 242.48 1105.81L201.48 1105.81C199.27 1105.81 197.48 1104.02 197.48 1101.81L197.48 1043.81C197.48 1041.6 199.27 1039.81 201.48 1039.81Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Sides" d="M201.48,1039.81h41c2.21,0 4,1.79 4,4v58c0,2.21 -1.79,4 -4,4h-41c-2.21,0 -4,-1.79 -4,-4v-58c0,-2.21 1.79,-4 4,-4z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M201.48 1039.81L242.48 1039.81C244.69 1039.81 246.48 1041.6 246.48 1043.81L246.48 1101.81C246.48 1104.02 244.69 1105.81 242.48 1105.81L201.48 1105.81C199.27 1105.81 197.48 1104.02 197.48 1101.81L197.48 1043.81C197.48 1041.6 199.27 1039.81 201.48 1039.81Z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <path data-name="Card heading" d="M206.98 1048.81L220.98 1048.81C221.81 1048.81 222.48 1049.48 222.48 1050.31L222.48 1053.31C222.48 1054.14 221.81 1054.81 220.98 1054.81L206.98 1054.81C206.15 1054.81 205.48 1054.14 205.48 1053.31L205.48 1050.31C205.48 1049.48 206.15 1048.81 206.98 1048.81Z" fill="#fff" stroke="none"/>
-  <path data-name="Card lines" d="M205.48 1064.81L237.48 1064.81M205.48 1073.81L225.48 1073.81M205.48 1082.81L238.48 1082.81M205.48 1091.81L230.48 1091.81" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Card lines" d="M207.48 1057.81L236.48 1057.81M207.48 1072.81L236.48 1072.81M207.48 1087.81L225.48 1087.81" fill="none" class="key" stroke="#fff" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
  </g>
  <g data-name="Person">
+  <path data-name="Outline" d="M184.98,1063.81c0,8.83 -7.16,16 -16,16c-8.83,0 -16,-7.17 -16,-16c0,-8.84 7.17,-16 16,-16c8.84,0 16,7.16 16,16z" fill="#000" class="key" stroke="#d93df2" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
   <g data-name="Counter">
-   <path data-name="Sides" d="M185.98,1062.81c0,9.39 -7.61,17 -17,17c-9.39,0 -17,-7.61 -17,-17c0,-9.39 7.61,-17 17,-17c9.39,0 17,7.61 17,17z" fill="#d93df2" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
-   <path data-name="Face" d="M185.98 1062.81C185.98 1072.2 178.37 1079.81 168.98 1079.81C159.59 1079.81 151.98 1072.2 151.98 1062.81C151.98 1053.42 159.59 1045.81 168.98 1045.81C178.37 1045.81 185.98 1053.42 185.98 1062.81Z" fill="#d93df2" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Sides" d="M184.98,1063.81c0,8.83 -7.16,16 -16,16c-8.83,0 -16,-7.17 -16,-16c0,-8.84 7.17,-16 16,-16c8.84,0 16,7.16 16,16z" fill="#000" class="inner" stroke="#d93df2" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M184.98 1063.81C184.98 1072.64 177.82 1079.81 168.98 1079.81C160.15 1079.81 152.98 1072.64 152.98 1063.81C152.98 1054.97 160.15 1047.81 168.98 1047.81C177.82 1047.81 184.98 1054.97 184.98 1063.81Z" fill="#000" class="inner" stroke="#d93df2" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
   </g>
-  <path data-name="Person head" d="M173.98 1057.31C173.98 1060.07 171.74 1062.31 168.98 1062.31C166.22 1062.31 163.98 1060.07 163.98 1057.31C163.98 1054.55 166.22 1052.31 168.98 1052.31C171.74 1052.31 173.98 1054.55 173.98 1057.31Z" fill="#fff" stroke="none"/>
-  <path data-name="Person body" d="M158.98 1073.31C158.98 1061.31 178.98 1061.31 178.98 1073.31Z" fill="#fff" stroke="none"/>
+  <path data-name="Person head" d="M172.98 1059.31C172.98 1061.52 171.19 1063.31 168.98 1063.31C166.77 1063.31 164.98 1061.52 164.98 1059.31C164.98 1057.1 166.77 1055.31 168.98 1055.31C171.19 1055.31 172.98 1057.1 172.98 1059.31Z" fill="none" class="key" stroke="#d93df2" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Person body" d="M160.98 1072.31C160.98 1064.31 176.98 1064.31 176.98 1072.31" fill="none" class="key" stroke="#d93df2" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
  </g>
 </g>
 </svg>
