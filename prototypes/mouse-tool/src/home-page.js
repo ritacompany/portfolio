@@ -1,0 +1,61 @@
+// Runs inside the copy of the home page that the tool shows. The cursor on it is engine/site-cursor.js; this file gives it
+// the tool's settings and moves a pretend pointer when no real one is there, so every change can be seen while the real
+// pointer is on a slider, and on a screen with no mouse at all.
+(function () {
+  const C = window.SiteCursor, $ = (s) => document.querySelector(s), tell = (m) => parent.postMessage({ mouse: 1, ...m }, '*'), wait = (ms) => new Promise((r) => { const n = run; setTimeout(() => (n === run ? r() : 0), ms); }), calm = matchMedia('(prefers-reduced-motion: reduce)');
+  let run = 0, real = false, at = [innerWidth / 2, 120], over = null, onCard = null, pose = 'label', which = 'framework', touch = false, pressed = false;
+  C.always(true); $('html').style.scrollBehavior = 'auto';
+  // ---- the pretend pointer: the same events a mouse sends
+  const send = (type, el, more = {}) => el.dispatchEvent(new PointerEvent(type, { bubbles: !/enter|leave/.test(type), cancelable: true, composed: true, pointerType: 'mouse', isPrimary: true, clientX: at[0], clientY: at[1], button: type === 'pointermove' ? -1 : 0, ...more }));
+  const card = (el) => { const c = el?.closest?.('.wg-card') || null; if (c === onCard) return; if (onCard) send('pointerleave', onCard); onCard = c; if (c) send('pointerenter', c); };
+  const go = (x, y) => { at = [Math.max(1, Math.min(innerWidth - 2, x)), Math.max(1, Math.min(innerHeight - 2, y))]; over = document.elementFromPoint(...at) || document.body; card(over); send('pointermove', over); };
+  const gone = () => { card(null); document.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, relatedTarget: null, pointerType: 'mouse' })); };
+  const glide = (x, y, ms = 520) => new Promise((done) => { const n = run, [x0, y0] = at, t0 = performance.now(), bend = Math.min(60, Math.hypot(x - x0, y - y0) * .12); const f = (t) => { if (n !== run) return; const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2; go(x0 + (x - x0) * e, y0 + (y - y0) * e - Math.sin(Math.PI * e) * bend); p < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
+  const press = async (ms, click) => { pressed = true; send('pointerdown', over); await wait(ms); send('pointerup', over); pressed = false; if (click) over.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, clientX: at[0], clientY: at[1] })); };
+  // ---- where things are, brought into view first
+  const seen = (r) => r.width > 0 && r.top > 40 && r.bottom < innerHeight - 20;
+  const mid = (el, fx = .5, fy = .5) => { let r = el.getBoundingClientRect(); const need = r.top + r.height * fy; if (need < 70 || need > innerHeight - 60) { scrollBy({ top: need - innerHeight / 2, behavior: 'instant' }); r = el.getBoundingClientRect(); } return [r.left + r.width * fx, r.top + r.height * fy]; };
+  const shown = (el) => { const r = el.getBoundingClientRect(), s = getComputedStyle(el); return r.width > 8 && r.height > 8 && r.left >= 0 && r.right <= innerWidth + 1 && getComputedStyle(el).pointerEvents !== 'none' && s.visibility !== 'hidden' && +s.opacity > .1 && !el.closest('[hidden], dialog:not([open]), .menu'); };
+  const reach = (el) => { const y = scrollY, [a, b] = mid(el), hit = document.elementFromPoint(a, b); scrollTo({ top: y, behavior: 'instant' }); return hit && el.contains(hit); }; // nothing else lies over it
+  const find = (s) => { const near = seen1(s); return near.find(reach) || near[0]; }, seen1 = (s) => [...document.querySelectorAll(s)].filter(shown).sort((a, b) => Math.abs(a.getBoundingClientRect().top - 300) - Math.abs(b.getBoundingClientRect().top - 300)).slice(0, 12);
+  // on a wide page the Contact button only slides in at the very end
+  const spot = { label: () => mid($(`[data-card="${which}"]`), .5, .52), dot: () => { const c = $('.wg__title'), [x, y] = mid(c, .72, .55); return [x, y]; }, link: () => mid(find('.navbar a[href], .footer a[href], main a[href]:not(.wg-card):not(.button)') || $('a')), button: () => { let b = find('a.button'); if (!b) { scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }); dispatchEvent(new Event('scroll')); b = find('a.button'); } return mid(b || find('button') || $('a')); }, text: () => mid(find('main p, .footer p') || $('p')), follow: () => spot.dot() };
+  const home = () => { const w = document.getElementById('work'); scrollTo({ top: w.getBoundingClientRect().top + scrollY, behavior: 'instant' }); };
+  const place = () => { if (pose === 'label' || pose === 'dot' || pose === 'follow') { const r = $(`[data-card="${which}"]`).getBoundingClientRect(); if (!seen(r) && r.height < innerHeight) (innerWidth >= 768 ? home() : 0); } };
+  const PLAY = {
+    async open() { const c = spot.label(), r = $(`[data-card="${which}"]`).getBoundingClientRect(), away = [c[0], Math.max(8, r.top - 46)]; say('Opening'); go(...away); await wait(260); await glide(...c, 420); await wait(C.ms * 1.6 + 500); say('Closing'); await glide(...away, 420); await wait(C.ms * 1.4 + 200); say('Opening'); await glide(...c, 420); await wait(700); },
+    async between() { for (const id of ['framework', 'design-system', 'haven', 'design-system', 'framework']) { which = id; say('On ' + { framework: 'Framework', 'design-system': 'Design system', haven: 'Haven' }[id]); await glide(...spot.label(), 480); await wait(C.ms + 650); } },
+    async follow() { say('Following'); const [x, y] = spot.dot(), r = Math.min(innerWidth * .22, 220); go(x, y); for (const [a, b, ms] of [[x - r, y + 10, 260], [x + r * .9, y - 20, 300], [x - r * .5, y + 60, 240], [x + r * .3, y, 280]]) { await glide(a, b, ms); await wait(260); } await wait(400); },
+    async press() { go(...spot.dot()); await wait(200); for (let i = 0; i < 2; i++) { say('Pressed'); await press(420); say('Let go'); await wait(520); } },
+    async pressLabel() { go(...spot.label()); await wait(C.ms + 100); say('Pressed'); await press(360, true); say(C.options.hold && C.options.press !== 'none' && over.closest('a') ? 'Held until the next page' : 'Let go'); await wait(1100); C.release(); await wait(300); },
+    async show() { for (let i = 0; i < 2; i++) { go(...spot.dot()); say('Showing'); await wait(C.options.showMs + 600); say('Hiding'); gone(); await wait(C.options.showMs + 400); } go(...spot.dot()); },
+    async tour() { home(); await wait(60); say('The dot'); go(...spot.dot()); await wait(700); await PLAY.follow(); await PLAY.press(); which = 'framework'; await PLAY.open(); await PLAY.between(); await PLAY.pressLabel(); for (const [k, t] of [['link', 'Over a link'], ['button', 'Over a button'], ['text', 'Over text']]) { const p = spot[k](); say(t); await glide(...p, 600); await wait(900); } home(); say('Leaving the page'); go(...spot.dot()); await wait(500); gone(); await wait(600); },
+  };
+  let words = ''; const say = (t) => { if (t !== words) { words = t; tell({ says: t }); } };
+  const halt = () => { run++; if (pressed) { pressed = false; dispatchEvent(new PointerEvent('pointerup', { pointerType: 'mouse' })); } C.release(); say(''); };
+  const rest = () => { if (real) return; place(); go(...(spot[pose] || spot.label)()); };
+  const play = async (what) => { if (!PLAY[what] || calm.matches) { halt(); rest(); return; } halt(); real = false; const n = run; tell({ playing: what }); place(); await PLAY[what](); if (n !== run) return; which = 'framework'; tell({ playing: '' }); say(''); rest(); };
+  addEventListener('message', (e) => {
+    if (e.source !== parent || !e.data?.toCursor) return; const m = e.data;
+    if (m.set) { const list = m.set.shapes || {}; C.set({ ...m.set, shapes: list }); }
+    if (m.touch !== undefined) { touch = !!m.touch; document.documentElement.style.touchAction = touch ? 'none' : ''; document.body.style.touchAction = touch ? 'none' : ''; if (touch) halt(); }
+    if (m.pose) { const other = m.pose !== pose || (m.which && m.which !== which); pose = m.pose; if (m.which) which = m.which; if (!real && (other || m.again)) { halt(); tell({ playing: '' }); if (pose === 'label' || pose === 'dot' || pose === 'follow') if (other) home(); rest(); } }
+    if (m.play) play(m.play); if (m.stop) { halt(); tell({ playing: '' }); rest(); } if (m.set && !m.play && !words && !real) rest();
+  });
+  // ---- the real pointer takes over the moment it comes in, and hands back when it leaves
+  let back = 0; const own = (e) => e.isTrusted && e.pointerType !== 'touch';
+  addEventListener('pointermove', (e) => { if (!own(e)) return; clearTimeout(back); if (!real) { real = true; card(null); halt(); tell({ playing: '', real: 1 }); const c = e.target.closest?.('.wg-card'); if (c) c.classList.add('is-hover'); } }, true);
+  document.addEventListener('pointerout', (e) => { if (!own(e) || e.relatedTarget) return; clearTimeout(back); back = setTimeout(() => { real = false; tell({ real: 0 }); rest(); }, 350); });
+  // a finger moves it too, when he asks for that; otherwise a finger scrolls the page as always
+  for (const t of ['touchstart', 'touchmove']) addEventListener(t, (e) => { if (!touch) return; e.preventDefault(); if (t === 'touchstart') { halt(); tell({ playing: '' }); } const f = e.touches[0]; go(f.clientX, f.clientY - 46); }, { passive: false }); // a little above the finger, so it can be seen
+  // the links stay put. The cursor has seen the click first, so the held look is the real one; then the next page would be here
+  document.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a && a.getAttribute('href') === '#' && !a.closest('.wg-card')) { e.preventDefault(); e.stopPropagation(); } }, true);
+  addEventListener('click', (e) => { if (e.target.closest?.('a')) { e.preventDefault(); if (e.isTrusted) setTimeout(() => C.release(), 1200); } });
+  addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
+  // hold the work section in view while pictures and fonts above it settle, until he scrolls
+  let his = false, w = innerWidth; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, (q) => { if (q.isTrusted) his = true; }, { passive: true, capture: true });
+  new ResizeObserver(() => { if (!his && !words && (pose === 'label' || pose === 'dot' || pose === 'follow')) { home(); rest(); } }).observe(document.body);
+  addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; his = false; home(); } rest(); });
+  document.fonts.ready.then(() => { home(); rest(); tell({ ready: 1 }); });
+  window.__page = { get at() { return at; }, get pose() { return pose; }, get which() { return which; }, get says() { return words; }, go, glide, spot };
+})();

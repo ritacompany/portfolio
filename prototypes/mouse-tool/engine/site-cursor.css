@@ -1,0 +1,163 @@
+/* Site cursor (docs/motion/site-cursor/), with site-cursor.js. The next version of the "Site cursor" part of
+   site/css/components.css: the same rules at the same values, with the settings of the script in place of fixed numbers.
+   The system cursor hides only once the script has started (html.has-site-cursor), so a page whose script
+   fails keeps it. Text fields keep the text cursor. */
+html.has-site-cursor:not(.site-cursor-rest), html.has-site-cursor:not(.site-cursor-rest) * { cursor: none !important; }
+html.has-site-cursor :is(input:not([type="button"], [type="submit"], [type="checkbox"], [type="radio"], [type="range"]), textarea, [contenteditable=""], [contenteditable="true"]) { cursor: text !important; }
+
+.site-cursor {
+  position: fixed; left: 0; top: 0; z-index: 2147483000; width: 0; height: 0;
+  pointer-events: none; opacity: 0; transition: opacity var(--cur-show, 150ms) var(--ease-quart-out);
+  /* The script sets every --cur- value. Today's: drop shadow 0 12 24 at 20 percent black, spring 400, 30, 1. */
+}
+.site-cursor.is-shown { opacity: 1; }
+.site-cursor.is-idle { opacity: 0; }
+/* His note, 3 Dec: the cursor stays on screen through a page change. It is its own layer in the page fade
+   (page-transition.css), so it is not faded out with the old page, and nothing in the fade shows the
+   system arrow. site-cursor.js redraws it on the new page at the same spot. */
+.site-cursor { view-transition-name: site-cursor; }
+::view-transition-group(site-cursor) { animation-duration: 0s; z-index: 2147483000; }
+/* The new page's cursor replaces the old one at once; if the new page has not drawn it yet, the old one
+   (the white Learn more, say) holds for the whole fade instead of fading out. */
+::view-transition-old(site-cursor) { display: none; }
+::view-transition-old(site-cursor):only-child { display: block; animation: none; }
+::view-transition-new(site-cursor) { animation: none; }
+@media (hover: hover) and (pointer: fine) { html:active-view-transition, html:active-view-transition * { cursor: none !important; } }
+::view-transition { cursor: none; }
+.site-cursor[data-state="hidden"], .site-cursor[data-over="system"] { opacity: 0; }
+.site-cursor.is-still { position: absolute; left: auto; top: auto; z-index: auto; view-transition-name: none; }
+
+/* One shape, out of the page flow so its size changes move nothing else. Every size change runs on the
+   spring. Dot: a solid colour (the inset fill covers it). Label: the fill drained to the outline. */
+.site-cursor__shape {
+  position: absolute; left: 0; top: 0; overflow: hidden;
+  width: var(--cur-w); height: var(--cur-h); border-radius: var(--cur-dot-r, 999px);
+  box-shadow: inset 0 0 0 var(--cur-dot-line, var(--cur-solid, 30px)) var(--cur-dot-color, var(--neutral-100)), var(--cur-drop);
+  color: var(--neutral-100);
+  transform: translate(-50%, -50%);
+  transition: width var(--cur-t) var(--cur-spring-size, var(--cur-spring)), height var(--cur-t) var(--cur-spring-size, var(--cur-spring)),
+    box-shadow var(--cur-t) var(--ease-quart-out), transform var(--cur-press-dur) var(--ease-quart-out),
+    border-radius var(--cur-t) var(--ease-quart-out), translate var(--cur-t) var(--cur-spring), opacity 150ms var(--ease-quart-out);
+}
+.site-cursor[data-state="dot"].is-pressed .site-cursor__shape { width: var(--cur-w-press); height: var(--cur-h-press); }
+.site-cursor[data-state="pill"] .site-cursor__shape {
+  width: var(--cur-pill-w); height: var(--cur-pill-h); border-radius: var(--cur-pill-r, 999px);
+  box-shadow: inset 0 0 0 var(--cur-line) var(--cur-line-color, var(--neutral-100)), var(--cur-drop);
+}
+.site-cursor[data-fill][data-state="pill"] .site-cursor__shape { background: var(--neutral-900); }
+/* Away from the pointer: the label beside it, or a dot held by its corner */
+.site-cursor[data-off] .site-cursor__shape { translate: var(--cur-ox) var(--cur-oy); }
+.site-cursor[data-see][data-state="dot"] .site-cursor__shape { opacity: var(--cur-dot-opacity); }
+
+/* Over the light hovered work card the pill is black with a white outline and a white label (his call, 12 Dec),
+   solid, so the device under it never shows through. */
+body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .site-cursor__shape {
+  box-shadow: inset 0 0 0 var(--cur-line) var(--neutral-000), inset 0 0 0 100px var(--neutral-900), var(--cur-drop); color: var(--neutral-000);
+}
+/* Colours of its own: they win everywhere. The two shadow lists differ on purpose, so the solid dot turns into the
+   outline at once, as on the work cards today; with drain the lists match and one colour turns into the other. */
+.site-cursor[data-own][data-state="pill"] .site-cursor__shape {
+  box-shadow: inset 0 0 0 var(--cur-line) var(--cur-line-color), inset 0 0 0 1000px var(--cur-fill-color), var(--cur-drop); color: var(--cur-text-color); background: none;
+}
+.site-cursor[data-own="drain"][data-state="dot"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-line, var(--cur-line)) var(--cur-dot-color, var(--neutral-100)), inset 0 0 0 1000px var(--cur-dot-in, var(--cur-dot-color, var(--neutral-100))), var(--cur-drop); }
+/* With no outline, the ground takes the pressed colour once the flood has covered it, so no dark edge shows round it */
+.site-cursor[data-own][data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__shape {
+  box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1000px var(--cur-press-fill, var(--neutral-100)), var(--cur-drop);
+  transition: transform var(--cur-press-dur) var(--ease-quart-out), box-shadow 0s calc(var(--cur-press-dur) * 0.8);
+}
+.site-cursor[data-flat][data-state="pill"] { --cur-drop: 0 0 0 transparent !important; --cur-drop-soft: drop-shadow(0 0 0 transparent) !important; }
+
+.site-cursor[data-own="cut"][data-bareline][data-state="pill"]:not(.is-pressed, .is-held) .site-cursor__shape { transition-duration: var(--cur-t), var(--cur-t), 0s, var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms; } /* let go: the ground is itself again at once, under the flood drawing back */
+
+/* Over links, buttons and text */
+.site-cursor[data-state="dot"][data-over="ring"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-ring) var(--cur-dot-color, var(--neutral-100)), var(--cur-drop); }
+.site-cursor[data-state="dot"][data-over="soft"] .site-cursor__shape { opacity: 0.35; }
+
+/* The label sits centred at its final size and the opening shape reveals it. */
+.site-cursor__clip { position: absolute; inset: 0; border-radius: inherit; }
+.site-cursor__label, .site-cursor__probe {
+  font: var(--cur-weight) var(--cur-font)/1.4 var(--font); letter-spacing: var(--cur-track); text-transform: var(--cur-case); /* .button-sm, his 16 Nov Small button */
+  white-space: nowrap; text-box: trim-both cap alphabetic;
+}
+.site-cursor[data-lines] :is(.site-cursor__label, .site-cursor__probe) { white-space: pre; line-height: 1.16; text-align: center; }
+.site-cursor__label {
+  position: absolute; left: var(--cur-cx, 50%); top: var(--cur-cy, 50%); transform: translate(calc(-50% + 0.02em), -50%);
+  opacity: 0; transition: opacity 120ms var(--ease-quart-out);
+}
+.site-cursor[data-state="pill"] .site-cursor__label { opacity: 1; transition: opacity var(--cur-word-ms) var(--ease-quart-out) var(--cur-word-at); }
+/* Measures the button box: the same padding and outline width as .button-sm. */
+.site-cursor__probe {
+  position: absolute; left: -9999px; top: 0; visibility: hidden;
+  padding: var(--cur-pad-y) var(--cur-pad-x); border: var(--cur-line) solid transparent;
+}
+
+/* How the words arrive */
+.site-cursor[data-arrive="rise"] .site-cursor__label { translate: 0 1em; }
+.site-cursor[data-arrive="wipe"] .site-cursor__label { clip-path: inset(-30% 100% -40% 0); }
+.site-cursor[data-arrive="rise"][data-state="pill"] .site-cursor__label { translate: 0 0; transition: opacity var(--cur-word-ms) var(--ease-quart-out) var(--cur-word-at), translate var(--cur-word-ms) var(--ease-quart-out) var(--cur-word-at); }
+.site-cursor[data-arrive="wipe"][data-state="pill"] .site-cursor__label { clip-path: inset(-30% 0 -40% 0); transition: opacity 0s var(--cur-word-at), clip-path var(--cur-word-ms) cubic-bezier(0.37, 0, 0.63, 1) var(--cur-word-at); }
+.site-cursor[data-arrive="letters"] .site-cursor__label > span { opacity: 0; transition: opacity 0s; }
+.site-cursor[data-arrive="letters"][data-state="pill"] .site-cursor__label { transition: opacity 0s var(--cur-word-at); }
+.site-cursor[data-arrive="letters"][data-state="pill"] .site-cursor__label > span { opacity: 1; transition: opacity 60ms linear calc(var(--cur-word-at) + var(--i) / var(--n) * var(--cur-word-ms)); }
+.site-cursor[data-arrive="none"][data-state="pill"] .site-cursor__label { transition: none; }
+
+/* Icons beside the words */
+.site-cursor__label:has(> .site-cursor__icon), .site-cursor__probe:has(> .site-cursor__icon) { display: inline-flex; align-items: center; gap: var(--cur-icon-gap); }
+.site-cursor[data-bare] :is(.site-cursor__label, .site-cursor__probe) { gap: 0; }
+.site-cursor[data-icon-first] :is(.site-cursor__label, .site-cursor__probe) { flex-direction: row-reverse; }
+.site-cursor__icon { display: block; flex: none; background: currentColor; }
+.site-cursor__icon-arrow { width: 14px; height: 11.5px; -webkit-mask: url(/assets/collection/arrow.svg) center / contain no-repeat; mask: url(/assets/collection/arrow.svg) center / contain no-repeat; }
+.site-cursor__icon-own { max-width: none; width: var(--cur-icon); background: none; fill: currentColor; overflow: visible; }
+
+/* Press, his call 21 Nov: the button turns white only on mouse down (Neutral/100 fill, Neutral/900 text,
+   scale). The ink layer is that white state. */
+.site-cursor__ink {
+  position: absolute; inset: 0; border-radius: inherit;
+  background: var(--cur-press-fill, var(--neutral-100)); color: var(--cur-press-text, var(--neutral-900));
+  clip-path: circle(0 at 50% 50%);
+  transition: clip-path var(--cur-press-dur) var(--ease-quart-out), opacity var(--cur-press-dur) var(--ease-quart-out);
+}
+.site-cursor .site-cursor__ink .site-cursor__label { opacity: 1; transition: none; translate: none; clip-path: none; }
+.site-cursor[data-state="pill"].is-pressed .site-cursor__shape { transform: translate(-50%, -50%) scale(var(--cur-press)); }
+
+/* Button pressed, his pick 21 Nov (A, from 21st.dev "Ripple Button": an outline button that fills from the
+   press point): the white floods out from the pointer, the pill's centre. Same Neutral/100 as the stroke. */
+.site-cursor[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__ink { clip-path: circle(75% at 50% 50%); }
+/* A2 (his note, 2 Dec): after the click the white stays until the next page shows (site-cursor.js holds it);
+   the press scale lets go on release as before. */
+.site-cursor[data-press="fill"] .site-cursor__ink { clip-path: none; opacity: 0; }
+.site-cursor[data-press="fill"][data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__ink { clip-path: none; opacity: 1; }
+.site-cursor[data-press="sweep"] .site-cursor__ink { clip-path: inset(0 100% 0 0); }
+.site-cursor[data-press="sweep"][data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__ink { clip-path: inset(0 0 0 0); }
+.site-cursor[data-press="none"] .site-cursor__ink { display: none; }
+
+/* Any shape that is not a plain box: a path in the same box, on the same clock */
+.site-cursor[data-paint="path"] .site-cursor__shape { overflow: visible; border-radius: 0; box-shadow: none !important; background: none !important; filter: var(--cur-drop-soft); }
+.site-cursor__art { max-width: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.site-cursor__art path {
+  stroke-linejoin: round; fill: var(--cur-dot-color, var(--neutral-100)); stroke: var(--cur-dot-color, var(--neutral-100)); stroke-width: var(--cur-dot-line, 0px);
+  transition: stroke-width var(--cur-t) var(--ease-quart-out);
+}
+.site-cursor[data-drain] .site-cursor__art path { transition: stroke-width var(--cur-t) var(--ease-quart-out), fill var(--cur-t) var(--ease-quart-out), stroke var(--cur-t) var(--ease-quart-out); }
+.site-cursor[style*="--cur-dot-line"][data-state="dot"] .site-cursor__art path { fill: transparent; }
+.site-cursor[data-state="dot"][data-over="ring"] .site-cursor__art path { fill: transparent; stroke-width: var(--cur-dot-ring); }
+.site-cursor[data-state="pill"] .site-cursor__art path { stroke-width: var(--cur-line); stroke: var(--cur-line-color, var(--neutral-000)); fill: var(--cur-fill-color, var(--neutral-900)); }
+.site-cursor[data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__art path { fill: var(--cur-press-fill, var(--neutral-100)); transition: fill 0s calc(var(--cur-press-dur) * 0.8); }
+.site-cursor__pin { position: absolute; left: 0; top: 0; width: 1px; height: 1px; max-width: none; overflow: visible; opacity: 0; filter: var(--cur-drop-soft); }
+.site-cursor__pin path { fill: var(--cur-pin-color, var(--neutral-900)); stroke: var(--cur-pin-color, var(--neutral-900)); stroke-width: var(--cur-dot-line, 0px); stroke-linejoin: round; transition: scale var(--cur-t) var(--cur-spring); }
+.site-cursor[style*="--cur-dot-line"] .site-cursor__pin path { fill: transparent; }
+.site-cursor[data-state="pill"] .site-cursor__pin { opacity: var(--cur-dot-opacity); }
+.site-cursor[data-state="pill"].is-pressed .site-cursor__pin path { scale: var(--cur-pin-press); }
+
+/* Opening sideways: the height first, then the width. Shutting: the width first. */
+.site-cursor[data-roll="open"] .site-cursor__shape { transition-delay: calc(var(--cur-t) * 0.22), 0s, 0s, 0s, 0s, 0s, 0s; transition-duration: calc(var(--cur-t) * 0.9), calc(var(--cur-t) * 0.6), var(--cur-t), var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms; }
+.site-cursor[data-roll="shut"] .site-cursor__shape { transition-delay: 0s, calc(var(--cur-t) * 0.18), 0s, 0s, 0s, 0s, 0s; transition-duration: calc(var(--cur-t) * 0.75), calc(var(--cur-t) * 0.7), var(--cur-t), var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms; }
+
+/* Coming and going by size */
+.site-cursor[data-show="grow"] { transition: opacity 60ms linear var(--cur-show); }
+.site-cursor[data-show="grow"].is-shown { transition: opacity 30ms linear; }
+.site-cursor[data-show="grow"] .site-cursor__shape { scale: 1; transition-property: width, height, box-shadow, transform, border-radius, translate, opacity, scale; transition-duration: var(--cur-t), var(--cur-t), var(--cur-t), var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms, var(--cur-show); transition-timing-function: var(--cur-spring-size, var(--cur-spring)), var(--cur-spring-size, var(--cur-spring)), var(--ease-quart-out), var(--ease-quart-out), var(--ease-quart-out), var(--cur-spring), var(--ease-quart-out), var(--ease-quart-out); }
+.site-cursor[data-show="grow"]:not(.is-shown) .site-cursor__shape { scale: 0; }
+
+.site-cursor.is-jump :is(.site-cursor__shape, .site-cursor__art path) { transition: none !important; }
+.site-cursor.is-reduced, .site-cursor.is-reduced * { transition: none !important; animation: none !important; }
