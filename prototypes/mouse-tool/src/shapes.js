@@ -47,6 +47,10 @@ const tidy = (d) => { const s = readPath(d), [x, y, w, h] = boxOf(s), r = (v) =>
 export const OWN = Object.fromEntries(RAW.map(([id, name, d, fit, slice, only]) => { const t = tidy(d); return [id, finish({ id, name, d: t.d, w: t.w, h: t.h, fit, most: MOST[id] || 6, slice: slice ? slice.map((v) => v - t.dx) : null, dot: true, label: only !== 'dot' })]; }));
 // a shape that comes from the store or a file is checked again before it is used
 export function check(q) {
-  const id = String(q?.id || ''); if (!/^own-[a-z0-9]{1,24}$/.test(id) || !safePath(q.d) || !(q.w > 0 && q.w <= 101) || !(q.h > 0 && q.h <= 101)) return null;
+  const id = String(q?.id || ''); if (!/^(own-[a-z0-9]{1,24}|abs-\d{1,3}-\d)$/.test(id) || !safePath(q.d) || !(q.w > 0 && q.w <= 101) || !(q.h > 0 && q.h <= 101)) return null;
   let s = finish({ id, name: String(q.name || 'My shape').slice(0, 40), d: q.d, w: +q.w, h: +q.h, fit: 'own', mine: true, at: +q.at || 0 }), roomy = s.rooms.length > 0; if (s.slice) s.fit = 'middle'; return { ...s, dot: q.dot !== false || !roomy, label: roomy && q.label !== false, roomy };
 }
+
+// the big set (Abstract Shapes by Woohoo), from pack.js beside the page. It is not in this repo: see README.md
+export const isPack = (id) => /^abs-\d{1,3}-\d$/.test(id);
+export const readPack = (p) => { const out = new Map(); (p?.shapes || []).forEach((v, i) => v.forEach(([d, w, h, rooms], k) => { if (safePath(d)) out.set(`abs-${i + 1}-${k + 1}`, { id: `abs-${i + 1}-${k + 1}`, n: i + 1, of: v.length, name: 'Abstract ' + (i + 1) + (v.length > 1 ? ', version ' + (k + 1) : ''), d, w, h, rooms, fit: 'own', slice: null, dot: true, label: rooms.length > 0 }); })); return out; };

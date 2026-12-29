@@ -65,7 +65,8 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   box-shadow: inset 0 0 0 0 transparent, inset 0 0 0 1000px var(--cur-press-fill, var(--neutral-100)), var(--cur-drop);
   transition: transform var(--cur-press-dur) var(--ease-quart-out), box-shadow 0s calc(var(--cur-press-dur) * 0.8);
 }
-.site-cursor[data-flat][data-state="pill"] { --cur-drop: 0 0 0 transparent !important; --cur-drop-soft: drop-shadow(0 0 0 transparent) !important; }
+.site-cursor[data-flat][data-state="pill"] { --cur-drop: 0 0 0 transparent !important; }
+.site-cursor[data-flat][data-state="pill"] .site-cursor__art g { display: none; }
 
 .site-cursor[data-own="cut"][data-bareline][data-state="pill"]:not(.is-pressed, .is-held) .site-cursor__shape { transition-duration: var(--cur-t), var(--cur-t), 0s, var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms; } /* let go: the ground is itself again at once, under the flood drawing back */
 
@@ -142,23 +143,30 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 /* Any shape that is not a plain box: a path in the same box, on the same clock */
 .site-cursor[data-paint="path"] .site-cursor__shape { overflow: visible; border-radius: 0; box-shadow: none !important; background: none !important; }
 .site-cursor__glass { position: absolute; inset: 0; }
-.site-cursor__art { filter: var(--cur-drop-soft); max-width: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.site-cursor__art path {
+.site-cursor__art { max-width: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.site-cursor__art .is-face {
   stroke-linejoin: round; fill: var(--cur-dot-color, var(--neutral-100)); stroke: var(--cur-dot-color, var(--neutral-100)); stroke-width: var(--cur-dot-line, 0px);
   transition: stroke-width var(--cur-t) var(--ease-quart-out);
 }
-.site-cursor[data-drain] .site-cursor__art path { transition: stroke-width var(--cur-t) var(--ease-quart-out), fill var(--cur-t) var(--ease-quart-out), stroke var(--cur-t) var(--ease-quart-out); }
-.site-cursor[data-dotline][data-state="dot"] .site-cursor__art path { stroke: var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))); }
-.site-cursor[data-dotclear][data-state="dot"] .site-cursor__art path { fill: transparent; }
-.site-cursor[data-state="dot"][data-over="ring"] .site-cursor__art path { fill: transparent; stroke-width: var(--cur-dot-ring); }
-.site-cursor[data-state="pill"] .site-cursor__art path { stroke-width: var(--cur-line); stroke: var(--cur-line-color, var(--neutral-000)); fill: var(--cur-fill-color, var(--neutral-900)); }
-.site-cursor[data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__art path { fill: var(--cur-press-fill, var(--neutral-100)); transition: fill 0s calc(var(--cur-press-dur) * 0.8); }
-.site-cursor__pin { position: absolute; left: 0; top: 0; width: 1px; height: 1px; max-width: none; overflow: visible; opacity: 0; filter: var(--cur-drop-soft); }
-.site-cursor__pin path { fill: var(--cur-pin-color, var(--neutral-900)); stroke: var(--cur-pin-color, var(--neutral-900)); stroke-width: var(--cur-dot-line, 0px); stroke-linejoin: round; transition: scale var(--cur-t) var(--cur-spring); }
-.site-cursor[data-dotline] .site-cursor__pin path { stroke: var(--cur-dot-edge, var(--cur-pin-color, var(--neutral-900))); }
-.site-cursor[data-dotclear] .site-cursor__pin path { fill: transparent; }
+.site-cursor[data-drain] .site-cursor__art .is-face { transition: stroke-width var(--cur-t) var(--ease-quart-out), fill var(--cur-t) var(--ease-quart-out), stroke var(--cur-t) var(--ease-quart-out); }
+.site-cursor[data-dotline][data-state="dot"] .site-cursor__art .is-face { stroke: var(--cur-dot-edge, var(--cur-dot-color, var(--neutral-100))); }
+.site-cursor[data-dotclear][data-state="dot"] .site-cursor__art .is-face { fill: transparent; }
+.site-cursor[data-state="dot"][data-over="ring"] .site-cursor__art .is-face { fill: transparent; stroke-width: var(--cur-dot-ring); }
+.site-cursor[data-state="pill"] .site-cursor__art .is-face { stroke-width: var(--cur-line); stroke: var(--cur-line-color, var(--neutral-000)); fill: var(--cur-fill-color, var(--neutral-900)); }
+.site-cursor[data-bareline]:not([data-press="none"])[data-state="pill"]:is(.is-pressed, .is-held) .site-cursor__art .is-face { fill: var(--cur-press-fill, var(--neutral-100)); transition: fill 0s calc(var(--cur-press-dur) * 0.8); }
+.site-cursor__pin { position: absolute; left: 0; top: 0; width: 1px; height: 1px; max-width: none; overflow: visible; opacity: 0; }
+.site-cursor__pin .is-face { fill: var(--cur-pin-color, var(--neutral-900)); stroke: var(--cur-pin-color, var(--neutral-900)); stroke-width: var(--cur-dot-line, 0px); stroke-linejoin: round; transition: scale var(--cur-t) var(--cur-spring); }
+.site-cursor[data-dotline] .site-cursor__pin .is-face { stroke: var(--cur-dot-edge, var(--cur-pin-color, var(--neutral-900))); }
+.site-cursor[data-dotclear] .site-cursor__pin .is-face { fill: transparent; }
 .site-cursor[data-state="pill"] .site-cursor__pin { opacity: var(--cur-dot-opacity); }
-.site-cursor[data-state="pill"].is-pressed .site-cursor__pin path { scale: var(--cur-pin-press); }
+.site-cursor[data-state="pill"].is-pressed .site-cursor__pin .is-face { scale: var(--cur-pin-press); }
+
+/* A shadow layer keeps the width of the stroke, so it is as big as the shape */
+.site-cursor__art g path { stroke-width: var(--cur-dot-line, 0px); stroke-linejoin: round; }
+.site-cursor[data-state="pill"] .site-cursor__art g path { stroke-width: var(--cur-line); }
+/* A colour of its own over a link, a button or text, or while pressed, fades in */
+.site-cursor[data-tint][data-state="dot"] .site-cursor__art .is-face { transition: stroke-width var(--cur-t) var(--ease-quart-out), fill 200ms var(--ease-quart-out), stroke 200ms var(--ease-quart-out); }
+.site-cursor[data-dotpress][data-state="dot"].is-pressed { --cur-dot-color: var(--cur-dot-press-color) !important; }
 
 /* Opening sideways: the height first, then the width. Shutting: the width first. */
 .site-cursor[data-roll="open"] .site-cursor__shape { transition-delay: calc(var(--cur-t) * 0.22), 0s, 0s, 0s, 0s, 0s, 0s; transition-duration: calc(var(--cur-t) * 0.9), calc(var(--cur-t) * 0.6), var(--cur-t), var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms; }
@@ -170,5 +178,5 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .site-cursor[data-show="grow"] .site-cursor__shape { scale: 1; transition-property: width, height, box-shadow, transform, border-radius, translate, opacity, scale; transition-duration: var(--cur-t), var(--cur-t), var(--cur-t), var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms, var(--cur-show); transition-timing-function: var(--cur-spring-size, var(--cur-spring)), var(--cur-spring-size, var(--cur-spring)), var(--ease-quart-out), var(--ease-quart-out), var(--ease-quart-out), var(--cur-spring), var(--ease-quart-out), var(--ease-quart-out); }
 .site-cursor[data-show="grow"]:not(.is-shown) .site-cursor__shape { scale: 0; }
 
-.site-cursor.is-jump :is(.site-cursor__shape, .site-cursor__art path) { transition: none !important; }
+.site-cursor.is-jump :is(.site-cursor__shape, .site-cursor__art .is-face) { transition: none !important; }
 .site-cursor.is-reduced, .site-cursor.is-reduced * { transition: none !important; animation: none !important; }

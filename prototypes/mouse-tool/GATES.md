@@ -77,6 +77,14 @@ Written before the build, 29 December. Each check prints its passing line only a
   EXPECT: on top passed
   EVIDENCE: 29 Dec, 108 places over the real laptop, phone, text and links, passed
 
+- [ ] G16: All 305 abstract shapes, 873 versions, can be picked for the dot and for the cards; words stay inside every one; a pick survives a reload, also when the set does not load
+  CHECK: node checks/pack.cjs
+  EXPECT: pack passed
+
+- [ ] G17: The new hovers, each card's own shape and colours, pull, turning and the press colour do what they say on the real page, and the shape stays on the mouse however it opens and closes; every ready made shadow can be picked, only gets lighter going out, and is even; the settings Chadwick sent on 29 December open as sent
+  CHECK: node checks/hovers.cjs
+  EXPECT: hovers passed
+
 - [ ] G12: Chadwick has felt it and sent settings back or said it feels right. Stays open until Chadwick answers
   EVIDENCE: pending
 

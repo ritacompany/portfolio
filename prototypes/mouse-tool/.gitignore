@@ -1,3 +1,5 @@
 page/home/
 shots/
 tool-check-shots/
+page/pack.js
+pack/.*

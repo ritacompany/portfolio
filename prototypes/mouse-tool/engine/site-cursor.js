@@ -24,18 +24,27 @@
   const TODAY = {
     // the dot
     dot: 24, dotPress: 20, dotShape: "circle", dotTurn: 0, dotHold: "middle", dotColor: null, dotLine: 0, dotLineColor: null, dotClear: false, dotOpacity: 1, dotBlend: "normal",
-    shadow: 0.2, shadowY: 12, shadowBlur: 24,
+    // single is one shadow; smooth stacks five faint ones that grow as they go out, close adds a tight one at the edge, hard
+    // has no blur. angle is which way it falls: 0 is straight down
+    shadow: 0.2, shadowY: 12, shadowBlur: 24, shadowKind: "single", shadowAngle: 0, shadowColor: null, dotPressColor: null,
     // how it moves: lerp 1 sits on the pointer, lower trails; swing lets a trailing cursor overshoot a little
     lerp: 1, swing: 0, stiffness: 400, damping: 30, mass: 1,
     // beat over 0 leaves the spring aside: every change takes that many ms on the site's own ease, as the work cards do
     beat: 0,
     // what it does over other things: same, size, ring, soft, bar (text only) or system (the computer's own cursor)
-    linkLook: "same", linkSize: 40, buttonLook: "same", buttonSize: 40, textLook: "same", textSize: 28,
+    // wrap (a frame round it), flip (turns what is under it to its opposite) or words (the card shape with words of its own).
+    // Each can also have its own colour and shape
+    linkLook: "same", linkSize: 40, linkColor: null, linkShape: "", linkWord: "", linkIcon: "", buttonLook: "same", buttonSize: 40, buttonColor: null, buttonShape: "", buttonWord: "", buttonIcon: "",
+    textLook: "same", textSize: 28, textLookColor: null, textShape: "", wrapPad: 10, wrapRound: 14,
+    // slow turning, degrees a second
+    dotSpin: 0, labelSpin: 0,
     // coming and going
     showHow: "fade", showMs: 150, idle: 0,
     // the label over a card
     // over a card: label (words and icon), shape (the shape alone) or dot. labelSize over 0 makes it at least that many px
     // across, whatever the words need; glass blurs the page behind it by that many px
+    // cardShapes and cardColors give one card its own; cardPull draws the shape towards the middle of the card, 0 to 1
+    cardShapes: null, cardColors: null, cardPull: 0,
     card: "label", words: null, icons: null, icon: null, iconSize: 14, iconGap: 8, iconSide: "after",
     fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1,
     labelShape: "pill", labelFit: "", labelSize: 0, glass: 0, labelRound: 12, padX: 11, padY: 8, labelLine: 3, labelShadow: true, labelBlend: "normal",
@@ -71,6 +80,19 @@
     pts[n] = 1;
     return { ease: `linear(${pts.join(", ")})`, ms: Math.round(T * 1000), x, pts, peak: Math.max(...pts) - 1 };
   };
+
+  // The layers of a shadow, nearest first: [x, y, blur, strength]. One big shadow looks cut out and uneven; a real one is dark
+  // and tight at the object and fades as it spreads (Tobias Ahlin, "Smoother and sharper shadows with layered box-shadows").
+  const shadows = (O) => {
+    const a = O.shadowAngle * Math.PI / 180, at = (d, b, s) => [-Math.sin(a) * d, Math.cos(a) * d, b, s], Y = O.shadowY, B = O.shadowBlur, S = O.shadow;
+    if (!S) return [];
+    if (O.shadowKind === "hard") return [at(Y, 0, S)];
+    if (O.shadowKind === "single") return [at(Y, B, S)];
+    const n = 5, out = O.shadowKind === "close" ? [at(Math.min(1, Y), 2, S * 0.45), at(Y * 0.12, B * 0.12 + 1, S * 0.3)] : [];
+    for (let i = 1; i <= n; i++) { const t = i / n, e = t * t; out.push(at(Y * e, B * e, S * (O.shadowKind === "close" ? 0.26 : 0.4) * (1 - 0.45 * t))); }
+    return out;
+  };
+  const tint = (O) => { const h = O.shadowColor; return h ? [1, 3, 5].map((i) => parseInt(h.slice(i, i + 2), 16)).join(" ") : "0 0 0"; };
 
   // ---- shapes. A path is a list of [letter, x, y, ...] in pixels: M, L, C, Q and Z only.
   // A drawn shape is { w, h, d, rooms, fit, slice, most }: its own size, the path, the clear boxes words can sit in
@@ -150,7 +172,11 @@
     const quiet = () => reduce.matches && !still;
 
     const def = (id) => (BOX[id] ? null : O.shapes[id]);
-    const paths = () => !!(def(O.dotShape) || def(O.labelShape) || O.dotTurn);
+    const labelId = () => (now.card && O.cardShapes?.[now.card]) || O.labelShape;
+    const paths = () => !!([O.dotShape, O.labelShape, O.linkShape, O.buttonShape, O.textShape, ...Object.values(O.cardShapes || {})].some((id) => id && def(id)) || O.dotTurn || O.dotSpin || O.labelSpin);
+    // a path casts its shadow from blurred copies of itself, one for each layer
+    const cast = (svg) => { for (const g of svg.querySelectorAll("g")) g.remove(); const g = document.createElementNS(SVG, "g"), ink = tint(O); for (const [x, y, b, a] of shadows(O).reverse()) { const p = document.createElementNS(SVG, "path"); p.style.cssText = `fill:rgb(${ink});stroke:rgb(${ink});opacity:${a};transform:translate(${x}px,${y}px);${b ? `filter:blur(${b / 2}px)` : ""}`; g.append(p); } svg.prepend(g); return g; };
+    const drawAll = (svg, d) => { for (const p of svg.querySelectorAll("path")) p.setAttribute("d", d); };
     const set = (name, v) => (v === null || v === "" ? root.style.removeProperty(name) : root.style.setProperty(name, v));
     const flag = (name, v) => (v ? root.setAttribute(name, v === true ? "" : v) : root.removeAttribute(name));
 
@@ -164,8 +190,9 @@
       set("--cur-line", O.labelLine + "px"); const dl = O.dotLine || (O.dotClear ? 2 : 0); set("--cur-dot-line", dl ? dl + "px" : null); set("--cur-dot-edge", dl ? O.dotLineColor : null); flag("data-dotline", dl > 0); flag("data-dotclear", O.dotClear); set("--cur-dot-ring", (O.dotLine || 2) + "px");
       set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
       set("--cur-glass", O.glass ? `blur(${O.glass}px)` : null); flag("data-glass", O.glass > 0); set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
-      set("--cur-drop", `0 ${O.shadowY}px ${O.shadowBlur}px rgb(0 0 0 / ${O.shadow})`);
-      set("--cur-drop-soft", `drop-shadow(0 ${O.shadowY}px ${O.shadowBlur / 2}px rgb(0 0 0 / ${O.shadow}))`);
+      const layers = shadows(O), ink = tint(O), px = (v) => (Math.abs(v) < 0.005 ? "0" : +v.toFixed(2) + "px");
+      set("--cur-drop", layers.length ? layers.map(([x, y, b, a]) => `${px(x)} ${px(y)} ${px(b)} rgb(${ink} / ${+a.toFixed(4)})`).join(", ") : "0 0 0 transparent");
+      flag("data-dotpress", !!O.dotPressColor); set("--cur-dot-press-color", O.dotPressColor);
       flag("data-own", O.lineColor || O.fillColor || O.textColor ? (O.drain ? "drain" : "cut") : false);
       flag("data-flat", !O.labelShadow); flag("data-see", O.dotOpacity < 1);
       flag("data-arrive", O.arrive !== "fade" && O.arrive); flag("data-press", O.press !== "ripple" && O.press);
@@ -175,26 +202,32 @@
       const swift = O.arrive === "none"; set("--cur-word-ms", (swift ? 0 : O.arriveMs) + "ms");
       if (!paths() && art) { art.svg.remove(); art.glass.remove(); art = null; clip.style.clipPath = ""; from = goal = null; }
       if (paths() && !art) {
-        const svg = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"); svg.setAttribute("class", "site-cursor__art"); svg.append(p); const glass = document.createElement("span"); glass.className = "site-cursor__glass"; shape.prepend(glass, svg); art = { svg, p, glass };
+        const svg = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"); p.setAttribute("class", "is-face"); svg.setAttribute("class", "site-cursor__art"); svg.append(p); const glass = document.createElement("span"); glass.className = "site-cursor__glass"; shape.prepend(glass, svg); art = { svg, p, glass };
       }
+      if (art) art.g = cast(art.svg);
       if (!O.dotStays && pin) { pin.remove(); pin = null; }
-      if (O.dotStays && !pin) { pin = document.createElementNS(SVG, "svg"); pin.setAttribute("class", "site-cursor__pin"); pin.append(document.createElementNS(SVG, "path")); root.append(pin); }
-      if (pin) { const [w, h] = dotSize(O.dot), [hx, hy] = holdAt(w, h), l = O.dotLine; pin.firstChild.setAttribute("d", write(each(inset(O.dotShape, w, h, l, O.dotTurn), (x, y) => [x + hx, y + hy]))); set("--cur-pin-press", O.dotPress / O.dot); set("--cur-pin-color", O.pinColor); }
+      if (O.dotStays && !pin) { pin = document.createElementNS(SVG, "svg"); pin.setAttribute("class", "site-cursor__pin"); const p = document.createElementNS(SVG, "path"); p.setAttribute("class", "is-face"); pin.append(p); root.append(pin); }
+      if (pin) { const [w, h] = dotSize(O.dot), [hx, hy] = holdAt(w, h), l = O.dotLine; cast(pin); drawAll(pin, write(each(inset(O.dotShape, w, h, l, O.dotTurn), (x, y) => [x + hx, y + hy]))); set("--cur-pin-press", O.dotPress / O.dot); set("--cur-pin-color", O.pinColor); }
     };
 
     // ---- sizes
-    const dotSize = (d) => { const s = def(O.dotShape), r = s ? s.w / s.h : BOX[O.dotShape] || 1; return r >= 1 ? [d, d / r] : [d * r, d]; };
+    const dotSize = (d, id = O.dotShape) => { const s = def(id), r = s ? s.w / s.h : BOX[id] || 1; return r >= 1 ? [d, d / r] : [d * r, d]; };
     const holdAt = (w, h) => { const hot = { middle: [0.5, 0.5], corner: [0, 0], top: [0.5, 0] }[O.dotHold] || [0.5, 0.5]; return [-hot[0] * w, -hot[1] * h]; };
     // only a shape with a straight stretch in it can be made longer in the middle
     const fitOf = (s) => { const f = O.labelFit || (s ? s.fit : "own"); return s && f === "middle" && !s.slice ? "all" : f; };
     // the size a shape needs so a box of words fits inside it, and where the middle of the words then sits
     // with a size of its own the shape only makes sure the words fit; the room round them is whatever is left
-    const fitLabel = (tw, th) => { if (O.labelSize) { tw -= 2 * Math.max(0, O.padX - 4); th -= 2 * Math.max(0, O.padY - 4); } const q = fitWords(tw, th), k = O.labelSize / Math.max(q.w, q.h); return k > 1 ? { ...q, w: q.w * k, h: q.h * k } : q; };
+    const big = () => (now.kind ? O[now.kind + "Size"] : O.labelSize); // over a link or button the shape has that size, not the one for cards
+    const fitLabel = (tw, th) => { if (O.labelSpin && def(labelId())) tw = th = Math.hypot(tw, th); // room for the words at every angle
+      if (big()) { tw -= 2 * Math.max(0, O.padX - 4); th -= 2 * Math.max(0, O.padY - 4); } const q = fitWords(tw, th), k = big() / Math.max(q.w, q.h); if (!(k > 1)) return q;
+      // bigger than the words need: they sit as near the middle as the shape allows, so they stay put from card to card
+      const s = def(labelId()); let near = 9, at = {}; if (s && fitOf(s) === "own") { const K = big() / Math.max(s.w, s.h), a = tw / K, b = th / K, into = (c, lo, hi) => Math.max(lo, Math.min(hi, c)); for (const [x, y, w, h] of s.rooms) if (a <= w && b <= h) { const cx = into(s.w / 2, x + a / 2, x + w - a / 2) / s.w, cy = into(s.h / 2, y + b / 2, y + h - b / 2) / s.h, far = Math.hypot(cx - 0.5, cy - 0.5); if (far < near) { near = far; at = { cx, cy }; } } }
+      return { ...q, ...at, w: q.w * k, h: q.h * k }; };
     const fitWords = (tw, th) => {
-      const id = O.labelShape, s = def(id), fit = fitOf(s);
+      const id = labelId(), s = def(id), fit = fitOf(s);
       if (!s) {
         // words close to a round end get a little more room there, so no letter meets the curve
-        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), px = O.labelSize ? Math.min(4, O.padX) : O.padX, py = O.labelSize ? Math.min(4, O.padY) : O.padY, room = R > py ? R - Math.sqrt(R * R - (R - py) ** 2) : 0;
+        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), px = big() ? Math.min(4, O.padX) : O.padX, py = big() ? Math.min(4, O.padY) : O.padY, room = R > py ? R - Math.sqrt(R * R - (R - py) ** 2) : 0;
         if (id !== "circle") return { w: room > px ? tw + 2 * (room - px) : tw, h: th };
         if (fit !== "own") return { w: tw * Math.SQRT2, h: th * Math.SQRT2 };
         const d = Math.hypot(tw, th); return { w: d, h: d };
@@ -213,8 +246,8 @@
     // a shape as a path that fills w by h, its line kept inside
     const pathOf = (id, w, h) => {
       const s = def(id);
-      if (!s) { const r = id === "square" ? 0 : id === "round" ? Math.min(O.labelRound, w / 2, h / 2) : id === "circle" ? -1 : Math.min(w, h) / 2; return r < 0 ? boxPath(w, h, w / 2, h / 2) : boxPath(w, h, r, r); }
-      const fit = id === O.labelShape && state === "pill" ? fitOf(s) : "own", k = h / s.h, [a, b] = s.slice || [0, 0];
+      if (!s) { const r = id === "square" ? 0 : id === "round" ? Math.min(state === "dot" ? (now.box ? O.wrapRound : Math.min(w, h) * 0.28) : O.labelRound, w / 2, h / 2) : id === "circle" ? -1 : Math.min(w, h) / 2; return r < 0 ? boxPath(w, h, w / 2, h / 2) : boxPath(w, h, r, r); }
+      const fit = id === labelId() && state === "pill" ? fitOf(s) : "own", k = h / s.h, [a, b] = s.slice || [0, 0];
       const X = fit === "middle" && w > s.w * k * 0.999 ? (x) => (x <= a ? x * k : x >= b ? w - (s.w - x) * k : a * k + (x - a) / (b - a || 1) * (w - (a + s.w - b) * k)) : (x) => x * w / s.w;
       return each(parse(s.d), (x, y) => [X(x), y * k]);
     };
@@ -239,15 +272,21 @@
     const paint = () => {
       if (!art || !goal) return;
       const cs = getComputedStyle(shape), w = parseFloat(cs.width), h = parseFloat(cs.height), l = parseFloat(getComputedStyle(art.p).strokeWidth) || 0, m = progress(); let d; if (!(w > 0 && h > 0)) return;
-      if (m === 1 && !again) from = null;
-      if (!from && m === 1) d = write(inset(now.shape, w, h, l, now.turn));
-      else d = mix(m).map((o) => { const p = o.pts.map(([x, y]) => round(l / 2 + x * (w - l)) + " " + round(l / 2 + y * (h - l))); return "M" + (o.hole ? p.reverse() : p).join("L") + "Z"; }).join("");
-      art.p.setAttribute("d", d); clip.style.clipPath = art.glass.style.clipPath = state === "pill" ? `path("${d}")` : "";
+      if (m === 1 && (!again || spins())) { if (from) spunAt = performance.now(); from = null; }
+      if (!from && m === 1) d = write(inset(now.shape, w, h, l, now.turn + (turned = angle())));
+      else turned = 0, d = mix(m).map((o) => { const p = o.pts.map(([x, y]) => round(l / 2 + x * (w - l)) + " " + round(l / 2 + y * (h - l))); return "M" + (o.hole ? p.reverse() : p).join("L") + "Z"; }).join("");
+      drawAll(art.svg, d);
+      // where the inside can be seen through, the shadow is kept to the outside, as a box's is
+      const seen = O.glass || O.dotClear || /^transparent$|^#.{8}$/.test(O.fillColor || ""); art.g.style.clipPath = seen ? `path(evenodd, "M-400 -400H${Math.ceil(w) + 400}V${Math.ceil(h) + 400}H-400Z${d}")` : "";
+      clip.style.clipPath = art.glass.style.clipPath = state === "pill" ? `path("${d}")` : "";
     };
-    const run = () => { if (raf || !art) return; const f = () => { raf = 0; if (!root.isConnected) return; paint(); if (performance.now() < again) raf = requestAnimationFrame(f); else { again = 0; paint(); } }; raf = requestAnimationFrame(f); };
+    // slow turning begins from the drawn angle once the shape has settled, and the next shape grows out of the angle it is at
+    let spunAt = 0, turned = 0; const tilt = (list, w, h, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), f = ([x, y]) => { x = (x - 0.5) * w; y = (y - 0.5) * h; return [(x * c - y * s) / w + 0.5, (x * s + y * c) / h + 0.5]; }; return list.map((o) => ({ ...o, pts: o.pts.map(f), c: f(o.c) })); };
+    const spins = () => !quiet() && !still && (state === "pill" ? O.labelSpin : now.over ? 0 : O.dotSpin), angle = () => { const v = spins(); return v ? (((performance.now() - spunAt) / 1000) * v) % 360 : 0; };
+    const run = () => { if (raf || !art) return; const f = () => { raf = 0; if (!root.isConnected) return; paint(); if (performance.now() < again || (spins() && root.classList.contains("is-shown"))) raf = requestAnimationFrame(f); else { again = 0; paint(); } }; raf = requestAnimationFrame(f); };
     const reshape = (id, w, h, turn, ms) => { // the outline to head for; from wherever it is now
-      if (!art) return; const was = goal && mix(progress()), key = [id, turn].join(), same = goal && now.key === key && !from;
-      now.shape = id; now.turn = turn; now.key = key; goal = unit(outlines(inset(id, w, h, 0, turn)), w, h);
+      if (!art) return; const mid = goal && mix(progress()), was = mid && turned ? tilt(mid, now.w, now.h, turned) : mid, key = [id, turn].join(), same = goal && now.key === key && !from && !turned;
+      now.shape = id; now.turn = turn; now.key = key; now.w = w; now.h = h; if (ms > 0) turned = 0; goal = unit(outlines(inset(id, w, h, 0, turn)), w, h);
       if (clock) { clock.cancel(); clock = null; }
       if (was && !same && ms > 0) { from = was; clock = shape.animate({ "--cur-m": [0, 1] }, { duration: ms, easing: sp.ease }); clock.id = "cur-shape"; } else from = null;
       again = performance.now() + Math.max(ms, O.pressDur) + 80; paint(); run();
@@ -278,38 +317,43 @@
       const o = +g.style.opacity || 1, an = g.animate({ opacity: [o, 0], ...keys }, { duration: ms, easing: QUART, fill: "forwards" }); an.finished.then(() => { g.remove(); const i = ghosts.indexOf(g); if (i >= 0) ghosts.splice(i, 1); }, () => {});
     };
     let arriving = [];
+    const PIVOT = { transformOrigin: ["0 0", "0 0"] }; // the shape hangs from its middle, so turning and popping happen round that and not round where its box began
     const change = (how, ms, apply) => {
       for (const a of arriving) a.cancel(); arriving = [];
       flag("data-roll", how === "unroll" && (state === "pill" ? "shut" : "open"));
       if (quiet() || how === "cut" || how === "fade" || how === "pop") {
-        const smooth = !quiet() && how !== "cut" && state; if (smooth) leave(how === "pop" ? { scale: [1, 0.7] } : {}, ms * 0.35);
+        const smooth = !quiet() && how !== "cut" && state; if (smooth) leave(how === "pop" ? { scale: [1, 0.7], ...PIVOT } : {}, ms * 0.35);
         root.classList.add("is-jump"); apply(0); void shape.offsetWidth; paint(); root.classList.remove("is-jump");
         if (smooth) arriving = how === "pop"
-          ? [shape.animate({ scale: [0.5, 1] }, { duration: ms, easing: sp.ease }), shape.animate({ opacity: [0, getComputedStyle(shape).opacity] }, { duration: Math.min(120, ms / 2) })]
+          ? [shape.animate({ scale: [0.5, 1], ...PIVOT }, { duration: ms, easing: sp.ease }), shape.animate({ opacity: [0, getComputedStyle(shape).opacity] }, { duration: Math.min(120, ms / 2) })]
           : [shape.animate({ opacity: [0, getComputedStyle(shape).opacity] }, { duration: ms * 0.6, easing: QUART })];
         return;
       }
       apply(ms);
+      if (how === "twist" && state) arriving = [shape.animate({ rotate: [state === "pill" ? "-120deg" : "120deg", "0deg"], ...PIVOT }, { duration: ms, easing: sp.ease })];
     };
     const layDot = (ms) => {
-      const o = now.over, look = o ? O[o + "Look"] : "same", d = o && look !== "same" ? O[o + "Size"] : O.dot, k = O.dotPress / O.dot, bar = look === "bar";
+      const o = now.over, look = o ? O[o + "Look"] : "same", d = o && !["same", "wrap"].includes(look) ? O[o + "Size"] : O.dot, k = O.dotPress / O.dot, bar = look === "bar", box = look === "wrap" && now.box;
+      const id = bar ? "pill" : box ? "round" : (o && O[o + "Shape"]) || O.dotShape, colour = look === "flip" ? "#ffffff" : (o && O[o === "text" ? "textLookColor" : o + "Color"]) || O.dotColor;
+      set("--cur-dot-color", colour); flag("data-tint", !!o || root.hasAttribute("data-tinted")); flag("data-tinted", !!o); // the way back is a colour change too
       const solid = Math.min(W, H) / 2; // the fill has to reach the middle of whatever it shrinks from
-      const [w, h] = bar ? [Math.max(2, d / 9), d] : dotSize(d), [hx, hy] = bar ? [-w / 2, -h / 2] : holdAt(w, h);
+      const [w, h] = bar ? [Math.max(2, d / 9), d] : box ? box : dotSize(d, id), [hx, hy] = bar || box ? [-w / 2, -h / 2] : holdAt(w, h);
       sizing(W, H, w, h); set("--cur-w", w + "px"); set("--cur-h", h + "px"); set("--cur-w-press", w * k + "px"); set("--cur-h-press", h * k + "px");
       set("--cur-solid", Math.max(solid, Math.min(w, h) / 2) > 29 ? Math.ceil(Math.max(solid, Math.min(w, h) / 2)) + 1 + "px" : null);
-      set("--cur-dot-r", O.dotShape === "square" && !bar ? "0px" : O.dotShape === "round" && !bar ? round(Math.min(w, h) * 0.28) + "px" : O.labelShape === "round" || O.labelShape === "square" ? round(Math.min(w, h) / 2) + "px" : null); // a true radius, so the corners change along with the size and not after it
-      flag("data-over", look !== "same" && look); flag("data-off", hx + w / 2 || hy + h / 2 || O.side !== "middle"); set("--cur-ox", hx + w / 2 + "px"); set("--cur-oy", hy + h / 2 + "px");
-      root.style.mixBlendMode = O.dotBlend === "normal" ? "" : O.dotBlend; W = w; H = h;
-      reshape(bar ? "pill" : O.dotShape, w, h, bar ? 0 : O.dotTurn, ms);
+      set("--cur-dot-r", box ? O.wrapRound + "px" : id === "square" && !bar ? "0px" : id === "round" && !bar ? round(Math.min(w, h) * 0.28) + "px" : O.labelShape === "round" || O.labelShape === "square" ? round(Math.min(w, h) / 2) + "px" : null); // a true radius, so the corners change along with the size and not after it
+      flag("data-over", look !== "same" && (look === "wrap" ? "ring" : look)); flag("data-off", hx + w / 2 || hy + h / 2 || O.side !== "middle"); set("--cur-ox", hx + w / 2 + "px"); set("--cur-oy", hy + h / 2 + "px");
+      root.style.mixBlendMode = look === "flip" ? "difference" : O.dotBlend === "normal" ? "" : O.dotBlend; W = w; H = h;
+      reshape(id, w, h, bar || box ? 0 : O.dotTurn, ms);
     };
     const layLabel = (ms) => {
       fillWords(now.text, now.icon); root.toggleAttribute("data-fill", !!now.fill);
+      const id = labelId(), own = O.cardColors?.[now.card]; set("--cur-fill-color", own?.fill || O.fillColor); set("--cur-text-color", own?.text || O.textColor);
       const q = fitLabel(...measure()), s = SIDES[O.side] || SIDES.middle, g = s[0] && s[1] ? O.gap * 0.7071 : O.gap; sizing(W, H, q.w, q.h); W = q.w; H = q.h;
       set("--cur-pill-w", q.w + "px"); set("--cur-pill-h", q.h + "px"); set("--cur-cx", q.cx && Math.abs(q.cx - 0.5) > 0.001 ? q.cx * 100 + "%" : null); set("--cur-cy", q.cy && Math.abs(q.cy - 0.5) > 0.001 ? q.cy * 100 + "%" : null);
-      set("--cur-pill-r", O.labelShape === "pill" ? null : O.labelShape === "circle" ? "50%" : O.labelShape === "square" ? "0px" : O.labelRound + "px");
+      set("--cur-pill-r", id === "pill" ? null : id === "circle" ? "50%" : id === "square" ? "0px" : O.labelRound + "px");
       flag("data-off", O.side !== "middle" || O.dotHold !== "middle"); set("--cur-ox", s[0] * (g + W / 2) + "px"); set("--cur-oy", s[1] * (g + H / 2) + "px");
       root.style.mixBlendMode = O.labelBlend === "normal" ? "" : O.labelBlend;
-      reshape(O.labelShape, W, H, 0, ms);
+      reshape(id, W, H, 0, ms);
     };
     // a bouncy spring that shrinks a big label to a small dot would swing it down to nothing and blink; hold that swing
     // to a quarter of the size it lands on. Today's spring swings far less than that, so it is left alone.
@@ -324,7 +368,8 @@
       const was = state, openMs = sp.ms / O.openSpeed, closeMs = sp.ms / O.closeSpeed;
       if (next === "hidden") { root.classList.remove("is-pressed"); state = next; root.dataset.state = next; return; }
       if (next === "pill") {
-        const old = now.text + "|" + now.icon, fresh = more.text + "|" + more.icon, opening = was !== "pill", go = (ms) => { state = "pill"; now = { ...now, ...more, over: "" }; layLabel(ms); root.dataset.state = "pill"; };
+        const old = now.text + "|" + now.icon, fresh = more.text + "|" + more.icon, // the same words need no change
+           opening = was !== "pill", go = (ms) => { state = "pill"; now = { ...now, card: null, box: null, kind: "", ...more, over: "" }; layLabel(ms); root.dataset.state = "pill"; };
         if (!opening && old !== fresh && O.swap === "reopen" && !quiet()) { show("dot", { over: "" }); state = root.dataset.state = "dot"; later = setTimeout(() => show("pill", more), closeMs * 0.45); return; }
         set("--cur-t", (opening ? openMs : sp.ms) + "ms"); words(opening ? openMs : 0);
         if (opening) return change(was && was !== "hidden" ? O.open : "grow", openMs, go);
@@ -338,7 +383,7 @@
         }
         return;
       }
-      const go = (ms) => { state = "dot"; now = { ...now, over: more.over || "", text: null }; layDot(ms); root.dataset.state = "dot"; };
+      const go = (ms) => { state = "dot"; now = { ...now, over: more.over || "", box: more.box || null, text: null }; layDot(ms); root.dataset.state = "dot"; };
       if (was === "pill") { set("--cur-t", closeMs + "ms"); return change(O.close, closeMs, go); }
       set("--cur-t", sp.ms + "ms"); go(was && was !== "hidden" ? sp.ms : 0);
     };
@@ -364,7 +409,7 @@
 
   // ---- the pointer
   const O = { ...TODAY };
-  let v = null, root, held = 0, on = false, forced = false, x = 0, y = 0, tx = 0, ty = 0, vx = 0, vy = 0, raf = 0, last = 0, shown = false, state = "", idle = 0;
+  let v = null, root, held = 0, on = false, forced = false, x = 0, y = 0, px = 0, py = 0, tx = 0, ty = 0, loose = false, vx = 0, vy = 0, raf = 0, last = 0, shown = false, state = "", idle = 0;
   const can = () => forced || fine.matches;
   const paint = () => v.place(x, y);
   // The reference sits on the pointer (lerp 1). Lower trails behind it; swing turns the trail into a loose spring.
@@ -377,22 +422,30 @@
       if (Math.abs(tx - x) < 0.1 && Math.abs(ty - y) < 0.1 && Math.hypot(vx, vy) < 4) { x = tx; y = ty; vx = vy = 0; raf = 0; last = 0; paint(); return; }
       paint(); raf = requestAnimationFrame(tick); return;
     }
-    const k = reduce.matches ? 1 : 1 - Math.pow(1 - O.lerp, dt / (1000 / 60));
+    const lerp = loose ? Math.min(O.lerp, 0.24) : O.lerp, k = reduce.matches ? 1 : 1 - Math.pow(1 - lerp, dt / (1000 / 60));
     x += (tx - x) * k; y += (ty - y) * k;
-    if (Math.abs(tx - x) < 0.1 && Math.abs(ty - y) < 0.1) { x = tx; y = ty; raf = 0; last = 0; paint(); return; }
+    if (Math.abs(tx - x) < 0.1 && Math.abs(ty - y) < 0.1) { x = tx; y = ty; raf = 0; last = 0; if (!frame && !(O.cardPull > 0 && state === "pill")) loose = false; paint(); return; }
     paint(); raf = requestAnimationFrame(tick);
   };
   // The pill is redrawn whenever the element under it changes, not only when the state does: going straight from one
   // card to the next is pill to pill, and the label used to stay the first card's (his catch, 12 Dec: Coming soon
   // over Mondai Framework).
-  let stateEl = null, stateOver = "";
+  let stateEl = null, stateOver = "", frame = null; // frame: the link or button it is wrapped round
+  // Where the cursor heads for: the pointer, unless something holds it. A frame stays on its link and leans a little towards
+  // the pointer; a card with pull draws the shape to its middle. Getting there and back is always a glide.
+  const aim = () => {
+    const el = frame || (state === "pill" && O.cardPull > 0 && stateEl?.dataset.card ? stateEl : null); tx = px; ty = py;
+    if (el && !reduce.matches) { const r = el.getBoundingClientRect(), k = frame ? 0.88 : O.cardPull; tx += (r.left + r.width / 2 - px) * k; ty += (r.top + r.height / 2 - py) * k; loose = true; } else if (el && frame) { const r = el.getBoundingClientRect(); tx = r.left + r.width / 2; ty = r.top + r.height / 2; }
+    if ((tx !== x || ty !== y) && !raf) raf = requestAnimationFrame(tick);
+  };
   const setState = (next, el, over = "") => {
-    if (next === state && (next !== "pill" || el === stateEl) && over === stateOver) return;
+    if (next === state && (next !== "pill" || el === stateEl) && over === stateOver && (!frame || el === frame)) return;
     state = next; stateEl = next === "pill" ? el : null; stateOver = over;
     document.documentElement.classList.toggle("site-cursor-rest", next === "dot" && !!over && O[over + "Look"] === "system");
     // An optional icon after the label (data-cursor-icon: arrow), and a solid page colour inside the
     // outline (data-cursor-fill) where the cursor crosses a busy screenshot (the Mondai collection).
-    v.show(next, next === "pill" ? { ...wordsOf(el), fill: el.hasAttribute("data-cursor-fill") } : { over });
+    const wrap = next === "dot" && over && O[over + "Look"] === "wrap" ? el : null, r = wrap && wrap.getBoundingClientRect(); frame = wrap;
+    v.show(next, next === "pill" ? { ...(over ? { text: O[over + "Word"].trim(), icon: O[over + "Icon"] && O[over + "Icon"] !== "none" ? O[over + "Icon"] : null } : wordsOf(el)), fill: el.hasAttribute("data-cursor-fill"), card: over ? null : el.dataset.card, kind: over } : { over, box: r && [r.width + 2 * O.wrapPad, r.height + 2 * O.wrapPad] });
     if (next === "pill") paint();
   };
   const wordsOf = (el) => {
@@ -401,7 +454,8 @@
     return { text, icon: icon === "none" ? null : icon };
   };
   const KINDS = { link: "a[href]", button: 'button, [role="button"], summary, label, input, select', text: "p, h1, h2, h3, h4, h5, h6, li, blockquote, figcaption, dt, dd" };
-  const overWhat = (el) => { const b = el.closest('.button, .button-sm'); for (const k of ["button", "link", "text"]) if (k === "button" ? b || el.closest(KINDS.button) : el.closest(KINDS[k])) return O[k + "Look"] === "same" ? "" : k; return ""; };
+  const KINDLOOK = { link: "linkColor", button: "buttonColor", text: "textLookColor" };
+  const overWhat = (el) => { const b = el.closest(".button, .button-sm"); for (const k of ["button", "link", "text"]) { const hit = k === "button" ? b || el.closest(KINDS.button) : el.closest(KINDS[k]); if (hit) return O[k + "Look"] !== "same" || O[KINDLOOK[k]] || O[k + "Shape"] ? [k, hit] : []; } return []; };
   const resolve = (el) => {
     if (held) return; // A2: a clicked Learn more stays put and white until the page changes
     if (!el || !el.closest) return setState("dot");
@@ -410,14 +464,16 @@
     // Under 1200 the work cards carry their own Learn more link (his call, 23 Nov), so the cursor stays a dot.
     if (btn && !wide.matches && btn.closest(".work-card")) btn = null;
     if (btn && O.card !== "dot") { const w = wordsOf(btn); if (w.text || w.icon || O.card === "shape") return setState("pill", btn); }
-    setState("dot", null, btn ? "" : overWhat(el));
+    const [kind, hit] = btn ? [] : overWhat(el);
+    if (kind && O[kind + "Look"] === "words" && (O[kind + "Word"].trim() || (O[kind + "Icon"] && O[kind + "Icon"] !== "none"))) return setState("pill", hit, kind);
+    setState("dot", hit, kind || "");
   };
   const wake = () => { clearTimeout(idle); root.classList.remove("is-idle"); if (O.idle > 0) idle = setTimeout(() => root && root.classList.add("is-idle"), O.idle * 1000); };
   const move = (e) => {
     if (e.pointerType === "touch") return;
-    tx = e.clientX; ty = e.clientY;
+    px = tx = e.clientX; py = ty = e.clientY;
     if (!shown) { shown = true; x = tx; y = ty; vx = vy = 0; root.classList.add("is-shown"); paint(); }
-    wake(); resolve(e.target);
+    wake(); resolve(e.target); if (frame || O.cardPull > 0 || loose) aim();
     if (!raf) raf = requestAnimationFrame(tick);
   };
   // Pressed on any click, as the reference does; the button's own press look comes from the same class.
@@ -441,18 +497,18 @@
   // (sessionStorage, read once on arrival, ignored after 10 s), the new page draws the cursor there at
   // once, and the cursor rides the page fade as its own layer (view-transition-name, components.css).
   const KEY = "site-cursor-at";
-  const carry = () => { if (!shown) return; try { sessionStorage.setItem(KEY, JSON.stringify({ x: tx, y: ty, t: Date.now() })); } catch {} };
+  const carry = () => { if (!shown) return; try { sessionStorage.setItem(KEY, JSON.stringify({ x: px, y: py, t: Date.now() })); } catch {} };
   const arrive = () => {
     let at = null;
     try { at = JSON.parse(sessionStorage.getItem(KEY) || "null"); sessionStorage.removeItem(KEY); } catch {}
     if (!at || !(Date.now() - at.t < 10000) || !Number.isFinite(at.x) || !Number.isFinite(at.y)) return;
     tx = x = Math.min(innerWidth - 1, Math.max(0, at.x)); ty = y = Math.min(innerHeight - 1, Math.max(0, at.y));
-    shown = true; root.classList.add("is-shown"); paint();
-    resolve(document.elementFromPoint(tx, ty));
+    px = tx; py = ty; shown = true; root.classList.add("is-shown"); paint();
+    resolve(document.elementFromPoint(px, py));
   };
   const out = (e) => { if (!e.relatedTarget) { shown = false; root.classList.remove("is-shown"); up(); } };
   // Scrolling moves the page under a still pointer, so look again at what is under it.
-  const scroll = () => { if (shown) resolve(document.elementFromPoint(tx, ty)); };
+  const scroll = () => { if (!shown) return; resolve(document.elementFromPoint(px, py)); if (frame || O.cardPull > 0 || loose) aim(); };
   const motion = () => root && root.classList.toggle("is-reduced", reduce.matches);
 
   const cross = (e) => { if (!root) return; root.classList.add("is-crossing"); const done = () => root && root.classList.remove("is-crossing"); e.viewTransition ? e.viewTransition.finished.then(done, done) : done(); };
@@ -493,7 +549,7 @@
   window.SiteCursor = {
     options: O, today: TODAY, icons: Object.keys(ICONS),
     // new settings, live: whatever is on screen is drawn again in place
-    set(next) { Object.assign(O, next); if (!v) return; const el = stateEl; v.redraw(); if (state === "pill" && el) { state = ""; stateEl = null; root.classList.add("is-jump"); const s = O.swap; O.swap = "cut"; resolve(el); O.swap = s; v.redraw(); root.classList.remove("is-jump"); } else if (shown && state) { stateOver = "?"; resolve(document.elementFromPoint(tx, ty)); } if (shown) paint(); },
+    set(next) { Object.assign(O, next); if (!v) return; const el = stateEl; frame = null; v.redraw(); if (state === "pill" && el) { state = ""; stateEl = null; stateOver = ""; root.classList.add("is-jump"); const s = O.swap; O.swap = "cut"; resolve(document.contains(el) ? el : null); O.swap = s; v.redraw(); root.classList.remove("is-jump"); } else if (shown && state) { stateOver = "?"; resolve(document.elementFromPoint(px, py)); if (frame || loose) aim(); } if (shown) paint(); },
     // on a touch screen the mouse tool still needs to show it
     always(yes) { forced = !!yes; sync(); },
     release, spring, view: (host, options) => view(host, { ...TODAY, ...options }, true),
