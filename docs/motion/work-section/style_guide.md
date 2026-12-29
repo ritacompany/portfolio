@@ -1,22 +1,24 @@
 # Works section motion: style guide
 
-Kind: live. Shown to Chadwick first as four films next to each other, then live on a copy of the real home page.
-Their ask, 29 December: "more animations on the works section. including things like things that change within this laptop frame and a consistent movement behavior."
+Kind: live. Shown to Chadwick as films next to each other and live on a copy of the real home page.
+Their correction, 29 December: "the work section animations were for the object itself nott he screen i already have plans for the screen. i am talking about things like the laptop automatically rotating on its x axis in a circle fr instance but then this also has to do with scrolling behavior as well potentialy."
 
 ## Reference
+- Their own words above: a full circle, by itself, and scrolling as the second half.
 - The live section: `site/css/work-grid.css`, `site/js/work-grid.js`, `site/js/work-devices.js`.
-- Chadwick's green picture, `site/assets/work/laptop-screen.webp`, and their laptops from `prototypes/laptop-designer/`.
-- The Framework case study's own screens in `site/assets/framework/`.
-- Patterns from `.claude/motion-patterns.md`: stagger, text fades in place, origin aware, interruptible.
+- Their laptops from `prototypes/laptop-designer/`.
+- Patterns from `.claude/motion-patterns.md`: stagger, text fades in place, interruptible.
 
 ## What to take
-- The laptop's own hover numbers (9.4 degrees, 113.5 percent, 668 ms, quart out). They were felt and chosen, so they become the rule for all three cards.
-- The picture as it is. It can be uncovered, moved, cut into strips or zoomed into. It is never drawn again.
+- The whole object turns, and you see its back and its underside.
+- All three cards move as one thing.
+- The hover Chadwick chose for the laptop: 9.4 degrees, 113.5 percent, 668 ms.
 
 ## What not to take
-- No rising text, no light following the scroll across words, no bounce on text, no endless loop.
-- No invented product screens: only crops of the ones already in the case study.
+- Nothing on the screen changes. The four screen ideas of the first round are out.
+- Nothing that looks like a floor, a stand or a shadow under the objects.
+- No rising text and no hijacked scroll: the page always scrolls at its own speed.
 - The cursor and its label are another session's.
 
-## Reduced motion
-Everything at rest, the green picture on the screen. Hover changes the card's colour and nothing else.
+## Less motion
+Everything faces you and stays still. Hover changes the card's colour and nothing else.

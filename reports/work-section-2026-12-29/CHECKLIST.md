@@ -24,7 +24,10 @@ His full message is at the bottom, word for word. Tick a line only when it was s
 ## A. Works section animations
 
 - [ ] A1 "start to work on more animations on the works section": new motion ideas for the whole section, as directions he can compare.
-- [ ] A2 "including things like things that change within this laptop frame": the picture inside the laptop's screen changes. Several different ideas, not one reworded.
+- [ ] A2 "including things like things that change within this laptop frame": **read wrong the first time.** It was taken as the picture on the screen. Corrected the same day, word for word: "the work section animations were for the object itself nott he screen i already have plans for the screen. i am talking about things like the laptop automatically rotating on its x axis in a circle fr instance but then this also has to do with scrolling behavior as well potentialy."
+  - [ ] A2a The laptop turns by itself, all the way round: end over end and like a turntable, as two options.
+  - [ ] A2b Scrolling: clearly different ways it drives or changes the turn.
+  - [ ] A2c The picture on the screen is left alone. The four screen ideas are taken out.
 - [ ] A3 "and a consistent movement behavior": one shared way of moving for every card and device, written down once and used by all.
 - [ ] A4 Works with any laptop preset from the designer, not only the one on the site today.
 

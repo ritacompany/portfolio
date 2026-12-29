@@ -6,6 +6,13 @@ export const RULE = {
   sink: 14,     // percent of the growth that goes below the line it stands on; the rest goes up
   gap: 0.25,    // beats between one card, line or letter and the next
   arrive: 2,    // beats to arrive
+  lap: 14,      // seconds for once all the way round, when it turns by itself
+  linger: 0.5,  // 0 to 0.9: how much longer it faces you than it shows its back
+  behind: 0.04, // turns between one object and the next, so they follow each other
+  rejoin: 4,    // seconds: how gently it falls back in with the others after the mouse has gone
+  behindLight: 1.6, // how much more light falls on the laptop while its back is to you, so a black lid never vanishes on a black card
+  push: 1.2,    // turns that one window of scrolling adds, when scrolling pushes
+  chase: 6,     // how firmly an object goes to where it should be. 6 takes about a beat
 };
 const bezier = (x1, y1, x2, y2) => {
   const f = (a, b, t) => ((1 - 3 * b + 3 * a) * t + (3 * b - 6 * a)) * t * t + 3 * a * t;

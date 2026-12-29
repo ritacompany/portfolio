@@ -1,61 +1,70 @@
 # How things move in the works section
 
-One rule for all three cards and what stands on them: laptop, square and phone. The numbers live in `prototypes/work-animations/src/rule.js`; `node checks/rule-matches.mjs` there fails if this page and the code disagree.
-Status: proposed on 29 December. Chadwick has not said yes yet, so nothing on the live site follows it.
+One rule for all three cards and the objects on them: laptop, square and phone. The numbers live in `prototypes/work-animations/src/rule.js`; `node checks/rule-matches.mjs` there fails if this page and the code disagree.
+Status: proposed on 29 December. Chadwick has not picked a turn yet, so nothing on the live site follows it.
+The motion belongs to the objects. The picture on the laptop's screen is not part of it: Chadwick has their own plans for the screen.
 
 ## In one line
 
-Everything sits on one dial: away, rest, met. Moving along the dial always turns the same way and grows the same amount, on the same beat.
+The three objects turn together on one clock. The mouse brings the one under it round to face you, and it grows. When the mouse goes, the object turns on.
 
-| On the dial | Turn, against its resting pose | Size |
-|---|---|---|
-| Away, not here yet | -9.4° | 86.5% |
-| Rest | 0° | 100% |
-| Met, the mouse is on the card | +9.4° | 113.5% |
+## The turn
 
-## The numbers
+Three kinds to choose from. Each goes round the object's own middle, which stays in one place on the card. The objects float, so nothing may look like a floor.
+
+- **End over end.** Round the axis that runs left to right through the object, 360°. Scrolling down makes its front travel up.
+- **Turntable.** Round the axis that runs up through the object, 360°.
+- **Sway.** 20° to each side and 9° forward and back, with 7 pixels up and down. It never goes all the way round.
 
 | Name | Value | What it is |
 |---|---|---|
-| beat | 668 ms | The card's own colour change. All timing is counted in beats |
-| turn | 9.4° | Round the upright axis, the same direction for everything |
-| grow | 13.5% | Bigger when met, smaller when away |
-| sink | 14% | The share of the growth that goes below the line it stands on. The rest goes up |
+| lap | 14 s | Once all the way round. A sway takes 60 percent of that |
+| linger | 0.5 | How much longer it faces you than it shows its back. 0 is an even speed |
+| behind | 0.04 turns | How far each object follows the one before it |
+| behindLight | 1.6 | How much more light a dark laptop gets while its back is to you, so a black lid never disappears on a black card. Light laptops get none |
+
+## What scrolling does
+
+Four behaviours to choose from. Each works with any turn.
+
+- **Nothing.** It turns by itself.
+- **Pushes it.** It turns by itself. One window of scrolling adds 1.2 turns, spread over about a second. Scrolling up sends it the other way and it keeps going that way.
+- **Drives it.** One window of scrolling is one turn. It stops when you stop.
+- **Brings it to rest.** It turns once as it comes in and stops facing you when the card is 6 percent of the window below the middle. It starts to turn away again 24 percent above it.
+
+A card that is already in view before anyone scrolls starts out facing you.
+
+## The mouse
+
+| Name | Value | What it is |
+|---|---|---|
+| beat | 668 ms | The card's own colour change |
+| turn | 9.4° | How far past facing you it goes when the mouse is on it |
+| grow | 13.5% | How much bigger it gets |
+| sink | 14% | Only when the objects stand still: the share of the growth that goes down. Turning, they grow from the middle |
+| chase | 6 | How firmly an object goes to where it should be. It takes about a beat |
+| rejoin | 4 s | How gently it falls back in with the others afterwards |
+
+- It takes the short way round, forwards or back, and starts in the same frame as the colour.
+- Everything reverses from where it is. Nothing jumps or starts over.
+- Colour and size use `cubic-bezier(0.25, 1, 0.5, 1)`, the site's `--ease-quart-out`.
+
+## Arriving
+
+| Name | Value | What it is |
+|---|---|---|
 | gap | 0.25 beats | Between one card, line or letter and the next (167 ms) |
 | arrive | 2 beats | How long arriving takes (1336 ms) |
 
-Curves:
-- Arriving, answering and leaving: `cubic-bezier(0.25, 1, 0.5, 1)`, the site's `--ease-quart-out`.
-- Things that stay in view and travel, such as the line on the screen: `cubic-bezier(0.65, 0, 0.35, 1)`.
-- Anything tied to the scroll: `cubic-bezier(0.37, 0, 0.63, 1)`.
+An object that arrives comes from 9.4° less and 86.5% of its size. Words fade in place and never rise. In Opens up, the laptop's lid opens from 6° to its own angle, the square tips up from 78° and the phone from 66°, tied to the scroll with `cubic-bezier(0.37, 0, 0.63, 1)`.
 
-## The four moments
+## Touch, less motion and off screen
 
-- **Arrive.** Away to rest, 2 beats, one card a gap after the other. Words fade in place and never rise.
-- **Rest.** Completely still. Nothing loops and nothing draws.
-- **Answer the mouse.** Rest to met, 1 beat, starting with the card's colour in the same frame. No delay.
-- **Leave.** Back to rest, 1 beat, from wherever it is. It never waits, jumps or starts over.
+- Touch: the same turn and the same scroll behaviour. There is no hover, and a tap opens the case study.
+- Less motion: every object faces you and stays still. The card still changes colour.
+- Off screen or in another tab: nothing turns and nothing is drawn.
 
 ## For the mouse tool
 
-- Start with the card: the pop up belongs to the same moment, so it begins in the same frame as the colour.
-- Use 1 beat (668 ms) and the arriving curve for anything that moves with the card. The cursor's own following is not part of this rule.
-- Shrink and grow by 13.5 percent, no more, so the label feels like the objects under it.
-- Reversing starts from the current state.
-- The pop up covers most of the laptop's screen when the mouse is on the laptop. The screen changes on hover, so a label that sits beside the pointer would leave it visible.
-
-## Opens up
-
-If the section arrives with the scroll, the laptop's lid opens from 6° to its own angle, the square tips up from 78° and the phone from 66°. They reach rest when the card's middle is at 66 percent of the window's height. The dial moves from away to rest over the same scroll. Whatever is in view before anyone scrolls opens by itself in 2.5 beats.
-
-## Less motion and touch
-
-- Less motion: the dial stays at rest and the picture on the screen stays still. The card still changes colour.
-- Touch: no hover. The screen plays its idea once, 3 beats after the card has arrived.
-
-## What this changes from today
-
-- The laptop keeps its numbers. They were chosen by feel, so they became the rule.
-- The phone tips back 14.4° and grows to 119.4 percent today. It would turn and grow like the laptop.
-- The square only grows, by 3.5 percent. It would turn too.
-- A laptop's own "Hover: extra turn" and "Hover: size" in the designer are not used when this rule is on.
+- The pop up belongs to the same moment as the card's colour, so it starts in the same frame and uses 1 beat.
+- Hovering stops the turn with the object facing you, which is when the pop up is on top of it. A label beside the pointer leaves the object visible.

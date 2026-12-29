@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Works section motion</title>
-<meta name="claude:search" content="A page for comparing motion ideas for the works section of a portfolio home page. Films show four ideas for a laptop screen and three ways the section arrives, and a live view plays any mix on a copy of the real page. A dark tool with a list on the left and movement controls on the right, similar to a motion playground or tuner.">
+<meta name="claude:search" content="A page for comparing motion ideas for the works section of a portfolio home page. Films show a laptop, a square and a phone turning in space and what scrolling does to them, and a live view plays any mix on a copy of the real page. A dark tool with a list on the left and movement controls on the right, similar to a motion playground or tuner.">
 <style>/* KIT CSS */</style>
 <style>
 .stage{padding:20px}
@@ -12,11 +12,10 @@
 .films{display:grid;gap:36px;width:100%;max-width:1360px;margin:0 auto;align-content:start}
 .films h2{font-size:var(--fs-xl);letter-spacing:-.02em;margin-bottom:4px}
 .films .sub{color:var(--muted);max-width:64ch;margin-bottom:16px}
-.fgrid{display:grid;gap:16px;grid-template-columns:repeat(4,minmax(0,1fr))}
-.fgrid.wide{grid-template-columns:repeat(3,minmax(0,1fr))}
+.fgrid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid.turn{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid.turn .film:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}.fgrid.turn .film:last-child video{width:calc(50% - 8px)}.fgrid.turn .film:last-child .t{flex:1}
 .film{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:8px}
 .film video{display:block;width:100%;height:auto;border-radius:8px;background:#040405;aspect-ratio:480/507}
-.wide .film video{aspect-ratio:1440/860}
+.scroll .film video,.arrive .film video{aspect-ratio:1440/860}.turn .film video{aspect-ratio:1440/506}
 .film .t{padding:12px 8px 8px;display:flex;flex-direction:column;gap:6px;flex:1}
 .film h3{font-size:var(--fs-l);letter-spacing:-.01em}
 .film p{color:var(--muted);flex:1}
@@ -34,8 +33,7 @@
 .seg.full{display:flex}.seg.full button{flex:1}
 .nf .u{padding-right:10px;font-size:var(--fs-s);color:var(--dim)}
 .msg{font-size:var(--fs-s);color:var(--muted);min-height:18px}
-@media (max-width:1280px){.fgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:900px){.stage[data-view=live]{padding:12px}.live{flex:none;width:100%}.fgrid.wide{grid-template-columns:minmax(0,1fr)}.seg button{min-height:38px}.sw{min-height:44px}.nf{height:44px}.nf input{font-size:16px}textarea{font-size:16px}}
+@media (max-width:900px){.stage[data-view=live]{padding:12px}.live{flex:none;width:100%}.fgrid,.fgrid.turn{grid-template-columns:minmax(0,1fr)}.fgrid.turn .film:last-child{flex-direction:column;align-items:stretch;gap:0}.fgrid.turn .film:last-child video{width:100%}.seg button{min-height:38px}.sw{min-height:44px}.nf{height:44px}.nf input{font-size:16px}textarea{font-size:16px}}
 @media (max-width:560px){.fgrid{gap:12px}.film{padding:6px}.film .t{padding:10px 6px 6px}.top .seg{flex:1 1 100%}.top .seg button{flex:1}}
 </style>
 </head>
@@ -44,7 +42,8 @@
   <aside class="side" data-part="side" aria-label="Ideas">
     <div class="brandrow"><span class="brand">Works section motion</span>
       <button class="ib" type="button" data-collapse="side" aria-label="Hide the ideas" title="Hide the ideas"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
-    <div><span class="label">On the laptop’s screen</span><nav class="nav" id="screens" aria-label="On the laptop’s screen"></nav></div>
+    <div><span class="label">How they turn</span><nav class="nav" id="turns" aria-label="How they turn"></nav></div>
+    <div><span class="label">What scrolling does</span><nav class="nav" id="scrolls" aria-label="What scrolling does"></nav></div>
     <div><span class="label">How the section arrives</span><nav class="nav" id="arrivals" aria-label="How the section arrives"></nav></div>
     <p class="hint" id="about" style="padding:0 8px"></p>
   </aside>
@@ -53,7 +52,7 @@
     <div class="top">
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="films">Side by side</button><button type="button" data-view="live">On your page</button></div>
       <div class="seg" role="group" aria-label="Page width" id="widths"><button type="button" data-w="1440">Desktop</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="390">Phone</button></div>
-      <button class="ghost" type="button" id="play">Play the arrival</button>
+      <button class="ghost" type="button" id="play">Play the scroll</button>
       <span class="what" id="what"></span>
       <span class="saved" data-saved>All changes saved</span>
       <button class="solid" type="button" id="send">Send back</button>
@@ -70,7 +69,8 @@
       <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
     </div>
     <div class="pane" id="paneMove" role="tabpanel" aria-labelledby="tabMove">
-      <div class="block"><span class="label">How the cards answer the mouse</span><div class="seg full" role="group" aria-label="How the cards answer the mouse"><button type="button" data-move="shared">All the same</button><button type="button" data-move="today">As today</button></div><p class="hint" id="moveHint"></p></div>
+      <div class="block"><span class="label">Who turns</span><div class="seg full" role="group" aria-label="Who turns"><button type="button" data-who="all">All three</button><button type="button" data-who="laptop">Laptop only</button></div></div>
+      <div class="block"><span class="label">Hover</span><div class="seg full" role="group" aria-label="Hover"><button type="button" data-move="shared">All the same</button><button type="button" data-move="today">As today</button></div><p class="hint" id="moveHint"></p><p class="hint" id="hoverHint"></p></div>
       <div class="block"><span class="label">Watch it at</span><div class="seg full" role="group" aria-label="Speed"><button type="button" data-rate="1">Real speed</button><button type="button" data-rate="0.5">Half</button><button type="button" data-rate="0.25">Quarter</button></div></div>
       <details class="group" open><summary>Fine tune <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary><div class="fields" id="fields"></div>
         <button class="ghost" type="button" id="reset">Back to the starting numbers</button></details>
