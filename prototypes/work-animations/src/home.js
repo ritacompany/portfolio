@@ -32,7 +32,8 @@ const st = document.createElement('style'); st.textContent = `[data-card=framewo
 .wg.is-drawing{--wg-rule:transparent}`; document.head.append(st);
 lap.el.querySelector('.wg-card__media').classList.add('has-device');
 let L = null, idea = SCREENS.today(env), KIT = null, W = 0, H = 0, sharp = 0, slow = 0, gaps = [];
-function fit() { const c = lap.el.getBoundingClientRect(), q = lap.el.querySelector('.wg-card__ph').getBoundingClientRect(), k = q.width / 217; W = 480 * k; H = 507 * k; const top = q.bottom - c.top - 12 - 385.4 * k;
+let tallest = 0; const stand = () => { if (!L) return; L.update(O.laptop); tallest = L.tall(O.laptop); fit(); };
+function fit() { const c = lap.el.getBoundingClientRect(), q = lap.el.querySelector('.wg-card__ph').getBoundingClientRect(), foot = q.bottom - c.top - 12, room = foot - (lap.el.querySelector('.wg-card__media').getBoundingClientRect().top - c.top) - 2, k = Math.min(q.width / 217, tallest ? room / (tallest * 507) : 9) /* never up into the heading */; W = 480 * k; H = 507 * k; const top = foot - 385.4 * k;
   Object.assign(cv.style, { width: W + 'px', height: H + 'px', left: (q.left + q.right) / 2 - c.left - W / 2 + 'px', top: top + 'px', maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '' }); }
 let drawnAs = '';
 function drawLaptop(screenMoved, moving) {
@@ -131,7 +132,7 @@ stats.cards = cards; stats.idea = () => idea; stats.laptop = () => L; stats.canv
 // ---- the settings, from the page around this one
 function set(m) {
   let again = false; if (m.rule) { O.rule = { ...RULE, ...m.rule }; } if (m.rate) O.rate = m.rate; section.style.setProperty('--wg-fade', O.rule.beat / O.rate + 'ms');
-  if (m.move) { O.move = m.move; drawnAs = phoneAs = ''; } if (m.laptop) { O.laptop = clean(m.laptop); drawnAs = ''; if (L) L.stale = true; }
+  if (m.move) { O.move = m.move; drawnAs = phoneAs = ''; } if (m.laptop) { O.laptop = clean(m.laptop); drawnAs = ''; if (L) { stand(); L.stale = true; } }
   if (m.screen && SCREENS[m.screen] && (m.screen !== O.screen || !stats.set)) { O.screen = m.screen; idea = SCREENS[m.screen](env); again = true; } if (m.arrive && ARRIVE[m.arrive] && (m.arrive !== O.arrive || !stats.set)) { O.arrive = m.arrive; again = true; }
   stats.set = true; stats.look = (stats.look || 0) + 1; if (again) { reset(); for (const c of cards) if (c.el.getBoundingClientRect().top < innerHeight) { /* already in view: show it at rest, he can press play */ } settleAll(); } kick();
 }
@@ -147,7 +148,7 @@ let tw = innerWidth; const again = () => { fit(); measure(); drawnAs = phoneAs =
 
 const load = async (src) => createImageBitmap(await (await fetch(src)).blob()), pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 (async () => {
-  try { const [a, o, t, ...apps] = await Promise.all([art, onyx, terrazzo, capacity, week, journey].map(pic)); KIT = prepare(a, apps); renderer(); L = new LiveLaptop(data, KIT, { onyx: o, terrazzo: t }); L.update(clean({})); Laptop.setToday(L, TODAY); fit(); measure(); } catch (e) { cv.remove(); lap.el.querySelector('.wg-card__media').classList.remove('has-device'); stats.failed = String(e); }
+  try { const [a, o, t, ...apps] = await Promise.all([art, onyx, terrazzo, capacity, week, journey].map(pic)); KIT = prepare(a, apps); renderer(); L = new LiveLaptop(data, KIT, { onyx: o, terrazzo: t }); L.update(clean({})); Laptop.setToday(L, TODAY); stand(); measure(); } catch (e) { cv.remove(); lap.el.querySelector('.wg-card__media').classList.remove('has-device'); stats.failed = String(e); }
   const wait = () => { D = window.__workDevices?.find((d) => d.kind === 'phone'); if (D?.ready) { new ResizeObserver(() => { phoneAs = ''; kick(); }).observe(D.media); phoneAs = ''; stats.phoneReady = true; kick(); } else setTimeout(wait, 120); }; wait();
   if (!stats.set) set({ screen: O.screen, arrive: O.arrive }); stats.ready = true; kick(); tell({ ready: 1, reduced, mouse });
 })();
