@@ -41,16 +41,16 @@ const join = (list) => { let u = null; for (const s of list) { const p = typeof 
 const tidy = (p) => { for (const c of (p.children || [p]).slice()) { if (Math.abs(c.area) < .3) c.remove(); else for (let i = c.segments.length - 1; i >= 0; i--) { const s = c.segments[i], a = s.previous, b = s.next; if (a && b && s.point.getDistance(b.point) < .02) s.remove(); else if (a && b && !s.hasHandles() && a.handleOut.isZero() && b.handleIn.isZero()) { const u = s.point.subtract(a.point), v = b.point.subtract(s.point); if (Math.abs(u.cross(v)) < .02 * (u.length + v.length) && u.dot(v) > 0) s.remove(); } } } return p.pathData; };
 export const sweep = (sh, d) => { const parts = [sh, move(sh, d)]; for (const q of segs(sh)) for (const c of cut(q, d)) { const f = c.map((p) => [p[0] + d[0], p[1] + d[1]]).reverse(); parts.push(c.length === 2 ? [["M", c[0]], ["L", c[1]], ["L", f[0]], ["L", f[1]], ["Z"]] : [["M", c[0]], ["C", ...c.slice(1)], ["L", f[0]], ["C", ...f.slice(1)], ["Z"]]); } return tidy(join(parts)); };
 // ---- layers
-export const W = "#fff", B = "#000";
-const st = (o, d) => ({ fill: B, stroke: W, line: "inner", ...d, ...o });
+export const W = "#fff", M = "#7e7e84", B = "#000"; // white for the outer edge, M for everything inside it
+const st = (o, d) => ({ fill: B, stroke: M, line: "inner", ...d, ...o });
 export const shape = (name, sh, o = {}) => ({ name, d: Array.isArray(sh) ? str(sh) : sh, ...st(o) });
-export const mark = (name, sh, o = {}) => ({ name, d: Array.isArray(sh) ? str(sh) : sh, fill: "none", stroke: W, line: "fine", skip: true, ...o });
-export const fill = (name, sh, colour = W, o = {}) => ({ name, d: str(sh), fill: colour, stroke: "none", skip: true, ...o });
+export const mark = (name, sh, o = {}) => ({ name, d: Array.isArray(sh) ? str(sh) : sh, fill: "none", stroke: M, line: "fine", skip: true, ...o });
+export const fill = (name, sh, colour = M, o = {}) => ({ name, d: str(sh), fill: colour, stroke: "none", skip: true, ...o });
 // a solid: the near face, pushed back by d. Its sides, its face and the edges between them
-export const solid = (name, pl, sh, d, o = {}) => { const near = raw(pl, sh), v = vec(d), body = sweep(near, v), test = P(near), q = segs(near), q2 = segs(sh), kids = [{ name: "Sides", d: body, ...st({ fill: o.side || B, line: o.line || "inner", stroke: o.edge || W }) }], e = [];
+export const solid = (name, pl, sh, d, o = {}) => { const near = raw(pl, sh), v = vec(d), body = sweep(near, v), test = P(near), q = segs(near), q2 = segs(sh), kids = [{ name: "Sides", d: body, ...st({ fill: o.side || B, line: o.line || "inner", stroke: o.edge || M }) }], e = [];
   q.forEach((s, i) => { const p = s[s.length - 1], m = q2[i], n = q2[(i + 1) % q2.length], c = m[m.length - 1], a = m[m.length - 2], b = n[1], t = (b[0] - c[0]) * (c[1] - a[1]) - (b[1] - c[1]) * (c[0] - a[0]), L = Math.hypot(b[0] - c[0], b[1] - c[1]) * Math.hypot(c[0] - a[0], c[1] - a[1]); if (Math.hypot(...v) < .5) return; if (Math.abs(t / L) > .12 && !test.contains(new paper.Point(p[0] + v[0] * .1, p[1] + v[1] * .1))) e.push(["M", p], ["L", [p[0] + v[0], p[1] + v[1]]]); });
-  if (e.length) kids.push({ name: "Edges", d: str(e), fill: "none", stroke: o.edgeline || W, line: "inner", skip: true });
-  if (pl.seen) kids.push({ name: "Face", d: str(near), ...st({ fill: o.face || B, line: o.line || "inner", stroke: o.edge || W }) }); return { name, kids: kids.concat(o.kids || []) }; };
+  if (e.length) kids.push({ name: "Edges", d: str(e), fill: "none", stroke: o.edgeline || M, line: "inner", skip: true });
+  if (pl.seen) kids.push({ name: "Face", d: str(near), ...st({ fill: o.face || B, line: o.line || "inner", stroke: o.edge || M }) }); return { name, kids: kids.concat(o.kids || []) }; };
 export const box = (name, x, y, z, w, d, h, o = {}) => solid(name, top(z + h), rect(x, y, w, d, o.r || 0), [0, 0, -h], o);
 export const rod = (name, x, y, z, r, h, o = {}) => solid(name, top(z + h), circ(x, y, r), [0, 0, -h], o);
 export const ball = (name, p, r, o = {}) => { const c = iso(p); return shape(name, circ(c[0], c[1], r * S * 1.12), o); };
@@ -68,5 +68,5 @@ export const WEIGHT = { outline: 3.4, post: 2.4, key: 1.3, tick: 2.4, inner: .9,
 // outline is 3.4 because its inner half sits behind the object
 const esc = (t) => t.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 export const svg = (n, pad = "") => { const id = `data-name="${esc(n.name)}"`; if (n.kids) return `${pad}<g ${id}>\n${n.kids.map((k) => svg(k, pad + " ")).join("\n")}\n${pad}</g>`;
-  if (n.cable) return `${pad}<g ${id}><path data-name="Cable outline" class="cable" d="${n.d}" fill="none" stroke="#fff" stroke-width="${n.cable + 1.8}" stroke-linecap="round"/><path data-name="Cable inside" d="${n.d}" fill="none" stroke="#000" stroke-width="${n.cable - .2}" stroke-linecap="round"/></g>`;
+  if (n.cable) return `${pad}<g ${id}><path data-name="Cable outline" class="cable" d="${n.d}" fill="none" stroke="${M}" stroke-width="${n.cable + 1.8}" stroke-linecap="round"/><path data-name="Cable inside" d="${n.d}" fill="none" stroke="#000" stroke-width="${n.cable - .2}" stroke-linecap="round"/></g>`;
   const w = n.stroke === "none" || !n.stroke ? `stroke="none"` : `class="${n.line}" stroke="${n.stroke}" stroke-width="${n.w || WEIGHT[n.line]}" stroke-linejoin="round" stroke-linecap="round"${n.dash ? ` stroke-dasharray="${n.dash}"` : ""}`; return `${pad}<path ${id} d="${n.d}" fill="${n.fill}"${(/Lettering/.test(n.name) || n.hole) ? ' fill-rule="evenodd"' : ""} ${w}/>`; };

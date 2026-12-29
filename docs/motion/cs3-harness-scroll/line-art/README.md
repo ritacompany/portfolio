@@ -2,11 +2,11 @@
 
 Each picture is one 3D object seen by two cameras: straight above for the flat board, and tipped at the scroll page's own angle (turn 58, tilt 41). They are never drawn separately, so the two views always match. Never put a tipped drawing on the flat board.
 
-`out/board-above.svg` and `out/board-tipped.svg` are the whole board both ways. `out/pictures/above/` and `out/pictures/tipped/` hold each picture on its own, as named, grouped layers. Kept plain on purpose: no white areas, words or props. His board in the Flat editor and the scroll page are untouched until he says so.
+`out/board-above.svg` and `out/board-tipped.svg` are the whole board both ways. `out/pictures/above/` and `out/pictures/tipped/` hold each picture on its own, as named, grouped layers. Kept plain on purpose: no white areas, words or props. White is only the outer edge of each object; everything inside it and the boxes are one grey. His board in the Flat editor and the scroll page are untouched until he says so.
 
 - `iso.mjs`: the drawing kit and its camera. Solid black shapes, a heavy outline and thin lines. The line weights are in `WEIGHT`.
 - `pictures.mjs`: the eleven objects, each on the spot his own picture has on the board.
-- `rounds/2-more-detail/`: the flat pictures from the round before, with white areas and more detail. The page shows them for comparison.
+- `rounds/`: earlier flat pictures. 2 had white areas and more detail, 3 had every line white. The page shows 3 as the last round.
 - `frames.mjs`: the board at 25 steps between the two views.
 - `his-now.mjs`: reads his board from `../flat/his-board-now.fig`, so boxes, names and words come from his save.
 - `page.html`, `build.mjs`, `check.mjs`, `GATES.md`: the page he reviews on, its build and its checks.

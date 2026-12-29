@@ -33,3 +33,7 @@ Round 2, his words: "this is what they would look like in an isometric view, but
   CHECK: node scroll/check.mjs opening, whole, smooth, use
   EXPECT: OPENING_OK, WHOLE_OK, SMOOTH_OK, USE_OK
   EVIDENCE: 29 Dec, all four. A fresh viewer stepped through 61 stops and found four faults (blank tiles, a see-through page, the falling card behind a post, the green screen over the booth), all fixed and looked at again
+- [x] L9: his "do everything inside darker and have the bright white reserved for the outlines": white is only on the outer edge of each object, everything inside and the boxes share one grey, in the pictures, both boards and every stop of the scroll
+  CHECK: node check.mjs layers and node scroll/check.mjs whole
+  EXPECT: LAYERS_OK, WHOLE_OK
+  EVIDENCE: 29 Dec, both, with every other check run again
