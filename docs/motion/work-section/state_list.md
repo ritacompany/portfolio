@@ -7,6 +7,7 @@
 
 ## What scrolling does (films scroll-*, on the turntable, without the big title)
 - 0 to 0.5 s nobody scrolls, to 3.1 s scroll down until the cards are in the middle, to 4.9 s nobody scrolls, to 6 s a little further, to 6.6 s nobody scrolls, to 9.2 s scroll back up.
+- Flick: turning softly, spun fast by the scroll, eases back to soft in the middle, spun the other way on the way up.
 - Pushes it: turning all the time, faster while scrolling down, the other way after scrolling up.
 - Drives it: only turns while the page moves and turns back on the way up.
 - Brings it to rest: turns in from its back, stands still facing you in the middle, turns out on the way up.

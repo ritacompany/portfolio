@@ -12,7 +12,7 @@
 .films{display:grid;gap:36px;width:100%;max-width:1360px;margin:0 auto;align-content:start}
 .films h2{font-size:var(--fs-xl);letter-spacing:-.02em;margin-bottom:4px}
 .films .sub{color:var(--muted);max-width:64ch;margin-bottom:16px}
-.fgrid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid.turn{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid.turn .film:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}.fgrid.turn .film:last-child video{width:calc(50% - 8px)}.fgrid.turn .film:last-child .t{flex:1}
+.fgrid{display:grid;gap:16px;grid-template-columns:repeat(3,minmax(0,1fr))}.fgrid.turn,.fgrid.scroll{grid-template-columns:repeat(2,minmax(0,1fr))}.fgrid.turn .film:last-child{grid-column:1/-1;flex-direction:row;align-items:center;gap:8px}.fgrid.turn .film:last-child video{width:calc(50% - 8px)}.fgrid.turn .film:last-child .t{flex:1}
 .film{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:8px}
 .film video{display:block;width:100%;height:auto;border-radius:8px;background:#040405;aspect-ratio:480/507}
 .scroll .film video,.arrive .film video{aspect-ratio:1440/860}.turn .film video{aspect-ratio:1440/506}
@@ -21,17 +21,18 @@
 .film p{color:var(--muted);flex:1}
 .film .solid{margin-top:8px;align-self:start}
 .live{position:relative;flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;overflow:hidden}
-.bar{display:flex;align-items:center;justify-content:center;gap:8px 14px;flex-wrap:wrap}.bar .label{padding:0;margin:0}.bar .sw{gap:8px;margin-left:10px}
+
 .live .box{position:relative;overflow:hidden;border-radius:12px;background:#040405;outline:1px solid var(--line)}
 .live iframe{border:0;display:block;transform-origin:0 0;background:#040405}
 .live .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:#040405}
-.stage[data-view=live][data-fill=true]{padding:0}[data-fill=true] .live{gap:0;justify-content:flex-start}[data-fill=true] .bar{width:100%;padding:8px 12px}[data-fill=true] .box{border-radius:0;outline:0;border-top:1px solid var(--line)}
+.stage[data-view=live][data-fill=true]{padding:0}[data-fill=true] .live{gap:0;justify-content:flex-start}[data-fill=true] .box{border-radius:0;outline:0;border-top:1px solid var(--line)}
 .slide{grid-column:1/-1;display:grid;gap:2px;padding-bottom:8px}.slide[hidden]{display:none}.slide input[type=range]{width:100%;height:22px;margin:0;accent-color:#d8d8d6;cursor:pointer}#reset{margin-bottom:16px}
 /* full screen, as in the mouse tool: the page at true size over everything, a small bar that tucks away, and the controls floating on top */
-.fullonly,.fullblock{display:none!important}.full .fullonly{display:inline-flex!important}.full .fullblock{display:grid!important}.full .fullblock .nav{flex-direction:row;flex-wrap:wrap;gap:4px}.full .fullblock .row{width:auto}.full .fullblock .pick{display:none}
+.fullonly{display:none!important}.full .fullonly{display:inline-flex!important}
 .full .top,.full .side,.full .rail,.full .grip{display:none!important}
+.bar{display:none}.app.full .bar{display:flex}.about{color:var(--muted);margin:0 0 14px}.group .nav{flex-direction:row;flex-wrap:wrap;gap:4px;margin:0 -8px}.group .nav .row{width:auto}.group .sw{margin-bottom:12px}.group>.ghost{margin-bottom:16px}#fields2{margin-bottom:12px}
 .app.full .box{position:fixed;inset:0;z-index:30;border:0;border-radius:0;outline:0}
-.app.full .bar{position:fixed;z-index:32;left:50%;bottom:14px;width:max-content;max-width:calc(100vw - 16px);transform:translateX(-50%);padding:6px;gap:6px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r-card);box-shadow:0 12px 32px rgba(0,0,0,.5)}.full .bar .label{display:none}.full .bar .sw{margin:0;padding:0 8px;min-height:34px}
+.app.full .bar{align-items:center;position:fixed;z-index:32;left:50%;bottom:14px;width:max-content;max-width:calc(100vw - 16px);transform:translateX(-50%);padding:6px;gap:6px;background:var(--panel);border:1px solid var(--line2);border-radius:var(--r-card);box-shadow:0 12px 32px rgba(0,0,0,.5)}
 #tune[aria-pressed=true]{background:#3a3a3a}.app.full .panel [data-collapse]{display:inline-grid!important;place-items:center}.app.full .panel{display:none!important}.app.full.tuning .panel{display:flex!important;position:fixed;top:14px;right:14px;bottom:14px;height:auto;width:min(384px,calc(100vw - 28px))!important;z-index:31;border:1px solid var(--line2);border-radius:var(--r-card);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.5)}.app.full.tuning .pane{overflow:auto;flex:1}
 .app.full.tuning .bar{left:calc((100vw - 398px)/2);max-width:calc(100vw - 426px)}
 .app.full.tucked .bar>:not(#tuck){display:none!important}.app.full.tucked .bar{padding:0;background:none;border:0;box-shadow:none;opacity:.55}.app.full.tucked .bar:hover,.app.full.tucked .bar:focus-within{opacity:1}
@@ -44,49 +45,47 @@
 .seg.full{display:flex}.seg.full button{flex:1}
 .nf .u{padding-right:10px;font-size:var(--fs-s);color:var(--dim)}
 .msg{font-size:var(--fs-s);color:var(--muted);min-height:18px}
-@media (max-width:900px){body{overflow:visible}.app[data-view=live] .centre{display:contents}.app[data-view=live] .stage{order:-1;position:sticky;top:0;z-index:5;background:var(--stage);border-bottom:1px solid var(--line)}.app[data-view=live] .top{position:static}.stage[data-view=live]{padding:12px}.live{flex:none;width:100%}.fgrid,.fgrid.turn{grid-template-columns:minmax(0,1fr)}.fgrid.turn .film:last-child{flex-direction:column;align-items:stretch;gap:0}.fgrid.turn .film:last-child video{width:100%}.seg button{min-height:38px}.sw{min-height:44px}.nf{height:44px}.nf input{font-size:16px}textarea{font-size:16px}}
-@media (max-width:560px){.live{gap:8px}.bar .label{display:none}.bar .seg{flex:1 1 100%}.bar .seg button{flex:1}.bar .sw{margin:0;min-height:36px}.fgrid{gap:12px}.film{padding:6px}.film .t{padding:10px 6px 6px}.top .seg{flex:1 1 100%}.top .seg button{flex:1}.app.full .bar{width:calc(100vw - 16px);bottom:8px}.app.full.tucked .bar{width:max-content}.app.full .bar .seg{order:-1}.app.full .bar .solid{min-height:44px;flex:1;justify-content:center}}
-@media (max-width:900px){.app.full.tuning .panel{top:auto;height:44dvh;left:8px;right:8px;bottom:8px;width:auto!important}.app.full.tuning .bar{left:50%;bottom:calc(44dvh + 16px);max-width:calc(100vw - 16px)}.app.full.tuning .bar>:not(#feel){display:none!important}.slide input[type=range]{height:36px}}
+@media (max-width:900px){body{overflow:visible}.app[data-view=live] .centre{display:contents}.app[data-view=live] .stage{order:-1;position:sticky;top:0;z-index:5;background:var(--stage);border-bottom:1px solid var(--line)}.app[data-view=live] .top{position:static}.stage[data-view=live]{padding:12px}.live{flex:none;width:100%}.fgrid,.fgrid.turn,.fgrid.scroll{grid-template-columns:minmax(0,1fr)}.fgrid.turn .film:last-child{flex-direction:column;align-items:stretch;gap:0}.fgrid.turn .film:last-child video{width:100%}.seg button{min-height:38px}.sw{min-height:44px}.nf{height:44px}.nf input{font-size:16px}textarea{font-size:16px}}
+@media (max-width:560px){.live{gap:8px}.fgrid{gap:12px}.film{padding:6px}.film .t{padding:10px 6px 6px}.top .seg{flex:1 1 100%}.top .seg button{flex:1}.app.full .bar{bottom:8px}.app.full .bar .solid{min-height:44px}}
+@media (max-width:900px){.app.full.tuning .panel{top:auto;height:44dvh;left:8px;right:8px;bottom:8px;width:auto!important}.app.full.tuning .bar{left:50%;bottom:calc(44dvh + 16px);max-width:calc(100vw - 16px)}.slide input[type=range]{height:36px}}
 </style>
 </head>
 <body>
 <div class="app">
-  <aside class="side" data-part="side" aria-label="Ideas">
-    <div class="brandrow"><span class="brand">Works section motion</span>
-      <button class="ib" type="button" data-collapse="side" aria-label="Hide the ideas" title="Hide the ideas"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
-    <div><span class="label">How they turn</span><nav class="nav" id="turns" aria-label="How they turn"></nav></div>
-    <div><span class="label">What scrolling does</span><nav class="nav" id="scrolls" aria-label="What scrolling does"></nav></div>
-    <div><span class="label">How the section arrives</span><nav class="nav" id="arrivals" aria-label="How the section arrives"></nav></div>
-    <p class="hint" id="about" style="padding:0 8px"></p>
-  </aside>
-  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the ideas" title="Show the ideas"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
   <main class="centre">
     <div class="top">
-      <div class="seg" role="group" aria-label="View"><button type="button" data-view="live">On your page</button><button type="button" data-view="films">Films</button></div>
+      <span class="brand">Works section motion</span><button class="ghost" type="button" data-view="live" id="backLive" hidden>Back to your page</button>
       <div class="seg" role="group" aria-label="Page width" id="widths"><button type="button" data-w="fill">Fill</button><button type="button" data-w="1440">Desktop</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="390">Phone</button></div>
-      <button class="solid" type="button" id="goFull" title="Full screen (F)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg>Full screen</button><button class="ghost" type="button" id="play">Play the scroll</button>
+      <button class="solid" type="button" id="goFull" title="Full screen (F)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg>Full screen</button>
       <span class="what" id="what"></span>
       <span class="saved" data-saved>All changes saved</span>
       <button class="solid" type="button" id="send">Send back</button>
     </div>
     <div class="stage" id="stage" data-scroll-ok>
       <div class="films" id="films"></div>
-      <div class="live" id="live" hidden><div class="bar" id="bar"><button class="solid fullonly" type="button" id="noFull" title="Leave full screen (Esc)">Exit</button><span class="label" id="feelLabel">Scrolling</span><div class="seg" role="group" aria-labelledby="feelLabel" id="feel"></div><label class="sw">Big title <input type="checkbox" id="title"></label><button class="solid fullonly" type="button" id="tune" aria-pressed="false">Controls</button><button class="solid fullonly" type="button" id="tuck">Hide</button></div><div class="box" id="box"><iframe id="frame" title="Your home page with this motion"></iframe><div class="wait" id="wait">Loading your page</div></div></div>
+      <div class="live" id="live" hidden><div class="bar" id="bar"><button class="solid fullonly" type="button" id="noFull" title="Leave full screen (Esc)">Exit</button><button class="solid fullonly" type="button" id="tune" aria-pressed="false">Controls</button><button class="solid fullonly" type="button" id="tuck">Hide</button></div><div class="box" id="box"><iframe id="frame" title="Your home page with this motion"></iframe><div class="wait" id="wait">Loading your page</div></div></div>
     </div>
   </main>
   <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the right panel" tabindex="0"></div>
   <aside class="panel" data-part="panel" aria-label="Controls">
     <div class="tabs" role="tablist" id="tabs" aria-label="Controls">
-      <button role="tab" id="tabMove" aria-controls="paneMove" aria-selected="true">Movement</button><button role="tab" id="tabLap" aria-controls="paneLap" aria-selected="false">Laptop</button><button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
+      <button role="tab" id="tabMove" aria-controls="paneMove" aria-selected="true">Feel</button><button role="tab" id="tabLap" aria-controls="paneLap" aria-selected="false">Laptop</button><button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
       <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
     </div>
     <div class="pane" id="paneMove" role="tabpanel" aria-labelledby="tabMove">
-      <details class="group" open><summary>Fine tune <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary><div class="fields" id="fields"></div>
-        <button class="ghost" type="button" id="reset">Back to the starting numbers</button></details>
-      <div class="block fullblock"><span class="label">How they turn</span><nav class="nav" id="turns2" aria-label="How they turn"></nav></div><div class="block fullblock"><span class="label">How the section arrives</span><nav class="nav" id="arrivals2" aria-label="How the section arrives"></nav></div>
-      <div class="block"><span class="label">Who turns</span><div class="seg full" role="group" aria-label="Who turns"><button type="button" data-who="all">All three</button><button type="button" data-who="laptop">Laptop only</button></div></div>
-      <div class="block"><span class="label">Hover</span><div class="seg full" role="group" aria-label="Hover"><button type="button" data-move="shared">All the same</button><button type="button" data-move="today">As today</button></div><p class="hint" id="moveHint"></p><p class="hint" id="hoverHint"></p></div>
-      <div class="block"><span class="label">Watch it at</span><div class="seg full" role="group" aria-label="Speed"><button type="button" data-rate="1">Real speed</button><button type="button" data-rate="0.5">Half</button><button type="button" data-rate="0.25">Quarter</button></div></div>
+      <p class="about" id="about"></p>
+      <div class="fields" id="fields"></div><button class="ghost" type="button" id="reset">Back to the default</button>
+      <details class="group" id="dHover"><summary>Hover and order <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary><div class="fields" id="fields2"></div>
+        <div class="block"><span class="label">Who turns</span><div class="seg full" role="group" aria-label="Who turns"><button type="button" data-who="all">All three</button><button type="button" data-who="laptop">Laptop only</button></div></div>
+        <div class="block"><span class="label">On hover</span><div class="seg full" role="group" aria-label="On hover"><button type="button" data-move="shared">All the same</button><button type="button" data-move="today">As today</button></div><p class="hint" id="moveHint"></p><p class="hint" id="hoverHint"></p></div></details>
+      <details class="group" id="dLook"><summary>Look closer <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary>
+        <div class="block"><span class="label">Watch it at</span><div class="seg full" role="group" aria-label="Speed"><button type="button" data-rate="1">Real speed</button><button type="button" data-rate="0.5">Half</button><button type="button" data-rate="0.25">Quarter</button></div></div>
+        <label class="sw">Big title <input type="checkbox" id="title"></label><button class="ghost" type="button" id="play">Play the scroll</button></details>
+      <details class="group" id="dIdeas"><summary>Other ideas <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary>
+        <div class="block"><span class="label">What scrolling does</span><nav class="nav" id="scrolls" aria-label="What scrolling does"></nav></div>
+        <div class="block"><span class="label">How they turn</span><nav class="nav" id="turns" aria-label="How they turn"></nav></div>
+        <div class="block"><span class="label">How the section arrives</span><nav class="nav" id="arrivals" aria-label="How the section arrives"></nav></div>
+        <button class="ghost" type="button" data-view="films" id="toFilms">Watch the films</button></details>
     </div>
     <div class="pane" id="paneLap" role="tabpanel" aria-labelledby="tabLap" hidden>
       <span class="label" style="padding:0">Laptop on the card</span><div class="rows" id="laptops"></div>

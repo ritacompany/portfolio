@@ -11,7 +11,7 @@ import { FreeLaptop, Laptop, TODAY, clean, renderer } from './laptop.js';
 const section = document.querySelector('.wg'), title = section.querySelector('.wg__title'), grid = section.querySelector('.wg__grid'), CARDS = [...section.querySelectorAll('.wg-card')];
 const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches, mouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
 const tell = (m) => parent.postMessage({ work: 1, ...m }, '*'), rad = (d) => d * Math.PI / 180;
-const O = { turn: 'spin', scroll: 'push', title: false, who: 'all', arrive: 'none', move: 'shared', rate: 1, laptop: clean({}), rule: { ...RULE } };
+const O = { turn: 'spin', scroll: 'flick', title: false, who: 'all', arrive: 'none', move: 'shared', rate: 1, laptop: clean({}), rule: { ...RULE } };
 
 // ---- time: one clock for everything here, so slow motion slows all of it
 let T = 0, last = 0, raf = 0; const beat = () => O.rule.beat, stats = window.__work = { draws: 0, frames: 0, O };
@@ -30,7 +30,7 @@ const st = document.createElement('style'); st.textContent = `[data-card=framewo
 .wa{position:absolute;inset:0;pointer-events:none;z-index:2}.wa i{position:absolute;background:var(--neutral-675);display:block}.wa b{position:absolute;height:1px;width:34%;left:0;background:linear-gradient(90deg,transparent,var(--neutral-050) 70%,transparent);opacity:0}
 .wg.is-drawing{--wg-rule:transparent}.wg.no-title .wg__title{display:none}`; document.head.append(st);
 lap.el.querySelector('.wg-card__media').classList.add('has-device');
-let L = null, W = 0, H = 0, sharp = 0, slow = 0, gaps = [];
+let L = null, W = 0, H = 0, sharp = 0, slow = 0, gaps = [], well = 0, tries = 0;
 let tallest = 0; const stand = () => { if (!L) return; L.update(O.laptop); L.own = null; tallest = L.tall(O.laptop); L.centre(); fit(); };
 // room to turn in: between the card's name and its tags, for the kind of turn that is on
 const makeRoom = (top) => { if (!L || O.turn === 'still') return; L.update(O.laptop); L.own = null; const c = lap.el.getBoundingClientRect(), y = (e, side) => 1 - 2 * (lap.el.querySelector(e).getBoundingClientRect()[side] - c.top - top) / H; L.room(O.laptop, Array.from({ length: 24 }, (_, i) => TURNS[O.turn](i / 24, 0)), y('.wg-card__kind', 'bottom') - 16 / H, y('.wg-card__tags', 'top') + 16 / H); };
@@ -72,24 +72,31 @@ function drawPhone() {
 // where the page is, from the site's own smooth scrolling (Lenis, js/home-motion.js). The browser rounds its own number to whole pixels,
 // which would make a turn that follows it step
 const at_ = () => { const l = window.__hm?.lenis; return l ? l.animatedScroll : scrollY; };
-let round = 0, pushed = 0, way = 1, lastY = scrollY;
-const spins = (c) => O.turn !== 'still' && !reduced && (O.who === 'all' || c === lap), alone = () => O.scroll === 'alone' || O.scroll === 'push';
+let round = 0, pushed = 0, fling = 0, drift = null, way = 1, lastY = scrollY;
+const spins = (c) => O.turn !== 'still' && !reduced && (O.who === 'all' || c === lap), alone = () => O.scroll === 'alone' || O.scroll === 'push' || O.scroll === 'flick';
 function own(c) { return spins(c) || c.turn.t % 1 ? TURNS[O.turn](c.turn.t, O.rule.linger) : null; }
 function same(g) { return g ? [g.rx, g.ry, g.up].map((v) => v.toFixed(3)).join() : ''; }
 const inView = (c) => { const r = c.el.getBoundingClientRect(); c.on = r.bottom > 0 && r.top < innerHeight; return (innerHeight / 2 - (r.top + r.height / 2)) / innerHeight; };
 // a card already in view before anyone scrolls starts out facing you, so the scroll counts from there
 const anchor = () => { for (const c of cards) { const s = inView(c) - scrollY / innerHeight; c.start = s > -.5 ? Math.min(0, s) : 0; } };
+// flick: the scroll's own speed spins them, at once. When it slows down the spin runs on and dies away into the soft turn, which goes on the
+// same way round. off is how far the nearest card is from the middle of the window
+function flick(dt, ds, soft, off) {
+  const v = Math.abs(ds) < .6 ? clamp(ds / dt * O.rule.drive, -4, 4) : 0, more = v * fling < 0 || Math.abs(v) > Math.abs(fling); if (Math.abs(v) > .03) way = Math.sign(v);
+  fling += (v - fling) * (1 - Math.exp(-dt / (more ? .05 : Math.max(.02, O.rule.coast)))); const want = way * soft * (1 - O.rule.calm / 100 * SCRUB(clamp(1 - off / .55)));
+  drift = drift === null ? want : drift + (want - drift) * (1 - Math.exp(-dt / .5)); return drift + fling;
+}
 function turning(dt) { // seconds. Says whether anything on screen still turns
   const y = at_(), slip = y - scrollY, ds = (y - lastY) / innerHeight, self = alone(); lastY = y; let speed = 0, busy = false; const at = cards.map((c) => inView(c) + slip / innerHeight), any = cards.some((c) => c.on);
   if (O.scroll === 'push' && Math.abs(ds) > 1e-4 && Math.abs(ds) < .6) { way = Math.sign(ds); pushed += ds * O.rule.push; }
-  if (self && any && dt > 0) { const now = pushed * (1 - Math.exp(-dt / .8)); pushed -= now; speed = (O.scroll === 'push' ? way : 1) / (O.rule.lap * (O.turn === 'sway' ? .6 : 1)) + now / dt; round += speed * dt; }
+  if (self && any && dt > 0) { const now = pushed * (1 - Math.exp(-dt / .8)); pushed -= now; const soft = 1 / (O.rule.lap * (O.turn === 'sway' ? .6 : 1)); speed = O.scroll === 'flick' ? flick(dt, ds, soft, Math.min(...cards.map((c, i) => (c.on ? Math.abs(at[i]) : 9)))) : (O.scroll === 'push' ? way : 1) * soft + now / dt; round += speed * dt; }
   for (const c of cards) {
     const met = !!(c.over || c.auto || c.focus), goes = spins(c); let want = 0, v = 0;
     if (goes && self) { const place = round - c.i * O.rule.behind; if (!met && c.met) { c.off = c.goal - place; c.off -= Math.round(c.off); } else if (!met) c.off *= Math.exp(-dt / O.rule.rejoin); want = place + c.off; v = speed; } else if (goes) { want = SCROLL[O.scroll].at(at[c.i], c.start, O.rule); const d = dt > 0 ? (want - c.want) / dt : 0; c.want = want; v = Math.abs(d) < 5 ? d : 0; }
     if (met && !c.met) c.goal = Math.round(c.turn.t + c.turn.v * .15); c.met = met;
     if (met) { want = c.goal; v = 0; } else want += Math.round(c.turn.t - want); // the same facing, on whichever lap it is on
     if (!c.on) { c.turn.set(want); continue; }
-    busy = c.turn.tick(dt, want, v, met || self ? O.rule.chase : O.rule.chase * .7) || (goes && self && !met) || busy;
+    busy = c.turn.tick(dt, want, v, met || self ? O.rule.chase * (O.scroll === 'flick' && !met ? 2.5 : 1) /* a flick has to land at once */ : O.rule.chase * .7) || (goes && self && !met) || busy;
   }
   return busy;
 }
@@ -139,7 +146,7 @@ function check() { const vh = innerHeight; if (O.turn !== 'still' && !reduced) k
   const tr = title.getBoundingClientRect(); if (!seen.has('title') && tr.top < vh * .92) { seen.add('title'); ARRIVE[O.arrive].title(); kick(); }
   let n = 0; const tall = square.el.offsetHeight; for (const c of cards) { if (seen.has(c)) continue; const r = c.el.getBoundingClientRect(); if (r.bottom < 0) { seen.add(c); settle(c); } else if (O.arrive === 'open' ? c.q > .7 : r.top + tall * .42 < vh) { seen.add(c); ARRIVE[O.arrive].card(c, n++); kick(); } } }
 const settle = (c) => { c.a.set(0); c.o.set(1); c.q = 1; c.w.forEach((w) => w.m.set(1)); for (const l of lines) if (l.of === c.i || l.of === 'foot' || l.of === 3) l.m.set(1); kick(); };
-function reset() { for (const id of waits) clearTimeout(id); waits.clear(); runs = []; lay.querySelectorAll('b').forEach((b) => b.remove()); section.classList.remove('is-drawing'); auto = 0; seen.clear(); for (const c of cards) { c.auto = false; c.a.set(0); c.o.set(1); c.q = 1; c.w.forEach((w) => w.m.set(1)); turn(c, true); } letters.forEach((l) => l.m.set(1)); lines.forEach((l) => l.m.set(1)); measure(); anchor(); for (const c of cards) { c.turn.set(0); c.met = false; c.want = c.off = 0; } round = pushed = 0; way = 1; lastY = scrollY; drawnAs = phoneAs = ''; byItself(); ARRIVE[O.arrive].before(); kick(); }
+function reset() { for (const id of waits) clearTimeout(id); waits.clear(); runs = []; lay.querySelectorAll('b').forEach((b) => b.remove()); section.classList.remove('is-drawing'); auto = 0; seen.clear(); for (const c of cards) { c.auto = false; c.a.set(0); c.o.set(1); c.q = 1; c.w.forEach((w) => w.m.set(1)); turn(c, true); } letters.forEach((l) => l.m.set(1)); lines.forEach((l) => l.m.set(1)); measure(); anchor(); for (const c of cards) { c.turn.set(0); c.met = false; c.want = c.off = 0; } round = pushed = fling = 0; drift = null; way = 1; lastY = scrollY; drawnAs = phoneAs = ''; byItself(); ARRIVE[O.arrive].before(); kick(); }
 
 // ---- the mouse. Colour, turn and size start together and turn back from wherever they are
 let real = null;
@@ -157,7 +164,7 @@ function frame(at) {
   for (const r of runs) { const on = r.m.tick(T); busy ||= on; r.f(r.m.v); } runs = runs.filter((r) => r.m.on); if (!runs.length && !lay.hidden && !section.classList.contains('is-drawing')) lay.hidden = true;
   const going = turning(dt * O.rate / 1000); busy ||= going; let by = false; for (const m of Object.values(clock)) by = m.tick(T) || by; if (by || opening) { scrub(); lapOpen(); } opening = by; busy ||= by; drawWords(); drawLines(); drawSquare(); drawPhone();
   // a slow computer gets fewer pixels first, and no smoothing. The timing never changes
-  if (busy) { gaps.push(dt); if (gaps.length > 7) { const mean = gaps.slice(1).reduce((a, b) => a + b, 0) / (gaps.length - 1); gaps = []; if (mean > 34 && slow < 2 && !stats.film) slow++; } } else gaps = [];
+  if (busy) { gaps.push(dt); if (gaps.length > 7) { const mean = gaps.slice(1).reduce((a, b) => a + b, 0) / (gaps.length - 1); gaps = []; if (mean > 34 && slow < 2 && !stats.film) { slow++; well = 0; } else if (slow && tries < 3 && mean < 21) { if (++well > 12) { slow--; well = 0; tries++; } } else well = 0; stats.slow = slow; } /* a slow moment while loading is not a slow computer: after a second and a half of keeping up it gets its pixels back, three times at most */ } else gaps = [];
   if (lap.on) drawLaptop(busy);
   if (busy) raf = requestAnimationFrame(frame); else if (!sharp && L) { drawnAs = ''; drawLaptop(false); }
   stats.busy = busy; stats.dial = cards.map(dial);
@@ -170,7 +177,7 @@ function set(m) {
   if (m.move) { O.move = m.move; drawnAs = phoneAs = ''; } if (m.laptop) { O.laptop = clean(m.laptop); drawnAs = ''; if (L) stand(); }
   if (m.who) O.who = m.who; if (m.title !== undefined && (!!m.title !== O.title || !stats.set)) { O.title = !!m.title; again = true; } section.classList.toggle('no-title', !O.title); if (m.turn && TURNS[m.turn] && m.turn !== O.turn) { O.turn = m.turn; round = pushed = 0; for (const c of cards) { c.turn.set(0); c.off = c.want = 0; } if (L) stand(); }
   // another scroll behaviour takes over from exactly where the objects are: nothing jumps and the page stays put
-  if (m.scroll && SCROLL[m.scroll] && m.scroll !== O.scroll) { O.scroll = m.scroll; pushed = 0; for (const c of cards) { c.off = c.turn.t - (round - c.i * O.rule.behind); c.off -= Math.round(c.off); c.want = alone() ? 0 : SCROLL[O.scroll].at(inView(c), c.start, O.rule); } }
+  if (m.scroll && SCROLL[m.scroll] && m.scroll !== O.scroll) { O.scroll = m.scroll; pushed = fling = 0; drift = null; for (const c of cards) { c.off = c.turn.t - (round - c.i * O.rule.behind); c.off -= Math.round(c.off); c.want = alone() ? 0 : SCROLL[O.scroll].at(inView(c), c.start, O.rule); } }
   if (m.arrive && ARRIVE[m.arrive] && (m.arrive !== O.arrive || !stats.set)) { O.arrive = m.arrive; again = true; }
   stats.set = true; stats.look = (stats.look || 0) + 1; if (again) { reset(); settleAll(); } kick();
 }

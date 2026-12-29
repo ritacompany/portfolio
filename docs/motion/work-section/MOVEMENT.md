@@ -1,7 +1,7 @@
 # How things move in the works section
 
 One rule for all three cards and the objects on them: laptop, square and phone. The numbers live in `prototypes/work-animations/src/rule.js`; `node checks/rule-matches.mjs` there fails if this page and the code disagree.
-Status: proposed on 29 December. Chadwick's favourite turn is the turntable ("The turntable is great"). Parked the same day: "thanks we will keep these for later i actually currently liek wht i have". What scrolling does is not picked, so nothing on the live site follows this.
+Status: proposed on 29 December. Chadwick's favourite turn is the turntable ("The turntable is great"). Parked the same day: "thanks we will keep these for later i actually currently liek wht i have". Taken up again the same evening with Flick. Not approved yet, so nothing on the live site follows this.
 The motion belongs to the objects. The picture on the laptop's screen is not part of it: Chadwick has their own plans for the screen.
 
 ## In one line
@@ -26,7 +26,9 @@ Three kinds to choose from. Each goes round the object's own middle, which stays
 
 ## What scrolling does
 
-Four behaviours to choose from. Each works with any turn.
+Chadwick's direction, 29 December, after feeling the first four: "the drive feels cool [...] it's like flicking [...] But I still want it to like rotate softly before that, not just like freeze in place". That is Flick. The others stay as other ideas. Each works with any turn.
+
+- **Flick.** It turns softly by itself and slows down while the cards are in the middle of the window. The scroll's own speed spins it at once. When the page slows down the spin runs on, dies away and leaves the soft turn going the same way.
 
 - **Nothing.** It turns by itself.
 - **Pushes it.** It turns by itself. One window of scrolling adds 0.8 turns, spread over about two seconds. Scrolling up sends it the other way and it keeps going that way.
@@ -35,7 +37,9 @@ Four behaviours to choose from. Each works with any turn.
 
 | Name | Value | What it is |
 |---|---|---|
-| drive | 1 | Turns in one window of scrolling when the scroll drives it |
+| drive | 1 | Turns in one window of scrolling when the scroll drives or flicks it |
+| calm | 50% | Flick: how much slower the soft turn is with the cards in the middle. It is back to full speed 55 percent of a window away |
+| coast | 0.5 s | Flick: how long a spin runs on. After this long about a third of it is left |
 | rest | 0.56 | How much of a window the half turn takes when the scroll brings it to rest. Smaller starts later, with more of the card in view |
 
 A card that is already in view before anyone scrolls starts out facing you.

@@ -13,6 +13,7 @@ export const TURNS = {
 };
 // what the scroll does. s is where the card is: 0 in the middle of the window, minus below it, plus above it, 1 for a whole window
 export const SCROLL = {
+  flick: {}, // it turns softly by itself, slower in the middle of the window, and scrolling spins it by its speed
   alone: {}, // it turns by itself and scrolling changes nothing
   push: {},  // it turns by itself, scrolling adds to it, and scrolling up sends it the other way
   drive: { at: (s, start, rule) => (s - start) * rule.drive },

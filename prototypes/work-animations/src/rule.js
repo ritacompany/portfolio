@@ -12,7 +12,9 @@ export const RULE = {
   rejoin: 1.5,  // seconds: how gently it falls back in with the others after the mouse has gone
   behindEdge: 30, // a thin light from above while its back is to you, which draws the outline of a dark lid and the line on it
   behindLight: 2.6, // how much more light falls on the laptop while its back is to you, so a black lid never vanishes on a black card
-  drive: 1, // turns in one window of scrolling when the scroll drives it
+  calm: 50, // flick: percent slower while the cards are in the middle of the window
+  coast: 0.5, // flick: seconds, how long the spin from a scroll runs on. After this long about a third is left
+  drive: 1, // turns in one window of scrolling when the scroll drives or flicks it
   rest: 0.56, // how much of a window it turns over when the scroll brings it to rest
   push: 0.8,    // turns that one window of scrolling adds, when scrolling pushes
   chase: 6,     // how firmly an object goes to where it should be. 6 takes about a beat

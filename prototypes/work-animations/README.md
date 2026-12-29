@@ -6,14 +6,13 @@ Live page: https://claude.ai/artifact/B9U3RZYiujhdCp25X1sVXH (private to Chadwic
 
 Nothing under `site/` or `prototypes/laptop-designer/` is changed. The shared rule is in `docs/motion/work-section/MOVEMENT.md`.
 
-## Parked, 29 December
+## Where it stands, 29 December
 
-Chadwick: "thanks we will keep these for later i actually currently liek wht i have". The live site keeps what it has, and nothing new starts here until they come back to it.
+Parked in the afternoon and taken up again in the evening. The live site keeps what it has until Chadwick says yes.
 
-- Favourite so far: the turntable.
-- Still to be felt by hand: Pushes it, Drives it and Brings it to rest. The page opens ready for that, without the big title and with the site's smooth scrolling. It opens on Fill, their ask the same day: the live page takes all the room at its real size and follows the window. Full screen works as in the mouse tool: a small bar at the bottom, and Controls opens the sliders on top of the page.
-- Then: tune the one they pick and only after their yes take it to `site/`.
-- Known: Brings it to rest does most of its turning at the edge of the window, so it can look almost still. Drives it can stop on a back.
+- Direction: the turntable with Flick. It turns softly by itself, slower in the middle of the window, and scrolling spins it by its speed.
+- The page opens on that, live, on Fill, without the big title and with the site's smooth scrolling. Five sliders; the rest is folded away. Full screen works as in the mouse tool.
+- Next: Chadwick feels it, then tune it, and only after their yes take it to `site/`.
 
 ## What is here
 
@@ -29,7 +28,7 @@ Chadwick: "thanks we will keep these for later i actually currently liek wht i h
 
     node build.mjs
     for i in tumble spin sway; do node checks/film.cjs turn $i 30; done
-    for i in push drive settle; do node checks/film.cjs scroll $i 30; done
+    for i in flick push drive settle; do node checks/film.cjs scroll $i 30; done
     for i in lines light open; do node checks/film.cjs arrive $i 30; done
 
 `page/` is not in git. Serve it over http, because the home copy stays empty when opened as a file.
