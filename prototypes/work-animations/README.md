@@ -29,4 +29,4 @@ Nothing under `site/` or `prototypes/laptop-designer/` is changed. The shared ru
 - Any laptop from the designer works: pick a preset, paste a Send back or open its settings file. `data/saved.json` holds the ones Chadwick had saved on 29 December; newer ones have to be pasted or read again.
 - A flickering glow is held still here, so the page can rest.
 - On a slow computer the laptop is drawn with fewer pixels while it moves, then every other screen picture is skipped. The timing stays the same.
-- Mid gray and Preset 4 have the same settings in the designer's store, so they look the same here.
+- Mid gray and Preset 4 are the same laptop as Slim, fixed top but for a hair, so only that one is listed.
