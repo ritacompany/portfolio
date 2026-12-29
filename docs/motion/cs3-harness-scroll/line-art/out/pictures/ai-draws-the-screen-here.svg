@@ -1,5 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 547 184" width="547" height="184">
 <g data-name="AI draws the screen here">
+ <g data-name="Parts cable"><path data-name="Cable outline" class="cable" d="M386.89,108.12c29.45,-17 12.13,-27 39.84,-41" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path data-name="Cable inside" d="M386.89,108.12c29.45,-17 12.13,-27 39.84,-41" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/></g>
  <g data-name="Screen">
   <path data-name="Outline" d="M322.81,177.12c-3.83,2.21 -10.03,2.21 -13.86,0l-143.76,-83c-2.39,-1.38 -3.59,-3.19 -3.59,-5v-7c0,-1.81 1.2,-3.62 3.59,-5l83.14,-48c4.78,-2.76 12.54,-2.76 17.32,0l142.03,82c2.39,1.38 3.59,3.19 3.59,5v7c0,1.81 -1.2,3.62 -3.59,5z" fill="#000" class="outline" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
   <g data-name="Screen base">
@@ -127,7 +128,6 @@
    </g>
   </g>
  </g>
- <g data-name="Parts cable"><path data-name="Cable outline" class="cable" d="M385.16,105.12c31.18,-14 13.86,-24 41.57,-38" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/><path data-name="Cable inside" d="M385.16,105.12c31.18,-14 13.86,-24 41.57,-38" fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"/></g>
  <g data-name="Parts to draw with">
   <g data-name="Parts tray">
    <path data-name="Outline" d="M448.38,23.62l45.03,26c1.2,0.69 1.8,1.59 1.8,2.5v6c0,0.91 -0.6,1.81 -1.8,2.5l-45.03,26c-2.39,1.38 -6.27,1.38 -8.66,0l-45.03,-26c-1.2,-0.69 -1.8,-1.6 -1.8,-2.5v-6c0,-0.9 0.6,-1.81 1.8,-2.5l45.03,-26c2.39,-1.38 6.27,-1.38 8.66,0z" fill="#000" class="outline" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>

@@ -12,7 +12,7 @@
 .stage>.wrap{max-width:none;display:flex;flex-direction:column}
 .view{width:100%;margin:0 auto}
 .view svg{display:block;width:100%;height:auto}
-.board{max-width:1440px;margin:0 auto}
+.board{max-width:min(1440px,calc((100dvh - 58px)*1440/1096));margin:0 auto}
 .real .board.one{width:1440px;max-width:none}
 .real .stage{overflow:auto}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px}
@@ -37,7 +37,8 @@
 .top .what{color:var(--muted);font-size:var(--fs-m)}
 .real .rail,.real .side,.real .panel,.real .grip{display:none!important}
 @media(max-width:900px){.big{padding:24px 12px}.big svg{width:100%}.pair{padding:12px}.top .what{order:0;flex-basis:100%}#realBtn{display:none}.top .what:empty{display:none}.top .saved{margin-left:0;flex:1}.side .hint,.side .nav{display:none}}
-@media(max-width:560px){.pair{grid-template-columns:minmax(0,1fr)}.seg button{padding:9px 11px}}
+@media(max-width:900px){.pair{grid-template-columns:minmax(0,1fr)}.top .saved{flex:1 0 auto}.top .solid{flex:1 1 120px}}
+@media(max-width:560px){.seg button{padding:9px 11px}}
 </style>
 </head>
 <body>
@@ -89,10 +90,10 @@ const $ = (i) => document.getElementById(i), BASE = { outline: 2, parts: 1.6, th
 const st = Tool.store('harness-line-art-v1', { ...BASE, at: 'board', view: 'new', alt: 'a', notes: {}, real: false, sideHidden: true, panelHidden: true });
 const find = (id) => ROOMS.find((r) => r.id === id), art = (r, v) => v === 'now' ? r.now : r.alt && st.get().alt === 'b' ? r.alt : r.art;
 const name = (id) => id === 'board' ? 'Whole board' : find(id).name;
-const narrow = () => $('stage').clientWidth < 760;
+const narrow = () => innerWidth <= 900;
 const label = (r) => `<text x="${r.label.x}" y="${r.label.y}" font-family="Satoshi" font-size="12" letter-spacing="1" fill="#c9cfc6">${r.label.words}</text>`;
 const wide = (v) => `<svg viewBox="0 130 1440 1096" role="group" aria-label="The board, ${v === 'now' ? 'current' : 'new'} pictures">${WORDS}${ROOMS.map((r) => `<g class="hit" data-id="${r.id}" tabindex="0" role="button" aria-label="See ${r.name} large" transform="translate(${r.x} ${r.y})"><rect x=".5" y=".5" width="${r.w - 1}" height="${r.h - 1}" rx="10.5" fill="#000" stroke="#727275"/>${art(r, v)}${label(r)}</g>`).join('')}</svg>`;
-const grid = (v, words) => `<div class="grid${words ? '' : ' half'}">${words ? `<header><p class="eb">${TEXT.Eyebrow.words}</p><h2>${TEXT.Headline.words}</h2><p class="bd">${TEXT.Body.words}</p></header>` : ''}${[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10].map((i) => { const r = ROOMS[i]; return `<button type="button" class="cell${i === 5 ? ' wide' : ''}" data-id="${r.id}" aria-label="See ${r.name} large"><svg viewBox="${i === 5 ? '40 8 467 176' : '24 8 209 176'}">${art(r, v)}</svg><span>${r.label.words}</span></button>`; }).join('')}</div>`;
+const grid = (v, words) => `<div class="grid${words ? '' : ' half'}">${words ? `<header><p class="eb">${TEXT.Eyebrow.words}</p><h2>${TEXT.Headline.words}</h2><p class="bd">${TEXT.Body.words}</p></header>` : ''}${[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10].map((i) => { const r = ROOMS[i]; return `<button type="button" class="cell${i === 5 ? ' wide' : ''}" data-id="${r.id}" aria-label="See ${r.name} large"><svg viewBox="${i === 5 ? '38 8 479 176' : '24 8 209 176'}">${art(r, v)}</svg><span>${r.label.words}</span></button>`; }).join('')}</div>`;
 const pic = (r, v) => { const w = r.w; return `<svg class="pic" style="--ar:${w / 200}" viewBox="0 0 ${w} 190" role="img" aria-label="${r.name}">${art(r, v)}</svg>`; };
 let drawn = 0;
 function draw() {
@@ -112,7 +113,8 @@ function draw() {
   for (const f of document.querySelectorAll('[data-f]')) if (f !== document.activeElement) f.type === 'checkbox' ? f.checked = s[f.dataset.f] : f.value = s[f.dataset.f];
   $('notesFor').textContent = s.at === 'board' ? 'Notes for the whole board' : 'Notes for ' + name(s.at).replace(/^The/, 'the'); if ($('notes') !== document.activeElement) $('notes').value = s.notes[s.at] || '';
 }
-const go = (id) => { $('notes').blur(); st.set({ at: id }); draw(); document.querySelector('.stage').scrollTop = 0; if (innerWidth <= 900) document.querySelector('.centre').scrollIntoView(); };
+let left = { box: 0, page: 0 };
+const go = (id) => { const box = document.querySelector('.stage'), from = st.get().at; if (from === 'board') left = { box: box.scrollTop, page: scrollY }; $('notes').blur(); st.set({ at: id }); draw(); const back = id === 'board' && from !== 'board'; box.scrollTop = back ? left.box : 0; if (innerWidth <= 900) back ? scrollTo(0, left.page) : document.querySelector('.centre').scrollIntoView(); };
 const step = (d) => { const i = ROOMS.findIndex((r) => r.id === st.get().at); go(ROOMS[(i + d + ROOMS.length) % ROOMS.length].id); };
 for (const id of ['board', ...ROOMS.map((r) => r.id)]) { const b = document.createElement('button'); b.type = 'button'; b.className = 'row'; b.dataset.id = id; b.innerHTML = '<span></span><i></i>'; b.firstChild.textContent = name(id); b.onclick = () => go(id); $('items').appendChild(b); }
 $('stage').addEventListener('click', (e) => { const h = e.target.closest('[data-id]'); if (h) go(h.dataset.id); });
@@ -122,7 +124,7 @@ $('alts').onclick = (e) => { const b = e.target.closest('button'); if (b) { st.s
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('backBtn').onclick = () => go('board');
 $('realBtn').onclick = () => { st.set({ real: !st.get().real }); draw(); };
 $('reset').onclick = () => { st.set({ ...BASE }); draw(); };
-document.addEventListener('keydown', (e) => { if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.target.closest('[data-grip]') || document.querySelector('dialog[open]')) return; const s = st.get(); if (s.at !== 'board' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } if (e.key === 'Escape') { if (s.at !== 'board') go('board'); else if (s.real) { st.set({ real: false }); draw(); } } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && /INPUT|TEXTAREA/.test(e.target.tagName)) return e.target.blur(); if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.target.closest('[data-grip]') || document.querySelector('dialog[open]')) return; const s = st.get(); if (s.at !== 'board' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } if (e.key === 'Escape') { if (s.at !== 'board') go('board'); else if (s.real) { st.set({ real: false }); draw(); } } });
 for (const f of document.querySelectorAll('[data-f]')) { f.addEventListener('input', () => { if (f.type === 'checkbox') st.set({ [f.dataset.f]: f.checked }); else { const v = parseFloat(f.value); if (!(v > 0)) return; st.set({ [f.dataset.f]: Math.max(+f.min, Math.min(+f.max, v)) }); } draw(); }); f.addEventListener('blur', () => { if (f.type !== 'checkbox') f.value = st.get()[f.dataset.f]; }); }
 $('notes').addEventListener('input', () => { const s = st.get(); st.set({ notes: { ...s.notes, [s.at]: $('notes').value } }); draw(); });
 $('sendBtn').onclick = () => { const s = st.get(), notes = ['board', ...ROOMS.map((r) => r.id)].filter((id) => (s.notes[id] || '').trim()).map((id) => name(id) + ': ' + s.notes[id].trim()); Tool.send('Send back to the chat', [`Harness board in line art`, `Middle picture: ${s.alt === 'b' ? 'B, plotter' : 'A, screen'}`, `Lines: outline ${s.outline}, smaller parts ${s.parts}, thin lines ${s.thin}`, `Colour: ${s.colour ? 'on' : 'off'}`, '', ...(notes.length ? notes : ['No notes yet.'])].join('\n')); };
