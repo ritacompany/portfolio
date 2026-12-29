@@ -21,14 +21,15 @@ const pc = (k, label, o = {}) => ({ k, label, min: 0, max: 1, step: .01, x: 100,
 export const TABS = [['shape', 'Shape'], ['keyboard', 'Keyboard'], ['finish', 'Finish'], ['scene', 'Scene']];
 export const GROUPS = [
   { id: 'size', tab: 'shape', short: 'Size', label: 'Proportions', items: [
-    cm('width', 'Overall width', 20, 50), cm('depth', 'Overall depth', 15, 38), cm('baseThick', 'Base thickness', .4, 6), cm('lidHeight', 'Lid height', 12, 40), cm('lidThick', 'Lid thickness', .2, 5),
+    cm('width', 'Overall width', 20, 50), cm('depth', 'Overall depth', 15, 38), cm('baseThick', 'Base thickness', .4, 6),
     cm('corner', 'Corner roundness', 0, 6), mm('edge', 'Edge softness', 0, 2), n('lidAngle', 'Lid angle', 40, 160, .5, { unit: '°' }), cm('thumb', 'Opening notch width', 0, 14)] },
-  { id: 'screen', tab: 'shape', short: 'Screen', label: 'Screen', note: 'The green picture always stays as it is. A bigger screen shows more green around the mark.', items: [
-    cm('screenW', 'Screen width', 8, 48, { made: true }), cm('screenH', 'Screen height', 6, 38, { made: true }),
-    mm('frameL', 'Frame, left side', .15, 6), mm('frameR', 'Frame, right side', .15, 6), mm('frameT', 'Frame, top', .15, 6), mm('frameB', 'Frame, bottom', .15, 8),
-    mm('rim', 'Lid edge, width', 0, 1, { hint: 'The thin line between the screen frame and the card' }),
-    mm('screenRound', 'Screen corner roundness', 0, 4), mm('screenDepth', 'How deep the screen sits', 0, 1.5),
-    { k: 'notch', label: 'Camera notch', type: 'switch' }, cm('notchW', 'Notch width', .5, 14, { when: 'notch' }), mm('notchH', 'Notch height', .2, 4, { when: 'notch' })] },
+  { id: 'screen', tab: 'shape', short: 'Top screen', label: 'Top screen', note: 'Drag an edge in the drawing. The outer edges resize the top, the green edges change the borders.', items: [
+    { k: 'top', label: 'The top, from the front', type: 'drawing', made: true },
+    { k: 'shape', label: 'Screen shape', type: 'swatches', made: true, options: [['16:9', 'Wide'], ['16:10', 'Laptop'], ['site', 'Your site'], ['4:3', 'Square']] },
+    cm('lidHeight', 'Height of the top', 12, 40, { hint: 'The borders stay, the screen grows' }), mm('border', 'Border, sides and top', .15, 6, { made: true, hint: 'Makes all three the same' }), mm('frameB', 'Border, bottom', .15, 8),
+    mm('screenRound', 'Screen corner roundness', 0, 4), mm('screenDepth', 'How deep the screen sits', 0, 1.5), cm('lidThick', 'Thickness of the top', .2, 5), mm('rim', 'Lid edge, width', 0, 1, { hint: 'The thin line between the screen frame and the card' }),
+    { k: 'notch', label: 'Camera notch', type: 'switch' }, cm('notchW', 'Notch width', .5, 14, { when: 'notch' }), mm('notchH', 'Notch height', .2, 4, { when: 'notch' }),
+    mm('frameT', 'Border, top only', .15, 6), mm('frameL', 'Border, left only', .15, 6), mm('frameR', 'Border, right only', .15, 6)] },
   { id: 'pad', tab: 'shape', short: 'Trackpad', label: 'Trackpad', items: [
     cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
   { id: 'keystyle', tab: 'keyboard', short: 'Style', label: 'Key style', items: [
@@ -72,14 +73,17 @@ export const GLOWS = { soft: { glow: .4, glowReach: .4, glowRoom: .15, glowHaze:
 export const KEYSTYLES = { low: { keyHeight: .4, keyRound: .5, keyEdge: .18, keyTaper: .2, keySink: .16, gapX: .16, gapY: .16 }, desk: { keyHeight: .75, keyRound: .2, keyEdge: .1, keyTaper: .75, keySink: .2, gapX: .1, gapY: .1 }, tall: { keyHeight: 1.2, keyRound: .3, keyEdge: .16, keyTaper: 1, keySink: .2, gapX: .08, gapY: .08 }, round: { keyHeight: .95, keyRound: .85, keyEdge: .08, keyTaper: 0, keySink: .25, gapX: .24, gapY: .24 } };
 export const TILE = { onyx: 34, terrazzo: 24 }; // centimetres one tile covers at 100%
 export const VIEW = ['turn', 'tip', 'lean', 'size', 'height', 'hoverTurn', 'hoverSize', 'hoverLight', 'card', 'cDark', 'cLight'];
-// the screen's size is what the lid leaves once the frame is taken off, so its two sliders move the frame
+// controls that are worked out from other settings: `get` reads them, `set` says what to change
 // matte to glossy is one slider over two settings. Most of its travel is shine; the last stretch turns the case into a mirror.
 // It runs through `from`, the shine and reflection the look or material starts with, so sliding away and back loses nothing
 const GLOSS = .7, SHINE = .9, glossAt = (shine) => (shine <= SHINE ? shine / SHINE * GLOSS : GLOSS + (shine - SHINE) / (1 - SHINE) * (1 - GLOSS));
+const SHAPES = { '16:9': 16 / 9, '16:10': 1.6, site: 34.36 / 22.27, '4:3': 4 / 3 };
 export const MADE = {
   gloss: { get: (s) => glossAt(s.shine), set: (s, v, from) => { const t = glossAt(from.shine); return { shine: v <= GLOSS ? v / GLOSS * SHINE : SHINE + (v - GLOSS) / (1 - GLOSS) * (1 - SHINE), mirror: v <= t ? from.mirror * (v / (t || 1)) ** 2 : from.mirror + (1 - from.mirror) * (v - t) / (1 - t) }; } },
-  screenW: { get: (s) => s.width - s.frameL - s.frameR, set: (s, v) => { const d = (s.width - s.frameL - s.frameR - v) / 2; let l = s.frameL + d, r = s.frameR + d; const low = .15; if (l < low) { r += l - low; l = low; } if (r < low) { l += r - low; r = low; } if (l < low) { const grow = low - l; l = low; return { frameL: l, frameR: r, width: s.width + grow }; } return { frameL: l, frameR: r }; } },
-  screenH: { get: (s) => s.lidHeight - s.frameT - s.frameB, set: (s, v) => { const d = (s.lidHeight - s.frameT - s.frameB - v) / 2; let t = s.frameT + d, b = s.frameB + d; const low = .15; if (t < low) { b += t - low; t = low; } if (b < low) { t += b - low; b = low; } if (t < low) { const grow = low - t; t = low; return { frameT: t, frameB: b, lidHeight: s.lidHeight + grow }; } return { frameT: t, frameB: b }; } },
+top: { get: (s) => ['width', 'lidHeight', 'frameL', 'frameR', 'frameT', 'frameB'].map((k) => s[k]).join() },
+  // the borders stay as they are; the top gets as tall as this shape of screen needs
+  shape: { get: (s) => Object.keys(SHAPES).find((k) => Math.abs((s.width - s.frameL - s.frameR) / (s.lidHeight - s.frameT - s.frameB) - SHAPES[k]) < .012) || '', set: (s, v) => ({ lidHeight: (s.width - s.frameL - s.frameR) / SHAPES[v] + s.frameT + s.frameB }) },
+  border: { get: (s) => (s.frameL + s.frameR + s.frameT) / 3, set: (s, v) => ({ frameL: v, frameR: v, frameT: v }) },
 };
 const pre = (o) => ({ metal: 0, rim: .1, ...o });
 // the six finishes from laptop-board/blender/laptop.py, in centimetres

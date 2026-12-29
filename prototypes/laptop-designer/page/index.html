@@ -235,6 +235,9 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 #home{position:relative;flex:1;min-height:0;overflow:hidden;background:#141414}#home[hidden]{display:none}#homeFrame{position:absolute;top:0;border:0;transform-origin:0 0;background:#0f0f0f}#homeWait{position:absolute;inset:40% 0 auto;text-align:center;color:var(--muted)}
 .onsite .stage,.onsite .top .sel,.onsite .top .seg{display:none}
 .look .rename{flex:1;min-width:0;height:32px;margin:0 -2px 0 -11px}
+.ctl.topd .nl{color:var(--muted);font-size:13px}.topbox{grid-column:1/-1;margin-top:4px}.topbox svg{display:block;width:100%;border-radius:var(--r-ctl);background:var(--fill);touch-action:pan-y}.topbox .hint{margin:8px 0 0;padding:0;color:var(--muted)}.tl{fill:#050506;stroke:rgba(255,255,255,.28);stroke-width:.15}.ts{fill:#3af146}
+.tg{cursor:ew-resize;touch-action:none;outline:none}.tg.y{cursor:ns-resize}.tg .hit{fill:transparent}.tg .bar{fill:#e8e8e6;stroke:#0a0a0a;stroke-width:.25}.tg.in .bar{fill:#0a0a0a;stroke:#e8e8e6;stroke-width:.2}.tg:hover .bar,.tg.on .bar{stroke:#fff;stroke-width:.45}.tg:focus-visible .bar{stroke:#fff;stroke-width:.7}
+.chip.shape{background:var(--fill2);display:grid;place-items:center}.chip.shape svg{height:40px;color:var(--muted)}.swb[aria-pressed=true] .shape svg{color:var(--text)}
 .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:var(--fs-s);color:var(--muted);margin-top:-2px;padding-bottom:4px}
 .group .hint{padding-bottom:12px}
 .ctl{display:grid;grid-template-columns:minmax(0,1fr) 28px 88px;align-items:center;column-gap:6px;padding-bottom:10px}
@@ -12236,26 +12239,27 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       cm("width", "Overall width", 20, 50),
       cm("depth", "Overall depth", 15, 38),
       cm("baseThick", "Base thickness", 0.4, 6),
-      cm("lidHeight", "Lid height", 12, 40),
-      cm("lidThick", "Lid thickness", 0.2, 5),
       cm("corner", "Corner roundness", 0, 6),
       mm("edge", "Edge softness", 0, 2),
       n("lidAngle", "Lid angle", 40, 160, 0.5, { unit: "°" }),
       cm("thumb", "Opening notch width", 0, 14)
     ] },
-    { id: "screen", tab: "shape", short: "Screen", label: "Screen", note: "The green picture always stays as it is. A bigger screen shows more green around the mark.", items: [
-      cm("screenW", "Screen width", 8, 48, { made: true }),
-      cm("screenH", "Screen height", 6, 38, { made: true }),
-      mm("frameL", "Frame, left side", 0.15, 6),
-      mm("frameR", "Frame, right side", 0.15, 6),
-      mm("frameT", "Frame, top", 0.15, 6),
-      mm("frameB", "Frame, bottom", 0.15, 8),
-      mm("rim", "Lid edge, width", 0, 1, { hint: "The thin line between the screen frame and the card" }),
+    { id: "screen", tab: "shape", short: "Top screen", label: "Top screen", note: "Drag an edge in the drawing. The outer edges resize the top, the green edges change the borders.", items: [
+      { k: "top", label: "The top, from the front", type: "drawing", made: true },
+      { k: "shape", label: "Screen shape", type: "swatches", made: true, options: [["16:9", "Wide"], ["16:10", "Laptop"], ["site", "Your site"], ["4:3", "Square"]] },
+      cm("lidHeight", "Height of the top", 12, 40, { hint: "The borders stay, the screen grows" }),
+      mm("border", "Border, sides and top", 0.15, 6, { made: true, hint: "Makes all three the same" }),
+      mm("frameB", "Border, bottom", 0.15, 8),
       mm("screenRound", "Screen corner roundness", 0, 4),
       mm("screenDepth", "How deep the screen sits", 0, 1.5),
+      cm("lidThick", "Thickness of the top", 0.2, 5),
+      mm("rim", "Lid edge, width", 0, 1, { hint: "The thin line between the screen frame and the card" }),
       { k: "notch", label: "Camera notch", type: "switch" },
       cm("notchW", "Notch width", 0.5, 14, { when: "notch" }),
-      mm("notchH", "Notch height", 0.2, 4, { when: "notch" })
+      mm("notchH", "Notch height", 0.2, 4, { when: "notch" }),
+      mm("frameT", "Border, top only", 0.15, 6),
+      mm("frameL", "Border, left only", 0.15, 6),
+      mm("frameR", "Border, right only", 0.15, 6)
     ] },
     { id: "pad", tab: "shape", short: "Trackpad", label: "Trackpad", items: [
       cm("padW", "Trackpad width", 3, 34),
@@ -12374,49 +12378,16 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
   var GLOSS = 0.7;
   var SHINE = 0.9;
   var glossAt = (shine) => shine <= SHINE ? shine / SHINE * GLOSS : GLOSS + (shine - SHINE) / (1 - SHINE) * (1 - GLOSS);
+  var SHAPES = { "16:9": 16 / 9, "16:10": 1.6, site: 34.36 / 22.27, "4:3": 4 / 3 };
   var MADE = {
     gloss: { get: (s) => glossAt(s.shine), set: (s, v, from) => {
       const t2 = glossAt(from.shine);
       return { shine: v <= GLOSS ? v / GLOSS * SHINE : SHINE + (v - GLOSS) / (1 - GLOSS) * (1 - SHINE), mirror: v <= t2 ? from.mirror * (v / (t2 || 1)) ** 2 : from.mirror + (1 - from.mirror) * (v - t2) / (1 - t2) };
     } },
-    screenW: { get: (s) => s.width - s.frameL - s.frameR, set: (s, v) => {
-      const d2 = (s.width - s.frameL - s.frameR - v) / 2;
-      let l = s.frameL + d2, r = s.frameR + d2;
-      const low = 0.15;
-      if (l < low) {
-        r += l - low;
-        l = low;
-      }
-      if (r < low) {
-        l += r - low;
-        r = low;
-      }
-      if (l < low) {
-        const grow = low - l;
-        l = low;
-        return { frameL: l, frameR: r, width: s.width + grow };
-      }
-      return { frameL: l, frameR: r };
-    } },
-    screenH: { get: (s) => s.lidHeight - s.frameT - s.frameB, set: (s, v) => {
-      const d2 = (s.lidHeight - s.frameT - s.frameB - v) / 2;
-      let t2 = s.frameT + d2, b = s.frameB + d2;
-      const low = 0.15;
-      if (t2 < low) {
-        b += t2 - low;
-        t2 = low;
-      }
-      if (b < low) {
-        t2 += b - low;
-        b = low;
-      }
-      if (t2 < low) {
-        const grow = low - t2;
-        t2 = low;
-        return { frameT: t2, frameB: b, lidHeight: s.lidHeight + grow };
-      }
-      return { frameT: t2, frameB: b };
-    } }
+    top: { get: (s) => ["width", "lidHeight", "frameL", "frameR", "frameT", "frameB"].map((k2) => s[k2]).join() },
+    // the borders stay as they are; the top gets as tall as this shape of screen needs
+    shape: { get: (s) => Object.keys(SHAPES).find((k2) => Math.abs((s.width - s.frameL - s.frameR) / (s.lidHeight - s.frameT - s.frameB) - SHAPES[k2]) < 0.012) || "", set: (s, v) => ({ lidHeight: (s.width - s.frameL - s.frameR) / SHAPES[v] + s.frameT + s.frameB }) },
+    border: { get: (s) => (s.frameL + s.frameR + s.frameT) / 3, set: (s, v) => ({ frameL: v, frameR: v, frameT: v }) }
   };
   var pre = (o) => ({ metal: 0, rim: 0.1, ...o });
   var PRESETS = [
@@ -13759,8 +13730,8 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     held = true;
     lastKey = "";
   }, true);
-  for (const e of ["pointerup", "pointercancel", "blur"]) addEventListener(e, () => {
-    held = false;
+  for (const e of ["pointerup", "pointercancel", "blur"]) addEventListener(e, (q2) => {
+    if (e !== "blur" || q2.target === window) held = false;
   }, true);
   function change(patch, key) {
     if (sameLook(clean({ ...S2, ...patch }), S2)) {
@@ -13878,6 +13849,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   var DRAW = { flat: '<path d="M8 27h20v5H8zM33 27h20v5H33zM58 27h20v5H58z"/>', low: '<path d="M8 32v-7q0-5 10-5t10 5v7zM33 32v-7q0-5 10-5t10 5v7zM58 32v-7q0-5 10-5t10 5v7z"/>', desk: '<path d="M8 32l3-16q7 3 14 0l3 16zM33 32l3-16q7 3 14 0l3 16zM58 32l3-16q7 3 14 0l3 16z"/>', tall: '<path d="M7 32l5-25q6 5 12 0l5 25zM32 32l5-25q6 5 12 0l5 25zM57 32l5-25q6 5 12 0l5 25z"/>', round: '<path d="M15 32V20h6v12zM40 32V20h6v12zM65 32V20h6v12z"/><path d="M8 12h20v8H8zM33 12h20v8H33zM58 12h20v8H58z" fill="none" stroke="currentColor" stroke-width="2"/>' };
   function drawing(i, v) {
     if (i.k === "keyStyle") return '<svg viewBox="0 0 86 40" fill="currentColor" aria-hidden="true">' + DRAW[v] + "</svg>";
+    if (i.k === "shape") {
+      const [w2, h] = { "16:9": [48, 27], "16:10": [45, 28], site: [44, 28.5], "4:3": [38, 28.5] }[v];
+      return `<svg viewBox="0 0 60 40" aria-hidden="true"><rect x="${30 - w2 / 2}" y="${20 - h / 2}" width="${w2}" height="${h}" rx="2" fill="currentColor"/></svg>`;
+    }
     if (i.k !== "keyLayout") return "";
     const s = { keyLayout: v, keySwap: false };
     return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + data_default.keys.map(([a, b, c2, d2], n2) => `<rect class="w${wears(s, n2)}" x="${a.toFixed(2)}" y="${(-d2).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d2 - c2).toFixed(2)}" rx=".25"/>`).join("") + "</svg>";
@@ -13898,7 +13873,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     b.setAttribute("aria-label", "Reset " + name);
     b.onclick = () => {
       const s = start();
-      if (i.made) change(i.k === "gloss" ? { shine: s.shine, mirror: s.mirror } : i.k === "screenW" ? { frameL: s.frameL, frameR: s.frameR, width: s.width } : { frameT: s.frameT, frameB: s.frameB, lidHeight: s.lidHeight }, "r" + i.k);
+      if (i.made) change(i.k === "gloss" ? { shine: s.shine, mirror: s.mirror } : i.k === "border" ? { frameL: s.frameL, frameR: s.frameR, frameT: s.frameT } : i.k === "shape" ? { lidHeight: s.lidHeight } : { width: s.width, lidHeight: s.lidHeight, frameL: s.frameL, frameR: s.frameR, frameT: s.frameT, frameB: s.frameB }, "r" + i.k);
       else change(i.k === "material" ? materialTo(s.material) : i.k === "glowLook" ? glowTo(s.glowLook) : i.k === "keyStyle" ? styleTo(s.keyStyle) : i.k === "cCase" ? caseTo(s.cCase, s) : { [i.k]: s[i.k] }, "r" + i.k);
     };
     return b;
@@ -13952,6 +13927,72 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       p2.title = same ? "Already matches " + copied.name : "Paste the colour of " + copied.name;
     };
     return [c2, p2];
+  }
+  var EDGES = [["height", "Height of the top", "y", "lidHeight"], ["widthL", "Width of the laptop, left edge", "x", "width"], ["widthR", "Width of the laptop, right edge", "x", "width"], ["top", "Top border", "y", "frameT"], ["bottom", "Bottom border", "y", "frameB"], ["left", "Side borders, left edge", "x", "frameL"], ["right", "Side borders, right edge", "x", "frameR"]];
+  function drag() {
+    const box = el2("div", "topbox"), NS = "http://www.w3.org/2000/svg", mk = (t2, c2, p2) => {
+      const e = document.createElementNS(NS, t2);
+      e.setAttribute("class", c2);
+      p2.append(e);
+      return e;
+    }, set = (e, o) => {
+      for (const k2 in o) e.setAttribute(k2, o[k2]);
+    }, svg = mk("svg", "", box), lidR = mk("rect", "tl", svg), scr = mk("rect", "ts", svg), nub = mk("rect", "tl", svg), says = el2("p", "hint");
+    set(svg, { viewBox: "0 0 54 43", role: "group", "aria-label": "The top from the front" });
+    box.append(says);
+    const lim = (k2, v) => Math.max(ITEMS[k2].min, Math.min(ITEMS[k2].max, Math.round(v * 100) / 100)), move2 = (id2, d2) => {
+      const q2 = move2.from;
+      if (id2 === "height") return { lidHeight: lim("lidHeight", q2.lidHeight - d2) };
+      if (id2 === "widthL" || id2 === "widthR") return { width: lim("width", q2.width + (id2 === "widthR" ? 2 : -2) * d2) };
+      if (id2 === "top") return { frameT: lim("frameT", q2.frameT + d2) };
+      if (id2 === "bottom") return { frameB: lim("frameB", q2.frameB - d2) };
+      const v = lim("frameL", (id2 === "left" ? q2.frameL : q2.frameR) + (id2 === "left" ? d2 : -d2));
+      return { frameL: v, frameR: v };
+    };
+    const grips = EDGES.map(([id2, name, axis, k2]) => {
+      const g2 = mk("g", "tg " + axis + (k2.startsWith("frame") ? " in" : ""), svg), hit = mk("rect", "hit", g2), line = mk("rect", "bar", g2);
+      g2.dataset.e = id2;
+      set(g2, { tabindex: 0, role: "slider", "aria-label": name, "aria-orientation": axis === "y" ? "vertical" : "horizontal", "aria-valuemin": ITEMS[k2].min, "aria-valuemax": ITEMS[k2].max });
+      g2.onpointerdown = (e) => {
+        if (e.button) return;
+        e.preventDefault();
+        g2.focus({ preventScroll: true });
+        g2.setPointerCapture(e.pointerId);
+        const at2 = axis === "y" ? "clientY" : "clientX", p0 = e[at2], u2 = 54 / svg.getBoundingClientRect().width;
+        move2.from = { ...S2 };
+        g2.classList.add("on");
+        g2.onpointermove = (m) => change(move2(id2, (m[at2] - p0) * u2), "edge" + id2);
+        g2.onpointerup = g2.onpointercancel = () => {
+          g2.onpointermove = g2.onpointerup = g2.onpointercancel = null;
+          g2.classList.remove("on");
+        };
+      };
+      g2.onkeydown = (e) => {
+        const d2 = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[e.key];
+        if (!d2 || axis === "y" !== /Up|Down/.test(e.key)) return;
+        e.preventDefault();
+        move2.from = { ...S2 };
+        change(move2(id2, d2 * (e.shiftKey ? 0.5 : 0.1)), "edge" + id2);
+      };
+      return { g: g2, hit, line, id: id2, axis, k: k2 };
+    });
+    box.sync = () => {
+      const W2 = S2.width, H2 = S2.lidHeight, x2 = 27 - W2 / 2, y2 = 41.5 - H2, sw = Math.max(0.5, W2 - S2.frameL - S2.frameR), sh2 = Math.max(0.5, H2 - S2.frameT - S2.frameB), sx = x2 + S2.frameL, sy = y2 + S2.frameT;
+      set(lidR, { x: x2, y: y2, width: W2, height: H2, rx: Math.min(S2.corner, W2 / 2, H2 / 2) });
+      set(scr, { x: sx, y: sy, width: sw, height: sh2, rx: Math.min(S2.screenRound, sw / 2, sh2 / 2) });
+      const nw = S2.notch ? Math.min(S2.notchW, sw * 0.8) : 0;
+      set(nub, { x: sx + sw / 2 - nw / 2, y: sy - 0.05, width: nw, height: S2.notch ? Math.min(S2.notchH, sh2 * 0.5) : 0, rx: 0.2 });
+      const P2 = { height: [27, y2], widthL: [x2, y2 + H2 / 2], widthR: [x2 + W2, y2 + H2 / 2], top: [27, sy], bottom: [27, sy + sh2], left: [sx, sy + sh2 / 2], right: [sx + sw, sy + sh2 / 2] };
+      for (const q2 of grips) {
+        const [a, b] = P2[q2.id], v = q2.axis === "y", inner = q2.k.startsWith("frame"), o = v ? inner ? 8.5 : -8.5 : inner ? 5 : -5, l = v ? 5 : 5, cx = v ? a + o : a, cy = v ? b : b + o;
+        set(q2.line, v ? { x: cx - l / 2, y: cy - 0.45, width: l, height: 0.9, rx: 0.45 } : { x: cx - 0.45, y: cy - l / 2, width: 0.9, height: l, rx: 0.45 });
+        set(q2.hit, v ? { x: cx - 5, y: cy - 2.2, width: 10, height: 4.4 } : { x: cx - 2.2, y: cy - 4.4, width: 4.4, height: 8.8 });
+        q2.g.setAttribute("aria-valuenow", S2[q2.k].toFixed(2));
+        q2.g.setAttribute("aria-valuetext", S2[q2.k].toFixed(1) + " cm");
+      }
+      says.textContent = `Top ${W2.toFixed(1)} by ${H2.toFixed(1)} cm. Screen ${sw.toFixed(1)} by ${sh2.toFixed(1)} cm.`;
+    };
+    return box;
   }
   function control(i, group) {
     const row = el2("div", "ctl"), id2 = group + "-" + i.k, full = i.label, r = { i, row, rs: null };
@@ -14029,6 +14070,12 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         if (tip) tip.hidden = v === "one" || S2.cKeys !== S2.cKeysMod;
         if (i.k === "keyLayout") ["cKeys", "cKeysMod", "cKeysTop", "cKeysSpace"].forEach((k2, n2) => box.style.setProperty("--w" + (S2.keySwap && n2 < 2 ? 1 - n2 : n2), S2[k2]));
       };
+    } else if (i.type === "drawing") {
+      row.classList.add("wide1", "topd");
+      const box = drag();
+      row.append(el2("span", "nl", full));
+      r.after = box;
+      r.sync = () => box.sync();
     } else if (i.type === "select") {
       row.classList.add("wide1");
       const c2 = el2("label", "pick"), s = el2("select");
@@ -14189,7 +14236,6 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         for (const i of gr2.items) if (!i.made) p2[i.k] = q2[i.k];
         if (gr2.id === "material") Object.assign(p2, materialTo(q2.material));
         if (gr2.id === "keystyle") Object.assign(p2, styleTo(q2.keyStyle));
-        if (gr2.id === "screen") Object.assign(p2, { width: S2.width, lidHeight: S2.lidHeight });
         change(p2, "g" + gr2.id);
       };
       d2.append(s);
@@ -14732,9 +14778,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     for (const gr2 of GROUPS) {
       const l = [];
       for (const i of gr2.items) {
+        if (i.type === "drawing") continue;
         const v = val(i), w2 = i.made ? MADE[i.k].get(q2) : q2[i.k];
         if (typeof v === "number" ? Math.abs(v - w2) < 1e-6 : v === w2) continue;
-        const f = (z2) => typeof z2 === "number" ? shown(i, z2) + (i.unit ? (/^[°%]/.test(i.unit) ? "" : " ") + i.unit : "") : typeof z2 === "boolean" ? z2 ? "on" : "off" : i.options ? i.options.find((o) => o[0] === z2)[1] : z2;
+        const f = (z2) => typeof z2 === "number" ? shown(i, z2) + (i.unit ? (/^[°%]/.test(i.unit) ? "" : " ") + i.unit : "") : typeof z2 === "boolean" ? z2 ? "on" : "off" : i.options ? (i.options.find((o) => o[0] === z2) || ["", "Your own"])[1] : z2;
         l.push("  " + i.label + ": " + f(v) + " (was " + f(w2) + ")");
       }
       if (l.length) out.push(TABS.find((t2) => t2[0] === gr2.tab)[1] + ", " + gr2.label.toLowerCase(), ...l);
