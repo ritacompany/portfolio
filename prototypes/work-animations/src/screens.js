@@ -54,8 +54,7 @@ function lookInside(env) {
     enter() { env.cancel(timer); if (dive.v < .5 && !page.on) page.set(0); dive.to(1, env.beat * 2 * Math.max(.4, 1 - dive.v), env.now(), LINEAR); next(); }, leave() { env.cancel(timer); dive.to(0, env.beat * 1.2 * Math.max(.4, dive.v), env.now(), LINEAR); }, move() {},
     reset() { env.cancel(timer); wake.set(0); dive.set(0); page.set(0); }, rest() { env.cancel(timer); wake.set(1); dive.set(0); page.set(0); }, tick(now) { const a = wake.tick(now), b = dive.tick(now), c = page.tick(now); return a || b || c; },
     draw(g, W, H, K) {
-      if (wake.v <= 0) return black(g, W, H);
-      const t = dive.v > 0 ? TRAVEL(clamp(dive.v / .66)) : 1 - TRAVEL(clamp(wake.v)), z = Math.exp(DEEP * t), s = seat(W, H);
+            const t = dive.v > 0 ? TRAVEL(clamp(dive.v / .66)) : (1 - TRAVEL(clamp(wake.v))) * .6, z = Math.exp(DEEP * t), s = seat(W, H);
       if (t <= 0) return whole(g, W, H, K);
       const k = s.w / PW, fx = s.x + F[0] * k, fy = s.y + F[1] * k, pull = (1 - 1 / z) / (1 - Math.exp(-DEEP)), cx = mix(fx, W / 2, pull), cy = mix(fy, H / 2, pull);
       g.fillStyle = K.green; g.fillRect(0, 0, W, H); g.drawImage(K.mark, cx + (s.x - fx) * z, cy + (s.y - fy) * z, s.w * z, s.h * z);
@@ -65,16 +64,15 @@ function lookInside(env) {
     } };
 }
 
-// C. New colour: the picture is cut into strips that roll round to the next colour, one after the other
+// C. New colour: the green behind the line is cut into strips that roll to the next colour, one after the other. The line stays whole
 function newColour(env) {
   const N = 7, LAG = .075, roll = new Move(1); let from = 0, to = 0; // -1 is the dark screen before anything has arrived
   const go = (n) => { from = to; to = n; roll.set(0); roll.to(1, env.beat * 2, env.now(), LINEAR); };
   return { arrive() { to = -1; go(0); }, enter() { if (!roll.on) go(to + 1); }, leave() {}, move() {}, reset() { from = to = -1; roll.set(1); }, rest() { from = to = 0; roll.set(1); }, tick: (now) => roll.tick(now), colour: () => to,
     draw(g, W, H, K) {
-      const s = seat(W, H), face = (n, x, w, y) => { if (n < 0) { g.fillStyle = '#000'; g.fillRect(x, y, w, H); return; } g.fillStyle = COLOURS[n % COLOURS.length] || K.green; g.fillRect(x, y, w, H);
-        const a = Math.max(x, s.x), b = Math.min(x + w, s.x + s.w); if (b > a) g.drawImage(K.mark, (a - s.x) / s.w * K.mark.width, 0, (b - a) / s.w * K.mark.width, K.mark.height, a, y + s.y, b - a, s.h); };
-      if (!roll.on) { if (to === 0) return whole(g, W, H, K); return face(to, 0, W, 0); }
-      for (let i = 0; i < N; i++) { const x = Math.round(W * i / N), w = Math.round(W * (i + 1) / N) - x, t = TRAVEL(clamp((roll.v - i * LAG) / (1 - (N - 1) * LAG))), y = Math.round(H * t); g.save(); g.beginPath(); g.rect(x, 0, w, H); g.clip(); if (t < 1) face(from, x, w, -y); if (t > 0) face(to, x, w, H - y); g.restore(); }
+      const s = seat(W, H), face = (n, x, w, y) => { if (n < 0) { g.fillStyle = '#000'; g.fillRect(x, y, w, H); return; } g.fillStyle = COLOURS[n % COLOURS.length] || K.green; g.fillRect(x, y, w, H); }, over = () => g.drawImage(K.mark, s.x, s.y, s.w, s.h);
+      if (!roll.on) { if (to === 0) return whole(g, W, H, K); face(to, 0, W, 0); return over(); }
+      for (let i = 0; i < N; i++) { const x = Math.round(W * i / N), w = Math.round(W * (i + 1) / N) - x, t = TRAVEL(clamp((roll.v - i * LAG) / (1 - (N - 1) * LAG))), y = Math.round(H * t); g.save(); g.beginPath(); g.rect(x, 0, w, H); g.clip(); if (t < 1) face(from, x, w, -y); if (t > 0) face(to, x, w, H - y); g.restore(); } over();
     } };
 }
 
@@ -85,7 +83,7 @@ function plucked(env) {
   const pluck = (at, by) => { for (let i = 1; i < N - 1; i++) { const u = i / (N - 1); y[i] += by * (u < at ? u / at : (1 - u) / (1 - at)); } wake(); };
   const calm = () => { y.fill(0); v.fill(0); finger = null; awake = false; };
   const at = (x) => { const u = clamp((x - X0) / (X1 - X0)) * (N - 1), i = Math.min(N - 2, u | 0); return mix(y[i], y[i + 1], u - i); };
-  return { arrive() { calm(); pluck(.5, .3); }, enter(u, w) { finger = { u: .5, w: 0 }; this.move(u, w); }, leave() { finger = null; wake(); }, move(u = .5, w = 0) { if (!finger) return; finger.u = clamp((u - X0) / (X1 - X0), .08, .92); finger.w = clamp(w, -1, 1) * .3; wake(); }, reset: calm, rest: calm,
+  return { arrive() { calm(); pluck(.5, .44); }, enter(u, w) { finger = { u: .5, w: 0 }; this.move(u, w); }, leave() { finger = null; wake(); }, move(u = .5, w = 0) { if (!finger) return; finger.u = clamp((u - X0) / (X1 - X0), .2, .8); finger.w = clamp(w, -1, 1) * .42; wake(); }, reset: calm, rest: calm,
     tick(now) { if (!awake) return false; let steps = Math.min(120, Math.round((now - last) / 1000 / DT)); if (steps < 1) return true; last = now; let e = 0;
       while (steps--) { for (let i = 1; i < N - 1; i++) { let a = C2 * (y[i - 1] - 2 * y[i] + y[i + 1]) / 1 - 2.6 * v[i] + 26 * (v[i - 1] - 2 * v[i] + v[i + 1]); if (finger) { const d = (i / (N - 1) - finger.u) / .1, k = Math.exp(-d * d); a += k * (5200 * (finger.w - y[i]) - 40 * v[i]); } v[i] += a * DT; } for (let i = 1; i < N - 1; i++) y[i] += v[i] * DT; }
       for (let i = 0; i < N; i++) e = Math.max(e, Math.abs(v[i]) * .08, finger ? 0 : Math.abs(y[i])); if (e < .0012) { if (!finger) { y.fill(0); } v.fill(0); awake = false; } return awake; },

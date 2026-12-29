@@ -48,7 +48,7 @@ function drawSquare() { const c = square, p = dial(c), s = O.move === 'shared' ?
 // ---- the phone: the site's own, with its hover handed over to the dial
 let D = null, REST = null, phoneAs = '';
 function drawPhone() { if (!D?.ready) return; const c = phone, p = dial(c), sh = O.move === 'shared', key = [p.toFixed(5), c.q.toFixed(4), D.w, D.hgt, sh, stats.look].join(); D.renderer.domElement.style.opacity = c.o.v; if (key === phoneAs) return; phoneAs = key;
-  REST ??= D.pivot.quaternion.clone(); const Q = REST.clone(), by = Q.clone(), axis = D.pivot.position.clone(), site = window.__siteValues, turn = (x, y, d) => Q.premultiply(by.setFromAxisAngle(axis.set(x, y, 0), rad(d)));
+  if (!REST) { REST = D.pivot.quaternion.clone(); D.camera.near = D.radius * 2; D.camera.far = D.radius * 7; /* a tighter depth range, or the glass flickers through the screen while the phone tips */ } const Q = REST.clone(), by = Q.clone(), axis = D.pivot.position.clone(), site = window.__siteValues, turn = (x, y, d) => Q.premultiply(by.setFromAxisAngle(axis.set(x, y, 0), rad(d)));
   if (sh) { turn(0, 1, O.rule.turn * p); D.h = 0; site.phoneGrow = O.rule.sink; } else { turn(1, 0, site.phoneHoverTip * p); D.h = p; site.phoneGrow = 0; }
   if (c.q < 1) turn(1, 0, -(1 - c.q) * 66); const s = sh ? size(p) : 1 + (site.phoneLift - 1) * p; D.pivot.quaternion.copy(Q); D.pivot.scale.setScalar(s); D.draw(); c.now = { turn: sh ? O.rule.turn * p : 0, s }; stats.phone = (stats.phone || 0) + 1; }
 
@@ -85,13 +85,13 @@ const ARRIVE = {
       later(at, () => { if (real) return; c.auto = true; auto++; turn(c); later(1, () => { if (c.auto) { c.auto = false; auto--; turn(c); } }); }); wakeScreen(c, at); } },
   open: { before() { if (reduced) return; section.classList.add('is-drawing'); lay.hidden = false; scrub(); }, title() {}, card(c) { wakeScreen(c, 0); } },
 };
-// while the laptop opens its picture is already on, so its light falls on the keys; only an idea that draws or rings still arrives
-const lit = () => O.arrive === 'open' && (O.screen === 'inside' || O.screen === 'colour');
+// while the laptop opens or is lit up its picture is already on, so its light falls on the keys; only an idea that draws or rings still arrives
+const lit = () => O.arrive !== 'lines' && (O.screen === 'inside' || O.screen === 'colour');
 function wakeScreen(c, wait) { if (c !== lap) return; const go = () => { if (!lit()) idea.arrive(); kick(); if (!mouse && !reduced) later(3, () => { idea.enter(.35, -.8); later(O.screen === 'inside' ? 7.6 : 2.4, () => idea.leave()); }); }; if (reduced) { idea.rest(); kick(); } else wait ? later(wait, go) : go(); }
 // Opens up: how far each thing is open is how far it has come into view, and scrolling back closes it
-function scrub() { if (O.arrive !== 'open' || reduced) return; const vh = innerHeight, at = (r, i = 0, n = 1) => { const mid = r.top + r.height / 2, v = clamp((vh * 1.04 - mid) / (vh * .36)); return SCRUB(clamp((v - .09 * i) / (1 - .09 * (n - 1)))); };
-  const across = lines.across, top = title.getBoundingClientRect(), t = clock.title ? clock.title.v : at(top); for (const c of cards) { const r = c.el.getBoundingClientRect(); c.q = clock[c.i] ? clock[c.i].v : at(r, across ? c.i : 0, across ? 3 : 1); c.a.set(c.q - 1); const w = clamp((c.q - .45) / .5); c.w.forEach((x) => x.m.set(.0 + w)); } letters.forEach((l, i) => l.m.set(clamp((t - .12 * i) / .6)));
-  for (const l of lines) l.m.set(l.of === 'title' ? t : l.of === 'foot' ? cards[1].q : cards[Math.min(2, l.of || 0)].q); if (lines.some((l) => l.m.v < 1)) { section.classList.add('is-drawing'); lay.hidden = false; } }
+function scrub() { if (O.arrive !== 'open' || reduced) return; const vh = innerHeight, at = (r, i = 0, n = 1) => { const mid = r.top + r.height / 2, v = clamp((vh - mid) / (vh * .34)); return SCRUB(clamp((v - .09 * i) / (1 - .09 * (n - 1)))); };
+  const across = lines.across, top = title.getBoundingClientRect(), t = clock.title ? clock.title.v : at(top); for (const c of cards) { const r = c.el.getBoundingClientRect(); c.q = clock[c.i] ? clock[c.i].v : at(r, across ? c.i : 0, across ? 3 : 1); c.a.set(c.q - 1); const w = clamp((c.q - .3) / .5); c.w.forEach((x) => x.m.set(.0 + w)); } letters.forEach((l, i) => l.m.set(clamp((t - .12 * i) / .6)));
+  for (const l of lines) l.m.set(l.of === 'title' ? t : clamp(1.7 * (l.of === 'foot' ? cards[1].q : cards[Math.min(2, l.of || 0)].q))); if (lines.some((l) => l.m.v < 1)) { section.classList.add('is-drawing'); lay.hidden = false; } }
 // on a tall window some of the section is in view before anyone scrolls; that part opens by itself, over the usual arrival
 let clock = {}, opening = false; const lapOpen = () => { if (O.arrive === 'open') for (const c of cards) if (!seen.has(c) && c.q > .7) { seen.add(c); ARRIVE.open.card(c, 0); } }; const tall1 = (el) => { const r = el.getBoundingClientRect(); return r.top + r.height / 2 + scrollY < innerHeight * .96; };
 function byItself() { clock = {}; if (O.arrive !== 'open' || reduced) return; if (tall1(title)) clock.title = new Move(0); for (const c of cards) if (tall1(c.el)) clock[c.i] = new Move(0); }
@@ -138,7 +138,7 @@ function set(m) {
 function settleAll() { const vh = innerHeight; if (O.arrive === 'open' && !reduced) { for (const m of Object.values(clock)) m.set(1); scrub(); } else { section.classList.remove('is-drawing'); letters.forEach((l) => l.m.set(1)); lines.forEach((l) => l.m.set(1)); cards.forEach((c) => { c.a.set(0); c.o.set(1); c.w.forEach((w) => w.m.set(1)); }); } idea.rest(); seen.add('title'); cards.forEach((c) => seen.add(c)); kick(); }
 // Play it: go back above the section and scroll down into it, as a visitor would
 let ride = 0; const lenis = () => window.__hm?.lenis, jump = (y) => (lenis() ? lenis().scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));
-function play() { cancelAnimationFrame(ride); const s = section.getBoundingClientRect().top + scrollY, g = grid.getBoundingClientRect(), vh = innerHeight, from = Math.max(0, s - vh * 1.02), one = g.height < vh * 1.25, to = one ? Math.min(s, (g.top + g.bottom) / 2 + scrollY - vh * .58) : g.bottom + scrollY - vh * .88; jump(from); reset(); const ms = (one ? 2400 : 7000) / O.rate; let t0 = 0;
+function play() { cancelAnimationFrame(ride); const s = section.getBoundingClientRect().top + scrollY, g = grid.getBoundingClientRect(), vh = innerHeight, from = Math.max(0, s - vh * 1.02), one = g.height < vh * 1.25, to = one ? Math.min(s, (g.top + g.bottom) / 2 + scrollY - vh * .58) : g.bottom + scrollY - vh * .88; jump(from); reset(); const ms = (one ? 3400 : 7500) / O.rate; let t0 = 0;
   const go = (t) => { t0 ||= t; const k = clamp((t - t0 - 250) / ms); jump(mix(from, to, SCRUB(k))); check(); if (k < 1) ride = requestAnimationFrame(go); else tell({ played: 1 }); }; ride = requestAnimationFrame(go); }
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => cancelAnimationFrame(ride), { passive: true, capture: true });
 addEventListener('message', (e) => { if (e.source !== parent || !e.data?.work) return; if (e.data.set) set(e.data.set); if (e.data.play) play(); if (e.data.home) jump(section.getBoundingClientRect().top + scrollY); }); Object.assign(stats, { set1: set, play, reset, check, settleAll });

@@ -46,7 +46,7 @@ Curves:
 
 ## Opens up
 
-If the section arrives with the scroll, the laptop's lid opens from 6° to its own angle, the square tips up from 78° and the phone from 66°. They reach rest when the card's middle is at 68 percent of the window's height. The dial moves from away to rest over the same scroll. Whatever is in view before anyone scrolls opens by itself in 2.5 beats.
+If the section arrives with the scroll, the laptop's lid opens from 6° to its own angle, the square tips up from 78° and the phone from 66°. They reach rest when the card's middle is at 66 percent of the window's height. The dial moves from away to rest over the same scroll. Whatever is in view before anyone scrolls opens by itself in 2.5 beats.
 
 ## Less motion and touch
 

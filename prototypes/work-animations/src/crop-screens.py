@@ -8,5 +8,5 @@ def cut(name, f, x, y, w, h=None):
     im = im.crop((x, y, x + w, y + h)); W = max(w, round(h * R)); c = Image.new('RGB', (W, h), im.getpixel((6, h // 2))); c.paste(im, ((W - w) // 2, 0))
     c.resize((1280, round(1280 / R)), Image.LANCZOS).save(os.path.join(here, 'img', name + '.webp'), quality=90)
 cut('capacity', 'timeline@2x', 180, 200, 565, 500)
-cut('week', 'schedule-view@2x', 1340, 745, 970)
-cut('journey', 'growth-journey@2x', 364, 616, 960)
+cut('week', 'schedule-view@2x', 1390, 925, 640)
+cut('journey', 'growth-journey@2x', 554, 722, 580)

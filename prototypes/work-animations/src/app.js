@@ -3,17 +3,17 @@ import LAPTOPS from '../data/laptops.json';
 import { RULE } from './rule.js';
 const $ = (id) => document.getElementById(id), all = (s) => [...document.querySelectorAll(s)], esc = (t) => { const p = document.createElement('p'); p.textContent = t; return p.innerHTML; };
 const SCREENS = [
-  { id: 'today', name: 'As today', what: 'Your green picture, still.' },
+  { id: 'today', name: 'As today', what: 'Your green picture stays still.' },
   { id: 'line', name: 'A. One line', what: 'The squiggle draws itself when the card arrives. On hover it runs off one side and comes back in from the other.' },
-  { id: 'inside', name: 'B. Look inside', pick: 1, what: 'On hover you go into the black of the line and come out in the product: capacity, the week, the pathways. All from your case study.' },
+  { id: 'inside', name: 'B. Look inside', pick: 1, what: 'On hover you go into the black of the line and come out in the product. It shows three screens from your case study: capacity, the week and the pathways.' },
   { id: 'colour', name: 'C. New colour', what: 'The picture rolls round in strips to the next Mondai colour, and the keys take that colour. It keeps the new colour when you leave.' },
-  { id: 'pluck', name: 'D. Plucked', what: 'The line is a string. It bends towards your mouse and rings when you let go.' },
+  { id: 'pluck', name: 'D. Plucked', what: 'The line acts like a string. It bends towards your mouse and rings when you let go.' },
 ];
 const ARRIVALS = [
-  { id: 'none', name: 'As today', what: 'The section is simply there.' },
+  { id: 'none', name: 'As today', what: 'The section is already there when you scroll to it.' },
   { id: 'lines', name: 'Drawn in', what: 'The thin lines draw first, then each card’s words fade in and its object turns to face you, one card after the other.' },
   { id: 'light', name: 'Passing light', what: 'The title lights up letter by letter, then the hover look passes once through all three cards.' },
-  { id: 'open', name: 'Opens up', pick: 1, what: 'Tied to the scroll. The laptop opens, the square and the phone stand up. Scroll back and it closes.' },
+  { id: 'open', name: 'Opens up', pick: 1, what: 'As you scroll in, the laptop opens while the square and the phone stand up. Scroll back and they close again.' },
 ];
 const FIELDS = [['beat', 'One beat', 300, 1500, 1, 'ms'], ['turn', 'Turn', 0, 40, .1, '°'], ['grow', 'Grow', 0, 40, .5, '%'], ['gap', 'Between cards', 0, 1, .05, 'beats'], ['arrive', 'Arriving takes', .5, 4, .25, 'beats']];
 const st = Tool.store('works-motion-v1', { view: 'films', screen: 'inside', arrive: 'open', move: 'shared', rate: 1, laptop: LAPTOPS[0].name, own: null, rule: {}, notes: '', w: innerWidth < 700 ? 390 : innerWidth < 1000 ? 768 : 1440, at: 0 });
@@ -34,12 +34,12 @@ function film(o, k) { return `<article class="film"><video src="films/${k}-${o.i
 const calm = matchMedia('(prefers-reduced-motion: reduce)'); const roll = () => all('.film video').forEach((v) => { v.controls = calm.matches; if (S().view === 'films' && !calm.matches) v.play().catch(() => { v.controls = true; }); else v.pause(); });
 
 // ---- lists, controls
-const row = (o, on, k) => `<button class="row" type="button" data-${k}="${o.id}" aria-current="${on}" title="${esc(o.what)}"><span>${esc(o.name)}</span>${o.pick ? '<i class="pick">my pick</i>' : ''}</button>`;
+const row = (o, on, k) => `<button class="row" type="button" data-${k}="${o.id}" aria-current="${on}" title="${esc(o.what)}"><span>${esc(o.name)}</span>${o.pick ? '<i class="pick">Claude’s pick</i>' : ''}</button>`;
 $('fields').innerHTML = FIELDS.map(([k, n, a, b, s, u]) => `<label class="nf wide"><span class="nl">${n}</span><input type="number" min="${a}" max="${b}" step="${s}" data-f="${k}" style="text-align:right"><span class="u">${u}</span></label>`).join('');
 function draw() {
   const s = S(), sc = SCREENS.find((o) => o.id === s.screen), ar = ARRIVALS.find((o) => o.id === s.arrive);
   $('screens').innerHTML = SCREENS.map((o) => row(o, o.id === s.screen, 'screen')).join(''); $('arrivals').innerHTML = ARRIVALS.map((o) => row(o, o.id === s.arrive, 'arrive')).join('');
-  $('about').textContent = `${sc.what} ${ar.what}`; $('stage').dataset.view = s.view; $('films').hidden = s.view !== 'films'; $('live').hidden = s.view !== 'live'; $('widths').hidden = $('play').hidden = s.view !== 'live'; $('what').textContent = s.view === 'live' ? note || 'Move your mouse over the cards' : '';
+  $('about').textContent = `${s.view === 'live' ? matchMedia('(hover: hover)').matches ? 'Move your mouse over the cards. ' : 'On a phone the screen plays by itself once. ' : ''}${sc.what} ${ar.what}`; $('stage').dataset.view = s.view; $('films').hidden = s.view !== 'films'; $('live').hidden = s.view !== 'live'; $('widths').hidden = $('play').hidden = s.view !== 'live'; $('what').textContent = s.view === 'live' ? note : '';
   for (const [k, v] of [['view', s.view], ['w', s.w], ['move', s.move], ['rate', s.rate]]) all(`[data-${k}]`).forEach((b) => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', String(b.dataset[k] === String(v))));
   $('moveHint').textContent = s.move === 'shared' ? 'Laptop, square and phone turn by the same angle and grow by the same amount, on the same beat.' : 'The laptop turns, the phone tips back and the square only grows.';
   for (const i of all('[data-f]')) { if (document.activeElement !== i) i.value = rule()[i.dataset.f]; i.disabled = s.move !== 'shared' && /turn|grow/.test(i.dataset.f); }
@@ -48,6 +48,7 @@ function draw() {
 }
 const change = (p, again) => { st.set({ ...p, at: Date.now() }); draw(); if (ready) { push(); if (again) setTimeout(() => say({ play: 1 }), 60); } keep(); };
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
+  const near = () => innerWidth <= 900 && setTimeout(() => $('box').scrollIntoView({ block: 'center', behavior: calm.matches ? 'instant' : 'smooth' }), 80); if (d.screen || d.arrive || d.try || d.laptop) near();
   if (d.view) change({ view: d.view }); else if (d.w) { change({ w: +d.w }); setTimeout(() => say({ home: 1 }), 250); } else if (d.move) change({ move: d.move }); else if (d.rate) change({ rate: +d.rate });
   else if (d.screen) change({ screen: d.screen, view: 'live' }, true); else if (d.arrive) change({ arrive: d.arrive, view: 'live' }, true); else if (d.laptop) change({ laptop: d.laptop, view: 'live' });
   else if (d.try) { const [k, v] = d.try.split(':'); change({ [k]: v, view: 'live' }, true); } });
