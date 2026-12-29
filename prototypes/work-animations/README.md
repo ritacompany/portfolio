@@ -12,7 +12,8 @@ Parked in the afternoon and taken up again in the evening. The live site keeps w
 
 - Direction: the turntable with Flick. It turns softly by itself, slower in the middle of the window, and scrolling spins it by its speed.
 - The page opens on that, live, on Fill, without the big title and with the site's smooth scrolling. Five sliders; the rest is folded away. Full screen works as in the mouse tool.
-- Next: Chadwick feels it, then tune it, and only after their yes take it to `site/`.
+- Chadwick felt it: "honestly this is really good". The laptop starts already open, with no opening move.
+- Next: the picture on the laptop's screen, in its own session (branch `claude/laptop-screen`, folder `prototypes/laptop-screen/`). It joins here when it is ready. Only after Chadwick's yes does any of it go to `site/`.
 
 ## What is here
 

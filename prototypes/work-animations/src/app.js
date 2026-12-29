@@ -23,11 +23,14 @@ const ARRIVALS = [
 ];
 const LISTS = [['turn', KINDS, 'turns'], ['scroll', SCROLLS, 'scrolls'], ['arrive', ARRIVALS, 'arrivals']];
 const FIELDS = [['lap', 'Soft turn, once round', 4, 60, 1, 's'], ['calm', 'Slower in the middle', 0, 95, 5, '%'], ['drive', 'Flick strength', .1, 3, .05, 'turns'], ['coast', 'Keeps spinning', 0, 3, .05, 's'], ['push', 'Push from scrolling', 0, 4, .1, 'turns'], ['rest', 'Length of the turn', .2, 1, .02, 'windows'], ['linger', 'Extra time facing you', 0, .9, .05, ''], ['behind', 'Each one follows by', 0, .3, .01, 'turns'], ['turn', 'Hover turn', 0, 40, .1, '°'], ['grow', 'Hover grow', 0, 40, .5, '%'], ['beat', 'Hover takes', 300, 1500, 1, 'ms']];
-const st = Tool.store('works-motion-v4', { view: 'live', title: false, panelHidden: false, turn: 'spin', scroll: 'flick', who: 'all', arrive: 'open', move: 'shared', rate: 1, laptop: LAPTOPS[0].name, owns: [], rule: {}, notes: '', w: 'fill', at: 0 });
+const st = Tool.store('works-motion-v4', { view: 'live', title: false, panelHidden: false, turn: 'spin', scroll: 'flick', who: 'all', arrive: 'none', move: 'shared', rate: 1, laptop: LAPTOPS[0].name, owns: [], rule: {}, notes: '', w: 'fill', at: 0 });
 // what was set before this version: the laptop, the arrival, the hover and the notes come along; the turn and the scroll start from the new default
-const carry = (v) => { const p = {}; for (const k of ['laptop', 'owns', 'arrive', 'notes', 'move', 'who']) if (v?.[k] !== undefined) p[k] = v[k]; const h = Object.fromEntries(['turn', 'grow', 'beat', 'behind'].filter((k) => v?.rule?.[k] !== undefined).map((k) => [k, v.rule[k]])); return { ...p, rule: h, carried: 1 }; };
+const carry = (v) => { const p = {}; for (const k of ['laptop', 'owns', 'notes', 'move', 'who']) if (v?.[k] !== undefined) p[k] = v[k]; const h = Object.fromEntries(['turn', 'grow', 'beat', 'behind'].filter((k) => v?.rule?.[k] !== undefined).map((k) => [k, v.rule[k]])); return { ...p, rule: h, carried: 1 }; };
 if (!st.get().at && !st.get().carried) { let v = null; try { v = JSON.parse(localStorage.getItem('works-motion-v3')); } catch {} if (v?.at) st.set(carry(v)); }
 const S = () => st.get(), rule = () => ({ ...RULE, ...S().rule }), mine = (id) => S().owns.find((l) => 'mine:' + l.name === id), laptop = () => mine(S().laptop) || LAPTOPS.find((l) => l.name === S().laptop) || LAPTOPS[0];
+
+// the laptop is already open when you get there: anyone still on an arrival from before is moved off it once
+if (!st.get().still) st.set({ arrive: 'none', still: 1 });
 
 // ---- the live copy
 let full = false, asked = false; const app = document.querySelector('.app');
@@ -85,7 +88,7 @@ $('send').onclick = () => { const text = words(); Tool.send('Send back to the ch
 // ---- also kept with the page, so another computer opens where he left off
 let db; const doc = async (id) => { db ??= window.claude?.use ? window.claude.use('db').catch(() => null) : Promise.resolve(null); return (await db)?.doc('motion/' + id) || null; }; let t = 0;
 function keep() { clearTimeout(t); t = setTimeout(() => doc('state4').then((d) => d?.set(JSON.parse(JSON.stringify(S())))).catch(() => {}), 900); }
-doc('state4').then(async (d) => { const x = await d?.get(); if (x?.exists || S().at || S().carried) return x; const old = await (await doc('state3'))?.get(); if (old?.exists) { st.set(carry(old.data())); draw(); push(); } return x; }).then((x) => { const v = x?.exists && x.data(); if (v && v.turn && v.at > (S().at || 0)) { const { sideHidden, panelHidden, panelW, w, ...rest } = v; st.set(rest); draw(); push(); } }).catch(() => {});
+doc('state4').then(async (d) => { const x = await d?.get(); if (x?.exists || S().at || S().carried) return x; const old = await (await doc('state3'))?.get(); if (old?.exists) { st.set(carry(old.data())); draw(); push(); } return x; }).then((x) => { const v = x?.exists && x.data(); if (v && v.turn && v.at > (S().at || 0)) { const { sideHidden, panelHidden, panelW, w, ...rest } = v; if (!v.still) Object.assign(rest, { arrive: 'none', still: 1 }); st.set(rest); draw(); push(); } }).catch(() => {});
 addEventListener('keydown', (e) => { if (e.target.closest('input:not([type=range],[type=checkbox]),textarea,dialog') || e.metaKey || e.ctrlKey || e.altKey) return; press(e.key); }); function press(k) { if (k === 'Escape') { if (full) goFull(false); return; } if (String(k).toLowerCase() === 'f') return goFull(!full); const o = KINDS.find((s) => s.name[1] === '.' && s.name[0].toLowerCase() === String(k).toLowerCase()); if (o) pick({ turn: o.id }); }
 // scrolling can only change something that turns: picking a scroll behaviour starts the turntable, and standing still clears it
 function pick(p, again) { if (p.turn === 'still') p.scroll = 'alone'; if (p.turn && p.turn !== 'still' && S().turn === 'still') p.scroll = 'flick'; if (p.scroll && p.scroll !== 'alone' && S().turn === 'still' && !p.turn) p.turn = 'spin'; change({ ...p, view: 'live' }, again); }
