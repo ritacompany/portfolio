@@ -85,7 +85,7 @@ function turning(dt) { // seconds. Says whether anything on screen still turns
   if (self && any && dt > 0) { const now = pushed * (1 - Math.exp(-dt / .8)); pushed -= now; speed = (O.scroll === 'push' ? way : 1) / (O.rule.lap * (O.turn === 'sway' ? .6 : 1)) + now / dt; round += speed * dt; }
   for (const c of cards) {
     const met = !!(c.over || c.auto || c.focus), goes = spins(c); let want = 0, v = 0;
-    if (goes && self) { const place = round - c.i * O.rule.behind; if (!met && c.met) { c.off = c.goal - place; c.off -= Math.round(c.off); } else if (!met) c.off *= Math.exp(-dt / O.rule.rejoin); want = place + c.off; v = speed; } else if (goes) { want = SCROLL[O.scroll].at(at[c.i], c.start); const d = dt > 0 ? (want - c.want) / dt : 0; c.want = want; v = Math.abs(d) < 5 ? d : 0; }
+    if (goes && self) { const place = round - c.i * O.rule.behind; if (!met && c.met) { c.off = c.goal - place; c.off -= Math.round(c.off); } else if (!met) c.off *= Math.exp(-dt / O.rule.rejoin); want = place + c.off; v = speed; } else if (goes) { want = SCROLL[O.scroll].at(at[c.i], c.start, O.rule); const d = dt > 0 ? (want - c.want) / dt : 0; c.want = want; v = Math.abs(d) < 5 ? d : 0; }
     if (met && !c.met) c.goal = Math.round(c.turn.t + c.turn.v * .15); c.met = met;
     if (met) { want = c.goal; v = 0; } else want += Math.round(c.turn.t - want); // the same facing, on whichever lap it is on
     if (!c.on) { c.turn.set(want); continue; }
@@ -170,7 +170,7 @@ function set(m) {
   if (m.move) { O.move = m.move; drawnAs = phoneAs = ''; } if (m.laptop) { O.laptop = clean(m.laptop); drawnAs = ''; if (L) stand(); }
   if (m.who) O.who = m.who; if (m.title !== undefined && (!!m.title !== O.title || !stats.set)) { O.title = !!m.title; again = true; } section.classList.toggle('no-title', !O.title); if (m.turn && TURNS[m.turn] && m.turn !== O.turn) { O.turn = m.turn; round = pushed = 0; for (const c of cards) { c.turn.set(0); c.off = c.want = 0; } if (L) stand(); }
   // another scroll behaviour takes over from exactly where the objects are: nothing jumps and the page stays put
-  if (m.scroll && SCROLL[m.scroll] && m.scroll !== O.scroll) { O.scroll = m.scroll; pushed = 0; for (const c of cards) { c.off = c.turn.t - (round - c.i * O.rule.behind); c.off -= Math.round(c.off); c.want = alone() ? 0 : SCROLL[O.scroll].at(inView(c), c.start); } }
+  if (m.scroll && SCROLL[m.scroll] && m.scroll !== O.scroll) { O.scroll = m.scroll; pushed = 0; for (const c of cards) { c.off = c.turn.t - (round - c.i * O.rule.behind); c.off -= Math.round(c.off); c.want = alone() ? 0 : SCROLL[O.scroll].at(inView(c), c.start, O.rule); } }
   if (m.arrive && ARRIVE[m.arrive] && (m.arrive !== O.arrive || !stats.set)) { O.arrive = m.arrive; again = true; }
   stats.set = true; stats.look = (stats.look || 0) + 1; if (again) { reset(); settleAll(); } kick();
 }
@@ -182,12 +182,12 @@ let ride = 0; const lenis = () => window.__hm?.lenis, jump = (y) => (lenis() ? l
 function play() { cancelAnimationFrame(ride); const s = section.getBoundingClientRect().top + scrollY, g = grid.getBoundingClientRect(), vh = innerHeight, from = Math.max(0, s - vh * 1.02), one = g.height < vh * 1.25, to = one ? (O.title ? Math.min(s, (g.top + g.bottom) / 2 + scrollY - vh * .58) : middle()) : g.bottom + scrollY - vh * .88; jump(from); reset(); const ms = (one ? 3400 : 7500) / O.rate; let t0 = 0;
   const go = (t) => { t0 ||= t; const k = clamp((t - t0 - 250) / ms); jump(mix(from, to, SCRUB(k))); check(); if (k < 1) ride = requestAnimationFrame(go); else tell({ played: 1 }); }; ride = requestAnimationFrame(go); }
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => cancelAnimationFrame(ride), { passive: true, capture: true });
-addEventListener('message', (e) => { if (e.source !== parent || !e.data?.work) return; if (e.data.set) set(e.data.set); if (e.data.play) play(); if (e.data.home) { cancelAnimationFrame(ride); jump(middle()); } }); Object.assign(stats, { set1: set, play, reset, check, settleAll });
+addEventListener('message', (e) => { if (e.source !== parent || !e.data?.work) return; if (e.data.set) set(e.data.set); if (e.data.play) play(); if (e.data.look) { const m = (c) => { const r = c.el.getBoundingClientRect(); return r.top + r.height / 2; }, near = cards.map(m).sort((a, b) => Math.abs(a - innerHeight / 2) - Math.abs(b - innerHeight / 2))[0]; cancelAnimationFrame(ride); jump(at_() + near - e.data.look / 2); } /* the card nearest the middle goes to the middle of what the controls leave free */ if (e.data.home) { cancelAnimationFrame(ride); jump(middle()); } }); Object.assign(stats, { set1: set, play, reset, check, settleAll });
 addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && (a.getAttribute('href') || '#') === '#') { e.preventDefault(); e.stopPropagation(); } }, true); // this copy is one page
-addEventListener('keydown', (e) => { if (/^[a-c]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) tell({ key: e.key }); });
+addEventListener('keydown', (e) => { if (/^([a-cf]|Escape)$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) tell({ key: e.key }); });
 // everything above the cards changes height with the width, so a new width would push them out of view: keep them where they were in the window
-let tw = innerWidth, place = null; const from = () => { const g = grid.getBoundingClientRect(); return (g.top + g.height / 2) / innerHeight - .5; }, note = () => { if (tw === innerWidth) place = from(); };
-const stay = () => { if (tw === innerWidth) return; tw = innerWidth; if (place !== null && Math.abs(place) < .9) { cancelAnimationFrame(ride); window.__hm?.lenis?.resize(); jump(at_() + (from() - place) * innerHeight); } };
+let tw = innerWidth, th = innerHeight, place = null; const from = () => { const g = grid.getBoundingClientRect(); return (g.top + g.height / 2) / innerHeight - .5; }, note = () => { if (tw === innerWidth && th === innerHeight) place = from(); };
+const stay = () => { if (tw === innerWidth && th === innerHeight) return; tw = innerWidth; th = innerHeight; if (place !== null && Math.abs(place) < .9) { cancelAnimationFrame(ride); window.__hm?.lenis?.resize(); jump(at_() + (from() - place) * innerHeight); } };
 const again = () => { fit(); measure(); drawnAs = phoneAs = ''; drawLines(); check(); kick(); }; addEventListener('scroll', note, { passive: true }); addEventListener('resize', stay); const ro = new ResizeObserver(again); CARDS.forEach((c) => ro.observe(c)); ro.observe(title); addEventListener('scroll', check, { passive: true }); addEventListener('resize', again); document.fonts?.ready.then(again);
 
 const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });

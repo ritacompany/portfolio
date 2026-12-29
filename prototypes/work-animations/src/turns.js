@@ -15,8 +15,8 @@ export const TURNS = {
 export const SCROLL = {
   alone: {}, // it turns by itself and scrolling changes nothing
   push: {},  // it turns by itself, scrolling adds to it, and scrolling up sends it the other way
-  drive: { at: (s, start) => s - start },
-  settle: { at: (s, start) => { const lo = Math.min(-.06, start), hi = .24; return s < lo ? -.5 * SCRUB(clamp((lo - s) / .56)) : s > hi ? .5 * SCRUB(clamp((s - hi) / .56)) : 0; } },
+  drive: { at: (s, start, rule) => (s - start) * rule.drive },
+  settle: { at: (s, start, rule) => { const lo = Math.min(-.06, start), hi = .24; return s < lo ? -.5 * SCRUB(clamp((lo - s) / rule.rest)) : s > hi ? .5 * SCRUB(clamp((s - hi) / rule.rest)) : 0; } },
 };
 // one object's turn. It chases where it should be on a spring that knows how fast that is moving, so it never lags, jumps or starts over
 export class Turn {

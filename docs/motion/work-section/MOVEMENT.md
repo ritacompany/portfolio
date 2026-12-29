@@ -30,8 +30,13 @@ Four behaviours to choose from. Each works with any turn.
 
 - **Nothing.** It turns by itself.
 - **Pushes it.** It turns by itself. One window of scrolling adds 0.8 turns, spread over about two seconds. Scrolling up sends it the other way and it keeps going that way.
-- **Drives it.** One window of scrolling is one turn. It stops when you stop.
+- **Drives it.** One window of scrolling is one turn (`drive`). It stops when you stop.
 - **Brings it to rest.** It comes in with its back to you, makes half a turn and stops facing you when the card is 6 percent of the window below the middle. It starts to turn away again 24 percent above it.
+
+| Name | Value | What it is |
+|---|---|---|
+| drive | 1 | Turns in one window of scrolling when the scroll drives it |
+| rest | 0.56 | How much of a window the half turn takes when the scroll brings it to rest. Smaller starts later, with more of the card in view |
 
 A card that is already in view before anyone scrolls starts out facing you.
 

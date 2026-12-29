@@ -85,4 +85,6 @@ Open:
 Later the same day:
 - The live page has a Fill size and opens on it: all the room at real size, checked from 390 to 2560 wide and while the window or the side panels change.
 - Chadwick parked the works section: the live site keeps what it has for now.
-- One check, that the front looks the same with and without the light behind it, missed once in its last 24 runs on a busy computer. The miss could not be made to happen again.
+- One check, that the front looks the same with and without the light behind it, missed once in its last 24 runs on a busy computer. Found later: the check stopped the clock while one frame was still on its way and photographed the frame before. The page was right; the check now waits.
+- Full screen, their ask: "And then like I click controls and bottom full screen mod, I could like open the control panels like where I do the editing". Built the way the mouse tool does it, with a slider for every number and two new ones: turns in one window of scroll for Drives it, and length of the turn for Brings it to rest. Looked at on 1440 and 390. On a phone the open controls covered the laptop and could not be closed; both fixed.
+- On a very slow computer the laptop is drawn with fewer pixels and faint dots show across its screen while it turns. At normal speed the screen is clean.

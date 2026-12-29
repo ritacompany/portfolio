@@ -11,7 +11,7 @@ Nothing under `site/` or `prototypes/laptop-designer/` is changed. The shared ru
 Chadwick: "thanks we will keep these for later i actually currently liek wht i have". The live site keeps what it has, and nothing new starts here until they come back to it.
 
 - Favourite so far: the turntable.
-- Still to be felt by hand: Pushes it, Drives it and Brings it to rest. The page opens ready for that, without the big title and with the site's smooth scrolling. It opens on Fill, their ask the same day: the live page takes all the room at its real size and follows the window.
+- Still to be felt by hand: Pushes it, Drives it and Brings it to rest. The page opens ready for that, without the big title and with the site's smooth scrolling. It opens on Fill, their ask the same day: the live page takes all the room at its real size and follows the window. Full screen works as in the mouse tool: a small bar at the bottom, and Controls opens the sliders on top of the page.
 - Then: tune the one they pick and only after their yes take it to `site/`.
 - Known: Brings it to rest does most of its turning at the edge of the window, so it can look almost still. Drives it can stop on a back.
 
