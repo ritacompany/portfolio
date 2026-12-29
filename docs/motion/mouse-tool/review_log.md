@@ -31,3 +31,8 @@ Fresh eyes: a Sonnet reviewer on 16 strips, the five big looks among them. It ca
 - P1: small dot with label: corners changed after the size had settled. Fixed.
 - P2: let go: letters vanish under the shrinking flood for a frame or two. That is today's own press. Left.
 - P2: solid big shapes hide most of the laptop. That is Chadwick's call; two looks keep it in view.
+
+## Round 5
+Fresh eyes: Chadwick, 29 December: "it shouldnt be big enough to hide it."
+- P1: the five shapes were 200 to 280 px and hid the laptop. They are 84 to 112 px now, looked at over the real laptop and phone. Fixed.
+- P1: black shapes ran into the black wave on the laptop's screen. Circle, arrow and flower are white now, like the dot they grow from. Fixed.
