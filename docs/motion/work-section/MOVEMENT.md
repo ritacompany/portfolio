@@ -28,9 +28,9 @@ Three kinds to choose from. Each goes round the object's own middle, which stays
 Four behaviours to choose from. Each works with any turn.
 
 - **Nothing.** It turns by itself.
-- **Pushes it.** It turns by itself. One window of scrolling adds 1.2 turns, spread over about a second. Scrolling up sends it the other way and it keeps going that way.
+- **Pushes it.** It turns by itself. One window of scrolling adds 0.8 turns, spread over about two seconds. Scrolling up sends it the other way and it keeps going that way.
 - **Drives it.** One window of scrolling is one turn. It stops when you stop.
-- **Brings it to rest.** It turns once as it comes in and stops facing you when the card is 6 percent of the window below the middle. It starts to turn away again 24 percent above it.
+- **Brings it to rest.** It comes in with its back to you, makes half a turn and stops facing you when the card is 6 percent of the window below the middle. It starts to turn away again 24 percent above it.
 
 A card that is already in view before anyone scrolls starts out facing you.
 
@@ -43,7 +43,7 @@ A card that is already in view before anyone scrolls starts out facing you.
 | grow | 13.5% | How much bigger it gets |
 | sink | 14% | Only when the objects stand still: the share of the growth that goes down. Turning, they grow from the middle |
 | chase | 6 | How firmly an object goes to where it should be. It takes about a beat |
-| rejoin | 4 s | How gently it falls back in with the others afterwards |
+| rejoin | 1.5 s | How gently it falls back in with the others afterwards |
 
 - It takes the short way round, forwards or back, and starts in the same frame as the colour.
 - Everything reverses from where it is. Nothing jumps or starts over.

@@ -29,3 +29,28 @@ Fresh eyes: the same list, checked again by the builder on new strips of the cha
 - P1: the pop up label can cover the laptop's screen when the mouse is on it. It belongs to the mouse tool session.
 - P2: One line starts and ends as a small chip.
 - P2: the turn in Drawn in is small.
+
+## Round 3, the objects
+
+The screen ideas of rounds 1 and 2 are out: Chadwick has their own plans for the screen. This round is about how the objects turn.
+
+Fresh eyes: saw full circles end over end and on the spot, a sway and three scroll behaviours as listed, no floor, and picked the turntable with scrolling pushing it.
+
+Found and fixed:
+- After a hover the object stayed out of step with the others for seconds. It is back with them in about two.
+- Bring it to rest spun once round in two thirds of a second. It now makes half a turn, from its back to its front.
+- A small scroll threw the objects through a whole turn. The push is a third smaller and eases off over twice the time.
+- A black lid almost vanished on the black card. A dark laptop gets more light while its back is to you.
+- Tall laptops ran into the card's name while going end over end. They are made just small enough to fit.
+
+Two fresh testers used the page in a real browser:
+- A scroll choice did nothing while the turn was set to As today. It now starts the turntable.
+- On a phone the preview scrolled away while choosing. It stays at the top.
+- The first Try it on your page jumped. It waits for the page and then scrolls.
+- A new width during an arrival ended below the cards. It ends on them.
+
+Open:
+- P1: with Drives it, someone who stops scrolling early is left looking at a back. That is how it works by nature.
+- P2: the white square is flat, so it thins to a line when it is edge on.
+- P2: the backs and undersides of the laptops are plain.
+- P2: at the highest hover numbers in the panel the laptop covers the card's name.

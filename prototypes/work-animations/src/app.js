@@ -12,7 +12,7 @@ const SCROLLS = [
   { id: 'alone', name: 'Nothing', what: 'Scrolling changes nothing. The turning goes on by itself.' },
   { id: 'push', name: 'Pushes it', pick: 1, what: 'It turns by itself. Scrolling down gives it a push and scrolling up sends it the other way.' },
   { id: 'drive', name: 'Drives it', what: 'It only turns while you scroll. Stop and it stops, scroll back and it turns back.' },
-  { id: 'settle', name: 'Brings it to rest', what: 'It turns as it comes in, then stops facing you when the cards reach the middle. It turns away again as you leave.' },
+  { id: 'settle', name: 'Brings it to rest', what: 'It comes in with its back to you, turns round as you scroll and stops facing you when the cards reach the middle. It turns away again as you leave.' },
 ];
 const ARRIVALS = [
   { id: 'none', name: 'As today', what: 'The section is already there when you scroll to it.' },
@@ -26,12 +26,12 @@ const st = Tool.store('works-motion-v2', { view: 'films', turn: 'spin', scroll: 
 const S = () => st.get(), rule = () => ({ ...RULE, ...S().rule }), mine = (id) => S().owns.find((l) => 'mine:' + l.name === id), laptop = () => mine(S().laptop) || LAPTOPS.find((l) => l.name === S().laptop) || LAPTOPS[0];
 
 // ---- the live copy
-let ready = false, after = null; const frame = $('frame'), say = (m) => frame.contentWindow?.postMessage({ work: 1, ...m }, '*');
+let ready = false, playFirst = false; const frame = $('frame'), say = (m) => frame.contentWindow?.postMessage({ work: 1, ...m }, '*');
 const push = () => ready && say({ set: { turn: S().turn, scroll: S().scroll, who: S().who, arrive: S().arrive, move: S().move, rate: S().rate, rule: rule(), laptop: laptop().s } });
 const load = () => { if (!frame.getAttribute('src')) { $('wait').textContent = 'Loading your page'; frame.src = 'home/page.html'; setTimeout(() => { if (!ready) $('wait').textContent = 'Still loading. The 3D parts can take a moment.'; }, 12000); } };
-addEventListener('message', (e) => { if (e.source !== frame.contentWindow || !e.data?.work) return; if (e.data.key) press(e.data.key); if (e.data.ready) { ready = true; push(); say({ home: 1 }); $('wait').hidden = true; if (e.data.reduced) note = 'Your computer asks for less motion, so everything stays at rest.'; draw(); } });
+addEventListener('message', (e) => { if (e.source !== frame.contentWindow || !e.data?.work) return; if (e.data.key) press(e.data.key); if (e.data.ready) { ready = true; push(); say({ home: 1 }); $('wait').hidden = true; if (playFirst) setTimeout(() => say({ play: 1 }), 500); if (e.data.reduced) note = 'Your computer asks for less motion, so everything stays at rest.'; draw(); } });
 let note = '';
-function fit() { if (S().view !== 'live') return; const w = S().w, h = w === 390 ? 844 : w === 768 ? 1024 : 900, live = $('live'), W = live.clientWidth, H = innerWidth > 900 ? live.clientHeight : innerHeight * .78, k = Math.min(1, W / w, H / h); Object.assign(frame.style, { width: w + 'px', height: h + 'px', transform: `scale(${k})` }); Object.assign($('box').style, { width: w * k + 'px', height: h * k + 'px' }); }
+function fit() { if (S().view !== 'live') return; const w = S().w, h = w === 390 ? 844 : w === 768 ? 1024 : 900, live = $('live'), W = live.clientWidth, H = innerWidth > 900 ? live.clientHeight : innerHeight * .5, k = Math.min(1, W / w, H / h); Object.assign(frame.style, { width: w + 'px', height: h + 'px', transform: `scale(${k})` }); Object.assign($('box').style, { width: w * k + 'px', height: h * k + 'px' }); }
 new ResizeObserver(fit).observe($('stage')); addEventListener('resize', fit);
 
 // ---- the films
@@ -47,19 +47,18 @@ function draw() {
   const s = S(), touch = !matchMedia('(hover: hover)').matches;
   for (const [k, list, box] of LISTS) $(box).innerHTML = list.map((o) => row(o, o.id === s[k], k)).join('');
   $('about').textContent = LISTS.slice(0, 2).map(([k, list]) => list.find((o) => o.id === s[k]).what).join(' '); $('hoverHint').textContent = touch ? 'With no mouse the objects just turn. A tap opens the case study.' : 'Move your mouse over a card and its object comes round to face you.';
- $('stage').dataset.view = s.view; $('films').hidden = s.view !== 'films'; $('live').hidden = s.view !== 'live'; $('widths').hidden = $('play').hidden = s.view !== 'live'; $('what').textContent = s.view === 'live' ? note : '';
+ $('stage').dataset.view = document.querySelector('.app').dataset.view = s.view; $('films').hidden = s.view !== 'films'; $('live').hidden = s.view !== 'live'; $('widths').hidden = $('play').hidden = s.view !== 'live'; $('what').textContent = s.view === 'live' ? note : '';
   for (const [k, v] of [['view', s.view], ['w', s.w], ['move', s.move], ['rate', s.rate], ['who', s.who]]) all(`[data-${k}]`).forEach((b) => b.tagName === 'BUTTON' && b.setAttribute('aria-pressed', String(b.dataset[k] === String(v))));
   $('moveHint').textContent = s.move === 'shared' ? 'Laptop, square and phone turn by the same angle and grow by the same amount, on the same beat.' : 'The laptop turns, the phone tips back and the square only grows.';
   for (const i of all('[data-f]')) { if (document.activeElement !== i) i.value = rule()[i.dataset.f]; i.disabled = (s.move !== 'shared' && /^(turn|grow)$/.test(i.dataset.f)) || (s.turn === 'still' && /lap|linger|push|behind/.test(i.dataset.f)) || (s.scroll !== 'push' && i.dataset.f === 'push') || (/drive|settle/.test(s.scroll) && /lap|behind/.test(i.dataset.f)) || (s.turn === 'sway' && i.dataset.f === 'linger'); }
   $('laptops').innerHTML = [...s.owns.map((l) => ({ name: l.name, id: 'mine:' + l.name })), ...LAPTOPS.map((l) => ({ ...l, id: l.name }))].map((l) => `<button class="row" type="button" data-laptop="${esc(l.id)}" aria-current="${l.id === s.laptop}"><span>${esc(l.name)}</span>${l.mine || l.id.startsWith('mine:') ? '<i>yours</i>' : ''}</button>${l.id.startsWith('mine:') ? `<button class="ib" type="button" data-drop="${esc(l.id)}" aria-label="Remove ${esc(l.name)}" title="Remove"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 6l8 8M14 6l-8 8"/></svg></button>` : ''}`).map((h) => `<div class="lrow">${h}</div>`).join('');
   if (document.activeElement !== $('notes')) $('notes').value = s.notes; if (s.view === 'live') load(); fit(); roll();
 }
-const change = (p, again) => { st.set({ ...p, at: Date.now() }); draw(); if (ready) { push(); if (again) setTimeout(() => say({ play: 1 }), 60); } keep(); };
+const change = (p, again) => { st.set({ ...p, at: Date.now() }); draw(); if (ready) { push(); if (again) setTimeout(() => say({ play: 1 }), 60); } else playFirst = !!again; keep(); };
 document.addEventListener('click', (e) => { const b = e.target.closest('button'); if (!b) return; const d = b.dataset;
-  const near = () => innerWidth <= 900 && setTimeout(() => $('box').scrollIntoView({ block: 'center', behavior: calm.matches ? 'instant' : 'smooth' }), 80); if (d.turn || d.scroll || d.arrive || d.try || d.laptop) near();
-  if (d.view) change({ view: d.view }); else if (d.w) { change({ w: +d.w }); setTimeout(() => say({ home: 1 }), 250); } else if (d.move) change({ move: d.move }); else if (d.rate) change({ rate: +d.rate });
-  else if (d.who) change({ who: d.who }); else if (d.turn) change({ turn: d.turn, view: 'live' }); else if (d.scroll) change({ scroll: d.scroll, view: 'live' }, d.scroll !== 'alone'); else if (d.arrive) change({ arrive: d.arrive, view: 'live' }, true); else if (d.drop) { const owns = S().owns.filter((l) => 'mine:' + l.name !== d.drop); change({ owns, laptop: S().laptop === d.drop ? LAPTOPS[0].name : S().laptop }); } else if (d.laptop) change({ laptop: d.laptop, view: 'live' });
-  else if (d.try) { const [k, v] = d.try.split(':'); change({ [k]: v, view: 'live' }, k !== 'turn'); } });
+    if (d.view) change({ view: d.view }); else if (d.w) { change({ w: +d.w }); setTimeout(() => say({ home: 1 }), 250); } else if (d.move) change({ move: d.move }); else if (d.rate) change({ rate: +d.rate });
+  else if (d.who) change({ who: d.who }); else if (d.turn) pick({ turn: d.turn }); else if (d.scroll) pick({ scroll: d.scroll }, d.scroll !== 'alone'); else if (d.arrive) change({ arrive: d.arrive, view: 'live' }, true); else if (d.drop) { const owns = S().owns.filter((l) => 'mine:' + l.name !== d.drop); change({ owns, laptop: S().laptop === d.drop ? LAPTOPS[0].name : S().laptop }); } else if (d.laptop) change({ laptop: d.laptop, view: 'live' });
+  else if (d.try) { const [k, v] = d.try.split(':'); pick({ [k]: v }, k !== 'turn'); } });
 all('[data-f]').forEach((i) => { i.addEventListener('input', () => { const v = +i.value; if (i.value === '' || !Number.isFinite(v)) return; change({ rule: { ...S().rule, [i.dataset.f]: Math.max(+i.min, Math.min(+i.max, v)) } }); }); i.addEventListener('blur', () => { i.value = rule()[i.dataset.f]; }); });
 $('play').onclick = () => say({ play: 1 }); $('reset').onclick = () => change({ rule: {} }); $('notes').oninput = () => { st.set({ notes: $('notes').value, at: Date.now() }); keep(); };
 
@@ -77,5 +76,7 @@ $('send').onclick = () => { const text = words(); Tool.send('Send back to the ch
 let db; const doc = async (id) => { db ??= window.claude?.use ? window.claude.use('db').catch(() => null) : Promise.resolve(null); return (await db)?.doc('motion/' + id) || null; }; let t = 0;
 function keep() { clearTimeout(t); t = setTimeout(() => doc('state2').then((d) => d?.set(JSON.parse(JSON.stringify(S())))).catch(() => {}), 900); }
 doc('state2').then((d) => d?.get()).then((x) => { const v = x?.exists && x.data(); if (v && v.turn && v.at > (S().at || 0)) { const { sideHidden, panelHidden, panelW, w, ...rest } = v; st.set(rest); draw(); push(); } }).catch(() => {});
-addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,dialog') || e.metaKey || e.ctrlKey || e.altKey) return; press(e.key); }); function press(k) { const o = KINDS.find((s) => s.name[1] === '.' && s.name[0].toLowerCase() === String(k).toLowerCase()); if (o) change({ turn: o.id, view: 'live' }); }
+addEventListener('keydown', (e) => { if (e.target.closest('input,textarea,dialog') || e.metaKey || e.ctrlKey || e.altKey) return; press(e.key); }); function press(k) { const o = KINDS.find((s) => s.name[1] === '.' && s.name[0].toLowerCase() === String(k).toLowerCase()); if (o) pick({ turn: o.id }); }
+// scrolling can only change something that turns: picking a scroll behaviour starts the turntable, and standing still clears it
+function pick(p, again) { if (p.turn === 'still') p.scroll = 'alone'; if (p.scroll && p.scroll !== 'alone' && S().turn === 'still' && !p.turn) p.turn = 'spin'; change({ ...p, view: 'live' }, again); }
 Tool.shell(st); Tool.tabs(st); Tool.numbers(); draw(); window.__tool = { S, change, words, get ready() { return ready; } };

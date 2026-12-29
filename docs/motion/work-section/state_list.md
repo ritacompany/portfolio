@@ -9,7 +9,7 @@
 - 0 to 0.5 s nobody scrolls, to 3.1 s scroll down until the cards are in the middle, to 4.9 s nobody scrolls, to 6 s a little further, to 6.6 s nobody scrolls, to 9.2 s scroll back up.
 - Pushes it: turning all the time, faster while scrolling down, the other way after scrolling up.
 - Drives it: only turns while the page moves and turns back on the way up.
-- Brings it to rest: turns in once, stands still facing you in the middle, turns out on the way up.
+- Brings it to rest: turns in from its back, stands still facing you in the middle, turns out on the way up.
 
 ## How the section arrives (films arrive-*)
 - Drawn in: lines draw, letters fade in place, each card's object fades in from slightly turned away.
