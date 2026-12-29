@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 257 184" width="257" height="184">
+<g data-name="The test drive">
+ <g data-name="Road">
+  <path data-name="Outline" d="M90.39,63.85l129.9,75v7l-53.69,31l-129.9,-75v-7z" fill="#000" class="outline" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Road slab">
+   <path data-name="Sides" d="M90.39,63.85l129.9,75v7l-53.69,31l-129.9,-75v-7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Edges" d="M220.29,138.85v7M166.6,169.85v7M36.7,94.85v7" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M90.39,63.85l129.9,75l-53.69,31l-129.9,-75z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Kerb" d="M80.86,69.35l129.91,75M40.16,92.85l129.9,75" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+ <path data-name="Road dashes" d="M151.88,132.35l12.12,7l-2.6,1.5l-12.12,-7zM173.53,144.85l12.12,7l-2.6,1.5l-12.12,-7z" fill="#fff" stroke="none"/>
+ <g data-name="Street lights">
+  <g data-name="Light 1">
+   <path data-name="Outline" d="M101.66,72.85c0.41,-0.24 0.88,-0.42 1.38,-0.56v-39.54l-2.9,1.67v3.92c0,0.18 -0.04,0.36 -0.12,0.54c-0.16,0.35 -0.48,0.69 -0.96,0.96l-6.93,4c-1.43,0.83 -3.76,0.83 -5.19,0l-3.47,-2c-0.43,-0.25 -0.73,-0.54 -0.9,-0.86c-0.13,-0.23 -0.18,-0.48 -0.17,-0.72v-4.84c-0.02,-0.24 0.04,-0.49 0.17,-0.72c0.17,-0.32 0.47,-0.61 0.9,-0.86l6.93,-4c1.43,-0.83 3.76,-0.83 5.2,0l1.12,0.65l8.66,-5l2.95,1.7v2.5l-1.13,0.65v41.94c0.5,0.14 0.97,0.32 1.39,0.56c0.99,0.57 1.47,1.34 1.43,2.09v2.32c0.04,0.75 -0.44,1.52 -1.43,2.09c-1.92,1.1 -5.02,1.1 -6.93,0c-0.96,-0.55 -1.44,-1.28 -1.44,-2v-2.5c0,-0.72 0.48,-1.45 1.44,-2z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Lamp foot">
+    <path data-name="Sides" d="M101.66,72.85c1.91,-1.1 5.01,-1.1 6.93,0c0.99,0.57 1.47,1.34 1.43,2.09v2.32c0.04,0.75 -0.44,1.52 -1.43,2.09c-1.92,1.1 -5.02,1.1 -6.93,0c-0.96,-0.55 -1.44,-1.28 -1.44,-2v-2.5c0,-0.72 0.48,-1.45 1.44,-2z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M108.58,76.85c-1.92,1.1 -5.02,1.1 -6.93,0c-1.91,-1.1 -1.91,-2.9 0,-4c1.91,-1.1 5.01,-1.1 6.93,0c1.91,1.1 1.91,2.9 0,4z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp pole">
+    <path data-name="Sides" d="M103.64,28.5c0.81,-0.47 2.13,-0.47 2.94,0c0.19,0.11 0.33,0.23 0.43,0.36c0.14,0.18 0.2,0.38 0.18,0.57v45.83c0.02,0.19 -0.04,0.39 -0.18,0.57c-0.1,0.13 -0.25,0.26 -0.43,0.36c-0.81,0.47 -2.13,0.47 -2.94,0c-0.41,-0.23 -0.61,-0.54 -0.61,-0.85v-46c0,-0.31 0.2,-0.62 0.61,-0.85z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M106.58,30.2c-0.81,0.47 -2.13,0.47 -2.94,0c-0.81,-0.47 -0.81,-1.23 0,-1.7c0.81,-0.47 2.13,-0.47 2.94,0c0.82,0.47 0.82,1.23 0,1.7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp arm">
+    <path data-name="Sides" d="M105.38,25.5l2.95,1.7v2.5l-14.73,8.5l-2.94,-1.7v-2.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Edges" d="M108.33,27.2v2.5M93.59,35.7v2.5M90.66,34v2.5" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M105.38,25.5l2.95,1.7l-14.73,8.5l-2.94,-1.7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp head">
+    <path data-name="Sides" d="M95.59,29.85l3.46,2c0.48,0.27 0.8,0.61 0.96,0.96c0.08,0.18 0.12,0.36 0.12,0.54v5c0,0.18 -0.04,0.36 -0.12,0.54c-0.16,0.35 -0.48,0.69 -0.96,0.96l-6.93,4c-1.43,0.83 -3.76,0.83 -5.19,0l-3.47,-2c-0.43,-0.25 -0.73,-0.54 -0.9,-0.86c-0.13,-0.23 -0.18,-0.48 -0.17,-0.72v-4.84c-0.02,-0.24 0.04,-0.49 0.17,-0.72c0.17,-0.32 0.47,-0.61 0.9,-0.86l6.93,-4c1.43,-0.83 3.76,-0.83 5.2,0z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M95.59,29.85l3.46,2c1.44,0.83 1.44,2.17 0,3l-6.93,4c-1.43,0.83 -3.76,0.83 -5.19,0l-3.47,-2c-1.43,-0.83 -1.43,-2.17 0,-3l6.93,-4c1.43,-0.83 3.76,-0.83 5.2,0z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Light 2">
+   <path data-name="Outline" d="M145.25,100.94c-0.04,-0.75 0.44,-1.52 1.43,-2.09c0.41,-0.24 0.88,-0.42 1.38,-0.56v-39.54l-2.9,1.67v3.92c0,0.18 -0.04,0.36 -0.12,0.54c-0.16,0.35 -0.48,0.69 -0.96,0.96l-6.92,4c-1.44,0.83 -3.77,0.83 -5.2,0l-3.46,-2c-0.48,-0.27 -0.8,-0.61 -0.96,-0.96c-0.08,-0.18 -0.12,-0.36 -0.12,-0.54v-5c0,-0.18 0.04,-0.36 0.12,-0.54c0.16,-0.35 0.48,-0.69 0.96,-0.96l6.92,-4c1.44,-0.83 3.76,-0.83 5.2,0l1.12,0.65l8.67,-5l2.94,1.7v2.5l-1.12,0.65v41.94c0.5,0.13 0.97,0.32 1.38,0.56c0.39,0.22 0.7,0.47 0.93,0.74c0.36,0.42 0.53,0.89 0.5,1.35v2.32c0.03,0.46 -0.14,0.93 -0.5,1.35c-0.23,0.27 -0.54,0.52 -0.93,0.74c-1.91,1.1 -5.02,1.1 -6.93,0c-0.99,-0.57 -1.47,-1.34 -1.43,-2.09z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Lamp foot">
+    <path data-name="Sides" d="M145.25,100.94c-0.04,-0.75 0.44,-1.52 1.43,-2.09c1.91,-1.1 5.02,-1.1 6.93,0c0.39,0.22 0.7,0.47 0.93,0.74c0.36,0.42 0.53,0.89 0.5,1.35v2.32c0.03,0.46 -0.14,0.93 -0.5,1.35c-0.23,0.27 -0.54,0.52 -0.93,0.74c-1.91,1.1 -5.02,1.1 -6.93,0c-0.99,-0.57 -1.47,-1.34 -1.43,-2.09z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M153.62,102.85c-1.91,1.1 -5.02,1.1 -6.93,0c-1.91,-1.1 -1.91,-2.9 0,-4c1.91,-1.1 5.02,-1.1 6.93,0c1.91,1.1 1.91,2.9 0,4z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp pole">
+    <path data-name="Sides" d="M148.68,54.5c0.82,-0.47 2.13,-0.47 2.95,0c0.4,0.23 0.61,0.54 0.61,0.85v46c0,0.31 -0.21,0.62 -0.61,0.85c-0.82,0.47 -2.13,0.47 -2.95,0c-0.4,-0.23 -0.61,-0.54 -0.61,-0.85v-46c0,-0.31 0.21,-0.62 0.61,-0.85z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M151.63,56.2c-0.82,0.47 -2.13,0.47 -2.95,0c-0.81,-0.47 -0.81,-1.23 0,-1.7c0.82,-0.47 2.13,-0.47 2.95,0c0.81,0.47 0.81,1.23 0,1.7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp arm">
+    <path data-name="Sides" d="M150.41,51.5l2.94,1.7v2.5l-14.72,8.5l-2.95,-1.7v-2.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Edges" d="M153.35,53.2v2.5M138.63,61.7v2.5M135.69,60v2.5" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M150.41,51.5l2.94,1.7l-14.72,8.5l-2.95,-1.7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp head">
+    <path data-name="Sides" d="M140.63,55.85l3.46,2c0.48,0.27 0.8,0.61 0.96,0.96c0.08,0.18 0.12,0.36 0.12,0.54v5c0,0.18 -0.04,0.36 -0.12,0.54c-0.16,0.35 -0.48,0.69 -0.96,0.96l-6.92,4c-1.44,0.83 -3.77,0.83 -5.2,0l-3.46,-2c-0.48,-0.27 -0.8,-0.61 -0.96,-0.96c-0.08,-0.18 -0.12,-0.36 -0.12,-0.54v-5c0,-0.18 0.04,-0.36 0.12,-0.54c0.16,-0.35 0.48,-0.69 0.96,-0.96l6.92,-4c1.44,-0.83 3.76,-0.83 5.2,0z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M140.63,55.85l3.46,2c1.44,0.83 1.44,2.17 0,3l-6.92,4c-1.44,0.83 -3.77,0.83 -5.2,0l-3.46,-2c-1.44,-0.83 -1.44,-2.17 0,-3l6.92,-4c1.44,-0.83 3.76,-0.83 5.2,0z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Light 3">
+   <path data-name="Outline" d="M190.28,126.94c-0.04,-0.75 0.44,-1.52 1.43,-2.09c0.42,-0.24 0.89,-0.43 1.39,-0.56v-39.54l-2.91,1.68v3.84c0.03,0.47 -0.21,0.94 -0.71,1.33c-0.11,0.09 -0.23,0.17 -0.36,0.24l-6.93,4c-1.44,0.83 -3.76,0.83 -5.2,0l-3.46,-2c-0.48,-0.27 -0.8,-0.61 -0.96,-0.96c-0.08,-0.18 -0.12,-0.36 -0.12,-0.54v-5c0,-0.18 0.04,-0.36 0.12,-0.54c0.16,-0.35 0.48,-0.69 0.96,-0.96l6.93,-4c1.43,-0.83 3.76,-0.83 5.19,0l1.13,0.65l8.66,-5l2.94,1.7v2.5l-1.12,0.65v41.94c0.5,0.13 0.97,0.32 1.38,0.56c0.96,0.55 1.44,1.27 1.44,2v2.5c0,0.72 -0.48,1.45 -1.44,2c-1.91,1.1 -5.01,1.1 -6.93,0c-0.99,-0.57 -1.47,-1.34 -1.43,-2.09z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Lamp foot">
+    <path data-name="Sides" d="M190.28,126.94c-0.04,-0.75 0.44,-1.52 1.43,-2.09c1.92,-1.1 5.02,-1.1 6.93,0c0.96,0.55 1.44,1.27 1.44,2v2.5c0,0.72 -0.48,1.45 -1.44,2c-1.91,1.1 -5.01,1.1 -6.93,0c-0.99,-0.57 -1.47,-1.34 -1.43,-2.09z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M198.65,128.85c-1.91,1.1 -5.01,1.1 -6.93,0c-1.91,-1.1 -1.91,-2.9 0,-4c1.92,-1.1 5.02,-1.1 6.93,0c1.92,1.1 1.92,2.9 0,4z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp pole">
+    <path data-name="Sides" d="M193.1,81.43c-0.02,-0.19 0.04,-0.39 0.18,-0.57c0.1,-0.13 0.25,-0.26 0.43,-0.36c0.81,-0.47 2.13,-0.47 2.94,0c0.41,0.23 0.61,0.54 0.61,0.85v46c0,0.31 -0.2,0.62 -0.61,0.85c-0.81,0.47 -2.13,0.47 -2.94,0c-0.19,-0.11 -0.33,-0.23 -0.43,-0.36c-0.14,-0.18 -0.2,-0.38 -0.18,-0.57z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M196.66,82.2c-0.81,0.47 -2.13,0.47 -2.94,0c-0.82,-0.47 -0.82,-1.23 0,-1.7c0.81,-0.47 2.13,-0.47 2.94,0c0.81,0.47 0.81,1.23 0,1.7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp arm">
+    <path data-name="Sides" d="M195.44,77.5l2.94,1.7v2.5l-14.72,8.5l-2.94,-1.7v-2.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Edges" d="M198.38,79.2v2.5M183.66,87.7v2.5M180.72,86v2.5" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M195.44,77.5l2.94,1.7l-14.72,8.5l-2.94,-1.7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Lamp head">
+    <path data-name="Sides" d="M185.66,81.85l3.47,2c0.13,0.08 0.25,0.16 0.36,0.24c0.5,0.4 0.74,0.87 0.71,1.33v4.84c0.03,0.47 -0.21,0.94 -0.71,1.33c-0.11,0.09 -0.23,0.17 -0.36,0.24l-6.93,4c-1.44,0.83 -3.76,0.83 -5.2,0l-3.46,-2c-0.48,-0.27 -0.8,-0.61 -0.96,-0.96c-0.08,-0.18 -0.12,-0.36 -0.12,-0.54v-5c0,-0.18 0.04,-0.36 0.12,-0.54c0.16,-0.35 0.48,-0.69 0.96,-0.96l6.93,-4c1.43,-0.83 3.76,-0.83 5.19,0z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M185.66,81.85l3.47,2c1.43,0.83 1.43,2.17 0,3l-6.93,4c-1.44,0.83 -3.76,0.83 -5.2,0l-3.46,-2c-1.44,-0.83 -1.44,-2.17 0,-3l6.93,-4c1.43,-0.83 3.76,-0.83 5.19,0z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+ </g>
+ <g data-name="Car">
+  <path data-name="Outline" d="M67.02,96.35v-18l5.2,-3l6.06,-10.5l27.71,-16l25.98,15l11.26,21.5l18.18,14.5l2.6,6.5v14l-27.71,16l-4.5,-2.6c-0.36,0.51 -0.8,0.91 -1.31,1.19l-4.18,2.42c-1.42,0.86 -3.4,0.76 -5.59,-0.5c-4.3,-2.49 -7.79,-8.53 -7.79,-13.5c0,-0.17 0,-0.33 0.01,-0.49l-23.57,-13.61c-0.34,0.49 -0.76,0.87 -1.24,1.15l-4.33,2.5c-0.32,0.19 -0.68,0.32 -1.05,0.41c-1.26,0.29 -2.8,0 -4.46,-0.96c-4.31,-2.49 -7.8,-8.53 -7.8,-13.5c0,-0.17 0,-0.33 0.01,-0.5z" fill="#000" class="outline" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Car body">
+   <path data-name="Sides" d="M67.02,96.35v-18l5.2,-3l6.06,-10.5l27.71,-16l25.98,15l11.26,21.5l18.18,14.5l2.6,6.5v14l-27.71,16z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Edges" d="M67.02,78.35l27.71,-16M78.28,64.85l27.71,-16M104.25,79.85l27.71,-16M115.5,101.35l27.72,-16M133.69,115.85l27.71,-16M136.29,122.35l27.71,-16M136.29,136.35l27.71,-16" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M67.02,96.35v-18l4.33,-1.5l6.93,-12l25.98,15l11.25,21.5l18.19,14.5l2.6,6.5v14z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Windscreen" d="M109.56,80.31l19.92,-11.5c0.72,-0.42 1.68,-0.02 2.15,0.87l6.52,12.46c0.47,0.9 0.27,1.96 -0.45,2.37l-19.91,11.5c-0.72,0.42 -1.68,0.03 -2.15,-0.87l-6.53,-12.46c-0.47,-0.89 -0.27,-1.96 0.45,-2.37z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Bonnet lines" d="M121.53,100.21l14.45,11.51M140.59,89.21l14.44,11.51" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Sunroof" d="M92.13,64.85l13.86,-8c0.96,-0.55 2.51,-0.55 3.46,0l9.53,5.5c0.96,0.55 0.96,1.45 0,2l-13.86,8c-0.95,0.55 -2.51,0.55 -3.46,0l-9.53,-5.5c-0.95,-0.55 -0.95,-1.45 0,-2z" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Headlights" d="M139.32,122.6l3.46,-2c0.48,-0.28 0.87,-0.05 0.87,0.5v3c0,0.55 -0.39,1.22 -0.87,1.5l-3.46,2c-0.48,0.28 -0.87,0.05 -0.87,-0.5v-3c0,-0.55 0.39,-1.22 0.87,-1.5zM157.51,112.1l3.46,-2c0.48,-0.28 0.87,-0.05 0.87,0.5v3c0,0.55 -0.39,1.22 -0.87,1.5l-3.46,2c-0.48,0.28 -0.87,0.05 -0.87,-0.5v-3c0,-0.55 0.39,-1.22 0.87,-1.5z" fill="#fff" stroke="none"/>
+  <path data-name="Bumper" d="M136.29,131.35l27.71,-16M145.82,119.35l8.66,-5v4l-8.66,5zM145.82,121.35l8.66,-5" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Windows" d="M74.81,78.35l5.2,-9.5l10.39,6v12.5zM93,88.85v-12.5l10.39,6l8.66,17.5z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Door" d="M91.69,73.6v32M113.78,101.35v12M109.44,101.85l3.03,1.75" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Test marker">
+   <path data-name="Marker ring" d="M107.28,108.6c0,3.87 -2.72,5.43 -6.06,3.5c-3.35,-1.93 -6.07,-6.63 -6.07,-10.5c0,-3.87 2.72,-5.43 6.07,-3.5c3.34,1.93 6.06,6.63 6.06,10.5z" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Marker quarters" d="M101.22,105.1l6.06,3.5c0,3.87 -2.72,5.43 -6.06,3.5zM101.22,105.1l-6.07,-3.5c0,-3.87 2.72,-5.43 6.07,-3.5z" fill="#fff" stroke="none"/>
+  </g>
+  <g data-name="Back wheel">
+   <path data-name="Outline" d="M78.28,112.35c-4.31,-2.49 -7.8,-8.53 -7.8,-13.5c0,-2.49 0.87,-4.23 2.28,-5.05l4.33,-2.5c0.37,-0.21 0.78,-0.36 1.21,-0.44c1.23,-0.23 2.71,0.07 4.31,0.99c4.3,2.49 7.79,8.53 7.79,13.5c0,2.49 -0.87,4.23 -2.28,5.05l-4.33,2.5c-0.32,0.19 -0.68,0.32 -1.05,0.41c-1.26,0.29 -2.8,0 -4.46,-0.96z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Tyre">
+    <path data-name="Sides" d="M82.73,113.31c-1.26,0.29 -2.8,0 -4.45,-0.96c-4.31,-2.49 -7.8,-8.53 -7.8,-13.5c0,-2.49 0.87,-4.23 2.28,-5.05l4.33,-2.5c0.37,-0.21 0.78,-0.36 1.21,-0.44c1.23,-0.23 2.71,0.07 4.31,0.99c4.3,2.49 7.79,8.53 7.79,13.5c0,2.49 -0.87,4.23 -2.28,5.05l-4.33,2.5c-0.32,0.19 -0.68,0.32 -1.06,0.41z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M86.06,107.85c0,4.97 -3.49,6.99 -7.79,4.5c-4.31,-2.49 -7.8,-8.53 -7.8,-13.5c0,-4.97 3.49,-6.99 7.8,-4.5c4.3,2.49 7.79,8.53 7.79,13.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <path data-name="Hub" d="M82.25,105.65c0,2.54 -1.78,3.57 -3.98,2.3c-2.2,-1.27 -3.99,-4.36 -3.99,-6.9c0,-2.54 1.79,-3.57 3.99,-2.3c2.2,1.27 3.98,4.36 3.98,6.9z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Hub cap" d="M79.75,104.2c0,0.94 -0.66,1.32 -1.47,0.85c-0.82,-0.47 -1.48,-1.61 -1.48,-2.55c0,-0.94 0.66,-1.32 1.48,-0.85c0.81,0.47 1.47,1.61 1.47,2.55z" fill="#000" stroke="none"/>
+  </g>
+  <g data-name="Front wheel">
+   <path data-name="Outline" d="M126.29,137.35c-1.42,0.86 -3.4,0.76 -5.59,-0.5c-4.3,-2.49 -7.79,-8.53 -7.79,-13.5c0,-2.49 0.87,-4.23 2.28,-5.05l4.33,-2.5c0.32,-0.19 0.68,-0.32 1.06,-0.41c1.26,-0.29 2.8,0 4.45,0.96c4.31,2.49 7.8,8.53 7.8,13.5c0,2.53 -0.9,4.29 -2.36,5.09z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Tyre">
+    <path data-name="Sides" d="M126.29,137.35c-1.42,0.86 -3.4,0.76 -5.59,-0.5c-4.3,-2.49 -7.79,-8.53 -7.79,-13.5c0,-2.49 0.87,-4.23 2.28,-5.05l4.33,-2.5c0.32,-0.19 0.68,-0.32 1.06,-0.41c1.26,-0.29 2.8,0 4.45,0.96c4.31,2.49 7.8,8.53 7.8,13.5c0,2.53 -0.9,4.29 -2.36,5.09z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M128.5,132.35c0,4.97 -3.49,6.99 -7.8,4.5c-4.3,-2.49 -7.79,-8.53 -7.79,-13.5c0,-4.97 3.49,-6.99 7.79,-4.5c4.31,2.49 7.8,8.53 7.8,13.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <path data-name="Hub" d="M124.69,130.15c0,2.54 -1.78,3.57 -3.98,2.3c-2.2,-1.27 -3.98,-4.36 -3.98,-6.9c0,-2.54 1.78,-3.57 3.98,-2.3c2.2,1.27 3.98,4.36 3.98,6.9z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Hub cap" d="M122.17,128.7c0,0.94 -0.66,1.32 -1.47,0.85c-0.81,-0.47 -1.47,-1.61 -1.47,-2.55c0,-0.94 0.66,-1.32 1.47,-0.85c0.81,0.47 1.47,1.61 1.47,2.55z" fill="#000" stroke="none"/>
+  </g>
+ </g>
+</g>
+</svg>
