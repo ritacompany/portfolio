@@ -222,18 +222,28 @@ export function letters(S, data, rects) {
   return { glyphs: out, tris };
 }
 
+// a round cap standing on z: the trackball, the pointing stick, speaker holes
+function dome(m, r, h, x, y, z, coarse) { const t = new Mesh(), n = coarse ? 1 : 5, k = coarse ? 1 : 6, L = outline(2 * r, 2 * r, r, n), rings = []; for (let i = 0; i <= k; i++) { const a = HALF * i / k * .96; rings.push([r * (1 - Math.cos(a)), z + h * Math.sin(a), a]); } loft(t, L, rings); fan(t, L.at(rings[k][0]).flat(), rings[k][1], 1); for (const p of t.p) m.p.push([p[0] + x, p[1] + y, p[2]]); m.n.push(...t.n); }
 // ---- the three pieces, each a list of { name, mat, p, n } with p and n as lists of points
 export function base(S) {
   const d = sizes(S), { T, W, D } = d, out = [], add = (name, mat) => { const m = new Mesh(); m.name = name; m.mat = mat; out.push(m); return m; };
   const body = add('body', 'case'), sides = add('edges', 'sides'), line = outline(W, D, S.corner, d.n, { step: d.step, mid: d.split }), top = plate(body, line, 0, T, d.edge, d.seg, { open: true, sides });
-  const A = line.at(top), well = outline(d.kw + 2 * d.margin, d.kh + 2 * d.margin, .3, d.flat ? 1 : 4, { cx: d.kx, cy: d.ky }), pr = Math.min(S.padRound, d.ph / 2, d.pw / 2), slot = outline(d.pw + .1, d.ph + .1, pr + .05, d.flat ? 2 : 8, { cx: d.px, cy: d.py });
+  const A = line.at(top), well = outline(d.kw + 2 * d.margin, d.kh + 2 * d.margin, .3, d.flat ? 1 : 4, { cx: d.kx, cy: d.ky }), pr = Math.min(S.padRound, d.ph / 2, d.pw / 2), seam = S.padStyle === 'flat' || S.padStyle === 'buttons' ? .1 : 0, slot = outline(d.pw + seam, d.ph + seam, pr + seam / 2, d.flat ? 2 : 8, { cx: d.px, cy: d.py });
   // the loop is: corner, corner, left middle, corner, corner, right middle
   ringFace(body, [A[0], A[1], A[2], A[5]], well.at(0), T); ringFace(body, [A[5], A[2], A[3], A[4]], slot.at(0), T);
   const slotDepth = T - Math.min(d.padTop, T) + .1; loft(body, slot, [[0, T, 0], [0, T - slotDepth, 0]], true);
   const bed = add('bed', 'bed'); loft(bed, well, [[0, T, 0], [0, T - d.sink, 0]], true); fan(bed, well.at(-.2).flat(), T - d.sink);
   const floor = add('slot', 'bed'); fan(floor, slot.at(-.1).flat(), T - slotDepth);
-  const pad = add('trackpad', 'pad'), up = Math.max(0, d.padTop - T);
+  const kind = S.padStyle, pad = add('trackpad', kind === 'flat' ? 'pad' : 'case'), up = Math.max(0, d.padTop - T);
   plate(pad, outline(d.pw, d.ph, pr, d.flat ? 2 : 8, { cx: d.px, cy: d.py }), T - slotDepth, d.padTop, Math.min(up * .85, S.edge * .4), d.seg, { flatFoot: true });
+  // the other kinds sit on that panel: each piece is a low plate, some bent like a bean
+  const seg = d.flat ? 1 : 3, round = d.flat ? 2 : 6, piece = (name, mat, w, h, r, x, y, z0, z1, bend = 0) => { const m = add(name, mat); plate(m, outline(w, h, r, round), z0, z1, Math.min(.09, (z1 - z0) * .8), seg, { flatFoot: true }); if (bend) subdivide(m, w / 6); m.p = m.p.map((p) => [x + p[0], y + p[1] - bend * (2 * p[0] / w) ** 2, p[2]]); return m; }, pz = d.padTop, W_ = d.pw, H_ = d.ph, X_ = d.px, Y_ = d.py;
+  if (kind === 'buttons') { const h = H_ * .25, w = W_ / 2 - .09; piece('padFace', 'pad', W_ - .3, H_ - h - .3, Math.min(pr, .3), X_, Y_ + h / 2, pz - .02, pz + .04); for (const q of [-1, 1]) piece(q < 0 ? 'buttonL' : 'buttonR', 'case', w, h, .15, X_ + q * W_ / 4, Y_ - H_ / 2 + h / 2 + .05, pz - .02, pz + .13); }
+  if (kind === 'round') { const q = Math.min(W_, H_) - .1; piece('padRing', 'sides', q, q, q / 2, X_, Y_, pz - .02, pz + .1); piece('padFace', 'pad', q - .5, q - .5, q / 2, X_, Y_, pz, pz + .13); }
+  if (kind === 'ball') { const q = Math.min(W_ * .7, H_ * .5), y = Y_ + H_ * .06; piece('buttonT', 'pad', W_ * .92, H_ * .26, .4, X_, y + q * .3, pz - .02, pz + .16); piece('padRing', 'pad', q, q, q / 2, X_, y, pz - .02, pz + .24); dome(add('ballGap', 'bed'), q * .39, .012, X_, y, pz + .24, d.flat); dome(add('ball', 'ball'), q * .34, q * .24, X_, y, pz + .2, d.flat); piece('buttonB', 'pad', W_ * .62, H_ * .24, .3, X_, Y_ - H_ * .35, pz - .02, pz + .16, -.12); }
+  if (kind === 'bean') { const q = Math.min(W_ * .6, H_ * .62), y = Y_ - H_ * .16; piece('padRing', 'case', q, q, q / 2, X_, y, pz - .02, pz + .07); piece('buttonB', 'pad', q * .66, q * .27, q * .13, X_, y + q * .04, pz + .03, pz + .22, q * .07); piece('buttonT', 'pad', q * 1.15, q * .27, q * .13, X_, Y_ + H_ * .34, pz - .02, pz + .2, q * .09); }
+  if (S.grille === 'deck') { const m = add('grille', 'bed'), room = (W - d.kw) / 2 - d.margin - d.edge - Math.abs(d.kx) - .3, n = Math.min(4, Math.floor(room / .34)); for (const q of [-1, 1]) for (let i = 0; i < n; i++) for (let j = 0; j < 14; j++) dome(m, .1, .006, d.kx + q * (d.kw / 2 + d.margin + .3 + (i + .5) * .34), d.ky + d.kh / 2 - .2 - j * .34, T, true); }
+  if (S.drive) { const m = add('driveSlot', 'bed'), n = [0, -1, 0], y = -D / 2 - .012, lo = d.edge + .1, hi = T - d.edge - .1, box = (g, x0, x1, z0, z1, q) => g.quad([x0, q, z0], [x1, q, z0], [x1, q, z1], [x0, q, z1], n, n, n, n); if (hi - lo > .5) { const c = (lo + hi) / 2, x = W * .2, w = Math.min(9.6, W * .3), e = .035; for (const [a, b, u, v] of [[-w / 2 - .5, w / 2 + .5, hi - e, hi], [-w / 2 - .5, w / 2 + .5, lo, lo + e], [-w / 2 - .5, -w / 2 - .5 + e, lo, hi], [w / 2 + .5 - e, w / 2 + .5, lo, hi]]) box(m, x + a, x + b, u, v, y); box(m, x - w / 2 + .3, x + w / 2 - .3, c - .02, c + .3, y); box(m, x + w / 2 - 1.5, x + w / 2 - .5, c - .5 < lo + .1 ? lo + .1 : c - .5, c - .18, y); } }
   if (S.thumb > .2) { // the opening notch: a strip that hugs the front edge
     const m = add('thumb', 'case'), w = Math.min(S.thumb, W - 2 * Math.max(S.corner, 5 * d.step) - .4) / 2, e = .008, R = [[0, Math.min(Math.max(d.edge, T - .62), T - d.edge), 0], ...roundTop(0, T, Math.max(d.edge, .001), d.seg), [d.edge + .28, T, HALF]].map(([i, z, t]) => [-D / 2 + i - e * Math.cos(t), z + e * Math.sin(t), t]);
     if (w > .1) for (let j = 0; j + 1 < R.length; j++) { const [a, b] = [R[j], R[j + 1]], na = [0, -Math.cos(a[2]), Math.sin(a[2])], nb = [0, -Math.cos(b[2]), Math.sin(b[2])]; m.quad([-w, a[0], a[1]], [w, a[0], a[1]], [w, b[0], b[1]], [-w, b[0], b[1]], na, na, nb, nb); }
@@ -243,13 +253,17 @@ export function base(S) {
     const v = (q) => { const a = q / n * HALF * 4; return [0, Math.cos(a), Math.sin(a)]; }, a = v(j), b = v(j + 1), P = (x, q) => [x, d.hingeY + r * q[1], d.hingeZ + r * q[2]];
     bar.quad(P(-len, b), P(len, b), P(len, a), P(-len, a), b, b, a, a); bar.tri([len, d.hingeY, d.hingeZ], P(len, a), P(len, b), [1, 0, 0], [1, 0, 0], [1, 0, 0]); bar.tri([-len, d.hingeY, d.hingeZ], P(-len, b), P(-len, a), [-1, 0, 0], [-1, 0, 0], [-1, 0, 0]);
   }
+  if (S.bigHinge) { // two thick barrels at the back that the lid turns between
+    const m = add('barrels', 'case'), R = clamp(T * .24, .45, .95), n = d.flat ? 8 : 24, y = d.hingeY - .1, z = d.hingeZ + R * .42, v = (q) => { const a = q / n * HALF * 4; return [0, Math.cos(a), Math.sin(a)]; };
+    for (const q of [-1, 1]) for (const [a, b, k] of [[.27, .37, 1], [.375, .475, .9]]) { const x0 = Math.min(q * a, q * b) * W, x1 = Math.max(q * a, q * b) * W, r = R * k, P = (x, u) => [x, y + r * u[1], z + r * u[2]]; for (let j = 0; j < n; j++) { const s = v(j), t = v(j + 1); m.quad(P(x0, t), P(x1, t), P(x1, s), P(x0, s), t, t, s, s); m.tri([x1, y, z], P(x1, s), P(x1, t), [1, 0, 0], [1, 0, 0], [1, 0, 0]); m.tri([x0, y, z], P(x0, t), P(x0, s), [-1, 0, 0], [-1, 0, 0], [-1, 0, 0]); } }
+  }
   if (S.facets > 0) for (const m of [body, sides]) { subdivide(m, 7); facet(m, S.facets * .42, 3, T); }
   if (S.clay > 0) for (const m of out) if (m.name !== 'hinge') { subdivide(m, 3); uneven(m, S.clay * .3); }
   if (d.flat) for (const m of out) flatten(m, Math.min(1, S.facets * 5));
   return out;
 }
 export function keys(S, data) {
-  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
+  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing', 'stick'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
   keyRects(S, data, d).forEach((k, i) => {
     const m = new Mesh(), s = Math.min(k.w, k.h), taper = S.keyTaper * .25 * s, b = Math.min(S.keyEdge, s * .22);
     const R = Math.min(S.keyRound, s * .48), rim = new Mesh(), stem = new Mesh(); let up = 0;
@@ -268,6 +282,7 @@ export function keys(S, data) {
     for (const [m_, o] of [[m, out[keyColour(S, k, i)]], [rim, out[7]]]) { for (const p of m_.p) o.p.push([k.x + p[0] * c - p[1] * q, k.y + p[0] * q + p[1] * c, p[2] + lift]); for (const v of m_.n) o.n.push([v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]]); }
     k.z = z1 + lift + up; const edge = taper + b * .6 + (k.rim || 0); k.tw = k.w - 2 * edge; k.th = k.h - 2 * edge; tops.push(k);
   });
+  if (S.stick) { const [g, h, b] = [47, 48, 60].map((i) => tops[i]), x = (g.x + h.x) / 2, y = (g.y + b.y) / 2, r = .3; plate(out[8], outline(2 * r, 2 * r, r, d.flat ? 1 : 5, { cx: x, cy: y }), z0, g.z + .04, 0, 1, { flatFoot: true, open: true }); dome(out[8], r, .16, x, y, g.z + .04, d.flat); }
   return { parts: out.filter((m) => m.p.length), tops };
 }
 export function lid(S) {
@@ -289,6 +304,8 @@ export function lid(S) {
     const nw = Math.min(S.notchW, d.sw * .8), nh = Math.min(S.notchH, d.sh * .5), m = add('notch', 'frame');
     plate(m, outline(nw, nh + .2, Math.min(.22, nw / 2, nh / 2), d.flat ? 1 : 5, { cx: d.sx, cy: d.sy + d.sh / 2 - nh / 2 + .1 }), .013, Math.max(.02, d.face - hb * .5), 0, 1, { flatFoot: true });
   }
+  if (S.latch) { const m = add('latch', 'lidRim'), w = Math.min(3.6, d.W * .2), h = Math.min(.7, Math.max(.3, d.ft * .45)); plate(m, outline(w, h, .12, d.flat ? 1 : 4, { cx: 0, cy: d.low + d.LH - h / 2 - .06 }), d.face - .01, d.face + .16, .05, d.flat ? 1 : 3, { flatFoot: true }); }
+  if (S.grille === 'lid') { const m = add('lidGrille', 'bed'), u = .4, nx = clamp(Math.floor((d.fl - .5) / u) + 1, 3, 9), ny = Math.min(9, Math.floor((d.fb - .7) / u) + 1); for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) dome(m, .12, .006, -d.W / 2 + .6 + (i + .5) * u, d.low + .5 + (j + .5) * u, d.face, true); }
   if (d.flat) for (const m of out) flatten(m, Math.min(1, S.facets * 5));
   const s = add('screen', 'screen'); fan(s, outline(d.sw + .12, d.sh + .12, hr + .06, 8, { cx: d.sx, cy: d.sy }).at(0).flat(), .012);
   const k = Math.min(d.sw / PIC, d.sh); s.uv = s.p.map((p) => [.5 + (p[0] - d.sx) / (k * PIC), .5 + (p[1] - d.sy) / k]);

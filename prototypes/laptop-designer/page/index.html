@@ -237,6 +237,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
 .look .rename{flex:1;min-width:0;height:32px;margin:0 -2px 0 -11px}
 .ctl.topd .nl{color:var(--muted);font-size:13px}.topbox{grid-column:1/-1;margin-top:4px}.topbox svg{display:block;width:100%;border-radius:var(--r-ctl);background:var(--fill);touch-action:pan-y}.topbox .hint{margin:8px 0 0;padding:0;color:var(--muted)}.tl{fill:#050506;stroke:rgba(255,255,255,.28);stroke-width:.15}.ts{fill:#3af146}
 .tg{cursor:ew-resize;touch-action:none;outline:none}.tg.y{cursor:ns-resize}.tg .hit{fill:transparent}.tg .bar{fill:#e8e8e6;stroke:#0a0a0a;stroke-width:.25}.tg.in .bar{fill:#0a0a0a;stroke:#e8e8e6;stroke-width:.2}.tg:hover .bar,.tg.on .bar{stroke:#fff;stroke-width:.45}.tg:focus-visible .bar{stroke:#fff;stroke-width:.7}
+.chip.padStyle{background:var(--fill2);display:grid;place-items:center}.chip.padStyle svg{height:38px;color:var(--muted)}.swb[aria-pressed=true] .padStyle svg{color:var(--text)}
 .chip.shape{background:var(--fill2);display:grid;place-items:center}.chip.shape svg{height:40px;color:var(--muted)}.swb[aria-pressed=true] .shape svg{color:var(--text)}
 .ends{grid-column:1/-1;display:flex;justify-content:space-between;font-size:var(--fs-s);color:var(--muted);margin-top:-2px;padding-bottom:4px}
 .group .hint{padding-bottom:12px}
@@ -12167,6 +12168,14 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     padY: -6.85,
     padRound: 0.5,
     padDepth: 0,
+    padStyle: "flat",
+    cBall: "#6d7076",
+    bigHinge: false,
+    latch: false,
+    grille: "none",
+    drive: false,
+    stick: false,
+    cStick: "#3fae6b",
     cCase: "#3a383b",
     cSides: "#141015",
     cBack: "#3a383b",
@@ -12262,12 +12271,22 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       mm("frameR", "Border, right only", 0.15, 6)
     ] },
     { id: "pad", tab: "shape", short: "Trackpad", label: "Trackpad", items: [
+      { k: "padStyle", label: "Kind", type: "swatches", options: [["flat", "Trackpad"], ["buttons", "With buttons"], ["round", "Round"], ["ball", "Trackball"], ["bean", "Two buttons"]] },
+      col("cBall", "Ball colour", { when: "padStyle", only: ["ball"] }),
       cm("padW", "Trackpad width", 3, 34),
       cm("padH", "Trackpad height", 1.5, 16),
       cm("padX", "Move left or right", -10, 10),
       cm("padY", "Move towards the keyboard", -14, 2, { hint: "A smaller trackpad has more room to move" }),
       mm("padRound", "Trackpad corner roundness", 0, 4),
       mm("padDepth", "How deep it sits", -0.8, 0.8, { hint: "Below zero it stands up" })
+    ] },
+    { id: "extras", tab: "shape", short: "Extras", label: "Old laptop parts", items: [
+      { k: "bigHinge", label: "Chunky hinges", type: "switch" },
+      { k: "latch", label: "Latch on the lid", type: "switch" },
+      { k: "drive", label: "Disk drive at the front", type: "switch" },
+      { k: "grille", label: "Speaker holes", type: "select", options: [["none", "None"], ["lid", "Under the screen"], ["deck", "Beside the keys"]] },
+      { k: "stick", label: "Pointing stick in the keys", type: "switch" },
+      col("cStick", "Stick colour", { when: "stick" })
     ] },
     { id: "keystyle", tab: "keyboard", short: "Style", label: "Key style", items: [
       { k: "keyStyle", label: "Style", type: "swatches", options: [["flat", "Laptop"], ["low", "Low and soft"], ["desk", "Desktop"], ["tall", "Old computer"], ["round", "Typewriter"]] },
@@ -12394,6 +12413,13 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     // his own laptops of 28 December, put in his presets once; after that they are his to rename or delete. The first is what the page opens with
     { id: "slim", own: true, name: "Slim and sharp", s: { width: 38.05, depth: 26.6, baseThick: 1.25, corner: 0.55, edge: 0, lidHeight: 29.55, lidThick: 0.65, lidAngle: 99, thumb: 4.05, frameL: 0.425, frameR: 0.425, frameT: 3.91, frameB: 3.01, rim: 0.28, screenRound: 0.51, screenDepth: 0.19, notchW: 3.55, notchH: 0.9, kbW: 31.3, kbH: 12.15, kbY: 3.7, gapX: 0.16, gapY: 0.31, keyHeight: 0.21, keyRound: 0.09, keyEdge: 0.04, keyTaper: 0.13, keySink: 0.15, keyLayout: "one", letterSize: 0.74, letterSpace: -0.03, letterWeight: 380, padW: 14.5, padH: 7.7, padY: -7.8, padRound: 0.57, padDepth: -0.09, cCase: "#18191b", cSides: "#27282a", cBack: "#18191b", cRim: "#0c0d0d", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.18, shine: 0.37, metal: 0.16, glowLook: "soft", glow: 0.23, glowReach: 0.4, glowRoom: 0.15, glowHaze: 0.15, glowDim: 0.35, glowFlicker: 0 } },
     { id: "mine", own: true, name: "Thick and rounded", s: { width: 37.65, depth: 26.6, baseThick: 2.1, corner: 1.3, edge: 0.74, lidHeight: 23.9, lidThick: 0.6, lidAngle: 99, thumb: 4.05, frameL: 0.2, frameR: 0.2, frameT: 0.54, frameB: 2.16, rim: 0.24, screenRound: 0, screenDepth: 0.2, notchW: 3.4, notchH: 0.9, kbW: 29.5, kbY: 3.65, gapX: 0.28, gapY: 0.28, keyHeight: 0.43, keyEdge: 0.04, keySink: 0.17, keyLayout: "popspace", padW: 15.6, padH: 10, padY: -9.3, padRound: 1.64, padDepth: -0.03, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.25, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.1, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
+    // one for each of the six pictures of old laptops he sent on 29 December; they join his presets once, after the ones he made
+    { id: "beige", own: true, at: 1798510000001, name: "Beige with disk drive", s: { notch: false, rim: 0.12, card: "dark", glowLook: "soft", glow: 0.2, glowReach: 0.4, glowRoom: 0.12, glowHaze: 0.12, glowDim: 0.2, width: 31, depth: 24.5, baseThick: 4.6, corner: 0.9, edge: 0.28, lidHeight: 23.6, lidThick: 1.7, lidAngle: 106, thumb: 0, frameL: 2.5, frameR: 2.5, frameT: 2.1, frameB: 2.4, screenRound: 0.15, screenDepth: 0.35, kbW: 26.6, kbH: 10, kbY: 4.6, padW: 8.8, padH: 6.6, padY: -7.4, padRound: 0.4, padDepth: 0, padStyle: "buttons", bigHinge: true, latch: true, drive: true, keyStyle: "desk", keyHeight: 0.62, keyRound: 0.16, keyEdge: 0.08, keyTaper: 0.7, keySink: 0.2, gapX: 0.1, gapY: 0.1, keyLayout: "edge", letterSize: 0.46, cCase: "#cbbda3", cSides: "#beaf95", cBack: "#d3c6ae", cRim: "#c0b298", cFrame: "#cdbfa6", cPad: "#8f8c84", cKeys: "#c9beaa", cKeysMod: "#958e82", cKeysTop: "#958e82", cKeysSpace: "#c9beaa", cBed: "#4a453c", cLetters: "#57503f", cLettersMod: "#3c382f", cLettersTop: "#3c382f", shine: 0.22, metal: 0, light: 0.95, fill: 0.62, warmth: 0.12, size: 122 } },
+    { id: "toshiba", own: true, at: 1798510000002, name: "Grey with green stick", s: { notch: false, rim: 0.12, card: "dark", glowLook: "soft", glow: 0.2, glowReach: 0.4, glowRoom: 0.12, glowHaze: 0.12, glowDim: 0.2, width: 30.4, depth: 25.6, baseThick: 4.2, corner: 1, edge: 0.5, lidHeight: 24.4, lidThick: 1.6, lidAngle: 104, thumb: 0, frameL: 2.1, frameR: 2.1, frameT: 1.7, frameB: 1.9, screenRound: 0.12, screenDepth: 0.3, kbW: 27, kbH: 10.4, kbY: 4.5, padW: 13, padH: 8.8, padY: -7.8, padRound: 0.9, padDepth: 0, padStyle: "bean", bigHinge: false, latch: true, stick: true, cStick: "#35a869", grille: "none", keyStyle: "desk", keyHeight: 0.5, keyRound: 0.14, keyEdge: 0.08, keyTaper: 0.6, keySink: 0.2, gapX: 0.1, gapY: 0.1, keyLayout: "edge", letterSize: 0.44, cCase: "#a3a9b3", cSides: "#969da8", cBack: "#a3a9b3", cRim: "#8f96a2", cFrame: "#aab0ba", cPad: "#747b87", cKeys: "#b9bebd", cKeysMod: "#6f7682", cKeysTop: "#6f7682", cKeysSpace: "#b9bebd", cBed: "#3b4049", cLetters: "#3f4650", cLettersMod: "#e6e9ee", cLettersTop: "#e6e9ee", shine: 0.25, metal: 0.05, light: 0.9, fill: 0.62, warmth: -0.02, size: 116 } },
+    { id: "duo", own: true, at: 1798510000003, name: "Dark with pale keys", s: { notch: false, rim: 0.12, card: "dark", glowLook: "soft", glow: 0.2, glowReach: 0.4, glowRoom: 0.12, glowHaze: 0.12, glowDim: 0.2, width: 27.7, depth: 23, baseThick: 3.3, corner: 1.1, edge: 0.35, lidHeight: 21.8, lidThick: 1.4, lidAngle: 108, thumb: 0, frameL: 3.7, frameR: 3.7, frameT: 2.4, frameB: 4.6, screenRound: 0.1, screenDepth: 0.35, kbW: 25.4, kbH: 9.2, kbY: 4.6, padW: 7.4, padH: 9.4, padY: -7.2, padRound: 0.5, padDepth: 0, padStyle: "ball", cBall: "#7b8084", bigHinge: true, latch: false, grille: "lid", keyStyle: "desk", keyHeight: 0.6, keyRound: 0.14, keyEdge: 0.07, keyTaper: 0.75, keySink: 0.2, gapX: 0.1, gapY: 0.1, keyLayout: "one", letterSize: 0.44, cCase: "#4c4d51", cSides: "#434448", cBack: "#4c4d51", cRim: "#3d3e42", cFrame: "#505155", cPad: "#3a3b3f", cKeys: "#b5b4a6", cKeysMod: "#b5b4a6", cKeysTop: "#b5b4a6", cKeysSpace: "#b5b4a6", cBed: "#141416", cLetters: "#4a4a44", cLettersMod: "#4a4a44", cLettersTop: "#4a4a44", shine: 0.2, metal: 0, light: 0.95, fill: 0.65, warmth: 0, size: 134 } },
+    { id: "titanium", own: true, at: 1798510000004, name: "Titanium and thin", s: { notch: false, rim: 0.12, card: "dark", glowLook: "soft", glow: 0.2, glowReach: 0.4, glowRoom: 0.12, glowHaze: 0.12, glowDim: 0.2, width: 34.1, depth: 24.1, baseThick: 1.7, corner: 1, edge: 0.2, lidHeight: 23.4, lidThick: 0.7, lidAngle: 112, thumb: 3.4, frameL: 0.95, frameR: 0.95, frameT: 0.95, frameB: 1.45, screenRound: 0.1, screenDepth: 0.12, kbW: 27.4, kbH: 10.4, kbY: 4.7, padW: 9.4, padH: 6.4, padY: -7, padRound: 1, padDepth: 0.03, padStyle: "flat", bigHinge: false, latch: false, grille: "deck", keyStyle: "low", keyHeight: 0.3, keyRound: 0.16, keyEdge: 0.08, keyTaper: 0.3, keySink: 0.18, gapX: 0.13, gapY: 0.13, keyLayout: "one", letterSize: 0.44, material: "satin", shine: 0.6, metal: 0.8, mirror: 0.25, cCase: "#85878b", cSides: "#c6c7ca", cBack: "#85878b", cRim: "#c6c7ca", cFrame: "#8f9195", cPad: "#86817a", cKeys: "#1b1b1d", cKeysMod: "#1b1b1d", cKeysTop: "#1b1b1d", cKeysSpace: "#1b1b1d", cBed: "#4e5054", cLetters: "#e9e9ea", cLettersMod: "#e9e9ea", cLettersTop: "#e9e9ea", light: 0.95, fill: 0.7, warmth: 0, size: 112 } },
+    { id: "powerbook", own: true, at: 1798510000005, name: "Warm grey trackball", s: { notch: false, rim: 0.12, card: "dark", glowLook: "soft", glow: 0.2, glowReach: 0.4, glowRoom: 0.12, glowHaze: 0.12, glowDim: 0.2, width: 28, depth: 23.6, baseThick: 4, corner: 0.8, edge: 0.3, lidHeight: 19.6, lidThick: 1.6, lidAngle: 112, thumb: 0, frameL: 3.6, frameR: 3.6, frameT: 2, frameB: 4.3, screenRound: 0.1, screenDepth: 0.45, kbW: 26, kbH: 9.6, kbY: 4.4, padW: 9.4, padH: 9.6, padY: -7.4, padRound: 0.4, padDepth: 0, padStyle: "ball", cBall: "#8c8a85", bigHinge: true, latch: true, grille: "none", keyStyle: "tall", keyHeight: 0.75, keyRound: 0.16, keyEdge: 0.08, keyTaper: 0.7, keySink: 0.2, gapX: 0.1, gapY: 0.1, keyLayout: "one", letterSize: 0.48, cCase: "#7d7972", cSides: "#716d67", cBack: "#7d7972", cRim: "#6a6660", cFrame: "#807c75", cPad: "#66635d", cKeys: "#67645f", cKeysMod: "#67645f", cKeysTop: "#67645f", cKeysSpace: "#67645f", cBed: "#1f1e1c", cLetters: "#f0eee8", cLettersMod: "#f0eee8", cLettersTop: "#f0eee8", shine: 0.18, metal: 0, light: 1, fill: 0.62, warmth: 0.08, size: 134 } },
+    { id: "letsnote", own: true, at: 1798510000006, name: "Silver round pad", s: { notch: false, rim: 0.12, card: "dark", glowLook: "soft", glow: 0.2, glowReach: 0.4, glowRoom: 0.12, glowHaze: 0.12, glowDim: 0.2, width: 28.6, depth: 24, baseThick: 3.2, corner: 0.7, edge: 0.35, lidHeight: 23.4, lidThick: 1.2, lidAngle: 102, thumb: 3, frameL: 1.1, frameR: 1.1, frameT: 1.3, frameB: 1.5, screenRound: 0.1, screenDepth: 0.25, kbW: 26.6, kbH: 10, kbY: 4.6, padW: 8.6, padH: 8.6, padX: -3.4, padY: -7.2, padRound: 0.4, padDepth: 0, padStyle: "round", bigHinge: true, latch: true, grille: "none", keyStyle: "low", keyHeight: 0.34, keyRound: 0.2, keyEdge: 0.1, keyTaper: 0.3, keySink: 0.2, gapX: 0.16, gapY: 0.16, keyLayout: "one", letterSize: 0.44, material: "satin", shine: 0.45, metal: 0.5, mirror: 0.12, cCase: "#9fa4ac", cSides: "#878d96", cBack: "#9fa4ac", cRim: "#8d939c", cFrame: "#a7acb4", cPad: "#c3c8cf", cKeys: "#b7bcc3", cKeysMod: "#b7bcc3", cKeysTop: "#b7bcc3", cKeysSpace: "#b7bcc3", cBed: "#5a5f68", cLetters: "#3c4148", cLettersMod: "#3c4148", cLettersTop: "#3c4148", light: 0.85, fill: 0.62, warmth: -0.1, size: 126 } },
     { id: "today", name: "Laptop on the site", s: {} },
     { id: "pick1228", own: true, name: "First pick", s: { width: 37.2, depth: 25.2, rim: 0.21, cCase: "#18191b", cSides: "#18191b", cBack: "#18191b", cRim: "#18191b", cFrame: "#000000", cKeys: "#18181b", cKeysMod: "#305a37", cKeysTop: "#305a4a", cKeysSpace: "#050505", cPad: "#000000", cBed: "#2f3032", material: "gloss", mirror: 0.13, shine: 0.9, metal: 0, glowLook: "soft", glow: 0.17, glowReach: 0.3, glowRoom: 0.29, glowHaze: 0.18, glowDim: 0.37, glowFlicker: 0.51 } },
     { id: "lowpoly", name: "Low-poly", s: pre({
@@ -13013,6 +13039,17 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     }
     return { glyphs: out, tris };
   }
+  function dome(m, r, h, x2, y2, z2, coarse) {
+    const t2 = new Mesh(), n2 = coarse ? 1 : 5, k2 = coarse ? 1 : 6, L2 = outline(2 * r, 2 * r, r, n2), rings = [];
+    for (let i = 0; i <= k2; i++) {
+      const a = HALF * i / k2 * 0.96;
+      rings.push([r * (1 - Math.cos(a)), z2 + h * Math.sin(a), a]);
+    }
+    loft(t2, L2, rings);
+    fan(t2, L2.at(rings[k2][0]).flat(), rings[k2][1], 1);
+    for (const p2 of t2.p) m.p.push([p2[0] + x2, p2[1] + y2, p2[2]]);
+    m.n.push(...t2.n);
+  }
   function base(S3) {
     const d2 = sizes(S3), { T: T2, W: W2, D: D2 } = d2, out = [], add = (name, mat) => {
       const m = new Mesh();
@@ -13022,7 +13059,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       return m;
     };
     const body = add("body", "case"), sides = add("edges", "sides"), line2 = outline(W2, D2, S3.corner, d2.n, { step: d2.step, mid: d2.split }), top = plate(body, line2, 0, T2, d2.edge, d2.seg, { open: true, sides });
-    const A3 = line2.at(top), well = outline(d2.kw + 2 * d2.margin, d2.kh + 2 * d2.margin, 0.3, d2.flat ? 1 : 4, { cx: d2.kx, cy: d2.ky }), pr2 = Math.min(S3.padRound, d2.ph / 2, d2.pw / 2), slot = outline(d2.pw + 0.1, d2.ph + 0.1, pr2 + 0.05, d2.flat ? 2 : 8, { cx: d2.px, cy: d2.py });
+    const A3 = line2.at(top), well = outline(d2.kw + 2 * d2.margin, d2.kh + 2 * d2.margin, 0.3, d2.flat ? 1 : 4, { cx: d2.kx, cy: d2.ky }), pr2 = Math.min(S3.padRound, d2.ph / 2, d2.pw / 2), seam = S3.padStyle === "flat" || S3.padStyle === "buttons" ? 0.1 : 0, slot = outline(d2.pw + seam, d2.ph + seam, pr2 + seam / 2, d2.flat ? 2 : 8, { cx: d2.px, cy: d2.py });
     ringFace(body, [A3[0], A3[1], A3[2], A3[5]], well.at(0), T2);
     ringFace(body, [A3[5], A3[2], A3[3], A3[4]], slot.at(0), T2);
     const slotDepth = T2 - Math.min(d2.padTop, T2) + 0.1;
@@ -13032,8 +13069,52 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     fan(bed, well.at(-0.2).flat(), T2 - d2.sink);
     const floor = add("slot", "bed");
     fan(floor, slot.at(-0.1).flat(), T2 - slotDepth);
-    const pad = add("trackpad", "pad"), up2 = Math.max(0, d2.padTop - T2);
+    const kind = S3.padStyle, pad = add("trackpad", kind === "flat" ? "pad" : "case"), up2 = Math.max(0, d2.padTop - T2);
     plate(pad, outline(d2.pw, d2.ph, pr2, d2.flat ? 2 : 8, { cx: d2.px, cy: d2.py }), T2 - slotDepth, d2.padTop, Math.min(up2 * 0.85, S3.edge * 0.4), d2.seg, { flatFoot: true });
+    const seg = d2.flat ? 1 : 3, round = d2.flat ? 2 : 6, piece = (name, mat, w2, h, r2, x2, y2, z0, z1, bend = 0) => {
+      const m = add(name, mat);
+      plate(m, outline(w2, h, r2, round), z0, z1, Math.min(0.09, (z1 - z0) * 0.8), seg, { flatFoot: true });
+      if (bend) subdivide(m, w2 / 6);
+      m.p = m.p.map((p2) => [x2 + p2[0], y2 + p2[1] - bend * (2 * p2[0] / w2) ** 2, p2[2]]);
+      return m;
+    }, pz = d2.padTop, W_ = d2.pw, H_ = d2.ph, X_ = d2.px, Y_ = d2.py;
+    if (kind === "buttons") {
+      const h = H_ * 0.25, w2 = W_ / 2 - 0.09;
+      piece("padFace", "pad", W_ - 0.3, H_ - h - 0.3, Math.min(pr2, 0.3), X_, Y_ + h / 2, pz - 0.02, pz + 0.04);
+      for (const q2 of [-1, 1]) piece(q2 < 0 ? "buttonL" : "buttonR", "case", w2, h, 0.15, X_ + q2 * W_ / 4, Y_ - H_ / 2 + h / 2 + 0.05, pz - 0.02, pz + 0.13);
+    }
+    if (kind === "round") {
+      const q2 = Math.min(W_, H_) - 0.1;
+      piece("padRing", "sides", q2, q2, q2 / 2, X_, Y_, pz - 0.02, pz + 0.1);
+      piece("padFace", "pad", q2 - 0.5, q2 - 0.5, q2 / 2, X_, Y_, pz, pz + 0.13);
+    }
+    if (kind === "ball") {
+      const q2 = Math.min(W_ * 0.7, H_ * 0.5), y2 = Y_ + H_ * 0.06;
+      piece("buttonT", "pad", W_ * 0.92, H_ * 0.26, 0.4, X_, y2 + q2 * 0.3, pz - 0.02, pz + 0.16);
+      piece("padRing", "pad", q2, q2, q2 / 2, X_, y2, pz - 0.02, pz + 0.24);
+      dome(add("ballGap", "bed"), q2 * 0.39, 0.012, X_, y2, pz + 0.24, d2.flat);
+      dome(add("ball", "ball"), q2 * 0.34, q2 * 0.24, X_, y2, pz + 0.2, d2.flat);
+      piece("buttonB", "pad", W_ * 0.62, H_ * 0.24, 0.3, X_, Y_ - H_ * 0.35, pz - 0.02, pz + 0.16, -0.12);
+    }
+    if (kind === "bean") {
+      const q2 = Math.min(W_ * 0.6, H_ * 0.62), y2 = Y_ - H_ * 0.16;
+      piece("padRing", "case", q2, q2, q2 / 2, X_, y2, pz - 0.02, pz + 0.07);
+      piece("buttonB", "pad", q2 * 0.66, q2 * 0.27, q2 * 0.13, X_, y2 + q2 * 0.04, pz + 0.03, pz + 0.22, q2 * 0.07);
+      piece("buttonT", "pad", q2 * 1.15, q2 * 0.27, q2 * 0.13, X_, Y_ + H_ * 0.34, pz - 0.02, pz + 0.2, q2 * 0.09);
+    }
+    if (S3.grille === "deck") {
+      const m = add("grille", "bed"), room = (W2 - d2.kw) / 2 - d2.margin - d2.edge - Math.abs(d2.kx) - 0.3, n3 = Math.min(4, Math.floor(room / 0.34));
+      for (const q2 of [-1, 1]) for (let i = 0; i < n3; i++) for (let j2 = 0; j2 < 14; j2++) dome(m, 0.1, 6e-3, d2.kx + q2 * (d2.kw / 2 + d2.margin + 0.3 + (i + 0.5) * 0.34), d2.ky + d2.kh / 2 - 0.2 - j2 * 0.34, T2, true);
+    }
+    if (S3.drive) {
+      const m = add("driveSlot", "bed"), n3 = [0, -1, 0], y2 = -D2 / 2 - 0.012, lo2 = d2.edge + 0.1, hi2 = T2 - d2.edge - 0.1, box = (g2, x0, x1, z0, z1, q2) => g2.quad([x0, q2, z0], [x1, q2, z0], [x1, q2, z1], [x0, q2, z1], n3, n3, n3, n3);
+      if (hi2 - lo2 > 0.5) {
+        const c2 = (lo2 + hi2) / 2, x2 = W2 * 0.2, w2 = Math.min(9.6, W2 * 0.3), e = 0.035;
+        for (const [a, b, u2, v] of [[-w2 / 2 - 0.5, w2 / 2 + 0.5, hi2 - e, hi2], [-w2 / 2 - 0.5, w2 / 2 + 0.5, lo2, lo2 + e], [-w2 / 2 - 0.5, -w2 / 2 - 0.5 + e, lo2, hi2], [w2 / 2 + 0.5 - e, w2 / 2 + 0.5, lo2, hi2]]) box(m, x2 + a, x2 + b, u2, v, y2);
+        box(m, x2 - w2 / 2 + 0.3, x2 + w2 / 2 - 0.3, c2 - 0.02, c2 + 0.3, y2);
+        box(m, x2 + w2 / 2 - 1.5, x2 + w2 / 2 - 0.5, c2 - 0.5 < lo2 + 0.1 ? lo2 + 0.1 : c2 - 0.5, c2 - 0.18, y2);
+      }
+    }
     if (S3.thumb > 0.2) {
       const m = add("thumb", "case"), w2 = Math.min(S3.thumb, W2 - 2 * Math.max(S3.corner, 5 * d2.step) - 0.4) / 2, e = 8e-3, R2 = [[0, Math.min(Math.max(d2.edge, T2 - 0.62), T2 - d2.edge), 0], ...roundTop(0, T2, Math.max(d2.edge, 1e-3), d2.seg), [d2.edge + 0.28, T2, HALF]].map(([i, z2, t2]) => [-D2 / 2 + i - e * Math.cos(t2), z2 + e * Math.sin(t2), t2]);
       if (w2 > 0.1) for (let j2 = 0; j2 + 1 < R2.length; j2++) {
@@ -13051,6 +13132,21 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       bar.tri([len, d2.hingeY, d2.hingeZ], P2(len, a), P2(len, b), [1, 0, 0], [1, 0, 0], [1, 0, 0]);
       bar.tri([-len, d2.hingeY, d2.hingeZ], P2(-len, b), P2(-len, a), [-1, 0, 0], [-1, 0, 0], [-1, 0, 0]);
     }
+    if (S3.bigHinge) {
+      const m = add("barrels", "case"), R2 = clamp(T2 * 0.24, 0.45, 0.95), n3 = d2.flat ? 8 : 24, y2 = d2.hingeY - 0.1, z2 = d2.hingeZ + R2 * 0.42, v = (q2) => {
+        const a = q2 / n3 * HALF * 4;
+        return [0, Math.cos(a), Math.sin(a)];
+      };
+      for (const q2 of [-1, 1]) for (const [a, b, k2] of [[0.27, 0.37, 1], [0.375, 0.475, 0.9]]) {
+        const x0 = Math.min(q2 * a, q2 * b) * W2, x1 = Math.max(q2 * a, q2 * b) * W2, r2 = R2 * k2, P2 = (x2, u2) => [x2, y2 + r2 * u2[1], z2 + r2 * u2[2]];
+        for (let j2 = 0; j2 < n3; j2++) {
+          const s = v(j2), t2 = v(j2 + 1);
+          m.quad(P2(x0, t2), P2(x1, t2), P2(x1, s), P2(x0, s), t2, t2, s, s);
+          m.tri([x1, y2, z2], P2(x1, s), P2(x1, t2), [1, 0, 0], [1, 0, 0], [1, 0, 0]);
+          m.tri([x0, y2, z2], P2(x0, t2), P2(x0, s), [-1, 0, 0], [-1, 0, 0], [-1, 0, 0]);
+        }
+      }
+    }
     if (S3.facets > 0) for (const m of [body, sides]) {
       subdivide(m, 7);
       facet(m, S3.facets * 0.42, 3, T2);
@@ -13065,7 +13161,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     return out;
   }
   function keys(S3, data) {
-    const d2 = sizes(S3), out = ["keys", "accent1", "accent2", "accent3", "keysMod", "keysTop", "keysSpace", "keyRing"].map((mat) => {
+    const d2 = sizes(S3), out = ["keys", "accent1", "accent2", "accent3", "keysMod", "keysTop", "keysSpace", "keyRing", "stick"].map((mat) => {
       const m = new Mesh();
       m.name = mat;
       m.mat = mat;
@@ -13113,6 +13209,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       k2.th = k2.h - 2 * edge;
       tops.push(k2);
     });
+    if (S3.stick) {
+      const [g2, h, b] = [47, 48, 60].map((i) => tops[i]), x2 = (g2.x + h.x) / 2, y2 = (g2.y + b.y) / 2, r = 0.3;
+      plate(out[8], outline(2 * r, 2 * r, r, d2.flat ? 1 : 5, { cx: x2, cy: y2 }), z0, g2.z + 0.04, 0, 1, { flatFoot: true, open: true });
+      dome(out[8], r, 0.16, x2, y2, g2.z + 0.04, d2.flat);
+    }
     return { parts: out.filter((m) => m.p.length), tops };
   }
   function lid(S3) {
@@ -13156,6 +13257,14 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     if (S3.notch) {
       const nw = Math.min(S3.notchW, d2.sw * 0.8), nh2 = Math.min(S3.notchH, d2.sh * 0.5), m = add("notch", "frame");
       plate(m, outline(nw, nh2 + 0.2, Math.min(0.22, nw / 2, nh2 / 2), d2.flat ? 1 : 5, { cx: d2.sx, cy: d2.sy + d2.sh / 2 - nh2 / 2 + 0.1 }), 0.013, Math.max(0.02, d2.face - hb * 0.5), 0, 1, { flatFoot: true });
+    }
+    if (S3.latch) {
+      const m = add("latch", "lidRim"), w2 = Math.min(3.6, d2.W * 0.2), h = Math.min(0.7, Math.max(0.3, d2.ft * 0.45));
+      plate(m, outline(w2, h, 0.12, d2.flat ? 1 : 4, { cx: 0, cy: d2.low + d2.LH - h / 2 - 0.06 }), d2.face - 0.01, d2.face + 0.16, 0.05, d2.flat ? 1 : 3, { flatFoot: true });
+    }
+    if (S3.grille === "lid") {
+      const m = add("lidGrille", "bed"), u2 = 0.4, nx = clamp(Math.floor((d2.fl - 0.5) / u2) + 1, 3, 9), ny = Math.min(9, Math.floor((d2.fb - 0.7) / u2) + 1);
+      for (let i = 0; i < nx; i++) for (let j2 = 0; j2 < ny; j2++) dome(m, 0.12, 6e-3, -d2.W / 2 + 0.6 + (i + 0.5) * u2, d2.low + 0.5 + (j2 + 0.5) * u2, d2.face, true);
     }
     if (d2.flat) for (const m of out) flatten(m, Math.min(1, S3.facets * 5));
     const s = add("screen", "screen");
@@ -13239,16 +13348,16 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
 if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-  var PARTS = { case: "cCase", sides: "cSides", lidBack: "cBack", lidRim: "cRim", frame: "cFrame", keys: "cKeys", keysMod: "cKeysMod", keysTop: "cKeysTop", keysSpace: "cKeysSpace", keyRing: "cRing", accent1: "cAcc1", accent2: "cAcc2", accent3: "cAcc3", pad: "cPad", bed: "cBed" };
+  var PARTS = { case: "cCase", sides: "cSides", lidBack: "cBack", lidRim: "cRim", frame: "cFrame", keys: "cKeys", keysMod: "cKeysMod", keysTop: "cKeysTop", keysSpace: "cKeysSpace", keyRing: "cRing", stick: "cStick", ball: "cBall", accent1: "cAcc1", accent2: "cAcc2", accent3: "cAcc3", pad: "cPad", bed: "cBed" };
   var METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 };
   var RING = { metal: 0.95, rough: 0.28 };
   var DARK = { frame: 0.9, bed: 0.9 };
   var fast = (v) => JSON.stringify(v);
   var pick = (s, ks2) => ks2.map((k2) => s[k2]);
-  var BASE = "width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth".split(" ");
-  var KEYS = "width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap accentKeys facets clay".split(" ");
+  var BASE = "width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth padStyle bigHinge drive grille".split(" ");
+  var KEYS = "width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap stick accentKeys facets clay".split(" ");
   var LETTERS = KEYS.concat("letters letterSize letterSpace letterWeight".split(" "));
-  var LID = "width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth".split(" ");
+  var LID = "width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH latch grille baseThick depth".split(" ");
   function lightDir(S3) {
     const a = rad(S3.lightTurn), e = rad(S3.lightUp);
     return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)];
@@ -13611,6 +13720,11 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       }
       return { q: q2, sc, zoom: zoom * close2, x: x2, y: y2 };
     }
+    tall(S3) {
+      const z2 = this.frame(S3).zoom, r = this.extents(this.pose(S3), 1);
+      return z2 * (r.y1 - r.y0) / 2;
+    }
+    // how much of the card's height it takes at rest
     render(S3, W2, H2, o = {}) {
       const fine = this.u.uFine.value = o.fine || 1;
       if (gl2.domElement.width !== W2 || gl2.domElement.height !== H2) gl2.setSize(W2, H2, false);
@@ -13705,9 +13819,11 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   var presetOf = (id2) => PRESETS.find((p2) => p2.id === id2);
   var sameLook = (a, b) => Object.keys(TODAY).every((k2) => a[k2] === b[k2]);
   if (!g().home) st.set({ home: 1, from: g().from === "today" ? "mine" : g().from });
-  var OWN = PRESETS.filter((p2) => p2.own).map((p2, i) => ({ id: p2.id, name: p2.name, s: clean(p2.s), root: p2.id, at: i + 1 }));
+  var OWN = PRESETS.filter((p2) => p2.own).map((p2, i) => ({ id: p2.id, name: p2.name, s: clean(p2.s), root: p2.id, at: p2.at || i + 1 }));
   var atHome = (from, s) => from === "mine" && sameLook(clean(s), OWN[0].s) ? OWN[0].id : from;
-  if (!g().seeded) st.set({ seeded: 1, versions: [...OWN.filter((v) => !g().versions.some((q2) => q2.id === v.id)), ...g().versions], from: atHome(g().from, g().s) });
+  var byAge = (a, b) => a.at - b.at;
+  var unseen = OWN.filter((v) => !g().gone.includes(v.id) && !g().versions.some((q2) => q2.id === v.id));
+  if (unseen.length || !g().seeded) st.set({ seeded: 1, versions: [...unseen, ...g().versions].sort(byAge), from: g().seeded ? g().from : atHome(g().from, g().s) });
   var S2 = clean(g().s);
   var hover = 0;
   var hoverTo = 0;
@@ -13822,7 +13938,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       for (const id2 of g().gone) if (all.delete(id2)) d2.doc("versions/" + id2).delete().catch(() => {
       });
       const gone = /* @__PURE__ */ new Set([...g().gone, ...now.data()?.gone || []]), lost = OWN.filter((v) => !gone.has(v.id) && !all.has(v.id) && !verOf(v.id));
-      if (gone.size > g().gone.length || lost.length) st.set({ gone: [...gone], versions: [...lost, ...g().versions].filter((v) => !gone.has(v.id)) });
+      if (gone.size > g().gone.length || lost.length) st.set({ gone: [...gone], versions: [...lost, ...g().versions].filter((v) => !gone.has(v.id)).sort(byAge) });
       for (const id2 of gone) all.delete(id2);
       if (!now.exists || gone.size !== (now.data().gone || []).length) {
         dirty = true;
@@ -13857,6 +13973,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   };
   var DRAW = { flat: '<path d="M8 27h20v5H8zM33 27h20v5H33zM58 27h20v5H58z"/>', low: '<path d="M8 32v-7q0-5 10-5t10 5v7zM33 32v-7q0-5 10-5t10 5v7zM58 32v-7q0-5 10-5t10 5v7z"/>', desk: '<path d="M8 32l3-16q7 3 14 0l3 16zM33 32l3-16q7 3 14 0l3 16zM58 32l3-16q7 3 14 0l3 16z"/>', tall: '<path d="M7 32l5-25q6 5 12 0l5 25zM32 32l5-25q6 5 12 0l5 25zM57 32l5-25q6 5 12 0l5 25z"/>', round: '<path d="M15 32V20h6v12zM40 32V20h6v12zM65 32V20h6v12z"/><path d="M8 12h20v8H8zM33 12h20v8H33zM58 12h20v8H58z" fill="none" stroke="currentColor" stroke-width="2"/>' };
   function drawing(i, v) {
+    if (i.k === "padStyle") return '<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + { flat: '<rect x="12" y="8" width="36" height="24" rx="3"/>', buttons: '<rect x="14" y="5" width="32" height="19" rx="2"/><path d="M14 28h15v7H14zM31 28h15v7H31z"/>', round: '<circle cx="30" cy="20" r="14"/><circle cx="30" cy="20" r="10"/>', ball: '<path d="M12 10h8M40 10h8M12 10v8h6M48 10v8h-6"/><circle cx="30" cy="16" r="11"/><circle cx="30" cy="16" r="6" fill="currentColor"/><rect x="18" y="31" width="24" height="6" rx="2"/>', bean: '<path d="M12 13q0-5 5-6 13-3 26 0 5 1 5 6-1 3-5 2-13-2-26 0-4 1-5-2zM20 29q0-4 4-5 6-1 12 0 4 1 4 5-1 2-4 2-6-1-12 0-3 0-4-2z"/>' }[v] + "</svg>";
     if (i.k === "keyStyle") return '<svg viewBox="0 0 86 40" fill="currentColor" aria-hidden="true">' + DRAW[v] + "</svg>";
     if (i.k === "shape") {
       const [w2, h] = { "16:9": [48, 27], "16:10": [45, 28], site: [44, 28.5], "4:3": [38, 28.5] }[v];
@@ -14645,7 +14762,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     q2.imageSmoothingQuality = "high";
     q2.drawImage(c2, 0, 0, W2, H2);
     createImageBitmap(cv).then((picture) => {
-      $("homeFrame").contentWindow.postMessage({ picture, n: ++site.n }, "*", [picture]);
+      $("homeFrame").contentWindow.postMessage({ picture, n: ++site.n, tall: A2.tall(S2) }, "*", [picture]);
     }).catch(() => {
     }).finally(() => {
       site.busy = false;
