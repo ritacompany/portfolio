@@ -42,7 +42,18 @@ def funnel(w, h, r, w2, h2, r2, z0, z1, m, p, cx, cy):  # the sloped surround th
 
 # ---- the base: a tall block at the back with a sloping key deck in front, one thick clear shell
 yf, yb = -BD / 2, BD / 2; P = [(yb, 0), (yb, BH), (BF, BH), (BF - 1.1, REAR), (yf, FRONT), (yf, 0)]; i_ = WL; I = [(yb - i_, i_), (yb - i_, BH - i_), (BF + i_ * .9, BH - i_), (BF - 1.1 + i_ * .8, REAR - i_ * .9), (yf + i_, FRONT - i_), (yf + i_, i_)]
-prism(P, BW, [1.2, 2.6, 2.6, 2.2, 1.6, 1.2], CASE, base, 1.25, (I, BW - 2 * WL, [.5, 1.7, 1.8, 2.8, .8, .5], .5)); [rod(1.0, .26, x, y, -.15, FINE, base, n=40, bevel=.06) for x in (-20, 20) for y in (-21, 21)]
+# the case is one hollow shell with a well sunk into the key deck, so the keyboard sits down inside it like a real one
+U1 = 1.905; KY = .9; WELL = (18.25 * U1 + .5, 6.25 * U1 + .5, 1.45)  # real key spacing, centimetres
+ang = math.atan2(REAR - FRONT, BF - 1.1 - yf); kb = empty('kb', base); kb.location = (0, (BF - 1.1 + yf) / 2, (REAR + FRONT) / 2); kb.rotation_euler = (ang, 0, 0)
+def take(a, b):
+    bpy.context.view_layer.update(); m = a.modifiers.new('x', 'BOOLEAN'); m.object = b; m.operation = 'DIFFERENCE'; m.solver = 'MANIFOLD'; bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(a.evaluated_get(bpy.context.evaluated_depsgraph_get())); a.modifiers.clear(); a.data = me; bpy.data.objects.remove(b); return a
+def baked(o): bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me; bm = bmesh.new(); bm.from_mesh(me); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); bm.calc_volume(signed=True) < 0 and bmesh.ops.reverse_faces(bm, faces=bm.faces); bm.to_mesh(me); bm.free(); return o
+case = baked(prism(P, BW, [1.2, 2.6, 2.6, 2.2, 1.6, 1.2], CASE, base, 1.25)); room_ = baked(prism(I, BW - 2 * WL, [.5, 1.7, 1.8, 2.8, .8, .5], CASE, base, .5))
+take(case, baked(done(slab('well', WELL[0], WELL[1], .45, -WELL[2], 3, kb, 0, KY, n=8), CASE, .12, 3))); take(room_, baked(done(slab('wall', WELL[0] + .8, WELL[1] + .8, .8, -WELL[2] - .4, 3, kb, 0, KY, n=8), CASE, .12, 3)))
+for o_, out_ in ((case, True), (room_, False)):  # skins must face outwards and the hollow inwards, or the plastic renders solid
+    bm = bmesh.new(); bm.from_mesh(o_.data); v_ = bm.calc_volume(signed=True); print('shell volume', round(v_), 'loose edges', sum(len(e.link_faces) != 2 for e in bm.edges)); bm.free(); (v_ > 0) != out_ and o_.data.flip_normals()
+bpy.ops.object.select_all(action='DESELECT'); case.select_set(True); room_.select_set(True); bpy.context.view_layer.objects.active = case; bpy.ops.object.join(); [setattr(f, 'use_smooth', True) for f in case.data.polygons]; case.data.set_sharp_from_angle(angle=rad(38))
+[rod(1.0, .26, x, y, -.15, FINE, base, n=40, bevel=.06) for x in (-20, 20) for y in (-21, 21)]
 for z, q in ((.95, .85), (2.5, .72), (3.85, .6)): pipe([(-BW / 2 + 1.1, yf + .12, z), (BW / 2 - 1.1, yf + .12, z)], q, FINE, base, 2); [drop(q * 1.02, s * (BW / 2 - 1.1), yf + .12, z, FINE, base) for s in (-1, 1)]  # the thick rolls along the front lip
 done(slab('shadow', BW - .5, BD - .3, 1.6, -.95, .0, base, n=8, hole=(BW - 3.4, BD - 3.4, 1, 0, 0)), solid_('under', '#0a0a0b', .7), .05, 2)
 def hoop(w, h, r_, rad_, at, turn, p): o = loop(w, h, r_, 0, rad_, FINE, p); o.location = at; o.rotation_euler = turn; return o
@@ -99,20 +110,68 @@ mod(15.6, 15, 1.7, 9.6, 12, 3.4, GLOSS, .18); mod(15.6, 15, 5.4, 8.4, 10.6, .7, 
 cyl(.95, .7, -BW / 2 - .05, -9.6, 4.0, BLU, 'X', .12); drop(.8, -BW / 2 - .35, -9.6, 4.0, ORG, base, (.3, 1, 1))
 for y, q in ((-14, .5), (-7.4, .7)): cyl(q, 3.0, -20.6, y, 2.6, FINE); drop(q * .7, -20.6, y, 2.4, FINE, base)
 
-# ---- keys: chunky and slightly dished, white in the middle and black at the ends, in a clear raised tray
-ang = math.atan2(REAR - FRONT, BF - 1.1 - yf); kb = empty('kb', base); kb.location = (0, (BF - 1.1 + yf) / 2, (REAR + FRONT) / 2); kb.rotation_euler = (ang, 0, 0)
-def key(x, y, w, e, m, h=1.25):
-    bm = bmesh.new(); o_ = [(w / 2, e / 2, .2, 0), (w / 2, e / 2, .2, h * .12), (w / 2 - .42, e / 2 - .4, .3, h)]; R3 = [[bm.verts.new((*q, z)) for q in ring(a * 2, b * 2, c, 5)] for a, b, c, z in o_]; k = len(R3[0])
-    for a, b in zip(R3, R3[1:]): [bm.faces.new((a[i - 1], a[i], b[i], b[i - 1])) for i in range(k)]
-    c = [bm.verts.new((v.co.x * .55, v.co.y * .55, h - .09)) for v in R3[-1]]; [bm.faces.new((R3[-1][i - 1], R3[-1][i], c[i], c[i - 1])) for i in range(k)]; bm.faces.new(c); bm.faces.new(R3[0][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); me = bpy.data.meshes.new('key'); bm.to_mesh(me); bm.free(); o = link(bpy.data.objects.new('key', me), kb); o.location = (x, y, .3); return done(o, m, .13, 4)
-u, g_, KH_ = 2.95, .3, 2.0; ky0 = .2
-def row(j): return ky0 + (1.5 - j) * u
-for j, (n, x0) in enumerate(((10, -13.0), (10, -12.2), (9, -11.4))): [key(x0 + i * u, row(j), u - g_, u - g_, KW_, KH_) for i in range(n)]
-key(1.2, row(3), 8.6 * u, u - g_, KW_, KH_ - .1)
-for x, j, w in ((-16.2, 1, 3.6), (-16.3, 2, 4.4), (-15.4, 3, 5.6), (17.0, 0, 2.8), (17.6, 1, 3.8), (17.1, 2, 4.6)): key(x, row(j), w, u - g_, KB_, KH_)
-rod(1.0, 1.5, 15.8, row(3) + .1, .95, KB_, kb, 'Z', 44, .2); rod(.72, .5, 15.8, row(3) + .1, 1.85, PLAS, kb, 'Z', 40, .1)
-for i in range(13): o = pipe([(-14 + i * 2.2, row(0) + 2.2, .3), (-13.2 + i * 2.2, row(0) + 2.6, 1.0), (-12.2 + i * 2.2, row(0) + 3.0, .3)], .34, FINE, kb, 3)  # a twist of clear plastic behind the keys
-done(slab('plate', 40, 4 * u + .3, .6, .02, .16, kb, 0, ky0, n=6), FINE, .04, 2); loop(42.4, 4 * u + 2.0, 1.8, .1, .42, FINE, kb, 0, ky0)
+# ---- the keyboard: a full layout at real size. Tall dished keycaps, each row cut to its own height and slope, printed, on switches you can see from the side
+PB = picture('board', os.path.join(A['tex'], 'main.png'), .42, os.path.join(A['tex'], 'main-h.png')) if A['tex'] else solid_('board', '#10241c', .45)
+CAP, CAPB = solid_('cap', '#dcdad2', .5, 0, .35, 150, .0011), solid_('cap black', '#131314', .5, 0, .35, 150, .0011); INKD, INKL = solid_('print dark', '#29292b', .55), solid_('print light', '#d2d2cd', .55)
+SCULPT = [(1.34, -.20), (1.34, -.20), (1.16, -.11), (1.06, .0), (1.12, .10), (1.12, .10)]  # height and slope, back row to front
+glyph_ = {}
+def loops_of(c):  # one letter as clean flat triangles, 1 unit tall
+    if c in glyph_: return glyph_[c]
+    import pathops
+    A_, B_ = L.DATA['thin'].get(c), L.DATA['heavy'].get(c)
+    if not A_: glyph_[c] = (.3, [], []); return glyph_[c]
+    k = .42; mix_ = lambda a, b: a + (b - a) * k; path = pathops.Path(); pen = path.getPen()
+    for a, b in zip(A_[1], B_[1]):
+        q = [(mix_(u[0], v[0]) * 1000, mix_(u[1], v[1]) * 1000) for u, v in zip(a, b)]
+        if len(q) > 2: pen.moveTo(q[0]); [pen.lineTo(z) for z in q[1:]]; pen.closePath()
+    path.simplify(fix_winding=True); cu = bpy.data.curves.new('g', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
+    for c_ in path.contours:
+        q = [z for _, w in c_.segments for z in w]; q = q[:-1] if q and q[0] == q[-1] else q
+        if len(q) > 2: sp = cu.splines.new('POLY'); sp.points.add(len(q) - 1); sp.use_cyclic_u = True; [setattr(a, 'co', (z[0] / 1000, z[1] / 1000, 0, 1)) for a, z in zip(sp.points, q)]
+    o = link(bpy.data.objects.new('g', cu)); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); glyph_[c] = (mix_(A_[0], B_[0]), [tuple(v.co) for v in me.vertices], [tuple(f.vertices) for f in me.polygons]); bpy.data.objects.remove(o); return glyph_[c]
+def dense(w, h, r, n):  # a rounded outline with points along its straight sides too, so the dished top is a true curve
+    P_ = ring(w, h, r, n); out_ = []
+    for a, b in zip(P_, P_[1:] + P_[:1]): k_ = 9 if math.hypot(a[0] - b[0], a[1] - b[1]) > .3 * min(w, h) or (n == 5 and P_.index(a) % 6 == 5) else 1; out_ += [(a[0] + (b[0] - a[0]) * f / k_, a[1] + (b[1] - a[1]) * f / k_) for f in range(k_)]
+    return out_
+prints = {0: ([], []), 1: ([], [])}
+def keycap(x, y, wu, row, label, dark, sit):
+    w, e = wu * U1 - .095, U1 - .095; h, sl = SCULPT[row]; tw, te = w - .52, e - .56; space = label == ' '; dish = -.05 if space else .085; hx, hy = tw / 2, te / 2
+    top = lambda a, b: h - b * sl - dish * (1 - min(1, ((a / hx) ** 2 if wu < 1.4 else 0) + (b / hy) ** 2)); bm = bmesh.new(); R_ = []
+    for k in range(7): t = k / 6; q = t ** .8; R_.append([(a, b, t * (h - .07 - b * sl) if t else 0) for a, b in dense(w + (tw + .1 - w) * q, e + (te + .1 - e) * q, .13 + .12 * q, 5)])
+    for k in (1, 2, 3): t = k / 3 * pi / 2; g = .1 * (1 - math.sin(t)); R_.append([(a, b, top(a, b) - .06 * (1 - math.sin(t))) for a, b in dense(tw + g, te + g, .25, 5)])
+    for f in (.94, .86, .76, .64, .5, .35, .18): R_.append([(a * f, b * f, top(a * f, b * f)) for a, b in dense(tw, te, .25, 5)])
+    V = [[bm.verts.new(v) for v in r_] for r_ in R_]
+    for A_, B_ in zip(V, V[1:]): [bm.faces.new((A_[i - 1], A_[i], B_[i], B_[i - 1])) for i in range(len(A_))]
+    bm.faces.new(V[-1]); bm.faces.new(V[0][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); me = bpy.data.meshes.new('cap'); bm.to_mesh(me); bm.free(); [setattr(f, 'use_smooth', True) for f in me.polygons]; me.materials.append(CAPB if dark else CAP); o = link(bpy.data.objects.new('cap', me), kb); o.location = (x, y, sit)
+    pv, pf = prints[1 if dark else 0]
+    def word(s, size, px, py, al):  # print follows the dished top
+        ad = [loops_of(c)[0] * size + .012 for c in s]; u_ = px - sum(ad) * (.5 if al == 0 else 0 if al < 0 else 1)
+        for c, n in zip(s, ad): _, vs, fs = loops_of(c); b0 = len(pv); pv.extend([(x + u_ + a * size, y + py + b * size, sit + top(u_ + a * size, py + b * size) + .006) for a, b, _ in vs]); pf.extend([tuple(b0 + i for i in f) for f in fs]); u_ += n
+    if isinstance(label, tuple): word(label[0], .40, -hx + .16, hy - .46, -1); word(label[1], .40, -hx + .16, -hy + .16, -1)
+    elif label in ('up', 'down', 'left', 'right'): a0 = dict(up=1, left=2, down=3, right=0)[label] * pi / 2; b0 = len(pv); pv.extend([(x + .17 * math.cos(a0 + q * 2 * pi / 3), y + .17 * math.sin(a0 + q * 2 * pi / 3), sit + top(0, 0) + .012) for q in range(3)]); pf.append((b0, b0 + 1, b0 + 2))
+    elif len(label) == 1 and label != ' ': word(label, .56, -hx + .15, hy - .56, -1)
+    elif label.strip(): word(label, .27, -hx + .13, -hy + .15 if wu > 1.1 else hy - .36, -1)
+    if label in ('F', 'J'): box(x, y - hy + .2, sit + top(0, -hy + .2) - .01, .36, .05, .035, CAP, kb, .01)
+    if label == 'caps lock': rod(.055, .04, x + hx - .2, y + hy - .2, sit + top(hx - .2, hy - .2) + .0, solid_('led', '#e9efe9', .3), kb, n=16, bevel=.01)
+    for q in ([0] if wu < 2 else [-(3.0 if space else .62) * U1, 0, (3.0 if space else .62) * U1]):  # the switch under it
+        big = q == 0; box(x + q, y, -WELL[2] + .12, 1.42 if big else .7, 1.42 if big else .9, .5, PLAS if big else MIST, kb, .06); box(x + q, y, -WELL[2] + .6, 1.02 if big else .4, 1.02 if big else .5, .16, SMOKE if big else CHR, kb, .05); box(x + q, y, -WELL[2] + .7, .42, .42, .34, ORG if big else CHR, kb, .03)
+X0, Y0 = -18.25 / 2 * U1, KY + 6.25 / 2 * U1; SIT = -WELL[2] + .82
+def run(row, items, x=0.):
+    y = Y0 - (row + .5 + (.25 if row else 0)) * U1
+    for it in items:
+        if isinstance(it, (int, float)): x += it; continue
+        lab, wu, dk = it; keycap(X0 + (x + wu / 2) * U1, y, wu, row, lab, dk, SIT); x += wu
+k1 = lambda s, d_=False: [(c, 1, d_) for c in s]; two = lambda a, b: [(p_, 1, False) for p_ in zip(a, b)]; m = lambda n, w: (n, w, True)
+run(0, [m('esc', 1), 1] + [m('F%d' % i, 1) for i in (1, 2, 3, 4)] + [.5] + [('F%d' % i, 1, False) for i in (5, 6, 7, 8)] + [.5] + [m('F%d' % i, 1) for i in (9, 10, 11, 12)] + [.25] + [m(n, 1) for n in ('print', 'scroll', 'pause')])
+run(1, two('~!@#$%^&*()_+', '`1234567890-=') + [m('delete', 2), .25] + [m(n, 1) for n in ('insert', 'home', 'PG UP')])
+run(2, [m('tab', 1.5)] + k1('QWERTYUIOP') + two('{}', '[]') + [(('|', '\\'), 1.5, True), .25] + [m(n, 1) for n in ('clear', 'end', 'PG DN')])
+run(3, [m('caps lock', 1.75)] + k1('ASDFGHJKL') + two(':"', ";'") + [m('return', 2.25)])
+run(4, [m('shift', 2.25)] + k1('ZXCVBNM') + two('<>?', ',./') + [m('shift', 2.75), 1.25, m('up', 1)])
+run(5, [m('control', 1.25), m('option', 1.25), m('command', 1.25), (' ', 6.25, False), m('command', 1.25), m('option', 1.25), m('fn', 1.25), m('control', 1.25), .25, m('left', 1), m('down', 1), m('right', 1)])
+for k_, (pv, pf) in prints.items(): me = bpy.data.meshes.new('print'); me.from_pydata(pv, [], pf); me.materials.append(INKL if k_ else INKD); link(bpy.data.objects.new('print', me), kb)
+done(slab('plate', WELL[0] - .12, WELL[1] - .12, .4, -WELL[2] + .4, -WELL[2] + .52, kb, 0, KY, n=6), solid_('plate', '#5c5f61', .38, .9, .2, 6, .003, stretch=(1, 30, 1)), .02, 2); o = sheet(0, KY, 0, WELL[0] - .3, WELL[1] - .3, PB, kb); o.location.z = -WELL[2] + .05
+for x in (-WELL[0] / 2 + .32, -6.2, 6.2, WELL[0] / 2 - .32): [rod(.13, .07, x, KY + s_y * (WELL[1] / 2 - .22), -WELL[2] + .55, CHR, kb, n=20, bevel=.02) for s_y in (-1, 1)]
+loop(WELL[0] + .35, WELL[1] + .35, .6, .02, .13, FINE, kb, 0, KY)
 
 # ---- the monitor. Its own axes: x across, y up, z towards you
 mon = empty('mon', root); mon.location = (1.0, -3.4, BH + .75 + H / 2); mon.rotation_euler = (pi / 2, 0, 0); MR = 3.6
@@ -165,7 +224,7 @@ pipe([(21, 5, -13.4), (21.8, 4.4, -17), (21.6, -.5, -20), (21.4, -6, -19), (20.6
 root.rotation_mode = 'QUATERNION'; root.rotation_quaternion = Q((0, 0, 1), rad(float(A['spin']))); cam = link(bpy.data.objects.new('c', bpy.data.cameras.new('c'))); scn.camera = cam; e = rad(float(A['tip'])); dist = 210; mid = Vector([float(v) for v in A['aim'].split(',')]); cam.location = mid + Vector((0, -math.cos(e) * dist, math.sin(e) * dist)); cam.rotation_euler = (pi / 2 - e, 0, 0); cam.data.sensor_fit = 'HORIZONTAL'; cam.data.lens_unit = 'FOV'; cam.data.angle = 2 * math.atan(38.5 / dist / float(A['close']) / 1.04); cam.data.clip_end = 3000
 s_l = s_[s_.index('def hide(o)'):s_.index("B = lin(A['bg'])")]; exec(compile(s_l, 'studio', 'exec')); B = lin(A['bg'])[:3]; world = bpy.data.worlds.new('w'); scn.world = world; world.use_nodes = True; bg = world.node_tree.nodes['Background'].inputs; bg[0].default_value = (*B, 1); bg[1].default_value = .8; N_, K_ = world.node_tree.nodes, world.node_tree.links; lp_, m_ = N_.new('ShaderNodeLightPath'), N_.new('ShaderNodeMapRange'); m_.inputs['To Min'].default_value = {'black': .012, 'white': .8}.get(A['stage'], .8); m_.inputs['To Max'].default_value = {'black': .03}.get(A['stage'], .07); K_.new(lp_.outputs['Is Glossy Ray'], m_.inputs['Value']); K_.new(m_.outputs[0], bg[1])  # the studio walls are dark, so clear sides do not wash out what is behind them
 bm = bmesh.new(); prof = [(-400, 0), (60, 0), (100, 3), (140, 18), (170, 50), (180, 100), (180, 400)]; P_, G_ = [bm.verts.new((-600, y, z - 1.0)) for y, z in prof], [bm.verts.new((600, y, z - 1.0)) for y, z in prof]; [bm.faces.new((P_[i], G_[i], G_[i + 1], P_[i + 1])) for i in range(len(prof) - 1)]; me = bpy.data.meshes.new('sweep'); bm.to_mesh(me); bm.free(); sw_ = link(bpy.data.objects.new('sweep', me)); s = sw_.modifiers.new('s', 'SUBSURF'); s.levels = s.render_levels = 3; m_, N_, K_ = nodes('backdrop'); N_.clear(); tc, sp, mr, em, df, ad, ou = [N_.new('ShaderNode' + n) for n in ('TexCoord', 'SeparateXYZ', 'MixRGB', 'Emission', 'BsdfDiffuse', 'AddShader', 'OutputMaterial')]; dark, lite = A['stage'] == 'black', A['stage'] == 'white'; K_.new(tc.outputs['Window'], sp.inputs[0]); K_.new(sp.outputs['Y'], mr.inputs['Fac']); mr.inputs['Color1'].default_value = lin('#ffffff' if lite else '#c4c6c1'); mr.inputs['Color2'].default_value = lin('#ffffff' if lite else '#a5a7a2'); K_.new(mr.outputs[0], em.inputs[0]); em.inputs[1].default_value = 0 if dark else 1.0 if lite else .4; df.inputs[0].default_value = lin('#000000' if dark or lite else '#8f908d'); K_.new(em.outputs[0], ad.inputs[0]); K_.new(df.outputs[0], ad.inputs[1]); K_.new(ad.outputs[0], ou.inputs[0]); done(sw_, m_); sw_.visible_glossy = False
-light((80, 20, 130), 90, 90, 84000, '#fffdf8'); light((-40, 90, 120), 90, 40, 90000, '#fbfcff'); light((-100, -60, 92), 14, 90, 30000)
+light((80, 20, 130), 90, 90, 135000 if A['stage'] == 'black' else 84000, '#fffdf8'); light((-40, 90, 120), 90, 40, 90000, '#fbfcff'); light((-100, -60, 92), 14, 90, 30000)
 # black boards and white strips just out of shot: this is what draws the dark and bright lines in clear edges
 for at, w, h in (((-74, -30, 30), 30, 120), ((0, -110, 2), 240, 16), ((58, -84, 46), 26, 110), ((100, 40, 40), 60, 120), ((-96, 66, 46), 34, 120), ((-30, -76, 92), 90, 26)): panel(at, w, h, '#000000')
 for at, w, h, k in (((-58, -62, 92), 6, 116, 6.5), ((26, -104, 92), 6, 116, 5.5), ((80, -38, 92), 5, 116, 5), ((0, -104, 40), 200, 7, 5)): panel(at, w, h, '#ffffff', k)  # all above eye level: flat sides look down at the floor, so only curved edges catch these
