@@ -34,9 +34,11 @@
     // coming and going
     showHow: "fade", showMs: 150, idle: 0,
     // the label over a card
+    // over a card: label (words and icon), shape (the shape alone) or dot. labelSize over 0 makes it at least that many px
+    // across, whatever the words need; glass blurs the page behind it by that many px
     card: "label", words: null, icons: null, icon: null, iconSize: 14, iconGap: 8, iconSide: "after",
     fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1,
-    labelShape: "pill", labelFit: "", labelRound: 12, padX: 11, padY: 8, labelLine: 3, labelShadow: true, labelBlend: "normal",
+    labelShape: "pill", labelFit: "", labelSize: 0, glass: 0, labelRound: 12, padX: 11, padY: 8, labelLine: 3, labelShadow: true, labelBlend: "normal",
     lineColor: null, fillColor: null, textColor: null,
     side: "middle", gap: 16, dotStays: false, pinColor: null, inside: false,
     // opening, closing, the words, card to card
@@ -161,7 +163,7 @@
       set("--cur-press-fill", O.pressFill); set("--cur-press-text", O.pressText);
       set("--cur-line", O.labelLine + "px"); set("--cur-dot-line", O.dotLine ? O.dotLine + "px" : null); set("--cur-dot-ring", (O.dotLine || 2) + "px");
       set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
-      set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
+      set("--cur-glass", O.glass ? `blur(${O.glass}px)` : null); flag("data-glass", O.glass > 0); set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
       set("--cur-drop", `0 ${O.shadowY}px ${O.shadowBlur}px rgb(0 0 0 / ${O.shadow})`);
       set("--cur-drop-soft", `drop-shadow(0 ${O.shadowY}px ${O.shadowBlur / 2}px rgb(0 0 0 / ${O.shadow}))`);
       flag("data-own", O.lineColor || O.fillColor || O.textColor ? (O.drain ? "drain" : "cut") : false);
@@ -171,9 +173,9 @@
       flag("data-paint", paths() && "path"); flag("data-drain", O.drain); flag("data-bareline", !O.labelLine);
       set("--cur-dot-in", O.dotLine ? "transparent" : null);
       const swift = O.arrive === "none"; set("--cur-word-ms", (swift ? 0 : O.arriveMs) + "ms");
-      if (!paths() && art) { art.svg.remove(); art = null; clip.style.clipPath = ""; from = goal = null; }
+      if (!paths() && art) { art.svg.remove(); art.glass.remove(); art = null; clip.style.clipPath = ""; from = goal = null; }
       if (paths() && !art) {
-        const svg = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"); svg.setAttribute("class", "site-cursor__art"); svg.append(p); shape.prepend(svg); art = { svg, p };
+        const svg = document.createElementNS(SVG, "svg"), p = document.createElementNS(SVG, "path"); svg.setAttribute("class", "site-cursor__art"); svg.append(p); const glass = document.createElement("span"); glass.className = "site-cursor__glass"; shape.prepend(glass, svg); art = { svg, p, glass };
       }
       if (!O.dotStays && pin) { pin.remove(); pin = null; }
       if (O.dotStays && !pin) { pin = document.createElementNS(SVG, "svg"); pin.setAttribute("class", "site-cursor__pin"); pin.append(document.createElementNS(SVG, "path")); root.append(pin); }
@@ -186,7 +188,8 @@
     // only a shape with a straight stretch in it can be made longer in the middle
     const fitOf = (s) => { const f = O.labelFit || (s ? s.fit : "own"); return s && f === "middle" && !s.slice ? "all" : f; };
     // the size a shape needs so a box of words fits inside it, and where the middle of the words then sits
-    const fitLabel = (tw, th) => {
+    const fitLabel = (tw, th) => { const q = fitWords(tw, th), k = O.labelSize / Math.max(q.w, q.h); return k > 1 ? { ...q, w: q.w * k, h: q.h * k } : q; };
+    const fitWords = (tw, th) => {
       const id = O.labelShape, s = def(id), fit = fitOf(s);
       if (!s) {
         // words close to a round end get a little more room there, so no letter meets the curve
@@ -238,7 +241,7 @@
       if (m === 1 && !again) from = null;
       if (!from && m === 1) d = write(inset(now.shape, w, h, l, now.turn));
       else d = mix(m).map((o) => { const p = o.pts.map(([x, y]) => round(l / 2 + x * (w - l)) + " " + round(l / 2 + y * (h - l))); return "M" + (o.hole ? p.reverse() : p).join("L") + "Z"; }).join("");
-      art.p.setAttribute("d", d); clip.style.clipPath = state === "pill" ? `path("${d}")` : "";
+      art.p.setAttribute("d", d); clip.style.clipPath = art.glass.style.clipPath = state === "pill" ? `path("${d}")` : "";
     };
     const run = () => { if (raf || !art) return; const f = () => { raf = 0; if (!root.isConnected) return; paint(); if (performance.now() < again) raf = requestAnimationFrame(f); else { again = 0; paint(); } }; raf = requestAnimationFrame(f); };
     const reshape = (id, w, h, turn, ms) => { // the outline to head for; from wherever it is now
@@ -392,6 +395,7 @@
     if (next === "pill") paint();
   };
   const wordsOf = (el) => {
+    if (O.card === "shape") return { text: "", icon: null };
     const id = el.dataset.card, text = O.words?.[id] ?? (el.getAttribute("data-cursor-label") || "Learn more"), icon = O.icons?.[id] ?? O.icon ?? el.getAttribute("data-cursor-icon");
     return { text, icon: icon === "none" ? null : icon };
   };
@@ -404,7 +408,7 @@
     let btn = el.closest(BUTTON);
     // Under 1200 the work cards carry their own Learn more link (his call, 23 Nov), so the cursor stays a dot.
     if (btn && !wide.matches && btn.closest(".work-card")) btn = null;
-    if (btn && O.card === "label") { const w = wordsOf(btn); if (w.text || w.icon) return setState("pill", btn); }
+    if (btn && O.card !== "dot") { const w = wordsOf(btn); if (w.text || w.icon || O.card === "shape") return setState("pill", btn); }
     setState("dot", null, btn ? "" : overWhat(el));
   };
   const wake = () => { clearTimeout(idle); root.classList.remove("is-idle"); if (O.idle > 0) idle = setTimeout(() => root && root.classList.add("is-idle"), O.idle * 1000); };
@@ -450,6 +454,7 @@
   const scroll = () => { if (shown) resolve(document.elementFromPoint(tx, ty)); };
   const motion = () => root && root.classList.toggle("is-reduced", reduce.matches);
 
+  const cross = (e) => { if (!root) return; root.classList.add("is-crossing"); const done = () => root && root.classList.remove("is-crossing"); e.viewTransition ? e.viewTransition.finished.then(done, done) : done(); };
   const start = () => {
     if (on || !can()) return;
     on = true;
@@ -465,6 +470,7 @@
     document.addEventListener("pointerout", out, { passive: true });
     addEventListener("scroll", scroll, { passive: true, capture: true });
     addEventListener("pagehide", carry);
+    addEventListener("pageswap", cross); addEventListener("pagereveal", cross);
     arrive();
   };
   const stop = () => {
@@ -477,6 +483,7 @@
     document.removeEventListener("pointerout", out);
     removeEventListener("scroll", scroll, { capture: true });
     removeEventListener("pagehide", carry);
+    removeEventListener("pageswap", cross); removeEventListener("pagereveal", cross);
     if (v) { v.remove(); v = null; root = null; state = ""; }
   };
   const sync = () => (can() ? start() : stop());

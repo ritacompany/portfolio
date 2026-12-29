@@ -69,6 +69,11 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 
 .site-cursor[data-own="cut"][data-bareline][data-state="pill"]:not(.is-pressed, .is-held) .site-cursor__shape { transition-duration: var(--cur-t), var(--cur-t), 0s, var(--cur-press-dur), var(--cur-t), var(--cur-t), 150ms; } /* let go: the ground is itself again at once, under the flood drawing back */
 
+/* Frosted: the page behind it is blurred. A named layer cannot see the page behind it, so a frosted cursor only takes
+   its name while a page change runs. */
+.site-cursor[data-glass]:not(.is-crossing) { view-transition-name: none; }
+.site-cursor[data-glass]:not([data-paint])[data-state="pill"] .site-cursor__shape, .site-cursor[data-glass][data-state="pill"] .site-cursor__glass { -webkit-backdrop-filter: var(--cur-glass); backdrop-filter: var(--cur-glass); }
+
 /* Over links, buttons and text */
 .site-cursor[data-state="dot"][data-over="ring"] .site-cursor__shape { box-shadow: inset 0 0 0 var(--cur-dot-ring) var(--cur-dot-color, var(--neutral-100)), var(--cur-drop); }
 .site-cursor[data-state="dot"][data-over="soft"] .site-cursor__shape { opacity: 0.35; }
@@ -132,8 +137,9 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .site-cursor[data-press="none"] .site-cursor__ink { display: none; }
 
 /* Any shape that is not a plain box: a path in the same box, on the same clock */
-.site-cursor[data-paint="path"] .site-cursor__shape { overflow: visible; border-radius: 0; box-shadow: none !important; background: none !important; filter: var(--cur-drop-soft); }
-.site-cursor__art { max-width: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.site-cursor[data-paint="path"] .site-cursor__shape { overflow: visible; border-radius: 0; box-shadow: none !important; background: none !important; }
+.site-cursor__glass { position: absolute; inset: 0; }
+.site-cursor__art { filter: var(--cur-drop-soft); max-width: none; position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .site-cursor__art path {
   stroke-linejoin: round; fill: var(--cur-dot-color, var(--neutral-100)); stroke: var(--cur-dot-color, var(--neutral-100)); stroke-width: var(--cur-dot-line, 0px);
   transition: stroke-width var(--cur-t) var(--ease-quart-out);
