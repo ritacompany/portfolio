@@ -107,6 +107,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR pieces2, found
   EXPECT: PIECES2_OK, FOUND_OK
   EVIDENCE: 28 Dec, both
+- [x] F1aa: his "modify the corner radius for the ai draws the screen here": every rounded shape inside a picture has its corners as a number, all at once too, and the boxes have theirs
+  CHECK: node check.mjs BUILD_DIR corners
+  EXPECT: CORNERS_OK
+  EVIDENCE: 29 Dec, CORNERS_OK on his board of 03:43 UTC
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
