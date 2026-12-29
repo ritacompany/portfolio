@@ -76,14 +76,14 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
 if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', keyRing: 'cRing', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', keyRing: 'cRing', stick: 'cStick', ball: 'cBall', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
 // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
 const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, RING = { metal: .95, rough: .28 }, DARK = { frame: .9, bed: .9 };
 const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
-const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth'.split(' ');
-const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap accentKeys facets clay'.split(' ');
+const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth padStyle bigHinge drive grille'.split(' ');
+const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap stick accentKeys facets clay'.split(' ');
 const LETTERS = KEYS.concat('letters letterSize letterSpace letterWeight'.split(' '));
-const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH baseThick depth'.split(' ');
+const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH latch grille baseThick depth'.split(' ');
 
 export function lightDir(S) { const a = rad(S.lightTurn), e = rad(S.lightUp); return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]; }
 export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new THREE.Color(S.warmth > 0 ? '#ffb26b' : '#7fa8ff'); return c.lerp(t, Math.abs(S.warmth)); }
@@ -191,6 +191,7 @@ export class Laptop {
     if (close !== 1) { const cy = foot + zoom * (r.y1 - r.y0) / 2; x *= close; y = (y - cy) * close + cy; }
     return { q, sc, zoom: zoom * close, x, y };
   }
+  tall(S) { const z = this.frame(S).zoom, r = this.extents(this.pose(S), 1); return z * (r.y1 - r.y0) / 2; } // how much of the card's height it takes at rest
   render(S, W, H, o = {}) { // o.fine: how many times bigger than the screen this is drawn, before it is scaled down to smooth thin lines
     const fine = this.u.uFine.value = o.fine || 1;
     if (gl.domElement.width !== W || gl.domElement.height !== H) gl.setSize(W, H, false);

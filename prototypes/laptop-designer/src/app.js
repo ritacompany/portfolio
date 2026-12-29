@@ -15,8 +15,8 @@ const st = window.Tool.store('laptop-designer-v1', { s: clean(PRESETS[0].s), fro
 const g = () => st.get(), presetOf = (id) => PRESETS.find((p) => p.id === id), sameLook = (a, b) => Object.keys(TODAY).every((k) => a[k] === b[k]);
 // the page used to start from the laptop on the site; anyone still on that start moves to his own laptop, so resets go there. Nothing on screen changes
 if (!g().home) st.set({ home: 1, from: g().from === 'today' ? 'mine' : g().from });
-const OWN = PRESETS.filter((p) => p.own).map((p, i) => ({ id: p.id, name: p.name, s: clean(p.s), root: p.id, at: i + 1 })), atHome = (from, s) => (from === 'mine' && sameLook(clean(s), OWN[0].s) ? OWN[0].id : from);
-if (!g().seeded) st.set({ seeded: 1, versions: [...OWN.filter((v) => !g().versions.some((q) => q.id === v.id)), ...g().versions], from: atHome(g().from, g().s) });
+const OWN = PRESETS.filter((p) => p.own).map((p, i) => ({ id: p.id, name: p.name, s: clean(p.s), root: p.id, at: p.at || i + 1 })), atHome = (from, s) => (from === 'mine' && sameLook(clean(s), OWN[0].s) ? OWN[0].id : from);
+const byAge = (a, b) => a.at - b.at, unseen = OWN.filter((v) => !g().gone.includes(v.id) && !g().versions.some((q) => q.id === v.id)); if (unseen.length || !g().seeded) st.set({ seeded: 1, versions: [...unseen, ...g().versions].sort(byAge), from: g().seeded ? g().from : atHome(g().from, g().s) });
 let S = clean(g().s), hover = 0, hoverTo = 0, look = null, close = 1, pan = [0, 0], A, B, T;
 
 // ---- what "reset" goes back to: the look or version he started from
@@ -49,7 +49,7 @@ async function connect() {
     if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); const f = now.data().from || 'today'; st.set({ s: S, from: atHome(f === 'today' && !now.data().home ? 'mine' : f, S), at: now.data().at }); }
     const all = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const id of g().gone) if (all.delete(id)) d.doc('versions/' + id).delete().catch(() => {});
     // his own laptops: one he deleted stays deleted on every computer, one that is only missing (a save that never arrived) comes back
-    const gone = new Set([...g().gone, ...(now.data()?.gone || [])]), lost = OWN.filter((v) => !gone.has(v.id) && !all.has(v.id) && !verOf(v.id)); if (gone.size > g().gone.length || lost.length) st.set({ gone: [...gone], versions: [...lost, ...g().versions].filter((v) => !gone.has(v.id)) }); for (const id of gone) all.delete(id); if (!now.exists || gone.size !== (now.data().gone || []).length) { dirty = true; setTimeout(push); }
+    const gone = new Set([...g().gone, ...(now.data()?.gone || [])]), lost = OWN.filter((v) => !gone.has(v.id) && !all.has(v.id) && !verOf(v.id)); if (gone.size > g().gone.length || lost.length) st.set({ gone: [...gone], versions: [...lost, ...g().versions].filter((v) => !gone.has(v.id)).sort(byAge) }); for (const id of gone) all.delete(id); if (!now.exists || gone.size !== (now.data().gone || []).length) { dirty = true; setTimeout(push); }
     for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) { all.set(v.id, v); saveVersion(v); }
     st.set({ versions: [...all.values()].map((v) => ({ id: v.id, name: String(v.name || 'Version'), s: clean(v.s), root: presetOf(v.root) ? v.root : 'today', at: v.at || 0 })).sort((a, b) => a.at - b.at) }); paintAll(); lists();
   } catch { db = d; }
@@ -67,6 +67,7 @@ const styleTo = (v) => { const s = start(), m = v === s.keyStyle ? s : KEYSTYLES
 // little drawings for the pickers: each key style from the side, each pattern as a tiny keyboard in his own key colours
 const DRAW = { flat: '<path d="M8 27h20v5H8zM33 27h20v5H33zM58 27h20v5H58z"/>', low: '<path d="M8 32v-7q0-5 10-5t10 5v7zM33 32v-7q0-5 10-5t10 5v7zM58 32v-7q0-5 10-5t10 5v7z"/>', desk: '<path d="M8 32l3-16q7 3 14 0l3 16zM33 32l3-16q7 3 14 0l3 16zM58 32l3-16q7 3 14 0l3 16z"/>', tall: '<path d="M7 32l5-25q6 5 12 0l5 25zM32 32l5-25q6 5 12 0l5 25zM57 32l5-25q6 5 12 0l5 25z"/>', round: '<path d="M15 32V20h6v12zM40 32V20h6v12zM65 32V20h6v12z"/><path d="M8 12h20v8H8zM33 12h20v8H33zM58 12h20v8H58z" fill="none" stroke="currentColor" stroke-width="2"/>' };
 function drawing(i, v) {
+  if (i.k === 'padStyle') return '<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + { flat: '<rect x="12" y="8" width="36" height="24" rx="3"/>', buttons: '<rect x="14" y="5" width="32" height="19" rx="2"/><path d="M14 28h15v7H14zM31 28h15v7H31z"/>', round: '<circle cx="30" cy="20" r="14"/><circle cx="30" cy="20" r="10"/>', ball: '<path d="M12 10h8M40 10h8M12 10v8h6M48 10v8h-6"/><circle cx="30" cy="16" r="11"/><circle cx="30" cy="16" r="6" fill="currentColor"/><rect x="18" y="31" width="24" height="6" rx="2"/>', bean: '<path d="M12 13q0-5 5-6 13-3 26 0 5 1 5 6-1 3-5 2-13-2-26 0-4 1-5-2zM20 29q0-4 4-5 6-1 12 0 4 1 4 5-1 2-4 2-6-1-12 0-3 0-4-2z"/>' }[v] + '</svg>';
   if (i.k === 'keyStyle') return '<svg viewBox="0 0 86 40" fill="currentColor" aria-hidden="true">' + DRAW[v] + '</svg>';
   if (i.k === 'shape') { const [w, h] = { '16:9': [48, 27], '16:10': [45, 28], site: [44, 28.5], '4:3': [38, 28.5] }[v]; return `<svg viewBox="0 0 60 40" aria-hidden="true"><rect x="${30 - w / 2}" y="${20 - h / 2}" width="${w}" height="${h}" rx="2" fill="currentColor"/></svg>`; }
   if (i.k !== 'keyLayout') return ''; const s = { keyLayout: v, keySwap: false };
@@ -248,7 +249,7 @@ function drawSite(now) { // true while the laptop on the page is still moving
   if (site.move) { const e = (now - site.move.t) / 668; site.h = site.move.a + (site.to - site.move.a) * EASE(Math.max(0, e)); if (e >= 1) { site.h = site.to; site.move = null; } }
   if (!site.size) return false; if (site.busy) { site.again = true; return !!site.move; } site.busy = true; const [w, h] = site.size, k = Math.min(2, 1000 / w, Math.max(1, (devicePixelRatio || 1) * site.scale)), W = Math.round(w * k), H = Math.round(h * k), cv = site.cv ??= el('canvas'); cv.width = W; cv.height = H;
   A.update(S); const c = A.render(S, W * 2, H * 2, { fine: 2, time: clock, hover: site.h }), q = cv.getContext('2d'); q.imageSmoothingQuality = 'high'; q.drawImage(c, 0, 0, W, H);
-  createImageBitmap(cv).then((picture) => { $('homeFrame').contentWindow.postMessage({ picture, n: ++site.n }, '*', [picture]); }).catch(() => {}).finally(() => { site.busy = false; if (site.again) { site.again = false; paint(); } }); return !!site.move;
+  createImageBitmap(cv).then((picture) => { $('homeFrame').contentWindow.postMessage({ picture, n: ++site.n, tall: A.tall(S) }, '*', [picture]); }).catch(() => {}).finally(() => { site.busy = false; if (site.again) { site.again = false; paint(); } }); return !!site.move;
 }
 function editVersion(id, patch) { const vs = g().versions.map((v) => (v.id === id ? { ...v, ...patch, at: Date.now() } : v)); st.set({ versions: vs }); saveVersion(vs.find((v) => v.id === id)); }
 function remove(v) { const was = g(); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? PRESETS[0].id : was.from, compare: was.compare === v.id ? '' : was.compare }); if (db) { line = line.then(() => db.doc('versions/' + v.id).delete()).catch(() => {}); dirty = true; clearTimeout(later); later = setTimeout(push, 700); } lists(); fit(); paintAll();

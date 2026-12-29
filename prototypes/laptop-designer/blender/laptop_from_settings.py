@@ -231,14 +231,43 @@ def letters(S, rects, who=None):  # each letter as closed outlines on its key, t
     return out
 
 
+def dome(m, r, h, x, y, z, coarse):  # a round cap standing on z
+    t, n, k = Mesh(), 1 if coarse else 5, 1 if coarse else 6; L = Line(2 * r, 2 * r, r, n); rings = [(r * (1 - cos(a)), z + h * sin(a), a) for a in (HALF * i / k * .96 for i in range(k + 1))]
+    loft(t, L, rings); fan(t, flat(L.at(rings[k][0])), rings[k][1]); m.p += [(p[0] + x, p[1] + y, p[2]) for p in t.p]; m.n += t.n
+
+
 def base(S):
     d = Sizes(S); T, W, D = d.T, d.W, d.D; out = []
     def add(*a): out.append(Mesh(*a)); return out[-1]
     body, sides, line = add('body', 'case'), add('edges', 'sides'), Line(W, D, S['corner'], d.n, step=d.step, mid=d.split); top = plate(body, line, 0, T, d.edge, d.seg, open=True, sides=sides)
-    A, well, pr = line.at(top), Line(d.kw + 2 * d.margin, d.kh + 2 * d.margin, .3, 1 if d.flat else 4, d.kx, d.ky), min(S['padRound'], d.ph / 2, d.pw / 2); slot = Line(d.pw + .1, d.ph + .1, pr + .05, 2 if d.flat else 8, d.px, d.py)
+    A, well, pr = line.at(top), Line(d.kw + 2 * d.margin, d.kh + 2 * d.margin, .3, 1 if d.flat else 4, d.kx, d.ky), min(S['padRound'], d.ph / 2, d.pw / 2); seam = .1 if S['padStyle'] in ('flat', 'buttons') else 0; slot = Line(d.pw + seam, d.ph + seam, pr + seam / 2, 2 if d.flat else 8, d.px, d.py)
     ring_face(body, [A[0], A[1], A[2], A[5]], well.at(0), T); ring_face(body, [A[5], A[2], A[3], A[4]], slot.at(0), T); deep = T - min(d.pad_top, T) + .1; loft(body, slot, [(0, T, 0), (0, T - deep, 0)], True)
     bed = add('bed', 'bed'); loft(bed, well, [(0, T, 0), (0, T - d.sink, 0)], True); fan(bed, flat(well.at(-.2)), T - d.sink); fan(add('slot', 'bed'), flat(slot.at(-.1)), T - deep)
-    up = max(0, d.pad_top - T); plate(add('trackpad', 'pad'), Line(d.pw, d.ph, pr, 2 if d.flat else 8, d.px, d.py), T - deep, d.pad_top, min(up * .85, S['edge'] * .4), d.seg, foot=False)
+    kind = S['padStyle']; up = max(0, d.pad_top - T); plate(add('trackpad', 'pad' if kind == 'flat' else 'case'), Line(d.pw, d.ph, pr, 2 if d.flat else 8, d.px, d.py), T - deep, d.pad_top, min(up * .85, S['edge'] * .4), d.seg, foot=False)
+    seg, rnd_ = (1, 2) if d.flat else (3, 6); pz, W_, H_, X_, Y_ = d.pad_top, d.pw, d.ph, d.px, d.py
+    def piece(name, mat, w, h, r, x, y, z0, z1, bend=0):
+        m = add(name, mat); plate(m, Line(w, h, r, rnd_), z0, z1, min(.09, (z1 - z0) * .8), seg, foot=False)
+        if bend: subdivide(m, w / 6)
+        m.p = [(x + p[0], y + p[1] - bend * (2 * p[0] / w) ** 2, p[2]) for p in m.p]
+    if kind == 'buttons':
+        h, w = H_ * .25, W_ / 2 - .09; piece('padFace', 'pad', W_ - .3, H_ - h - .3, min(pr, .3), X_, Y_ + h / 2, pz - .02, pz + .04)
+        for q in (-1, 1): piece('buttonL' if q < 0 else 'buttonR', 'case', w, h, .15, X_ + q * W_ / 4, Y_ - H_ / 2 + h / 2 + .05, pz - .02, pz + .13)
+    if kind == 'round': q = min(W_, H_) - .1; piece('padRing', 'sides', q, q, q / 2, X_, Y_, pz - .02, pz + .1); piece('padFace', 'pad', q - .5, q - .5, q / 2, X_, Y_, pz, pz + .13)
+    if kind == 'ball':
+        q = min(W_ * .7, H_ * .5); y = Y_ + H_ * .06; piece('buttonT', 'pad', W_ * .92, H_ * .26, .4, X_, y + q * .3, pz - .02, pz + .16); piece('padRing', 'pad', q, q, q / 2, X_, y, pz - .02, pz + .24)
+        dome(add('ballGap', 'bed'), q * .39, .012, X_, y, pz + .24, d.flat); dome(add('ball', 'ball'), q * .34, q * .24, X_, y, pz + .2, d.flat); piece('buttonB', 'pad', W_ * .62, H_ * .24, .3, X_, Y_ - H_ * .35, pz - .02, pz + .16, -.12)
+    if kind == 'bean': q = min(W_ * .6, H_ * .62); y = Y_ - H_ * .16; piece('padRing', 'case', q, q, q / 2, X_, y, pz - .02, pz + .07); piece('buttonB', 'pad', q * .66, q * .27, q * .13, X_, y + q * .04, pz + .03, pz + .22, q * .07); piece('buttonT', 'pad', q * 1.15, q * .27, q * .13, X_, Y_ + H_ * .34, pz - .02, pz + .2, q * .09)
+    if S['grille'] == 'deck':
+        m = add('grille', 'bed'); room = (W - d.kw) / 2 - d.margin - d.edge - abs(d.kx) - .3
+        for q in (-1, 1):
+            for i in range(min(4, floor(room / .34))):
+                for j in range(14): dome(m, .1, .006, d.kx + q * (d.kw / 2 + d.margin + .3 + (i + .5) * .34), d.ky + d.kh / 2 - .2 - j * .34, T, True)
+    if S['drive']:
+        m, n, y, lo, hi = add('driveSlot', 'bed'), (0, -1, 0), -D / 2 - .012, d.edge + .1, T - d.edge - .1; box = lambda x0, x1, z0, z1: m.quad((x0, y, z0), (x1, y, z0), (x1, y, z1), (x0, y, z1), n, n, n, n)
+        if hi - lo > .5:
+            c, x, w, e = (lo + hi) / 2, W * .2, min(9.6, W * .3), .035
+            for a, b, u, v in ((-w / 2 - .5, w / 2 + .5, hi - e, hi), (-w / 2 - .5, w / 2 + .5, lo, lo + e), (-w / 2 - .5, -w / 2 - .5 + e, lo, hi), (w / 2 + .5 - e, w / 2 + .5, lo, hi)): box(x + a, x + b, u, v)
+            box(x - w / 2 + .3, x + w / 2 - .3, c - .02, c + .3); box(x + w / 2 - 1.5, x + w / 2 - .5, lo + .1 if c - .5 < lo + .1 else c - .5, c - .18)
     if S['thumb'] > .2:
         m, w, e = add('thumb', 'case'), min(S['thumb'], W - 2 * max(S['corner'], 5 * d.step) - .4) / 2, .008; R = [(-D / 2 + i - e * cos(t), z + e * sin(t), t) for i, z, t in [(0, min(max(d.edge, T - .62), T - d.edge), 0)] + round_top(0, T, max(d.edge, .001), d.seg) + [(d.edge + .28, T, HALF)]]
         if w > .1:
@@ -247,6 +276,12 @@ def base(S):
     for j in range(n):
         a, b = [(0, cos(q / n * HALF * 4), sin(q / n * HALF * 4)) for q in (j, j + 1)]; bar.quad(P(-ln, b), P(ln, b), P(ln, a), P(-ln, a), b, b, a, a)
         bar.tri((ln, d.hinge_y, d.hinge_z), P(ln, a), P(ln, b), *[(1, 0, 0)] * 3); bar.tri((-ln, d.hinge_y, d.hinge_z), P(-ln, b), P(-ln, a), *[(-1, 0, 0)] * 3)
+    if S['bigHinge']:
+        m, R, n = add('barrels', 'case'), clamp(T * .24, .45, .95), 8 if d.flat else 24; y, z = d.hinge_y - .1, d.hinge_z + R * .42; v = lambda q: (0, cos(q / n * HALF * 4), sin(q / n * HALF * 4))
+        for q in (-1, 1):
+            for a, b, k in ((.27, .37, 1), (.375, .475, .9)):
+                x0, x1, r = min(q * a, q * b) * W, max(q * a, q * b) * W, R * k; P = lambda x, u: (x, y + r * u[1], z + r * u[2])
+                for j in range(n): s, t = v(j), v(j + 1); m.quad(P(x0, t), P(x1, t), P(x1, s), P(x0, s), t, t, s, s); m.tri((x1, y, z), P(x1, s), P(x1, t), *[(1, 0, 0)] * 3); m.tri((x0, y, z), P(x0, t), P(x0, s), *[(-1, 0, 0)] * 3)
     if S['facets'] > 0:
         for m in (body, sides): subdivide(m, 7); facet(m, S['facets'] * .42, 3, T)
     if S['clay'] > 0:
@@ -257,7 +292,7 @@ def base(S):
 
 
 def keys(S):
-    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
+    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing', 'stick')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
     for i, k in enumerate(tops):
         m, rim, stem, s, up, seg = Mesh(), Mesh(), Mesh(), min(k['w'], k['h']), 0, 1 if d.flat else 3; R, b = min(S['keyRound'], s * .48), min(S['keyEdge'], s * .22); lift = 0
         if S['keyStyle'] == 'round':  # a cap on a stem, held in a metal rim
@@ -273,6 +308,8 @@ def keys(S):
         if d.flat: flatten(m, min(1, S['facets'] * 5)); flatten(rim, min(1, S['facets'] * 5))
         c, q, o = cos(k['a']), sin(k['a']), out[key_colour(S, k, i, d)]; k['z'] = z1 + lift + up; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in m.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in m.n]
         o = out[7]; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in rim.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in rim.n]
+    if S['stick']:
+        g, h, b = tops[47], tops[48], tops[60]; x, y, r = (g['x'] + h['x']) / 2, (g['y'] + b['y']) / 2, .3; plate(out[8], Line(2 * r, 2 * r, r, 1 if d.flat else 5, x, y), z0, g['z'] + .04, 0, 1, foot=False, open=True); dome(out[8], r, .16, x, y, g['z'] + .04, d.flat)
     return [m for m in out if m.p], tops
 
 
@@ -293,13 +330,18 @@ def lid(S):
         subdivide(frame, 3); f = S['clay'] * .22
         frame.p = [(p[0], p[1], max(.02, p[2] + noise(p[0] * .3, p[1] * .3, 2.5, 77) * f * .35 * min(1, p[2] / .3))) if p[2] > .02 else p for p in frame.p]
     if S['notch']: nw, nh = min(S['notchW'], d.sw * .8), min(S['notchH'], d.sh * .5); plate(add('notch', 'frame'), Line(nw, nh + .2, min(.22, nw / 2, nh / 2), 1 if d.flat else 5, d.sx, d.sy + d.sh / 2 - nh / 2 + .1), .013, max(.02, d.face - hb * .5), 0, 1, foot=False)
+    if S['latch']: w, h = min(3.6, d.W * .2), min(.7, max(.3, d.ft * .45)); plate(add('latch', 'lidRim'), Line(w, h, .12, 1 if d.flat else 4, 0, d.low + d.LH - h / 2 - .06), d.face - .01, d.face + .16, .05, 1 if d.flat else 3, foot=False)
+    if S['grille'] == 'lid':
+        m, u = add('lidGrille', 'bed'), .4; nx, ny = clamp(floor((d.fl - .5) / u) + 1, 3, 9), min(9, floor((d.fb - .7) / u) + 1)
+        for i in range(nx):
+            for j in range(ny): dome(m, .12, .006, -d.W / 2 + .6 + (i + .5) * u, d.low + .5 + (j + .5) * u, d.face, True)
     if d.flat: [flatten(m, min(1, S['facets'] * 5)) for m in out]
     s = add('screen', 'screen'); fan(s, flat(Line(d.sw + .12, d.sh + .12, d.sr + .06, 8, d.sx, d.sy).at(0)), .012); k = min(d.sw / PIC, d.sh); s.uv = [(.5 + (p[0] - d.sx) / (k * PIC), .5 + (p[1] - d.sy) / k) for p in s.p]
     return out
 
 
 # ---------------------------------------------------------------- the picture
-TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', keyRing='cRing', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', keyRing='cRing', stick='cStick', ball='cBall', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
 
 
 # the screen as a lamp, the same sums as LAMP in ../src/laptop3d.js
@@ -453,7 +495,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
     [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
-    [S.setdefault(k, v) for k, v in dict(keyStyle='flat', keyLayout='own', keySwap=False, cRing='#85858c', material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
+    [S.setdefault(k, v) for k, v in dict(padStyle='flat', cBall='#6d7076', bigHinge=False, latch=False, grille='none', drive=False, stick=False, cStick='#3fae6b', keyStyle='flat', keyLayout='own', keySwap=False, cRing='#85858c', material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))

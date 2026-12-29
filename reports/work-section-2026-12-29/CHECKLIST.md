@@ -9,16 +9,16 @@ His full message is at the bottom, word for word. Tick a line only when it was s
 
 ## D. Laptop presets
 
-- [ ] D1 "create me a different preset inspired by for all of these": one new preset for each of his six pictures, each clearly different from the others.
-  - [ ] D1a Beige 90s laptop with the disk drive (picture 1)
-  - [ ] D1b Toshiba Satellite Pro, grey, the green pointing stick and the two rounded buttons (picture 2)
-  - [ ] D1c PowerBook Duo 230, dark grey case, pale keys, trackball (picture 3)
-  - [ ] D1d Titanium PowerBook G4, thin silver, black keys, wide screen (picture 4)
-  - [ ] D1e PowerBook 100, warm grey with matching keys, trackball, hinge barrels (picture 5)
-  - [ ] D1f Panasonic Let's Note, silver, round trackpad (picture 6)
-- [ ] D2 "make sure you take images so you can see what your output looks like": every preset drawn and looked at beside its picture, more than once.
-- [ ] D3 "put all the proper process and checks into place": gates written first, all of them run at the end, the Blender script kept the same as the page.
-- [ ] D4 "i updated and added a new preset": his own presets (Mid gray, Slim, fixed top and Preset 4) are untouched.
+- [x] D1 "create me a different preset inspired by for all of these": one new preset for each of his six pictures, each clearly different from the others.
+  - [x] D1a Beige 90s laptop with the disk drive (picture 1)
+  - [x] D1b Toshiba Satellite Pro, grey, the green pointing stick and the two rounded buttons (picture 2)
+  - [x] D1c PowerBook Duo 230, dark grey case, pale keys, trackball (picture 3)
+  - [x] D1d Titanium PowerBook G4, thin silver, black keys, wide screen (picture 4)
+  - [x] D1e PowerBook 100, warm grey with matching keys, trackball, hinge barrels (picture 5)
+  - [x] D1f Panasonic Let's Note, silver, round trackpad (picture 6)
+- [x] D2 "make sure you take images so you can see what your output looks like": every preset drawn and looked at beside its picture, more than once.
+- [x] D3 "put all the proper process and checks into place": gates written first, all of them run at the end, the Blender script kept the same as the page.
+- [x] D4 "i updated and added a new preset": his own presets (Mid gray, Slim, fixed top and Preset 4) are untouched.
 
 ## A. Works section animations
 
@@ -42,8 +42,8 @@ His full message is at the bottom, word for word. Tick a line only when it was s
 
 - [x] P1 "make a detailed check list before begining that ensures nothing i said is lost": this file, written before any work.
 - [x] P2 "then sort those into sessions and work including your own work": the three groups above.
-- [ ] P3 "create the new sessions and sort their individual problems to solve and or tasks to do appropriately": A and M started with their own part of this list.
-- [ ] P4 "then after you have sent them off you begin the ask at the beginning of this message": D starts only after P3.
+- [x] P3 "create the new sessions and sort their individual problems to solve and or tasks to do appropriately": A and M started with their own part of this list.
+- [x] P4 "then after you have sent them off you begin the ask at the beginning of this message": D starts only after P3.
 - [ ] P5 "/unlazy", said twice: every session writes gates first and reruns them before it says done.
 
 ## Where the sessions meet
