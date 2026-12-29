@@ -15,7 +15,7 @@ const O = { screen: 'line', arrive: 'lines', move: 'shared', rate: 1, laptop: cl
 
 // ---- time: one clock for everything here, so slow motion slows all of it
 let T = 0, last = 0, raf = 0; const beat = () => O.rule.beat, stats = window.__work = { draws: 0, frames: 0, O };
-const env = { get beat() { return O.rule.beat; }, now: () => T, kick, later: (ms, f) => setTimeout(f, ms / O.rate), cancel: clearTimeout };
+const env = { get beat() { return O.rule.beat; }, now: () => T, kick, later: (ms, f) => setTimeout(f, ms / O.rate), cancel: (id) => clearTimeout(id) };
 function kick() { if (raf) return; last = performance.now(); raf = requestAnimationFrame(frame); }
 const waits = new Set(), later = (beats, f) => { const id = setTimeout(() => { waits.delete(id); f(); kick(); }, beats * beat() / O.rate); waits.add(id); };
 
@@ -144,6 +144,7 @@ function play() { cancelAnimationFrame(ride); const s = section.getBoundingClien
 for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, () => cancelAnimationFrame(ride), { passive: true, capture: true });
 addEventListener('message', (e) => { if (e.source !== parent || !e.data?.work) return; if (e.data.set) set(e.data.set); if (e.data.play) play(); if (e.data.home) jump(section.getBoundingClientRect().top + scrollY); }); Object.assign(stats, { set1: set, play, reset, check, settleAll });
 addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && (a.getAttribute('href') || '#') === '#') { e.preventDefault(); e.stopPropagation(); } }, true); // this copy is one page
+addEventListener('keydown', (e) => { if (/^[a-d]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) tell({ key: e.key }); });
 let tw = innerWidth; const again = () => { fit(); measure(); drawnAs = phoneAs = ''; drawLines(); if (tw !== innerWidth) { tw = innerWidth; } check(); kick(); }; const ro = new ResizeObserver(again); CARDS.forEach((c) => ro.observe(c)); ro.observe(title); addEventListener('scroll', check, { passive: true }); addEventListener('resize', again); document.fonts?.ready.then(again);
 
 const load = async (src) => createImageBitmap(await (await fetch(src)).blob()), pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });

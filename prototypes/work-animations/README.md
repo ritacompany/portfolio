@@ -2,6 +2,8 @@
 
 Ideas for how the works section on the home page moves, on a copy of the real page. Chadwick's words, 29 December: "start to work on more animations on the works section. including things like things that change within this laptop frame and a consistent movement behavior."
 
+Live page: https://claude.ai/artifact/B9U3RZYiujhdCp25X1sVXH (private to Chadwick).
+
 Nothing under `site/` or `prototypes/laptop-designer/` is changed. The shared rule is in `docs/motion/work-section/MOVEMENT.md`.
 
 ## What is here
