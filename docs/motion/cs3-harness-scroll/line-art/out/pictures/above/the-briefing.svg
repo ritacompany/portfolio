@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="620 472.05 257 184" width="257" height="184">
+<g data-name="The briefing">
+ <g data-name="Board">
+  <path data-name="Outline" d="M705.5,507.5h86c3.87,0 7,3.13 7,7v112c0,3.87 -3.13,7 -7,7h-86c-3.87,0 -7,-3.13 -7,-7v-112c0,-3.87 3.13,-7 7,-7z" fill="#000" class="outline" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Backing">
+   <path data-name="Sides" d="M705.5,507.5h86c3.87,0 7,3.13 7,7v112c0,3.87 -3.13,7 -7,7h-86c-3.87,0 -7,-3.13 -7,-7v-112c0,-3.87 3.13,-7 7,-7z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M705.5 507.5L791.5 507.5C795.37 507.5 798.5 510.63 798.5 514.5L798.5 626.5C798.5 630.37 795.37 633.5 791.5 633.5L705.5 633.5C701.63 633.5 698.5 630.37 698.5 626.5L698.5 514.5C698.5 510.63 701.63 507.5 705.5 507.5Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+ </g>
+ <g data-name="Paper">
+  <path data-name="Outline" d="M793,521.5h1.5v108h-86v-1.5h-1.5v-1.5h-1.5v-108h86v1.5h1.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Page 3">
+   <path data-name="Sides" d="M708.5,521.5h86v108h-86z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M708.5 521.5L794.5 521.5L794.5 629.5L708.5 629.5Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g data-name="Page 2">
+   <path data-name="Sides" d="M707,520h86v108h-86z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M707 520L793 520L793 628L707 628Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g data-name="Page 1">
+   <path data-name="Sides" d="M705.5,518.5h86v108h-86z" fill="#000" class="inner" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M705.5 518.5L791.5 518.5L791.5 626.5L705.5 626.5Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+ </g>
+ <path data-name="Lettering: Brief" d="M722.79 554.5L716.28 554.5L716.28 538.42L722.68 538.42C724.27 538.42 725.51 538.8 726.42 539.57C727.33 540.34 727.79 541.4 727.79 542.75L727.79 542.75C727.79 544.57 727.02 545.8 725.48 546.45L725.48 546.45C727.18 547.01 728.03 548.24 728.03 550.14L728.03 550.14C728.03 551.52 727.57 552.59 726.66 553.36C725.74 554.12 724.45 554.5 722.79 554.5L722.79 554.5M722.44 540.9L722.44 540.9L719.1 540.9L719.1 545.28L722.51 545.28C723.27 545.28 723.86 545.09 724.28 544.7C724.7 544.31 724.91 543.76 724.91 543.04L724.91 543.04C724.91 542.35 724.69 541.82 724.27 541.45C723.84 541.09 723.23 540.9 722.44 540.9M722.68 547.66L722.68 547.66L719.1 547.66L719.1 552.01L722.68 552.01C723.48 552.01 724.08 551.82 724.51 551.44C724.94 551.06 725.15 550.51 725.15 549.79L725.15 549.79C725.15 549.12 724.93 548.59 724.5 548.22C724.07 547.85 723.46 547.66 722.68 547.66M737.03 543.59L737.03 543.59L737.03 546.07L736.04 546.07C735.04 546.07 734.27 546.34 733.72 546.87C733.17 547.39 732.89 548.18 732.89 549.22L732.89 549.22L732.89 554.5L730.21 554.5L730.21 543.65L732.74 543.65L732.89 545.24C733.13 544.68 733.5 544.24 734.01 543.92C734.53 543.6 735.14 543.43 735.84 543.43L735.84 543.43C736.22 543.43 736.62 543.49 737.03 543.59M740.2 541.45L740.2 541.45C739.74 541.45 739.35 541.3 739.03 540.98C738.71 540.67 738.55 540.28 738.55 539.83C738.55 539.37 738.7 538.99 739.02 538.68C739.33 538.37 739.73 538.22 740.2 538.22L740.2 538.22C740.64 538.22 741.01 538.37 741.33 538.68C741.64 538.99 741.8 539.37 741.8 539.83C741.8 540.28 741.64 540.67 741.33 540.98C741.01 541.3 740.64 541.45 740.2 541.45M741.54 554.5L738.85 554.5L738.85 543.63L741.54 543.63L741.54 554.5M749.17 554.79L749.17 554.79C747.56 554.79 746.24 554.25 745.21 553.19C744.19 552.13 743.67 550.75 743.67 549.07L743.67 549.07C743.67 547.36 744.17 545.98 745.18 544.91C746.18 543.84 747.49 543.3 749.08 543.3L749.08 543.3C750.71 543.3 752.01 543.8 752.97 544.81C753.93 545.81 754.41 547.17 754.41 548.87L754.41 548.87L754.41 549.68L746.22 549.7C746.43 551.63 747.43 552.59 749.22 552.59L749.22 552.59C750.73 552.59 751.64 552.05 751.97 550.98L751.97 550.98L754.45 550.98C754.22 552.17 753.63 553.1 752.7 553.77C751.77 554.45 750.59 554.79 749.17 554.79M749.11 545.5L749.11 545.5C747.49 545.5 746.55 546.33 746.29 547.99L746.29 547.99L751.75 547.99C751.75 547.24 751.51 546.64 751.03 546.18C750.55 545.73 749.91 545.5 749.11 545.5M755.49 545.88L755.49 543.63L757.05 543.63L757.05 542.31C757.05 540.89 757.39 539.84 758.08 539.15C758.77 538.47 759.73 538.13 760.96 538.13L760.96 538.13C761.51 538.13 761.97 538.17 762.35 538.24L762.35 538.24L762.35 540.53L761.4 540.53C760.76 540.53 760.32 540.68 760.07 540.98C759.83 541.28 759.71 541.73 759.71 542.31L759.71 542.31L759.71 543.63L762.31 543.63L762.31 545.88L759.71 545.88L759.71 554.5L757.05 554.5L757.05 545.88L755.49 545.88" fill="#000" fill-rule="evenodd" stroke="none"/>
+ <path data-name="Rule" d="M714.5 561.5L768.5 561.5L768.5 563.7L714.5 563.7Z" fill="#000" stroke="none"/>
+ <g data-name="Checklist">
+  <path data-name="Box 1" d="M715.7 571.5L722.8 571.5C723.46 571.5 724 572.04 724 572.7L724 579.8C724 580.46 723.46 581 722.8 581L715.7 581C715.04 581 714.5 580.46 714.5 579.8L714.5 572.7C714.5 572.04 715.04 571.5 715.7 571.5Z" fill="none" class="inner" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Tick 1" d="M716.3 576.1L719.18 578.98L724.3 572.9" fill="none" class="key" stroke="#000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Line 1" d="M729.5 572L767.5 572L767.5 575L729.5 575ZM729.5 578L755.5 578L755.5 580L729.5 580Z" fill="#000" stroke="none"/>
+  <path data-name="Box 2" d="M715.7 587.5L722.8 587.5C723.46 587.5 724 588.04 724 588.7L724 595.8C724 596.46 723.46 597 722.8 597L715.7 597C715.04 597 714.5 596.46 714.5 595.8L714.5 588.7C714.5 588.04 715.04 587.5 715.7 587.5Z" fill="none" class="inner" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Tick 2" d="M716.3 592.1L719.18 594.98L724.3 588.9" fill="none" class="key" stroke="#000" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Line 2" d="M729.5 588L759.5 588L759.5 591L729.5 591ZM729.5 594L766.5 594L766.5 596L729.5 596Z" fill="#000" stroke="none"/>
+  <path data-name="Box 3" d="M715.7 603.5L722.8 603.5C723.46 603.5 724 604.04 724 604.7L724 611.8C724 612.46 723.46 613 722.8 613L715.7 613C715.04 613 714.5 612.46 714.5 611.8L714.5 604.7C714.5 604.04 715.04 603.5 715.7 603.5Z" fill="none" class="inner" stroke="#000" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Line 3" d="M729.5 604L763.5 604L763.5 607L729.5 607ZM729.5 610L747.5 610L747.5 612L729.5 612Z" fill="#000" stroke="none"/>
+ </g>
+ <g data-name="Pencil">
+  <path data-name="Outline" d="M784.5,558.5v48h-1c0.55,0 1,0.45 1,1v5c0,0.55 -0.45,1 -1,1h-4c-0.55,0 -1,-0.45 -1,-1v-5c0,-0.55 0.45,-1 1,-1h-1v-48l3,-10z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Pencil body">
+   <path data-name="Sides" d="M778.5,558.5h6v48h-6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M778.5 558.5L784.5 558.5L784.5 606.5L778.5 606.5Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Pencil edge" d="M781.5 558.5L781.5 606.5" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Pencil end">
+   <path data-name="Sides" d="M779.5,606.5h4c0.55,0 1,0.45 1,1v5c0,0.55 -0.45,1 -1,1h-4c-0.55,0 -1,-0.45 -1,-1v-5c0,-0.55 0.45,-1 1,-1z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M779.5 606.5L783.5 606.5C784.05 606.5 784.5 606.95 784.5 607.5L784.5 612.5C784.5 613.05 784.05 613.5 783.5 613.5L779.5 613.5C778.95 613.5 778.5 613.05 778.5 612.5L778.5 607.5C778.5 606.95 778.95 606.5 779.5 606.5Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Pencil tip" d="M778.5 558.5L784.5 558.5L781.5 548.5Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+ <g data-name="Clip">
+  <path data-name="Outline" d="M743.5,495.5h10c3.31,0 6,2.69 6,6v4c0,0.34065 -0.02849,0.67474 -0.08322,1h10.58322c1.93,0 3.5,1.57 3.5,3.5v12c0,1.93 -1.57,3.5 -3.5,3.5h-43c-1.93,0 -3.5,-1.57 -3.5,-3.5v-12c0,-1.93 1.57,-3.5 3.5,-3.5h10.58322c-0.05473,-0.32526 -0.08322,-0.65935 -0.08322,-1v-4c0,-3.31 2.69,-6 6,-6z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Clip tab">
+   <path data-name="Sides" d="M743.5,495.5h10c3.31,0 6,2.69 6,6v4c0,3.31 -2.69,6 -6,6h-10c-3.31,0 -6,-2.69 -6,-6v-4c0,-3.31 2.69,-6 6,-6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M743.5 495.5L753.5 495.5C756.81 495.5 759.5 498.19 759.5 501.5L759.5 505.5C759.5 508.81 756.81 511.5 753.5 511.5L743.5 511.5C740.19 511.5 737.5 508.81 737.5 505.5L737.5 501.5C737.5 498.19 740.19 495.5 743.5 495.5Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Clip hole" d="M751.5 502C751.5 503.66 750.16 505 748.5 505C746.84 505 745.5 503.66 745.5 502C745.5 500.34 746.84 499 748.5 499C750.16 499 751.5 500.34 751.5 502Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Clip plate">
+   <path data-name="Sides" d="M727,506.5h43c1.93,0 3.5,1.57 3.5,3.5v12c0,1.93 -1.57,3.5 -3.5,3.5h-43c-1.93,0 -3.5,-1.57 -3.5,-3.5v-12c0,-1.93 1.57,-3.5 3.5,-3.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M727 506.5L770 506.5C771.93 506.5 773.5 508.07 773.5 510L773.5 522C773.5 523.93 771.93 525.5 770 525.5L727 525.5C725.07 525.5 723.5 523.93 723.5 522L723.5 510C723.5 508.07 725.07 506.5 727 506.5Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g data-name="Clip bar">
+   <path data-name="Sides" d="M733,509.5h31c1.93,0 3.5,1.57 3.5,3.5c0,1.93 -1.57,3.5 -3.5,3.5h-31c-1.93,0 -3.5,-1.57 -3.5,-3.5c0,-1.93 1.57,-3.5 3.5,-3.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M733 509.5L764 509.5C765.93 509.5 767.5 511.07 767.5 513L767.5 513C767.5 514.93 765.93 516.5 764 516.5L733 516.5C731.07 516.5 729.5 514.93 729.5 513L729.5 513C729.5 511.07 731.07 509.5 733 509.5Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Screws" d="M731.4 521C731.4 522.05 730.55 522.9 729.5 522.9C728.45 522.9 727.6 522.05 727.6 521C727.6 519.95 728.45 519.1 729.5 519.1C730.55 519.1 731.4 519.95 731.4 521ZM728.36 519.86L730.64 522.14M769.4 521C769.4 522.05 768.55 522.9 767.5 522.9C766.45 522.9 765.6 522.05 765.6 521C765.6 519.95 766.45 519.1 767.5 519.1C768.55 519.1 769.4 519.95 769.4 521ZM766.36 519.86L768.64 522.14" fill="none" class="fine" stroke="#fff" stroke-width="0.7" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+</g>
+</svg>

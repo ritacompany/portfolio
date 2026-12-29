@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Harness board in line art</title>
-<meta name="claude:search" content="The opening board of the harness with its eleven pictures redrawn as white isometric line art on black. Switch between the new and current board, open any picture large, compare the two side by side, change the line weights and leave notes that save as you go. A design review board.">
+<meta name="claude:search" content="The opening board of the harness with its eleven pictures redrawn as white line art on black. Each picture is one object seen two ways: straight from above on the flat board, and at an angle when the board tips over. Drag to tip the board, open any picture large, compare with the current board, change the line weights and leave notes that save as you go. A design review board.">
 <link rel="stylesheet" href="tool.css">
 <style>
 /*FONTS*/
@@ -16,7 +16,7 @@
 .real .board.one{width:1440px;max-width:none}
 .real .stage{overflow:auto}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:16px}
-.pair figcaption,.one figcaption{font-size:var(--fs-m);color:var(--muted);padding:4px 0 8px}
+.pair{align-items:start}.pair figcaption,.one figcaption{font-size:var(--fs-m);color:var(--muted);padding:4px 0 8px}
 .pair svg.pic{border:1px solid var(--line);border-radius:var(--r-card)}
 .big{flex:1;display:grid;place-items:center;padding:24px}
 .big svg{width:min(100%,calc((100dvh - 110px)*var(--ar)));height:auto}
@@ -32,8 +32,9 @@
 .outline{stroke-width:var(--o)}.key{stroke-width:var(--k)}.post{stroke-width:calc(var(--k)*1.9)}.tick{stroke-width:calc(var(--k)*1.9)}.inner{stroke-width:var(--i)}.fine{stroke-width:calc(var(--i)*.7)}
 .grid path{vector-effect:non-scaling-stroke}
 .plain [fill="#6fdc5a"]{fill:#fff}.plain [stroke="#6fdc5a"]{stroke:#fff}.plain [fill="#f04e12"]{fill:#fff}.plain [fill="#d93df2"]{fill:#000}
-.hit{cursor:pointer}.hit>rect{transition:stroke .12s var(--ease)}.hit:hover>rect:first-of-type{stroke:#a5a5a8}.hit:active>rect:first-of-type{stroke:#fff}
-.hit:focus-visible{outline:none}.hit:focus-visible>rect:first-of-type{stroke:#fff}
+.hit{cursor:pointer}.hit .box{transition:stroke .12s var(--ease)}.hit:hover .box{stroke:#a5a5a8}.hit:active .box{stroke:#fff}
+.hit:focus-visible{outline:none}.hit:focus-visible .box{stroke:#fff}
+.tip{display:flex;align-items:center;gap:4px}.tip input{appearance:none;width:150px;height:34px;background:none;cursor:pointer}.tip input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:var(--line3)}.tip input::-moz-range-track{height:4px;border-radius:2px;background:var(--line3)}.tip input::-webkit-slider-thumb{appearance:none;width:16px;height:16px;border-radius:50%;background:var(--text);margin-top:-6px}.tip input::-moz-range-thumb{width:16px;height:16px;border:0;border-radius:50%;background:var(--text)}
 .top .what{color:var(--muted);font-size:var(--fs-m)}
 .real .rail,.real .side,.real .panel,.real .grip{display:none!important}
 @media(max-width:900px){.big{padding:24px 12px}.big svg{width:100%}.pair{padding:12px}.top .what{order:0;flex-basis:100%}#realBtn{display:none}.top .what:empty{display:none}.top .saved{margin-left:0;flex:1}.side .hint,.side .nav{display:none}}
@@ -56,7 +57,7 @@
       <button class="ib" type="button" id="prev" aria-label="Previous picture" title="Previous picture"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5l-5 5 5 5"/></svg></button>
       <button class="ib" type="button" id="next" aria-label="Next picture" title="Next picture"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M8 5l5 5-5 5"/></svg></button>
       <div class="seg" role="group" aria-label="Which drawing" id="which"><button type="button" data-v="new">New</button><button type="button" data-v="now">Current</button><button type="button" data-v="both">Both</button></div>
-      <div class="seg" role="group" aria-label="The middle picture" id="alts"><button type="button" data-a="a">A, screen</button><button type="button" data-a="b">B, plotter</button></div>
+      <div class="tip" id="tipBar"><button class="tb" type="button" id="toFlat">From above</button><input type="range" id="tip" min="0" max="24" step="1" aria-label="Tip the board"><button class="tb" type="button" id="toTip">Tipped</button></div>
       <span class="what" id="what"></span>
       <span class="saved" data-saved>All changes saved</span>
       <button class="ghost" type="button" id="realBtn">Real size</button>
@@ -87,47 +88,54 @@
 {
 /*DATA*/
 const $ = (i) => document.getElementById(i), BASE = { outline: 2, parts: 1.6, thin: 1, colour: true };
-const st = Tool.store('harness-line-art-v1', { ...BASE, at: 'board', view: 'new', alt: 'a', notes: {}, real: false, sideHidden: true, panelHidden: true });
-const find = (id) => ROOMS.find((r) => r.id === id), art = (r, v) => v === 'now' ? r.now : r.alt && st.get().alt === 'b' ? r.alt : r.art;
+const st = Tool.store('harness-line-art-v2', { ...BASE, at: 'board', view: 'new', tip: 0, notes: {}, real: false, sideHidden: true, panelHidden: true });
+const find = (id) => ROOMS.find((r) => r.id === id), num = (r) => ROOMS.indexOf(r);
 const name = (id) => id === 'board' ? 'Whole board' : find(id).name;
 const narrow = () => innerWidth <= 900;
-const label = (r) => `<text x="${r.label.x}" y="${r.label.y}" font-family="Satoshi" font-size="12" letter-spacing="1" fill="#c9cfc6">${r.label.words}</text>`;
-const wide = (v) => `<svg viewBox="0 130 1440 1096" role="group" aria-label="The board, ${v === 'now' ? 'current' : 'new'} pictures">${WORDS}${ROOMS.map((r) => `<g class="hit" data-id="${r.id}" tabindex="0" role="button" aria-label="See ${r.name} large" transform="translate(${r.x} ${r.y})"><rect x=".5" y=".5" width="${r.w - 1}" height="${r.h - 1}" rx="10.5" fill="#000" stroke="#727275"/>${art(r, v)}${label(r)}</g>`).join('')}</svg>`;
-const grid = (v, words) => `<div class="grid${words ? '' : ' half'}">${words ? `<header><p class="eb">${TEXT.Eyebrow.words}</p><h2>${TEXT.Headline.words}</h2><p class="bd">${TEXT.Body.words}</p></header>` : ''}${[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10].map((i) => { const r = ROOMS[i]; return `<button type="button" class="cell${i === 5 ? ' wide' : ''}" data-id="${r.id}" aria-label="See ${r.name} large"><svg viewBox="${i === 5 ? '38 8 479 176' : '24 8 209 176'}">${art(r, v)}</svg><span>${r.label.words}</span></button>`; }).join('')}</div>`;
-const pic = (r, v) => { const w = r.w; return `<svg class="pic" style="--ar:${w / 200}" viewBox="0 0 ${w} 190" role="img" aria-label="${r.name}">${art(r, v)}</svg>`; };
+const label = (r, m) => `<text ${m ? `transform="matrix(${m.join(' ')})"` : ''} x="${r.label.x}" y="${r.label.y}" font-family="Satoshi" font-size="12" letter-spacing="1" fill="#c9cfc6">${r.label.words}</text>`;
+const hit = (r, inside) => `<g class="hit" data-id="${r.id}" tabindex="0" role="button" aria-label="See ${r.name} large">${inside}</g>`;
+// the board at one step between straight above and tipped. The words leave as it starts to tip
+const wide = (v, t = 0) => { const f = FRAMES[t], gone = Math.max(0, 1 - t / LAST * 6); return `<svg viewBox="0 130 1440 1096" role="group" aria-label="The board, ${v === 'now' ? 'current' : 'new'} pictures">${gone ? `<g opacity="${gone}">${WORDS}</g>` : ''}<g transform="matrix(${f.m.join(' ')})">${ROOMS.map((r, i) => { const q = f.rooms[i]; return hit(r, `${q.slab ? `<path class="box" d="${q.slab}" fill="#000" stroke="#727275"/>` : ''}<path class="box" d="${q.face}" fill="#000" stroke="#727275"/>${v === 'now' ? `<g transform="translate(${r.x} ${r.y})">${r.now}</g>` : q.art}${label(r, q.label)}`); }).join('')}</g></svg>`; };
+const own = (r, v, x, y, w, h) => v === 'now' ? `<svg class="pic" viewBox="${x} ${y} ${w} ${h}" style="--ar:${w / h}" role="img" aria-label="${r.name}, current">${r.now}</svg>` : `<svg class="pic" viewBox="${r.x + x} ${r.y + y} ${w} ${h}" style="--ar:${w / h}" role="img" aria-label="${r.name}, from above">${FRAMES[0].rooms[num(r)].art}</svg>`;
+const tipped = (r) => { const q = FRAMES[LAST].rooms[num(r)], w = Math.max(r.w > 300 ? 547 : 226, q.box[2] + 24), h = Math.max(168, q.box[3] + 20), x = q.box[0] + q.box[2] / 2 - w / 2, y = q.box[1] + q.box[3] / 2 - h / 2; return `<svg class="pic" viewBox="${x} ${y} ${w} ${h}" style="--ar:${w / h}" role="img" aria-label="${r.name}, tipped">${q.art}</svg>`; };
+const pic = (r, v) => own(r, v, 0, 0, r.w, 190);
+const grid = (v, words) => `<div class="grid${words ? '' : ' half'}">${words ? `<header><p class="eb">${TEXT.Eyebrow.words}</p><h2>${TEXT.Headline.words}</h2><p class="bd">${TEXT.Body.words}</p></header>` : ''}${[0, 1, 2, 3, 4, 6, 5, 7, 8, 9, 10].map((i) => { const r = ROOMS[i]; return `<button type="button" class="cell${i === 5 ? ' wide' : ''}" data-id="${r.id}" aria-label="See ${r.name} large">${i === 5 ? own(r, v, 38, 8, 479, 176) : own(r, v, 24, 8, 209, 176)}<span>${r.label.words}</span></button>`; }).join('')}</div>`;
+const pair = (r, list) => `<div class="pair" style="margin:auto 0;width:100%">${list.map(([c, p]) => `<figure><figcaption>${c}</figcaption>${p}</figure>`).join('')}</div>`;
 let drawn = 0;
 function draw() {
   const s = st.get(), r = s.at === 'board' ? null : find(s.at), box = $('stage'), real = s.real && !r && s.view !== 'both' && innerWidth > 900;
   $('app').classList.toggle('real', real); $('app').classList.toggle('plain', !s.colour);
   const css = $('app').style; css.setProperty('--o', s.outline * 2 + 'px'); css.setProperty('--k', s.parts + 'px'); css.setProperty('--i', s.thin + 'px');
   const small = narrow(), cap = { new: 'New', now: 'Current' };
-  if (r) box.innerHTML = s.view === 'both' ? `<div class="pair" style="margin:auto 0;width:100%${r.w > 300 ? ';grid-template-columns:minmax(0,1fr);max-width:980px;margin:auto' : ''}">${['new', 'now'].map((v) => `<figure><figcaption>${cap[v]}</figcaption>${pic(r, v)}</figure>`).join('')}</div>` : `<div class="big">${pic(r, s.view)}</div>`;
+  if (r) box.innerHTML = s.view === 'both' ? pair(r, [['New, from above', pic(r, 'new')], ['Current', pic(r, 'now')]]) : s.view === 'new' ? pair(r, [['From above', pic(r, 'new')], ['Tipped', tipped(r)]]) : `<div class="big">${pic(r, 'now')}</div>`;
   else if (s.view === 'both') box.innerHTML = `<div class="pair">${['new', 'now'].map((v) => `<figure><figcaption>${cap[v]}</figcaption>${small ? grid(v) : wide(v)}</figure>`).join('')}</div>`;
-  else box.innerHTML = small ? grid(s.view, true) : `<div class="view board one">${wide(s.view)}</div>`;
+  else box.innerHTML = small && !(s.tip && s.view === 'new') ? grid(s.view, true) : `<div class="view board one">${wide(s.view, s.view === 'new' ? s.tip : 0)}</div>`;
   drawn = box.clientWidth;
   $('what').textContent = r ? r.name : ''; $('backBtn').hidden = $('prev').hidden = $('next').hidden = !r; $('realBtn').hidden = !!r || s.view === 'both';
-  $('alts').hidden = !(!r || r.alt) || s.view === 'now'; $('realBtn').textContent = real ? 'Fit to window' : 'Real size';
+  $('tipBar').hidden = !!r || s.view !== 'new'; $('tip').value = s.tip; $('toFlat').setAttribute('aria-pressed', String(!s.tip)); $('toTip').setAttribute('aria-pressed', String(s.tip === LAST)); $('realBtn').textContent = real ? 'Fit to window' : 'Real size';
   for (const b of document.querySelectorAll('[data-v]')) b.setAttribute('aria-pressed', String(b.dataset.v === s.view));
-  for (const b of document.querySelectorAll('[data-a]')) b.setAttribute('aria-pressed', String(b.dataset.a === s.alt));
   for (const b of document.querySelectorAll('#items button')) { b.setAttribute('aria-current', String(b.dataset.id === s.at)); b.lastChild.textContent = (s.notes[b.dataset.id] || '').trim() ? 'note' : ''; }
   for (const f of document.querySelectorAll('[data-f]')) if (f !== document.activeElement) f.type === 'checkbox' ? f.checked = s[f.dataset.f] : f.value = s[f.dataset.f];
   $('notesFor').textContent = s.at === 'board' ? 'Notes for the whole board' : 'Notes for ' + name(s.at).replace(/^The/, 'the'); if ($('notes') !== document.activeElement) $('notes').value = s.notes[s.at] || '';
 }
 let left = { box: 0, page: 0 };
-const go = (id) => { const box = document.querySelector('.stage'), from = st.get().at; if (from === 'board') left = { box: box.scrollTop, page: scrollY }; $('notes').blur(); st.set({ at: id }); draw(); const back = id === 'board' && from !== 'board'; box.scrollTop = back ? left.box : 0; if (innerWidth <= 900) back ? scrollTo(0, left.page) : document.querySelector('.centre').scrollIntoView(); };
+const go = (id) => { stop(); const box = document.querySelector('.stage'), from = st.get().at; if (from === 'board') left = { box: box.scrollTop, page: scrollY }; $('notes').blur(); st.set({ at: id }); draw(); const back = id === 'board' && from !== 'board'; box.scrollTop = back ? left.box : 0; if (innerWidth <= 900) back ? scrollTo(0, left.page) : document.querySelector('.centre').scrollIntoView(); };
 const step = (d) => { const i = ROOMS.findIndex((r) => r.id === st.get().at); go(ROOMS[(i + d + ROOMS.length) % ROOMS.length].id); };
 for (const id of ['board', ...ROOMS.map((r) => r.id)]) { const b = document.createElement('button'); b.type = 'button'; b.className = 'row'; b.dataset.id = id; b.innerHTML = '<span></span><i></i>'; b.firstChild.textContent = name(id); b.onclick = () => go(id); $('items').appendChild(b); }
 $('stage').addEventListener('click', (e) => { const h = e.target.closest('[data-id]'); if (h) go(h.dataset.id); });
 $('stage').addEventListener('keydown', (e) => { const h = e.target.closest('g[data-id]'); if (h && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(h.dataset.id); } });
-$('which').onclick = (e) => { const b = e.target.closest('button'); if (b) { st.set({ view: b.dataset.v }); draw(); } };
-$('alts').onclick = (e) => { const b = e.target.closest('button'); if (b) { st.set({ alt: b.dataset.a }); draw(); } };
+$('which').onclick = (e) => { const b = e.target.closest('button'); if (b) { stop(); st.set({ view: b.dataset.v }); draw(); } };
+let run = 0; const stop = () => { cancelAnimationFrame(run); run = 0; };
+$('tip').addEventListener('input', () => { stop(); st.set({ tip: +$('tip').value }); draw(); });
+const tipTo = (to) => { stop(); const from = st.get().tip, t0 = performance.now(), long = matchMedia('(prefers-reduced-motion: reduce)').matches ? 1 : 1300 * Math.abs(to - from) / LAST + 1; const tick = (now) => { const u = Math.min(1, (now - t0) / long), e = u * u * (3 - 2 * u), t = Math.round(from + (to - from) * e); if (t !== st.get().tip) { st.set({ tip: t }); draw(); } run = u < 1 ? requestAnimationFrame(tick) : 0; }; run = requestAnimationFrame(tick); };
+$('toFlat').onclick = () => tipTo(0); $('toTip').onclick = () => tipTo(LAST);
 $('prev').onclick = () => step(-1); $('next').onclick = () => step(1); $('backBtn').onclick = () => go('board');
 $('realBtn').onclick = () => { st.set({ real: !st.get().real }); draw(); };
 $('reset').onclick = () => { st.set({ ...BASE }); draw(); };
-document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && /INPUT|TEXTAREA/.test(e.target.tagName)) return e.target.blur(); if (/INPUT|TEXTAREA/.test(e.target.tagName) || e.target.closest('[data-grip]') || document.querySelector('dialog[open]')) return; const s = st.get(); if (s.at !== 'board' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } if (e.key === 'Escape') { if (s.at !== 'board') go('board'); else if (s.real) { st.set({ real: false }); draw(); } } });
+document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && /INPUT|TEXTAREA/.test(e.target.tagName)) return e.target.blur(); if ((/INPUT|TEXTAREA/.test(e.target.tagName)) || e.target.closest('[data-grip]') || document.querySelector('dialog[open]')) return; const s = st.get(); if (s.at !== 'board' && (e.key === 'ArrowRight' || e.key === 'ArrowLeft')) { e.preventDefault(); step(e.key === 'ArrowRight' ? 1 : -1); } if (e.key === 'Escape') { if (s.at !== 'board') go('board'); else if (s.real) { st.set({ real: false }); draw(); } } });
 for (const f of document.querySelectorAll('[data-f]')) { f.addEventListener('input', () => { if (f.type === 'checkbox') st.set({ [f.dataset.f]: f.checked }); else { const v = parseFloat(f.value); if (!(v > 0)) return; st.set({ [f.dataset.f]: Math.max(+f.min, Math.min(+f.max, v)) }); } draw(); }); f.addEventListener('blur', () => { if (f.type !== 'checkbox') f.value = st.get()[f.dataset.f]; }); }
 $('notes').addEventListener('input', () => { const s = st.get(); st.set({ notes: { ...s.notes, [s.at]: $('notes').value } }); draw(); });
-$('sendBtn').onclick = () => { const s = st.get(), notes = ['board', ...ROOMS.map((r) => r.id)].filter((id) => (s.notes[id] || '').trim()).map((id) => name(id) + ': ' + s.notes[id].trim()); Tool.send('Send back to the chat', [`Harness board in line art`, `Middle picture: ${s.alt === 'b' ? 'B, plotter' : 'A, screen'}`, `Lines: outline ${s.outline}, smaller parts ${s.parts}, thin lines ${s.thin}`, `Colour: ${s.colour ? 'on' : 'off'}`, '', ...(notes.length ? notes : ['No notes yet.'])].join('\n')); };
+$('sendBtn').onclick = () => { const s = st.get(), notes = ['board', ...ROOMS.map((r) => r.id)].filter((id) => (s.notes[id] || '').trim()).map((id) => name(id) + ': ' + s.notes[id].trim()); Tool.send('Send back to the chat', [`Harness board in line art`, `Lines: outline ${s.outline}, smaller parts ${s.parts}, thin lines ${s.thin}`, `Colour: ${s.colour ? 'on' : 'off'}`, '', ...(notes.length ? notes : ['No notes yet.'])].join('\n')); };
 Tool.shell(st); Tool.numbers();
 const seen = new ResizeObserver(() => { if (Math.abs($('stage').clientWidth - drawn) > 1) draw(); }); seen.observe($('stage'));
 addEventListener('resize', draw); draw();

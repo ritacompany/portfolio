@@ -1,9 +1,12 @@
 # The harness pictures as line art
 
-`out/board.svg` is the whole board and `out/pictures/` holds each picture on its own, as named, grouped layers. Lettering on the objects is Satoshi, turned into shapes. His board in the Flat editor and the scroll page are untouched until he says so.
+Each picture is one 3D object seen by two cameras: straight above for the flat board, and tipped at the scroll page's own angle (turn 58, tilt 41). They are never drawn separately, so the two views always match. Never put a tipped drawing on the flat board.
 
-- `iso.mjs`: the drawing kit. One isometric angle, solid black shapes, a heavy outline and thin lines. The line weights are in `WEIGHT`.
-- `pictures.mjs`: the eleven pictures, plus the plotter as an alternative for the middle one.
+`out/board-above.svg` and `out/board-tipped.svg` are the whole board both ways. `out/pictures/above/` and `out/pictures/tipped/` hold each picture on its own, as named, grouped layers. Lettering on the objects is Satoshi, turned into shapes. His board in the Flat editor and the scroll page are untouched until he says so.
+
+- `iso.mjs`: the drawing kit and its camera. Solid black shapes, a heavy outline and thin lines. The line weights are in `WEIGHT`.
+- `pictures.mjs`: the eleven objects, each on the spot his own picture has on the board.
+- `frames.mjs`: the board at 25 steps between the two views.
 - `his-now.mjs`: reads his board from `../flat/his-board-now.fig`, so boxes, names and words come from his save.
 - `page.html`, `build.mjs`, `check.mjs`, `GATES.md`: the page he reviews on, its build and its checks.
 

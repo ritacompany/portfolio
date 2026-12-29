@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="40 472.05 257 184" width="257" height="184">
+<g data-name="The safety net">
+ <g data-name="Posts">
+  <g data-name="Post">
+   <path data-name="Outline" d="M106,518c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Foot">
+    <path data-name="Sides" d="M106,518c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M106 518C106 523.25 101.75 527.5 96.5 527.5C91.25 527.5 87 523.25 87 518C87 512.75 91.25 508.5 96.5 508.5C101.75 508.5 106 512.75 106 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Pole">
+    <path data-name="Sides" d="M100.1,518c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M100.1 518C100.1 519.99 98.49 521.6 96.5 521.6C94.51 521.6 92.9 519.99 92.9 518C92.9 516.01 94.51 514.4 96.5 514.4C98.49 514.4 100.1 516.01 100.1 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Post">
+   <path data-name="Outline" d="M250,518c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Foot">
+    <path data-name="Sides" d="M250,518c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M250 518C250 523.25 245.75 527.5 240.5 527.5C235.25 527.5 231 523.25 231 518C231 512.75 235.25 508.5 240.5 508.5C245.75 508.5 250 512.75 250 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Pole">
+    <path data-name="Sides" d="M244.1,518c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M244.1 518C244.1 519.99 242.49 521.6 240.5 521.6C238.51 521.6 236.9 519.99 236.9 518C236.9 516.01 238.51 514.4 240.5 514.4C242.49 514.4 244.1 516.01 244.1 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Post">
+   <path data-name="Outline" d="M106,626c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Foot">
+    <path data-name="Sides" d="M106,626c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M106 626C106 631.25 101.75 635.5 96.5 635.5C91.25 635.5 87 631.25 87 626C87 620.75 91.25 616.5 96.5 616.5C101.75 616.5 106 620.75 106 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Pole">
+    <path data-name="Sides" d="M100.1,626c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M100.1 626C100.1 627.99 98.49 629.6 96.5 629.6C94.51 629.6 92.9 627.99 92.9 626C92.9 624.01 94.51 622.4 96.5 622.4C98.49 622.4 100.1 624.01 100.1 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Post">
+   <path data-name="Outline" d="M250,626c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Foot">
+    <path data-name="Sides" d="M250,626c0,5.25 -4.25,9.5 -9.5,9.5c-5.25,0 -9.5,-4.25 -9.5,-9.5c0,-5.25 4.25,-9.5 9.5,-9.5c5.25,0 9.5,4.25 9.5,9.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M250 626C250 631.25 245.75 635.5 240.5 635.5C235.25 635.5 231 631.25 231 626C231 620.75 235.25 616.5 240.5 616.5C245.75 616.5 250 620.75 250 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <g data-name="Pole">
+    <path data-name="Sides" d="M244.1,626c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M244.1 626C244.1 627.99 242.49 629.6 240.5 629.6C238.51 629.6 236.9 627.99 236.9 626C236.9 624.01 238.51 622.4 240.5 622.4C242.49 622.4 244.1 624.01 244.1 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+ </g>
+ <g data-name="Net">
+  <path data-name="Net edge" d="M96.5 518L240.5 518L240.5 626L96.5 626Z" fill="#000" class="outline" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Strings across" d="M96.5 536C144.5 536 192.5 536 240.5 536M96.5 554C144.5 554 192.5 554 240.5 554M96.5 572C144.5 572 192.5 572 240.5 572M96.5 590C144.5 590 192.5 590 240.5 590M96.5 608C144.5 608 192.5 608 240.5 608" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Strings down" d="M114.5 518C114.5 554 114.5 590 114.5 626M132.5 518C132.5 554 132.5 590 132.5 626M150.5 518C150.5 554 150.5 590 150.5 626M168.5 518C168.5 554 168.5 590 168.5 626M186.5 518C186.5 554 186.5 590 186.5 626M204.5 518C204.5 554 204.5 590 204.5 626M222.5 518C222.5 554 222.5 590 222.5 626" fill="none" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+ <g data-name="Saved work">
+  <path data-name="Outline" d="M150.5,554h30l6,6v30h-36z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Disk">
+   <path data-name="Sides" d="M150.5,554h30l6,6v30h-36z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M150.5 554L180.5 554L186.5 560L186.5 590L150.5 590Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Label" d="M155.5 570L181.5 570L181.5 590L155.5 590Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Label lines" d="M159.5 574L177.5 574L177.5 576L159.5 576ZM159.5 579L177.5 579L177.5 581L159.5 581ZM159.5 584L170.5 584L170.5 586L159.5 586Z" fill="#000" stroke="none"/>
+  <path data-name="Shutter" d="M158.5 554L176.5 554L176.5 565L158.5 565Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+  <path data-name="Shutter slot" d="M169 556.2L173.5 556.2L173.5 562.8L169 562.8Z" fill="#fff" stroke="none"/>
+ </g>
+ <g data-name="Rings">
+  <g data-name="Ring">
+   <path data-name="Outline" d="M105,518c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Ring band">
+    <path data-name="Sides" d="M105,518c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M105 518C105 522.69 101.19 526.5 96.5 526.5C91.81 526.5 88 522.69 88 518C88 513.31 91.81 509.5 96.5 509.5C101.19 509.5 105 513.31 105 518Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <path data-name="Ring hole" d="M101.9 518C101.9 520.98 99.48 523.4 96.5 523.4C93.52 523.4 91.1 520.98 91.1 518C91.1 515.02 93.52 512.6 96.5 512.6C99.48 512.6 101.9 515.02 101.9 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Pole top">
+    <path data-name="Sides" d="M100.1,518c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M100.1 518C100.1 519.99 98.49 521.6 96.5 521.6C94.51 521.6 92.9 519.99 92.9 518C92.9 516.01 94.51 514.4 96.5 514.4C98.49 514.4 100.1 516.01 100.1 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Ring">
+   <path data-name="Outline" d="M249,518c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Ring band">
+    <path data-name="Sides" d="M249,518c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M249 518C249 522.69 245.19 526.5 240.5 526.5C235.81 526.5 232 522.69 232 518C232 513.31 235.81 509.5 240.5 509.5C245.19 509.5 249 513.31 249 518Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <path data-name="Ring hole" d="M245.9 518C245.9 520.98 243.48 523.4 240.5 523.4C237.52 523.4 235.1 520.98 235.1 518C235.1 515.02 237.52 512.6 240.5 512.6C243.48 512.6 245.9 515.02 245.9 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Pole top">
+    <path data-name="Sides" d="M244.1,518c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M244.1 518C244.1 519.99 242.49 521.6 240.5 521.6C238.51 521.6 236.9 519.99 236.9 518C236.9 516.01 238.51 514.4 240.5 514.4C242.49 514.4 244.1 516.01 244.1 518Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Ring">
+   <path data-name="Outline" d="M105,626c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Ring band">
+    <path data-name="Sides" d="M105,626c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M105 626C105 630.69 101.19 634.5 96.5 634.5C91.81 634.5 88 630.69 88 626C88 621.31 91.81 617.5 96.5 617.5C101.19 617.5 105 621.31 105 626Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <path data-name="Ring hole" d="M101.9 626C101.9 628.98 99.48 631.4 96.5 631.4C93.52 631.4 91.1 628.98 91.1 626C91.1 623.02 93.52 620.6 96.5 620.6C99.48 620.6 101.9 623.02 101.9 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Pole top">
+    <path data-name="Sides" d="M100.1,626c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M100.1 626C100.1 627.99 98.49 629.6 96.5 629.6C94.51 629.6 92.9 627.99 92.9 626C92.9 624.01 94.51 622.4 96.5 622.4C98.49 622.4 100.1 624.01 100.1 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+  <g data-name="Ring">
+   <path data-name="Outline" d="M249,626c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="key" stroke="#fff" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Ring band">
+    <path data-name="Sides" d="M249,626c0,4.69 -3.81,8.5 -8.5,8.5c-4.69,0 -8.5,-3.81 -8.5,-8.5c0,-4.69 3.81,-8.5 8.5,-8.5c4.69,0 8.5,3.81 8.5,8.5z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M249 626C249 630.69 245.19 634.5 240.5 634.5C235.81 634.5 232 630.69 232 626C232 621.31 235.81 617.5 240.5 617.5C245.19 617.5 249 621.31 249 626Z" fill="#fff" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+   <path data-name="Ring hole" d="M245.9 626C245.9 628.98 243.48 631.4 240.5 631.4C237.52 631.4 235.1 628.98 235.1 626C235.1 623.02 237.52 620.6 240.5 620.6C243.48 620.6 245.9 623.02 245.9 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   <g data-name="Pole top">
+    <path data-name="Sides" d="M244.1,626c0,1.99 -1.61,3.6 -3.6,3.6c-1.99,0 -3.6,-1.61 -3.6,-3.6c0,-1.99 1.61,-3.6 3.6,-3.6c1.99,0 3.6,1.61 3.6,3.6z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+    <path data-name="Face" d="M244.1 626C244.1 627.99 242.49 629.6 240.5 629.6C238.51 629.6 236.9 627.99 236.9 626C236.9 624.01 238.51 622.4 240.5 622.4C242.49 622.4 244.1 624.01 244.1 626Z" fill="#000" class="inner" stroke="#fff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/>
+   </g>
+  </g>
+ </g>
+</g>
+</svg>
