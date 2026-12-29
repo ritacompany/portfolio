@@ -32,7 +32,7 @@ export const icon = (d, x, y, size) => { const p = new paper.CompoundPath(d), ou
 export const raw = (pl, sh) => sh.map(([c, ...p]) => [c, ...p.map((q) => pl.at(q[0], q[1]))]);
 export const on = (pl, sh) => pl.seen ? raw(pl, sh) : []; // a face seen edge on has nothing to show
 const move = (sh, d) => sh.map(([c, ...p]) => [c, ...p.map((q) => [q[0] + d[0], q[1] + d[1]])]);
-export const tipped = () => ce; const n2 = (v) => +v.toFixed(2), str = (sh) => sh.map(([c, ...p]) => c + p.map((q) => q.map(n2).join(" ")).join(" ")).join("");
+export const tipped = () => ce, bare = false, lean = [0, 0]; const n2 = (v) => +v.toFixed(2), str = (sh) => sh.map(([c, ...p]) => c + p.map((q) => q.map(n2).join(" ")).join(" ")).join("");
 const segs = (sh) => { const out = []; let c, s; for (const [k, ...p] of sh) { if (k === "M") { c = s = p[0]; } else if (k === "Z") { if (Math.hypot(c[0] - s[0], c[1] - s[1]) > .01) out.push([c, s]); c = s; } else { out.push([c, ...p]); c = p[p.length - 1]; } } return out; };
 // cut curves where they run along the sweep, so a rounded side is exact
 const cut = (q, d) => { if (q.length === 2) return [q]; const [a, b, c, e] = q, X = (u, v) => (v[0] - u[0]) * d[1] - (v[1] - u[1]) * d[0], p0 = X(a, b), p1 = X(b, c), p2 = X(c, e), A = p0 - 2 * p1 + p2, B = 2 * (p1 - p0), D = B * B - 4 * A * p0; let ts = Math.abs(A) < 1e-9 ? [-p0 / B] : D < 0 ? [] : [(-B + Math.sqrt(D)) / 2 / A, (-B - Math.sqrt(D)) / 2 / A]; ts = ts.filter((t) => t > .001 && t < .999).sort((x, y) => x - y); if (!ts.length) return [q]; const t = ts[0], l = (u, v) => [u[0] + (v[0] - u[0]) * t, u[1] + (v[1] - u[1]) * t], ab = l(a, b), bc = l(b, c), ce = l(c, e), m = l(ab, bc), n = l(bc, ce), z = l(m, n); return [[a, ab, m, z], ...cut([z, n, ce, e], d)]; };

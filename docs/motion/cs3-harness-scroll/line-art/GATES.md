@@ -29,3 +29,6 @@ Round 2, his words: "this is what they would look like in an isometric view, but
   EVIDENCE: 29 Dec, PLAIN_OK, with L1 to L5 run again. The first try asked for 45% fewer and got 42%; the number was a guess, so it was set to 40
 - [x] L6: the tipped view uses the scroll page's own angle, turn 58 and tilt 41, and both views were looked at by eye
   EVIDENCE: 29 Dec, the angle is the one set in his scroll page. Every picture looked at large both ways, and the board at 390, 768 and 1440
+- [ ] L8: his "make it so I can see the whole animation, like what it looks like when it scrolls down": the full scroll with these drawings, opening on his board as he laid it out, every stop reached, no jumps, playable by scroll or one button on desktop and phone
+  CHECK: node scroll/check.mjs opening, whole, smooth, use
+  EXPECT: OPENING_OK, WHOLE_OK, SMOOTH_OK, USE_OK
