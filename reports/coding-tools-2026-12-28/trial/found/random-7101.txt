@@ -1,0 +1,64 @@
+http://localhost:7101/  seed 43, 6 runs of up to 25 steps
+run 1 (24 actions, 116 s): cover, reload
+run 2 (25 actions, 119 s): reach
+run 4 (23 actions, 172 s): cover
+run 3 (25 actions, 173 s): all rules held
+run 6 (25 actions, 226 s): reach
+run 5 (25 actions, 243 s): cover, reach, undo
+
+BROKEN: Every button of the bar, and the whole Sizes panel, can be seen and clicked at any time.
+  What happened: "Real size" is under something else; "Sizes" is under something else; "Boxes" is under something else (window 1800 x 860).  [reach, run 2, 5, 6]
+  Shortest list (not cut, no time left):
+    1. Undo (Ctrl Z)
+
+BROKEN: The bar never sits on top of the editor's own buttons.
+  What happened: the bar covers "Search files…" (window 1800 x 860).  [cover/start page, run 1, 4]
+  Shortest list (not cut, no time left):
+    1. reload the page
+    2. drag the box "The dashboard" by 40, 11 on the screen
+    3. Sizes: Fill the space beside the words
+    4. open a new tab in the editor
+  What happened: the bar covers "Help" (window 1100 x 700).  [cover, run 5]
+  Shortest list (not cut, no time left):
+    1. Escape
+    2. Sizes: screen size button 3
+    3. Sizes, open or close
+    4. draw a rectangle of 120 x 80 on the board
+    5. make the window 1100 x 700
+
+BROKEN: Undo takes back exactly his last change, and redo puts it back.
+  What happened: after "Sizes: drag Pictures to 50% of its slider" and undo, "The safety net > Picture" is in another place (42.3, 23.0 became 22.7, 7.6); "The safety net > Picture" has another size (164.1 x 128.0 became 203.4 x 158.7); "The safety net > Picture > Vector" has another size (11.7 x 11.7 became 14.5 x 14.5); and 498 more.  [undo/sizes, run 5]
+  Shortest list (not cut, no time left):
+    1. Escape
+    2. Sizes: screen size button 3
+    3. Sizes, open or close
+    4. draw a rectangle of 120 x 80 on the board
+    5. make the window 1100 x 700
+    6. Sizes: drag Pictures to 50% of its slider
+    7. make the window 1440 x 900
+    8. Undo (Ctrl Z)
+
+BROKEN: Everything he changed is back after a reload.
+  What happened: 2 page he added is gone.  [reload/pages, run 1]
+  Shortest list (not cut, no time left):
+    1. reload the page
+    2. drag the box "The dashboard" by 40, 11 on the screen
+    3. Sizes: Fill the space beside the words
+    4. open a new tab in the editor
+    5. on the start page, press Boxes in the bar
+    6. go back to the drawing's tab
+    7. scroll with the wheel down
+    8. key Alt A (align left)
+    9. add a page
+    10. Escape
+    11. Sizes: drag Board from the left to 25% of its slider
+    12. Sizes: type Whole board, 10% of the way
+    13. Sizes, open or close
+    14. Real size / Full window, on or off
+    15. Real size / Full window, on or off
+    16. Sizes: drag Board from the left to 10% of its slider
+    17. add a page
+    18. reload the page
+
+4 of 16 rules broken, 243 s
+took 243s

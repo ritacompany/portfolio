@@ -1,0 +1,125 @@
+{
+  "faults": [
+    {
+      "title": "Aligning all the names or all the pictures piles them on top of each other",
+      "steps": ["Press Names (or Pictures) in the bar", "In the right panel, under Position, press align centre (names) or align left (pictures)", "Look at the board", "Then try the other route: Names, then Text alignment centre"],
+      "expected": "Each name or picture lines up inside its own box, in all eleven boxes at once",
+      "seen": "Names leave their boxes and stack in three unreadable heaps in the middle of the board. Pictures all pile up in the left column and the other boxes are left empty. Text alignment centre moves nothing on screen, and Copy my changes says nothing changed. I found no way to centre the names in their boxes all at once",
+      "severity": "blocks him",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A box dragged a little over its neighbour becomes part of the neighbour, and the copied text gives a false move",
+      "steps": ["Click The safety net and drag it about 64 px right and 64 px up, so it overlaps The cycle", "Look at the layers list", "Press Copy my changes", "Open Sizes and set Box width to 260"],
+      "expected": "The box stays its own box, the text says about 64 right and 64 up, and the box still follows the sliders",
+      "seen": "The safety net disappears from the list of boxes because it is now inside The cycle. The text says moved 247 left and 189.4 up, which is the wrong direction. With Box width at 260 it stays 233 wide while the other ten boxes grow",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Changing the size of all names by hand leaves the Names slider wrong from then on",
+      "steps": ["Press Names and set Font size to 24 in the right panel", "Open Sizes and read Names", "Set Names to 18", "Press Copy my changes"],
+      "expected": "The slider reads 24 after the hand edit, setting it to 18 makes the names 18, and the text gives one size. Changing all box heights by hand already works this way",
+      "seen": "The slider still reads 15.5. Setting it to 18 makes the names bigger, 27.9. The text says both Names: 18 px and size 27.9 (was 18), and adds moved 7.7 down, which he did not do",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Shortening the headline leaves a hole, and the copied text lists moves he never made",
+      "steps": ["Double click the headline, select all, type: AI helps us move fast.", "Press Escape and look at the words", "Press Copy my changes"],
+      "expected": "The paragraph closes up under the shorter headline, and the text lists only the new wording",
+      "seen": "The paragraph stays put with a gap of two empty lines, also after a slider change and a reload. The text says Eyebrow moved 40 up, Headline moved 40 up and Body moved 40 down, though none of them moved",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Real size shows the wrong screen after the window changes size",
+      "steps": ["Open the page at 1800x860", "Make the window 1440x900 or 1280x720", "Press Real size"],
+      "expected": "The board as a visitor with this window would see it, all of it in view",
+      "seen": "The board is still laid out for 1800x860, so the words run off the right side. At 1280x720 the bottom row is cut off too. He has to open Sizes and press This window again, and nothing outside that panel tells him",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes does not say which board was edited",
+      "steps": ["Scroll to board 2, As it is now", "Click The dashboard and press Delete", "Press Copy my changes"],
+      "expected": "The text says the change was on board 2, or board 2 cannot be edited",
+      "seen": "The text says only Removed: The dashboard, the same form of line as for a box deleted from board 1. Board 1 still has its dashboard, so whoever reads the chat would remove the wrong thing",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes lists changes he did not make after switching screen size",
+      "steps": ["From a fresh page open Sizes and press 1440 x 900", "Change nothing else", "Press Copy my changes"],
+      "expected": "No value marked as changed",
+      "seen": "Four values are marked as changed: Box height 155.7 (was 156), Pictures 99.8 (was 100), Names 12.4 (was 12.5) and Name from the edge 12.8 (was 13)",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The board is not shown in its own font",
+      "steps": ["Open the page", "Read the orange strip at the top", "Press Names and look at Font family"],
+      "expected": "Names and words drawn in Satoshi, the font the file uses, since playing with the font is what he asked for",
+      "seen": "The strip says 2 font faces are unavailable or substituted, and the text is drawn in a stand-in font with a warning beside Satoshi. Another font, Playfair Display SC, loaded fine. In the font settings the Fontshare source is switched off. I did not switch it on, so whether that cures it is not known",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Names and pictures spill out of the boxes with no warning",
+      "steps": ["Open Sizes", "Set Names to 24", "Set Pictures to 200", "Read the note at the bottom of the panel"],
+      "expected": "They stay inside the boxes, or the note warns him as it does when the board is too tall",
+      "seen": "Several names run past the right edge of their box, and pictures cover the names and stick out of the boxes. The note stays calm and mentions only the board size",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Setting one width for all pictures squashes them",
+      "steps": ["Press Pictures", "Set W to 100 in the right panel"],
+      "expected": "Pictures get smaller in proportion and stay centred in their boxes, as the Pictures slider does",
+      "seen": "Only the width changes: the round cycle becomes an oval, the wide screen becomes a tall one, and most pictures sit to the left",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "In a small window the Sizes panel covers the words and half of Copy my changes",
+      "steps": ["Use a 1280x720 window", "Press Real size", "Open Sizes"],
+      "expected": "He can see the board while moving the sliders and reach every button",
+      "seen": "The panel hides most of the words beside the boxes and the right half of Copy my changes. The panel did not move or shrink to fit",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The orange font strip covers the top of the board in Real size",
+      "steps": ["Open the page", "Press Real size"],
+      "expected": "Only the board, as a visitor would see it",
+      "seen": "The strip stays across the top and hides the first 33 px of the board, at 1800x860 and at 1280x720",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser asks whether to leave the page although the edits are saved",
+      "steps": ["Make any edit and wait for Saved in this browser", "Reload, or press Start over and then Clear my edits?"],
+      "expected": "No question, since the bar says edits save by themselves and Start over has already asked once",
+      "seen": "The browser's own leave page question appears each time. After accepting it on a reload the edits were still there, so the scare is for nothing",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Changing the font of all eleven names at once with Names and Font family, and it is in the copied text",
+    "Box width, box height, space between boxes, corners, pictures, whole board and Fill the space beside the words: the rows stay even",
+    "The note turns red and says Too tall for this screen when the whole board is set too large",
+    "Changing the height of all boxes by hand: rows spread evenly and the slider follows",
+    "Changing the colour of all boxes at once, moving all boxes with the arrow keys, hiding one box: each is reported correctly",
+    "Undo and redo of slider changes one step at a time, and undo of a deleted box, resized pictures and aligned names",
+    "Edits came back after a reload: font, sizes, wording, colour, a hidden box, a duplicated box and a deleted box",
+    "Start over asks once in the bar, then brings back the original board",
+    "Real size is one to one when the page is opened at that window size, at 1800x860 and 1280x720",
+    "Slider edits carry over between screen sizes and return to the same values",
+    "After deleting a box, Names selects the ten that are left and says so"
+  ],
+  "not_tried": [
+    "Swapping two boxes, moving a single name or picture inside its box, changing only the weight or colour of the names, right click menus",
+    "Not every job was repeated on board 2 or at every window size"
+  ]
+}

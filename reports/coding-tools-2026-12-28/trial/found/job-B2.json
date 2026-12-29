@@ -1,0 +1,137 @@
+{
+  "faults": [
+    {
+      "title": "Making the boxes narrower, or the names bigger, and then going back throws the names to the wrong side and out of their boxes",
+      "steps": [
+        "Open Sizes",
+        "Set Box width to 120, then back to 186. Or drag the Box width slider down to about 96 and back up in one drag",
+        "Also: set Names to 18, then back to 12.4"
+      ],
+      "expected": "Back at the first size, every name is where it started: same corner, inside its box",
+      "seen": "After 120 and back, seven of the eleven names have changed side and five of those stick out of their boxes, for example The safety net and The checkpoint on the right and The dashboard on the left. After one slider drag, ten names stick out and some run into the next box. After Names 18 and back, four names stay on the wrong side. Later sliders (Pictures, Box height, Whole board) keep the damage. One Undo right after the drag does repair it",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "After swapping two boxes, changing the space or the box width leaves uneven gaps and overlapping boxes",
+      "steps": [
+        "Swap The cycle and The briefing so each sits exactly in the other's place",
+        "Open Sizes and set Space between boxes to 60"
+      ],
+      "expected": "Every gap becomes 60, with the two boxes still swapped",
+      "seen": "The gap before The briefing is 96, The briefing and The cycle overlap by 12 and the gap after The cycle is 96. The other rows are even. Box width does the same: at 140 with space 60 the gaps in that row are 50, 80 and 50",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A longer or bigger headline runs over the paragraph below it",
+      "steps": [
+        "Double click the headline and type a longer sentence, or select it and set Font size to 52",
+        "Look at the words column"
+      ],
+      "expected": "The paragraph moves down to make room, and up again when the headline gets shorter",
+      "seen": "The headline is printed over the paragraph and both are unreadable. Changing Box corners afterwards does not fix it. A shorter headline leaves a hole, which closes only later when the window size changes, so the words jump then. Setting the small heading to 60 also leaves the headline where it was, underneath it",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes lists moves he never made by hand",
+      "steps": [
+        "From a fresh board open Sizes and set Names to 18, touching nothing else",
+        "Press Copy my changes and read the By hand part"
+      ],
+      "expected": "Names: 18 px, and nothing under By hand",
+      "seen": "By hand says The safety net, The checkpoint and The conductor names are now in the bottom right corner and The dashboard name is in the bottom left. On the board they are still on their original sides. Whoever gets the pasted text would move four names to the wrong side",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "When he duplicates a box, the bar drops the original and treats the copy as the real one",
+      "steps": [
+        "Select The cycle, press Ctrl D and drag the copy to an empty place",
+        "Press Boxes, then change Box corners, Names and Pictures in Sizes",
+        "Press Copy my changes"
+      ],
+      "expected": "Both boxes are selected and both change",
+      "seen": "Boxes selects 11 of the 12 and leaves out the original. The original keeps its old corners, name size and picture size while the copy changes. With Space between boxes the original also stays behind. The copied text reports the original as the one changed by hand",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Grouping the boxes breaks the bar without a word",
+      "steps": [
+        "Press Boxes, then Ctrl G",
+        "Press Boxes, Names or Pictures",
+        "Open Sizes and set Space between boxes to 50 and Box width to 220"
+      ],
+      "expected": "The bar still finds the boxes inside the group, or says it cannot",
+      "seen": "The three select buttons select nothing. The sliders show the new numbers and the words shift over as if the board grew, but no box changes. Copy my changes reports the new space plus a long list of false moves for all eleven boxes",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Names can be lined up together only at the bottom left; any other corner is box by box",
+      "steps": [
+        "Press Names to select all eleven",
+        "Press Align top in the right panel (or Align right)"
+      ],
+      "expected": "Each name goes to the top (or right) of its own box, or Sizes offers the other corners",
+      "seen": "Align top piles all eleven names on one line across the first row, printed over each other, and seven leave their boxes. Align right piles them in the last column. The only button that works inside each box is Line up every name, bottom left",
+      "severity": "blocks him",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The open Sizes panel covers the words it is changing, and it cannot be moved",
+      "steps": [
+        "Use a window 1440 or 1280 wide and open Sizes",
+        "Change Space before the words, or try to drag the panel aside"
+      ],
+      "expected": "The words stay in view while he adjusts the space beside them",
+      "seen": "The panel hides the whole words column and part of the last column of boxes, so the slider seems to do nothing. Dragging the panel does not move it. At 1800 wide it still covers most of the words",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "On a laptop size window the bar sits on top of the editor's own menus",
+      "steps": [
+        "Open the page in a window 1280 or 1440 wide",
+        "Try to reach the menus at the top left or the Design tab at the top right"
+      ],
+      "expected": "The bar stays over the board and the menus can be clicked",
+      "seen": "At 1280 the Object, Text, Arrange and Help menus and the Design, Swipe and Motion tabs are under the bar. At 1440 it is Text, Arrange, Help and Design",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser warns that work may be lost on reload and on Start over, although it is saved",
+      "steps": [
+        "Change Box corners and wait until the bar says Saved in this browser",
+        "Reload the page. Separately, press Start over and then Clear my edits?"
+      ],
+      "expected": "No warning on reload, and no second question after he has already confirmed Start over",
+      "seen": "The browser's leave this page warning appears both times. Accepting it is harmless: the edits come back after a reload, and Start over does reset the board",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Full window fills the window with no editor around it and followed 1800, 1300, 1280 and 1000 wide windows; Back to 1440 returns",
+    "Moving a box and rewriting the headline in Full window carried back to 1440 at the right scale and survived a reload",
+    "Screen sizes 1440, 1920, 1280 and This window, there and back, with the numbers returning exactly",
+    "Grid from the button and from Shift G, in the editor; Shift G in Full window",
+    "Put the boxes on the grid: box edges sit on the columns, also at 1920 and after changing the names there",
+    "Fill the space beside the words",
+    "Boxes, Names, Words, All text and Pictures each select the right things on an unchanged board",
+    "New font (Inter, the only other built in font tried) on all names and on the words, kept when the size is changed straight after. The online fonts could not be tried without web access",
+    "Colour of all boxes at once, reported correctly by Copy my changes",
+    "Box corners on all boxes",
+    "Rewriting a name: right place, reported and kept after a reload",
+    "Hiding a box, deleting a box, adding a text note: reported, and the hidden box and the note were kept after a reload",
+    "Nudging all boxes together, then using Board from the left",
+    "Undo step by step through slider changes and a hand edit, with the Sizes numbers following; one redo",
+    "Deleting all pictures and undoing it",
+    "Start over returns the original board",
+    "Hiding and showing the editor panels with Ctrl Backslash",
+    "Not covered: recolouring pictures or words, resizing pictures by their handles, right click menus"
+  ]
+}

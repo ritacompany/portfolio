@@ -1,0 +1,103 @@
+{
+  "faults": [
+    {
+      "title": "Grouped boxes jump to the top left corner of the board after a reload",
+      "steps": ["Click The cycle, then Shift click The briefing", "Press Ctrl G to group them", "Press Copy my changes and read the text", "Press Boxes", "Press Full window, then come back", "Reload the page"],
+      "expected": "Grouping moves nothing. The two boxes stay in place, still count as boxes, follow Full window and come back where they were.",
+      "seen": "After the reload the group is gone and the two boxes sit at the top left corner (0,0 and 210,0 instead of 248,210 and 458,210). Before the reload, Copy says each box 'moved 248 left and 210 up' although neither moved, Boxes selects 9 instead of 11, the Sizes sliders skip them and in Full window they keep their old size and overlap their neighbours.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A box dropped partly over another box is lost to the bar and jumps after a reload",
+      "steps": ["Click The conductor", "Drag it straight up about 94 px so it overlaps The notebook and let go", "Press Copy my changes", "Press Boxes", "Change Box width in Sizes", "Reload the page"],
+      "expected": "Copy says 'moved 94 up', Boxes selects 11, the slider resizes it and it comes back where it was dropped.",
+      "seen": "The editor silently puts The conductor inside The notebook. Copy says 'moved 665.3 left and 484 up', Boxes selects 10 and the width slider skips it. After the reload it sits near the top left corner, over The safety net. Doing the same drag in Full window also leaves it at its large size after Back to 1440.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Making the names bigger and then smaller again leaves them scattered",
+      "steps": ["Open Sizes", "Raise Names to about 20", "Bring Names back to about 12", "Second route: raise Names to 20, set Box width to 280, then set both back"],
+      "expected": "Every name returns to where it started, 12 px from its edge.",
+      "seen": "Most names do not return. THE SAFETY NET and THE CHECKPOINT end up on the right and stick out of their boxes, THE DASHBOARD or THE CONDUCTOR shifts and others stick out on the left. Name from the edge still reads 12. Copy then lists about 7 to 9 names as moved by hand. Undo does bring them back.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Undo after leaving Full window turns the board into the window's size",
+      "steps": ["Press Full window", "Drag a box a little", "Press Back to 1440", "Press Ctrl Z once"],
+      "expected": "The box move is undone and the board stays 1440 x 900.",
+      "seen": "The board becomes 1800 x 860 inside the normal editor view and runs under the right panel, still labelled 1440 x 900, and the box move is still there. The bar's button says Full window, so nothing explains it. In the plain case it takes three undos to get back to where he was.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The lettering changes typeface after Full window or a Sizes change and stays changed",
+      "steps": ["Open the page and look at the headline and names", "Press Full window", "Press Back to 1440", "Reload"],
+      "expected": "The same Satoshi lettering and the same line breaks as before.",
+      "seen": "The words redraw in a different typeface and the headline breaks differently ('can't just step in and expect' on one line). It stays that way at 1440 and after a reload, and Copy does not mention it. After a Sizes change both typefaces can show at once. A yellow strip, '2 font faces are unavailable or substituted', also covers the top 33 px of the board in Full window. Seen on a machine without Satoshi or web access, so it may not happen where the font is available.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes leaves out a 1 px nudge",
+      "steps": ["Click a box", "Press the down arrow once", "Press Copy my changes"],
+      "expected": "The box is listed as moved 1 down.",
+      "seen": "The box did move 1 px, but the text says 'Nothing moved or changed by hand'. A 2 px nudge is listed.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A duplicated box is not treated as a box",
+      "steps": ["Click a box", "Press Ctrl D", "Press Boxes", "Change Box width in Sizes"],
+      "expected": "12 boxes selected, and the new one resizes with the rest.",
+      "seen": "The bar says '11 boxes selected' and one of the two copies keeps its old width. Copy does list the new box as added.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser asks whether to leave the page although edits are saved",
+      "steps": ["Make any edit and wait for 'Saved in this browser'", "Reload the page, or press Start over and then 'Clear my edits?'"],
+      "expected": "No warning, because the bar says the edits are saved. Start over simply starts over.",
+      "seen": "The browser's own leave page warning appears each time. The edits do come back, so the warning is a false alarm. In Start over it is a second confirmation after the bar's own.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The bar goes silent when the board has been deleted",
+      "steps": ["Click the board in the Layers list", "Press Delete", "Press Boxes, Copy my changes and Full window"],
+      "expected": "A line saying the board is gone and how to get it back.",
+      "seen": "Nothing happens and the bar still says 'Edits save in this browser'. The red grid columns stay on the empty canvas, even with Grid switched off. Ctrl Z or a reload brings the board back.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A number typed outside a slider's range stays in the field although it was not used",
+      "steps": ["Open Sizes", "Type -50 in Space between boxes and press Enter", "Click elsewhere"],
+      "expected": "The field shows the value really in use, 0.",
+      "seen": "The slider goes to 0 but the field keeps showing -50. Box width does correct itself in the same situation (9999 became 560).",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Copy my changes with nothing changed gives clean text and says nothing was changed",
+    "Boxes, Names, Words, All text and Pictures select 11, 11, 3, 14 and 11 and say so",
+    "The Grid button and Shift G stay in step, and typing a capital G in a text does not switch the grid",
+    "Full window fills the window and follows it from 1800 x 860 to 1200 x 800",
+    "Dragging a box to an empty place at 1440 or in Full window, then Copy: correct distance, scaled back to 1440",
+    "A box moved by hand keeps its move when Box width changes and after a reload",
+    "Undo and redo of a box move and of a Sizes change, with the Sizes field following",
+    "Moving all boxes together is written as one line",
+    "Changing a name's words: listed in Copy, kept through Full window and a reload",
+    "Deleting a box: Boxes says 10, Copy lists it as removed, it stays deleted after a reload",
+    "Hiding a box is listed in Copy and Boxes leaves it out",
+    "Changing the font size of all names in the right panel shows up in Copy",
+    "Rectangles on and beside the board and a new text are listed and come back after a reload",
+    "Fill the space beside the words, Put the boxes on the grid and Line up every name, each undone with Ctrl Z",
+    "Screen sizes 1920 x 1080 and 1280 x 800, then back to 1440 x 900 with the same numbers",
+    "Start over asks first, then restores the original board",
+    "Hiding the editor's panels with Ctrl \\ leaves the bar in place"
+  ]
+}

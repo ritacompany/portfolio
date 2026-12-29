@@ -1,0 +1,141 @@
+{
+  "faults": [
+    {
+      "title": "After duplicating a box, the bar drives the copy and forgets the original",
+      "steps": [
+        "Click The briefing and press Ctrl D",
+        "Drag the copy to an empty spot, lower right",
+        "Open Sizes and drag Box corners to 24, then change Space between boxes",
+        "Press Boxes, then Full window, then Copy my changes"
+      ],
+      "expected": "The original stays one of the eleven boxes and follows every slider. The copy is an extra, or both follow.",
+      "seen": "The original keeps its old corners and place while the other ten change. Boxes selects the copy and not the original. The words also stop keeping their distance when the space between boxes grows. In Full window the original stays small and sits on top of The cycle. Copy my changes then says he moved The briefing and the words by hand, which he did not.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Renaming a box's layer, or grouping boxes, makes the bar lose them",
+      "steps": [
+        "Click The toolbox, press Ctrl R, type Tools and press Enter",
+        "Press Boxes, then drag Box height to 200 in Sizes",
+        "From a fresh page: click The safety net, Shift click The cycle, press Ctrl G, then do the same"
+      ],
+      "expected": "Eleven boxes are selected and all eleven change height.",
+      "seen": "After the rename 10 boxes are selected and Tools stays 156 high. After the group 9 are selected and both grouped boxes stay 156 high. In Full window the lost boxes stay small and overlap their neighbours. Copy my changes reports the lost boxes as moved and resized by hand.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Anything he adds to the board does not scale or move in Full window or at other screen sizes",
+      "steps": [
+        "Draw a rectangle above The safety net, with clear space between them",
+        "Press Full window",
+        "Go back to 1440, open Sizes and press 1920 x 1080"
+      ],
+      "expected": "The rectangle grows and moves with the rest, still sitting above the box.",
+      "seen": "Everything else is rearranged but the rectangle keeps its 1440 place and size (38, 68, 188 x 79). In an 1800 x 860 window it covers the top of The safety net.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes lists hand moves he never made after he only changes the size of the names",
+      "steps": [
+        "Press Names",
+        "Set the font size to 18 in the right panel",
+        "Press Copy my changes",
+        "From a fresh page, set Size to 18 in Sizes instead and copy again"
+      ],
+      "expected": "Names: 18 px (was 12.4), and nothing under By hand.",
+      "seen": "By hand says The safety net name is 'now in the bottom right corner', The dashboard name is 'now in the bottom left corner' and ten pictures 'moved 2.8 down'. On the board The safety net name still starts at the left and no picture moved. The Sizes route also lists six name moves under By hand. Whoever reads the paste would move things he never touched.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes reports two changes when nothing has been changed",
+      "steps": [
+        "Open the page fresh",
+        "Press Copy my changes without touching anything"
+      ],
+      "expected": "No line shows an old value.",
+      "seen": "'Names from the left: mixed, mostly 12.1 px (was 12)' and 'Names from the bottom: mixed, mostly 9.6 px (was 9.1)', above 'Nothing moved or changed by hand'. The same two lines came back in nearly every later copy.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Full window and most edits switch the lettering from Satoshi to Inter, and it stays switched",
+      "steps": [
+        "Open the page fresh and look at the names and the words",
+        "Press Full window",
+        "Press Back to 1440"
+      ],
+      "expected": "The same typeface as before, since Full window should show what a visitor sees.",
+      "seen": "Names, headline and paragraph are redrawn in Inter, with different widths and line breaks. They stay in Inter back at 1440. A yellow strip, '2 font faces are unavailable or substituted', also covers the top 33 px of the board in Full window. The editor's own notice says Satoshi is missing and that edits switch to Inter. This was seen on a computer without Satoshi; if his has it installed, he may not see this.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Undo after leaving Full window brings back the wide board instead of undoing his edit",
+      "steps": [
+        "Press Full window and drag The cycle up",
+        "Press Back to 1440",
+        "Click empty canvas and press Ctrl Z"
+      ],
+      "expected": "The cycle goes back to its place on the 1440 board.",
+      "seen": "The first undo makes the board 1800 x 860 inside the normal editor, running under the right panel and still labelled 1440 x 900. The cycle has not moved back. It takes three presses to get the original 1440 board. If the edit was made before Full window, the first undo does nothing he can see.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Ctrl Z does nothing straight after he drags a slider",
+      "steps": [
+        "Open Sizes and drag Box height to 200",
+        "Press Ctrl Z, then press it again"
+      ],
+      "expected": "The boxes go back to 156 high.",
+      "seen": "Nothing happens, even after waiting 3 seconds. It works only once he has clicked the canvas or a bar button.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser warns about leaving on reload and on Start over, although the bar says everything is saved",
+      "steps": [
+        "Change Box height and wait 5 seconds; the bar says Saved in this browser",
+        "Reload the page",
+        "Separately, press Start over, then Clear my edits?"
+      ],
+      "expected": "Reload just reloads. Start over asks once, in the bar, and then clears.",
+      "seen": "Both bring up the browser's own leave page warning. If he answers Cancel to it on Start over, nothing is cleared and the bar does not say so. His edits were in fact saved each time.",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "On a second page, the bar acts on a board he cannot see and Full window is black",
+      "steps": [
+        "Press the plus beside Pages",
+        "Press Boxes",
+        "Press Full window"
+      ],
+      "expected": "The bar goes to the board, or says the board is on Page 1.",
+      "seen": "Boxes selects the 11 boxes from Page 1, and their outlines appear over the empty page. Full window is a plain black screen with only the bar. Going back to Page 1 brings the board back intact.",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Full window fits the board to an 1800 x 860 window and follows a resize to 1300 x 800 and back; Back to 1440 returns every box to its place",
+    "1920 x 1080, 1280 x 800 and 1440 x 900 in a row bring the box positions back exactly",
+    "Sliders for box width, height, spaces, corners and name size, plus typed box width, name size and pictures",
+    "A typed box width of 5000 stops at 560 on the board, though the field still showed 5000 while he was in it",
+    "Line up every name, Put the boxes on the grid and Fill the space beside the words",
+    "Grid by its button and by Shift G, in the normal view and in Full window; typing capital G in a name does not toggle it",
+    "Boxes, Names, Words, All text and Pictures select 11, 11, 3, 14 and 11 on an untouched board",
+    "A box moved or stretched by hand keeps that change when the space between boxes changes and through Full window",
+    "Retyping a name or the headline, moving a box and nudging the words are all reported correctly by Copy",
+    "Copy also reports a fill on all boxes, opacity, a hidden box, a deleted box, a new rectangle and new text",
+    "Deleting a box: ten are selected, the other ten still follow the sliders and Copy says Removed",
+    "Edits come back after a reload, including one made about a second before it and one made with Full window on (it reopens in the normal view)",
+    "Start over, once the browser warning is accepted, gives back the first board exactly",
+    "Earlier copies brings back an earlier board and keeps the current one in the list; it worked in seven of eight first presses, and the one miss did not repeat",
+    "Not tried: rotating a box (my click missed the field), components, the pen, comments, Share, Export and other browsers"
+  ]
+}

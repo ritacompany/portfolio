@@ -1,0 +1,44 @@
+7104 duplicate: TRUE. the two copies are 186,160 wide
+7104 groupreload: not seen. The cycle at 248,210 before the reload, 248,210 after
+7104 namesback: TRUE. The safety net 12 to 82, The checkpoint 12 to 85, The dashboard 57 to -20, The conductor 12 to 84
+7104 nudge: TRUE. Nothing moved or changed by hand
+7104 page2: TRUE. 2 pages, 1 after a reload
+7104 rangeenter: TRUE. field says 900, boxes are 560
+7104 sliderundo: TRUE. height 156, 308 after the drag, 308 after undo
+7104 undofull: TRUE. board 1800 wide after one undo, in full window: false
+7201 emptyfield: TRUE. gap 30 to 0 after emptying the field
+7201 rangeenter: TRUE. field says 900, boxes are 560
+7201 rename: TRUE. after a reload the bar never starts, Cannot read properties of undefined (reading 'id')
+7202 deleted: TRUE. the columns stay over an empty canvas
+7202 gridwidth: TRUE. Eyebrow: text box 320.3 wide | Headline: text box 319.9 wide | Body: text box 320.3 wide
+7202 overflow: TRUE. boxes run from -7 to 735 in a 700 window
+7202 smallfull: TRUE. board 1440 wide in a 1000 window, full window still true
+7203 dropinto: TRUE. The safety net now sits inside "The cycle", 10 boxes selected
+7203 duplicate: TRUE. the two copies are 186,160 wide
+7203 groupreload: TRUE. The cycle at 248,210 before the reload, 210,0 after
+7203 jump: TRUE. name top at 78, 80, 81, 82, 83: 65,63,77,61,79
+7203 namesback: TRUE. The safety net 12 to 80, The checkpoint 12 to 84, The dashboard 57 to -13, The conductor 12 to 84
+7203 nudge: TRUE. Nothing moved or changed by hand
+7203 page2: TRUE. 2 pages, 1 after a reload
+7203 sliderundo: TRUE. height 156, 308 after the drag, 308 after undo
+7203 undofull: TRUE. board 1800 wide after one undo, in full window: false
+7204 addshape: TRUE. shape 60,119 at 1440, 60,119 at 1800
+7204 deleted: not seen. columns gone
+7204 dropinto: TRUE. The safety net now sits inside "The cycle", 10 boxes selected
+7204 duplicate: TRUE. the two copies are 186,160 wide
+7204 emptyfield: TRUE. gap 24 to 0 after emptying the field
+7204 gridwidth: TRUE. Eyebrow: text box 320.3 wide | Headline: text box 319.9 wide | Body: text box 320.3 wide
+7204 groupreload: not seen. The cycle at 248,210 before the reload, 248,210 after
+7204 jump: TRUE. name top at 78, 80, 81, 82, 83: 65,63,77,61,79
+7204 nudge: TRUE. Nothing moved or changed by hand
+7204 overflow: TRUE. boxes run from -7 to 735 in a 700 window
+7204 page2: TRUE. 2 pages, 1 after a reload
+7204 rangeenter: TRUE. field says 900, boxes are 560
+7204 rename: not seen. opens again
+7204 renamebox: TRUE. 10 boxes selected after one is renamed
+7204 sliderundo: TRUE. height 156, 308 after the drag, 308 after undo
+7204 smallfull: TRUE. board 1440 wide in a 1000 window, full window still true
+7204 undofull: TRUE. board 1800 wide after one undo, in full window: false
+7204 untouched: TRUE. Board: 816 x 516 px (was 816 x 516) | Names from the left: mixed, mostly 12.1 px (was 12) | Names from the bottom: mixed, mostly 9.6 px (was 9.1)
+7202 groupreload: TRUE. The cycle at 248,210 before the reload, 210,0 after
+7201 groupreload: TRUE. The cycle at 311,125 before the reload, 263,0 after

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coding tools: what finds the bugs before you</title>
+<meta name="claude:search" content="A dark report page comparing ways to catch faults in small AI built web tools before the owner meets them. It opens with a recommendation, then a grid of which method caught which known fault, faults still in the current page, tools passed over and how the test was run. Yes or no choices save on their own and copy back as text.">
+<link rel="stylesheet" href="tool.css">
+<style>
+@media (min-width:901px){html,body{height:auto;overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail{position:sticky;top:0;height:100dvh}.stage{overflow:visible}}
+.wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:72px;padding-bottom:64px}
+section{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;scroll-margin-top:80px}
+h1{font-size:var(--fs-title);letter-spacing:-.03em;line-height:1.05;max-width:18ch}
+h2{font-size:var(--fs-xl);letter-spacing:-.02em;line-height:1.2}
+h3{font-size:var(--fs-l);line-height:1.35}
+.wrap p,.wrap li{max-width:66ch;color:var(--muted);font-size:var(--fs-l);line-height:1.55}
+.wrap p b,.wrap li b{color:var(--text);font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{display:flex;flex-direction:column;gap:12px}
+.card:hover{background:var(--panel)}
+.card .seg{margin-top:auto;align-self:flex-start}
+.seg button{min-height:34px}
+.fact{display:grid;grid-template-columns:96px minmax(0,1fr);gap:6px 14px;font-size:var(--fs-m)}
+.fact dt{color:var(--dim)}.fact dd{color:var(--muted)}
+figure{display:grid;gap:10px}
+figure img{width:100%;height:auto;border-radius:var(--r-ctl);border:1px solid var(--line);display:block}
+figcaption{color:var(--muted);font-size:var(--fs-m)}
+.grid{width:100%;border-collapse:collapse;font-size:var(--fs-m)}
+.grid th{font-weight:500;color:var(--muted);text-align:left;vertical-align:bottom;padding:10px 8px;line-height:1.3}
+.grid td{border-top:1px solid var(--line);padding:12px 8px;vertical-align:middle;color:var(--muted)}
+.grid td:first-child{color:var(--text)}
+.mark{display:inline-flex;align-items:center;gap:8px;white-space:nowrap}
+.mark::before{content:"";width:12px;height:12px;border-radius:50%;border:1.5px solid var(--line3);flex:none}
+.mark.yes{color:var(--text)}.mark.yes::before{background:var(--text);border-color:var(--text)}
+.mark.near::before{background:linear-gradient(90deg,var(--text) 50%,transparent 50%);border-color:var(--text)}
+.mark.none{color:var(--dim)}
+.list{list-style:none;display:grid}
+.list li{display:grid;grid-template-columns:200px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line);max-width:none;font-size:var(--fs-m)}
+.list li b{font-size:var(--fs-m)}
+.plain{padding-left:20px;display:grid;gap:8px}
+.wrap .small{font-size:var(--fs-m);color:var(--dim)}
+@media (max-width:900px){.two{grid-template-columns:minmax(0,1fr)}.wrap{gap:56px}.list li{grid-template-columns:minmax(0,1fr)}
+.grid,.grid tbody,.grid tr,.grid td{display:block}.grid thead{display:none}.grid tr{border-top:1px solid var(--line);padding:14px 0}.grid td{border:0;padding:4px 0;display:flex;justify-content:space-between;gap:12px}.grid td:first-child{font-size:var(--fs-l);padding-bottom:8px}.grid td[data-l]::before{content:attr(data-l);color:var(--dim)}.seg button{min-height:44px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Sections">
+    <div class="brandrow"><span class="brand">Coding tools</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" id="nav" aria-label="Sections"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top"><span class="what" id="what"></span><span class="saved" data-saved>Your picks save here</span><button class="solid" type="button" id="sendBtn">Send my picks</button></div>
+    <div class="stage" id="stage"><div class="wrap">
+
+      <section id="pick" data-name="My pick">
+        <h1>Let a Claude that didn’t build it use it first</h1>
+        <p>I rebuilt your board editor as it was when each fault was in it, then tried seven ways of finding faults on it. What helped most was having two fresh Claudes, who never saw the code, use the tool in a real browser and report what goes wrong before it reaches you.</p>
+        <div class="two">
+          <div class="card"><h3>1. Two cold testers</h3>
+            <p>One does the jobs a designer would do and judges the picture. The other uses everything in odd orders. Between them they found your align fault, the white sides, the grid that wouldn’t hide and the work lost after a reload.</p>
+            <dl class="fact"><dt>Asks of you</dt><dd>Nothing</dd><dt>Time</dt><dd>13 to 27 minutes, both at once</dd><dt>Replaces</dt><dd>The builder checking its own work as the final proof</dd><dt>Lives in</dt><dd>Your harness, as one step in the check every tool passes before you see it</dd></dl>
+            <div class="seg" role="group" aria-label="Two cold testers" data-pick="testers"><button type="button" data-v="yes">Add it</button><button type="button" data-v="no">Not now</button></div></div>
+          <div class="card"><h3>2. A second reader</h3>
+            <p>Claude Code already has a review command, <b>/code-review</b>. A fresh Claude reads the change and says what will break. It found one way the grid gets stuck, and 8 of the 9 claims I tried from its lists were real.</p>
+            <dl class="fact"><dt>Asks of you</dt><dd>Nothing</dd><dt>Time</dt><dd>About 2 minutes</dd><dt>Replaces</dt><dd>Nothing. It goes before the testers, so they don’t spend time on easy finds</dd><dt>Lives in</dt><dd>The same step. It is built in, so there is nothing to install</dd></dl>
+            <div class="seg" role="group" aria-label="A second reader" data-pick="reader"><button type="button" data-v="yes">Add it</button><button type="button" data-v="no">Not now</button></div></div>
+        </div>
+        <p><b>What would change my pick:</b> if you still find a serious fault first on each of the next three tools, the testers aren’t earning their time and should go.</p>
+        <p><b>What it won’t fix:</b> no method noticed that the controls changed the wrong board or that you had no way to set margins. Those were about what you wanted, and only a list of your jobs written before the build would have covered them. The cold tester works from that same list.</p>
+      </section>
+
+      <section id="caught" data-name="What each one caught">
+        <h2>Six known faults, seven ways to look for them</h2>
+        <p>You found five of these. The random check found the sixth, lost work. A full dot means at least one run saw the fault. A half dot means it hit the cause but not what you saw.</p>
+        <table class="grid" id="grid"></table>
+        <p class="small" id="runs"></p>
+        <p><b>One run isn’t enough.</b> The designer tester saw the align fault in two runs out of three. On the same version, one odd order tester found two known faults and the other found half of one. That is why I’d send two.</p>
+      </section>
+
+      <section id="today" data-name="Still in your page">
+        <h2>They also found faults you haven’t met yet</h2>
+        <p>I repeated these by hand on a copy of today’s board editor. I haven’t touched your page. The session working on it has the list.</p>
+        <figure><div class="two"><img src="crop-before.jpg" alt="The board as it opens, every name in the corner of its own box"><img src="crop-after.jpg" alt="The same board after the change, with seven names on the wrong side and some outside their boxes"></div>
+        <figcaption>Left: the board as it opens. Right: after setting the name size to 20 and then back to where it was.</figcaption></figure>
+        <ul class="list" id="now"></ul>
+        <p>Renaming and duplicating fail for the same reason: the bar recognises a box by its name. Fixing that once should clear both.</p>
+      </section>
+
+      <section id="passed" data-name="Passed over">
+        <h2>Looked at and left out</h2>
+        <h3>Tried on your code</h3>
+        <ul class="list" id="tried"></ul>
+        <h3>Read about, not tried</h3>
+        <ul class="list" id="read"></ul>
+        <h3>What you already have</h3>
+        <ul class="list" id="have"></ul>
+      </section>
+
+      <section id="how" data-name="How I tested">
+        <h2>How I tested, and what to doubt</h2>
+        <ul class="plain">
+          <li>I ran three older versions of your board editor and today’s, and first repeated each fault myself to be sure it was there.</li>
+          <li>The testers got a short description of the tool and its web address. They weren’t told about any fault or allowed to read the code.</li>
+          <li><b>The idea you were testing holds, mostly.</b> The session that built the editor wrote its own checks, so they only covered what it had thought of. Fresh eyes found something in every version. But two of your six faults were about what you wanted, and no amount of testing found those.</li>
+          <li><b>I improved the designer tester after seeing the first round miss your align fault.</b> It then found it twice, but it has only been proven on this one tool. Your next tool is the fair test.</li>
+          <li>My first copies were missing your typeface, so several testers reported the lettering changing. That was my setup, and I left it out.</li>
+          <li>I repeated 12 of the testers’ findings by hand and all 12 were real. I didn’t check every one.</li>
+          <li id="usage"></li>
+        </ul>
+      </section>
+    </div></div>
+  </main>
+</div>
+<script src="tool.js"></script>
+<script>
+const FAULTS = /*FAULTS*/, TOOLS = /*TOOLS*/;
+const NOW = [
+  ['Names scatter', 'Make the names bigger, then set them back. Several end up on the wrong side of their box.'],
+  ['A second page vanishes', 'Add a page and draw on it. After a reload the page is gone, and nothing warned you.'],
+  ['Undo breaks after full window', 'Move a box in full window, go back to 1440 and undo. The board turns 1800 wide and your move stays.'],
+  ['Swapping two boxes', 'Drop one box onto another and it goes inside it. The bar then counts 10 boxes, and the copied text gives the wrong move.'],
+  ['A duplicated box', 'Change the box width afterwards. One of the two boxes doesn’t follow.'],
+  ['A renamed box', 'It drops out of “Select all boxes” and the sliders.'],
+  ['Shapes you add', 'They don’t move or grow in full window like everything else.'],
+  ['Undo after a slider', 'It does nothing until you click the drawing.'],
+  ['Emptying a number', 'Clear the space between boxes and it becomes 0, so the boxes close up.'],
+  ['A number that’s too big', 'Type 900 for the box width. The boxes stop at 560 but the field still says 900.'],
+  ['Names jump about', 'Above about 78 from the bottom, each step flips the name to the other end of its box.'],
+  ['Short, wide windows', 'With the boxes on the grid, the top and bottom rows run off a 1920 by 700 window.'],
+  ['Small windows', 'In full window, putting the boxes on the grid leaves a 1440 board cut off by a 1000 wide window.'],
+  ['Copy misses a nudge', 'Move a box by 1 and “Copy my changes” says nothing moved.'],
+  ['Copy invents changes', 'On an untouched board it lists small differences in the name margins.'],
+  ['Copy invents text boxes', 'Change the box width while on the grid and it lists three text box edits you didn’t make.']
+];
+const TRIED = [
+  ['Random use with rules', 'fast-check, free. It makes random moves and checks rules such as “everything comes back after a reload”. It caught lost work, but a Claude spent 45 minutes setting it up and ran out of time before finishing. Keep it for a tool you’ll use for weeks that holds your work. Your board editor already has a simpler one.'],
+  ['Crash finder', 'Bombadil, free. It clicks around for 90 seconds and reports errors. It hit the crash behind the stuck grid, but it can’t tell when something looks wrong and most of its reports repeat each other.'],
+  ['Code spelling checks', 'TypeScript and ESLint, free. They look for typing mistakes in code. They raised 40 to 49 complaints a version and none was a fault you’d see.'],
+  ['Picture compare', 'Playwright, free. It compares screenshots with an earlier set. It flagged every change you had asked for and no fault, because each fault was already there in the first picture.']
+];
+const READ = [
+  ['Claude review on GitHub', 'For Team and Enterprise plans and billed by use. It reads code without running it, and the built in command does the same job.'],
+  ['CodeRabbit, Greptile, Copilot', 'Outside review services, mostly paid for private work. CodeRabbit is free on public projects. None is clearly better than what you have.'],
+  ['Playwright test agents', 'They write tests from a plan. The one that repairs tests can end by skipping a test it thinks is broken.'],
+  ['agent-browser', 'Free, with its own “use it and report” instructions. It’s close to my pick, but the browser you already have does the same.'],
+  ['gstack’s /qa', 'Its author removed it: in their test it found as many planted bugs as plain Claude, at about twice the cost.'],
+  ['gremlins.js', 'Random clicking. The last release was in 2020.'],
+  ['BackstopJS, Lost Pixel', 'More picture compare tools. One is looking for a new owner and the other is closing.'],
+  ['A ready made framework', 'Swapping hand written code for something like Svelte or Lit. I found no evidence that it cuts faults in code an AI writes.']
+];
+const HAVE = [
+  ['Swipe', 'I searched all of it. There are only the two saved reels already known: one on checking for constant refreshing and leftover old code, one on website security. Neither would have caught these faults.'],
+  ['Systematic debugging', 'Installed. It helps find the cause once a fault is known. Keep using it, but it doesn’t find new ones.'],
+  ['Verification before completion', 'Installed. It makes Claude run its checks before saying done. Your editor did pass its checks, so this wouldn’t have helped.'],
+  ['Unlazy', 'Installed. It sets the checks before the work starts. The builder still writes them, which is the gap the testers fill.']
+];
+const st = Tool.store('coding-tools-2026-12-28', { picks: {} }), $ = (i) => document.getElementById(i);
+const rows = (id, list) => { const u = $(id); for (const [a, b] of list) { const li = document.createElement('li'), t = document.createElement('b'), s = document.createElement('span'); t.textContent = a; s.textContent = b; li.append(t, s); u.append(li); } };
+rows('now', NOW); rows('tried', TRIED); rows('read', READ); rows('have', HAVE);
+{ const t = $('grid'), head = t.createTHead().insertRow(), body = t.createTBody(), cols = Object.entries(FAULTS);
+  // one row per way of looking, one column per fault
+  for (const w of ['', ...cols.map(([, f]) => f.name)]) { const th = document.createElement('th'); th.scope = 'col'; th.textContent = w; head.append(th); }
+  for (const tool of TOOLS) { const r = body.insertRow(); r.insertCell().textContent = tool.name;
+    for (const [id, f] of cols) { const c = r.insertCell(), m = document.createElement('span'), yes = tool.runs.some((q) => q.caught.includes(id)), near = tool.runs.some((q) => q.near.includes(id)); m.className = 'mark ' + (yes ? 'yes' : near ? 'near' : 'none'); m.textContent = yes ? 'Found' : near ? 'Cause only' : 'Missed'; c.dataset.l = f.name; c.append(m); } } }
+$('runs').textContent = '/*RUNS*/'; $('usage').textContent = '/*USAGE*/'; $('usage').hidden = !$('usage').textContent;
+const secs = [...document.querySelectorAll('section')], stage = $('stage'), nav = $('nav');
+for (const s of secs) { const b = document.createElement('button'); b.type = 'button'; b.className = 'row'; b.dataset.to = s.id; const x = document.createElement('span'); x.textContent = s.dataset.name; b.append(x); b.onclick = () => { s.scrollIntoView(); here(s.id); }; nav.append(b); }
+const here = (id) => { nav.querySelectorAll('.row').forEach((b) => b.setAttribute('aria-current', String(b.dataset.to === id))); $('what').textContent = secs.find((s) => s.id === id).dataset.name; };
+const spot = () => { let at = secs[0]; for (const s of secs) if (s.getBoundingClientRect().top < 180) at = s; const end = stage.scrollTop > 0 ? stage.scrollTop + stage.clientHeight >= stage.scrollHeight - 4 : scrollY > 0 && scrollY + innerHeight >= document.documentElement.scrollHeight - 4; here((end ? secs.at(-1) : at).id); };
+stage.addEventListener('scroll', spot, { passive: true }); addEventListener('scroll', spot, { passive: true }); here('pick');
+const paint = () => document.querySelectorAll('[data-pick] button').forEach((b) => b.setAttribute('aria-pressed', String(st.get().picks[b.parentNode.dataset.pick] === b.dataset.v)));
+document.querySelectorAll('[data-pick] button').forEach((b) => (b.onclick = () => { st.set({ picks: { ...st.get().picks, [b.parentNode.dataset.pick]: b.dataset.v } }); paint(); })); paint();
+$('sendBtn').onclick = () => { const p = st.get().picks, say = (k) => (p[k] === 'yes' ? 'add it' : p[k] === 'no' ? 'not now' : 'not decided'); Tool.send('Send my picks to the chat', 'Coding tools, 28 December\nTwo cold testers before a tool reaches me: ' + say('testers') + '\nA second reader before them: ' + say('reader')); };
+Tool.shell(st);
+</script>
+</body>
+</html>

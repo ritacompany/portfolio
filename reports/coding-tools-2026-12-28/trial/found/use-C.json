@@ -1,0 +1,159 @@
+{
+  "faults": [
+    {
+      "title": "Boxes he has grouped jump to the top left corner of the board after a reload",
+      "steps": ["Click The safety net, Shift click The cycle", "Press Ctrl G to group them. Nothing moves on the board", "Wait until the bar says it is saved, then reload"],
+      "expected": "The two boxes come back where they were, inside their group",
+      "seen": "Both boxes sit in the top left corner of the board (0,0 and 210,0 instead of 38,210 and 248,210), leaving a gap in the first row. They are no longer inside Group 1, which comes back empty. The bar says Your last edits are back",
+      "severity": "blocks him",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Anything he draws on a second page is lost on reload, with no warning in the bar",
+      "steps": ["Press the plus beside Pages", "Draw a rectangle on Page 2", "Press Copy my changes: it says Nothing moved or changed by hand", "Wait, then reload"],
+      "expected": "Page 2 and its rectangle come back, or the tool says that only the board is kept",
+      "seen": "Only Page 1 comes back. The rectangle is gone and it was never in the copied text",
+      "severity": "blocks him",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Undo after leaving Full window makes the board the size of the window again, inside the editor",
+      "steps": ["Press Full window", "Click The briefing and move it up", "Press Back to 1440", "Click the empty area and press Ctrl Z once"],
+      "expected": "His move is undone and the board stays 1440 by 900",
+      "seen": "His move stays. The board becomes 1800 by 860, runs under the right panel and is still labelled 1440 x 900. A second Ctrl Z undoes the move but the board stays at 1800. The same kind of undo after using the 1280 x 800 screen size left the board at 1280 by 800 (tried once)",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Making the names bigger and then setting them back leaves a name on the other side of its box",
+      "steps": ["Open Sizes", "Under Names in their boxes set Size to 16", "Set Size back to 12.5"],
+      "expected": "Every name is back where it started",
+      "seen": "THE CHECKPOINT has moved from the bottom left to the bottom right of its box (47 px from the left instead of 12). After going up to 20 and back, the copied text still listed seven names as moved",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes says names moved to another corner when he only changed their size",
+      "steps": ["Open Sizes and set the names Size to 16, 20 or 30", "Press Copy my changes"],
+      "expected": "Names: 16 px (was 12.4) and nothing under By hand",
+      "seen": "Under By hand it says The checkpoint > Name: now in the bottom right corner, while on the board it still starts at the left. At 20 it says this kind of thing for seven names, with distances such as -26.1. Whoever reads the pasted text would move names he never moved",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "After he duplicates a box, the bar treats the copy as the real box and leaves the original behind",
+      "steps": ["Click The briefing, press Ctrl D and drag the copy to an empty spot", "Press Select all Boxes", "Open Sizes and set Box height to 120 (or Box width to 170)"],
+      "expected": "All 12 boxes are selected and change, or at least the original 11 do",
+      "seen": "11 are selected: the copy is in and the original is out. The original stays at its old size and place in the middle of the resized boxes. The copied text then says he moved and resized the original by hand",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Grouped boxes drop out of Select all Boxes, and the copied text says they moved",
+      "steps": ["Group The safety net and The cycle with Ctrl G", "Press Select all Boxes", "Press Copy my changes"],
+      "expected": "11 boxes selected and no movement reported, because nothing moved",
+      "seen": "Only 9 are selected. The text says The safety net and The cycle each moved 38 left and 210 up. When Space between boxes was changed to 50, the grouped pair also stayed as it was (tried once)",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Shapes and text he adds do not follow the screen size or Full window",
+      "steps": ["Draw a rectangle under the words, clear of the boxes", "Press Full window, or choose 1920 x 1080 in Sizes"],
+      "expected": "His rectangle scales and keeps its place beside everything else",
+      "seen": "Everything else grows and moves but the rectangle keeps its old position and size, so in Full window it covers the name THE CONDUCTOR",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The lettering changes to a different typeface as soon as he uses Full window or a slider",
+      "steps": ["Look at the headline and names when the page opens", "Press Full window, then Back to 1440 (or change a size in Sizes)"],
+      "expected": "The same typeface as before, since Full window should show what a visitor sees",
+      "seen": "The words and names switch to a plainer, heavier typeface, the headline breaks at different words and the change stays after leaving Full window. The top strip changes to 2 font faces are unavailable or substituted. The panel names the headline font as Satoshi. This machine has no web access, so check whether it also happens on his computer",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The missing fonts strip stays across the top in Full window",
+      "steps": ["Press Full window"],
+      "expected": "Only the board and the tool's own bar",
+      "seen": "A cream strip with Select layers and Retry fonts covers the top 33 px of the board. It may not appear on a computer where the fonts load",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Ctrl Z does nothing right after dragging a slider",
+      "steps": ["Open Sizes and drag Space between boxes", "Press Ctrl Z, even twice"],
+      "expected": "The slider change is undone",
+      "seen": "Nothing happens until he clicks the drawing first. After that click, Ctrl Z works",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The bar still acts on the board when he is on another page",
+      "steps": ["Add Page 2", "Press Select all Boxes, or open Sizes and change Box width"],
+      "expected": "It takes him to the board, or says the board is on Page 1",
+      "seen": "On the empty page it says 11 boxes selected and draws selection outlines and grid columns with no boxes in them. Changing Box width there resized the board on Page 1, out of his sight",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A 1 px nudge is missing from Copy my changes",
+      "steps": ["Click the headline and press an arrow key until its position changes by 1 px", "Press Copy my changes"],
+      "expected": "Headline: moved 1 down",
+      "seen": "Nothing moved or changed by hand. A larger move is reported",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes lists differences on a board he has not touched",
+      "steps": ["Open the page fresh", "Press Copy my changes"],
+      "expected": "No was values, only Nothing moved or changed",
+      "seen": "It says Names from the left: mixed, mostly 12.1 px (was 12), Names from the bottom: mixed, mostly 9.6 px (was 9.1) and Board: 816 x 516 px (was 816 x 516)",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "All text leaves out text he added",
+      "steps": ["Press T, click the board and type a note", "Press Select all, All text"],
+      "expected": "15 texts selected, his note included",
+      "seen": "14 are selected and his note is left out",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser asks whether to leave the page on reload and on Start over, although edits are saved",
+      "steps": ["Reload the page, even with nothing edited", "Or press Start over, then Clear my edits?"],
+      "expected": "It reloads quietly, since the bar says edits save in this browser",
+      "seen": "The browser's leave page warning appears each time, which suggests he will lose work",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The bar covers the search field in a new tab, where it has nothing to work on",
+      "steps": ["Press the plus beside the harness-board tab at the top"],
+      "expected": "The bar is hidden when the board is not in view",
+      "seen": "The bar sits over the search field and the buttons beside it. Pressing Boxes there showed nothing (tried once)",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Full window fills the window and follows it when resized to 1200 x 800 and back. Going to 700 wide also refitted the board, but its boxes had not finished drawing in my screenshot, so I did not judge that size",
+    "A box moved in Full window keeps its move after Back to 1440 and after a reload, and is in the copied text",
+    "Grid button and Shift G both work, and capital G typed inside text does not switch the grid",
+    "Boxes, Names, Words, All text and Pictures select the right things on the untouched board",
+    "A box moved by hand keeps its offset when Space between boxes changes, and undo and redo work once the drawing is clicked",
+    "Deleting a box: the copy says Removed, Boxes selects 10, sliders act on the rest and undo restores everything",
+    "Fill colour on all boxes and hiding all boxes: both reported in the copy and both back after reload",
+    "Added rectangle and text come back after reload and are listed in the copy",
+    "Fill the space beside the words, Put the boxes on the grid and Line up every name all act on the whole board",
+    "A corner size of 999 is held to 60, and an emptied box width field changes nothing",
+    "Reloading straight after an edit keeps the edit",
+    "Start over asks once inside its button, then gives the original board back, also from Full window and after a further reload",
+    "Ctrl S and hiding the panels with Ctrl backslash do no harm to the board or the bar"
+  ],
+  "notes": [
+    "Not tried: right click menu, locking, changing layer order, dragging layers, Share, Swipe and Motion.",
+    "Drawing was slow on this shared machine, so slowness is not reported."
+  ]
+}

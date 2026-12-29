@@ -1,0 +1,125 @@
+{
+  "faults": [
+    {
+      "title": "A bigger or longer headline prints on top of the paragraph below it",
+      "steps": ["Click the headline", "Set its font size to 50 or 56 in the right panel, or type a headline that runs to five lines", "Look at the paragraph under it", "Press Full window, or move Space before the words in Sizes"],
+      "expected": "The paragraph moves down to make room, as it would on the web page",
+      "seen": "The paragraph stays where it was and the last lines of the headline sit on top of it. Full window and the Sizes slider keep the overlap",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Line up every name, bottom left pushes the names out of their boxes",
+      "steps": ["Open Sizes", "Set Box width to 150", "Set the names' Size to 18", "Press Line up every name, bottom left"],
+      "expected": "Every name starts the same small distance inside the left edge of its box",
+      "seen": "All eleven names start 17.5 px outside the left edge and run into the next box. Before the press, nine of them were correctly 12 px in. At the original box width with names at 20, they end up 1.5 px from the edge",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Dragging one box onto another to swap them puts it inside the other box",
+      "steps": ["Drag The safety net onto The cycle and let go", "Press Boxes", "Change Box width in Sizes"],
+      "expected": "The two boxes swap, or at least stay two separate boxes",
+      "seen": "The cycle disappears behind The safety net, which is now inside it. Dragging that spot moves both. Boxes selects 10, not 11, and Box width no longer resizes The safety net. Copy my changes says The safety net moved 38 left and 210 up, which is not what happened",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Setting one width for all boxes moves the wide box's name to the other corner",
+      "steps": ["Press Boxes", "Type 220 in W in the right panel"],
+      "expected": "The boxes get wider and every name stays in its own corner",
+      "seen": "The boxes resize well, but AI DRAWS THE SCREEN HERE jumps from the bottom left to the bottom right corner. Copy my changes lists that as his own move",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Once the boxes are grouped, the bar stops working on them but shows new numbers",
+      "steps": ["Press Boxes", "Press Ctrl G", "Press Boxes, then Names", "Change Space between boxes or Box width in Sizes"],
+      "expected": "The bar still finds the eleven boxes, or says it cannot",
+      "seen": "Boxes and Names select nothing. The sliders accept the new number and move the words, but no box changes. With the space set to 10, the words run into the right column of boxes",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "A duplicated box is left out by the bar",
+      "steps": ["Click The briefing", "Press Ctrl D", "Press Boxes", "Change Box width or Box corners in Sizes"],
+      "expected": "Boxes selects 12 and the sliders change all 12",
+      "seen": "Boxes says 11 and Names selects 11. One of the two briefings keeps its old width and corners while the rest change",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes reports moves he never made after he enlarges the names",
+      "steps": ["Press Names", "Set the font size to 20 in the right panel", "Press Copy my changes and read the text"],
+      "expected": "One line saying the names went from 12.4 to 20",
+      "seen": "It gives the size, then adds that all the pictures moved 3.8 up or down, though none moved. It also says names such as The safety net and The checkpoint are now in the bottom right corner, though they still start at the bottom left",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes does not say which colour he gave the pictures",
+      "steps": ["Press Pictures", "Change one of the colours under Selection colors", "Press Copy my changes"],
+      "expected": "The old and new colour, as it does for boxes and names",
+      "seen": "Only \"shapes inside recoloured\". The colour he chose is missing, so the chat he pastes into cannot repeat it",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "New text he adds is invisible, and Words and All text skip it",
+      "steps": ["Press T", "Click an empty part of the board and type a line", "Press Escape twice", "Press Words, then All text"],
+      "expected": "Readable text on the black board that is selected with the other words",
+      "seen": "The text is black on black, so it seems to vanish when he finishes typing. Words still selects 3 and All text still selects 14",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "In Full window he cannot choose a font by name or type a size",
+      "steps": ["Press Full window", "Press Names", "Open the typeface and size menus in the small white bar that appears"],
+      "expected": "The same fonts and sizes as in the normal view",
+      "seen": "Only four typefaces (Simple, Bookish, Technical, Scribbled) and five sizes from Small to Huge. For any other font he has to leave the view that shows the finished page",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The bar covers the editor's own menus on a laptop sized window",
+      "steps": ["Make the window 1440 or 1280 wide", "Try to open the menus at the top left"],
+      "expected": "Every menu can be seen and clicked",
+      "seen": "At 1440 the bar hides Help and most of Arrange and Text. At 1280 it hides Object, Text, Arrange and Help. At 1000 it hides the whole menu row. The Design tab on the right is hidden too",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser warns about losing changes on reload although edits are saved",
+      "steps": ["Click anything on the bar, or make an edit and wait 6 seconds until it says Saved in this browser", "Reload the page"],
+      "expected": "The page reloads without a question",
+      "seen": "The browser's leave page warning appears every time, even when he changed nothing. After he accepts it, his edits do come back",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The board is still labelled 1440 x 900 at other screen sizes",
+      "steps": ["Open Sizes", "Press 1920 x 1080", "Look at the label above the board and in Layers"],
+      "expected": "The label gives the size he is looking at, or no size",
+      "seen": "The board is 1920 x 1080 but both labels say The board, 1440 x 900",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Changing the font of all names or of the headline to Inter, which comes with the editor. It took 4 to 6 seconds here. Fonts that need the internet could not be tested",
+    "Colour of all names, and fill and corners of all boxes, from the right panel, with correct lines in Copy my changes",
+    "Rewording one name or the headline, and typing capital G in a name without switching the grid",
+    "Box width, box height, space, corners, pictures and names sliders by typed number on the original board",
+    "Whole board, Fill the space beside the words and Put the boxes on the grid",
+    "Line up every name, bottom left on the untouched board",
+    "Full window at 1800 x 860, 1280 x 720 and 2200 x 1000: it follows the window",
+    "Moving a box in Full window, then Back to 1440: the move is kept",
+    "Screen sizes 1920 x 1080, 1280 x 800 and this window, then back to 1440 with nothing shifted",
+    "Moving one box to an empty place and then changing the space between boxes: the move is kept",
+    "Deleting a box, then changing box width, then reloading",
+    "Undo after a run of slider changes, back to the first drawing",
+    "Start over: it asks once, restores the first drawing and stays that way after a reload",
+    "Edits come back after a reload, and so does the grid being off",
+    "Grid button and Shift G"
+  ]
+}

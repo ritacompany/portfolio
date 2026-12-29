@@ -1,0 +1,71 @@
+I read the `main...change` diff in place; the checkout is already at `da72b52`, the tip of `change`. These findings come from reading the code: I did not run the editor or its checks. No project CLAUDE.md exists and I found no clear breaks of the user-level rules in the added lines.
+
+```json
+[
+  {
+    "file": "flat/sizes.js",
+    "line": 55,
+    "summary": "Dragging \"From the left\" or \"From the bottom\" past a point makes names jump to the opposite side of the box and back on every step. `margin()` works out each name's corner again from its current position, so once the new distance carries a name past the middle, `corner()` reports the other corner and the next step measures from there. Fix: keep each name's corner fixed for the whole gesture, or cap the value so a name cannot cross the middle of its box.",
+    "failure_scenario": "Default 156 px high boxes, drag \"From the bottom\" from 9 to 80. At 80 the baseline is 76 px from the top, under the 78 px midline, so `corner()` says top. The next step, 80.5, puts the name 80.5 px from the top, which reads as bottom again, so it flips on each tick. \"From the left\" does the same at about 50 px for a name about 85 px wide in a 186 px box. The field then shows the distance from the other side, not the number typed. The slider allows 120.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 45,
+    "summary": "After centring names, aligning them left or bottom no longer takes them to the edge, and \"Line up every name, bottom left\" leaves them mid box. `align()` and `tidy()` now use `P.side` and `P.foot`, which `read()` always overwrites with the median of where the names sit now. The old `P.edge` was a stored setting that did not drift. Fix: store the margin when he sets it through `margin()` and have `align()` and `tidy()` use the stored value, keeping the measured median for display only.",
+    "failure_scenario": "Select all names, click align middle, then align bottom. After the first click the median `foot` is about half the box height, so align bottom computes the same position and nothing moves. Align centre then align left puts every name about 50 px in instead of 12. \"Line up every name, bottom left\" then keeps them in the middle too.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 65,
+    "summary": "\"Line up every name, bottom left\" can put names on top of their pictures once the bottom margin is raised. `tidy()` places the name with `P.foot` but still sizes and centres the picture with `P.edge`, which stays at its old value and no longer has a slider. Fix: work out the picture's room and centre from `P.foot` plus the name's height, in `tidy()` and in the `middle()` offset it uses.",
+    "failure_scenario": "Set \"From the bottom\" to 50 on 156 px boxes, then click \"Line up every name, bottom left\". The name's top is about 97 px down the box. A picture that fills the allowed 107.6 px is centred at about 66 px and ends near 120 px, so it overlaps the name by about 23 px.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 24,
+    "summary": "\"Copy my changes\" can leave out a name he moved by hand, or give the wrong distance for it. `off()` compares each name with both the shared margin and its shipped position and reports whichever difference is smaller, without saying which one it used. Fix: once the shared margin differs from the shipped one, measure only against the shared margin, or state each odd name's actual margin.",
+    "failure_scenario": "Set \"From the left\" to 24 for all names, then drag one back to 12. The list says \"mixed, mostly 24 px\" but never names the one at 12, because it matches the shipped spot. With all names at 50 from the bottom and one at 20, the list says that name \"moved 10.9 up\" (from the shipped 9.1), though it sits 30 px below the shared margin. Rebuilding from the pasted text gives the wrong layout.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 59,
+    "summary": "Clearing a margin field sends every name to the very edge of its box. An empty number field becomes `+'' === 0`, and the guard in `act()` only rejects 0 when the setting's minimum is above 0; both new settings have a minimum of 0. The older fields with a 0 minimum (gap, corners, left, space) share this. Fix: return early in `n.onchange` when `n.value === ''` and call `sync()` to restore the shown value.",
+    "failure_scenario": "\"From the left\" shows 12. He deletes the number and presses Tab, or types something invalid. `act(0)` runs and all 11 names move to 0 px from the side, which also wipes out any different positions set by hand.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/handback.js",
+    "line": 59,
+    "summary": "A typed value can be lost when he goes straight from a margin field to another slider. The margin controls share the single `wait` flag with `later()` and share one `slide` slot between them, so a second change in the same frame is either never scheduled or overwrites the first. Fix: give margins their own frame flag and keep a pending value per setting, or apply the pending change before queuing another.",
+    "failure_scenario": "Type 24 in \"From the left\", then click the \"From the bottom\" slider track. Leaving the field queues `['side', 24]`, and the same click then replaces it with `['foot', v]`, so the 24 is never applied. If he clicks the \"Box width\" track instead, `later()` sees `wait` already set and schedules nothing, so that click is ignored.",
+    "severity": "important"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 55,
+    "summary": "Setting a margin with a box or picture selected moves all 11 names, not just the one in that box. `margin()` only matches the ids of name layers, and any other selection falls back to every name. Fix: also match the selected box or picture to its room, and use all names only when nothing on the board is selected.",
+    "failure_scenario": "Click the box \"The cycle\" and set \"From the bottom\" to 40, expecting that box's name to move. No name id is in the selection, so all 11 names move to 40 and any individual positions are lost until he undoes it.",
+    "severity": "nit"
+  },
+  {
+    "file": "flat/check.mjs",
+    "line": 44,
+    "summary": "The `still` check no longer proves that the copied list keeps his edits. It used to require the new text to equal the old text exactly; now it only looks for the \"All boxes\" line and the two new margin labels. Fix: compare the two lists line by line and leave out only the name and margin lines that were meant to change.",
+    "failure_scenario": "A later change drops or misreports the Headline, Body or Picture lines in the copy back. `node check.mjs BUILD_DIR still` still prints STILL_OK, so gate F1g passes while his list is wrong.",
+    "severity": "nit"
+  },
+  {
+    "file": "flat/sizes.js",
+    "line": 27,
+    "summary": "`room()` now returns a name font size, `fs`, that nothing reads. `apply()` takes the size from the live layer and `lines()` in handback.js works out its own `want`. Fix: remove `fs`, or use it in `lines()` in place of the duplicate calculation.",
+    "failure_scenario": "No wrong output today. Someone changing how name sizes scale could edit `fs` and see no effect, because the real values are computed elsewhere.",
+    "severity": "nit"
+  }
+]
+```
+
+[skills: none]

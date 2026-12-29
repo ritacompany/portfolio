@@ -1,0 +1,118 @@
+{
+  "faults": [
+    {
+      "title": "Anything on a second page is lost on reload, with no warning that it was never saved",
+      "steps": ["Press + next to Pages", "Press R and draw a rectangle on Page 2", "Wait a moment, press Copy my changes", "Reload the page"],
+      "expected": "Page 2 and the rectangle come back, or the bar says new pages are not kept",
+      "seen": "Page 2 and the rectangle are gone. Before the reload the bar still read 'Edits save in this browser' and Copy my changes said 'Nothing moved or changed by hand'",
+      "severity": "blocks him",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Grouping boxes takes them out of the bar's reach and Full window falls apart",
+      "steps": ["Click The cycle, shift click The briefing, press Ctrl G", "Press Select all: Boxes", "Sizes: set Box height to 180", "Press Full window"],
+      "expected": "All 11 boxes are selected, sized and scaled together",
+      "seen": "Only 9 boxes are selected. The two grouped boxes keep their old size and place, so in Full window they sit small and overlapping the safety net and the wide box. Copy my changes also says each grouped box 'moved 248 left and 210 up' although nothing moved",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Renaming a box's layer drops that box out of Select all and Sizes",
+      "steps": ["Click The cycle", "Double click its name in Layers, type Loop, press Enter", "Press Select all: Boxes", "Sizes: set Box height to 170"],
+      "expected": "A layer name is only a label: 11 boxes selected and all 11 become 170 high",
+      "seen": "10 boxes selected. The renamed box stays 156 high, out of line with its row. Copy my changes then reports it as moved and resized by hand",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Duplicating a box leaves one of the pair out of Select all and Sizes",
+      "steps": ["Click The cycle, press Ctrl D", "Press Shift Down to move the copy", "Press Select all: Boxes", "Sizes: set Box height to 170", "Press Copy my changes"],
+      "expected": "12 boxes selected and all 12 become 170 high",
+      "seen": "11 selected. One of the two stays 156 high. Copy my changes says The cycle 'moved 21 down; size 186 x 156 (was 186 x 170)', an edit he did not make",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Undo after leaving Full window brings back the full window board in the normal view",
+      "steps": ["Press Full window", "Click The safety net, press Shift Up", "Press Back to 1440", "Click outside the board, press Ctrl Z once"],
+      "expected": "His move is undone and the board stays 1440 by 900",
+      "seen": "The move is not undone. The board becomes 1800 by 860 and runs under the right panel, still labelled 'The board, 1440 x 900', while the bar shows the normal view. A second undo is needed for the move and a third to get the board back to 1440",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The lettering changes to another typeface after Full window or a Sizes change, and stays changed",
+      "steps": ["Open the page and note the lettering (Satoshi)", "Press Full window", "Press Back to 1440", "Reload"],
+      "expected": "The same typeface throughout, since Full window shows what a visitor would see",
+      "seen": "The letters switch to a plainer substitute and the headline breaks at different words. It stays that way at 1440 and after a reload. Changing Sizes does it to the words too. A strip saying '2 font faces are unavailable or substituted' appears and covers the top 33 px of the board in Full window. Not checked: this test had no web access, so his computer may be able to load the font",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Copy my changes gives the opposite direction for a turned box",
+      "steps": ["Click The cycle", "Type 10 in the rotation field and press Enter", "Press Copy my changes"],
+      "expected": "The text says 10 degrees, as the panel does, or names the direction",
+      "seen": "The panel says 10°, the copied text says 'turn -10° (was 0°)'",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "On another page the bar selects boxes he cannot see",
+      "steps": ["Press + next to Pages", "Press Select all: Boxes", "Press Full window"],
+      "expected": "The bar goes to the board's page, or says the board is on Page 1",
+      "seen": "It says '11 boxes selected' and draws 11 empty outlines on the blank page, where a nudge or Delete would act on the hidden board (not tried). Full window shows only the grid columns, no board",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "After Select all, clicking one box does not pick just that box",
+      "steps": ["Press Select all: Boxes", "Click The toolbox", "Press the Up arrow"],
+      "expected": "Only The toolbox is selected and moves, as in Figma",
+      "seen": "All 11 stay selected and all 11 move. He has to press Escape first",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Deleting the whole board leaves the bar silently dead, and the deletion is not saved",
+      "steps": ["Click the board's label, press Delete", "Press Select all: Boxes, Copy my changes and Full window", "Reload"],
+      "expected": "A line saying the board is gone and how to get it back",
+      "seen": "The buttons do nothing and say nothing; nothing is copied. The bar still reads 'Edits save in this browser', yet the reload brings the board back",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "The browser asks him to confirm leaving although his edits are saved",
+      "steps": ["Move a box and wait for 'Saved in this browser'", "Reload, or press Start over and then Clear my edits?"],
+      "expected": "The page reloads without a warning",
+      "seen": "The browser's leave page warning appears each time, which suggests his work is about to be lost. Accepting it is safe: the edits come back",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Start over clears the edits, then says 'Your last edits are back'",
+      "steps": ["Move a box", "Press Start over, then Clear my edits?", "Read the bar when the page returns"],
+      "expected": "A message that the board is back to the original",
+      "seen": "The board is the original, but the bar says 'Your last edits are back'",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Full window follows the window at 1800, 1700, 1300 and 700 wide, and Back to 1440 returns the box sizes and places",
+    "A box moved in Full window keeps its move at 1440, and the copied text gives it in 1440 terms",
+    "Sizes: dragging Box width and typing Box height, Space between boxes, Box corners, Pictures and Names; letters typed in a number field are ignored",
+    "Sizes warns when the words get too little room",
+    "Fill the space beside the words, Put the boxes on the grid and Line up every name, each undone with one Ctrl Z",
+    "The 1920 x 1080 screen size, then Full window and back",
+    "Grid with Shift G in both views; it stays off after a reload, and typing capital G in a text does not switch it",
+    "Select all for boxes, names, words, all text and pictures on the untouched board",
+    "Dragging and resizing one box by hand, then Sizes, Full window and a reload",
+    "Deleting, hiding, or cutting and pasting a box",
+    "Rewriting the headline, then Full window and a reload",
+    "Drawing a rectangle on the board, then Full window and a reload",
+    "Fill colour, opacity and hidden boxes appear in the copied text and come back after a reload",
+    "Moving the whole board, then Full window and back",
+    "Reloading 0.15 seconds after an edit keeps it",
+    "Start over asks once more before clearing"
+  ]
+}

@@ -1,0 +1,145 @@
+http://localhost:7102/  seed 41, 6 runs of up to 25 steps
+run 1 (25 actions, 66 s): undo, cover
+run 2 (25 actions, 102 s): undo, cover
+run 3 (25 actions, 148 s): reload, roundtrip
+run 4 (25 actions, 155 s): reload, roundtrip
+run 6 (25 actions, 247 s): cover, reach, undo
+run 5 (25 actions, 259 s): undo, reach, cover, slider
+
+BROKEN: Every button of the bar, and the whole Sizes panel, can be seen and clicked at any time.
+  What happened: "Copy my changes" is under something else; "Start over" is under something else (window 1100 x 700).  [reach, run 5, 6]
+  Shortest list (not cut, no time left):
+    1. Real size / Full window, on or off
+    2. slider keys: Whole board, ArrowLeft three times
+    3. Copy my changes
+    4. drag the box "The checkpoint" by -9, 60 on the screen
+    5. Sizes: Fill the space beside the words
+    6. key Ctrl Shift H (hide or show)
+    7. click the box "The cycle" with Shift
+    8. key Ctrl D (duplicate)
+    9. drag the box "The safety net" by 120, 60 on the screen
+    10. Sizes: drag Name from the edge to 100% of its slider
+    11. Undo (Ctrl Z)
+    12. make the window 1100 x 700
+
+BROKEN: The bar never sits on top of the editor's own buttons.
+  What happened: the bar covers "Search files…", "Join room…" (window 1800 x 860).  [cover/start page, run 1]
+  Shortest list (not cut, no time left):
+    1. click the box "The dashboard"
+    2. Sizes: drag Name from the edge to 25% of its slider
+    3. click the box "The notebook"
+    4. scroll with the wheel up
+    5. double click the name in "The cycle", type "É 2", then Escape
+    6. Undo (Ctrl Z)
+    7. nudge: Shift+ArrowRight
+    8. Ctrl backslash (hide or show the panels)
+    9. Sizes: drag Name from the edge to 65% of its slider
+    10. Select all Boxes
+    11. right click the box "AI draws the screen here", Show/Hide
+    12. key Ctrl X (cut)
+    13. Real size / Full window, on or off
+    14. scroll with the wheel up
+    15. Real size / Full window, on or off
+    16. Escape
+    17. Select all Pictures
+    18. Copy my changes
+    19. Copy my changes
+    20. Copy my changes
+    21. Sizes: screen size button 3
+    22. Sizes: drag Space between boxes to 0% of its slider
+    23. Preview, then Escape
+    24. Sizes: type Space between boxes, 40% of the way
+    25. go to the start page tab
+  What happened: the bar covers "Settings", "Toggle UI (Ctrl+Backslash)", "Azure Lynx (you)" (window 1280 x 720).  [cover, run 2, 5, 6]
+  Shortest list (not cut, no time left):
+    1. slider keys: Board from the left, ArrowLeft three times
+    2. Undo (Ctrl Z)
+    3. Escape
+    4. zoom key Control+0
+    5. Undo (Ctrl Z)
+    6. Real size / Full window, on or off
+    7. right click the box "AI draws the screen here", Show/Hide
+    8. Undo (Ctrl Z)
+    9. copy and paste with Ctrl C, Ctrl V
+    10. Sizes: Put the boxes on the grid
+    11. copy and paste with Ctrl C, Ctrl V
+    12. Start over, and confirm
+    13. Undo (Ctrl Z)
+    14. make the window 1280 x 720
+
+BROKEN: Trying Real size, Full window, another screen size or another window size and coming back leaves the drawing as it was.
+  What happened: after "Real size / Full window, on or off", "The dashboard > Name" is in another place (56.6, 133.4 became 51.6, 134.9); "The notebook > Name" is in another place (65.5, 4.6 became 60.5, 6.2).  [roundtrip, run 3, 4]
+  Shortest list (not cut, no time left):
+    1. Sizes: drag Pictures to 80% of its slider
+    2. add a page
+    3. Undo (Ctrl Z)
+    4. go back to the first page
+    5. reload the page
+    6. Undo (Ctrl Z)
+    7. Shift G
+    8. drag the box "The safety net" by -9, 0 on the screen
+    9. Undo (Ctrl Z)
+    10. Real size / Full window, on or off
+    11. Real size / Full window, on or off
+
+BROKEN: A slider changes the thing it names on every box and leaves the other sizes alone.
+  What happened: Box height was set to 60 but "The cycle" has 216.9.  [slider, run 5]
+  Shortest list (not cut, no time left):
+    1. Real size / Full window, on or off
+    2. slider keys: Whole board, ArrowLeft three times
+    3. Copy my changes
+    4. drag the box "The checkpoint" by -9, 60 on the screen
+    5. Sizes: Fill the space beside the words
+    6. key Ctrl Shift H (hide or show)
+    7. click the box "The cycle" with Shift
+    8. key Ctrl D (duplicate)
+    9. drag the box "The safety net" by 120, 60 on the screen
+    10. Sizes: drag Name from the edge to 100% of its slider
+    11. Undo (Ctrl Z)
+    12. make the window 1100 x 700
+    13. Sizes: drag Names to 100% of its slider
+    14. reload the page
+    15. Sizes: drag Space between boxes to 40% of its slider
+    16. Sizes: type Whole board, 40% of the way
+    17. Real size / Full window, on or off
+    18. Sizes: drag Box height to 0% of its slider
+
+BROKEN: Undo takes back exactly his last change, and redo puts it back.
+  What happened: after "double click the name in "The cycle", type "É 2", then Escape" and undo, "The cycle > Name" has other words ("THE CYCLE" became "É 2").  [undo/drawing, run 1]
+  Shortest list (not cut, no time left):
+    1. click the box "The dashboard"
+    2. Sizes: drag Name from the edge to 25% of its slider
+    3. click the box "The notebook"
+    4. scroll with the wheel up
+    5. double click the name in "The cycle", type "É 2", then Escape
+    6. Undo (Ctrl Z)
+  What happened: after "slider keys: Board from the left, ArrowLeft three times" and undo, "The safety net" is in another place (38.0, 210.0 became 35.0, 210.0); "The cycle" is in another place (248.0, 210.0 became 245.0, 210.0); "The briefing" is in another place (458.0, 210.0 became 455.0, 210.0); and 9 more.  [undo/sizes, run 2, 5, 6]
+  Shortest list (not cut, no time left):
+    1. slider keys: Board from the left, ArrowLeft three times
+    2. Undo (Ctrl Z)
+
+BROKEN: Everything he changed is back after a reload.
+  What happened: "The dashboard > AI draws the screen here" sits inside something else.  [reload/home, run 3]
+  Shortest list (not cut, no time left):
+    1. Select all Pictures
+    2. drag the box "AI draws the screen here" by -60, 11 on the screen
+    3. copy and paste with Ctrl C, Ctrl V
+    4. right click the box "The briefing", Show/Hide
+    5. reload the page
+  What happened: "The notebook" is in another order; "The final say" is in another order; "The test drive" is in another order; and 5 more.  [reload/order, run 3]
+  Shortest list (not cut, no time left):
+    1. Select all Pictures
+    2. drag the box "AI draws the screen here" by -60, 11 on the screen
+    3. copy and paste with Ctrl C, Ctrl V
+    4. right click the box "The briefing", Show/Hide
+    5. reload the page
+  What happened: 1 page he added is gone.  [reload/pages, run 4]
+  Shortest list (not cut, no time left):
+    1. Sizes: drag Pictures to 80% of its slider
+    2. add a page
+    3. Undo (Ctrl Z)
+    4. go back to the first page
+    5. reload the page
+
+6 of 16 rules broken, 259 s
+took 260s

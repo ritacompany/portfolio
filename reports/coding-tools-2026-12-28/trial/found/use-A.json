@@ -1,0 +1,140 @@
+{
+  "faults": [
+    {
+      "title": "Start over throws away the saved work even when he answers Stay",
+      "steps": [
+        "Change something, for example Box width to 210, and wait for \"Saved in this browser\"",
+        "Press Start over, then \"Clear my edits?\"",
+        "The browser asks whether to leave the page. Choose to stay",
+        "The edits are still on screen and the bar still says \"Saved in this browser\"",
+        "Reload"
+      ],
+      "expected": "Staying cancels Start over and the edits are still there after a reload. Better still, the browser does not ask a second time",
+      "seen": "After the reload every edit is gone. The saved copy had been cleared before he answered",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Renaming or deleting board 1 breaks the bar, which switches to board 2",
+      "steps": [
+        "Double click \"1. Tidied, edit this one\" in the layers list, type another name and press Enter (or select the board and press Delete)",
+        "Open Sizes and set Box width to 220",
+        "Press Copy my changes"
+      ],
+      "expected": "After a rename the bar keeps working on the same board. After a delete it says the board is gone",
+      "seen": "Neither board moves, and an error appears: \"Uncaught TypeError: Cannot read properties of undefined (reading 'pluginData')\". The copied text describes board 2 instead (Screen: 1440 x 900) and says \"Also changed on board 2: 36 layers\" after a rename, although he never touched it",
+      "severity": "blocks him",
+      "confirmed_twice": true
+    },
+    {
+      "title": "After duplicating a box, the sliders leave the original box behind",
+      "steps": [
+        "Select The checkpoint, press Ctrl+D and move the copy down",
+        "Open Sizes and set Box width to 200",
+        "Press Copy my changes"
+      ],
+      "expected": "The original stays in its place in the grid and resizes with the others",
+      "seen": "The copy takes the original's place in the sizing. The original keeps its old size and position and slides under its neighbour. The copied text reports it as moved and resized by hand, which he did not do. Same with The cycle and Box height",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Grouping boxes takes them out of the sliders and out of Select all, and the copied text is wrong",
+      "steps": [
+        "Select The cycle and The briefing, press Ctrl+G",
+        "Press Copy my changes",
+        "Press Boxes, then set Box width to 210 in Sizes"
+      ],
+      "expected": "Grouping moves nothing, so no move is reported. All eleven boxes are still selected and still resize together",
+      "seen": "The text says both boxes \"moved 311 left and 124.7 up\" though nothing moved on screen. Boxes selects 9. The slider skips the grouped boxes, so they overlap the others",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Dragging one box off the board makes Select all Boxes select nothing",
+      "steps": [
+        "Drag The conductor from the board to the empty area below it",
+        "Press Boxes"
+      ],
+      "expected": "The 10 boxes still on the board are selected, as Names and Pictures do",
+      "seen": "\"0 boxes selected\". Names and Pictures each select 10. Undoing the drag brings Boxes back to 11",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Undo does not work straight after using a slider or typing a size",
+      "steps": [
+        "Open Sizes and drag Box height, then press Ctrl+Z",
+        "Or type 170 in Box height, press Enter, then Ctrl+Z twice"
+      ],
+      "expected": "The board goes back one step and the number follows it",
+      "seen": "After a drag nothing happens. After typing, the number goes back to 195 but the boxes stay at 170, so the panel shows a size the board does not have. Undo works again only after clicking the canvas",
+      "severity": "wrong result",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Size fields keep showing a number the board did not use",
+      "steps": [
+        "In Sizes type 9999 in Box height, press Enter, then Tab",
+        "Or empty the field and press Tab"
+      ],
+      "expected": "The field shows the size really used, 460 being the largest, or returns to the current size when emptied",
+      "seen": "The field still says 9999 while the boxes are 460 high. An emptied field stays blank",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Reloading asks whether to leave although the edits are saved",
+      "steps": [
+        "Change anything and wait for \"Saved in this browser\"",
+        "Reload the page"
+      ],
+      "expected": "The page reloads without a question, since the edits save by themselves",
+      "seen": "The browser's leave page warning appears, which suggests the work will be lost. After accepting, the edits do come back",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "Real size shows an empty screen when another page is open",
+      "steps": [
+        "Press + beside Pages, which opens the new empty page",
+        "Press Real size"
+      ],
+      "expected": "The bar goes back to the board and shows it",
+      "seen": "An empty grey screen with only the bar",
+      "severity": "annoying",
+      "confirmed_twice": true
+    },
+    {
+      "title": "On a laptop sized window the Sizes panel covers part of the bar in Real size",
+      "steps": [
+        "Use a 1440 x 800 window",
+        "Press Real size, then Sizes"
+      ],
+      "expected": "The whole bar stays visible",
+      "seen": "The panel sits on top of the right end of the bar and cuts off Start over. It also hides much of the text beside the boxes",
+      "severity": "annoying",
+      "confirmed_twice": true
+    }
+  ],
+  "tried_and_fine": [
+    "Real size shows the board one to one and Back to editing returns to the earlier view",
+    "Nine sliders typed one by one, Whole board, Fill the space beside the words and the 1440 x 900 screen: board 1 follows. Board 2 was compared after the nine sliders and had not changed",
+    "Undoing those changes step by step after clicking the canvas, with the panel numbers following",
+    "Boxes, Names and Pictures select eleven each on the untouched drawing",
+    "Moving a box, resizing a box by its corner, rewording a name and recolouring all boxes: each is described correctly in the copied text",
+    "Hand edits (a moved box, a resized box, a reworded name) stay in place when a slider moves afterwards",
+    "Deleting a box, then using a slider: the rest resize and the text says it was removed",
+    "Cutting and pasting a box back, then using a slider: it resizes with the others",
+    "Duplicating the whole board: the bar keeps working on the original",
+    "Moving a box while in Real size: it is recorded and comes back after a reload",
+    "Reloading about a second after a slider change: the change comes back",
+    "Start over, when he accepts the browser's question, brings the original board back",
+    "Hiding the editor's panels with Ctrl+\\: the bar stays usable",
+    "Opening at 1440 x 800: the board is made for that window and Real size fits it"
+  ],
+  "notes": [
+    "A strip saying \"2 font faces are unavailable or substituted\" appeared on every load and covers the top 33 pixels of the board in Real size. It may only be this machine, which has no web access, so check it on his computer.",
+    "Not tried: Safari or Firefox, comments, pen drawing, Swipe and Motion panels, export, sharing."
+  ]
+}

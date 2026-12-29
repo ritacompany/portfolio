@@ -1,0 +1,62 @@
+6977450 {
+ "wrongBoard": "one board, cannot happen",
+ "whiteSides": "ok",
+ "whiteRaw": [
+  0,
+  0,
+  0
+ ],
+ "alignStacks": "ok",
+ "margins": "ok",
+ "gridStuck": "FAULT: grid stays on",
+ "lostLayers": "ok"
+}
+bc6a549 {
+ "wrongBoard": "FAULT: picked board 2, board 1 changed",
+ "wrongBoardRaw": [
+  [
+   233,
+   186
+  ],
+  [
+   150,
+   186
+  ]
+ ],
+ "whiteSides": "FAULT: edges are light",
+ "whiteRaw": [
+  245,
+  245,
+  245
+ ],
+ "alignStacks": "FAULT: all names at one spot",
+ "margins": "MISSING: no margin setting",
+ "gridStuck": "no grid yet",
+ "lostLayers": "ok"
+}
+d242d99 {
+ "wrongBoard": "one board, cannot happen",
+ "whiteSides": "ok",
+ "whiteRaw": [
+  0,
+  0,
+  0
+ ],
+ "alignStacks": "FAULT: all names at one spot",
+ "margins": "MISSING: no margin setting",
+ "gridStuck": "FAULT: grid stays on",
+ "lostLayers": "ok"
+}
+56a773a {
+ "wrongBoard": "one board, cannot happen",
+ "whiteSides": "ok",
+ "whiteRaw": [
+  0,
+  0,
+  0
+ ],
+ "alignStacks": "ok",
+ "margins": "ok",
+ "gridStuck": "ok",
+ "lostLayers": "ok"
+}
