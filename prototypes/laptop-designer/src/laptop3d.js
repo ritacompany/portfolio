@@ -46,18 +46,23 @@ void main(){ vec2 h = vL.xy - uRect.xy, k = abs(h) - uRect.zw * .5 + uRound; flo
   vec2 o = abs(vL.xy - uLid.xy) - uLid.zw + uBend; float on = mix(.4, 1., smoothstep(-.3, .5, length(max(o, 0.)) + min(max(o.x, o.y), 0.) - uBend)); /* fainter over the lid, so its frame still reads */ float wide = 1.2 + 3. * uGlow.z, a = on * uHaze * min(1., uGlow.x * .12) * (.55 * exp(-d / 1.1) + .5 * exp(-d / wide)) * face * (1. - smoothstep(22., 38., d)); a = clamp(a + d8(gl_FragCoord.xy) * step(.002, a), 0., .9); gl_FragColor = vec4(s8(lampColour(h, d)) * a, a); }`.replace('uniform float uHaze', 'uniform mat4 hazeTo; uniform float uHaze');
 const HEAD = LAMP + `uniform mat3 normalMatrix; varying vec3 vP; varying vec3 vO;
 uniform float uGrain, uWorn, uDots, uDotPx, uEdge, uFine; uniform vec3 uEdgeC;
-uniform float uPat, uTile, uMix, uMir; uniform float uOpen; uniform sampler2D uTex; uniform mat4 uTo;
+uniform float uPat, uTile, uMix, uMir; uniform float uOpen, uSkin, uShade; uniform vec2 uDeep; uniform vec4 uLidBox; uniform sampler2D uTex; uniform mat4 uTo;
 float h31(vec3 p){ p = fract(p * vec3(.1031, .11369, .13787)); p += dot(p, p.yzx + 19.19); return fract((p.x + p.y) * p.z); }
 float n3(vec3 p){ vec3 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f);
   return mix(mix(mix(h31(i), h31(i + vec3(1,0,0)), f.x), mix(h31(i + vec3(0,1,0)), h31(i + vec3(1,1,0)), f.x), f.y), mix(mix(h31(i + vec3(0,0,1)), h31(i + vec3(1,0,1)), f.x), mix(h31(i + vec3(0,1,1)), h31(i + vec3(1,1,1)), f.x), f.y), f.z); }
 float bayer(vec2 p){ float v = 0.; for (int i = 0; i < 3; i++) { vec2 q = mod(floor(p / exp2(float(i))), 2.); v = v * 1. + (q.x == q.y ? (q.x == 0. ? 0. : 1.) : (q.x == 1. ? 2. : 3.)) * exp2(float(4 - 2 * i)); } return (v + .5) / 64. - .5; }
 `;
 const COLOUR = `
+float skinFar = 1. - smoothstep(.03, .16, length(fwidth(vP))); // the finest marks fade before they get smaller than a dot of the picture
+if (uSkin == 1.) { diffuseColor.rgb *= 1. + (n3(vP * 1.1) - .5) * .025 + (n3(vP * 17.) - .5) * .14 * skinFar; } // moulded plastic: a fine pebble
+if (uSkin == 2.) { diffuseColor.rgb *= 1. + (h31(floor(vP * 26.)) - .5) * .08 * skinFar + (n3(vP * 1.3) - .5) * .04; } // silver paint: tiny flakes
+if (uSkin == 3.) { float s = n3(vec3(vP.x * .5, vP.y * 15., vP.z * 15.)) * .6 + n3(vec3(vP.x * .9 + 9., vP.y * 34., vP.z * 34.)) * .4; diffuseColor.rgb *= 1. + (s - .5) * (.01 + .045 * skinFar); } // brushed: long scratches from side to side
 if (uPat > 0.) { vec3 w = pow(abs(normalize(vO)), vec3(8.)); w /= w.x + w.y + w.z; vec3 q = vP / uTile; vec3 c = texture2D(uTex, q.yz).rgb * w.x + texture2D(uTex, q.xz).rgb * w.y + texture2D(uTex, q.xy).rgb * w.z; diffuseColor.rgb = mix(c, c * diffuseColor.rgb * 2.2, uMix); }
 if (uWorn > 0.) { vec3 c = floor((vP - normalize(vO) * .04) * 4.2) + 7.; float a = (n3(c * .13 + 3.) - .5) * .9 + (h31(c) - .5) * .8 - (h31(c + 91.) > .985 ? .5 : 0.); diffuseColor.rgb *= max(0., 1. + a * uWorn * .75); }
 if (uGrain > 0.) { float g = n3(vP * 7.) * .6 + n3(vP * 14.) * .4 - .5; diffuseColor.rgb *= max(0., 1. + g * uGrain * .75); }
 `;
 const NORMAL = `
+if (uSkin == 1.) { vec3 q = vP * 15.; float a = n3(q); normal = normalize(normal - normalMatrix * vec3(n3(q + vec3(.4,0,0)) - a, n3(q + vec3(0,.4,0)) - a, n3(q + vec3(0,0,.4)) - a) * .16 * skinFar); }
 if (uGrain > 0.) { vec3 q = vP * 6.; float a = n3(q); vec3 g = vec3(n3(q + vec3(.35,0,0)) - a, n3(q + vec3(0,.35,0)) - a, n3(q + vec3(0,0,.35)) - a); normal = normalize(normal - normalMatrix * g * uGrain * .9); }
 `;
 // the screen seen in the case: follow the reflected line to the screen and read the picture there, softer the rougher the case
@@ -65,6 +70,12 @@ const MIRROR = `
 if (uMir > 0.) { vec3 V = normalize(vViewPosition), R = reflect(-V, normal), o = (uTo * vec4(-vViewPosition, 1.)).xyz, d = mat3(uTo) * R; float t = -o.z / min(d.z, -1e-4);
   if (o.z > 0. && d.z < 0.) { vec2 h = o.xy + d.xy * t - uRect.xy; float soft = roughnessFactor * roughnessFactor * t * .85 + .03; vec2 e = smoothstep(vec2(-soft), vec2(soft), uRect.zw * .5 - abs(h)); float f = pow(1. - clamp(dot(normal, V), 0., 1.), 5.);
     vec3 F = mix(vec3(.04 + .96 * f), diffuseColor.rgb + (1. - diffuseColor.rgb) * f, metalnessFactor); float on = e.x * e.y * uMir; outgoingLight -= reflectedLight.indirectSpecular * on; outgoingLight += textureLod(uScreen, .5 + h * uUv, log2(max(1., soft * 2. * uUv.x * 2048.))).rgb * F * on; } }
+`;
+// the light of the room that the laptop keeps from itself: the lid from the keyboard, the keyboard from the lid, and each key from the gap beside it
+const SHADE = `
+if (uShade > 0.) { vec3 p = (uTo * vec4(-vViewPosition, 1.)).xyz, n = normalize(mat3(uTo) * normal); float e = 0.; if (p.z > .3) { vec3 q = p - vec3(uLidBox.xy, 0.), a = normalize(vec3(-uLidBox.zw, 0.) - q), b = normalize(vec3(uLidBox.z, -uLidBox.w, 0.) - q), c = normalize(vec3(uLidBox.zw, 0.) - q), d = normalize(vec3(-uLidBox.z, uLidBox.w, 0.) - q);
+    vec3 f = lampEdge(a, b) + lampEdge(b, c) + lampEdge(c, d) + lampEdge(d, a); if (f.z > 0.) f = -f; float l = length(f); e = max((l * l + dot(f, n)) / (l + 1.), 0.); } else if (n.z > .3) { float y = max(p.y - uLidBox.y + uLidBox.w, 0.); e = .5 * (1. - y / sqrt(y * y + 90.)); }
+  float k = 1. - uShade * .8 * e; if (uDeep.y > uDeep.x) k *= mix(1., mix(.3, 1., smoothstep(0., 1., (vP.z - uDeep.x) / (uDeep.y - uDeep.x))), uShade); outgoingLight *= k; }
 `;
 // the screen's light on the laptop itself
 const LIT = `
@@ -76,14 +87,14 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
 if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
 if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
 `;
-const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', keyRing: 'cRing', stick: 'cStick', ball: 'cBall', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', keyRing: 'cRing', stick: 'cStick', ball: 'cBall', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', deck: 'cDeck', bed: 'cBed', hole: '', blue: '', groove: '', soft: '' }, FIXED = { hole: '#17171a', blue: '#2f4fb0' }, TONE = { groove: .19, soft: .62 }; // grooves are the case's own colour, in shade
 // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
-const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, RING = { metal: .95, rough: .28 }, DARK = { frame: .9, bed: .9 };
-const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
-const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth padStyle bigHinge drive grille'.split(' ');
-const KEYS = 'width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap stick accentKeys facets clay'.split(' ');
-const LETTERS = KEYS.concat('letters letterSize letterSpace letterWeight'.split(' '));
-const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH latch grille baseThick depth'.split(' ');
+const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1, deck: 1 }, RING = { metal: .95, rough: .28 }, DARK = { frame: .9, bed: .9, hole: .9, blue: .9, groove: .9, soft: .9 };
+const SKIN = { plastic: 1, paint: 2, brushed: 3 }, fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
+const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth padStyle hinge front deck bow wedge grille'.split(' ');
+const KEYS = 'kbPlan deck width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap stick accentKeys facets clay'.split(' ');
+const LETTERS = KEYS.concat('letterPlace letterLean letters letterSize letterSpace letterWeight'.split(' '));
+const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH latch grille bezel hinge arch screenSlope baseThick depth'.split(' ');
 
 export function lightDir(S) { const a = rad(S.lightTurn), e = rad(S.lightUp); return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]; }
 export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new THREE.Color(S.warmth > 0 ? '#ffb26b' : '#7fa8ff'); return c.lerp(t, Math.abs(S.warmth)); }
@@ -101,9 +112,9 @@ export class Laptop {
     this.pivot = new THREE.Group(); this.scene.add(this.pivot); this.root = new THREE.Group(); this.root.rotation.x = -Math.PI / 2; this.root.position.set(0, -CAMERA.mid[2], CAMERA.mid[1]); this.pivot.add(this.root);
     this.lidGroup = new THREE.Group(); this.root.add(this.lidGroup); this.groups = { base: new THREE.Group(), keys: new THREE.Group(), letters: new THREE.Group(), lid: new THREE.Group() };
     this.root.add(this.groups.base, this.groups.keys, this.groups.letters); this.lidGroup.add(this.groups.lid);
-    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() }, uTile: { value: 24 }, uMix: { value: 0 }, uTex: { value: null }, uScreen: { value: null }, uTo: { value: new THREE.Matrix4() }, uRect: { value: new THREE.Vector4() }, uUv: { value: new THREE.Vector2() }, uGlow: { value: new THREE.Vector3(0, 1, 0) }, uGlowC: { value: new THREE.Color() }, uGlowOwn: { value: 1 } };
+    this.u = { uGrain: { value: 0 }, uWorn: { value: 0 }, uDots: { value: 0 }, uDotPx: { value: 2 }, uFine: { value: 1 }, uEdge: { value: 0 }, uEdgeC: { value: new THREE.Color() }, uTile: { value: 24 }, uMix: { value: 0 }, uTex: { value: null }, uScreen: { value: null }, uTo: { value: new THREE.Matrix4() }, uRect: { value: new THREE.Vector4() }, uUv: { value: new THREE.Vector2() }, uGlow: { value: new THREE.Vector3(0, 1, 0) }, uGlowC: { value: new THREE.Color() }, uGlowOwn: { value: 1 }, uShade: { value: 0 }, uLidBox: { value: new THREE.Vector4() } };
     this.patterns = {}; for (const k in patterns) { const t = this.patterns[k] = new THREE.Texture(patterns[k]); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = gl.capabilities.getMaxAnisotropy(); t.needsUpdate = true; }
-    this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.userData.u = { uPat: { value: 0 }, uMir: { value: 0 }, uOpen: { value: 1 } }; m.onBeforeCompile = (s) => this.inject(s, m.userData.u); }
+    this.mats = {}; for (const k in PARTS) { const m = this.mats[k] = new THREE.MeshStandardMaterial(); m.name = k; m.side = THREE.DoubleSide; m.userData.u = { uPat: { value: 0 }, uMir: { value: 0 }, uOpen: { value: 1 }, uSkin: { value: 0 }, uDeep: { value: new THREE.Vector2() } }; m.onBeforeCompile = (s) => this.inject(s, m.userData.u); }
     const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true; this.u.uScreen.value = this.u.uTex.value = tex;
     this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
     this.sheet = document.createElement('canvas'); this.sheetTex = new THREE.CanvasTexture(this.sheet); this.sheetTex.colorSpace = THREE.SRGBColorSpace; this.sheetTex.anisotropy = tex.anisotropy;
@@ -120,7 +131,7 @@ export class Laptop {
   inject(s, own) {
     Object.assign(s.uniforms, this.u, own);
     s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vP; varying vec3 vO;').replace('#include <begin_vertex>', '#include <begin_vertex>\nvP = position; vO = normal;');
-    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', '#include <color_fragment>' + COLOUR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + NORMAL).replace('#include <opaque_fragment>', MIRROR + LIT + '#include <opaque_fragment>').replace('#include <dithering_fragment>', '#include <dithering_fragment>' + LAST);
+    s.fragmentShader = s.fragmentShader.replace('#include <common>', '#include <common>\n' + HEAD).replace('#include <color_fragment>', '#include <color_fragment>' + COLOUR).replace('#include <normal_fragment_maps>', '#include <normal_fragment_maps>' + NORMAL).replace('#include <opaque_fragment>', SHADE + MIRROR + LIT + '#include <opaque_fragment>').replace('#include <dithering_fragment>', '#include <dithering_fragment>' + LAST);
   }
   fill(name, parts) {
     const g = this.groups[name]; for (const o of g.children) if (o !== this.haze) o.geometry.dispose(); g.clear(); if (name === 'lid') g.add(this.haze); const pts = [];
@@ -143,7 +154,8 @@ export class Laptop {
     if (moved) this.measure();
     // a material goes on the case, and on the keys when he asks; the rest keeps the quiet look it has on the starting laptop
     const on = S.material !== 'none', pat = this.patterns[S.material]; this.u.uTile.value = (TILE[S.material] || 24) * S.matSize; this.u.uMix.value = S.matMix; if (pat) this.u.uTex.value = pat;
-    for (const k in PARTS) { const m = this.mats[k], worn = METAL[k] || (S.matKeys && on && /^(keys|accent)/.test(k)), metal = on && !worn ? .3 : S.metal, shine = on && !worn ? .2 : S.shine; m.color.set(S[PARTS[k]]); m.metalness = metal * (worn ? 1 : DARK[k] || .2); m.roughness = worn ? 1 - shine * .95 : 1 - shine * .8; m.userData.u.uPat.value = worn && pat ? 1 : 0; m.userData.u.uMir.value = worn && k !== 'lidBack' && k !== 'lidRim' ? S.mirror : 0; }
+    const skin = SKIN[S.material] || 0; this.u.uShade.value = S.contact; this.u.uLidBox.value.set(0, d.low + d.LH / 2, d.W / 2, d.LH / 2);
+    for (const k in PARTS) { const key = /^(keys|accent)/.test(k), m = this.mats[k], worn = METAL[k] || (skin && k === 'frame') || (S.matKeys && on && /^(keys|accent)/.test(k)), metal = on && !worn ? .3 : S.metal, shine = on && !worn ? .2 : S.shine; m.color.set(S[PARTS[k]] || FIXED[k] || S.cCase).multiplyScalar(TONE[k] || 1); m.metalness = metal * (worn ? 1 : DARK[k] || .2); m.roughness = worn ? 1 - shine * .95 : 1 - shine * .8; m.userData.u.uPat.value = worn && pat ? 1 : 0; m.userData.u.uSkin.value = worn || (key && skin === 1) ? skin : 0; m.userData.u.uDeep.value.set(key ? d.T - d.sink : 0, key ? d.T - d.sink + S.keyHeight * .9 : 0); m.userData.u.uMir.value = worn && k !== 'lidBack' && k !== 'lidRim' && k !== 'frame' ? S.mirror : 0; }
     this.mats.keyRing.metalness = RING.metal; this.mats.keyRing.roughness = RING.rough; const pk = Math.min(d.sw / PIC, d.sh); this.u.uRect.value.set(d.sx, d.sy, d.sw, d.sh); this.u.uUv.value.set(1 / (pk * PIC), 1 / pk);
     this.mats.letters.color.set(S.cLetters); this.mats.lettersMod.color.set(S.cLettersMod); this.mats.lettersTop.color.set(S.cLettersTop); this.groups.letters.visible = S.letters;
     const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); const lit = S.glowLook !== 'none' && S.glow > 0, room = S.glowLook !== 'none' ? 1 - S.glowDim * .94 : 1; this.sun.intensity = S.light * room; this.scene.environmentIntensity = S.fill * room;
@@ -151,7 +163,7 @@ export class Laptop {
     this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5 * room; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
     this.glow = lit ? S.glow ** .75 * 10 : 0; this.u.uGlow.value.set(this.glow, 4.8 - S.glowReach * 3, S.glowReach); this.u.uGlowOwn.value = S.glowOwn ? 1 : 0; this.u.uGlowC.value.set(S.cGlow);
     this.mats.bed.userData.u.uOpen.value = S.gapY / (S.gapY + S.keyHeight * 1.5 + .05); // light has to get down between the keys
-    this.air.visible = lit && S.glowRoom > 0; this.air.material.uniforms.uRoom.value = S.glowRoom; this.floor.visible = S.shadow > 0 && !lit; // a shadow under it would give it a floor too
+    this.air.visible = lit && S.glowRoom > 0; this.air.material.uniforms.uRoom.value = S.glowRoom; this.floor.visible = S.shadow > 0 && !lit && !S.contact; // a shadow under it would give it a floor too
     this.haze.visible = lit && S.glowHaze > 0; this.haze.material.uniforms.uHaze.value = S.glowHaze; this.haze.material.uniforms.uRound.value = d.sr; this.haze.material.uniforms.uLid.value.set(0, d.low + d.LH / 2, d.W / 2, d.LH / 2); this.haze.material.uniforms.uBend.value = Math.min(S.corner, d.W / 2, d.LH / 2); this.once('haze', LID, S, () => { this.haze.geometry.dispose(); this.haze.geometry = new THREE.PlaneGeometry(d.sw + 80, d.sh + 80).translate(d.sx, d.sy, .012); });
     this.u.uGrain.value = S.grain; this.u.uWorn.value = S.worn; this.u.uDots.value = S.dots;
   }
@@ -161,7 +173,7 @@ export class Laptop {
     if (c.width !== cw || c.height !== ch) { c.width = cw; c.height = ch; this.sheetTex.dispose(); }
     const q = c.getContext('2d'); q.setTransform(1, 0, 0, 1, 0, 0); q.fillStyle = 'rgba(255,255,255,.004)'; q.clearRect(0, 0, cw, ch); q.fillRect(0, 0, cw, ch); q.fillStyle = '#fff'; const t = (S.letterWeight - 100) / 800, L = letters(S, this.data, this.tops);
     const put = (o) => { const a = Math.cos(o.a), b = Math.sin(o.a); q.setTransform(k * a, -k * b, -k * b, -k * a, (o.ox - X) * k, ch - (o.oy - Y) * k); };
-    for (const l of L.glyphs) { put(l); const A = this.data.thin[l.c][1], B = this.data.heavy[l.c][1]; q.beginPath(); A.forEach((s, i) => { s.forEach((p, j) => { const x = l.x + (p[0] + (B[i][j][0] - p[0]) * t) * l.size, y = l.y + (p[1] + (B[i][j][1] - p[1]) * t) * l.size; j ? q.lineTo(x, y) : q.moveTo(x, y); }); q.closePath(); }); q.fill(); }
+    for (const l of L.glyphs) { put(l); const A = this.data.thin[l.c][1], B = this.data.heavy[l.c][1]; q.beginPath(); A.forEach((s, i) => { s.forEach((p, j) => { const v = (p[1] + (B[i][j][1] - p[1]) * t) * l.size, x = l.x + (p[0] + (B[i][j][0] - p[0]) * t) * l.size + v * S.letterLean, y = l.y + v; j ? q.lineTo(x, y) : q.moveTo(x, y); }); q.closePath(); }); q.fill(); }
     for (const l of L.tris) { put(l); q.beginPath(); l.pts.forEach((p, j) => (j ? q.lineTo(...p) : q.moveTo(...p))); q.closePath(); q.fill(); }
     this.sheetTex.needsUpdate = true; ['letters', 'lettersMod', 'lettersTop'].forEach((name, group) => {
     const p = [], uv = [], n = [];
@@ -191,6 +203,8 @@ export class Laptop {
     if (close !== 1) { const cy = foot + zoom * (r.y1 - r.y0) / 2; x *= close; y = (y - cy) * close + cy; }
     return { q, sc, zoom: zoom * close, x, y };
   }
+  sizes(S) { return sizes(S); } wears(S, i) { return wears(S, i); }
+  where(S, group, p) { const v = new THREE.Vector3(...p).applyMatrix4(this.groups[group].matrixWorld).project(this.camera); return [(v.x + 1) / 2, (1 - v.y) / 2]; } // where a point on the laptop is in the last picture drawn
   tall(S) { const z = this.frame(S).zoom, r = this.extents(this.pose(S), 1); return z * (r.y1 - r.y0) / 2; } // how much of the card's height it takes at rest
   render(S, W, H, o = {}) { // o.fine: how many times bigger than the screen this is drawn, before it is scaled down to smooth thin lines
     const fine = this.u.uFine.value = o.fine || 1;

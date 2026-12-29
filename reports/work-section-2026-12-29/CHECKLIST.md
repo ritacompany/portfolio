@@ -16,6 +16,7 @@ His full message is at the bottom, word for word. Tick a line only when it was s
   - [x] D1d Titanium PowerBook G4, thin silver, black keys, wide screen (picture 4)
   - [x] D1e PowerBook 100, warm grey with matching keys, trackball, hinge barrels (picture 5)
   - [x] D1f Panasonic Let's Note, silver, round trackpad (picture 6)
+  - The first set was turned down the same day: "that output is BEYOND lazy". Redrawn from the pictures, the Let's Note as a replica without the CD drive. Ticked again on the reviewers' word, waiting for his.
 - [x] D2 "make sure you take images so you can see what your output looks like": every preset drawn and looked at beside its picture, more than once.
 - [x] D3 "put all the proper process and checks into place": gates written first, all of them run at the end, the Blender script kept the same as the page.
 - [x] D4 "i updated and added a new preset": his own presets (Mid gray, Slim, fixed top and Preset 4) are untouched.

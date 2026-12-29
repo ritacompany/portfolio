@@ -4,7 +4,7 @@ import { GLTFExporter } from '../vendor/GLTFExporter.js';
 import { Laptop, CARD } from './laptop3d.js';
 import { TODAY, TABS, GROUPS, ITEMS, MADE, PRESETS, VIEW, MATERIALS, GLOWS, KEYSTYLES, clean } from './settings.js';
 import data from './data.json';
-import { wears } from './shape.js';
+import { wears, keysOf } from './shape.js';
 import picture from '../../../site/assets/work/laptop-screen.webp';
 import onyx from './img/onyx.webp';
 import terrazzo from './img/terrazzo.webp';
@@ -16,6 +16,11 @@ const g = () => st.get(), presetOf = (id) => PRESETS.find((p) => p.id === id), s
 // the page used to start from the laptop on the site; anyone still on that start moves to his own laptop, so resets go there. Nothing on screen changes
 if (!g().home) st.set({ home: 1, from: g().from === 'today' ? 'mine' : g().from });
 const OWN = PRESETS.filter((p) => p.own).map((p, i) => ({ id: p.id, name: p.name, s: clean(p.s), root: p.id, at: p.at || i + 1 })), atHome = (from, s) => (from === 'mine' && sameLook(clean(s), OWN[0].s) ? OWN[0].id : from);
+// the first drawings of the six old laptops were redone: a preset that still holds the first drawing, under its own name, takes the new one.
+// One he changed or renamed no longer matches this print of the first drawing, so it is left alone
+const FIRST = { beige: '1dpqelg', toshiba: 'u6rze6', duo: '16q1ip6', titanium: '1ctkcuk', powerbook: '1x1p34', letsnote: '1oh6tnc' }, print = (s) => { let q = 5381; for (const c of Object.keys(s || {}).sort().map((k) => k + '=' + s[k]).join()) q = Math.imul(q, 33) ^ c.charCodeAt(0) | 0; return (q >>> 0).toString(36); };
+const redrawn = (id, s) => FIRST[id] && print(s) === FIRST[id], renew = (v) => { const n = redrawn(v.id, v.s) && OWN.find((q) => q.id === v.id); return n && v.name === n.name ? { ...v, s: n.s, at: n.at } : v; };
+if (g().versions.some((v) => renew(v) !== v)) st.set({ versions: g().versions.map(renew) }); if (redrawn(g().from, g().s)) st.set({ s: OWN.find((q) => q.id === g().from).s });
 const byAge = (a, b) => a.at - b.at, unseen = OWN.filter((v) => !g().gone.includes(v.id) && !g().versions.some((q) => q.id === v.id)); if (unseen.length || !g().seeded) st.set({ seeded: 1, versions: [...unseen, ...g().versions].sort(byAge), from: g().seeded ? g().from : atHome(g().from, g().s) });
 let S = clean(g().s), hover = 0, hoverTo = 0, look = null, close = 1, pan = [0, 0], A, B, T;
 
@@ -46,11 +51,11 @@ async function connect() {
   if (!window.claude?.use) return; let d; try { d = await window.claude.use('db'); } catch { return; } if (!d) return;
   try {
     const [now, vs] = await Promise.all([d.doc('designer/state').get(), d.collection('versions').get()]); db = d;
-    if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); const f = now.data().from || 'today'; st.set({ s: S, from: atHome(f === 'today' && !now.data().home ? 'mine' : f, S), at: now.data().at }); }
+    if (now.exists && (now.data().at || 0) > g().at && !past.length) { const f = now.data().from || 'today'; S = redrawn(f, now.data().s) ? OWN.find((q) => q.id === f).s : clean(now.data().s); st.set({ s: S, from: atHome(f === 'today' && !now.data().home ? 'mine' : f, S), at: now.data().at }); }
     const all = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const id of g().gone) if (all.delete(id)) d.doc('versions/' + id).delete().catch(() => {});
     // his own laptops: one he deleted stays deleted on every computer, one that is only missing (a save that never arrived) comes back
     const gone = new Set([...g().gone, ...(now.data()?.gone || [])]), lost = OWN.filter((v) => !gone.has(v.id) && !all.has(v.id) && !verOf(v.id)); if (gone.size > g().gone.length || lost.length) st.set({ gone: [...gone], versions: [...lost, ...g().versions].filter((v) => !gone.has(v.id)).sort(byAge) }); for (const id of gone) all.delete(id); if (!now.exists || gone.size !== (now.data().gone || []).length) { dirty = true; setTimeout(push); }
-    for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) { all.set(v.id, v); saveVersion(v); }
+    for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at && !(FIRST[v.id] && renew(all.get(v.id)) === all.get(v.id) && sameLook(v.s, OWN.find((q) => q.id === v.id).s))) { all.set(v.id, v); saveVersion(v); }
     st.set({ versions: [...all.values()].map((v) => ({ id: v.id, name: String(v.name || 'Version'), s: clean(v.s), root: presetOf(v.root) ? v.root : 'today', at: v.at || 0 })).sort((a, b) => a.at - b.at) }); paintAll(); lists();
   } catch { db = d; }
 }
@@ -67,11 +72,11 @@ const styleTo = (v) => { const s = start(), m = v === s.keyStyle ? s : KEYSTYLES
 // little drawings for the pickers: each key style from the side, each pattern as a tiny keyboard in his own key colours
 const DRAW = { flat: '<path d="M8 27h20v5H8zM33 27h20v5H33zM58 27h20v5H58z"/>', low: '<path d="M8 32v-7q0-5 10-5t10 5v7zM33 32v-7q0-5 10-5t10 5v7zM58 32v-7q0-5 10-5t10 5v7z"/>', desk: '<path d="M8 32l3-16q7 3 14 0l3 16zM33 32l3-16q7 3 14 0l3 16zM58 32l3-16q7 3 14 0l3 16z"/>', tall: '<path d="M7 32l5-25q6 5 12 0l5 25zM32 32l5-25q6 5 12 0l5 25zM57 32l5-25q6 5 12 0l5 25z"/>', round: '<path d="M15 32V20h6v12zM40 32V20h6v12zM65 32V20h6v12z"/><path d="M8 12h20v8H8zM33 12h20v8H33zM58 12h20v8H58z" fill="none" stroke="currentColor" stroke-width="2"/>' };
 function drawing(i, v) {
-  if (i.k === 'padStyle') return '<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + { flat: '<rect x="12" y="8" width="36" height="24" rx="3"/>', buttons: '<rect x="14" y="5" width="32" height="19" rx="2"/><path d="M14 28h15v7H14zM31 28h15v7H31z"/>', round: '<circle cx="30" cy="20" r="14"/><circle cx="30" cy="20" r="10"/>', ball: '<path d="M12 10h8M40 10h8M12 10v8h6M48 10v8h-6"/><circle cx="30" cy="16" r="11"/><circle cx="30" cy="16" r="6" fill="currentColor"/><rect x="18" y="31" width="24" height="6" rx="2"/>', bean: '<path d="M12 13q0-5 5-6 13-3 26 0 5 1 5 6-1 3-5 2-13-2-26 0-4 1-5-2zM20 29q0-4 4-5 6-1 12 0 4 1 4 5-1 2-4 2-6-1-12 0-3 0-4-2z"/>' }[v] + '</svg>';
+  if (i.k === 'padStyle') return '<svg viewBox="0 0 60 40" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">' + { flat: '<rect x="12" y="8" width="36" height="24" rx="3"/>', buttons: '<rect x="14" y="5" width="32" height="19" rx="2"/><path d="M14 28h15v7H14zM31 28h15v7H31z"/>', round: '<circle cx="30" cy="20" r="9"/><path d="M37 7A15 15 0 1034 34.5M34 28v8"/>', ball: '<path d="M12 10h8M40 10h8M12 10v8h6M48 10v8h-6"/><circle cx="30" cy="16" r="11"/><circle cx="30" cy="16" r="6" fill="currentColor"/><rect x="18" y="31" width="24" height="6" rx="2"/>', bean: '<path d="M12 13q0-5 5-6 13-3 26 0 5 1 5 6-1 3-5 2-13-2-26 0-4 1-5-2zM20 29q0-4 4-5 6-1 12 0 4 1 4 5-1 2-4 2-6-1-12 0-3 0-4-2z"/>', channel: '<path d="M20 4h20v32H20zM20 26h20"/><circle cx="30" cy="15" r="7"/><circle cx="30" cy="15" r="3.5" fill="currentColor"/>', split: '<rect x="14" y="6" width="32" height="28" rx="5"/><path d="M14 26h32"/>' }[v] + '</svg>';
   if (i.k === 'keyStyle') return '<svg viewBox="0 0 86 40" fill="currentColor" aria-hidden="true">' + DRAW[v] + '</svg>';
   if (i.k === 'shape') { const [w, h] = { '16:9': [48, 27], '16:10': [45, 28], site: [44, 28.5], '4:3': [38, 28.5] }[v]; return `<svg viewBox="0 0 60 40" aria-hidden="true"><rect x="${30 - w / 2}" y="${20 - h / 2}" width="${w}" height="${h}" rx="2" fill="currentColor"/></svg>`; }
-  if (i.k !== 'keyLayout') return ''; const s = { keyLayout: v, keySwap: false };
-  return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + data.keys.map(([a, b, c, d], n) => `<rect class="w${wears(s, n)}" x="${a.toFixed(2)}" y="${(-d).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d - c).toFixed(2)}" rx=".25"/>`).join('') + '</svg>';
+  if (i.k !== 'keyLayout' && i.k !== 'kbPlan') return ''; const s = i.k === 'kbPlan' ? { kbPlan: v, keyLayout: 'one', keySwap: false } : { kbPlan: 'laptop', keyLayout: v, keySwap: false };
+  return '<svg viewBox="-13.9 -9.9 27.8 11.4" aria-hidden="true">' + keysOf(s, data).map(([a, b, c, d], n) => `<rect class="w${wears(s, n)}" x="${a.toFixed(2)}" y="${(-d).toFixed(2)}" width="${(b - a).toFixed(2)}" height="${(d - c).toFixed(2)}" rx=".25"/>`).join('') + '</svg>';
 }
 // one colour for all means all: the accent keys come off too
 const layoutTo = (v) => ({ keyLayout: v, ...(v === 'one' ? { accentKeys: 'none' } : {}) });
