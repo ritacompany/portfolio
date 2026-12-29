@@ -111,6 +111,10 @@ And on the question box: "somehow make it clean like that instead rather than ju
   CHECK: node check.mjs BUILD_DIR corners
   EXPECT: CORNERS_OK
   EVIDENCE: 29 Dec, CORNERS_OK on his board of 03:43 UTC
+- [x] F1ab: every layer in every picture has a plain name, each outline is joined to its shape and the pieces are grouped, with the drawing unchanged (his "you are not grouping and combining things well enough")
+  CHECK: node check.mjs <build> layers
+  EXPECT: LAYERS_OK
+  EVIDENCE: 29 Dec, passed on his saved board of that day (17:09 UTC) as well as the copy kept here. Every other mode passed again after it. No fresh testers were run on this change.
 - [x] F2: a question to him is asked once: in the app's box, with two short lines above it
   CHECK: python3 ../../../../.claude/hooks/tests/question-box-cases.py
   EXPECT: 0 wrong
