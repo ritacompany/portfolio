@@ -139,6 +139,8 @@
 .barclr{align-items:center;gap:8px;cursor:pointer}.barclr input{width:22px;height:22px;border-radius:50%;cursor:pointer}
 @media (max-width:900px){.sw1{width:44px;height:44px}.picked{height:44px}.bighead .tb{height:44px}.lots{max-height:280px}}
 @media (min-width:901px) and (max-width:1250px){.full.tuning #tour,.full.tuning .says{display:none!important}.full.tuning #lookName{min-width:120px;max-width:130px;overflow:hidden;text-overflow:ellipsis}}
-/* the shapes come first and are tall enough to browse */
+/* the shapes sit high up and the grid is tall enough to browse */
 .lots{max-height:340px}.shaperow>.nl{font-weight:500;color:var(--text)!important}.samebtn{height:36px;padding:0 12px;margin-top:6px;border-radius:var(--r-ctl);background:var(--fill);border:1px solid transparent;color:var(--muted);font-size:13px}.samebtn:hover{background:var(--fill2);color:var(--text)}.samebtn[aria-pressed=true]{background:var(--fill3);border-color:rgba(255,255,255,.7);color:var(--text)}.samebtn:focus-visible{outline:2px solid #fff;outline-offset:2px}.thin[hidden]{display:none}.gal .thin{padding:8px 0 0}.shaperow .bighead:first-child,.shaperow .big .bighead{margin-top:4px}
 @media (max-width:900px){.samebtn{height:44px}}
+.sets{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}.sets button{height:32px}.sets[hidden],.basic[hidden]{display:none}.lots{max-height:342px}.turns{margin:10px 0 0}.gal .big .bighead{margin-top:8px}
+@media (max-width:900px){.sets button{height:44px}}

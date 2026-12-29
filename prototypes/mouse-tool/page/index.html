@@ -506,9 +506,11 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .barclr{align-items:center;gap:8px;cursor:pointer}.barclr input{width:22px;height:22px;border-radius:50%;cursor:pointer}
 @media (max-width:900px){.sw1{width:44px;height:44px}.picked{height:44px}.bighead .tb{height:44px}.lots{max-height:280px}}
 @media (min-width:901px) and (max-width:1250px){.full.tuning #tour,.full.tuning .says{display:none!important}.full.tuning #lookName{min-width:120px;max-width:130px;overflow:hidden;text-overflow:ellipsis}}
-/* the shapes come first and are tall enough to browse */
+/* the shapes sit high up and the grid is tall enough to browse */
 .lots{max-height:340px}.shaperow>.nl{font-weight:500;color:var(--text)!important}.samebtn{height:36px;padding:0 12px;margin-top:6px;border-radius:var(--r-ctl);background:var(--fill);border:1px solid transparent;color:var(--muted);font-size:13px}.samebtn:hover{background:var(--fill2);color:var(--text)}.samebtn[aria-pressed=true]{background:var(--fill3);border-color:rgba(255,255,255,.7);color:var(--text)}.samebtn:focus-visible{outline:2px solid #fff;outline-offset:2px}.thin[hidden]{display:none}.gal .thin{padding:8px 0 0}.shaperow .bighead:first-child,.shaperow .big .bighead{margin-top:4px}
 @media (max-width:900px){.samebtn{height:44px}}
+.sets{display:grid;grid-template-columns:1fr 1fr;margin-top:8px}.sets button{height:32px}.sets[hidden],.basic[hidden]{display:none}.lots{max-height:342px}.turns{margin:10px 0 0}.gal .big .bighead{margin-top:8px}
+@media (max-width:900px){.sets button{height:44px}}
 </style>
 </head>
 <body>
@@ -2453,7 +2455,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     return yes2;
   };
   function gallery(i) {
-    const main = el("div", "gal"), same2 = button("samebtn", i.none, () => set(i, "")), plainHead = el("div", "bighead"), thin = el("p", "hint thin", "This shape is too thin for your words, so it shows without them. Pick a fuller one, or make the words shorter or smaller."), box = el("div", "shapes basic"), big = el("div", "big"), lots = el("div", "shapes lots"), turns = el("div", "shapes turns"), head = el("div", "bighead"), at2 = () => S[i.k], groupOf = (e, t) => {
+    const main = el("div", "gal"), same2 = button("samebtn", i.none, () => set(i, "")), swap = el("div", "seg sets"), thin = el("p", "hint thin", "This shape is too thin for your words, so it shows without them. Pick a fuller one, or make the words shorter or smaller."), box = el("div", "shapes basic"), big = el("div", "big"), lots = el("div", "shapes lots"), turns = el("div", "shapes turns"), head = el("div", "bighead"), at2 = () => S[i.k], groupOf = (e, t) => {
       e.setAttribute("role", "group");
       e.setAttribute("aria-label", t);
     };
@@ -2464,7 +2466,17 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     lots.dataset.scrollOk = "";
     lots.tabIndex = -1;
     same2.dataset.v = "";
-    plainHead.append(el("span", "nl", "Simple shapes"));
+    let kind = "simple", last;
+    const sets = [["simple", "Simple"], ["abstract", "Abstract"]].map(([id, t]) => {
+      const b = button("", t, () => {
+        kind = id;
+        main.sync(true);
+      });
+      b.dataset.set = id;
+      swap.append(b);
+      return b;
+    });
+    groupOf(swap, "Set of shapes for " + i.label.toLowerCase());
     head.append(el("span", "nl", ""), button("tb", "Surprise me", () => {
       const l = [...pack.values()].filter((q) => q[i.part] && q.id !== at2());
       set(i, l[Math.floor(Math.random() * l.length)].id);
@@ -2486,10 +2498,19 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       if (main.closest("[hidden]")) return;
       const v = at2(), q = pack?.get(v);
       same2.setAttribute("aria-pressed", String(!v));
+      if (v !== last) {
+        if (v) kind = isPack(v) ? "abstract" : "simple";
+        last = v;
+      }
+      const abs = !!pack && kind === "abstract";
+      for (const b of sets) b.setAttribute("aria-pressed", String(b.dataset.set === (abs ? "abstract" : "simple")));
+      swap.hidden = !pack;
+      box.hidden = abs;
+      if (main.under) main.under.style.display = abs ? "none" : "";
       if (!q && v && !box.querySelector(`[data-v="${CSS.escape(v)}"]`)) main.fill();
       for (const b of all("[data-v]", box)) b.setAttribute("aria-pressed", String(b.dataset.v === v));
-      big.hidden = !pack;
-      if (!pack) return;
+      big.hidden = !abs;
+      if (!abs) return;
       thin.hidden = !(q && i.part === "label" && tooThin(v, i.card || card));
       if (made !== pack) {
         made = pack;
@@ -2510,7 +2531,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
         if (yes2) on = b;
         b.setAttribute("aria-pressed", String(yes2));
       }
-      head.firstChild.textContent = lots.children.length + " abstract shapes" + (q ? `, this is ${q.n}` : "");
+      head.firstChild.textContent = q ? `Number ${q.n} of ${lots.children.length}` : `${lots.children.length} shapes`;
       if (on && (jump || lots.dataset.on !== v && (on.offsetTop < lots.scrollTop || on.offsetTop + on.offsetHeight > lots.scrollTop + lots.clientHeight))) lots.scrollTop = on.offsetTop - 60;
       lots.dataset.on = v;
       turns.hidden = !q || q.of < 2;
@@ -2525,7 +2546,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       }
       for (const b of turns.children) b.setAttribute("aria-pressed", String(b.dataset.v === v));
     };
-    main.append(...i.none ? [same2] : [], big, plainHead, box);
+    main.append(...i.none ? [same2] : [], swap, box, big);
     main.box = box;
     main.fill();
     return main;
@@ -2623,7 +2644,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       };
     } else if (i.type === "shapes") {
       row.classList.add("wide1", "sws", "shaperow");
-      row.append(el("span", "nl", "Pick a shape"));
+      row.append(el("span", "nl", i.label));
       const gal = gallery(i), under = el("div", "under"), fill = () => {
         gal.fill();
         gal.sync();
@@ -2633,6 +2654,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       fill();
       shapeRows.push(fill);
       gal.box.after(under);
+      gal.under = under;
       after = [gal];
       r.sync = () => gal.sync();
     } else if (i.type === "pick") {
