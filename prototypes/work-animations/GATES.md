@@ -67,5 +67,10 @@ Scope: directions Chadwick can compare for how the laptop and the objects on the
   EXPECT: feel passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=fe13b130167a3f1e57a496b4357e94c901ce3e5877b0870670f30f1b20e10e79; output-bytes=187
 
-- [ ] G14: Chadwick felt it and picked or sent changes
+- [ ] G14: From behind, a dark laptop's outline and the line on its lid can be seen, the lid stays dark and the front does not change
+  CHECK: node checks/rear.cjs
+  EXPECT: rear passed
+  EVIDENCE: pending
+
+- [ ] G15: Chadwick felt it and picked or sent changes
   EVIDENCE: pending

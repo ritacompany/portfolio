@@ -73,12 +73,11 @@ Fresh eyes: the three films match the state list, nothing is broken and the spac
 - P1: Brings it to rest does most of its turning while the cards are cut off at the edge of the window, so it can look almost still.
 - P1: with Pushes it, the turn the other way after scrolling up is easy to miss.
 - P1: Drives it and Brings it to rest look the same until the page moves past the middle.
-- P1: a dark laptop's back is close to the black of the card.
+- P1: a dark laptop's back is close to the black of the card. Fixed the same day: the laptops have the designer's new backs, and a thin light from above draws a dark lid's outline. More light alone turned it grey.
 - P2: the white square thins to a line edge on.
 
 Left as they are until Chadwick has felt them, because their hand on the scroll decides how strong each should be.
 
 Open:
 - P1: with Drives it, someone who stops scrolling early is still left looking at a back.
-- P2: the backs of the laptops are still plain. The laptop designer's session is adding detail to them.
 - P2: not felt on a real graphics card or inside claude.ai by the builder. Chadwick's own scroll is that test.

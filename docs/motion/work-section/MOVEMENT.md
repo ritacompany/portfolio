@@ -21,7 +21,8 @@ Three kinds to choose from. Each goes round the object's own middle, which stays
 | lap | 14 s | Once all the way round. A sway takes 60 percent of that |
 | linger | 0.5 | How much longer it faces you than it shows its back. 0 is an even speed |
 | behind | 0.04 turns | How far each object follows the one before it |
-| behindLight | 1.6 | How much more light a dark laptop gets while its back is to you, so a black lid never disappears on a black card. Light laptops get none |
+| behindEdge | 30 | A thin light from above while a dark laptop's back is to you. It draws the lid's outline and the line on it. Only while the laptop is upright, so not end over end |
+| behindLight | 2.6 | How much more light a dark laptop gets while its back is to you, so a black lid never disappears on a black card. Light laptops get none |
 
 ## What scrolling does
 

@@ -7,7 +7,8 @@ import { TODAY, clean } from '../../laptop-designer/src/settings.js';
 export { TODAY, clean, Laptop, renderer };
 const AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), rad = THREE.MathUtils.degToRad;
 export class FreeLaptop extends Laptop {
-  constructor(...a) { super(...a); this.root.remove(this.floor); this.own = null; this.fit = { k: 1, up: 0 }; this.mid = new THREE.Vector3(); }
+  constructor(...a) { super(...a); this.root.remove(this.floor); this.own = null; this.fit = { k: 1, up: 0 }; this.mid = new THREE.Vector3();
+    this.trace = new THREE.DirectionalLight(0xffffff, 0); this.trace.position.set(-25, 90, 14); this.scene.add(this.trace); } // from almost straight above: the lid's face stays dark and only its edges catch it
   update(S) { this.pivot.position.set(0, 0, 0); super.update(S); }
   // the middle of the open laptop, which it turns round
   centre() { const lo = new THREE.Vector3(9e9, 9e9, 9e9), hi = lo.clone().negate(), v = new THREE.Vector3(), P = this.cloud; for (let i = 0; i < P.length; i += 3) { v.set(P[i], P[i + 1], P[i + 2]); lo.min(v); hi.max(v); } this.mid.addVectors(lo, hi).multiplyScalar(.5); }

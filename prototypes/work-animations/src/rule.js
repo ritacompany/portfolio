@@ -10,7 +10,8 @@ export const RULE = {
   linger: 0.5,  // 0 to 0.9: how much longer it faces you than it shows its back
   behind: 0.04, // turns between one object and the next, so they follow each other
   rejoin: 1.5,  // seconds: how gently it falls back in with the others after the mouse has gone
-  behindLight: 1.6, // how much more light falls on the laptop while its back is to you, so a black lid never vanishes on a black card
+  behindEdge: 30, // a thin light from above while its back is to you, which draws the outline of a dark lid and the line on it
+  behindLight: 2.6, // how much more light falls on the laptop while its back is to you, so a black lid never vanishes on a black card
   push: 0.8,    // turns that one window of scrolling adds, when scrolling pushes
   chase: 6,     // how firmly an object goes to where it should be. 6 takes about a beat
 };
