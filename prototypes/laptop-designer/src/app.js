@@ -38,15 +38,18 @@ function begin(s, from) { change(s, 'begin' + from + Date.now()); st.set({ from 
 let db = null, later, dirty = false;
 function keepIt(more = {}) { st.set({ ...more, s: S, at: Date.now() }); dirty = true; clearTimeout(later); later = setTimeout(push, 700); }
 let pushing = false;
-async function push() { if (!db || pushing || !dirty) return; pushing = true; dirty = false; try { await db.doc('designer/state').set({ s: S, from: g().from, at: g().at, home: 1, seeded: 1 }); } catch { } pushing = false; if (dirty) later = setTimeout(push, 700); }
-async function saveVersion(v) { if (db) try { await db.doc('versions/' + v.id).set({ name: v.name, s: v.s, root: v.root || 'today', at: v.at }); } catch { } }
+async function push() { if (!db || pushing || !dirty) return; pushing = true; dirty = false; try { await db.doc('designer/state').set({ s: S, from: g().from, at: g().at, home: 1, seeded: 1, gone: g().gone }); } catch { } pushing = false; if (dirty) later = setTimeout(push, 700); }
+let line = Promise.resolve(); // one save at a time, tried again if it did not arrive
+const saveVersion = (v) => (line = line.then(() => putVersion(v)));
+async function putVersion(v, again = 2) { if (!db || !verOf(v.id)) return; try { await db.doc('versions/' + v.id).set({ name: v.name, s: v.s, root: v.root || 'today', at: v.at }); } catch { if (again) { await new Promise((r) => setTimeout(r, 1500)); return putVersion(v, again - 1); } } }
 async function connect() {
   if (!window.claude?.use) return; let d; try { d = await window.claude.use('db'); } catch { return; } if (!d) return;
   try {
     const [now, vs] = await Promise.all([d.doc('designer/state').get(), d.collection('versions').get()]); db = d;
     if (now.exists && (now.data().at || 0) > g().at && !past.length) { S = clean(now.data().s); const f = now.data().from || 'today'; st.set({ s: S, from: atHome(f === 'today' && !now.data().home ? 'mine' : f, S), at: now.data().at }); }
     const all = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])); for (const id of g().gone) if (all.delete(id)) d.doc('versions/' + id).delete().catch(() => {});
-    if (now.exists && now.data().seeded) st.set({ versions: g().versions.filter((v) => v.at > OWN.length || all.has(v.id)) }); else { dirty = true; setTimeout(push); } // on another computer: one he deleted stays deleted
+    // his own laptops: one he deleted stays deleted on every computer, one that is only missing (a save that never arrived) comes back
+    const gone = new Set([...g().gone, ...(now.data()?.gone || [])]), lost = OWN.filter((v) => !gone.has(v.id) && !all.has(v.id) && !verOf(v.id)); if (gone.size > g().gone.length || lost.length) st.set({ gone: [...gone], versions: [...lost, ...g().versions].filter((v) => !gone.has(v.id)) }); for (const id of gone) all.delete(id); if (!now.exists || gone.size !== (now.data().gone || []).length) { dirty = true; setTimeout(push); }
     for (const v of g().versions) if (!all.has(v.id) || (all.get(v.id).at || 0) < v.at) { all.set(v.id, v); saveVersion(v); }
     st.set({ versions: [...all.values()].map((v) => ({ id: v.id, name: String(v.name || 'Version'), s: clean(v.s), root: presetOf(v.root) ? v.root : 'today', at: v.at || 0 })).sort((a, b) => a.at - b.at) }); paintAll(); lists();
   } catch { db = d; }
@@ -248,7 +251,7 @@ function drawSite(now) { // true while the laptop on the page is still moving
   createImageBitmap(cv).then((picture) => { $('homeFrame').contentWindow.postMessage({ picture, n: ++site.n }, '*', [picture]); }).catch(() => {}).finally(() => { site.busy = false; if (site.again) { site.again = false; paint(); } }); return !!site.move;
 }
 function editVersion(id, patch) { const vs = g().versions.map((v) => (v.id === id ? { ...v, ...patch, at: Date.now() } : v)); st.set({ versions: vs }); saveVersion(vs.find((v) => v.id === id)); }
-function remove(v) { const was = g(); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? PRESETS[0].id : was.from, compare: was.compare === v.id ? '' : was.compare }); if (db) db.doc('versions/' + v.id).delete().catch(() => {}); lists(); fit(); paintAll();
+function remove(v) { const was = g(); st.set({ versions: was.versions.filter((q) => q.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? PRESETS[0].id : was.from, compare: was.compare === v.id ? '' : was.compare }); if (db) { line = line.then(() => db.doc('versions/' + v.id).delete()).catch(() => {}); dirty = true; clearTimeout(later); later = setTimeout(push, 700); } lists(); fit(); paintAll();
   say('Deleted ' + v.name, 'Undo', () => { st.set({ versions: [...g().versions, v].sort((a, b) => a.at - b.at), gone: g().gone.filter((q) => q !== v.id) }); saveVersion(v); lists(); }); }
 function compareWith(id) { if (id && onSite()) showView('card'); /* two laptops only fit side by side on the card */ st.set({ compare: id }); $('compare').value = id; fit(); }
 let msgT; function say(t, act, f) { const m = $('msg'); m.textContent = t; if (act) { const b = el('button', 'tb', act); b.type = 'button'; b.style.cssText = 'height:26px;margin-left:8px;color:var(--text)'; b.onclick = () => { m.hidden = true; f(); }; m.append(b); } m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => { m.hidden = true; }, act ? 8000 : 3500); }

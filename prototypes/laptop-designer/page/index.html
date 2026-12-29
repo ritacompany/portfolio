@@ -12728,14 +12728,14 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       this.tri(a, c2, d2, na2, nc, nd2);
     }
   };
-  function loft(m, line, rings, flip) {
-    const L2 = rings.map(([i, z2]) => line.at(i).flat().map((p2) => [p2[0], p2[1], z2])), N2 = L2[0].length;
+  function loft(m, line2, rings, flip) {
+    const L2 = rings.map(([i, z2]) => line2.at(i).flat().map((p2) => [p2[0], p2[1], z2])), N2 = L2[0].length;
     for (let r = 0; r + 1 < rings.length; r++) for (let j2 = 0; j2 < N2; j2++) {
       const k2 = (j2 + 1) % N2, A3 = L2[r], B3 = L2[r + 1];
       let na2, nb;
-      if (line.normals) {
-        na2 = line.normals[j2];
-        nb = line.normals[k2];
+      if (line2.normals) {
+        na2 = line2.normals[j2];
+        nb = line2.normals[k2];
       } else {
         const a = L2[0][j2], b = L2[0][k2], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1;
         na2 = nb = [dy / l, -dx / l];
@@ -12804,7 +12804,7 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
     return r;
   };
   var roundBottom = (i0, z0, b, seg) => roundTop(i0, 0, b, seg).reverse().map(([i, z2, t2]) => [i, z0 - z2, -t2]);
-  function plate(m, line, z0, z1, b, seg, o = {}) {
+  function plate(m, line2, z0, z1, b, seg, o = {}) {
     const inset = o.inset || 0, t2 = o.taper || 0;
     let rings;
     b = Math.min(b, (z1 - z0) * 0.49);
@@ -12813,11 +12813,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       rings = [[inset, z0, tilt], ...b > 0 ? roundTop(inset + t2, z1, b, seg, tilt) : [[inset + t2, z1, tilt]]];
     } else rings = [...b > 0 && !o.flatFoot ? roundBottom(inset, z0, b, seg) : [[inset, z0, 0]], ...b > 0 ? roundTop(inset, z1, b, seg) : [[inset, z1, 0]]];
     const cut = o.sides ? rings.length - 1 - (b > 0 ? seg : 0) : 0;
-    if (cut) loft(o.sides, line, rings.slice(0, cut + 1));
-    loft(m, line, rings.slice(cut));
+    if (cut) loft(o.sides, line2, rings.slice(0, cut + 1));
+    loft(m, line2, rings.slice(cut));
     const top = rings[rings.length - 1][0], foot = rings[0][0];
-    if (!o.open) fan(m, line.at(top).flat(), z1, 1);
-    if (!o.flatFoot) fan(m, line.at(foot).flat(), z0, -1);
+    if (!o.open) fan(m, line2.at(top).flat(), z1, 1);
+    if (!o.flatFoot) fan(m, line2.at(foot).flat(), z0, -1);
     return top;
   }
   function subdivide(m, cut) {
@@ -13021,8 +13021,8 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       out.push(m);
       return m;
     };
-    const body = add("body", "case"), sides = add("edges", "sides"), line = outline(W2, D2, S3.corner, d2.n, { step: d2.step, mid: d2.split }), top = plate(body, line, 0, T2, d2.edge, d2.seg, { open: true, sides });
-    const A3 = line.at(top), well = outline(d2.kw + 2 * d2.margin, d2.kh + 2 * d2.margin, 0.3, d2.flat ? 1 : 4, { cx: d2.kx, cy: d2.ky }), pr2 = Math.min(S3.padRound, d2.ph / 2, d2.pw / 2), slot = outline(d2.pw + 0.1, d2.ph + 0.1, pr2 + 0.05, d2.flat ? 2 : 8, { cx: d2.px, cy: d2.py });
+    const body = add("body", "case"), sides = add("edges", "sides"), line2 = outline(W2, D2, S3.corner, d2.n, { step: d2.step, mid: d2.split }), top = plate(body, line2, 0, T2, d2.edge, d2.seg, { open: true, sides });
+    const A3 = line2.at(top), well = outline(d2.kw + 2 * d2.margin, d2.kh + 2 * d2.margin, 0.3, d2.flat ? 1 : 4, { cx: d2.kx, cy: d2.ky }), pr2 = Math.min(S3.padRound, d2.ph / 2, d2.pw / 2), slot = outline(d2.pw + 0.1, d2.ph + 0.1, pr2 + 0.05, d2.flat ? 2 : 8, { cx: d2.px, cy: d2.py });
     ringFace(body, [A3[0], A3[1], A3[2], A3[5]], well.at(0), T2);
     ringFace(body, [A3[5], A3[2], A3[3], A3[4]], slot.at(0), T2);
     const slotDepth = T2 - Math.min(d2.padTop, T2) + 0.1;
@@ -13123,11 +13123,11 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       out.push(m);
       return m;
     };
-    const at2 = { cy: d2.low + d2.LH / 2, step: d2.step }, line = outline(d2.W, d2.LH, S3.corner, d2.n, at2), shell = add("lid", "lidBack"), side = add("lidEdge", "lidRim"), e = Math.min(S3.edge, d2.LT * 0.45);
+    const at2 = { cy: d2.low + d2.LH / 2, step: d2.step }, line2 = outline(d2.W, d2.LH, S3.corner, d2.n, at2), shell = add("lid", "lidBack"), side = add("lidEdge", "lidRim"), e = Math.min(S3.edge, d2.LT * 0.45);
     const under = e > 0 ? roundBottom(0, -d2.LT, e, d2.seg) : [[0, -d2.LT, 0]], even = clamp((0.4 - e) / 0.2, 0, 1), over = e > 0 ? roundTop(0, 0, e, d2.seg).map(([i, z2, t2], k3) => [i, z2, k3 ? mix(t2, HALF, even) : t2]) : [[0, 0, 0]];
-    fan(shell, line.at(under[0][0]).flat(), -d2.LT, -1);
-    loft(side, line, [...under, ...over]);
-    fan(side, line.at(over[over.length - 1][0]).flat(), 0, 1);
+    fan(shell, line2.at(under[0][0]).flat(), -d2.LT, -1);
+    loft(side, line2, [...under, ...over]);
+    fan(side, line2.at(over[over.length - 1][0]).flat(), 0, 1);
     for (const m of [shell, side]) {
       if (S3.facets > 0) {
         subdivide(m, 7);
@@ -13140,10 +13140,10 @@ textarea::placeholder,input::placeholder{color:var(--dim)}
       }
     }
     const frame2 = add("frame", "frame"), thin = Math.min(d2.fl, d2.fr, d2.ft, d2.fb) - d2.rim, b = Math.min(S3.edge * 0.6, d2.face * 0.7, thin * 0.3), hr2 = d2.sr, hole = outline(d2.sw, d2.sh, hr2, d2.flat ? 3 : 8, { cx: d2.sx, cy: d2.sy });
-    const top = plate(frame2, line, -0.02, d2.face, b, d2.seg, { inset: d2.rim, open: true, flatFoot: true }), hb = b * 0.8, H2 = [[-hb, d2.face, HALF]];
+    const top = plate(frame2, line2, -0.02, d2.face, b, d2.seg, { inset: d2.rim, open: true, flatFoot: true }), hb = b * 0.8, H2 = [[-hb, d2.face, HALF]];
     if (hb > 2e-3) for (let k3 = d2.seg - 1; k3 >= 0; k3--) H2.push([-hb * (1 - Math.cos(HALF * k3 / d2.seg)), d2.face - hb + hb * Math.sin(HALF * k3 / d2.seg), HALF * k3 / d2.seg]);
     H2.push([0, 0, 0]);
-    ringFace(frame2, line.at(top), hole.at(-hb), d2.face);
+    ringFace(frame2, line2.at(top), hole.at(-hb), d2.face);
     loft(frame2, hole, H2, true);
     if (S3.clay > 0) {
       subdivide(frame2, 3);
@@ -13782,16 +13782,23 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
     pushing = true;
     dirty = false;
     try {
-      await db.doc("designer/state").set({ s: S2, from: g().from, at: g().at, home: 1, seeded: 1 });
+      await db.doc("designer/state").set({ s: S2, from: g().from, at: g().at, home: 1, seeded: 1, gone: g().gone });
     } catch {
     }
     pushing = false;
     if (dirty) later = setTimeout(push, 700);
   }
-  async function saveVersion(v) {
-    if (db) try {
+  var line = Promise.resolve();
+  var saveVersion = (v) => line = line.then(() => putVersion(v));
+  async function putVersion(v, again = 2) {
+    if (!db || !verOf(v.id)) return;
+    try {
       await db.doc("versions/" + v.id).set({ name: v.name, s: v.s, root: v.root || "today", at: v.at });
     } catch {
+      if (again) {
+        await new Promise((r) => setTimeout(r, 1500));
+        return putVersion(v, again - 1);
+      }
     }
   }
   async function connect() {
@@ -13814,8 +13821,10 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       const all = new Map(vs.docs.map((x2) => [x2.id, { id: x2.id, ...x2.data() }]));
       for (const id2 of g().gone) if (all.delete(id2)) d2.doc("versions/" + id2).delete().catch(() => {
       });
-      if (now.exists && now.data().seeded) st.set({ versions: g().versions.filter((v) => v.at > OWN.length || all.has(v.id)) });
-      else {
+      const gone = /* @__PURE__ */ new Set([...g().gone, ...now.data()?.gone || []]), lost = OWN.filter((v) => !gone.has(v.id) && !all.has(v.id) && !verOf(v.id));
+      if (gone.size > g().gone.length || lost.length) st.set({ gone: [...gone], versions: [...lost, ...g().versions].filter((v) => !gone.has(v.id)) });
+      for (const id2 of gone) all.delete(id2);
+      if (!now.exists || gone.size !== (now.data().gone || []).length) {
         dirty = true;
         setTimeout(push);
       }
@@ -13950,7 +13959,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
       return { frameL: v, frameR: v };
     };
     const grips = EDGES.map(([id2, name, axis, k2]) => {
-      const g2 = mk("g", "tg " + axis + (k2.startsWith("frame") ? " in" : ""), svg), hit = mk("rect", "hit", g2), line = mk("rect", "bar", g2);
+      const g2 = mk("g", "tg " + axis + (k2.startsWith("frame") ? " in" : ""), svg), hit = mk("rect", "hit", g2), line2 = mk("rect", "bar", g2);
       g2.dataset.e = id2;
       set(g2, { tabindex: 0, role: "slider", "aria-label": name, "aria-orientation": axis === "y" ? "vertical" : "horizontal", "aria-valuemin": ITEMS[k2].min, "aria-valuemax": ITEMS[k2].max });
       g2.onpointerdown = (e) => {
@@ -13974,7 +13983,7 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
         move2.from = { ...S2 };
         change(move2(id2, d2 * (e.shiftKey ? 0.5 : 0.1)), "edge" + id2);
       };
-      return { g: g2, hit, line, id: id2, axis, k: k2 };
+      return { g: g2, hit, line: line2, id: id2, axis, k: k2 };
     });
     box.sync = () => {
       const W2 = S2.width, H2 = S2.lidHeight, x2 = 27 - W2 / 2, y2 = 41.5 - H2, sw = Math.max(0.5, W2 - S2.frameL - S2.frameR), sh2 = Math.max(0.5, H2 - S2.frameT - S2.frameB), sx = x2 + S2.frameL, sy = y2 + S2.frameT;
@@ -14655,8 +14664,13 @@ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3
   function remove(v) {
     const was = g();
     st.set({ versions: was.versions.filter((q2) => q2.id !== v.id), gone: [...was.gone, v.id], from: was.from === v.id ? PRESETS[0].id : was.from, compare: was.compare === v.id ? "" : was.compare });
-    if (db) db.doc("versions/" + v.id).delete().catch(() => {
-    });
+    if (db) {
+      line = line.then(() => db.doc("versions/" + v.id).delete()).catch(() => {
+      });
+      dirty = true;
+      clearTimeout(later);
+      later = setTimeout(push, 700);
+    }
     lists();
     fit();
     paintAll();
