@@ -185,7 +185,10 @@ for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListe
 addEventListener('message', (e) => { if (e.source !== parent || !e.data?.work) return; if (e.data.set) set(e.data.set); if (e.data.play) play(); if (e.data.home) { cancelAnimationFrame(ride); jump(middle()); } }); Object.assign(stats, { set1: set, play, reset, check, settleAll });
 addEventListener('click', (e) => { const a = e.target.closest('a'); if (a && (a.getAttribute('href') || '#') === '#') { e.preventDefault(); e.stopPropagation(); } }, true); // this copy is one page
 addEventListener('keydown', (e) => { if (/^[a-c]$/i.test(e.key) && !e.metaKey && !e.ctrlKey && !e.altKey) tell({ key: e.key }); });
-let tw = innerWidth; const again = () => { fit(); measure(); drawnAs = phoneAs = ''; drawLines(); if (tw !== innerWidth) { tw = innerWidth; } check(); kick(); }; const ro = new ResizeObserver(again); CARDS.forEach((c) => ro.observe(c)); ro.observe(title); addEventListener('scroll', check, { passive: true }); addEventListener('resize', again); document.fonts?.ready.then(again);
+// everything above the cards changes height with the width, so a new width would push them out of view: keep them where they were in the window
+let tw = innerWidth, place = null; const from = () => { const g = grid.getBoundingClientRect(); return (g.top + g.height / 2) / innerHeight - .5; }, note = () => { if (tw === innerWidth) place = from(); };
+const stay = () => { if (tw === innerWidth) return; tw = innerWidth; if (place !== null && Math.abs(place) < .9) { cancelAnimationFrame(ride); window.__hm?.lenis?.resize(); jump(at_() + (from() - place) * innerHeight); } };
+const again = () => { fit(); measure(); drawnAs = phoneAs = ''; drawLines(); check(); kick(); }; addEventListener('scroll', note, { passive: true }); addEventListener('resize', stay); const ro = new ResizeObserver(again); CARDS.forEach((c) => ro.observe(c)); ro.observe(title); addEventListener('scroll', check, { passive: true }); addEventListener('resize', again); document.fonts?.ready.then(again);
 
 const pic = (src) => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
 (async () => {

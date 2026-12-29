@@ -1,7 +1,7 @@
 # How things move in the works section
 
 One rule for all three cards and the objects on them: laptop, square and phone. The numbers live in `prototypes/work-animations/src/rule.js`; `node checks/rule-matches.mjs` there fails if this page and the code disagree.
-Status: proposed on 29 December. Chadwick's favourite turn is the turntable ("The turntable is great"). They are still choosing what scrolling does, so nothing on the live site follows this yet.
+Status: proposed on 29 December. Chadwick's favourite turn is the turntable ("The turntable is great"). Parked the same day: "thanks we will keep these for later i actually currently liek wht i have". What scrolling does is not picked, so nothing on the live site follows this.
 The motion belongs to the objects. The picture on the laptop's screen is not part of it: Chadwick has their own plans for the screen.
 
 ## In one line

@@ -17,7 +17,7 @@ Scope: directions Chadwick can compare for how the laptop and the objects on the
 - [x] G3: The four scroll behaviours differ as described: nothing, drives it, pushes it on and back, settles it facing you in the middle
   CHECK: node checks/scrolling.cjs
   EXPECT: scrolling passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=9eeeffcea53a2bb9f46de666152367c3af7db20f34f0472fecb7d7a1ab6eb0fe; output-bytes=345
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=0fb03dc8fdff7cbf16419e39d960bc09568bf832afff5a05fb709bf9e43315a2; output-bytes=346
 
 - [x] G4: Laptop, square and phone share the turn and the hover: hovering brings the one under the mouse round to face you by the short way, and leaving lets it join the others again without a jump
   CHECK: node checks/movement.cjs
@@ -37,17 +37,17 @@ Scope: directions Chadwick can compare for how the laptop and the objects on the
 - [x] G7: Any laptop from the designer turns on the card without being cut off or running into the words
   CHECK: node checks/laptops.cjs
   EXPECT: laptops passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=18736497a7c19331c7b726a9f5a6f37feb61e33a8c1094fa4d52f42109a28adc; output-bytes=1027
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=7b4870db604caeb5572b14b4f632c7f88d8c2577c0efafc9621434cf8858de7f; output-bytes=1026
 
 - [x] G8: The page works at 1440, 768 and 390: every control, reload, hand back, films play
   CHECK: node checks/tool.cjs
   EXPECT: tool passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=3329cbeec725b4c70843507efae7362ebd8ddde3042ee199336f6b93b51b5992; output-bytes=40
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=b609b7ee4fa61af5bfe060fc5be18e355fd81926af3fc00a9a259fdbd7debbdb; output-bytes=40
 
 - [x] G9: The live site, the laptop designer and the cursor are untouched
   CHECK: node checks/untouched.mjs
   EXPECT: untouched passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=8831ee69a71192f74ca8044d5f19b35dd6da5502cbc459d7e6b56d9672546e2d; output-bytes=34
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=e642bcb6a3b950210320012bc062a4f602805139e3a9baf99a2ca0ee02c3ea90; output-bytes=34
 
 - [x] G10: MOVEMENT.md gives the same numbers as the code
   CHECK: node checks/rule-matches.mjs
@@ -60,17 +60,22 @@ Scope: directions Chadwick can compare for how the laptop and the objects on the
 - [x] G12: Smooth scrolling is the site's own and really runs: one wheel tick eases over many frames, a trackpad stays smooth, less motion turns it off, and the turn follows it without a step
   CHECK: node checks/smooth.cjs
   EXPECT: smooth passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=f0688849c97b07e690ae275ea1924b94197183ea7dcaf276749dc7fba99d78b3; output-bytes=277
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=5471863a9aaddfabb4bcf1cdcb8864271a1322d00a53e9e7ef1d8986697468b6; output-bytes=277
 
 - [x] G13: The page opens on the live section with Turntable; one control switches between the three scroll behaviours without moving the page or jumping the objects; the big title is hidden, its space is closed and a switch brings it back
   CHECK: node checks/feel.cjs
   EXPECT: feel passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=fe13b130167a3f1e57a496b4357e94c901ce3e5877b0870670f30f1b20e10e79; output-bytes=187
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=39766dc9888246464fade049911a6aed16edfb3db2a6a6fba9e0c2a548a46a0f; output-bytes=188
 
-- [ ] G14: From behind, a dark laptop's outline and the line on its lid can be seen, the lid stays dark and the front does not change
+- [x] G14: From behind, a dark laptop's outline and the line on its lid can be seen, the lid stays dark and the front does not change
   CHECK: node checks/rear.cjs
   EXPECT: rear passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=0cc92efb07e0cca55af913588f6e8ca5ef0f1afd342bd543c166525d37306b4c; output-bytes=130
 
-- [ ] G15: Chadwick felt it and picked or sent changes
+- [x] G15: Fill is the default: the page takes all the room at its real size, follows the window and the folding sides from 390 to 2560 wide, and the cards stay whole and in view
+  CHECK: node checks/fill.cjs
+  EXPECT: fill passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/work-animations; path=b7ce9001d33a/16 entries; EXPECT=matched; output-sha256=8584d00875248301083fa59b3b832dcc5fd5c085818d01e08d6a18365b87f00e; output-bytes=93
+
+- [ ] G16: Chadwick felt it and picked or sent changes
   EVIDENCE: pending

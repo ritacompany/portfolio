@@ -6,6 +6,15 @@ Live page: https://claude.ai/artifact/B9U3RZYiujhdCp25X1sVXH (private to Chadwic
 
 Nothing under `site/` or `prototypes/laptop-designer/` is changed. The shared rule is in `docs/motion/work-section/MOVEMENT.md`.
 
+## Parked, 29 December
+
+Chadwick: "thanks we will keep these for later i actually currently liek wht i have". The live site keeps what it has, and nothing new starts here until they come back to it.
+
+- Favourite so far: the turntable.
+- Still to be felt by hand: Pushes it, Drives it and Brings it to rest. The page opens ready for that, without the big title and with the site's smooth scrolling. It opens on Fill, their ask the same day: the live page takes all the room at its real size and follows the window.
+- Then: tune the one they pick and only after their yes take it to `site/`.
+- Known: Brings it to rest does most of its turning at the edge of the window, so it can look almost still. Drives it can stop on a back.
+
 ## What is here
 
 - `src/turns.js`: the kinds of turn, what scrolling does to them and the spring that keeps every move smooth.

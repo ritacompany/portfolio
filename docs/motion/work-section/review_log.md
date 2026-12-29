@@ -81,3 +81,8 @@ Left as they are until Chadwick has felt them, because their hand on the scroll 
 Open:
 - P1: with Drives it, someone who stops scrolling early is still left looking at a back.
 - P2: not felt on a real graphics card or inside claude.ai by the builder. Chadwick's own scroll is that test.
+
+Later the same day:
+- The live page has a Fill size and opens on it: all the room at real size, checked from 390 to 2560 wide and while the window or the side panels change.
+- Chadwick parked the works section: the live site keeps what it has for now.
+- One check, that the front looks the same with and without the light behind it, missed once in its last 24 runs on a busy computer. The miss could not be made to happen again.

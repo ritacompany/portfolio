@@ -25,6 +25,7 @@
 .live .box{position:relative;overflow:hidden;border-radius:12px;background:#040405;outline:1px solid var(--line)}
 .live iframe{border:0;display:block;transform-origin:0 0;background:#040405}
 .live .wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:#040405}
+.stage[data-view=live][data-fill=true]{padding:0}[data-fill=true] .live{gap:0;justify-content:flex-start}[data-fill=true] .bar{width:100%;padding:8px 12px}[data-fill=true] .box{border-radius:0;outline:0;border-top:1px solid var(--line)}
 .row i.pick{color:var(--muted)}
 .panel .fields .hint,.side .hint{padding:0}
 .lrow{display:flex;align-items:center;gap:2px}
@@ -52,7 +53,7 @@
   <main class="centre">
     <div class="top">
       <div class="seg" role="group" aria-label="View"><button type="button" data-view="live">On your page</button><button type="button" data-view="films">Films</button></div>
-      <div class="seg" role="group" aria-label="Page width" id="widths"><button type="button" data-w="1440">Desktop</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="390">Phone</button></div>
+      <div class="seg" role="group" aria-label="Page width" id="widths"><button type="button" data-w="fill">Fill</button><button type="button" data-w="1440">Desktop</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="390">Phone</button></div>
       <button class="ghost" type="button" id="play">Play the scroll</button>
       <span class="what" id="what"></span>
       <span class="saved" data-saved>All changes saved</span>
