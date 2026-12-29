@@ -39,6 +39,7 @@ Serve `page/` over http. Online, `page/index.html`, `page/pack.js` and everythin
 - The shadow is made of layers: a tight dark one near the edge and fainter, wider ones further out, each a share of the strength, distance and softness on the sliders (Tobias Ahlin's layered shadows, `taste/entries/layered-shadows.md` in swipe). One big blur, which the site has today, is still there as "Your site today". A shape that is not a circle or a box casts it from blurred copies of its own outline.
 - Settings saved before the layers existed open with layers when their shadow had been changed, and as today's when it had not.
 - Turning redraws the shape on every frame while the mouse is on it. It stops when the cursor hides and with less motion.
+- The shapes come first in every shape list. The two drawings with edges to drag for size were taken out on 29 December: the picture zoomed back when let go, so nothing seemed to happen, and the size slider does the same.
 - Chadwick's sent settings are kept in `docs/motion/mouse-tool/picks/`, one file a date.
 - Changes save in the browser at once and in the page's own store: `tool/state`, `tool/sent`, `presets/` and `shapes/`.
 - "Moves with the cards" is the works section's shared way of moving, from `docs/motion/work-section/MOVEMENT.md` on `claude/work-animations`. It was still a proposal on 29 December. If that page changes, change the `cards` look in `src/settings.js`.

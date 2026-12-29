@@ -132,7 +132,6 @@
 /* every shape: the plain ones, then the big set in a box that scrolls */
 .gal{grid-column:1/-1}.gal[hidden]{display:none}.bighead{display:flex;align-items:center;justify-content:space-between;margin-top:14px}.bighead .tb{height:32px;padding:0 8px;font-size:13px;color:var(--muted)}.bighead .tb:hover{color:var(--text)}
 .lots{position:relative;max-height:300px;overflow-y:auto;overscroll-behavior:contain;padding:2px;grid-template-columns:repeat(auto-fill,minmax(52px,1fr));border-radius:var(--r-ctl);scrollbar-width:thin;scrollbar-color:var(--line3) transparent}.lots .swb svg{height:26px}.lots .swb{content-visibility:auto;contain-intrinsic-size:52px 58px}.turns{margin:0 0 8px}.turns[hidden],.big[hidden]{display:none}
-.no{width:26px;height:26px;margin:2px auto;border-radius:50%;border:1.5px dashed var(--line3);display:block}
 .picked{grid-column:1/-1;display:flex;align-items:center;gap:10px;height:40px;margin-top:6px;padding:0 12px 0 10px;border-radius:var(--r-ctl);background:var(--fill);color:var(--text);font-size:13px;text-align:left}.picked:hover{background:var(--fill2)}.picked:active{background:var(--fill3)}.picked svg{width:24px;height:22px;fill:currentColor;flex:none}.picked span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.picked i{font-style:normal;color:var(--muted)}.picked:focus-visible{outline:2px solid #fff;outline-offset:2px}
 .word .wf.one{grid-template-columns:minmax(0,1fr)}
 .shades{grid-column:1/-1;display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px;margin-top:6px}.shades .show{height:84px;background:#f2f1f8}.shades .swb{padding:4px 4px 8px}
@@ -140,3 +139,6 @@
 .barclr{align-items:center;gap:8px;cursor:pointer}.barclr input{width:22px;height:22px;border-radius:50%;cursor:pointer}
 @media (max-width:900px){.sw1{width:44px;height:44px}.picked{height:44px}.bighead .tb{height:44px}.lots{max-height:280px}}
 @media (min-width:901px) and (max-width:1250px){.full.tuning #tour,.full.tuning .says{display:none!important}.full.tuning #lookName{min-width:120px;max-width:130px;overflow:hidden;text-overflow:ellipsis}}
+/* the shapes come first and are tall enough to browse */
+.lots{max-height:340px}.shaperow>.nl{font-weight:500;color:var(--text)!important}.samebtn{height:36px;padding:0 12px;margin-top:6px;border-radius:var(--r-ctl);background:var(--fill);border:1px solid transparent;color:var(--muted);font-size:13px}.samebtn:hover{background:var(--fill2);color:var(--text)}.samebtn[aria-pressed=true]{background:var(--fill3);border-color:rgba(255,255,255,.7);color:var(--text)}.samebtn:focus-visible{outline:2px solid #fff;outline-offset:2px}.thin[hidden]{display:none}.gal .thin{padding:8px 0 0}.shaperow .bighead:first-child,.shaperow .big .bighead{margin-top:4px}
+@media (max-width:900px){.samebtn{height:44px}}

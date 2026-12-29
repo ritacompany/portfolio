@@ -52,3 +52,9 @@ The new parts: layered shadows, abstract shapes, each card on its own, new hover
 - Left: the pretend mouse rests on a link while the Hover controls are open, so the change can be seen. It rests on a menu word now and not on the logo.
 - Left: a solid dot covers a short link word. That is what New size does; Frames it and Flips the colours keep the word readable.
 - The comparison with the site failed twice by a few faint pixels. The site compared with itself did the same, so the check takes the picture again when it differs, and a real difference still fails it.
+
+## Round 7
+Fresh eyes: Chadwick, 29 December: "that tool doesn't work" on the drawing with edges to drag, and "Where are those at?" on the abstract shapes.
+- P0: the abstract shapes started 930 px down the panel on the dot and 1116 px on the cards, below what anyone sees. They come first now, and a check counts how many are in sight without scrolling. Fixed.
+- P0: dragging an edge changed the size, but the drawing zoomed back to fit, so nothing seemed to happen, and dragging the shape did nothing. Both size drawings are gone; the size slider does the job. Fixed.
+- P1: the line at the top said Saved after every small thing. It says Saves by itself and only changes when saving fails. Fixed.
