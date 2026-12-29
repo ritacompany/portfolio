@@ -62,3 +62,8 @@ Fresh eyes: Chadwick, 29 December: "that tool doesn't work" on the drawing with 
 ## Round 8
 Fresh eyes: Chadwick, 29 December: the abstract shapes should be in the normal shapes section with a way to switch to that set, for the mouse and for the hover shape separately.
 - P1: each shape list has a switch, Simple or Abstract, and the grid swaps in place. The two lists are apart: switching or picking in one leaves the other alone. Fixed, checked.
+
+## Round 9
+Fresh eyes: Chadwick's three screenshots, 29 December. No Simple or Abstract switch, and no shape marked as picked.
+- P0: with the side panel folded in the normal view, the controls that open in full screen counted as hidden, so the abstract shapes, the shadow pictures and the drawings were never drawn. The tool now asks what is on the screen. Fixed, checked on all 22 tabs.
+- Rounds 7 and 8 blamed the place in the panel and the drawing zooming back. Those were real, but this is why the shapes and the drag drawing did nothing for Chadwick. Every check had opened the tool with the panel open.

@@ -90,6 +90,11 @@ Written before the build, 29 December. Each check prints its passing line only a
 - [x] G18: Two more fresh testers used the new parts in a real browser, and what they found is fixed or named
   EVIDENCE: 29 Dec, two Sonnet testers, 66 steps each, 18 findings: 15 fixed, 3 left on purpose and named in docs/motion/mouse-tool/review_log.md round 6
 
+- [x] G19: In full screen every tab shows the same whether the side panel was folded or open before, also from the start of a visit (Chadwick's screenshots, 29 December)
+  CHECK: node checks/folded.cjs
+  EXPECT: folded passed
+  EVIDENCE: 29 Dec, 22 tabs compared, passed; the version before the fix fails it
+
 - [ ] G12: Chadwick has felt it and sent settings back or said it feels right. Stays open until Chadwick answers
   EVIDENCE: pending
 
