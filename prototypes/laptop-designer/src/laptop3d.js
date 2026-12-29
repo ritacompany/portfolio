@@ -91,10 +91,10 @@ const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim'
 // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
 const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1, deck: 1 }, RING = { metal: .95, rough: .28 }, DARK = { frame: .9, bed: .9, hole: .9, blue: .9, groove: .9, soft: .9 };
 const SKIN = { plastic: 1, paint: 2, brushed: 3 }, fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
-const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth padStyle hinge front deck bow wedge grille'.split(' ');
+const BASE = 'width depth baseThick corner edge thumb steps facets clay kbW kbH kbX kbY keySink padW padH padX padY padRound padDepth padStyle hinge front rear deck bow wedge grille'.split(' ');
 const KEYS = 'kbPlan deck width depth baseThick edge kbW kbH kbX kbY gapX gapY keyHeight keyRound keyEdge keyTaper keySink keyStyle keyLayout keySwap stick accentKeys facets clay'.split(' ');
 const LETTERS = KEYS.concat('letterPlace letterLean letters letterSize letterSpace letterWeight'.split(' '));
-const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH latch grille bezel hinge arch screenSlope baseThick depth'.split(' ');
+const LID = 'width lidHeight lidThick corner edge rim steps facets clay frameL frameR frameT frameB screenRound screenDepth notch notchW notchH latch grille bezel back hinge arch screenSlope baseThick depth'.split(' ');
 
 export function lightDir(S) { const a = rad(S.lightTurn), e = rad(S.lightUp); return [Math.sin(a) * Math.cos(e), Math.sin(e), Math.cos(a) * Math.cos(e)]; }
 export function lightColour(S) { const c = new THREE.Color('#ffffff'), t = new THREE.Color(S.warmth > 0 ? '#ffb26b' : '#7fa8ff'); return c.lerp(t, Math.abs(S.warmth)); }

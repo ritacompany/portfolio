@@ -279,11 +279,11 @@ def fit(out, parts, names, S, d, edge=None):
     seg, here, L = 1 if d.flat else 3, 'lid part ' if edge else 'part ', lambda e: length(e, names)
     for q in parts:
         on = 'deck' if q['k'] == 'bar' else q['on']
-        if (on == 'lid') != bool(edge): continue
+        if (on in ('lid', 'back')) != bool(edge): continue
         for side in (('right', 'left') if q.get('mirrorSide') else (on,)):
             for flip in ((1, -1) if q.get('mirror') else (1,)):
                 x, y = L(q.get('x', 0)) * flip, L(q.get('y', 0)); z0, z1 = q['z'] if isinstance(q.get('z'), list) else (0, 0); w = L(q['w']) if 'w' in q else L(q['d']) if 'd' in q else 0; h = L(q['h']) if 'h' in q else w; r = w / 2 if q['k'] == 'disc' else L(q.get('r', 0)); shapes = []; b = q.get('b', 0)
-                p_, n_ = dict(deck=(lambda p: (x + p[0], y + p[1], d.T + p[2]), lambda n: n), lid=(lambda p: (x + p[0], y + p[1], d.face + p[2]), lambda n: n), front=(lambda p: (x + p[0], -d.D / 2 - p[2], y + p[1]), lambda n: (n[0], -n[2], n[1])), right=(lambda p: (d.W / 2 + p[2], x + p[0], y + p[1]), lambda n: (n[2], n[0], n[1])), left=(lambda p: (-d.W / 2 - p[2], x - p[0], y + p[1]), lambda n: (-n[2], -n[0], n[1])))[side]
+                p_, n_ = dict(deck=(lambda p: (x + p[0], y + p[1], d.T + p[2]), lambda n: n), lid=(lambda p: (x + p[0], y + p[1], d.face + p[2]), lambda n: n), back=(lambda p: (x - p[0], y + p[1], -d.LT - p[2]), lambda n: (-n[0], n[1], -n[2])), rear=(lambda p: (x - p[0], d.D / 2 + p[2], y + p[1]), lambda n: (-n[0], n[2], n[1])), front=(lambda p: (x + p[0], -d.D / 2 - p[2], y + p[1]), lambda n: (n[0], -n[2], n[1])), right=(lambda p: (d.W / 2 + p[2], x + p[0], y + p[1]), lambda n: (n[2], n[0], n[1])), left=(lambda p: (-d.W / 2 - p[2], x - p[0], y + p[1]), lambda n: (-n[2], -n[0], n[1])))[side]
                 if q['k'] in ('plate', 'disc'):
                     if w < .02 or h < .02: continue
                     def make(g, a, c, e, mat):
@@ -335,7 +335,7 @@ def base(S):
     else: fan(panel, flat(slot.at(0)), T)
     names = dict(W=d.W, D=d.D, T=T, c=S['corner'], R=d.W / 2, F=-d.D / 2, B=d.D / 2, kx=d.kx, kl=d.kx - d.kw / 2 - d.margin, kr=d.kx + d.kw / 2 + d.margin, kb=d.ky - d.kh / 2 - d.margin, kt=d.ky + d.kh / 2 + d.margin, px=d.px, py=d.py, pw=d.pw, ph=d.ph, pm=min(d.pw, d.ph), pc=min(d.pw, d.ph * .68), pe=min(d.pw, d.ph * 1.4), pl=d.px - d.pw / 2, pr=d.px + d.pw / 2, pb=d.py - d.ph / 2, pt=d.py + d.ph / 2, pround=pr)
     if kind != 'flat': fit(out, PARTS['pad'][kind], names, S, d)
-    for k in ('deck', 'hinge', 'front'): fit(out, PARTS[k].get(S[k], []), names, S, d)
+    for k in ('deck', 'hinge', 'front', 'rear'): fit(out, PARTS[k].get(S[k], []), names, S, d)
     if S['grille'] == 'deck':
         m = add('grille', 'hole'); room = (W - d.kw) / 2 - d.margin - d.edge - abs(d.kx) - .3
         for q in (-1, 1):
@@ -408,8 +408,8 @@ def lid(S):
         m, u = add('lidGrille', 'hole'), .4; up = .5 if S['hinge'] == 'plain' else 1.5; nx, ny = clamp(floor((d.fl - .5) / u) + 1, 3, 9), min(9, floor((d.fb - .2 - up) / u) + 1)
         for i in range(nx):
             for j in range(ny): dome(m, .12, .006, -d.W / 2 + .6 + (i + .5) * u, d.low + up + (j + .5) * u, d.face, True)
-    names = dict(W=d.W, LH=d.LH, R=d.W / 2, top=d.low + d.LH, bot=d.low, sl=d.sx - d.sw / 2, sr=d.sx + d.sw / 2, sb=d.sy - d.sh / 2, st=d.sy + d.sh / 2)
-    for k in ('bezel', 'hinge'): fit(out, PARTS[k].get(S[k], []), names, S, d, line)
+    names = dict(W=d.W, LH=d.LH, c=S['corner'], R=d.W / 2, top=d.low + d.LH, bot=d.low, sl=d.sx - d.sw / 2, sr=d.sx + d.sw / 2, sb=d.sy - d.sh / 2, st=d.sy + d.sh / 2)
+    for k in ('bezel', 'hinge', 'back'): fit(out, PARTS[k].get(S[k], []), names, S, d, line)
     if S['arch'] > 0:
         y1 = d.low + d.LH
         for m in out: subdivide(m, 2.0137); bulge(m, S['arch'], d.W, y1 - d.ft + d.ft * .1, y1 - d.ft * .45)
@@ -585,7 +585,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
     [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
-    [S.setdefault(k, v) for k, v in dict(padStyle='flat', cBall='#6d7076', hinge='barrels' if S.get('bigHinge') else 'plain', front='drive' if S.get('drive') else 'plain', bezel='plain', deck='plain', cDeck='#8b8d91', arch=0, bow=0, wedge=0, screenSlope=0, kbPlan='laptop', letterPlace='middle', letterLean=0, contact=0, latch=False, grille='none', stick=False, cStick='#3fae6b', keyStyle='flat', keyLayout='own', keySwap=False, cRing='#85858c', material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
+    [S.setdefault(k, v) for k, v in dict(padStyle='flat', cBall='#6d7076', hinge='barrels' if S.get('bigHinge') else 'plain', front='drive' if S.get('drive') else 'plain', bezel='plain', back='plain', rear='plain', deck='plain', cDeck='#8b8d91', arch=0, bow=0, wedge=0, screenSlope=0, kbPlan='laptop', letterPlace='middle', letterLean=0, contact=0, latch=False, grille='none', stick=False, cStick='#3fae6b', keyStyle='flat', keyLayout='own', keySwap=False, cRing='#85858c', material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))
