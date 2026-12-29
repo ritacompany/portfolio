@@ -99,6 +99,14 @@
 @media (min-width:901px) and (max-width:1120px){.top .saved{display:none}}
 /* presets get a row of their own when there is no room beside the buttons */
 .views{flex-wrap:wrap;row-gap:8px}.strip{order:3;flex:1 1 300px}.strip:empty{display:none}
+/* full screen: the page at true size over everything, a small bar that tucks away, and the controls floating on top */
+.fullonly{display:none!important}.full .fullonly{display:inline-flex!important}
+.full .top,.full .views,.full .side,.full .rail,.full .grip{display:none!important}
+.full #home{position:fixed;inset:0;z-index:30;height:auto!important;border:0}.full .scale{display:none}.full .over{bottom:14px;left:14px;right:14px}
+.stepper{align-items:center;background:#262626;border-radius:var(--r-ctl);height:34px}.stepper span{min-width:62px;text-align:center;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}.stepper .ib:hover{background:#333}#lookName{min-width:176px}
+.full .panel{display:none!important}.full.tuning .panel{display:flex!important;position:fixed;top:14px;right:14px;bottom:14px;width:min(384px,calc(100vw - 28px))!important;z-index:31;border:1px solid var(--line2);border-radius:var(--r-card);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.5)}.full.tuning .over{right:412px}
+.full.tucked .over>:not(#tuck){display:none!important}.full.tucked #tuck{opacity:.55}.full.tucked #tuck:hover,.full.tucked #tuck:focus-visible{opacity:1}
+.full #msg{position:fixed;z-index:40;top:16px;bottom:auto}
 /* the drawings with edges to drag */
 .ctl.topd .nl{color:var(--muted);font-size:13px}.draw{grid-column:1/-1;margin-top:4px}.draw .pad{position:relative;height:190px;border-radius:var(--r-ctl);background:#f2f1f8;overflow:hidden;touch-action:pan-y;font-family:var(--font)}.draw .pad.dark{background:#141416}.draw .hint{margin:8px 0 0;padding:0 0 6px;color:var(--muted)}
 .edge{position:absolute;touch-action:none;outline:none;transform:translate(-50%,-50%);display:grid;place-items:center}.edge.x{width:26px;height:64px;cursor:ew-resize}.edge.y{width:64px;height:26px;cursor:ns-resize}.edge.c{width:30px;height:30px;cursor:nwse-resize}.edge:before{content:"";background:#2b2b30;border:1.5px solid #fff;border-radius:5px;box-shadow:0 0 0 .5px rgba(0,0,0,.35)}.edge.x:before{width:7px;height:30px}.edge.y:before{width:30px;height:7px}.edge.c:before{width:12px;height:12px;border-radius:50%}.edge:hover:before,.edge.on:before{background:#3b82f6}.edge:focus-visible:before{outline:2px solid #3b82f6;outline-offset:2px}
@@ -119,3 +127,4 @@
 }
 @media (max-width:900px) and (min-width:600px){#paneDesign .group:not([hidden]){columns:auto}}
 @media (max-width:420px){.top .saved{display:none}.tops button{font-size:12px}.subs{gap:14px}}
+@media (max-width:900px){.full.tuning .panel{top:auto;height:52dvh;left:8px;right:8px;bottom:8px;width:auto!important}.full.tuning .pane{overflow:auto;flex:1}.full.tuning #panelTabs{position:static}.full.tuning .over{right:14px;bottom:calc(52dvh + 16px)}.full.tuning .over>:not(#noFull,#tune){display:none!important}.stepper{height:44px}#lookName{min-width:120px;max-width:150px;overflow:hidden;text-overflow:ellipsis}}

@@ -52,6 +52,7 @@
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a && a.getAttribute('href') === '#' && !a.closest('.wg-card')) { e.preventDefault(); e.stopPropagation(); } }, true);
   addEventListener('click', (e) => { if (e.target.closest?.('a')) { e.preventDefault(); // the scroll event makes the cursor look again at what is under it
     if (e.isTrusted) setTimeout(() => { C.release(); dispatchEvent(new Event('scroll')); }, 1200); } });
+  addEventListener('keydown', (e) => { if (e.isTrusted && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Escape' || e.key.toLowerCase() === 'f')) tell({ key: e.key === 'Escape' ? 'Escape' : 'f' }); }); // full screen keys work with the mouse on the page too
   addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
   // hold the work section in view while pictures and fonts above it settle, until he scrolls
   let his = false, w = innerWidth; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, (q) => { if (q.isTrusted) his = true; }, { passive: true, capture: true });

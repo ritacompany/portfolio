@@ -453,6 +453,14 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 @media (min-width:901px) and (max-width:1120px){.top .saved{display:none}}
 /* presets get a row of their own when there is no room beside the buttons */
 .views{flex-wrap:wrap;row-gap:8px}.strip{order:3;flex:1 1 300px}.strip:empty{display:none}
+/* full screen: the page at true size over everything, a small bar that tucks away, and the controls floating on top */
+.fullonly{display:none!important}.full .fullonly{display:inline-flex!important}
+.full .top,.full .views,.full .side,.full .rail,.full .grip{display:none!important}
+.full #home{position:fixed;inset:0;z-index:30;height:auto!important;border:0}.full .scale{display:none}.full .over{bottom:14px;left:14px;right:14px}
+.stepper{align-items:center;background:#262626;border-radius:var(--r-ctl);height:34px}.stepper span{min-width:62px;text-align:center;padding:0 4px;white-space:nowrap;font-variant-numeric:tabular-nums}.stepper .ib:hover{background:#333}#lookName{min-width:176px}
+.full .panel{display:none!important}.full.tuning .panel{display:flex!important;position:fixed;top:14px;right:14px;bottom:14px;width:min(384px,calc(100vw - 28px))!important;z-index:31;border:1px solid var(--line2);border-radius:var(--r-card);overflow:hidden;box-shadow:0 12px 32px rgba(0,0,0,.5)}.full.tuning .over{right:412px}
+.full.tucked .over>:not(#tuck){display:none!important}.full.tucked #tuck{opacity:.55}.full.tucked #tuck:hover,.full.tucked #tuck:focus-visible{opacity:1}
+.full #msg{position:fixed;z-index:40;top:16px;bottom:auto}
 /* the drawings with edges to drag */
 .ctl.topd .nl{color:var(--muted);font-size:13px}.draw{grid-column:1/-1;margin-top:4px}.draw .pad{position:relative;height:190px;border-radius:var(--r-ctl);background:#f2f1f8;overflow:hidden;touch-action:pan-y;font-family:var(--font)}.draw .pad.dark{background:#141416}.draw .hint{margin:8px 0 0;padding:0 0 6px;color:var(--muted)}
 .edge{position:absolute;touch-action:none;outline:none;transform:translate(-50%,-50%);display:grid;place-items:center}.edge.x{width:26px;height:64px;cursor:ew-resize}.edge.y{width:64px;height:26px;cursor:ns-resize}.edge.c{width:30px;height:30px;cursor:nwse-resize}.edge:before{content:"";background:#2b2b30;border:1.5px solid #fff;border-radius:5px;box-shadow:0 0 0 .5px rgba(0,0,0,.35)}.edge.x:before{width:7px;height:30px}.edge.y:before{width:30px;height:7px}.edge.c:before{width:12px;height:12px;border-radius:50%}.edge:hover:before,.edge.on:before{background:#3b82f6}.edge:focus-visible:before{outline:2px solid #3b82f6;outline-offset:2px}
@@ -473,6 +481,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 }
 @media (max-width:900px) and (min-width:600px){#paneDesign .group:not([hidden]){columns:auto}}
 @media (max-width:420px){.top .saved{display:none}.tops button{font-size:12px}.subs{gap:14px}}
+@media (max-width:900px){.full.tuning .panel{top:auto;height:52dvh;left:8px;right:8px;bottom:8px;width:auto!important}.full.tuning .pane{overflow:auto;flex:1}.full.tuning #panelTabs{position:static}.full.tuning .over{right:14px;bottom:calc(52dvh + 16px)}.full.tuning .over>:not(#noFull,#tune){display:none!important}.stepper{height:44px}#lookName{min-width:120px;max-width:150px;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -498,10 +507,14 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     </div>
     <div class="views"><div class="seg" role="group" aria-label="Where to see it"><button type="button" data-view="site" aria-pressed="true">Your site</button><button type="button" data-view="close" aria-pressed="false">Up close</button></div>
       <div class="strip" id="strip" role="group" aria-label="Your presets" data-scroll-ok></div>
-      <div class="seg wides" role="group" aria-label="Page width"><button type="button" data-wide="0" title="The page as wide as this space, so the cursor is its true size">True size</button><button type="button" data-wide="390">Phone</button><button type="button" data-wide="768">Tablet</button><button type="button" data-wide="1440">Desktop</button></div></div>
+      <div class="seg wides" role="group" aria-label="Page width"><button type="button" data-wide="0" title="The page as wide as this space, so the cursor is its true size">True size</button><button type="button" data-wide="390">Phone</button><button type="button" data-wide="768">Tablet</button><button type="button" data-wide="1440">Desktop</button></div>
+      <button class="solid" type="button" id="goFull" title="Full screen (F)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg>Full screen</button></div>
     <div id="home"><iframe id="homeFrame" title="A copy of your home page with this cursor on it"></iframe>
-      <div class="over"><button class="solid" type="button" id="tour"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play it all</span></button><button class="solid" type="button" id="finger" aria-pressed="false" hidden>Move it with a finger</button>
+      <div class="over" id="over"><button class="solid fullonly" type="button" id="noFull" title="Leave full screen (Esc)">Exit</button><button class="solid" type="button" id="tour"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play it all</span></button><button class="solid" type="button" id="finger" aria-pressed="false" hidden>Move it with a finger</button>
         <div class="seg" id="which" role="group" aria-label="Which cursor is on the page" hidden><button type="button" data-which="mine" aria-pressed="true">Yours</button><button type="button" data-which="other" aria-pressed="false">Today</button></div>
+        <div class="stepper fullonly" role="group" aria-label="Look"><button class="ib" type="button" id="lookBack" aria-label="Previous look" title="Previous look"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><span id="lookName"></span><button class="ib" type="button" id="lookOn" aria-label="Next look" title="Next look"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button></div>
+        <div class="stepper fullonly" id="sizer" role="group" aria-label="Size over a card"><button class="ib" type="button" id="smaller" aria-label="Smaller" title="Smaller"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg></button><span id="sizeNow"></span><button class="ib" type="button" id="bigger" aria-label="Bigger" title="Bigger"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div>
+        <button class="solid fullonly" type="button" id="tune" aria-pressed="false">Controls</button><button class="solid fullonly" type="button" id="tuck">Hide</button>
         <span class="says" id="says" role="status">Opening your home page</span><span class="scale" id="scale"></span></div></div>
     <div class="stage" id="stage" data-scroll-ok><div class="tiles" id="tiles"></div></div>
     <div id="msg" role="status" hidden></div>
@@ -1654,13 +1667,13 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     g2.scale(W / w2, H / h);
     g2.fill(new Path2D(d));
     const px = g2.getImageData(0, 0, W, H).data, sum = new Int32Array((W + 1) * (H + 1));
-    let full = 0;
+    let full2 = 0;
     for (let y = 0; y < H; y++) {
       let row = 0;
       for (let x = 0; x < W; x++) {
         if (px[(y * W + x) * 4 + 3] > 250) {
           row++;
-          full++;
+          full2++;
         }
         sum[(y + 1) * (W + 1) + x + 1] = sum[y * (W + 1) + x + 1] + row;
       }
@@ -1712,7 +1725,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
         slice = [r(best[0] + t), r(best[1] - t)];
       }
     }
-    return { ...q, rooms, full: full / (W * H), ...slice ? { slice } : {} };
+    return { ...q, rooms, full: full2 / (W * H), ...slice ? { slice } : {} };
   }
   var tidy = (d) => {
     const s = readPath(d), [x, y, w2, h] = boxOf(s), r = (v) => Math.round(v * 100) / 100;
@@ -1998,6 +2011,8 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       if (touchOn) tell({ touch: 1 });
       window.__mouse.ready = true;
     }
+    if (m.key === "Escape" && full) goFull(false);
+    if (m.key === "f") goFull(!full);
     if (typeof m.says === "string") $("says").textContent = m.says.slice(0, 60);
     if (typeof m.playing === "string") {
       playing = m.playing;
@@ -2090,6 +2105,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     due = 0;
     if (panelDue) {
       syncPanel();
+      fullBar();
       panelDue = false;
     }
     if (onSite()) sendCursor();
@@ -2097,7 +2113,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   }
   function fit() {
     if (!onSite()) return;
-    const s = $("home"), W = g().wide || s.clientWidth, w2 = s.clientWidth, h = s.clientHeight;
+    const s = $("home"), W = (full ? 0 : g().wide) || s.clientWidth, w2 = s.clientWidth, h = s.clientHeight;
     if (!w2) return;
     const k = Math.min(1, w2 / W), f = $("homeFrame").style;
     f.width = W + "px";
@@ -2131,6 +2147,68 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     paint();
     if (id && onSite()) say("Switch between Yours and " + otherName() + " under the page");
   }
+  var full = false;
+  var wasClose = false;
+  var asked = false;
+  function goFull(on) {
+    if (on === full) return;
+    full = on;
+    const c = $("app").classList;
+    c.toggle("full", on);
+    c.remove("tuning", "tucked");
+    tuneSync();
+    if (on) {
+      wasClose = !onSite();
+      if (wasClose) showView("site");
+      const r = document.documentElement.requestFullscreen;
+      asked = false;
+      if (r) r.call(document.documentElement).then(() => {
+        asked = true;
+        if (!full) document.exitFullscreen?.().catch(() => {
+        });
+      }, () => {
+      });
+      $("noFull").focus({ preventScroll: true });
+    } else {
+      if (document.fullscreenElement) document.exitFullscreen().catch(() => {
+      });
+      if (wasClose) showView("close");
+      $("goFull").focus({ preventScroll: true });
+    }
+    fit();
+    fullBar();
+    if (onSite()) pose(true);
+  }
+  var tuneSync = () => {
+    const c = $("app").classList;
+    $("tune").setAttribute("aria-pressed", String(c.contains("tuning")));
+    $("tuck").textContent = c.contains("tucked") ? "Show the bar" : "Hide";
+  };
+  var looks = () => [...STARTS, ...g().versions];
+  function nextLook(d) {
+    const l = looks(), i = l.findIndex((q2) => q2.id === g().from), q = l[(i + d + l.length) % l.length];
+    begin(q.s, q.id);
+  }
+  var across = () => {
+    const d = el("div");
+    d.style.cssText = "position:fixed;left:-9999px;top:0;font-family:var(--font)";
+    document.body.append(d);
+    const v = still(d, toCursor(S, find), "pill", wordsFor(S, card)), n3 = Math.round(Math.max(...v.size));
+    d.remove();
+    return n3;
+  };
+  function resize(d) {
+    const n3 = across();
+    change({ labelSize: Math.max(1, inRange("labelSize", n3 + d)) }, "fullsize" + (held ? "" : d), true);
+    if (across() === n3 && d < 0) say("It is as small as its words allow. Make the text smaller or shorter to go further.");
+  }
+  function fullBar() {
+    if (!full) return;
+    $("lookName").textContent = nameOf(g().from);
+    const on = labelled(S, card);
+    $("sizer").hidden = !on;
+    if (on) $("sizeNow").textContent = across() + " px";
+  }
   var rows = [];
   var RESET = icon('<path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/>');
   var shown = (i, v) => +(+v).toFixed(i.step < 0.1 ? 2 : i.step < 1 ? 1 : 0);
@@ -2145,7 +2223,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       tell({ pose: "label", which: card });
     }
     if (i.k === "dotShape") return change({ dotShape: v, dotHold: v === "pointer" ? "corner" : S.dotShape === "pointer" ? "middle" : S.dotHold }, key + Date.now());
-    if (i.k === "labelShape") return change({ labelShape: v, labelFit: "" }, key + Date.now());
+    if (i.k === "labelShape") return change({ labelShape: v, labelFit: S.labelSize && find(v)?.fit === "all" ? "own" : "" }, key + Date.now());
     if (i.k === "side") return change({ side: v, dotStays: v === "middle" ? false : S.side === "middle" ? true : S.dotStays, inside: v === "middle" ? S.inside : S.side === "middle" ? true : S.inside }, key + (held ? "" : Date.now()));
     change({ [i.k]: v }, key);
   }
@@ -3170,6 +3248,40 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       paint();
       playNow("open");
     };
+  });
+  $("goFull").onclick = () => goFull(true);
+  $("noFull").onclick = () => goFull(false);
+  $("lookBack").onclick = () => nextLook(-1);
+  $("lookOn").onclick = () => nextLook(1);
+  $("smaller").onclick = () => resize(-4);
+  $("bigger").onclick = () => resize(4);
+  $("tune").onclick = () => {
+    $("app").classList.toggle("tuning");
+    tuneSync();
+    paintAll();
+  };
+  $("tuck").onclick = () => {
+    $("app").classList.toggle("tucked");
+    $("app").classList.remove("tuning");
+    tuneSync();
+  };
+  document.addEventListener("fullscreenchange", () => {
+    if (!document.fullscreenElement && asked && full) {
+      asked = false;
+      goFull(false);
+    }
+  });
+  document.addEventListener("click", (e) => {
+    if (full && e.target.closest("[data-collapse=panel]")) {
+      e.stopPropagation();
+      $("app").classList.remove("tuning");
+      tuneSync();
+    }
+  }, true);
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector("dialog[open]") || /^(text|number)$/.test(e.target.type) || /^(TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (e.key === "Escape" && full) goFull(false);
+    if (e.key.toLowerCase() === "f") goFull(!full);
   });
   $("tour").onclick = () => {
     if (playing) return tell({ stop: 1 });

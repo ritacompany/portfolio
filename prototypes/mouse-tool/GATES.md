@@ -67,6 +67,11 @@ Written before the build, 29 December. Each check prints its passing line only a
 - [x] G11: Two fresh testers used the tool in a real browser, and what they found is fixed or named
   EVIDENCE: 29 Dec, two Sonnet testers in a real browser on copies of the page, 48 and 47 steps. Five faults, all repeated and fixed, four of them now in checks/on-page.cjs, own-shapes.cjs and odd-orders.cjs; the fifth is layout (presets row in a narrow window), looked at in a picture. A sixth, the lost first letter of a preset name, was found while fixing
 
+- [x] G14: Full screen shows the real page at true size, edge to edge, following the window at any size; looks, size and controls work there without shrinking the page, the bar tucks away and Escape leaves, on a phone too
+  CHECK: node checks/full-screen.cjs
+  EXPECT: full screen passed
+  EVIDENCE: 29 Dec, run after the last change, passed; the three pictures it takes were looked at
+
 - [ ] G12: Chadwick has felt it and sent settings back or said it feels right. Stays open until Chadwick answers
   EVIDENCE: pending
 

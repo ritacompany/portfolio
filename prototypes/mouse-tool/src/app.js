@@ -61,6 +61,7 @@ function sendCursor() { const s = live === 'other' && other() ? other() : S, c =
 function heard(e) {
   if (e.source !== $('homeFrame').contentWindow || !e.data?.mouse) return; const m = e.data;
   if (m.ready) { ready = true; sent = ''; $('says').textContent = ''; sendCursor(); pose(); if (touchOn) tell({ touch: 1 }); window.__mouse.ready = true; }
+  if (m.key === 'Escape' && full) goFull(false); if (m.key === 'f') goFull(!full);
   if (typeof m.says === 'string') $('says').textContent = m.says.slice(0, 60); if (typeof m.playing === 'string') { playing = m.playing; $('tour').querySelector('span').textContent = playing ? 'Stop' : 'Play it all'; $('tour').setAttribute('aria-pressed', String(!!playing)); }
 }
 const group = () => GROUPS.find((q) => q.id === at()[1]); let card = 'framework';
@@ -91,13 +92,27 @@ function drawClose() {
 
 // ---- drawing on the page
 const paintAll = () => { panelDue = true; paint(); }, paint = () => { if (!due) due = requestAnimationFrame(frame); };
-function frame() { due = 0; if (panelDue) { syncPanel(); panelDue = false; } if (onSite()) sendCursor(); else drawClose(); }
+function frame() { due = 0; if (panelDue) { syncPanel(); fullBar(); panelDue = false; } if (onSite()) sendCursor(); else drawClose(); }
 function fit() {
-  if (!onSite()) return; const s = $('home'), W = g().wide || s.clientWidth, w = s.clientWidth, h = s.clientHeight; if (!w) return; const k = Math.min(1, w / W), f = $('homeFrame').style; f.width = W + 'px'; f.height = Math.round(h / k) + 'px'; f.transform = `scale(${k})`; f.left = Math.max(0, (w - W * k) / 2) + 'px'; $('scale').textContent = k < .995 ? `Shown at ${Math.round(k * 100)} percent` : 'True size'; all('[data-wide]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.wide === g().wide)));
+  if (!onSite()) return; const s = $('home'), W = (full ? 0 : g().wide) || s.clientWidth, w = s.clientWidth, h = s.clientHeight; if (!w) return; const k = Math.min(1, w / W), f = $('homeFrame').style; f.width = W + 'px'; f.height = Math.round(h / k) + 'px'; f.transform = `scale(${k})`; f.left = Math.max(0, (w - W * k) / 2) + 'px'; $('scale').textContent = k < .995 ? `Shown at ${Math.round(k * 100)} percent` : 'True size'; all('[data-wide]').forEach((b) => b.setAttribute('aria-pressed', String(+b.dataset.wide === g().wide)));
 }
 function showView(v) { st.set({ view: v }); all('[data-view]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.view === v))); $('app').classList.toggle('onsite', v === 'site'); $('home').hidden = v !== 'site'; $('stage').hidden = v === 'site'; fit(); paint(); if (v === 'site') pose(true); }
 function compareBar() { const o = !!other(); $('which').hidden = !o; all('[data-which]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.which === live))); $('which').lastElementChild.textContent = otherName(); }
 function compareWith(id) { st.set({ compare: id }); $('compare').value = id; live = 'mine'; compareBar(); paint(); if (id && onSite()) say('Switch between Yours and ' + otherName() + ' under the page'); }
+
+// ---- full screen: the page as wide as his window, nothing scaled, so sizes are what a visitor sees
+let full = false, wasClose = false, asked = false;
+function goFull(on) {
+  if (on === full) return; full = on; const c = $('app').classList; c.toggle('full', on); c.remove('tuning', 'tucked'); tuneSync();
+  if (on) { wasClose = !onSite(); if (wasClose) showView('site'); const r = document.documentElement.requestFullscreen; asked = false; if (r) r.call(document.documentElement).then(() => { asked = true; if (!full) document.exitFullscreen?.().catch(() => {}); }, () => {}); $('noFull').focus({ preventScroll: true }); } // where the browser says no, it still fills the window
+  else { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); if (wasClose) showView('close'); $('goFull').focus({ preventScroll: true }); }
+  fit(); fullBar(); if (onSite()) pose(true);
+}
+const tuneSync = () => { const c = $('app').classList; $('tune').setAttribute('aria-pressed', String(c.contains('tuning'))); $('tuck').textContent = c.contains('tucked') ? 'Show the bar' : 'Hide'; };
+const looks = () => [...STARTS, ...g().versions]; function nextLook(d) { const l = looks(), i = l.findIndex((q) => q.id === g().from), q = l[(i + d + l.length) % l.length]; begin(q.s, q.id); }
+const across = () => { const d = el('div'); d.style.cssText = 'position:fixed;left:-9999px;top:0;font-family:var(--font)'; document.body.append(d); const v = still(d, toCursor(S, find), 'pill', wordsFor(S, card)), n = Math.round(Math.max(...v.size)); d.remove(); return n; };
+function resize(d) { const n = across(); change({ labelSize: Math.max(1, inRange('labelSize', n + d)) }, 'fullsize' + (held ? '' : d), true); if (across() === n && d < 0) say('It is as small as its words allow. Make the text smaller or shorter to go further.'); }
+function fullBar() { if (!full) return; $('lookName').textContent = nameOf(g().from); const on = labelled(S, card); $('sizer').hidden = !on; if (on) $('sizeNow').textContent = across() + ' px'; }
 
 // ---- controls
 const rows = [], RESET = icon('<path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/>'), shown = (i, v) => +(+v).toFixed(i.step < .1 ? 2 : i.step < 1 ? 1 : 0);
@@ -107,7 +122,7 @@ const fitsAs = (s) => { const q = find(s.labelShape), f = s.labelFit || (q?.fit 
 function set(i, v, key = i.k) {
   if (i.card) { card = i.card; tell({ pose: 'label', which: card }); }
   if (i.k === 'dotShape') return change({ dotShape: v, dotHold: v === 'pointer' ? 'corner' : S.dotShape === 'pointer' ? 'middle' : S.dotHold }, key + Date.now()); // an arrow points with its tip
-  if (i.k === 'labelShape') return change({ labelShape: v, labelFit: '' }, key + Date.now()); // each shape starts with the fit that suits it
+  if (i.k === 'labelShape') return change({ labelShape: v, labelFit: S.labelSize && find(v)?.fit === 'all' ? 'own' : '' }, key + Date.now()); // each shape starts with the fit that suits it; at a size of its own it keeps its proportions
   if (i.k === 'side') return change({ side: v, dotStays: v === 'middle' ? false : S.side === 'middle' ? true : S.dotStays, inside: v === 'middle' ? S.inside : S.side === 'middle' ? true : S.inside }, key + (held ? '' : Date.now()));
   change({ [i.k]: v }, key);
 }
@@ -282,6 +297,10 @@ window.__mouse = { ready: false, get S() { return S; }, set: (p) => change(p, 't
 addEventListener('message', heard); $('homeFrame').src = 'home/page.html'; setTimeout(() => { if (!ready) $('says').textContent = 'Your home page did not load here. Reload this page to try again.'; }, 20000);
 $('undo').onclick = () => step(past, future); $('redo').onclick = () => step(future, past); $('compare').oninput = (e) => compareWith(e.target.value); $('saveNew').onclick = saveNew; $('saveOver').onclick = saveOver; $('send').onclick = sendBack;
 all('[data-view]').forEach((b) => { b.onclick = () => showView(b.dataset.view); }); all('[data-wide]').forEach((b) => { b.onclick = () => { st.set({ wide: +b.dataset.wide }); fit(); }; }); all('[data-which]').forEach((b) => { b.onclick = () => { live = b.dataset.which; compareBar(); sent = ''; paint(); playNow('open'); }; });
+$('goFull').onclick = () => goFull(true); $('noFull').onclick = () => goFull(false); $('lookBack').onclick = () => nextLook(-1); $('lookOn').onclick = () => nextLook(1); $('smaller').onclick = () => resize(-4); $('bigger').onclick = () => resize(4); $('tune').onclick = () => { $('app').classList.toggle('tuning'); tuneSync(); paintAll(); }; $('tuck').onclick = () => { $('app').classList.toggle('tucked'); $('app').classList.remove('tuning'); tuneSync(); };
+document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && asked && full) { asked = false; goFull(false); } }); // Escape, or the browser's own way out
+document.addEventListener('click', (e) => { if (full && e.target.closest('[data-collapse=panel]')) { e.stopPropagation(); $('app').classList.remove('tuning'); tuneSync(); } }, true);
+document.addEventListener('keydown', (e) => { if (e.metaKey || e.ctrlKey || e.altKey || document.querySelector('dialog[open]') || /^(text|number)$/.test(e.target.type) || /^(TEXTAREA|SELECT)$/.test(e.target.tagName)) return; if (e.key === 'Escape' && full) goFull(false); if (e.key.toLowerCase() === 'f') goFull(!full); });
 $('tour').onclick = () => { if (playing) return tell({ stop: 1 }); if (calm.matches) return say('Your computer asks for less motion, so this does not play. Move your own mouse over the page instead.'); if (touchOn) $('finger').onclick(); playNow('tour'); };
 $('finger').hidden = !(matchMedia('(any-pointer: coarse)').matches); $('finger').onclick = () => { touchOn = !touchOn; $('finger').setAttribute('aria-pressed', String(touchOn)); $('finger').textContent = touchOn ? 'Stop using a finger' : 'Move it with a finger'; tell({ touch: touchOn ? 1 : 0 }); if (touchOn) say('Slide a finger over the page. The cursor sits just above it.'); else pose(true); };
 const menu = (o) => { $('fileMenu').hidden = !o; $('files').setAttribute('aria-expanded', String(o)); }; $('files').onclick = (e) => { e.stopPropagation(); menu($('fileMenu').hidden); }; document.addEventListener('click', () => menu(false)); addEventListener('blur', () => menu(false));
