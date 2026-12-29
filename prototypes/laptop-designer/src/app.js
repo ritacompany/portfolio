@@ -16,10 +16,10 @@ const g = () => st.get(), presetOf = (id) => PRESETS.find((p) => p.id === id), s
 // the page used to start from the laptop on the site; anyone still on that start moves to his own laptop, so resets go there. Nothing on screen changes
 if (!g().home) st.set({ home: 1, from: g().from === 'today' ? 'mine' : g().from });
 const OWN = PRESETS.filter((p) => p.own).map((p, i) => ({ id: p.id, name: p.name, s: clean(p.s), root: p.id, at: p.at || i + 1 })), atHome = (from, s) => (from === 'mine' && sameLook(clean(s), OWN[0].s) ? OWN[0].id : from);
-// the first drawings of the six old laptops were redone: a preset that still holds the first drawing, under its own name, takes the new one.
+// the six old laptops were redone, then given backs: a preset that still holds an earlier drawing, under its own name, takes the new one.
 // One he changed or renamed no longer matches this print of the first drawing, so it is left alone
-const FIRST = { beige: '1dpqelg', toshiba: 'u6rze6', duo: '16q1ip6', titanium: '1ctkcuk', powerbook: '1x1p34', letsnote: '1oh6tnc' }, print = (s) => { let q = 5381; for (const c of Object.keys(s || {}).sort().map((k) => k + '=' + s[k]).join()) q = Math.imul(q, 33) ^ c.charCodeAt(0) | 0; return (q >>> 0).toString(36); };
-const redrawn = (id, s) => FIRST[id] && print(s) === FIRST[id], renew = (v) => { const n = redrawn(v.id, v.s) && OWN.find((q) => q.id === v.id); return n && v.name === n.name ? { ...v, s: n.s, at: n.at } : v; };
+const FIRST = { beige: ['1dpqelg', '1tbr7x2'], toshiba: ['u6rze6', 'mgck3c'], duo: ['16q1ip6', '3n16h5'], titanium: ['1ctkcuk', '177aush'], powerbook: ['1x1p34', 'gdbpwe'], letsnote: ['1oh6tnc', '1i39nei'] }, print = (s) => { let q = 5381; for (const c of Object.keys(s || {}).sort().map((k) => k + '=' + s[k]).join()) q = Math.imul(q, 33) ^ c.charCodeAt(0) | 0; return (q >>> 0).toString(36); };
+const redrawn = (id, s) => !!FIRST[id]?.includes(print(s)), renew = (v) => { const n = redrawn(v.id, v.s) && OWN.find((q) => q.id === v.id); return n && v.name === n.name ? { ...v, s: n.s, at: n.at } : v; };
 if (g().versions.some((v) => renew(v) !== v)) st.set({ versions: g().versions.map(renew) }); if (redrawn(g().from, g().s)) st.set({ s: OWN.find((q) => q.id === g().from).s });
 const byAge = (a, b) => a.at - b.at, unseen = OWN.filter((v) => !g().gone.includes(v.id) && !g().versions.some((q) => q.id === v.id)); if (unseen.length || !g().seeded) st.set({ seeded: 1, versions: [...unseen, ...g().versions].sort(byAge), from: g().seeded ? g().from : atHome(g().from, g().s) });
 let S = clean(g().s), hover = 0, hoverTo = 0, look = null, close = 1, pan = [0, 0], A, B, T;
