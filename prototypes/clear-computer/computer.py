@@ -2,7 +2,7 @@
 # Sizes were worked out from the photo: seen from 32 degrees to the side and 18 above. Centimetres.
 # Usage: python computer.py <laptop-designer folder> <out.png> key=value...   (spin tip close aim=x,y,z size samples bg)
 import os, sys
-here = os.path.dirname(os.path.abspath(__file__)); A = dict(finish='clear', tint='#ffffff', deep='0', bg='#bdbebb', spin='32', tip='18', close='1', aim='-.5,0,22.6', size='735', samples='48', blend='', tex='', stage='grey', frames='0', only=''); des, out = sys.argv[1:3]; A.update(a.split('=', 1) for a in sys.argv[3:])
+here = os.path.dirname(os.path.abspath(__file__)); A = dict(finish='clear', tint='#ffffff', deep='0', bg='#bdbebb', spin='32', tip='18', close='1', aim='-.5,0,22.6', size='735', samples='48', blend='', tex='', stage='grey', frames='0', only='', keys='mixed', bold='.95'); des, out = sys.argv[1:3]; A.update(a.split('=', 1) for a in sys.argv[3:])
 cdir = os.path.join(here, '../laptop-clear'); sys.argv = [sys.argv[0], des, os.path.join(cdir, 'settings.json'), out]; src = open(os.path.join(cdir, 'clear.py')).read(); exec(compile(src[:src.index('# ---- base: a hollow clear case')], 'clear.py', 'exec')); FROST, IOR, tex = False, 1.49, ''
 s_ = open(os.path.join(cdir, 'real/laptop.py')).read(); exec(compile(s_[s_.index('# ---- materials'):s_.index('# ---- moulding')], 'materials', 'exec'))
 CASE = poly('case', 0, 0, .035); FINE = poly('fine', 0, 0, .1); KW_, KB_ = solid_('white key', '#e9e8e3', .42, 0, .25, 90, .0015), solid_('black key', '#121214', .42, 0, .25, 90, .0015); GREY = solid_('grey', '#2b2d31', .45); DARK = solid_('dark', '#060607', .34, 0, .1, 30, .002); PLAS = solid_('black', '#08080a', .45, 0, .3, 90, .002); INK = solid_('ink', '#d6d7d3', .6); BLU, ORG, RED2 = solid_('blue', '#3f6fb5', .4), solid_('orange', '#d9925a', .4), solid_('red', '#c0312f', .4)
@@ -112,15 +112,16 @@ for y, q in ((-14, .5), (-7.4, .7)): cyl(q, 3.0, -20.6, y, 2.6, FINE); drop(q * 
 
 # ---- the keyboard: a full layout at real size. Tall dished keycaps, each row cut to its own height and slope, printed, on switches you can see from the side
 PB = picture('board', os.path.join(A['tex'], 'main.png'), .42, os.path.join(A['tex'], 'main-h.png')) if A['tex'] else solid_('board', '#10241c', .45)
-CAP, CAPB = solid_('cap', '#dcdad2', .5, 0, .35, 150, .0011), solid_('cap black', '#131314', .5, 0, .35, 150, .0011); INKD, INKL = solid_('print dark', '#29292b', .55), solid_('print light', '#d2d2cd', .55)
+CAP, CAPB = solid_('cap', '#dcdad2', .5, 0, .35, 150, .0011), solid_('cap black', '#131314', .5, 0, .35, 150, .0011); INKD, INKL = solid_('print dark', '#161618', .55), solid_('print light', '#eeeeea', .55); CAPG = solid_('cap grey', '#85878a', .5, 0, .35, 150, .0011)
 SCULPT = [(1.34, -.20), (1.34, -.20), (1.16, -.11), (1.06, .0), (1.12, .10), (1.12, .10)]  # height and slope, back row to front
 glyph_ = {}
-def loops_of(c):  # one letter as clean flat triangles, 1 unit tall
-    if c in glyph_: return glyph_[c]
+def loops_of(c, thin=False):  # one letter as clean flat triangles, 1 unit tall
+    key_ = (c, thin)
+    if key_ in glyph_: return glyph_[key_]
     import pathops
     A_, B_ = L.DATA['thin'].get(c), L.DATA['heavy'].get(c)
-    if not A_: glyph_[c] = (.3, [], []); return glyph_[c]
-    k = .42; mix_ = lambda a, b: a + (b - a) * k; path = pathops.Path(); pen = path.getPen()
+    if not A_: glyph_[key_] = (.3, [], []); return glyph_[key_]
+    k = float(A['bold']) * (.62 if thin else 1); mix_ = lambda a, b: a + (b - a) * k; path = pathops.Path(); pen = path.getPen()
     for a, b in zip(A_[1], B_[1]):
         q = [(mix_(u[0], v[0]) * 1000, mix_(u[1], v[1]) * 1000) for u, v in zip(a, b)]
         if len(q) > 2: pen.moveTo(q[0]); [pen.lineTo(z) for z in q[1:]]; pen.closePath()
@@ -128,13 +129,14 @@ def loops_of(c):  # one letter as clean flat triangles, 1 unit tall
     for c_ in path.contours:
         q = [z for _, w in c_.segments for z in w]; q = q[:-1] if q and q[0] == q[-1] else q
         if len(q) > 2: sp = cu.splines.new('POLY'); sp.points.add(len(q) - 1); sp.use_cyclic_u = True; [setattr(a, 'co', (z[0] / 1000, z[1] / 1000, 0, 1)) for a, z in zip(sp.points, q)]
-    o = link(bpy.data.objects.new('g', cu)); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); glyph_[c] = (mix_(A_[0], B_[0]), [tuple(v.co) for v in me.vertices], [tuple(f.vertices) for f in me.polygons]); bpy.data.objects.remove(o); return glyph_[c]
+    o = link(bpy.data.objects.new('g', cu)); bpy.context.view_layer.update(); me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); glyph_[key_] = (mix_(A_[0], B_[0]), [tuple(v.co) for v in me.vertices], [tuple(f.vertices) for f in me.polygons]); bpy.data.objects.remove(o); return glyph_[key_]
 def dense(w, h, r, n):  # a rounded outline with points along its straight sides too, so the dished top is a true curve
     P_ = ring(w, h, r, n); out_ = []
     for a, b in zip(P_, P_[1:] + P_[:1]): k_ = 9 if math.hypot(a[0] - b[0], a[1] - b[1]) > .3 * min(w, h) or (n == 5 and P_.index(a) % 6 == 5) else 1; out_ += [(a[0] + (b[0] - a[0]) * f / k_, a[1] + (b[1] - a[1]) * f / k_) for f in range(k_)]
     return out_
 prints = {0: ([], []), 1: ([], [])}
 def keycap(x, y, wu, row, label, dark, sit):
+    dark = {'white': False, 'grey': False, 'black': True}.get(A['keys'], dark); body = CAPG if A['keys'] == 'grey' else CAPB if dark else CAP
     w, e = wu * U1 - .095, U1 - .095; h, sl = SCULPT[row]; tw, te = w - .52, e - .56; space = label == ' '; dish = -.05 if space else .085; hx, hy = tw / 2, te / 2
     top = lambda a, b: h - b * sl - dish * (1 - min(1, ((a / hx) ** 2 if wu < 1.4 else 0) + (b / hy) ** 2)); bm = bmesh.new(); R_ = []
     for k in range(7): t = k / 6; q = t ** .8; R_.append([(a, b, t * (h - .07 - b * sl) if t else 0) for a, b in dense(w + (tw + .1 - w) * q, e + (te + .1 - e) * q, .13 + .12 * q, 5)])
@@ -142,16 +144,16 @@ def keycap(x, y, wu, row, label, dark, sit):
     for f in (.94, .86, .76, .64, .5, .35, .18): R_.append([(a * f, b * f, top(a * f, b * f)) for a, b in dense(tw, te, .25, 5)])
     V = [[bm.verts.new(v) for v in r_] for r_ in R_]
     for A_, B_ in zip(V, V[1:]): [bm.faces.new((A_[i - 1], A_[i], B_[i], B_[i - 1])) for i in range(len(A_))]
-    bm.faces.new(V[-1]); bm.faces.new(V[0][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); me = bpy.data.meshes.new('cap'); bm.to_mesh(me); bm.free(); [setattr(f, 'use_smooth', True) for f in me.polygons]; me.materials.append(CAPB if dark else CAP); o = link(bpy.data.objects.new('cap', me), kb); o.location = (x, y, sit)
-    pv, pf = prints[1 if dark else 0]
+    bm.faces.new(V[-1]); bm.faces.new(V[0][::-1]); bmesh.ops.recalc_face_normals(bm, faces=bm.faces); me = bpy.data.meshes.new('cap'); bm.to_mesh(me); bm.free(); [setattr(f, 'use_smooth', True) for f in me.polygons]; me.materials.append(body); o = link(bpy.data.objects.new('cap', me), kb); o.location = (x, y, sit)
+    pv, pf = prints[1 if dark or A['keys'] == 'grey' else 0]
     def word(s, size, px, py, al):  # print follows the dished top
-        ad = [loops_of(c)[0] * size + .012 for c in s]; u_ = px - sum(ad) * (.5 if al == 0 else 0 if al < 0 else 1)
-        for c, n in zip(s, ad): _, vs, fs = loops_of(c); b0 = len(pv); pv.extend([(x + u_ + a * size, y + py + b * size, sit + top(u_ + a * size, py + b * size) + .006) for a, b, _ in vs]); pf.extend([tuple(b0 + i for i in f) for f in fs]); u_ += n
-    if isinstance(label, tuple): word(label[0], .40, -hx + .16, hy - .46, -1); word(label[1], .40, -hx + .16, -hy + .16, -1)
+        small = size < .35; ad = [loops_of(c, small)[0] * size + (.022 if small else .012) for c in s]; u_ = px - sum(ad) * (.5 if al == 0 else 0 if al < 0 else 1)
+        for c, n in zip(s, ad): _, vs, fs = loops_of(c, small); b0 = len(pv); pv.extend([(x + u_ + a * size, y + py + b * size, sit + top(u_ + a * size, py + b * size) + .006) for a, b, _ in vs]); pf.extend([tuple(b0 + i for i in f) for f in fs]); u_ += n
+    if isinstance(label, tuple): word(label[0], .42, -hx + .15, hy - .46, -1); word(label[1], .42, -hx + .15, -hy + .13, -1)
     elif label in ('up', 'down', 'left', 'right'): a0 = dict(up=1, left=2, down=3, right=0)[label] * pi / 2; b0 = len(pv); pv.extend([(x + .17 * math.cos(a0 + q * 2 * pi / 3), y + .17 * math.sin(a0 + q * 2 * pi / 3), sit + top(0, 0) + .012) for q in range(3)]); pf.append((b0, b0 + 1, b0 + 2))
-    elif len(label) == 1 and label != ' ': word(label, .56, -hx + .15, hy - .56, -1)
-    elif label.strip(): word(label, .27, -hx + .13, -hy + .15 if wu > 1.1 else hy - .36, -1)
-    if label in ('F', 'J'): box(x, y - hy + .2, sit + top(0, -hy + .2) - .01, .36, .05, .035, CAP, kb, .01)
+    elif len(label) == 1 and label != ' ': word(label, .62, -hx + .15, hy - .60, -1)
+    elif label.strip(): word(label, .31, -hx + .1, -hy + .15 if wu > 1.1 else hy - .36, -1)
+    if label in ('F', 'J'): box(x, y - hy + .2, sit + top(0, -hy + .2) - .01, .36, .05, .035, body, kb, .01)
     if label == 'caps lock': rod(.055, .04, x + hx - .2, y + hy - .2, sit + top(hx - .2, hy - .2) + .0, solid_('led', '#e9efe9', .3), kb, n=16, bevel=.01)
     for q in ([0] if wu < 2 else [-(3.0 if space else .62) * U1, 0, (3.0 if space else .62) * U1]):  # the switch under it
         big = q == 0; box(x + q, y, -WELL[2] + .12, 1.42 if big else .7, 1.42 if big else .9, .5, PLAS if big else MIST, kb, .06); box(x + q, y, -WELL[2] + .6, 1.02 if big else .4, 1.02 if big else .5, .16, SMOKE if big else CHR, kb, .05); box(x + q, y, -WELL[2] + .7, .42, .42, .34, ORG if big else CHR, kb, .03)

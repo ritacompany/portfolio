@@ -11,3 +11,5 @@ A 3D copy of the clear desktop computer in the photo Chadwick sent on 28 Decembe
 Light is traced through thick clear plastic (it bends light like acrylic, 1.49), so what is behind it shows through properly. That is too heavy to draw live in a browser, so the page turns through pictures of every angle.
 
 The keyboard is a full 87 key layout at real size: 1.905 cm from key to key, each row cut to its own height and slope, dished tops, printed letters and switches underneath, sunk into the case. He said the first one felt like a keychain. Its keys were 3 cm wide, all one shape and blank, which made the whole machine look tiny.
+
+Key colours: `keys=mixed|white|grey|black` (pictures of each in `pictures/keys/`), and `bold=.95` sets how heavy the print is.
