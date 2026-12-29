@@ -8,7 +8,7 @@ Nothing under `site/` is changed. It uses the laptop designer's look and way of 
 
 ## What is here
 
-- `engine/site-cursor.js` and `engine/site-cursor.css`: the cursor. This is the next version of `site/js/site-cursor.js` and of the "Site cursor" part of `site/css/components.css`. With nothing set it is today's cursor: `node checks/same-as-site.cjs` compares the two at 640 moments, in numbers and pixels. The tool and the page inside it both run this same file.
+- `engine/site-cursor.js` and `engine/site-cursor.css`: the cursor. This is the next version of `site/js/site-cursor.js` and of the "Site cursor" part of `site/css/components.css`. With nothing set it is today's cursor: `node checks/same-as-site.cjs` compares the two at 680 moments, in numbers and pixels. The tool and the page inside it both run this same file.
 - `src/settings.js`: every control with its name, range and today's value, the looks to start from, and `toCursor()`, which turns them into the cursor's own settings.
 - `src/shapes.js`: the shapes that come with it, and the search for clear space inside a shape where words fit.
 - `pack/make-pack.mjs`: made the big set of abstract shapes out of a Figma export. The shapes are not in this repo, which is public: they are in the private swipe repo, `resources/abstract-shapes/`, and `build.mjs` copies them to `page/pack.js` (not in git). Without that repo beside this one the tool still works, with its own shapes only.

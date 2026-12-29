@@ -53,4 +53,4 @@ export function check(q) {
 
 // the big set (Abstract Shapes by Woohoo), from pack.js beside the page. It is not in this repo: see README.md
 export const isPack = (id) => /^abs-\d{1,3}-\d$/.test(id);
-export const readPack = (p) => { const out = new Map(); (p?.shapes || []).forEach((v, i) => v.forEach(([d, w, h, rooms], k) => { if (safePath(d)) out.set(`abs-${i + 1}-${k + 1}`, { id: `abs-${i + 1}-${k + 1}`, n: i + 1, of: v.length, name: 'Abstract ' + (i + 1) + (v.length > 1 ? ', version ' + (k + 1) : ''), d, w, h, rooms, fit: 'own', slice: null, dot: true, label: rooms.length > 0 }); })); return out; };
+export const readPack = (p) => { const out = new Map(); (p?.shapes || []).forEach((v, i) => v.forEach(([d, w, h, rooms], k) => { if (safePath(d)) out.set(`abs-${i + 1}-${k + 1}`, { id: `abs-${i + 1}-${k + 1}`, n: i + 1, of: v.length, name: 'Abstract ' + (i + 1) + (v.length > 1 ? ', version ' + (k + 1) : ''), d, w, h, rooms, fit: 'own', slice: null, cap: 260, dot: true, label: rooms.length > 0 }); })); return out; };

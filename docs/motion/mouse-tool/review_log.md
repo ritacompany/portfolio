@@ -36,3 +36,19 @@ Fresh eyes: a Sonnet reviewer on 16 strips, the five big looks among them. It ca
 Fresh eyes: Chadwick, 29 December: "it shouldnt be big enough to hide it."
 - P1: the five shapes were 200 to 280 px and hid the laptop. They are 84 to 112 px now, looked at over the real laptop and phone. Fixed.
 - P1: black shapes ran into the black wave on the laptop's screen. Circle, arrow and flower are white now, like the dot they grow from. Fixed.
+
+## Round 6
+The new parts: layered shadows, abstract shapes, each card on its own, new hovers, turning. Own review of strips and pictures, then two fresh Sonnet testers.
+- P0: twists open and pops in swung the shape up to 160 px away from the mouse. It turns and pops round its middle now. Fixed, checked.
+- P0: turning did not turn. Fixed, checked.
+- P0: a very thin abstract shape grew to 1063 px to hold its words. 28 of the 873 versions are too thin for View case study, and they show without words, with a note in the tool. Fixed, checked.
+- P0: a wide pill cut off its words while turning. A pill stays level now, and every other shape makes room for the words at any angle. Fixed, checked.
+- P1: a green shape disappeared on the green laptop screen. The starting colours for each card are pink, white and yellow. Fixed.
+- P1: one colour for the whole mouse left the cards in their old colours. Fixed, checked.
+- P1: dark fill kept dark words. The words turn light when they could not be read. Fixed, checked.
+- P1: Send back left out colours that were on but not changed, and did not name the shadow. Fixed.
+- P2: picked tile out of view, version row pushing the list down, the look not marked as edited, small pictures cut off, words touching the stroke at the smallest size, bar on two rows at 1100 px, wrong hint, shadow buttons without names. Fixed.
+- Left: Escape leaves full screen with the controls open, because browsers do that themselves.
+- Left: the pretend mouse rests on a link while the Hover controls are open, so the change can be seen. It rests on a menu word now and not on the logo.
+- Left: a solid dot covers a short link word. That is what New size does; Frames it and Flips the colours keep the word readable.
+- The comparison with the site failed twice by a few faint pixels. The site compared with itself did the same, so the check takes the picture again when it differs, and a real difference still fails it.

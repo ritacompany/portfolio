@@ -506,6 +506,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 .wholes{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.sw1{width:32px;height:32px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(255,255,255,.22);position:relative;cursor:pointer}.sw1:hover{transform:scale(1.08)}.sw1:active{transform:scale(.96)}.sw1[aria-pressed=true]{outline:2px solid #fff;outline-offset:2px}.sw1:focus-visible{outline:2px solid #3b82f6;outline-offset:2px}.sw1.any{background:conic-gradient(#ff4d6d,#ffd23e,#3af146,#3e8bff,#7c5cff,#ff4d6d)}.sw1.any input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer}.sw1.any:focus-within{outline:2px solid #3b82f6;outline-offset:2px}
 .barclr{align-items:center;gap:8px;cursor:pointer}.barclr input{width:22px;height:22px;border-radius:50%;cursor:pointer}
 @media (max-width:900px){.sw1{width:44px;height:44px}.picked{height:44px}.bighead .tb{height:44px}.lots{max-height:280px}}
+@media (min-width:901px) and (max-width:1250px){.full.tuning #tour,.full.tuning .says{display:none!important}.full.tuning #lookName{min-width:120px;max-width:130px;overflow:hidden;text-overflow:ellipsis}}
 </style>
 </head>
 <body>
@@ -929,8 +930,8 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     // the size a shape needs so a box of words fits inside it, and where the middle of the words then sits
     // with a size of its own the shape only makes sure the words fit; the room round them is whatever is left
     const big = () => (now.kind ? O[now.kind + "Size"] : O.labelSize); // over a link or button the shape has that size, not the one for cards
-    const fitLabel = (tw, th) => { if (O.labelSpin && def(labelId())) tw = th = Math.hypot(tw, th); // room for the words at every angle
-      if (big()) { tw -= 2 * Math.max(0, O.padX - 4); th -= 2 * Math.max(0, O.padY - 4); } const q = fitWords(tw, th), k = big() / Math.max(q.w, q.h); if (!(k > 1)) return q;
+    const fitLabel = (tw, th) => { if (O.labelSpin && labelId() !== "pill" && labelId() !== "circle") tw = th = Math.hypot(tw, th); // room for the words at every angle
+      if (big()) { const m = 4 + O.labelLine; tw -= 2 * Math.max(0, O.padX - m); th -= 2 * Math.max(0, O.padY - m); } const q = fitWords(tw, th), k = big() / Math.max(q.w, q.h); if (!(k > 1)) return q;
       // bigger than the words need: they sit as near the middle as the shape allows, so they stay put from card to card
       const s = def(labelId()); let near = 9, at = {}; if (s && fitOf(s) === "own") { const K = big() / Math.max(s.w, s.h), a = tw / K, b = th / K, into = (c, lo, hi) => Math.max(lo, Math.min(hi, c)); for (const [x, y, w, h] of s.rooms) if (a <= w && b <= h) { const cx = into(s.w / 2, x + a / 2, x + w - a / 2) / s.w, cy = into(s.h / 2, y + b / 2, y + h - b / 2) / s.h, far = Math.hypot(cx - 0.5, cy - 0.5); if (far < near) { near = far; at = { cx, cy }; } } }
       return { ...q, ...at, w: q.w * k, h: q.h * k }; };
@@ -938,7 +939,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       const id = labelId(), s = def(id), fit = fitOf(s);
       if (!s) {
         // words close to a round end get a little more room there, so no letter meets the curve
-        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), px = big() ? Math.min(4, O.padX) : O.padX, py = big() ? Math.min(4, O.padY) : O.padY, room = R > py ? R - Math.sqrt(R * R - (R - py) ** 2) : 0;
+        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), px = big() ? Math.min(4 + O.labelLine, O.padX) : O.padX, py = big() ? Math.min(4 + O.labelLine, O.padY) : O.padY, room = R > py ? R - Math.sqrt(R * R - (R - py) ** 2) : 0;
         if (id !== "circle") return { w: room > px ? tw + 2 * (room - px) : tw, h: th };
         if (fit !== "own") return { w: tw * Math.SQRT2, h: th * Math.SQRT2 };
         const d = Math.hypot(tw, th); return { w: d, h: d };
@@ -993,7 +994,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     };
     // slow turning begins from the drawn angle once the shape has settled, and the next shape grows out of the angle it is at
     let spunAt = 0, turned = 0; const tilt = (list, w, h, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), f = ([x, y]) => { x = (x - 0.5) * w; y = (y - 0.5) * h; return [(x * c - y * s) / w + 0.5, (x * s + y * c) / h + 0.5]; }; return list.map((o) => ({ ...o, pts: o.pts.map(f), c: f(o.c) })); };
-    const spins = () => !quiet() && !still && (state === "pill" ? O.labelSpin : now.over ? 0 : O.dotSpin), angle = () => { const v = spins(); return v ? (((performance.now() - spunAt) / 1000) * v) % 360 : 0; };
+    const spins = () => !quiet() && !still && (state === "pill" ? (now.shape === "pill" ? 0 : O.labelSpin) : now.over ? 0 : O.dotSpin), angle = () => { const v = spins(); return v ? (((performance.now() - spunAt) / 1000) * v) % 360 : 0; };
     const run = () => { if (raf || !art) return; const f = () => { raf = 0; if (!root.isConnected) return; paint(); if (performance.now() < again || (spins() && root.classList.contains("is-shown"))) raf = requestAnimationFrame(f); else { again = 0; paint(); } }; raf = requestAnimationFrame(f); };
     const reshape = (id, w, h, turn, ms) => { // the outline to head for; from wherever it is now
       if (!art) return; const mid = goal && mix(progress()), was = mid && turned ? tilt(mid, now.w, now.h, turned) : mid, key = [id, turn].join(), same = goal && now.key === key && !from && !turned;
@@ -1056,10 +1057,14 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       root.style.mixBlendMode = look === "flip" ? "difference" : O.dotBlend === "normal" ? "" : O.dotBlend; W = w; H = h;
       reshape(id, w, h, bar || box ? 0 : O.dotTurn, ms);
     };
+    let bare = false;
     const layLabel = (ms) => {
       fillWords(now.text, now.icon); root.toggleAttribute("data-fill", !!now.fill);
       const id = labelId(), own = O.cardColors?.[now.card]; set("--cur-fill-color", own?.fill || O.fillColor); set("--cur-text-color", own?.text || O.textColor);
-      const q = fitLabel(...measure()), s = SIDES[O.side] || SIDES.middle, g = s[0] && s[1] ? O.gap * 0.7071 : O.gap; sizing(W, H, q.w, q.h); W = q.w; H = q.h;
+      let q = fitLabel(...measure()); const cap = def(id)?.cap;
+      // a shape too thin for these words would have to be huge to hold them, so it goes without them
+      bare = !!cap && Math.max(q.w, q.h) > Math.max(cap, big()); if (bare) { fillWords("", null); const d = def(id), k = (big() || 112) / Math.max(d.w, d.h); q = { w: d.w * k, h: d.h * k }; }
+      const s = SIDES[O.side] || SIDES.middle, g = s[0] && s[1] ? O.gap * 0.7071 : O.gap; sizing(W, H, q.w, q.h); W = q.w; H = q.h;
       set("--cur-pill-w", q.w + "px"); set("--cur-pill-h", q.h + "px"); set("--cur-cx", q.cx && Math.abs(q.cx - 0.5) > 0.001 ? q.cx * 100 + "%" : null); set("--cur-cy", q.cy && Math.abs(q.cy - 0.5) > 0.001 ? q.cy * 100 + "%" : null);
       set("--cur-pill-r", id === "pill" ? null : id === "circle" ? "50%" : id === "square" ? "0px" : O.labelRound + "px");
       flag("data-off", O.side !== "middle" || O.dotHold !== "middle"); set("--cur-ox", s[0] * (g + W / 2) + "px"); set("--cur-oy", s[1] * (g + H / 2) + "px");
@@ -1110,7 +1115,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       },
       // the size this label would have with other padding, for dragging its edges
       sizeWith(px, py) { const a = [O.padX, O.padY]; O.padX = px; O.padY = py; set("--cur-pad-x", px + "px"); set("--cur-pad-y", py + "px"); const q = fitLabel(...measure()); [O.padX, O.padY] = a; set("--cur-pad-x", a[0] + "px"); set("--cur-pad-y", a[1] + "px"); return [q.w, q.h]; },
-      options: O,
+      options: O, get bare() { return bare; },
       press(on) { root.classList.toggle("is-pressed", on); if (art) { again = performance.now() + Math.max(sp.ms, O.pressDur) + 80; run(); } },
       // the settings changed: draw the state it is in again, at once
       redraw() { vars(); clearTimeout(later); later = 0; for (const g of ghosts.splice(0)) g.remove(); for (const a of arriving) a.cancel(); arriving = []; flag("data-roll", false); if (!state || state === "hidden") return; root.classList.add("is-jump"); set("--cur-t", sp.ms + "ms"); state === "pill" ? layLabel(0) : layDot(0); void shape.offsetWidth; paint(); root.classList.remove("is-jump"); },
@@ -1316,12 +1321,12 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     { tab: "moves", id: "open", short: "Open", label: "Opening and closing", see: "label", play: "open", items: [one("open", "Opens", "grow", [["grow", "Grows from the dot"], ["unroll", "Unrolls sideways"], ["twist", "Twists open"], ["pop", "Pops in"], ["fade", "Fades in"], ["cut", "At once"]]), n("openSpeed", "Opening speed", 100, 20, 300, 5, { unit: "%", when: (s) => s.open !== "cut" }), one("close", "Closes", "grow", [["grow", "Shrinks to the dot"], ["unroll", "Rolls up"], ["twist", "Twists shut"], ["pop", "Pops out"], ["fade", "Fades out"], ["cut", "At once"]]), n("closeSpeed", "Closing speed", 100, 20, 300, 5, { unit: "%", when: (s) => s.close !== "cut" }), yes("drain", "Let the colour change slowly", false, { hint: "When this is off, the dot changes colour at once" })] },
     { tab: "moves", id: "arrive", short: "Words", label: "How the words arrive", see: "label", play: "open", items: [one("arrive", "Words", "fade", [["fade", "Fade in"], ["rise", "Rise up"], ["wipe", "Left to right"], ["letters", "Letter by letter"], ["none", "At once"]]), n("arriveAt", "Start after", 40, 0, 100, 1, { unit: "%", hint: "How open the shape is by then", when: (s) => s.arrive !== "none" }), n("arriveMs", "How long it takes", 200, 0, 1200, 10, { unit: "ms", when: (s) => s.arrive !== "none" })] },
     { tab: "moves", id: "swap", short: "Card to card", label: "From one card to the next", see: "label", play: "between", items: [one("swap", "The words", "cut", [["cut", "Change at once"], ["fade", "Cross over"], ["roll", "Roll up"], ["drop", "Roll down"], ["reopen", "Close and open"]])] },
-    { tab: "moves", id: "spin", short: "Turning", label: "Turning on its own", see: "label", note: "The shape turns slowly while the words stay still. A circle looks the same at every angle, so pick a shape with corners or petals.", items: [n("labelSpin", "On the cards", 0, -180, 180, 5, { unit: "°/s", hint: "Degrees a second. 0 is still" }), n("dotSpin", "The dot", 0, -180, 180, 5, { unit: "°/s" })] },
+    { tab: "moves", id: "spin", short: "Turning", label: "Turning on its own", see: "label", note: "The shape turns slowly while the words stay still. A pill stays level and a circle looks the same at every angle, so pick a shape with corners or petals.", items: [n("labelSpin", "On the cards", 0, -180, 180, 5, { unit: "°/s", hint: "Degrees a second. 0 is still" }), n("dotSpin", "The dot", 0, -180, 180, 5, { unit: "°/s" })] },
     { tab: "moves", id: "pull", short: "Pull", label: "Pulled to the card", see: "label", play: "open", items: [n("cardPull", "Drawn to the middle of the card", 0, 0, 100, 1, { unit: "%", ends: ["Stays on the mouse", "Stays in the middle"] })] },
     { tab: "click", id: "pdot", short: "Dot", label: "Pressing the dot", see: "dot", play: "press", items: [n("dotPress", "Pressed size", 20, 2, 200, 1, { unit: "px" }), yes("dotPressTint", "Change colour when pressed", false), col("dotPressColor", "Pressed colour", "#7c5cff", { when: (s) => s.dotPressTint })] },
     { tab: "click", id: "plabel", short: "On cards", label: "Pressing on a card", see: "label", play: "pressLabel", items: [one("press", "The press", "ripple", [["ripple", "Floods from the middle"], ["sweep", "Sweeps across"], ["fill", "Fades over"], ["none", "Only the size"]]), col("pressFill", "Pressed colour", "#e8e7ee", { when: (s) => s.press !== "none" }), col("pressText", "Pressed words", "#040405", { when: (s) => s.press !== "none" }), n("pressScale", "Pressed size", 98, 60, 130, 0.5, { unit: "%" }), n("pressDur", "How long it takes", 140, 0, 800, 10, { unit: "ms" }), yes("hold", "Stay pressed until the next page", true, { when: (s) => s.press !== "none" })] },
-    { tab: "over", id: "links", short: "Links", label: "Over a link", see: "link", note: "What the dot does over a link.", items: [one("linkLook", "The dot", "same", OVER), n("linkSize", "Size", 40, 4, 300, 1, { unit: "px", hint: "With words, it never gets too small for them", when: (s) => ["size", "ring", "soft", "flip", "words"].includes(s.linkLook) }), { k: "linkWord", label: "Words", type: "line", v: "Open", when: (s) => s.linkLook === "words" }, list("linkIcon", "Icon", "arrow up right", ICONS, { when: (s) => s.linkLook === "words" }), n("wrapPad", "Room round it", 10, 0, 60, 1, { unit: "px", when: (s) => s.linkLook === "wrap" }), n("wrapRound", "Corners", 14, 0, 60, 1, { unit: "px", when: (s) => s.linkLook === "wrap" }), yes("linkTint", "Its own colour", false, { when: (s) => dotted(s.linkLook) && s.linkLook !== "flip" }), col("linkColor", "Colour", "#3af146", { when: (s) => s.linkTint && dotted(s.linkLook) && s.linkLook !== "flip" }), { k: "linkShape", label: "Its own shape", type: "pick", part: "dot", none: "Same shape", v: "", when: (s) => dotted(s.linkLook) && !["wrap", "bar"].includes(s.linkLook) }] },
-    { tab: "over", id: "buttons", short: "Buttons", label: "Over a button", see: "button", note: "What the dot does over a button.", items: [one("buttonLook", "The dot", "same", OVER), n("buttonSize", "Size", 40, 4, 300, 1, { unit: "px", hint: "With words, it never gets too small for them", when: (s) => ["size", "ring", "soft", "flip", "words"].includes(s.buttonLook) }), { k: "buttonWord", label: "Words", type: "line", v: "Go", when: (s) => s.buttonLook === "words" }, list("buttonIcon", "Icon", "arrow up right", ICONS, { when: (s) => s.buttonLook === "words" }), yes("buttonTint", "Its own colour", false, { when: (s) => dotted(s.buttonLook) && s.buttonLook !== "flip" }), col("buttonColor", "Colour", "#3af146", { when: (s) => s.buttonTint && dotted(s.buttonLook) && s.buttonLook !== "flip" }), { k: "buttonShape", label: "Its own shape", type: "pick", part: "dot", none: "Same shape", v: "", when: (s) => dotted(s.buttonLook) && !["wrap", "bar"].includes(s.buttonLook) }] },
+    { tab: "over", id: "links", short: "Links", label: "Over a link", see: "link", note: "What the dot does over a link.", items: [one("linkLook", "The dot", "same", OVER), n("linkSize", "Size", 40, 4, 300, 1, { unit: "px", when: (s) => ["size", "ring", "soft", "flip", "words"].includes(s.linkLook) }), { k: "linkWord", label: "Words", type: "line", v: "Open", when: (s) => s.linkLook === "words" }, list("linkIcon", "Icon", "arrow up right", ICONS, { when: (s) => s.linkLook === "words" }), n("wrapPad", "Room round it", 10, 0, 60, 1, { unit: "px", when: (s) => s.linkLook === "wrap" }), n("wrapRound", "Corners", 14, 0, 60, 1, { unit: "px", when: (s) => s.linkLook === "wrap" }), yes("linkTint", "Its own colour", false, { when: (s) => dotted(s.linkLook) && s.linkLook !== "flip" }), col("linkColor", "Colour", "#3af146", { when: (s) => s.linkTint && dotted(s.linkLook) && s.linkLook !== "flip" }), { k: "linkShape", label: "Its own shape", type: "pick", part: "dot", none: "Same shape", v: "", when: (s) => dotted(s.linkLook) && !["wrap", "bar"].includes(s.linkLook) }] },
+    { tab: "over", id: "buttons", short: "Buttons", label: "Over a button", see: "button", note: "What the dot does over a button.", items: [one("buttonLook", "The dot", "same", OVER), n("buttonSize", "Size", 40, 4, 300, 1, { unit: "px", when: (s) => ["size", "ring", "soft", "flip", "words"].includes(s.buttonLook) }), { k: "buttonWord", label: "Words", type: "line", v: "Go", when: (s) => s.buttonLook === "words" }, list("buttonIcon", "Icon", "arrow up right", ICONS, { when: (s) => s.buttonLook === "words" }), yes("buttonTint", "Its own colour", false, { when: (s) => dotted(s.buttonLook) && s.buttonLook !== "flip" }), col("buttonColor", "Colour", "#3af146", { when: (s) => s.buttonTint && dotted(s.buttonLook) && s.buttonLook !== "flip" }), { k: "buttonShape", label: "Its own shape", type: "pick", part: "dot", none: "Same shape", v: "", when: (s) => dotted(s.buttonLook) && !["wrap", "bar"].includes(s.buttonLook) }] },
     { tab: "over", id: "text", short: "Text", label: "Over text", see: "text", note: "Boxes you can type in always keep the computer cursor.", items: [one("textLook", "The dot", "same", [OVER[0], OVER[1], ["bar", "Upright line"], ...OVER.slice(4)]), n("textSize", "Size", 28, 4, 300, 1, { unit: "px", when: (s) => ["size", "ring", "soft", "flip", "bar"].includes(s.textLook) }), yes("textTint", "Its own colour", false, { when: (s) => dotted(s.textLook) && s.textLook !== "flip" }), col("textLookColor", "Colour", "#3af146", { when: (s) => s.textTint && dotted(s.textLook) && s.textLook !== "flip" }), { k: "textShape", label: "Its own shape", type: "pick", part: "dot", none: "Same shape", v: "", when: (s) => dotted(s.textLook) && !["wrap", "bar"].includes(s.textLook) }] }
   ];
   var hasIcon = (s) => [0, 1, 2].some((i) => s["icon" + i] !== "none");
@@ -1354,7 +1359,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     const pc = (v) => v / 100, used = {};
     for (const k of SHAPE_KEYS.map((q) => s[q])) {
       const q = find2?.(k);
-      if (q) used[k] = { d: q.d, w: q.w, h: q.h, rooms: q.rooms, fit: q.fit, slice: q.slice || null, most: q.most || 6 };
+      if (q) used[k] = { d: q.d, w: q.w, h: q.h, rooms: q.rooms, fit: q.fit, slice: q.slice || null, most: q.most || 6, ...q.cap ? { cap: q.cap } : {} };
     }
     const by = (p) => Object.fromEntries(CARDS.map(([id], i) => [id, p === "word" ? s[p + i].trim() : s[p + i]])), same2 = ["dot", "dotPress", "dotShape", "dotTurn", "dotHold", "dotColor", "dotLine", "dotLineColor", "dotClear", "dotBlend", "shadowY", "shadowBlur", "stiffness", "damping", "mass", "linkLook", "linkSize", "buttonLook", "buttonSize", "textLook", "textSize", "showHow", "showMs", "idle", "card", "iconSize", "iconGap", "iconSide", "fontSize", "weight", "lines", "labelShape", "labelFit", "labelSize", "glass", "labelRound", "padX", "padY", "labelLine", "labelShadow", "labelBlend", "lineColor", "textColor", "side", "gap", "dotStays", "pinColor", "inside", "shadowKind", "shadowAngle", "shadowColor", "dotSpin", "labelSpin", "linkShape", "buttonShape", "textShape", "linkWord", "buttonWord", "linkIcon", "buttonIcon", "wrapPad", "wrapRound", "open", "close", "drain", "arrive", "arriveMs", "swap", "press", "pressDur", "pressFill", "pressText", "hold"];
     return { ...Object.fromEntries(same2.map((k) => [k, s[k]])), dotOpacity: pc(s.dotOpacity), shadow: pc(s.shadow), beat: s.runs === "beat" ? s.beat : 0, lerp: pc(s.lerp), swing: pc(s.swing), openSpeed: pc(s.openSpeed), closeSpeed: pc(s.closeSpeed), arriveAt: pc(s.arriveAt), pressScale: pc(s.pressScale), track: pc(s.track), caps: { upper: true, typed: false, lower: "lowercase" }[s.caps], fillColor: s.labelClear ? "transparent" : s.fillStrength < 100 ? s.fillColor + Math.round(s.fillStrength * 2.55).toString(16).padStart(2, "0") : s.fillColor, cardShapes: by("shape"), cardColors: Object.fromEntries(CARDS.map(([id], i) => [id, s["tint" + i] ? { fill: s["fill" + i], text: s["ink" + i] } : null])), cardPull: pc(s.cardPull), dotPressColor: s.dotPressTint ? s.dotPressColor : null, linkColor: s.linkTint ? s.linkColor : null, buttonColor: s.buttonTint ? s.buttonColor : null, textLookColor: s.textTint ? s.textLookColor : null, words: by("word"), icons: by("icon"), shapes: used };
@@ -1851,7 +1856,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   var readPack = (p) => {
     const out = /* @__PURE__ */ new Map();
     (p?.shapes || []).forEach((v, i) => v.forEach(([d, w2, h, rooms], k) => {
-      if (safePath(d)) out.set(`abs-${i + 1}-${k + 1}`, { id: `abs-${i + 1}-${k + 1}`, n: i + 1, of: v.length, name: "Abstract " + (i + 1) + (v.length > 1 ? ", version " + (k + 1) : ""), d, w: w2, h, rooms, fit: "own", slice: null, dot: true, label: rooms.length > 0 });
+      if (safePath(d)) out.set(`abs-${i + 1}-${k + 1}`, { id: `abs-${i + 1}-${k + 1}`, n: i + 1, of: v.length, name: "Abstract " + (i + 1) + (v.length > 1 ? ", version " + (k + 1) : ""), d, w: w2, h, rooms, fit: "own", slice: null, cap: 260, dot: true, label: rooms.length > 0 });
     }));
     return out;
   };
@@ -2320,7 +2325,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   }
   function fullBar() {
     if (!full) return;
-    $("lookName").textContent = nameOf(g().from);
+    $("lookName").textContent = nameOf(g().from) + (same(start(), S) ? "" : ", edited");
     const on = labelled(S, card);
     $("sizer").hidden = !on;
     $("barColour").value = S.fillColor;
@@ -2340,6 +2345,13 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       tell({ pose: "label", which: card });
     }
     if (i.k === "dotShape") return change({ dotShape: v, dotHold: v === "pointer" ? "corner" : S.dotShape === "pointer" ? "middle" : S.dotHold }, key + Date.now());
+    if (/^(labelShape|shape\d)$/.test(i.k) && isPack(v) && S.lines === 1) return change({ [i.k]: v, lines: 2, ...i.k === "labelShape" ? { labelFit: "" } : {} }, key + Date.now());
+    const ink = i.k === "fillColor" ? "textColor" : /^fill\d$/.test(i.k) ? "ink" + i.k.slice(-1) : "";
+    if (ink && !readable(v, S[ink])) return change({ [i.k]: v, [ink]: contrast(v) }, key);
+    if (i.k === "dotLine" && !v && S.dotClear) {
+      say("With no fill and no stroke there would be nothing to see, so a thin stroke stays");
+      return change({ dotLine: 0.5 }, key);
+    }
     if (i.k === "labelShape") return change({ labelShape: v, labelFit: S.labelSize && find(v)?.fit === "all" ? "own" : "" }, key + Date.now());
     if (i.k === "lineColor" && !S.labelLine) return change({ lineColor: v, labelLine: 2 }, key);
     if (i.k === "dotLineColor" && !S.dotLine) return change({ dotLineColor: v, dotLine: 2 }, key);
@@ -2409,8 +2421,19 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     }];
   };
   var shapeRows = [];
+  var shine = (h) => {
+    const [r, q, b] = [1, 3, 5].map((i) => {
+      const c = parseInt(h.slice(i, i + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * q + 0.0722 * b;
+  };
+  var readable = (a, b) => {
+    const [x, y] = [shine(a), shine(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05) >= 3;
+  };
   var contrast = (v) => lum(v) > 0.55 ? "#040405" : "#ffffff";
-  var wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(v), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false }, key, true);
+  var wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(v), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false, ...Object.fromEntries(["tint0", "tint1", "tint2", "linkTint", "buttonTint", "textTint", "dotPressTint"].map((k) => [k, false])) }, key, true);
   var tileOf = (q, i, name) => {
     const b = button("swb", void 0, () => set(i, q.id));
     b.dataset.v = q.id;
@@ -2434,7 +2457,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       set(i, l[Math.floor(Math.random() * l.length)].id);
       main.sync(true);
     }));
-    big.append(head, turns, lots);
+    big.append(head, lots, turns);
     main.fill = () => {
       box.textContent = "";
       if (i.none) {
@@ -2470,7 +2493,6 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
           b.title = b.ariaLabel = "Abstract " + s.n;
           lots.append(b);
         }
-        head.firstChild.textContent = seen.size + " abstract shapes";
         jump = true;
       }
       let on = null;
@@ -2479,7 +2501,9 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
         if (yes2) on = b;
         b.setAttribute("aria-pressed", String(yes2));
       }
-      if (on && jump) lots.scrollTop = on.offsetTop - lots.offsetTop - 60;
+      head.firstChild.textContent = lots.children.length + " abstract shapes" + (q ? `, this is ${q.n}` : "");
+      if (on && (jump || lots.dataset.on !== v && (on.offsetTop < lots.scrollTop || on.offsetTop + on.offsetHeight > lots.scrollTop + lots.clientHeight))) lots.scrollTop = on.offsetTop - 60;
+      lots.dataset.on = v;
       turns.hidden = !q || q.of < 2;
       const key = q ? String(q.n) : "";
       if (turns.dataset.n !== key) {
@@ -2652,6 +2676,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       const bs = SHADOWS.map(([id2, name, s]) => {
         const b = button("swb", void 0, () => change(s, "shade" + id2)), pic = el("span", "show light"), z = el("span", "zoomed");
         b.dataset.shade = id2;
+        b.setAttribute("aria-label", name);
         pic.append(z);
         b.append(pic, el("span", "", name));
         box.append(b);
@@ -2892,7 +2917,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
         const r = Math.min(S.labelRound, v.size[1] / 2) * k;
         corner.hidden = S.labelShape !== "round";
         at2(corner, W / 2 - a / 2 + r * 0.6 + 4, H / 2 - b / 2 + r * 0.6 + 4);
-        says.textContent = `${Math.round(v.size[0])} by ${Math.round(v.size[1])} px on the page${whole() ? ". Drag an edge to make all of it bigger or smaller." : ", with these words. Give it a size below to make it bigger than they need."}`;
+        says.textContent = v.bare ? "This shape is too thin for these words, so it shows without them. Pick a fuller one, or make the words shorter or smaller." : `${Math.round(v.size[0])} by ${Math.round(v.size[1])} px on the page${whole() ? ". Drag an edge to make all of it bigger or smaller." : ", with these words. Give it a size below to make it bigger than they need."}`;
       };
       return box;
     },
@@ -3080,6 +3105,11 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     showTab();
   }
   function syncPanel() {
+    for (const b of all(".look[aria-current=true]")) {
+      const i = b.querySelector("i.ed"), yes2 = !same(start(), S);
+      if (yes2 && !i) b.append(el("i", "ed", "Edited"));
+      if (!yes2 && i) i.remove();
+    }
     const q = start();
     for (const r of rows) {
       r.sync(S[r.i.k]);
@@ -3175,6 +3205,8 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       act("Delete", () => remove(v));
       vs.append(a);
     }
+    panelDue = true;
+    paint();
     options();
     strip();
     compareBar();
@@ -3454,10 +3486,12 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     setTimeout(() => URL.revokeObjectURL(a.href), 5e3);
   }
   var plain = (i, v) => i.type === "switch" ? v ? "on" : "off" : i.type === "shapes" || i.type === "pick" ? shape(v)?.name || v || "same as the rest" : i.type === "shadows" ? { single: "one layer", smooth: "soft layers", close: "soft layers, dark at the edge", hard: "hard edge" }[v] : i.type === "line" ? '"' + v + '"' : i.type === "words" ? v.trim() ? '"' + v + '"' : "no words" : i.k === "labelFit" ? { middle: "stretch the middle", all: "stretch all of it", own: "keep its shape", "": "as the shape likes it" }[v] : i.options ? (i.options.find((o) => o[0] === v) || ["", v])[1] : i.min !== void 0 ? shown(i, v) + (i.unit ? (/^[°%]/.test(i.unit) ? "" : " ") + i.unit : "") : v;
+  var OWNED = { fill0: "tint0", ink0: "tint0", fill1: "tint1", ink1: "tint1", fill2: "tint2", ink2: "tint2", linkColor: "linkTint", buttonColor: "buttonTint", textLookColor: "textTint", dotPressColor: "dotPressTint" };
+  var shadeName = () => SHADOWS.find(([, , s]) => Object.keys(s).every((k) => S[k] === s[k]))?.[1] || plain(ITEMS.shadowKind, S.shadowKind);
   function words() {
     const out = [];
     for (const gr of GROUPS) {
-      const l = keysOf(gr).filter((k) => S[k] !== TODAY[k]).map((k) => `  ${ITEMS[k].label}: ${plain(ITEMS[k], S[k])} (today ${plain(ITEMS[k], TODAY[k])})`);
+      const l = keysOf(gr).filter((k) => OWNED[k] ? S[OWNED[k]] : S[k] !== TODAY[k]).map((k) => OWNED[k] ? `  ${ITEMS[k].label}: ${S[k]}` : k === "shadowKind" ? `  Shadow: ${shadeName()} (today one layer)` : `  ${ITEMS[k].label}: ${plain(ITEMS[k], S[k])} (today ${plain(ITEMS[k], TODAY[k])})`);
       if (l.length) out.push(TABS.find((t) => t[0] === gr.tab)[1] + ", " + gr.label.toLowerCase(), ...l);
     }
     return out;
@@ -3653,6 +3687,15 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     if (e.target.blur && e.target !== document.body) e.target.blur();
     e.shiftKey ? step(future, past) : step(past, future);
   });
+  var seenList = true;
+  new ResizeObserver(() => {
+    const yes2 = $("starts").clientWidth > 0;
+    if (yes2 && !seenList) {
+      lists();
+      syncPanel();
+    }
+    seenList = yes2;
+  }).observe($("starts"));
   var sized = new ResizeObserver(() => {
     fit();
     if (!onSite()) paint();

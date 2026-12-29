@@ -218,8 +218,8 @@
     // the size a shape needs so a box of words fits inside it, and where the middle of the words then sits
     // with a size of its own the shape only makes sure the words fit; the room round them is whatever is left
     const big = () => (now.kind ? O[now.kind + "Size"] : O.labelSize); // over a link or button the shape has that size, not the one for cards
-    const fitLabel = (tw, th) => { if (O.labelSpin && def(labelId())) tw = th = Math.hypot(tw, th); // room for the words at every angle
-      if (big()) { tw -= 2 * Math.max(0, O.padX - 4); th -= 2 * Math.max(0, O.padY - 4); } const q = fitWords(tw, th), k = big() / Math.max(q.w, q.h); if (!(k > 1)) return q;
+    const fitLabel = (tw, th) => { if (O.labelSpin && labelId() !== "pill" && labelId() !== "circle") tw = th = Math.hypot(tw, th); // room for the words at every angle
+      if (big()) { const m = 4 + O.labelLine; tw -= 2 * Math.max(0, O.padX - m); th -= 2 * Math.max(0, O.padY - m); } const q = fitWords(tw, th), k = big() / Math.max(q.w, q.h); if (!(k > 1)) return q;
       // bigger than the words need: they sit as near the middle as the shape allows, so they stay put from card to card
       const s = def(labelId()); let near = 9, at = {}; if (s && fitOf(s) === "own") { const K = big() / Math.max(s.w, s.h), a = tw / K, b = th / K, into = (c, lo, hi) => Math.max(lo, Math.min(hi, c)); for (const [x, y, w, h] of s.rooms) if (a <= w && b <= h) { const cx = into(s.w / 2, x + a / 2, x + w - a / 2) / s.w, cy = into(s.h / 2, y + b / 2, y + h - b / 2) / s.h, far = Math.hypot(cx - 0.5, cy - 0.5); if (far < near) { near = far; at = { cx, cy }; } } }
       return { ...q, ...at, w: q.w * k, h: q.h * k }; };
@@ -227,7 +227,7 @@
       const id = labelId(), s = def(id), fit = fitOf(s);
       if (!s) {
         // words close to a round end get a little more room there, so no letter meets the curve
-        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), px = big() ? Math.min(4, O.padX) : O.padX, py = big() ? Math.min(4, O.padY) : O.padY, room = R > py ? R - Math.sqrt(R * R - (R - py) ** 2) : 0;
+        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), px = big() ? Math.min(4 + O.labelLine, O.padX) : O.padX, py = big() ? Math.min(4 + O.labelLine, O.padY) : O.padY, room = R > py ? R - Math.sqrt(R * R - (R - py) ** 2) : 0;
         if (id !== "circle") return { w: room > px ? tw + 2 * (room - px) : tw, h: th };
         if (fit !== "own") return { w: tw * Math.SQRT2, h: th * Math.SQRT2 };
         const d = Math.hypot(tw, th); return { w: d, h: d };
@@ -282,7 +282,7 @@
     };
     // slow turning begins from the drawn angle once the shape has settled, and the next shape grows out of the angle it is at
     let spunAt = 0, turned = 0; const tilt = (list, w, h, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), f = ([x, y]) => { x = (x - 0.5) * w; y = (y - 0.5) * h; return [(x * c - y * s) / w + 0.5, (x * s + y * c) / h + 0.5]; }; return list.map((o) => ({ ...o, pts: o.pts.map(f), c: f(o.c) })); };
-    const spins = () => !quiet() && !still && (state === "pill" ? O.labelSpin : now.over ? 0 : O.dotSpin), angle = () => { const v = spins(); return v ? (((performance.now() - spunAt) / 1000) * v) % 360 : 0; };
+    const spins = () => !quiet() && !still && (state === "pill" ? (now.shape === "pill" ? 0 : O.labelSpin) : now.over ? 0 : O.dotSpin), angle = () => { const v = spins(); return v ? (((performance.now() - spunAt) / 1000) * v) % 360 : 0; };
     const run = () => { if (raf || !art) return; const f = () => { raf = 0; if (!root.isConnected) return; paint(); if (performance.now() < again || (spins() && root.classList.contains("is-shown"))) raf = requestAnimationFrame(f); else { again = 0; paint(); } }; raf = requestAnimationFrame(f); };
     const reshape = (id, w, h, turn, ms) => { // the outline to head for; from wherever it is now
       if (!art) return; const mid = goal && mix(progress()), was = mid && turned ? tilt(mid, now.w, now.h, turned) : mid, key = [id, turn].join(), same = goal && now.key === key && !from && !turned;
@@ -345,10 +345,14 @@
       root.style.mixBlendMode = look === "flip" ? "difference" : O.dotBlend === "normal" ? "" : O.dotBlend; W = w; H = h;
       reshape(id, w, h, bar || box ? 0 : O.dotTurn, ms);
     };
+    let bare = false;
     const layLabel = (ms) => {
       fillWords(now.text, now.icon); root.toggleAttribute("data-fill", !!now.fill);
       const id = labelId(), own = O.cardColors?.[now.card]; set("--cur-fill-color", own?.fill || O.fillColor); set("--cur-text-color", own?.text || O.textColor);
-      const q = fitLabel(...measure()), s = SIDES[O.side] || SIDES.middle, g = s[0] && s[1] ? O.gap * 0.7071 : O.gap; sizing(W, H, q.w, q.h); W = q.w; H = q.h;
+      let q = fitLabel(...measure()); const cap = def(id)?.cap;
+      // a shape too thin for these words would have to be huge to hold them, so it goes without them
+      bare = !!cap && Math.max(q.w, q.h) > Math.max(cap, big()); if (bare) { fillWords("", null); const d = def(id), k = (big() || 112) / Math.max(d.w, d.h); q = { w: d.w * k, h: d.h * k }; }
+      const s = SIDES[O.side] || SIDES.middle, g = s[0] && s[1] ? O.gap * 0.7071 : O.gap; sizing(W, H, q.w, q.h); W = q.w; H = q.h;
       set("--cur-pill-w", q.w + "px"); set("--cur-pill-h", q.h + "px"); set("--cur-cx", q.cx && Math.abs(q.cx - 0.5) > 0.001 ? q.cx * 100 + "%" : null); set("--cur-cy", q.cy && Math.abs(q.cy - 0.5) > 0.001 ? q.cy * 100 + "%" : null);
       set("--cur-pill-r", id === "pill" ? null : id === "circle" ? "50%" : id === "square" ? "0px" : O.labelRound + "px");
       flag("data-off", O.side !== "middle" || O.dotHold !== "middle"); set("--cur-ox", s[0] * (g + W / 2) + "px"); set("--cur-oy", s[1] * (g + H / 2) + "px");
@@ -399,7 +403,7 @@
       },
       // the size this label would have with other padding, for dragging its edges
       sizeWith(px, py) { const a = [O.padX, O.padY]; O.padX = px; O.padY = py; set("--cur-pad-x", px + "px"); set("--cur-pad-y", py + "px"); const q = fitLabel(...measure()); [O.padX, O.padY] = a; set("--cur-pad-x", a[0] + "px"); set("--cur-pad-y", a[1] + "px"); return [q.w, q.h]; },
-      options: O,
+      options: O, get bare() { return bare; },
       press(on) { root.classList.toggle("is-pressed", on); if (art) { again = performance.now() + Math.max(sp.ms, O.pressDur) + 80; run(); } },
       // the settings changed: draw the state it is in again, at once
       redraw() { vars(); clearTimeout(later); later = 0; for (const g of ghosts.splice(0)) g.remove(); for (const a of arriving) a.cancel(); arriving = []; flag("data-roll", false); if (!state || state === "hidden") return; root.classList.add("is-jump"); set("--cur-t", sp.ms + "ms"); state === "pill" ? layLabel(0) : layDot(0); void shape.offsetWidth; paint(); root.classList.remove("is-jump"); },
