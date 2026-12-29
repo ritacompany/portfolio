@@ -96,6 +96,9 @@
 .under{grid-column:1/-1;display:flex;margin-top:6px}.under .tb{height:32px;padding:0 8px;font-size:13px;color:var(--muted)}
 .word{grid-template-columns:minmax(0,1fr) 28px}.word .wl{color:var(--muted);font-size:13px}.word .wf{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) 132px;gap:6px;margin-top:4px}.word input,.word select{height:34px;background:var(--fill);border:1px solid transparent;border-radius:var(--r-field);padding:0 10px;outline:none;width:100%;font-size:13px}.word select{cursor:pointer}.word select option{background:var(--raise)}.word input:focus,.word select:focus-visible{border-color:var(--line3)}
 .sw small{display:block;font-size:var(--fs-s);color:var(--dim);line-height:1.3}
+@media (min-width:901px) and (max-width:1120px){.top .saved{display:none}}
+/* presets get a row of their own when there is no room beside the buttons */
+.views{flex-wrap:wrap;row-gap:8px}.strip{order:3;flex:1 1 300px}.strip:empty{display:none}
 /* the drawings with edges to drag */
 .ctl.topd .nl{color:var(--muted);font-size:13px}.draw{grid-column:1/-1;margin-top:4px}.draw .pad{position:relative;height:190px;border-radius:var(--r-ctl);background:#f2f1f8;overflow:hidden;touch-action:pan-y;font-family:var(--font)}.draw .pad.dark{background:#141416}.draw .hint{margin:8px 0 0;padding:0 0 6px;color:var(--muted)}
 .edge{position:absolute;touch-action:none;outline:none;transform:translate(-50%,-50%);display:grid;place-items:center}.edge.x{width:26px;height:64px;cursor:ew-resize}.edge.y{width:64px;height:26px;cursor:ns-resize}.edge.c{width:30px;height:30px;cursor:nwse-resize}.edge:before{content:"";background:#2b2b30;border:1.5px solid #fff;border-radius:5px;box-shadow:0 0 0 .5px rgba(0,0,0,.35)}.edge.x:before{width:7px;height:30px}.edge.y:before{width:30px;height:7px}.edge.c:before{width:12px;height:12px;border-radius:50%}.edge:hover:before,.edge.on:before{background:#3b82f6}.edge:focus-visible:before{outline:2px solid #3b82f6;outline-offset:2px}

@@ -188,13 +188,14 @@
     // only a shape with a straight stretch in it can be made longer in the middle
     const fitOf = (s) => { const f = O.labelFit || (s ? s.fit : "own"); return s && f === "middle" && !s.slice ? "all" : f; };
     // the size a shape needs so a box of words fits inside it, and where the middle of the words then sits
-    const fitLabel = (tw, th) => { const q = fitWords(tw, th), k = O.labelSize / Math.max(q.w, q.h); return k > 1 ? { ...q, w: q.w * k, h: q.h * k } : q; };
+    // with a size of its own the shape only makes sure the words fit; the room round them is whatever is left
+    const fitLabel = (tw, th) => { if (O.labelSize) { tw -= 2 * Math.max(0, O.padX - 4); th -= 2 * Math.max(0, O.padY - 4); } const q = fitWords(tw, th), k = O.labelSize / Math.max(q.w, q.h); return k > 1 ? { ...q, w: q.w * k, h: q.h * k } : q; };
     const fitWords = (tw, th) => {
       const id = O.labelShape, s = def(id), fit = fitOf(s);
       if (!s) {
         // words close to a round end get a little more room there, so no letter meets the curve
-        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), room = R > O.padY ? R - Math.sqrt(R * R - (R - O.padY) ** 2) : 0;
-        if (id !== "circle") return { w: room > O.padX ? tw + 2 * (room - O.padX) : tw, h: th };
+        const l = O.labelLine, R = id === "square" ? 0 : Math.max(0, (id === "round" ? Math.min(O.labelRound, th / 2) : th / 2) - l), px = O.labelSize ? Math.min(4, O.padX) : O.padX, py = O.labelSize ? Math.min(4, O.padY) : O.padY, room = R > py ? R - Math.sqrt(R * R - (R - py) ** 2) : 0;
+        if (id !== "circle") return { w: room > px ? tw + 2 * (room - px) : tw, h: th };
         if (fit !== "own") return { w: tw * Math.SQRT2, h: th * Math.SQRT2 };
         const d = Math.hypot(tw, th); return { w: d, h: d };
       }
@@ -296,7 +297,7 @@
       const [w, h] = bar ? [Math.max(2, d / 9), d] : dotSize(d), [hx, hy] = bar ? [-w / 2, -h / 2] : holdAt(w, h);
       sizing(W, H, w, h); set("--cur-w", w + "px"); set("--cur-h", h + "px"); set("--cur-w-press", w * k + "px"); set("--cur-h-press", h * k + "px");
       set("--cur-solid", Math.max(solid, Math.min(w, h) / 2) > 29 ? Math.ceil(Math.max(solid, Math.min(w, h) / 2)) + 1 + "px" : null);
-      set("--cur-dot-r", O.dotShape === "square" && !bar ? "0px" : O.dotShape === "round" && !bar ? round(Math.min(w, h) * 0.28) + "px" : null);
+      set("--cur-dot-r", O.dotShape === "square" && !bar ? "0px" : O.dotShape === "round" && !bar ? round(Math.min(w, h) * 0.28) + "px" : O.labelShape === "round" || O.labelShape === "square" ? round(Math.min(w, h) / 2) + "px" : null); // a true radius, so the corners change along with the size and not after it
       flag("data-over", look !== "same" && look); flag("data-off", hx + w / 2 || hy + h / 2 || O.side !== "middle"); set("--cur-ox", hx + w / 2 + "px"); set("--cur-oy", hy + h / 2 + "px");
       root.style.mixBlendMode = O.dotBlend === "normal" ? "" : O.dotBlend; W = w; H = h;
       reshape(bar ? "pill" : O.dotShape, w, h, bar ? 0 : O.dotTurn, ms);
@@ -323,17 +324,17 @@
       const was = state, openMs = sp.ms / O.openSpeed, closeMs = sp.ms / O.closeSpeed;
       if (next === "hidden") { root.classList.remove("is-pressed"); state = next; root.dataset.state = next; return; }
       if (next === "pill") {
-        const old = now.text, opening = was !== "pill", go = (ms) => { state = "pill"; now = { ...now, ...more, over: "" }; layLabel(ms); root.dataset.state = "pill"; };
-        if (!opening && old !== more.text && O.swap === "reopen" && !quiet()) { show("dot", { over: "" }); state = root.dataset.state = "dot"; later = setTimeout(() => show("pill", more), closeMs * 0.45); return; }
+        const old = now.text + "|" + now.icon, fresh = more.text + "|" + more.icon, opening = was !== "pill", go = (ms) => { state = "pill"; now = { ...now, ...more, over: "" }; layLabel(ms); root.dataset.state = "pill"; };
+        if (!opening && old !== fresh && O.swap === "reopen" && !quiet()) { show("dot", { over: "" }); state = root.dataset.state = "dot"; later = setTimeout(() => show("pill", more), closeMs * 0.45); return; }
         set("--cur-t", (opening ? openMs : sp.ms) + "ms"); words(opening ? openMs : 0);
         if (opening) return change(was && was !== "hidden" ? O.open : "grow", openMs, go);
-        const swap = old !== more.text && !quiet() && (O.swap === "fade" || O.swap === "roll" || O.swap === "drop"), gone = swap && label.cloneNode(true);
+        const swap = old !== fresh && !quiet() && (O.swap === "fade" || O.swap === "roll" || O.swap === "drop"), gone = swap && label.cloneNode(true);
         if (gone) freeze(label, gone, ["color", "opacity"]);
         go(sp.ms);
         if (gone) {
           const y = O.swap === "fade" ? 0 : Math.min(H, O.fontSize * 2.2) * (O.swap === "roll" ? 1 : -1); clip.insertBefore(gone, ink); gone.style.left = "50%";
-          gone.animate({ opacity: [+gone.style.opacity || 1, 0], translate: ["0 0", `0 ${-y}px`] }, { duration: y ? 260 : 140, easing: QUART, fill: "forwards" }).finished.then(() => gone.remove(), () => {});
-          label.animate({ opacity: [0, 1], translate: [`0 ${y}px`, "0 0"] }, { duration: y ? 320 : 220, easing: QUART });
+          gone.animate({ opacity: [+gone.style.opacity || 1, 0], translate: ["0 0", `0 ${-y}px`] }, { duration: y ? 260 : 100, easing: QUART, fill: "forwards" }).finished.then(() => gone.remove(), () => {});
+          label.animate({ opacity: [0, 1], translate: [`0 ${y}px`, "0 0"] }, { duration: y ? 320 : 220, delay: y ? 0 : 80, fill: "backwards", easing: QUART }); // crossing over, the old words are gone before the new ones show
         }
         return;
       }
