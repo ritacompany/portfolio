@@ -17,8 +17,5 @@ const LINES = [
   ['flat.style.transform = p || tip || turned || up ?', 'flat.style.transform = p || tip || turned || up || s !== 1 ?'],
   ['D.renderer.domElement.style.opacity = c.o.v; if (key === phoneAs)', "D.renderer.domElement.style.opacity = c.o.v; if (phoneSize !== O.size.phone) { phoneSize = O.size.phone; D.renderer.domElement.style.transform = phoneSize === 1 ? '' : `scale(${phoneSize})`; D.renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * Math.max(1, phoneSize)); phoneAs = ''; } if (key === phoneAs)"],
   ["let D = null, REST = null, phoneAs = '',", "let phoneSize = 1, D = null, REST = null, phoneAs = '',"],
-  // a scroll's spin eases in and has a fastest speed it nears softly, so a hard scroll does not whip the objects round
-  ['const v = Math.abs(ds) < .6 ? clamp(ds / dt * O.rule.drive, -4, 4) : 0,', 'const top = O.rule.top || 4, v = Math.abs(ds) < .6 ? top * Math.tanh(ds / dt * O.rule.drive / top) : 0,'],
-  ['(more ? .05 :', '(more ? O.rule.rise || .05 :'],
 ];
 export const plug = (s) => { for (const [a, b] of LINES) { if (s.split(a).length !== 2) throw new Error('home.js of the turntable changed, so look again: ' + a); s = s.replace(a, () => b); } return s.replaceAll("from './rule.js'", "from '../../work-animations/src/rule.js'").replaceAll("from './turns.js'", "from '../../work-animations/src/turns.js'"); };

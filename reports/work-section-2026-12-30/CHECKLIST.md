@@ -48,6 +48,11 @@ Their message with a video, word for word where it asks for something.
 - [x] F5 "even feel like when I use my trackpad I'm noticing that it's kind of jumpy", "it goes really really fast and it looks funky so we had to like figure that speeding up".
 - [x] F6 "just let me know which where to do it", "if you think if you've got to fix something then do that": fixed, and told where the controls are.
 
+### After the scroll round, 30 December, evening
+- [ ] H1 "it's like jumping now", "it jumped me back there", "This worked really well and was really great, and I don't know what happened".
+- [ ] H2 "the effect that we were trying to get originally is completely gone".
+- [ ] H3 "I'm not asking for more sliders because that's just too much." The Scroll tab and its sliders are gone.
+
 ### How to work
 - [x] P1 "make sure it's full information on the tools from the other sections": read everything under Where things are, before building.
 - [x] P2 "bangs this one out really perfectly", "proper checks", "/unlazy": gates first, every check rerun on the final version, pictures looked at.

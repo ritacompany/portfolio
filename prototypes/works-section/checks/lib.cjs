@@ -12,6 +12,7 @@ const CLOCK = () => { const R = { now: performance.now.bind(performance), raf: r
   window.__film = { hold() { v = R.now(); held = true; anims(true); }, step(ms) { v += ms; for (const [k, o] of [...w]) if (o.at <= v) { w.delete(k); o.f(); } const run = [...q]; q.clear(); for (const [, f] of run) f(v); getComputedStyle(document.body).color; anims(); }, get now() { return v; } }; };
 
 // flat leaves the 3D out, which only slows a check of the words or the mouse down. bare leaves the pretend mouse out
+exports.CLOCK = CLOCK;
 exports.page = async (b, url, { flat, bare, held, ...o } = {}) => { const x = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o }), p = await x.newPage(); p.bad = [];
   if (flat) { await x.route(/work-devices\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: 'export const start=()=>{}' })); await x.route(/work-motion\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: `for (const c of document.querySelectorAll('.wg-card')) { c.addEventListener('pointerenter', (e) => e.pointerType !== 'touch' && c.classList.add('is-hover')); c.addEventListener('pointerleave', () => c.classList.remove('is-hover')); }` })); }
   if (bare) await x.route(/home-page\.js/, (r) => r.fulfill({ contentType: 'text/javascript', body: 'document.documentElement.style.scrollBehavior="auto"' })); if (held) await x.addInitScript(CLOCK);

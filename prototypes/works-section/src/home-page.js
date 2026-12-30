@@ -24,9 +24,8 @@
   const spot = { lap: () => { const r = $('[data-card=framework]').getBoundingClientRect(); return [r.left + Math.max(44, r.width * .1), r.top + r.height * .8]; }, label: () => mid($(`[data-card="${which}"]`), .5, .52), dot: () => { const t = $('.wg__title'), g = $('.wg__grid'); if (t.offsetHeight) return mid(t, .72, .55); let r = g.getBoundingClientRect(); if (r.top < 90 || r.top > innerHeight - 40) { jump(scrollY + r.top - Math.min(200, innerHeight * .3)); r = g.getBoundingClientRect(); } return [r.left + r.width * .72, Math.max(20, r.top - Math.min(60, r.top / 2))]; }, link: () => mid([...document.querySelectorAll('.navbar a[href]')].find((a) => a.textContent.trim() && shown(a) && reach(a)) || find('.navbar a[href], .footer a[href], main a[href]:not(.wg-card):not(.button)') || $('a')), button: () => { let b = find('a.button'); if (!b) { jump(document.documentElement.scrollHeight); dispatchEvent(new Event('scroll')); b = find('a.button'); } return mid(b || find('button') || $('a')); }, text: () => mid(find('main p, .footer p') || $('p')), follow: () => spot.dot() };
   // the cards in the middle of the window, or the top of the section when they do not fit
   const home = () => { const w = $('.wg').getBoundingClientRect(), g = $('.wg__grid').getBoundingClientRect(); jump(!$('.wg__title').offsetHeight && g.height < innerHeight ? g.top + scrollY - (innerHeight - g.height) / 2 : w.top + scrollY); };
-  const place = () => { if (/^(label|dot|follow|away|lap)$/.test(pose)) { const r = $(`[data-card="${which}"]`).getBoundingClientRect(); if (!seen(r) && r.height < innerHeight) (innerWidth >= 768 || pose === 'away' || pose === 'lap' ? home() : 0); } };
-  const FLICK = [[0, 4], [24, 47.25], [53, 192.6], [120, 235.17]].map(([t, y], i) => [t, y, [120, 120, 480, 600][i]]), SWIPE = Array.from({ length: 34 }, (_, i) => { const y = Math.round(i < 5 ? 8 + i * 26 : 112 * Math.exp(-(i - 4) / 8)); return [i * 16, y, 3 * y]; });
-  async function hands(list, what) { gone(); home(); await wait(500); for (const way of [1, -1]) { say(`${what}, ${way > 0 ? 'down' : 'up'}`); const t0 = performance.now(); for (const [t, y, w] of list) { await wait(Math.max(0, t - (performance.now() - t0))); const e = new WheelEvent('wheel', { deltaY: way * y, bubbles: true, cancelable: true }); Object.defineProperty(e, 'wheelDeltaY', { value: -way * w }); document.body.dispatchEvent(e); } await wait(2300); } }
+  // once someone has scrolled, the page stays where they put it. Only using a control brings the section back into view
+  let his = false; const place = () => { if (his) return; if (/^(label|dot|follow|away|lap)$/.test(pose)) { const r = $(`[data-card="${which}"]`).getBoundingClientRect(); if (!seen(r) && r.height < innerHeight) (innerWidth >= 768 || pose === 'away' || pose === 'lap' ? home() : 0); } };
   const PLAY = {
     // onto a card, long enough to read, and off again
     async words() { const c = spot.label(), r = $(`[data-card="${which}"]`).getBoundingClientRect(), away = [c[0], Math.max(8, r.top - 46)], o = G.options, inn = (o.delay + o.ms) / o.rate1; say('Coming in'); go(...away); await wait(300 + o.leaveMs / o.rate1); await glide(...c, 380); await wait(inn + 900); say('Leaving'); await glide(...away, 380); await wait(o.leaveMs / o.rate1 + 500); say('Coming in'); await glide(...c, 380); await wait(inn + 300); },
@@ -38,8 +37,6 @@
     async follow() { say('Following'); const [x, y] = spot.dot(), r = Math.min(innerWidth * .22, 220); go(x, y); for (const [a, b, ms] of [[x - r, y + 10, 260], [x + r * .9, y - 20, 300], [x - r * .5, y + 60, 240], [x + r * .3, y, 280]]) { await glide(a, b, ms); await wait(260); } await wait(400); },
     async press() { go(...spot.dot()); await wait(200); for (let i = 0; i < 2; i++) { say('Pressed'); await press(420); say('Let go'); await wait(520); } },
     async show() { for (let i = 0; i < 2; i++) { go(...spot.dot()); say('Showing'); await wait(C.options.showMs + 600); say('Hiding'); gone(); await wait(C.options.showMs + 400); } go(...spot.dot()); },
-    // one flick of a mouse as Chadwick's own sends it (../wheel-scroll/checks/own-mouse.json), then the same back up; and a swipe on a trackpad
-    async wheel() { await hands(FLICK, 'A flick of the mouse'); }, async swipe() { await hands(SWIPE, 'A hard swipe'); },
     async tour() { home(); await wait(60); which = 'framework'; await PLAY.words(); await PLAY.between(); await PLAY.race(); await PLAY.flick(); await PLAY.follow(); await PLAY.press(); for (const [k, t] of [['link', 'Over a link'], ['button', 'Over a button'], ['text', 'Over text']]) { const p = spot[k](); say(t); await glide(...p, 600); await wait(900); } home(); say('Leaving the page'); go(...spot.dot()); await wait(500); gone(); await wait(600); },
   };
   const ride = (from, to, ms) => new Promise((done) => { const n = run, t0 = performance.now(), f = (t) => { if (n !== run) return; const p = Math.min(1, (t - t0) / ms); jump(from + (to - from) * (p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2)); p < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
@@ -47,14 +44,14 @@
   const asTouch = (on, again) => { if (on === finger && !again) return; finger = on; G.touch(on ? true : null); if (on) gone(); };
   let words = ''; const say = (t) => { if (t !== words) { words = t; tell({ says: t }); } };
   let page = null; const halt = () => { run++; if (pressed) { pressed = false; dispatchEvent(new PointerEvent('pointerup', { pointerType: 'mouse' })); } C.release(); say(''); };
-  const rest = () => { if (real) return; place(); if (pose === 'away' || pose === 'touch') return gone(); go(...(spot[pose] || spot.label)()); };
+  const rest = () => { if (real) return; if (his) return gone(); place(); if (pose === 'away' || pose === 'touch') return gone(); go(...(spot[pose] || spot.label)()); };
   const play = async (what) => { if (!PLAY[what] || calm.matches) { halt(); rest(); return; } halt(); real = false; const n = run; tell({ playing: what }); place(); await PLAY[what](); if (n !== run) return; which = 'framework'; tell({ playing: '' }); say(''); rest(); };
   addEventListener('message', (e) => {
     if (e.source !== parent || !e.data?.toCursor) return; const m = e.data;
     if (m.set) { const list = m.set.shapes || {}; C.set({ ...m.set, shapes: list }); }
     if (m.words) G.set(m.words); if (m.scroll) { const l = lenis(); if (l) page ||= window.__page = PageScroll(l, m.scroll); page?.set(m.scroll); }
     if (m.touch !== undefined) { touch = !!m.touch; document.documentElement.style.touchAction = touch ? 'none' : ''; document.body.style.touchAction = touch ? 'none' : ''; if (touch) halt(); }
-    if (m.pose) { asTouch(m.pose === 'touch'); const other = m.pose !== pose || (m.which && m.which !== which); pose = m.pose; if (m.which) which = m.which; if (!real && (other || m.again)) { halt(); tell({ playing: '' }); if (/^(label|dot|follow|away|touch|lap)$/.test(pose)) if (other) home(); rest(); } }
+    if (m.bring || m.play || m.home) his = false; if (m.pose) { asTouch(m.pose === 'touch'); const other = m.pose !== pose || (m.which && m.which !== which); pose = m.pose; if (m.which) which = m.which; if (!real && (other || m.again)) { halt(); tell({ playing: '' }); if (/^(label|dot|follow|away|touch|lap)$/.test(pose)) if (other && !his) home(); rest(); } }
     if (m.play) play(m.play); if (m.stop) { halt(); tell({ playing: '' }); rest(); } if (m.home) home(); if ((m.set || m.words) && !m.play && !words && !real) rest();
   });
   // ---- the real pointer takes over the moment it comes in, and hands back when it leaves
@@ -70,7 +67,7 @@
   addEventListener('keydown', (e) => { if (e.isTrusted && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Escape' || e.key.toLowerCase() === 'f')) tell({ key: e.key === 'Escape' ? 'Escape' : 'f' }); }); // full screen keys work with the mouse on the page too
   addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
   // hold the work section in view while pictures and fonts above it settle, until he scrolls
-  let his = false, w = innerWidth; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, (q) => { if (q.isTrusted) his = true; }, { passive: true, capture: true });
+  let w = innerWidth; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, (q) => { if (!q.isTrusted) return; his = true; if (e !== 'wheel' || real) return; if (words) { halt(); tell({ playing: '' }); } gone(); /* the pretend mouse steps aside for a real scroll */ }, { passive: true, capture: true });
   new ResizeObserver(() => { if (!his && !words && /^(label|dot|follow|away|touch|lap)$/.test(pose)) { home(); rest(); } }).observe(document.body);
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; if (!his) home(); } rest(); });
   document.fonts.ready.then(() => { home(); rest(); tell({ ready: 1 }); });

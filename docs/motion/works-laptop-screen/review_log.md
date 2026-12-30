@@ -27,3 +27,10 @@ A fresh tester did ten jobs at four sizes. No P0 and no script errors.
 - P2: Send back had two lines called Top speed. The trackpad's says Top speed of a swipe. Fixed.
 - P2: on a phone the buttons took several rows. One fewer now. The rest is left.
 - P2: at tablet width View case study is on three lines beside a long name. That is the rule from the card text: it breaks when it does not fit.
+
+## Round 5, after Chadwick's second try
+"it's like jumping now", "the effect that we were trying to get originally is completely gone as well". Both came from round 3. The record is `fixes/2026-12-30-works-scroll-jump.md`.
+- P0: the top speed on the trackpad made the page lag behind the fingers and fight a turn back. Removed: the trackpad is today's scroll to the pixel.
+- P0: the cap on the spin took the flick away. Removed: the spin is the turntable's own code again.
+- P0: the tool scrolled the page back to the cards when the mouse left it, and a demo went on under a real scroll. It never moves the page now once someone scrolls, until a control is used.
+- P1: too many sliders. The Scroll tab is gone.

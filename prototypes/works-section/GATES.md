@@ -72,9 +72,13 @@ Scope: every line of reports/work-section-2026-12-30/CHECKLIST.md. Written befor
   CHECK: node checks/screen.cjs
   EXPECT: screen passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section; path=5b3c8f30bcca/16 entries; EXPECT=matched; output-sha256=9920b78a636c236047266d7a722f2bcf73215c2a48c3d9fe7b549f942448d726; output-bytes=122
-- [x] G21: F2, F3, F4, F5. A flick of their own mouse goes as far as before and moves the page like their trackpad, up and down; the objects start softly and have a fastest spin; each object has its size; the cats are even above and below
+- [ ] G21: F2, F3, F4. A flick of their own mouse goes as far as before and moves the page like their trackpad, up and down, and still flicks the objects; each object has its size; the cats are even above and below
   CHECK: node checks/scroll.cjs
   EXPECT: scroll passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section; path=5b3c8f30bcca/16 entries; EXPECT=matched; output-sha256=dddffae5fb018c32f5ce703988652bbca84d1c9a7454c07dbfe5f5fc69dde904; output-bytes=512
+  EVIDENCE: pending
+- [ ] G22: H1, H2. With a trackpad the page and the spin are exactly the version Chadwick liked, and the tool never moves the page by itself once someone scrolls
+  CHECK: node checks/feel.cjs
+  EXPECT: feel passed
+  EVIDENCE: pending
 - [ ] G20: Chadwick has felt it and answered. Theirs to close
   EVIDENCE: pending
