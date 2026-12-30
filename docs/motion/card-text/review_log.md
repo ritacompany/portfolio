@@ -20,3 +20,10 @@ A fresh tester used it in odd orders and found three faults, each seen twice:
 - P2: Send back named a preset that had been changed since. It says so now. Fixed, checked.
 - Noted by the tester: in full screen the controls lie over the Haven card, right where its words come in. They can move to the left now. Added, checked.
 - Left: two presets can have the same name.
+
+A second fresh tester did fifteen jobs with it at three sizes and found four faults, each seen twice:
+- P1: the wheel did not scroll the controls in full screen. The test browser does that on an empty page too, and Chadwick has browsed shapes in full screen before, so it is most likely that browser. The tool now moves the controls itself when the browser does not. Fixed, checked.
+- P1: what was tuned in one way in was lost after trying another. Each way in keeps its own tuning now, and Reset brings the start back. Fixed, checked.
+- P2: the starting look after opening a file, and the controls over the Haven card: the same two the first tester found, fixed by then.
+- Left: changing the speed plays the part being worked on. That is meant, so the speed can be seen.
+- Found by the checks at the end: with less motion set, the site's own rule gave every letter a 1 ms change, so on a busy computer the words could come a frame late. They have none now. Fixed.

@@ -47,7 +47,7 @@ const MICE = [of('dshape'), of('dcolour'), of('shade', 'labelShadow'), of('dshow
   { tab: 'over', id: 'wshape', short: 'Its words', label: 'The shape with words', see: 'link', when: inWords, note: 'What the mouse turns into over a link or a button that shows words.', items: M.GROUPS.flatMap((g) => g.items).filter((i) => holds.includes(i.k)) }];
 
 // ---- the laptop's screen. Its look is not picked yet, so there is only that to do
-export const SCREENS = [['a', 'A. A web page', 'One flat colour behind it'], ['b', 'B. One big list', 'A gradient with noise behind it'], ['c', 'C. Floating panels', 'A gradient behind it']];
+export const SCREENS = [['a', 'A. Action Hub, the list', 'One colour behind it'], ['b', 'B. Action Hub, the week', 'A gradient with noise behind it'], ['c', 'C. Growth Journey', 'One of your pictures behind it']];
 const SCREEN = [{ tab: 'screen', id: 'sl', short: 'Look', label: 'What is on the laptop', see: 'away', note: 'Pick one and it gets built into this tool, with its colours, background and noise to play with. Until then the laptop keeps the M.', items: [{ k: 'sLook', label: 'Look', type: 'screens', v: '' }] }];
 
 export const PARTS = [['text', 'Card text'], ['mouse', 'Mouse'], ['turn', 'Turning'], ['screen', 'Laptop']];

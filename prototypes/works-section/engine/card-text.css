@@ -35,5 +35,7 @@
 .wg-go b.wg-go__caret.is-blink { animation: wg-go-blink 1s steps(1) infinite; }
 @keyframes wg-go-blink { 50% { opacity: 0; } }
 .wg-go.is-held i { visibility: hidden; }
+/* with less motion css/base.css gives everything on the page a transition of 1 ms; the letters need none */
+@media (prefers-reduced-motion: reduce) { .wg-card .wg-go * { transition: none !important; } }
 /* what a screen reader gets, once */
 .wg-card .wg-go__say { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
