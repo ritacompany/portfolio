@@ -18,6 +18,9 @@ It is one small file on top of the Lenis we have, `prototypes/wheel-scroll/src/w
 
 The numbers are a judgment to be felt, not a finding: no source gives one.
 
+Where the settings stand: Chadwick sent back top speed 4, weight 5 and distance 100% on 30 December and said "this is starting to work". They are not final:
+they still want to set them against the turning laptop, which is now on the tool's Home page.
+
 ## The first try was wrong
 
 The first version, felt by Chadwick on 30 December, held the speed by cutting how far a flick could go. Their words: "it's not actually adjusting

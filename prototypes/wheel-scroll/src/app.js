@@ -1,7 +1,7 @@
 // The tool around the pages: which page, today or new, the two numbers, the recorder, saving and send back.
 (() => {
   const $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
-  const PAGES = { home: 'pages/index.html', haven: 'pages/haven/index.html', framework: 'pages/mondai/framework/index.html', mondai: 'pages/mondai/index.html' };
+  const PAGES = { home: 'works/page.html', haven: 'pages/haven/index.html', framework: 'pages/mondai/framework/index.html', mondai: 'pages/mondai/index.html' };
   const RANGE = { top: [1, 8, 0.5], weight: [1, 10, 1], distance: [0.5, 1.5, 0.1] }, REC = window.WheelScroll.DEFAULTS;
   const STARTS = { light: { top: 4, weight: 3, distance: 1 }, mine: { top: REC.top, weight: REC.weight, distance: REC.distance }, heavy: { top: 2, weight: 8, distance: 1 } };
   const STEPS = [
@@ -38,7 +38,9 @@
   const open = (p) => { $('#kind').textContent = 'Opening the page'; $('#fast').textContent = ''; frame.src = PAGES[p]; };
   const size = () => ({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio });
   addEventListener('message', (e) => {
-    const m = e.data; if (e.source !== frame.contentWindow || !m || !m.feel) return;
+    const m = e.data; if (e.source !== frame.contentWindow || !m) return;
+    if (m.work && m.ready) frame.contentWindow.postMessage({ work: 1, set: window.WORKS_SET }, '*'); // Home's turning objects
+    if (!m.feel) return;
     if (PAGES[m.ready]) {
       smooth = m.smooth; if (m.ready !== s().page) change({ page: m.ready }); push(); // a link inside the page moved to another one
       $('#kind').textContent = smooth ? 'Scroll the page' : 'Less motion is on'; $('#fast').textContent = smooth ? '' : 'Smooth scroll is off';

@@ -1,7 +1,8 @@
 // G4: the page Chadwick uses, driven with a real pointer and wheel. Build it first: node build.mjs
 import { serve, here, chromium, wait } from './lib.mjs'; import { mkdirSync } from 'node:fs'; import { join } from 'node:path';
-const s = await serve(join(here, 'page')), b = await chromium.launch(), shots = join(here, 'shots'); mkdirSync(shots, { recursive: true }); let bad = 0;
-await Promise.all([[1440, 900], [1280, 720], [1121, 703], [1920, 1080], [390, 844]].map(async ([w, h]) => {
+// one or more widths on the command line check only those
+const only = process.argv.slice(2).map(Number), s = await serve(join(here, 'page')), b = await chromium.launch(), shots = join(here, 'shots'); mkdirSync(shots, { recursive: true }); let bad = 0;
+await Promise.all([[1440, 900], [1280, 720], [1121, 703], [1920, 1080], [390, 844]].filter((x) => !only.length || only.includes(x[0])).map(async ([w, h]) => {
   const ok = (n, yes, m = '') => { if (!yes) { bad++; console.log('FAIL', w, n, m); } };
   const c = await b.newContext({ viewport: { width: w, height: h } }), p = await c.newPage(); p.on('pageerror', (e) => ok('script error', /ViewTransition|Transition was/.test(e.message), e.message)); p.on('response', (r) => ok('missing file', r.status() < 400, r.url()));
   await p.goto(s.url); const page = () => p.frames()[1], ready = () => p.waitForFunction(() => document.querySelector('#kind').textContent === 'Scroll the page', null, { timeout: 15000 }), set = () => page().evaluate(() => window.__feel.wheel.options), y = () => page().evaluate(() => Math.round(scrollY)), txt = (q) => p.textContent(q);
@@ -32,9 +33,17 @@ await Promise.all([[1440, 900], [1280, 720], [1121, 703], [1920, 1080], [390, 84
   }
   await p.click('#send'); const said = await txt('#sendDialog pre'); ok('send back', /Top speed: 3 /.test(said) && /Weight: 5 of 10/.test(said) && /Distance: 100%/.test(said) && /4 events/.test(said), said); await p.click('#sendDialog [data-close]');
   await p.reload(); await ready(); ok('a reload keeps it', (await set()).top === 3 && /haven/.test(page().url())); await p.click('#recBtn'); ok('and the recording', /Done/.test(await txt('[data-rec=mouse-slow]')));
-  for (const g of ['framework', 'mondai', 'home']) { await p.click(`[data-page=${g}]`); await ready(); ok(g + ' has the new scroll', (await set()).top === 3); }
+  for (const g of ['framework', 'home', 'mondai']) { await p.click(`[data-page=${g}]`); await ready(); ok(g + ' has the new scroll', (await set()).top === 3); }
+  // Home's objects turn by themselves, and a scroll spins them faster
+  await p.click('[data-page=home]'); await ready(); await page().waitForFunction(() => window.__work && __work.set && __work.phoneReady, null, { timeout: 15000 }).catch(() => {});
+  if (w > 1000) {
+    await page().evaluate(() => { const g = document.querySelector('.wg__grid').getBoundingClientRect(); __hm.lenis.scrollTo(scrollY + g.top + g.height / 2 - innerHeight / 2 - innerHeight * .4, { immediate: true, force: true }); }); await p.mouse.move(w / 2, 90); await wait(1500);
+    const spin = () => page().evaluate(() => [performance.now(), __work.cards[0].turn.t]), rate = (a, c) => (c[1] - a[1]) / (c[0] - a[0]) * 1000;
+    const a = await spin(); await wait(1000); const c = await spin(); for (let i = 0; i < 4; i++) { await p.mouse.wheel(0, 120); await wait(20); } const d = await spin(); await wait(1500); const e = await spin(); ok('the laptop turns by itself', rate(a, c) > 0.01, rate(a, c)); ok('a scroll spins it faster', rate(d, e) > rate(a, c) * 2, `${rate(a, c)} then ${rate(d, e)}`); await p.screenshot({ path: join(shots, `spin-${w}.png`) });
+  }
+  await p.click('[data-page=mondai]'); await ready();
   // a link inside the page goes to the next page and the tool follows
-  await page().evaluate(() => [...document.querySelectorAll('a')].find((x) => /haven\/index/.test(x.getAttribute('href'))).click()); await p.waitForFunction(() => document.querySelector('[data-page=haven]').getAttribute('aria-pressed') === 'true', null, { timeout: 15000 }).catch(() => {}); await ready(); ok('the tool follows a link', await p.getAttribute('[data-page=haven]', 'aria-pressed') === 'true' && (await set()).top === 3);
+  await page().evaluate(() => [...document.querySelectorAll('a')].find((x) => /framework\/index/.test(x.getAttribute('href'))).click()); await p.waitForFunction(() => document.querySelector('[data-page=framework]').getAttribute('aria-pressed') === 'true', null, { timeout: 15000 }).catch(() => {}); await ready(); ok('the tool follows a link', await p.getAttribute('[data-page=framework]', 'aria-pressed') === 'true' && (await set()).top === 3);
   { const hit = await p.evaluate(() => { const k = [...document.querySelectorAll('#bar .step > *, #bar > .seg, #bar > .read, #bar > .tb')].filter((e) => e.offsetWidth).map((e) => [e.textContent, e.getBoundingClientRect(), e.scrollWidth > e.clientWidth + 1]); const out = k.filter((x) => x[2]).map((x) => x[0]); k.forEach((a, i) => k.slice(i + 1).forEach((c) => { if (Math.min(a[1].right, c[1].right) - Math.max(a[1].left, c[1].left) > 1 && Math.min(a[1].bottom, c[1].bottom) - Math.max(a[1].top, c[1].top) > 1) out.push(a[0] + ' on ' + c[0]); })); return out; }); ok('nothing in the bar overlaps', !hit.length, hit.join(', ')); }
   { const r = await p.locator('#bar').boundingBox(); ok('the bar fits', r.x >= 0 && r.x + r.width <= w && r.height < (w > 900 ? 60 : 220), JSON.stringify(r)); }
   ok('no sideways scroll', await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth)); await c.close();
