@@ -94,3 +94,45 @@ Everything merges cleanly: tried on 30 December with `claude/mouse-tool`, then `
 - FLORA is never opened, read or run. Nothing is paid for.
 - No scheduled check ins and no pull request watching.
 - The repo is public. No private details, no abstract shapes, nothing from swipe's `branding/`.
+
+## Takeover, 30 December, evening
+
+Chadwick asked for a new session to audit all of this and carry on. The session that built `prototypes/works-section/` has stopped. Nothing it concluded about the feel should be trusted without checking: it said "this is it" three times and was wrong each time.
+
+### What is wrong now, word for word (dictated, about Version 10)
+
+> Because this is really the speed we had on it, though, and it's still not right because it's always accelerating with the top or bottom. That's not what we did. So, why are you bullshitting me? Why is it accelerating, moving left and right if I go up and down? That's not the setup we had. [...] I need a new session to go out not only to figure this out, but because there's a lot of stuff here in the hole, when I liked it, it's not anything like that anymore. There's other stuff here that's just like not quite right to you, and I just like or that I'm just not sure about, so I need to be checked [...] a new session to go out and look at where things worked, how they were set up, and then really audit it and make sure this is working properly
+
+- [ ] Z1 "it's always accelerating with the top or bottom", "Why is it accelerating, moving left and right if I go up and down? That's not the setup we had." Find the setup they mean and bring it back. Not solved, and the cause is not known.
+- [ ] Z2 "when I liked it, it's not anything like that anymore": everything that changed since the versions they liked, each one shown to be asked for or taken out.
+- [ ] Z3 "other stuff [...] that I'm just not sure about, so I need to be checked": an audit of the whole tool, with what is found named in plain words.
+
+### Every version, and what they said about it
+
+Times are UTC. Their clock is six hours behind.
+
+| When | What | Where | What they said after it |
+|---|---|---|---|
+| 29 Dec 20:29 | Turntable. Pushes it, Drives it, Brings it to rest | commit `0362da0` | 21:06 "the drive feels cool, especially when you scroll down because it kind of feels like it's like flicking [...] it speeds up, and then you're like impacting that. Like, that feels super freaking cool. But I still want it to like rotate softly before that, not just like freeze in place, right? Like I still want it to be rotating, but nothing's touching it. It just slows down when it's like in Vin view, I think. And this view, you know, if you scroll in or out, then you get that like driven by speed moment." Their settings then: `spin`, `drive`, arrival `open`, beat 717 |
+| 29 Dec 21:24 | Flick | commit `43b423d` | 23:11 sent back: `docs/motion/work-section/picks/2026-12-29-sent.txt`. 23:14 "honestly this is really good accept i dont think we need to open the laptop in the begining it should just already be wherever it needs to be" |
+| 29 Dec 23:30 | The whole arrival off, not only the laptop's lid | commit `158a5d0` | nothing about the turning |
+| 30 Dec 02:21 | The first all in one tool | commit `7ee2034` | nothing |
+| 30 Dec 03:10 | The week on the laptop, playing by itself | commit `1b39071` | 16:00, with a video: M until highlight, cat gap, sizes, "I'm not getting the same feel from the mouse scroll", the trackpad "kind of jumpy", "it goes really really fast and it looks funky" |
+| 30 Dec 16:43 | A top speed on the trackpad and on the spin | commit `984147c` | 18:52 "it's like jumping now", "this worked really well and was really great, and I don't know what happened", "the effect that we were trying to get originally is completely gone" |
+| 30 Dec 19:00 | Both limits out again | commit `3362920` | "the only thing that feels a little odd right now is" that a card lights up while scrolling |
+| 30 Dec 19:11 | Cards wait for the scroll to settle | commit `fd3508c` | "why is nothing holding", "it only has the velocity part doesn't have the speed everything is attached to the velocity" |
+| 30 Dec 19:32 | Version 9: own folder for each version, self check | release 9, commit just after `fd3508c` | "the animation that was in the frame was faster", "we were balancing it rotating automatically and then the acceleration part where it's like leaving or it's like loading in that's the part that's completely broken now", "It still feels exactly the same as it did last time" |
+| 30 Dec 19:57 | Version 10: the arrival back on, lid open | on `claude/works-section` now | the message above |
+
+### Measured, as facts
+
+- `checks/feel.cjs same`: with a made up trackpad the page and the spin are the same as `prototypes/work-animations/src/home.js`, to 0.000. That code is unchanged since `43b423d`. So either the made up input is not like their trackpad, or what they remember is a different setup than Flick at `43b423d`, or something around it differs. Nobody has found out which.
+- In Flick the spin follows the scroll's speed and its direction: scrolling down turns one way, scrolling up the other, and the soft turn keeps the last direction. In view the soft turn is half speed: once round in about 32 seconds.
+- Their video of 30 December, 9:58 their time, on commit `1b39071`: the trackpad moves the page at 0.5 to 2.1 screens a second, the mouse at 2.4 to 5.1. The objects went round one to two whole turns on an ordinary swipe. The video itself was not kept in the repo.
+- With their mouse the page has weight (top speed 2, weight 5), so a mouse flick spins the objects at 1.5 turns a second and not 3.9.
+- Everything was only ever tried on a computer without a graphics card, at a few frames a second, with made up scrolling. Not once on a real Mac.
+
+### Ideas nobody has tried
+
+- Let them feel the exact old versions, built from their commits and not rebuilt from memory, next to each other, and have them say which one is it. Then add what they asked for since, one thing at a time.
+- Record what their own trackpad sends and what the objects do, from inside the page, and work from that.
