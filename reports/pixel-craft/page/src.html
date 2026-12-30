@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixels without boxes</title>
+<meta name="claude:search" content="A research page on how people make strong pixel art and 3D objects with AI coding tools, why pixel visuals come out as visible boxes, and four versions of one 3D laptop side by side. Buttons switch the pictures between rest and hover, dark and light card, and card size and enlarged. It also has the measured causes and a recommendation. Dark, quiet layout with a sidebar that folds away.">
+<link rel="stylesheet" href="tool.css">
+<style>
+.doc{display:grid;gap:72px;padding-bottom:40px}
+.doc section{display:grid;gap:20px;scroll-margin-top:24px}
+.doc h1{font-size:var(--fs-title);font-weight:500;letter-spacing:-.03em;line-height:1.05;text-wrap:balance;max-width:20ch}
+.doc h2{font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;line-height:1.2}
+.doc p,.doc li{font-size:var(--fs-l);color:var(--muted);max-width:66ch}
+.doc strong{color:var(--text);font-weight:500}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+figure{display:grid;gap:12px;align-content:start}
+figure img{display:block;width:100%;height:auto;border-radius:var(--r-card);border:1px solid var(--line)}
+figcaption{display:grid;gap:4px;font-size:var(--fs-m);color:var(--muted)}
+figcaption b{color:var(--text);font-weight:500;font-size:var(--fs-l)}
+figcaption a{color:var(--text)}figcaption i{font-style:normal;color:var(--muted)}
+.bars{display:grid;gap:10px;max-width:760px}
+.bars div{display:grid;grid-template-columns:210px minmax(0,1fr) 44px;gap:14px;align-items:center;font-size:var(--fs-m);color:var(--muted)}
+.bars s{display:block;height:12px;border-radius:4px;background:var(--fill3);text-decoration:none;overflow:hidden}
+.bars s::before{content:"";display:block;height:100%;width:var(--v);background:#c9c9c6;border-radius:4px}
+.bars em{font-style:normal;color:var(--text);font-variant-numeric:tabular-nums;text-align:right}
+ol.list{display:grid;gap:12px;padding-left:28px}
+ol.list li::marker{color:var(--text)}
+.nav a.row{text-decoration:none}
+.card{display:grid;place-items:center;width:100%;aspect-ratio:480/507;border-radius:var(--r-card);border:1px solid var(--line);background:#040405;overflow:hidden;transition:background-color .668s cubic-bezier(.25,1,.5,1)}
+.card.on{background:#f1f0f7}.card canvas{width:86%;height:auto;display:block}.card.pic img{width:100%;height:100%;object-fit:cover;border:0;border-radius:0}
+.card:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media(max-width:760px){.two,.three{grid-template-columns:minmax(0,1fr)}.doc{gap:56px}.bars div{grid-template-columns:minmax(0,1fr) 44px}.bars s{grid-column:1/-1;grid-row:2}}
+/* a reading page: the page itself scrolls, the sidebar and the bar stay put */
+@media(min-width:901px){html,body{height:auto}body{overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail{position:sticky;top:0;height:100dvh}.stage{overflow:visible}.doc section{scroll-margin-top:80px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Sections">
+    <div class="brandrow"><span class="brand">Pixels without boxes</span>
+      <button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" aria-label="Sections">
+      <a class="row" href="#same">Your laptop, modified</a><a class="row" href="#blender">Blender laptop</a><a class="row" href="#others">What others use</a><a class="row" href="#why">Why boxes show</a><a class="row" href="#compare">Our tests</a><a class="row" href="#next">What to do</a>
+    </nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Laptop"><button type="button" data-k="pose" data-v="rest">At rest</button><button type="button" data-k="pose" data-v="hover">Hovered</button></div>
+      <div class="seg" role="group" aria-label="Card"><button type="button" data-k="ground" data-v="dark">Dark card</button><button type="button" data-k="ground" data-v="light">Light card</button></div>
+      <div class="seg" role="group" aria-label="Size"><button type="button" data-k="size" data-v="big">Enlarged</button><button type="button" data-k="size" data-v="card">Whole card</button></div>
+    </div>
+    <div class="stage"><div class="wrap"><div class="doc">
+      <section id="same">
+        <h1>Your own laptop, modified in Blender</h1>
+        <p>This is the laptop file already on the site, in the site's real card. A script cut one corner into joined pixel clusters and I swapped the screen picture for a pixel version of the mark. Everything else is as it was. Point at the card, or tap it.</p>
+        <div class="two">
+          <figure><button class="card pic" type="button" id="md" aria-label="The modified laptop, press to turn"><img alt="The site's laptop with a pixel mark and its top right corner breaking into pixel pieces"></button><figcaption><b>The site's laptop, modified</b>It is still live 3D on the card. This page shows two pictures of it. When hovered it closes into the normal laptop.</figcaption></figure>
+        </div>
+        <p><strong>Still rough:</strong> one faint hairline shows on the screen at rest, and the dark case disappears against the dark card.</p>
+      </section>
+      <section id="blender">
+        <h2>The laptop built from nothing in Blender</h2>
+        <p>Claude wrote one script and Blender did the rest, for free. The parts are smooth, rounded solids. Pixels show only in the mark and where the corner comes apart. Point at a card, or tap it.</p>
+        <div class="two">
+          <figure><button class="card" type="button" id="bl" aria-label="Blender laptop, press to turn"><canvas width="720" height="720"></canvas></button><figcaption><b>Made in Blender</b>Second pass. The hover plays eleven pictures.</figcaption></figure>
+          <figure><button class="card pic" type="button" id="fn" aria-label="F as it is now, press to turn"><img alt="F now, a laptop built from separate blocks"></button><figcaption><b>F as it is now</b>Built from separate blocks in three.js.</figcaption></figure>
+        </div>
+        <p><strong>What is still rough:</strong> some loose pieces look flat, and the corner is my own arrangement with no reference picture behind it. On the site it would play as pictures, so visitors could not drag it round.</p>
+      </section>
+      <section id="others">
+        <h2>Other people get much further, and here is what they use</h2>
+        <p>The closest match to our laptop is Pixel Plays, which draws small 3D scenes as pixels in the browser. The strongest pictures from a Claude skill come from pixelcore. The three versions I coded by hand, further down, are not at this level.</p>
+        <h2>Pixels</h2>
+        <div class="two"><figure><img src="img/x-pixelplays.webp" alt="A stone bridge over blue water drawn in fine pixels, clearly three dimensional"><figcaption><b><a href="https://raw.githubusercontent.com/amirmushichge/pixel-plays/main/README.md">Pixel Plays</a></b><i>Free code. Does not say Claude made it</i>Real 3D in four shade levels. Dark edges in front, a warm rim on the upper left and no dots on the main figures.</figcaption></figure><figure><img src="img/x-pixelcore2.webp" alt="A blacksmith hammering at an anvil beside a glowing forge, in pixel art"><figcaption><b><a href="https://raw.githubusercontent.com/xikhar/pixelcore/main/README.md">pixelcore</a></b><i>Free Claude Code skill</i>Each picture took one agent one to two hours. It computes the light, holds a fixed palette and looks after every change. Made for flat scenes, not 3D objects.</figcaption></figure></div>
+        <h2>3D objects</h2>
+        <div class="three"><figure><img src="img/x-tyha.webp" alt="A long green spaceship with skulls and lit windows, beside the words Claude plus three.js"><figcaption><b><a href="https://bthasystem.io/en/blog/53">Ty Ha's spaceship</a></b><i>Claude and three.js, all code</i>Three to five reference pictures, then rounds of feedback on screenshots.</figcaption></figure><figure><img src="img/x-img2threejs.webp" alt="A very detailed camera body and long lens on black"><figcaption><b><a href="https://raw.githubusercontent.com/img2threejs/img2threejs/main/README.md">img2threejs</a></b><i>Free skill for Claude Code and others</i>Rebuilds one photo as code. The page is sponsored and does not name the model behind this picture.</figcaption></figure><figure><img src="img/x-pelican.webp" alt="A smooth toy like pelican riding a green bicycle by the sea"><figcaption><b><a href="https://til.simonwillison.net/llms/blender-coding-agents-macos">Simon Willison's pelican</a></b><i>GPT-6 Astra with Blender, not Claude</i>Plain requests to make it better, several times over. The most charming object I found.</figcaption></figure></div>
+        <p><strong>What they share:</strong> a reference picture in most of the 3D work, and an AI that looks at its own render, fixes it and goes again. Several separate pixel skills also ask for one light direction and clusters over lone pixels.</p>
+        <p><strong>What I did not find:</strong> a good laptop made with Claude, or a portfolio site made with Claude whose pixel look I could open. Most of these pictures are the maker's best shot, and Reddit was blocked.</p>
+      </section>
+      <section id="why">
+        <h2>The gaps and the rounded edges each draw the whole grid</h2>
+        <p>I measured every border between neighbouring blocks on F's screen, with one cause switched on at a time. Random tint adds a patchwork. Random height hardly shows straight on. Take away only one cause and all the borders still show, because another one still draws them.</p>
+        <div class="bars" id="bars"></div>
+        <div class="three">
+          <figure><img src="img/cause-f-now.webp" alt="F's screen seen straight on, a grid of green blocks with dark lines between them"><figcaption><b>F now</b>Every border shows</figcaption></figure>
+          <figure><img src="img/cause-f-with-only-rounded-edges.webp" alt="The same screen with faint lines still visible round each block"><figcaption><b>Only rounded edges</b>Every border still shows, more faintly</figcaption></figure>
+          <figure><img src="img/cause-f-with-all-four-off.webp" alt="The same screen as a flat green panel with a stepped black mark"><figcaption><b>All four gone</b>No boxes, but flat. It needs large areas of tone</figcaption></figure>
+        </div>
+        <p><strong>C has a different fault.</strong> It has no blocks. Its dots cover everything at full strength, and stray pink and white ones appear. <strong>D does not have the box problem.</strong> It mixes two pixel sizes, so it looks muddy.</p>
+      </section>
+      <section id="compare">
+        <h2>The three I coded by hand</h2>
+        <p>This is F's screen and broken corner made four ways. The buttons at the top switch the pose, the card and the size. F also has coloured keys and a second broken corner, which my three leave out.</p>
+        <div class="two" id="four"></div>
+      </section>
+      
+      <section id="next">
+        <h2>Modify the laptop you have</h2>
+        <p>It keeps the live 3D, the hover and the size and position you already set. The site needs the new laptop file, the new screen picture and a few lines that move the loose pieces.</p>
+        <p>The laptop built from nothing is the fallback if you want a softer, more colourful object.</p>
+        <p>For CHDWCK and other flat pixel work, try pixelcore before writing a skill of our own. It should be inspected first.</p>
+        <p><strong>Still open:</strong> nothing on the site has changed, and none of this has been tried on a real phone. The laptop model came from Sketchfab and I found no licence noted in the project, so check it before going live.</p>
+      </section>
+    </div></div></div>
+  </main>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+  const V = [
+    ['hybrid', 'F now', '100% of borders show', 'A wall of separate blocks. Boxes everywhere.'],
+    ['drawn', 'Drawn, the best of mine', '4% of borders show', 'A smooth model drawn as a small picture. Good when closed. At rest the corner is noisy and eats into the mark, and the edges are jagged.'],
+    ['carved', 'Carved', '3% of borders show', 'One solid body cut in steps. No grid, but the bands and edges are coarse and the corner reads as chunky shards.'],
+    ['melted', 'Melted', '2% of borders show', 'Blocks softened into one skin. No boxes, but it looks like a soft toy. The corner is lumpy and faint squares still show.']];
+  const B = [['F now', 100], ['Only gaps', 100], ['Only rounded edges', 100], ['Only random tint', 32], ['Only random height', 5], ['None of the four', 0]];
+  const st = Tool.store('pixels-without-boxes-v1', { pose: 'rest', ground: 'dark', size: 'big' }), four = document.getElementById('four');
+  four.innerHTML = V.map((v) => `<figure><img data-id="${v[0]}" alt=""><figcaption><b>${v[1]}</b><i>${v[2]}</i>${v[3]}</figcaption></figure>`).join('');
+  document.getElementById('bars').innerHTML = B.map((b) => `<div><span>${b[0]}</span><s style="--v:${b[1]}%"></s><em>${b[1]}%</em></div>`).join('');
+  const draw = () => { const s = st.get(); four.querySelectorAll('img').forEach((im, i) => { im.src = `img/${im.dataset.id}-${s.pose}-${s.ground}-${s.size}.webp`; im.alt = `${V[i][1]}, ${s.pose === 'rest' ? 'at rest' : 'hovered'} on the ${s.ground} card`; });
+    document.querySelectorAll('[data-k]').forEach((b) => b.setAttribute('aria-pressed', String(s[b.dataset.k] === b.dataset.v))); };
+  document.querySelectorAll('[data-k]').forEach((b) => { b.onclick = () => { st.set({ [b.dataset.k]: b.dataset.v }); draw(); }; });
+  // the two hover cards: Blender plays its pictures, F swaps between its two
+  const F = ['000', '010', '020', '030', '040', '050', '060', '070', '080', '090', '100'].map((n) => { const i = new Image(); i.src = 'img/b-' + n + '.webp'; return i; });
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches, bl = document.getElementById('bl'), fn = document.getElementById('fn'), g = bl.firstChild.getContext('2d'), pic = fn.firstChild; let h = 0, raf = 0;
+  const paint = () => { const i = F[Math.round(h * 10)]; if (i.complete && i.naturalWidth) { g.clearRect(0, 0, 720, 720); g.drawImage(i, 0, 0, 720, 720); } }; F.forEach((i) => { i.onload = paint; });
+  const go = (on) => { bl.classList.toggle('on', on); const a = h, b = on ? 1 : 0, t0 = performance.now(); cancelAnimationFrame(raf); if (still) { h = b; paint(); return; } const step = () => { const t = Math.min(1, (performance.now() - t0) / 668); h = a + (b - a) * (1 - (1 - t) ** 4); paint(); if (t < 1) raf = requestAnimationFrame(step); }; step(); };
+  const swap = (on) => { fn.classList.toggle('on', on); pic.src = on ? 'img/hybrid-hover-light-card.webp' : 'img/hybrid-rest-dark-card.webp'; };
+  const md = document.getElementById('md'), turn = (on) => { md.classList.toggle('on', on); md.firstChild.src = on ? 'img/m-hover.webp' : 'img/m-rest.webp'; };
+  for (const [el, f] of [[bl, go], [fn, swap], [md, turn]]) { el.onpointerenter = (e) => { if (e.pointerType !== 'touch') f(true); }; el.onpointerleave = (e) => { if (e.pointerType !== 'touch') f(false); }; let touch = false; el.onpointerdown = (e) => { touch = e.pointerType === 'touch'; }; el.onclick = (e) => { if (touch || e.detail === 0) f(!el.classList.contains('on')); }; }
+  swap(false); turn(false); paint();
+  Tool.shell(st); draw();
+}
+</script>
+</body>
+</html>

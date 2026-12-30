@@ -1,0 +1,284 @@
+diff --git a/prototypes/laptop-designer/GATES.md b/prototypes/laptop-designer/GATES.md
+index 05bbd20..49f0550 100644
+--- a/prototypes/laptop-designer/GATES.md
++++ b/prototypes/laptop-designer/GATES.md
+@@ -56,3 +56,8 @@ Scope: one page where Chadwick controls everything about how the laptop looks, s
+   CHECK: node checks/copy-colour.cjs
+   EXPECT: copy colour passed
+   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/laptop-designer; path=d7d6267b44dc/16 entries; EXPECT=matched; output-sha256=530cb7582d0d2122b635995176b34cd77d860cb973ba8ce420830fb206d9dbdc; output-bytes=19
++
++- [ ] G12: The top row, the outer keys, the spacebar and the letter keys each take their own colour and print colour, with the right keys in each group, and older saves keep one colour for all
++  CHECK: node checks/key-colours.cjs
++  EXPECT: key colours passed
++  EVIDENCE: pending
+diff --git a/prototypes/laptop-designer/README.md b/prototypes/laptop-designer/README.md
+index a65bebe..e1acf78 100644
+--- a/prototypes/laptop-designer/README.md
++++ b/prototypes/laptop-designer/README.md
+@@ -29,6 +29,7 @@ Add `hover` for the hovered pose and `blend` to keep the Blender file. The setti
+ - Shape, pose and colours are the same in both. Grain and worn texture have the same look in Blender with a different random pattern, and Blender's shadows are a little softer in the corners.
+ - The 3D file holds the shape, colours, letters and screen. Grain, worn texture, dots and the edge light are drawn live by the page and are not in it. On the live page it downloads inside a zip, because the page may not hand over a bare 3D file.
+ - Changes save in his browser at once and in the page's own store: `designer/state`, `designer/sent` and `versions/`.
++- The keys have four colours: letters, numbers and symbols; tab, shift, arrows and the rest of the edge; the top row; the spacebar. `keyGroup` in `shape.js` says which key is where. The accents, when on, win over them.
+ - The lid has three colours: Lid back (the flat panel behind), Lid edge (its sides and the thin line round the screen, with its own width) and Screen frame. The page draws at twice the size it shows, so that line stays whole when it is about a pixel wide.
+ - `shape.js` and the Blender script must change together. `node checks/same-shape.mjs` fails if they drift.
+ - With stepped corners at their strongest on a very round case, a corner can show a small extra sliver.
+diff --git a/prototypes/laptop-designer/blender/laptop_from_settings.py b/prototypes/laptop-designer/blender/laptop_from_settings.py
+index afb3430..2bb318e 100644
+--- a/prototypes/laptop-designer/blender/laptop_from_settings.py
++++ b/prototypes/laptop-designer/blender/laptop_from_settings.py
+@@ -182,7 +182,11 @@ def key_rects(S, d):
+     return out
+ 
+ 
+-def key_colour(S, k, i, d):
++key_group = lambda i: 2 if i < 14 else 3 if i == 72 else 1 if i in (27, 28, 42, 54, 55) or i > 65 else 0
++def key_colour(S, k, i, d): return accent(S, k, i, d) or (3 + key_group(i) if key_group(i) else 0)
++
++
++def accent(S, k, i, d):
+     m, l = S['accentKeys'], k['label']; word = isinstance(l, str)
+     if m == 'few': return 2 if i == 0 else 1 if l == '>return' or i == 72 else 0
+     if m == 'arrows': return int(word and l[:1] == '*' and len(l) >= 3)
+@@ -192,9 +196,9 @@ def key_colour(S, k, i, d):
+     return 0
+ 
+ 
+-def letters(S, rects):  # each letter as closed outlines on its key, then the arrow triangles
++def letters(S, rects, who=None):  # each letter as closed outlines on its key, then the arrow triangles
+     out, t, z = [], (S['letterWeight'] - 100) / 800, S['letterSize']; adv = lambda c: mix(DATA['thin'][c][0], DATA['heavy'][c][0], t)
+-    def put(k, loops): c, q = cos(k['a']), sin(k['a']); out.append([[(k['x'] + x * c - y * q, k['y'] + x * q + y * c, k['z'] + .004) for x, y in l] for l in loops])
++    def put(k, loops): c, q = cos(k['a']), sin(k['a']); who is not None and who.append(key_group(k['i'])); out.append([[(k['x'] + x * c - y * q, k['y'] + x * q + y * c, k['z'] + .004) for x, y in l] for l in loops])
+     def word(k, s, size, x, y, align):
+         gap = S['letterSpace'] * size; w = sum(adv(c) * size for c in s) + gap * (len(s) - 1); p = -w / 2 if align == 0 else 0 if align < 0 else -w
+         for c in s: put(k, [[(x + p + mix(a[0], b[0], t) * size, y + mix(a[1], b[1], t) * size) for a, b in zip(A, B)] for A, B in zip(DATA['thin'][c][1], DATA['heavy'][c][1])]); p += adv(c) * size + gap
+@@ -234,7 +238,7 @@ def base(S):
+ 
+ 
+ def keys(S):
+-    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
++    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
+     for i, k in enumerate(tops):
+         m, s = Mesh(), min(k['w'], k['h']); plate(m, Line(k['w'], k['h'], min(S['keyRound'], s * .48), 1 if d.flat else 4), z0, z1, min(S['keyEdge'], s * .22), 1 if d.flat else 3, foot=False, taper=S['keyTaper'] * .25 * s); lift = 0
+         if S['clay'] > 0: f = field((k['x'], k['y'], d.T), .23, 11); lift = f[2] * S['clay'] * .3; k['x'] += f[0] * S['clay'] * .3; k['y'] += f[1] * S['clay'] * .3
+@@ -266,7 +270,7 @@ def lid(S):
+ 
+ 
+ # ---------------------------------------------------------------- the picture
+-CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
++CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+ 
+ 
+ def render(S, out, samples=48, H=1014, hover=0, blend=False):
+@@ -279,7 +283,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
+     root = Matrix.Translation((0, -12.6, 4.37)) @ Matrix.Rotation(-HALF, 4, 'X'); hinge = root @ Matrix.Translation((0, d.hinge_y, d.hinge_z)) @ Matrix.Rotation(radians(180 - S['lidAngle']), 4, 'X') @ Matrix.Translation((0, 0, d.lift)); local = dict(base=root, lid=hinge)
+     # the camera, and where the laptop lands on the card
+     dist, e = 28.39 * 4, radians(17.7); cam = Matrix.Translation((0, sin(e) * dist, cos(e) * dist)) @ Matrix.Rotation(-e, 4, 'X'); view = np.array(cam.inverted()); f = 1 / math.tan(radians(12)); asp = 480 / 507
+-    cloud = np.array([[*(local[g] @ Vector(m.p[i])), 1] for g in groups for m in groups[g] if m.mat not in ('keys', 'accent1', 'accent2', 'accent3') for i in range(0, len(m.p), max(1, len(m.p) // 900))])
++    cloud = np.array([[*(local[g] @ Vector(m.p[i])), 1] for g in groups for m in groups[g] if not m.mat.startswith(('keys', 'accent')) for i in range(0, len(m.p), max(1, len(m.p) // 900))])
+     def extents(q, s): P = cloud @ (view @ np.array(q.to_matrix().to_4x4() @ Matrix.Scale(s, 4))).T; x, y = P[:, 0] * f / asp / -P[:, 2], P[:, 1] * f / -P[:, 2]; return x.min(), x.max(), y.min(), y.max()
+     r, now, still = extents(rest, 1), extents(q, grow), extents(q, 1); w = .59962 * S['size'] / 100; zoom = w * min(480 * .97 / (w * (r[1] - r[0]) / 2 * 480), (385.4 - 8) / (w * (r[3] - r[2]) / 2 * 507), 1)
+     x = -zoom * (r[0] + r[1]) / 2; y = 1 - 2 * (385.4 - S['height']) / 507 - zoom * now[2] - zoom * ((now[3] - now[2]) - (still[3] - still[2])) * .14
+@@ -317,12 +321,14 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
+             if m.name == 'screen': screen = o; u = me.uv_layers.new(); [setattr(u.data[i], 'uv', v) for i, v in enumerate(m.uv)]
+             else: solid.append(o)
+     if S['letters']:
+-        flat_z = {}
+-        for loops in filter(None, letters(S, tops)): flat_z.setdefault(round(loops[0][0][2], 4), []).extend(loops)
+-        for z, loops in flat_z.items():
++        flat_z, who = {}, []; glyphs = letters(S, tops, who)
++        for loops, g in zip(glyphs, who):
++            if loops: flat_z.setdefault((round(loops[0][0][2], 4), g), []).extend(loops)
++        for (z, g), loops in flat_z.items():
++            ink = ('letters', 'lettersMod', 'lettersTop', 'letters')[g]
+             cu = bpy.data.curves.new('letters', 'CURVE'); cu.dimensions = '2D'; cu.fill_mode = 'BOTH'
+             for l in loops: s = cu.splines.new('POLY'); s.points.add(len(l) - 1); s.use_cyclic_u = True; [setattr(p, 'co', (a[0], a[1], 0, 1)) for p, a in zip(s.points, l)]
+-            cu.materials.append(mats.get('letters') or mats.setdefault('letters', glow('letters', S['cLetters']))); o = bpy.data.objects.new('letters', cu); scn.collection.objects.link(o); o.matrix_world = pose @ root @ Matrix.Translation((0, 0, z + .004)); solid.append(o)
++            cu.materials.append(mats.get(ink) or mats.setdefault(ink, glow(ink, S['c' + ink[0].upper() + ink[1:]]))); o = bpy.data.objects.new('letters', cu); scn.collection.objects.link(o); o.matrix_world = pose @ root @ Matrix.Translation((0, 0, z + .004)); solid.append(o)
+     # light: the page's own soft room, one main light and the coloured edge light from behind
+     def sun(direction, colour, strength, shadow): l = bpy.data.lights.new('light', 'SUN'); l.energy = strength; l.color = colour; l.angle = .03; l.use_shadow = shadow; o = bpy.data.objects.new('light', l); scn.collection.objects.link(o); o.rotation_euler = (up.to_3x3() @ Vector(direction)).to_track_quat('Z', 'Y').to_euler(); return o
+     a, e, s = radians(S['lightTurn']), radians(S['lightUp']), min(1, S['shadow'] * 1.4); to = (sin(a) * cos(e), sin(e), cos(a) * cos(e)); warm = [mix(1, v, abs(S['warmth'])) for v in lin('#ffb26b' if S['warmth'] > 0 else '#7fa8ff')[:3]]; suns = [sun(to, warm, S['light'] * (1 - s), False)]
+@@ -358,6 +364,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
+ 
+ if __name__ == '__main__':
+     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
++    [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
+     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
+     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
+         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))
+diff --git a/prototypes/laptop-designer/checks/controls.cjs b/prototypes/laptop-designer/checks/controls.cjs
+index ddab13e..ecb74ed 100644
+--- a/prototypes/laptop-designer/checks/controls.cjs
++++ b/prototypes/laptop-designer/checks/controls.cjs
+@@ -17,6 +17,6 @@ const NEED = { notchW: {}, dotSize: { dots: .7 }, cEdge: { edgeLight: .8 }, cAcc
+       for (const v of tries) { if (el.type === 'checkbox') el.click(); else { el.value = v; el.dispatchEvent(new Event('input', { bubbles: true })); } await __designer.settle(); const d = diff(a, snap()); out.push(+v === +was ? -1 : d); }
+       const rs = row.querySelector('.rs'); const shown = !rs.disabled; if (shown) rs.click(); await __designer.settle(); return { out, shown };
+     }, { k, group, need, base });
+-    const low = k === 'thumb' || k === 'notchH' || group === 'letters' || k === 'cLetters' ? 4 : group === 'pad' ? 10 : 25; const bad = r.hidden || !r.shown || r.out.some((d) => d >= 0 && d < low) ; if (bad) fails.push(k); console.log(bad ? 'FAIL' : 'ok  ', group, k, JSON.stringify(r)); }
++    const low = k === 'thumb' || k === 'notchH' || group === 'letters' || k.startsWith('cLetters') ? 4 : group === 'pad' ? 10 : 25; const bad = r.hidden || !r.shown || r.out.some((d) => d >= 0 && d < low) ; if (bad) fails.push(k); console.log(bad ? 'FAIL' : 'ok  ', group, k, JSON.stringify(r)); }
+   if (p.bad.length) fails.push('errors ' + p.bad[0]); await b.close(); console.log(fails.length ? 'controls FAILED: ' + fails.join(', ') : `controls passed (${n})`); process.exit(fails.length ? 1 : 0);
+ })();
+diff --git a/prototypes/laptop-designer/checks/key-colours.cjs b/prototypes/laptop-designer/checks/key-colours.cjs
+new file mode 100644
+index 0000000..905fe9b
+--- /dev/null
++++ b/prototypes/laptop-designer/checks/key-colours.cjs
+@@ -0,0 +1,10 @@
++// Each group of keys takes its own colour, the right keys are in each group, and older saves keep one colour for all. Usage: node key-colours.cjs [shots folder]
++const { open } = require('./lib.cjs');
++(async () => { const { b, p } = await open(1440, 900), fails = [], ok = (n, v) => { if (!v) fails.push(n); }; const { keyGroup } = await import('../src/shape.js'), keys = JSON.parse(require('fs').readFileSync(__dirname + '/../src/data.json')).keys;
++  const name = (i) => [].concat(keys[i][4]).join('').replace(/^[<>^]/, (c, o, s) => (s.length > 1 ? '' : c)), group = (g) => keys.map((_, i) => i).filter((i) => keyGroup(i) === g).map(name); ok('the edge keys', group(1).join() === 'delete,tab,caps lock,return,shift,shift,*up,fn,control,option,command,command,option,*left,*down,*right'); ok('top row', group(2).length === 14 && group(2)[0] === 'esc'); ok('spacebar alone', group(3).length === 1); ok('letters, numbers and symbols', group(0).length === 47 && group(0).includes('Q') && group(0).includes('?/') && group(0).includes('!1'));
++  const set = async (k, v) => { const h = p.locator(`details[data-g=colours] .ctl[data-k=${k}] input[type=text]`); await h.fill(v); await h.press('Enter'); };
++  const C = { cKeys: '#d8d5dc', cKeysMod: '#ff5a36', cKeysTop: '#4a7dff', cKeysSpace: '#ffd23e' }; for (const k in C) await set(k, C[k]); await set('cLetters', '#101010'); await set('cLettersMod', '#fffffe'); await set('cLettersTop', '#00ff66'); await p.evaluate(() => __designer.settle());
++  const m = await p.evaluate(() => Object.fromEntries(['keys', 'keysMod', 'keysTop', 'keysSpace', 'letters', 'lettersMod', 'lettersTop'].map((k) => [k, '#' + __designer.A.mats[k].color.getHexString()]))); ok('each group wears its own colour', m.keys === C.cKeys && m.keysMod === C.cKeysMod && m.keysTop === C.cKeysTop && m.keysSpace === C.cKeysSpace); ok('so does the print', m.letters === '#101010' && m.lettersTop === '#00ff66');
++  const parts = await p.evaluate(() => __designer.A.groups.keys.children.map((o) => o.name).join()); ok('four pieces drawn', parts === 'keys,keysMod,keysTop,keysSpace'); if (process.argv[2]) { await p.locator('details[data-g=colours]').scrollIntoViewIfNeeded(); await p.locator('.ctl[data-k=cLettersTop]').scrollIntoViewIfNeeded(); await p.screenshot({ path: process.argv[2] + '/keys.png' }); for (let i = 0; i < 4; i++) await p.click('#in'); await p.evaluate(() => __designer.settle()); await p.locator('#cardA').screenshot({ path: process.argv[2] + '/keys-close.png' }); await p.click('#back'); }
++  await p.evaluate(() => { const s = { ...__designer.S, cKeys: '#aaaab1', cLetters: '#000000' }; for (const k of ['cKeysMod', 'cKeysTop', 'cKeysSpace', 'cLettersMod', 'cLettersTop']) delete s[k]; localStorage.setItem(Object.keys(localStorage).find((k) => k.includes('laptop-designer')), JSON.stringify({ s, from: 'today', at: 1, versions: [], gone: [], compare: '', open: {} })); }); await p.reload(); await p.waitForFunction(() => window.__designer); ok('an older save keeps its one colour', await p.evaluate(() => ['cKeysMod', 'cKeysTop', 'cKeysSpace'].every((k) => __designer.S[k] === '#aaaab1') && __designer.S.cLettersTop === '#000000'));
++  if (p.bad.length) fails.push(p.bad[0]); await b.close(); console.log(fails.length ? 'key colours FAILED: ' + fails.join(' | ') : 'key colours passed'); process.exit(fails.length ? 1 : 0); })().catch((e) => { console.log('key colours FAILED: ' + e.message.slice(0, 500)); process.exit(1); });
+diff --git a/prototypes/laptop-designer/src/app.js b/prototypes/laptop-designer/src/app.js
+index e1aa77f..a5092ec 100644
+--- a/prototypes/laptop-designer/src/app.js
++++ b/prototypes/laptop-designer/src/app.js
+@@ -66,7 +66,7 @@ function copyPaste(i, r) {
+ function control(i, group) {
+   const row = el('div', 'ctl'), id = group + '-' + i.k, full = i.label, r = { i, row, rs: null }; row.dataset.k = i.k;
+   if (i.type === 'colour') {
+-    row.classList.add('wide1'); const c = el('label', 'cf'), n = el('span', 'nl', full), hex = el('input'), sw = el('input'); hex.type = 'text'; hex.maxLength = 7; hex.id = id + '-hex'; hex.setAttribute('aria-label', full + ' as a hex code'); hex.spellcheck = false; sw.type = 'color'; sw.id = id; sw.setAttribute('aria-label', full);
++    row.classList.add('wide1'); const c = el('label', 'cf'), n = el('span', 'nl', full), hint = i.hint && n.append(el('small', '', i.hint)), hex = el('input'), sw = el('input'); hex.type = 'text'; hex.maxLength = 7; hex.id = id + '-hex'; hex.setAttribute('aria-label', full + ' as a hex code'); hex.spellcheck = false; sw.type = 'color'; sw.id = id; sw.setAttribute('aria-label', full);
+     c.append(n, hex, sw); row.append(c); sw.oninput = () => put(i, sw.value); const take = () => { let v = hex.value.trim(); if (v[0] !== '#') v = '#' + v; if (/^#[0-9a-f]{3}$/i.test(v)) v = '#' + [...v.slice(1)].map((q) => q + q).join(''); if (/^#[0-9a-f]{6}$/i.test(v)) put(i, v); else hex.value = S[i.k]; };
+     hex.onchange = take; hex.oninput = () => { if (/^#[0-9a-f]{6}$/i.test(hex.value)) put(i, hex.value); }; row.classList.add('clr'); row.append(...copyPaste(i, r)); r.sync = (v) => { sw.value = v; if (document.activeElement !== hex) hex.value = v; r.clip(v); };
+   } else if (i.type === 'switch') {
+@@ -167,7 +167,7 @@ async function glb() {
+   return new Uint8Array(await new GLTFExporter().parseAsync(wrap, { binary: true, onlyVisible: true }));
+ }
+ function words() {
+-  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && (i.k === 'cLetters' || i.k === 'cRim')) continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
++  const q = clean(presetOf(rootOf(g().from)).s), out = []; for (const gr of GROUPS) { const l = []; for (const i of gr.items) { if (gr.id === 'colours' && i.k === 'cRim') continue; if (gr.id === 'letters' && i.k === 'cLetters') continue; const v = val(i), w = i.made ? MADE[i.k].get(q) : q[i.k]; if (typeof v === 'number' ? Math.abs(v - w) < 1e-6 : v === w) continue; const f = (z) => (typeof z === 'number' ? shown(i, z) + (i.unit ? (/^[°%]/.test(i.unit) ? '' : ' ') + i.unit : '') : typeof z === 'boolean' ? (z ? 'on' : 'off') : i.options ? i.options.find((o) => o[0] === z)[1] : z); l.push('  ' + i.label + ': ' + f(v) + ' (was ' + f(w) + ')'); } if (l.length) out.push(gr.label, ...l); }
+   return out;
+ }
+ function sendBack() {
+diff --git a/prototypes/laptop-designer/src/laptop3d.js b/prototypes/laptop-designer/src/laptop3d.js
+index d725de7..42c0dfa 100644
+--- a/prototypes/laptop-designer/src/laptop3d.js
++++ b/prototypes/laptop-designer/src/laptop3d.js
+@@ -2,7 +2,7 @@
+ // (site/js/work-devices.js), so the starting laptop sits where the real one does.
+ import * as THREE from 'three';
+ import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+-import { base, keys, lid, letters, sizes } from './shape.js';
++import { base, keys, keyGroup, lid, letters, sizes } from './shape.js';
+ const rad = THREE.MathUtils.degToRad, AX = new THREE.Vector3(1, 0, 0), AY = new THREE.Vector3(0, 1, 0), AZ = new THREE.Vector3(0, 0, 1);
+ // measured from the real model: its middle and its size decide the camera
+ export const CAMERA = { fov: 24, dist: 28.39 * 4, up: 17.7, mid: [0, 4.37, 12.6] };
+@@ -33,7 +33,7 @@ if (uEdge > 0.) { float f = pow(1. - clamp(dot(normalize(vNormal), normalize(vVi
+ if (uDots > 0.) { vec2 c = floor(gl_FragCoord.xy / uDotPx); float st = 1. / mix(9., 4., uDots); gl_FragColor.rgb = mix(gl_FragColor.rgb, clamp(floor(gl_FragColor.rgb / st + bayer(c) + .5) * st, 0., 1.), min(1., uDots * 2.)); }
+ if (uGrain > 0.) gl_FragColor.rgb += (h31(vec3(floor(gl_FragCoord.xy / uFine), 3.)) - .5) * uGrain * .09;
+ `;
+-const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
++const PARTS = { case: 'cCase', sides: 'cSides', lidBack: 'cBack', lidRim: 'cRim', frame: 'cFrame', keys: 'cKeys', keysMod: 'cKeysMod', keysTop: 'cKeysTop', keysSpace: 'cKeysSpace', accent1: 'cAcc1', accent2: 'cAcc2', accent3: 'cAcc3', pad: 'cPad', bed: 'cBed' };
+ // how much of the metal look and shine each part takes, so frame and keys stay quieter than the case, as on the real one
+ const METAL = { case: 1, sides: 1, lidBack: 1, lidRim: 1, pad: 1 }, DARK = { frame: .9, bed: .9 };
+ const fast = (v) => JSON.stringify(v), pick = (s, ks) => ks.map((k) => s[k]);
+@@ -60,7 +60,7 @@ export class Laptop {
+     const tex = this.tex = new THREE.Texture(picture); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = gl.capabilities.getMaxAnisotropy(); tex.needsUpdate = true;
+     this.mats.screen = new THREE.MeshBasicMaterial({ map: tex, toneMapped: false }); this.mats.screen.name = 'screen';
+     this.sheet = document.createElement('canvas'); this.sheetTex = new THREE.CanvasTexture(this.sheet); this.sheetTex.colorSpace = THREE.SRGBColorSpace; this.sheetTex.anisotropy = tex.anisotropy;
+-    this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters';
++    this.mats.letters = new THREE.MeshBasicMaterial({ map: this.sheetTex, transparent: true, depthWrite: false, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 }); this.mats.letters.name = 'letters'; for (const n of ['lettersMod', 'lettersTop']) { this.mats[n] = this.mats.letters.clone(); this.mats[n].name = n; }
+     this.floor = new THREE.Mesh(new THREE.PlaneGeometry(400, 400), new THREE.ShadowMaterial({ opacity: 0 })); this.floor.position.z = -.02; this.floor.receiveShadow = true; this.root.add(this.floor);
+     this.memo = {}; this.pts = {};
+   }
+@@ -89,7 +89,7 @@ export class Laptop {
+     const d = sizes(S); moved = this.once('hinge', ['lidAngle', 'baseThick', 'depth'], S, () => { this.lidGroup.position.set(0, d.hingeY, d.hingeZ); this.lidGroup.rotation.x = rad(180 - S.lidAngle); this.groups.lid.position.z = d.lift; }) || moved;
+     if (moved) this.measure();
+     for (const k in PARTS) { const m = this.mats[k]; m.color.set(S[PARTS[k]]); m.metalness = S.metal * (METAL[k] || DARK[k] || .2); m.roughness = METAL[k] ? 1 - S.shine * .95 : 1 - S.shine * .8; }
+-    this.mats.letters.color.set(S.cLetters); this.groups.letters.visible = S.letters;
++    this.mats.letters.color.set(S.cLetters); this.mats.lettersMod.color.set(S.cLettersMod); this.mats.lettersTop.color.set(S.cLettersTop); this.groups.letters.visible = S.letters;
+     const l = lightDir(S); this.sun.position.set(l[0] * 90, l[1] * 90, l[2] * 90); this.sun.color.copy(lightColour(S)); this.sun.intensity = S.light; this.scene.environmentIntensity = S.fill;
+     this.sun.castShadow = S.shadow > 0; this.sun.shadow.intensity = Math.min(1, S.shadow * 1.4); this.floor.material.opacity = S.shadow * .55; this.floor.visible = S.shadow > 0;
+     this.rim.color.set(S.cEdge); this.rim.intensity = S.edgeLight * 5; this.u.uEdge.value = S.edgeLight; this.u.uEdgeC.value.copy(new THREE.Color(S.cEdge)).convertLinearToSRGB();
+@@ -103,10 +103,11 @@ export class Laptop {
+     const put = (o) => { const a = Math.cos(o.a), b = Math.sin(o.a); q.setTransform(k * a, -k * b, -k * b, -k * a, (o.ox - X) * k, ch - (o.oy - Y) * k); };
+     for (const l of L.glyphs) { put(l); const A = this.data.thin[l.c][1], B = this.data.heavy[l.c][1]; q.beginPath(); A.forEach((s, i) => { s.forEach((p, j) => { const x = l.x + (p[0] + (B[i][j][0] - p[0]) * t) * l.size, y = l.y + (p[1] + (B[i][j][1] - p[1]) * t) * l.size; j ? q.lineTo(x, y) : q.moveTo(x, y); }); q.closePath(); }); q.fill(); }
+     for (const l of L.tris) { put(l); q.beginPath(); l.pts.forEach((p, j) => (j ? q.lineTo(...p) : q.moveTo(...p))); q.closePath(); q.fill(); }
++    this.sheetTex.needsUpdate = true; ['letters', 'lettersMod', 'lettersTop'].forEach((name, group) => {
+     const p = [], uv = [], n = [];
+-    for (const o of this.tops) { const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [o.x + i * o.tw / 2 * a - j * o.th / 2 * b, o.y + i * o.tw / 2 * b + j * o.th / 2 * a, o.z + .004]); for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); n.push(0, 0, 1); uv.push((v[i][0] - X) / W, (v[i][1] - Y) / H); } }
++    for (const o of this.tops) { if (keyGroup(o.i) !== group) continue; const a = Math.cos(o.a), b = Math.sin(o.a), v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => [o.x + i * o.tw / 2 * a - j * o.th / 2 * b, o.y + i * o.tw / 2 * b + j * o.th / 2 * a, o.z + .004]); for (const i of [0, 1, 2, 0, 2, 3]) { p.push(...v[i]); n.push(0, 0, 1); uv.push((v[i][0] - X) / W, (v[i][1] - Y) / H); } }
+     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.Float32BufferAttribute(p, 3)); geo.setAttribute('normal', new THREE.Float32BufferAttribute(n, 3)); geo.setAttribute('uv', new THREE.Float32BufferAttribute(uv, 2));
+-    this.sheetTex.needsUpdate = true; const m = new THREE.Mesh(geo, this.mats.letters); m.name = 'letters'; m.receiveShadow = false; g.add(m);
++    const m = new THREE.Mesh(geo, this.mats[name]); m.name = name; m.receiveShadow = false; g.add(m); });
+   }
+   measure() {
+     const out = [], v = new THREE.Vector3(), q = this.pivot.quaternion.clone(), s = this.pivot.scale.x; this.pivot.quaternion.identity(); this.pivot.scale.setScalar(1); this.pivot.updateMatrixWorld(true);
+diff --git a/prototypes/laptop-designer/src/page.html b/prototypes/laptop-designer/src/page.html
+index a6e7b2b..e0ca320 100644
+--- a/prototypes/laptop-designer/src/page.html
++++ b/prototypes/laptop-designer/src/page.html
+@@ -67,7 +67,7 @@
+ .ctl .cf input[type=color]{width:30px;height:30px;border-radius:var(--r-small)}
+ .ctl .pick{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:13px}.ctl .pick select{flex:1;height:30px;background:var(--fill);border-radius:var(--r-field);padding:0 10px;color:var(--text);outline:none;cursor:pointer}
+ .ctl .sw{font-size:13px}
+-.ctl.clr{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:4px}.ctl.clr .cf{padding-right:2px;gap:8px}.ctl.clr .cf input[type=text]{width:80px}.ctl.clr .cf .nl{line-height:1.3}.ctl.clr .rs{width:22px}.ctl.clr .rs:disabled{display:grid;visibility:hidden}
++.ctl.clr{grid-template-columns:minmax(0,1fr) repeat(3,auto);column-gap:4px}.ctl.clr .cf{padding-right:2px;gap:8px}.ctl.clr .cf input[type=text]{width:80px}.ctl.clr .cf .nl{line-height:1.3}.ctl .cf .nl small{display:block;font-size:var(--fs-s);color:var(--dim);line-height:1.3}.ctl.clr .rs{width:22px}.ctl.clr .rs:disabled{display:grid;visibility:hidden}
+ .ctl .cp{width:28px;height:28px;border-radius:var(--r-small);color:var(--muted);display:grid;place-items:center}.ctl .cp[hidden]{display:none}.ctl .cp svg{width:17px;height:17px}
+ .ctl .cp:hover{background:var(--fill2);color:var(--text)}.ctl .cp[aria-pressed=true]{background:var(--fill3);color:var(--text)}.ctl .cp:active{transform:scale(.94)}.ctl .ps{border:1px solid var(--line3)}.ctl .ps:hover{border-color:var(--text)}.ctl .ps:disabled{cursor:default;border-color:var(--line)}
+ #msg{position:absolute;left:50%;top:64px;transform:translateX(-50%);background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);padding:9px 14px;z-index:9;max-width:calc(100% - 32px)}
+diff --git a/prototypes/laptop-designer/src/settings.js b/prototypes/laptop-designer/src/settings.js
+index eeba3b8..07fe407 100644
+--- a/prototypes/laptop-designer/src/settings.js
++++ b/prototypes/laptop-designer/src/settings.js
+@@ -6,7 +6,7 @@ export const TODAY = {
+   kbW: 27.23, kbH: 10.86, kbX: 0, kbY: 4.2, gapX: .249, gapY: .25, keyHeight: .17, keyRound: .2, keyEdge: .03, keyTaper: 0, keySink: .16,
+   letters: true, letterSize: .52, letterSpace: .02, letterWeight: 400,
+   padW: 15.89, padH: 9.94, padX: 0, padY: -6.85, padRound: .5, padDepth: 0,
+-  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cLetters: '#ffffff', cPad: '#302e32', cBed: '#010101',
++  cCase: '#3a383b', cSides: '#141015', cBack: '#3a383b', cRim: '#3a383b', cFrame: '#010101', cKeys: '#0b0b0c', cKeysMod: '#0b0b0c', cKeysTop: '#0b0b0c', cKeysSpace: '#0b0b0c', cLetters: '#ffffff', cLettersMod: '#ffffff', cLettersTop: '#ffffff', cPad: '#302e32', cBed: '#010101',
+   accentKeys: 'none', cAcc1: '#ff8a3a', cAcc2: '#59d66b', cAcc3: '#3f86e8',
+   shine: .2, metal: .3, grain: 0, clay: 0, facets: 0, worn: 0, steps: 0, dots: 0, dotSize: 2,
+   light: 1.08, fill: .9, lightTurn: -27, lightUp: 34, warmth: 0, edgeLight: 0, cEdge: '#6a5bff', shadow: 0,
+@@ -34,7 +34,8 @@ export const GROUPS = [
+   { id: 'pad', label: 'Trackpad', items: [
+     cm('padW', 'Trackpad width', 3, 34), cm('padH', 'Trackpad height', 1.5, 16), cm('padX', 'Move left or right', -10, 10), cm('padY', 'Move towards the keyboard', -14, 2, { hint: 'A smaller trackpad has more room to move' }), mm('padRound', 'Trackpad corner roundness', 0, 4), mm('padDepth', 'How deep it sits', -.8, .8, { hint: 'Below zero it stands up' })] },
+   { id: 'colours', label: 'Colours', open: true, items: [
+-    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Keys'), col('cLetters', 'Letters'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
++    col('cCase', 'Case'), col('cSides', 'Case edges'), col('cBack', 'Lid back'), col('cRim', 'Lid edge'), col('cFrame', 'Screen frame'), col('cKeys', 'Letter keys', { hint: 'Numbers, symbols' }), col('cKeysMod', 'Outer keys', { hint: 'Tab, shift, arrows' }), col('cKeysTop', 'Top row keys'), col('cKeysSpace', 'Spacebar'),
++    col('cLetters', 'Print on letter keys'), col('cLettersMod', 'Print on outer keys'), col('cLettersTop', 'Print on top row'), col('cPad', 'Trackpad'), col('cBed', 'Between the keys'),
+     { k: 'accentKeys', label: 'Accent keys', type: 'select', options: [['none', 'None'], ['few', 'Escape, return and space'], ['arrows', 'Arrow keys'], ['words', 'Keys with words'], ['top', 'Top row'], ['sweep', 'Three colours across']] },
+     col('cAcc1', 'Accent one', { when: 'accentKeys' }), col('cAcc2', 'Accent two', { when: 'accentKeys', only: ['few', 'sweep'] }), col('cAcc3', 'Accent three', { when: 'accentKeys', only: ['sweep'] }),
+     col('cDark', 'Dark card background'), col('cLight', 'Light card background')] },
+@@ -76,6 +77,8 @@ export function clean(raw, under = TODAY) {
+   const s = { ...under };
+   // saved before the lid's edge had its own colour and width: it wore the lid back's colour
+   if (raw?.cBack && !raw.cRim) raw = { ...raw, cRim: raw.cBack, rim: raw.rim ?? (raw.edge > .2 ? .1 : TODAY.rim) };
++  // saved when all the keys shared one colour
++  if (raw?.cKeys) raw = { cKeysMod: raw.cKeys, cKeysTop: raw.cKeys, cKeysSpace: raw.cKeys, ...raw }; if (raw?.cLetters) raw = { cLettersMod: raw.cLetters, cLettersTop: raw.cLetters, ...raw };
+   for (const k in TODAY) {
+     const v = raw?.[k], t = TODAY[k], it = ITEMS[k]; if (v === undefined || v === null) continue;
+     if (typeof t === 'number') { if (Number.isFinite(+v)) s[k] = Math.max(it.min, Math.min(it.max, +v)); }
+diff --git a/prototypes/laptop-designer/src/shape.js b/prototypes/laptop-designer/src/shape.js
+index da507b6..dc7c5cb 100644
+--- a/prototypes/laptop-designer/src/shape.js
++++ b/prototypes/laptop-designer/src/shape.js
+@@ -167,8 +167,11 @@ export function keyRects(S, data, d = sizes(S)) {
+     return { i, x, y, w, h, a, label };
+   });
+ }
+-// which colour each key takes: 0 is the plain key colour, 1 to 3 the accents
+-export function keyColour(S, k, i) {
++// the four groups of keys: 0 letters, numbers and symbols, 1 tab, shift, arrows and the rest of the edge, 2 the top row, 3 the spacebar
++export const keyGroup = (i) => (i < 14 ? 2 : i === 72 ? 3 : i === 27 || i === 28 || i === 42 || i === 54 || i === 55 || i > 65 ? 1 : 0);
++// which colour each key takes: 1 to 3 are the accents, which win; 0 and 4 to 6 are the four groups
++export const keyColour = (S, k, i) => accent(S, k, i) || (keyGroup(i) ? 3 + keyGroup(i) : 0);
++function accent(S, k, i) {
+   const m = S.accentKeys;
+   if (m === 'few') return i === 0 ? 2 : k.label === '>return' || i === 72 ? 1 : 0;
+   if (m === 'arrows') return Array.isArray(k.label) || k.label[0] !== '*' || k.label.length < 3 ? 0 : 1;
+@@ -222,7 +225,7 @@ export function base(S) {
+   return out;
+ }
+ export function keys(S, data) {
+-  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
++  const d = sizes(S), out = ['keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace'].map((mat) => { const m = new Mesh(); m.name = mat; m.mat = mat; return m; }), z0 = d.T - d.sink, z1 = z0 + S.keyHeight, tops = [];
+   keyRects(S, data, d).forEach((k, i) => {
+     const m = new Mesh(), s = Math.min(k.w, k.h), taper = S.keyTaper * .25 * s, b = Math.min(S.keyEdge, s * .22);
+     plate(m, outline(k.w, k.h, Math.min(S.keyRound, s * .48), d.flat ? 1 : 4), z0, z1, b, d.flat ? 1 : 3, { flatFoot: true, taper });

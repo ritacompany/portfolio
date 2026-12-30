@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The clear computer</title>
+<meta name="claude:search" content="A see-through desktop computer you turn all the way round by dragging. Switch it between black, white and grey: each background was rendered separately, so the clear plastic changes with what is behind it. Jump to the front, sides or back, and leave a note.">
+<link rel="stylesheet" href="tool.css">
+<style>
+.stage{padding:0;position:relative;overflow:hidden;display:block}#turn{display:block;width:100%;height:100%;cursor:grab;touch-action:pan-y}#turn:active{cursor:grabbing}#turn:focus-visible{outline:2px solid #8b8b88;outline-offset:-4px}
+#wait{position:absolute;left:16px;bottom:16px;padding:6px 10px;border-radius:var(--r-small);background:var(--raise);color:var(--muted);font-size:13px}#wait[hidden]{display:none}
+.pane h2{font-size:var(--fs-l);font-weight:500;margin-bottom:4px}.pane p{color:var(--muted);margin-bottom:16px}.pane label.nt{display:block;color:var(--muted);margin-bottom:8px;font-size:13px}
+@media(max-width:900px){.stage{height:min(125vw,68vh)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Angles">
+    <div class="brandrow"><span class="brand">The clear computer</span><button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" id="list" aria-label="Angles"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top"><div class="seg" id="bgs" role="group" aria-label="Background"></div><span class="what">Drag to turn it</span><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="send">Send back</button></div>
+    <div class="stage"><canvas id="turn" tabindex="0" role="img" aria-label="The clear computer. Drag or use the left and right arrow keys to turn it."></canvas><div id="wait">Loading the other angles</div></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the notes" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Notes">
+    <div class="tabs"><span style="padding:7px 8px;font-weight:500">Notes</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the notes" title="Hide the notes"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div class="pane"><h2 id="bName"></h2><p id="bNote"></p><label class="nt" for="note">What would you change?</label><textarea id="note" rows="6" placeholder="The base, the keys, the way it turns"></textarea></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the notes" title="Show the notes"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script>
+const $ = (i) => document.getElementById(i), N = 48, BG = { black: ['Black', 'The plastic nearly disappears and its edges light up.'], white: ['White', 'You see straight through to the white, and the edges go dark.'], grey: ['Grey', 'The studio grey from your photo.'] }, ANG = [['Front left', 0], ['Straight on', 32], ['Front right', 70], ['Right side', 122], ['Back', 212], ['Left side', 302]];
+const st = window.Tool.store('clear-computer-v1', { bg: 'black', at: 0, notes: '' }), g = () => st.get(), pics = { black: [], white: [], grey: [] }, cv = $('turn'), x = cv.getContext('2d'); let at = g().at, v = 0, due = 0, aim = null;
+const mod = (n) => ((n % N) + N) % N, near = () => mod(Math.round(at)), ok = (p) => p && p.complete && p.naturalWidth;
+function pic(b, i) { if (!pics[b][i]) { const p = pics[b][i] = new Image(); p.onload = draw; p.src = `turn/${b}-${String(i).padStart(2, '0')}.webp`; } return pics[b][i]; }
+// nearest angle first, then outwards, so what you look at is sharp straight away
+let run = 0; async function load(b) { const me = ++run, c = near(); $('wait').hidden = false; const o = [...Array(N).keys()].sort((p, q) => Math.min(mod(p - c), mod(c - p)) - Math.min(mod(q - c), mod(c - q))); for (let i = 0; i < N; i += 6) { await Promise.all(o.slice(i, i + 6).map((k) => { const p = pic(b, k); return ok(p) ? 0 : p.decode().catch(() => 0); })); if (me !== run) return; } $('wait').hidden = true; for (const k of Object.keys(BG)) pic(k, near()); }
+function draw() { if (!due) due = requestAnimationFrame(frame); }
+function frame() {
+  due = 0; const w = cv.clientWidth, h = cv.clientHeight, d = Math.min(2, devicePixelRatio || 1); if (!w) return; if (cv.width !== Math.round(w * d) || cv.height !== Math.round(h * d)) { cv.width = Math.round(w * d); cv.height = Math.round(h * d); }
+  if (aim !== null) { const e = aim - at; if (Math.abs(e) < .05) { at = aim; aim = null; st.set({ at: near() }); } else { at += e * .16; draw(); } } else if (v) { at += v; v *= .92; if (Math.abs(v) < .03) { v = 0; at = Math.round(at); st.set({ at: near() }); } draw(); }
+  const b = g().bg, i = near(); let p = null; for (let k = 0; k <= N / 2 && !p; k++) p = [pics[b][mod(i + k)], pics[b][mod(i - k)]].find(ok); if (!p) return;
+  const W = cv.width, H = cv.height, s = Math.min(H / p.naturalHeight, W / (p.naturalWidth * .92)), pw = p.naturalWidth * s, ph = p.naturalHeight * s, X = (W - pw) / 2, Y = (H - ph) / 2; x.imageSmoothingQuality = 'high'; x.fillStyle = b === 'black' ? '#000' : b === 'white' ? '#fff' : '#c3c5c0'; x.fillRect(0, 0, W, H);
+  if (b === 'grey') { const n = p.naturalWidth, q = p.naturalHeight; x.drawImage(p, 0, 0, 2, q, 0, 0, X + 1, H); x.drawImage(p, n - 2, 0, 2, q, X + pw - 1, 0, W - X - pw + 1, H); if (Y > 0) { x.drawImage(p, 0, 0, n, 2, 0, 0, W, Y + 1); x.drawImage(p, 0, q - 2, n, 2, 0, Y + ph - 1, W, Y + 1); } }
+  x.drawImage(p, X, Y, pw, ph); cv.dataset.frame = b + '-' + i;
+}
+cv.addEventListener('pointerdown', (e) => { if (e.button) return; cv.setPointerCapture(e.pointerId); let a = e.clientX; v = 0; aim = null; const k = N / Math.max(420, cv.clientWidth), go = (m) => { v = -(m.clientX - a) * k; at += v; a = m.clientX; draw(); }, up = () => { cv.removeEventListener('pointermove', go); cv.removeEventListener('pointerup', up); cv.removeEventListener('pointercancel', up); if (matchMedia('(prefers-reduced-motion:reduce)').matches) v = 0; v = Math.max(-1.2, Math.min(1.2, v)); st.set({ at: near() }); draw(); }; cv.addEventListener('pointermove', go); cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up); });
+cv.addEventListener('keydown', (e) => { const d = { ArrowLeft: 1, ArrowRight: -1 }[e.key]; if (!d) return; e.preventDefault(); e.stopPropagation(); v = 0; aim = null; at = Math.round(at) + d; st.set({ at: near() }); draw(); });
+let db = null, t = 0; const push = () => { if (!db) return; clearTimeout(t); t = setTimeout(() => db.doc('board/computer').set({ bg: g().bg, notes: g().notes, at: new Date().toISOString() }).catch(() => {}), 600); };
+function sync() { const b = g().bg; document.querySelectorAll('[data-bg]').forEach((e) => e.setAttribute('aria-pressed', String(e.dataset.bg === b))); $('bName').textContent = 'On ' + BG[b][0].toLowerCase(); $('bNote').textContent = BG[b][1]; }
+$('bgs').innerHTML = Object.entries(BG).map(([k, [n]]) => `<button type="button" data-bg="${k}">${n}</button>`).join(''); $('list').innerHTML = ANG.map(([n, d]) => `<button class="row" type="button" data-a="${d}"><span>${n}</span></button>`).join('');
+document.addEventListener('click', (e) => { const b = e.target.closest('[data-bg]'), a = e.target.closest('[data-a]'); if (b) { st.set({ bg: b.dataset.bg }); sync(); load(g().bg); draw(); push(); } if (a) { const to = a.dataset.a / 360 * N, d = mod(to - at); v = 0; aim = at + (d > N / 2 ? d - N : d); aim = Math.round(aim); if (matchMedia('(prefers-reduced-motion:reduce)').matches) at = aim; draw(); } });
+$('note').value = g().notes; $('note').oninput = (e) => { st.set({ notes: e.target.value }); push(); }; $('send').onclick = () => { push(); window.Tool.send('The clear computer', ['Looking at it on ' + g().bg, ...(g().notes ? ['Note: ' + g().notes] : [])].join('\n')); };
+window.Tool.shell(st); sync(); new ResizeObserver(draw).observe(cv); load(g().bg);
+window.claude?.use?.('db').then(async (d) => { if (!d) return; db = d; try { const s = await d.doc('board/computer').get(); if (s.exists && !g().notes) { st.set({ notes: s.data().notes || '' }); $('note').value = g().notes; } } catch { } }).catch(() => {});
+</script>
+</body>
+</html>

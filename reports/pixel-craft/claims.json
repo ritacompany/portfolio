@@ -1,0 +1,261 @@
+[
+ {
+  "claim": "A lone pixel is noise. The working unit is a cluster of same coloured pixels.",
+  "quote": "the pixel cluster is the unit on which much of our decisions about pixel-placement will be based",
+  "who": "cure, pixel artist",
+  "url": "https://pixeljoint.com/forum/forum_posts.asp?TID=11299",
+  "found": true
+ },
+ {
+  "claim": "Random dithering adds single pixel noise and is usually avoided.",
+  "quote": "random dithering is something you'll often want to avoid",
+  "who": "cure, pixel artist",
+  "url": "https://pixeljoint.com/forum/forum_posts.asp?TID=11299",
+  "found": true
+ },
+ {
+  "claim": "When you squint, a few large clusters of light and dark should still show.",
+  "quote": "if you squint, a few large clusters of light and dark should still emerge",
+  "who": "Derek Yu, game artist",
+  "url": "https://www.derekyu.com/makegames/pixelart.html",
+  "found": true
+ },
+ {
+  "claim": "Hard dark lines inside a form cut it into parts; selective outlining joins it again.",
+  "quote": "creating a lot of harsh segmentation",
+  "who": "Derek Yu, game artist",
+  "url": "https://www.derekyu.com/makegames/pixelart.html",
+  "found": true
+ },
+ {
+  "claim": "Drawing every brick is noisy and takes away from the form.",
+  "quote": "Depicting every single brick would appear noisy",
+  "who": "Raymond Schlitter, pixel artist",
+  "url": "https://slynyrd.com/blog/2018/2/15/pixelblog-2-texture",
+  "found": true
+ },
+ {
+  "claim": "Single pixels with no neighbour of their colour distract.",
+  "quote": "Orphan pixels are single pixel units not connected to a cluster of the same color",
+  "who": "Raymond Schlitter, pixel artist",
+  "url": "https://slynyrd.com/blog/2018/2/15/pixelblog-2-texture",
+  "found": true
+ },
+ {
+  "claim": "A ramp should turn in hue as it gets lighter.",
+  "quote": "A good color ramp should also apply hue-shifting",
+  "who": "Raymond Schlitter, pixel artist",
+  "url": "https://slynyrd.com/blog/2018/1/10/pixelblog-1-color-palettes",
+  "found": true
+ },
+ {
+  "claim": "Check each sprite as a one colour silhouette first (said about 2D sprites).",
+  "quote": "making a silhouette with a single color",
+  "who": "Lucas Rgznsk, pixel and voxel artist",
+  "url": "https://80.lv/articles/approaching-voxel-pixel-art",
+  "found": true
+ },
+ {
+  "claim": "In voxel work the colours have to define the shapes.",
+  "quote": "the colors must define the shapes clearly to make the scene readable",
+  "who": "Gabriel de Laubier, voxel artist",
+  "url": "https://80.lv/articles/using-voxels-for-simple-dioramas",
+  "found": true
+ },
+ {
+  "claim": "Merging touching faces saves geometry. It does not change the look.",
+  "quote": "merges adjacent quads together into larger regions",
+  "who": "Mikola Lysenko, graphics programmer",
+  "url": "https://0fps.net/2012/06/30/meshing-in-a-minecraft-game/",
+  "found": true
+ },
+ {
+  "claim": "Shade in the corners between blocks is a cheap way to give voxels depth.",
+  "quote": "Ambient occlusion is a simple and effective technique for improving the quality of lighting",
+  "who": "Mikola Lysenko, graphics programmer",
+  "url": "https://0fps.net/2013/07/03/ambient-occlusion-for-minecraft-like-worlds/",
+  "found": true
+ },
+ {
+  "claim": "The same block grid can be given a smooth skin (surface nets).",
+  "quote": "you already know how to make smooth shapes",
+  "who": "Mikola Lysenko, graphics programmer",
+  "url": "https://0fps.net/2012/07/12/smooth-voxel-terrain-part-2/",
+  "found": true
+ },
+ {
+  "claim": "Separate shapes can be blended into one surface.",
+  "quote": "all the base primitives are clearly visible",
+  "who": "Inigo Quilez, graphics programmer",
+  "url": "https://iquilezles.org/articles/smin/",
+  "found": true
+ },
+ {
+  "claim": "Bayer dithering leaves lines you can see.",
+  "quote": "You can clearly see horizontal, vertical and diagonal lines",
+  "who": "Christoph Peters, graphics researcher",
+  "url": "https://momentsingraphics.de/BlueNoise.html",
+  "found": true
+ },
+ {
+  "claim": "A pattern fixed to the screen swims when the scene moves.",
+  "quote": "there's no connection between the geometry being rendered and the pattern that thresholds it",
+  "who": "Lucas Pope, maker of Obra Dinn",
+  "url": "https://dukope.com/devlogs/obra-dinn/tig-32/",
+  "found": true
+ },
+ {
+  "claim": "Dots can stick to a surface and still keep their size on screen.",
+  "quote": "the dots in the dither patterns stick to surfaces",
+  "who": "Rune Skovbo Johansen, its inventor",
+  "url": "https://raw.githubusercontent.com/runevision/Dither3D/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "One pixel outlines and lit edges come from depth and surface direction.",
+  "quote": "using the screen depth and normals textures",
+  "who": "David Holland, developer",
+  "url": "https://www.davidhol.land/articles/3d-pixel-art-rendering/",
+  "found": true
+ },
+ {
+  "claim": "Low resolution 3D crawls in motion unless it is snapped to the pixel grid.",
+  "quote": "swimming and creeping and jittering of pixels on screen",
+  "who": "David Holland, developer",
+  "url": "https://www.davidhol.land/articles/3d-pixel-art-rendering/",
+  "found": true
+ },
+ {
+  "claim": "Dead Cells draws simple 3D models very small, with no smoothing.",
+  "quote": "renders the mesh in a very small size and without antialiasing",
+  "who": "Thomas Vasseur, its artist",
+  "url": "https://www.gamedeveloper.com/production/art-design-deep-dive-using-a-3d-pipeline-for-2d-animation-in-i-dead-cells-i-",
+  "found": true
+ },
+ {
+  "claim": "Its maker says Claude cannot draw from scratch like a painter, and starts from a real image.",
+  "quote": "cannot draw pixel art from scratch like a painter",
+  "who": "maker of the Codixel skill",
+  "url": "https://raw.githubusercontent.com/mankidev/codixel/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "Codixel puts dots only where two flat colours meet. This is its own choice.",
+  "quote": "flat colors, mixed only where two bands meet",
+  "who": "maker of the Codixel skill",
+  "url": "https://raw.githubusercontent.com/mankidev/codixel/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "Render, look, criticise and fix, at least two or three times.",
+  "quote": "loop is the entire quality engine",
+  "who": "maker of a pixel art skill",
+  "url": "https://raw.githubusercontent.com/Gamezxz/pixel-art-studio/main/SKILL.md",
+  "found": true
+ },
+ {
+  "claim": "For animated effects, ask for several first drafts, pick one, then refine for a long time.",
+  "quote": "write 5 to 10 first drafts",
+  "who": "Hugo Duprez, game maker",
+  "url": "https://www.spritefusion.com/blog/how-to-make-good-pixel-art-effects-with-claude",
+  "found": true
+ },
+ {
+  "claim": "For effects, one prompt rarely gets there.",
+  "quote": "If you want great results, you need to put in the work",
+  "who": "Hugo Duprez, game maker",
+  "url": "https://www.spritefusion.com/blog/how-to-make-good-pixel-art-effects-with-claude",
+  "found": true
+ },
+ {
+  "claim": "The prompt behind the turtle scene asks for soft shadows and shade between voxels by name.",
+  "quote": "Add soft shadows, voxel ambient occlusion",
+  "who": "prompt shared by its author; page refused by both independent checkers",
+  "url": "https://www.tripo3d.ai/3d-prompts/voxel-sky-turtle-threejs-scene",
+  "found": true
+ },
+ {
+  "claim": "Anthropic advises giving Claude something to check against, such as a screenshot beside the design.",
+  "quote": "A browser screenshot next to the mockup",
+  "who": "Anthropic",
+  "url": "https://code.claude.com/docs/en/best-practices",
+  "found": true
+ },
+ {
+  "claim": "A voxel tutorial opens gaps between blocks only to explain the diagram.",
+  "quote": "For clarity, I've added small gaps between each InstancedMesh",
+  "who": "Junichi Kasahara, on Codrops",
+  "url": "https://tympanus.net/codrops/2026/01/05/how-to-create-a-pixel-to-voxel-video-drop-effect-with-three-js-and-rapier/",
+  "found": true
+ },
+ {
+  "claim": "The main figures have no dither and a dark silhouette.",
+  "quote": "Characters stay sharp: flat bands with no dither",
+  "who": "maker of Pixel Plays",
+  "url": "https://raw.githubusercontent.com/amirmushichge/pixel-plays/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "Colours turn in hue as they lighten.",
+  "quote": "shadows drift to violet, lights to warm yellow",
+  "who": "maker of Pixel Plays",
+  "url": "https://raw.githubusercontent.com/amirmushichge/pixel-plays/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "Each gallery piece took one agent one to two hours.",
+  "quote": "in one to two hours",
+  "who": "maker of pixelcore",
+  "url": "https://raw.githubusercontent.com/xikhar/pixelcore/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "A pixel scene from one detailed prompt.",
+  "quote": "it's not perfect",
+  "who": "Hugo Duprez, game maker",
+  "url": "https://www.spritefusion.com/blog/opus-5-5-for-pixel-art-scenes",
+  "found": true
+ },
+ {
+  "claim": "A code only ship built from several reference pictures.",
+  "quote": "Gather 3 to 5 reference images",
+  "who": "Ty Ha",
+  "url": "https://bthasystem.io/en/blog/53",
+  "found": true
+ },
+ {
+  "claim": "One prompt does not work for complex 3D.",
+  "quote": "Most people try to one-shot 3D with AI",
+  "who": "Chase Hannegan",
+  "url": "https://chaseai.io/blog/claude-3d-blender-threejs-workflow",
+  "found": true
+ },
+ {
+  "claim": "A skill that rebuilds one photo as three.js.",
+  "quote": "Build editable Three.js models from a single photo",
+  "who": "maker of img2threejs",
+  "url": "https://raw.githubusercontent.com/img2threejs/img2threejs/main/README.md",
+  "found": true
+ },
+ {
+  "claim": "A coding agent driving Blender by script.",
+  "quote": "Blender",
+  "who": "Simon Willison",
+  "url": "https://til.simonwillison.net/llms/blender-coding-agents-macos",
+  "found": true
+ },
+ {
+  "claim": "Look at every render and fix one fault a pass.",
+  "quote": "Never ship 3D you have not looked at",
+  "who": "maker of the 3dmodel skill",
+  "url": "https://raw.githubusercontent.com/fletcherholt/3dmodel-skill/main/SKILL.md",
+  "found": true
+ },
+ {
+  "claim": "A sphere drawn with 2 px dots.",
+  "quote": "size = { 2 }",
+  "who": "Paper, shader library",
+  "url": "https://shaders.paper.design/dithering",
+  "found": true
+ }
+]

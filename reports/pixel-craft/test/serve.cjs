@@ -1,0 +1,7 @@
+// a small server at the repo root, and a browser that can draw WebGL
+const { chromium } = require('playwright'), http = require('http'), fs = require('fs'), path = require('path'); const root = path.resolve(__dirname, '../../..');
+const T = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.webp': 'image/webp', '.woff2': 'font/woff2', '.svg': 'image/svg+xml', '.png': 'image/png' };
+exports.root = root; exports.start = async (opt = {}) => { const s = http.createServer((q, r) => { try { const f = path.join(root, decodeURIComponent(new URL(q.url, 'http://x').pathname)); if (!f.startsWith(root)) throw 0; const b = fs.readFileSync(f); r.writeHead(200, { 'content-type': T[path.extname(f)] || 'text/plain' }).end(b); } catch { r.writeHead(404).end(); } }); await new Promise((r) => s.listen(0, '127.0.0.1', r));
+  const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] }), errors = [];
+  const open = async (scale = 2) => { const p = await (await b.newContext({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: scale })).newPage(); p.on('pageerror', (e) => errors.push(e.message)); p.on('console', (m) => m.type() === 'error' && !/404/.test(m.text()) && errors.push(m.text().slice(0, 400))); await p.goto(`http://127.0.0.1:${s.address().port}/reports/pixel-craft/test/card.html`); await p.waitForFunction(() => window.ready, null, { timeout: 20000 }).catch(() => {}); return p; };
+  return { open, errors, stop: async () => { await b.close(); s.close(); } }; };
