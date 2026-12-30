@@ -63,7 +63,7 @@ The turn follows the site's own smooth scrolling (Lenis in `site/js/home-motion.
 
 ## Arriving
 
-The section is simply there, with the laptop already open: Chadwick turned the opening down on 29 December. The arrivals below are kept as other ideas.
+Opens up, with the laptop's lid already open. Chadwick sent this back on 29 December and turned down only the laptop opening: "i dont think we need to open the laptop in the begining it should just already be wherever it needs to be". From that evening until 30 December the whole arrival was off by mistake. The other arrivals below are kept as ideas.
 
 | Name | Value | What it is |
 |---|---|---|

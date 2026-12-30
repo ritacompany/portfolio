@@ -8,6 +8,10 @@ const LINES = [
   ["toggle('is-hover', !!(c.over || c.auto)); if (reduced) return;", "toggle('is-hover', !!(c.over || c.auto)); if (reduced) { kick(); return; }"],
   ['Laptop.setToday(L, TODAY); stand();', "Laptop.setToday(L, TODAY); L.fresh = () => { drawnAs = ''; kick(); }; L.setScreen(O.screen || {}); stand();"],
   ['let again = false; if (m.rule)', "let again = false; if (m.touch !== undefined) O.touch = m.touch ? true : undefined; if (m.screen) { O.screen = m.screen; L?.setScreen(m.screen); } if (m.restart) L?.player.restart(); if (m.show) L?.player.show(m.show); if (m.size) { O.size = m.size; drawnAs = phoneAs = ''; if (L) fit(); } if (m.rule)"],
+  // the objects stand up as the section comes in, but the laptop's lid is open from the start: "i dont think we need to open the laptop in the begining"
+  ['open = c.q < 1 ? mix(6, O.laptop.lidAngle, c.q) : O.laptop.lidAngle;', 'open = O.laptop.lidAngle;'],
+  // in a small window the cards are in view before anyone scrolls, and then they stand up by themselves. That is decided again for each window, or full screen would find them standing already
+  ['const again = () => { fit();', 'const again = () => { if (O.arrive === \'open\' && !reduced) { for (const [k, el] of [...cards.map((c) => [c.i, c.el]), ...(O.title ? [[\'title\', title]] : [])]) { if (!tall1(el)) delete clock[k]; else clock[k] ||= new Move(1); } scrub(); } fit();'],
   // the objects' sizes, over what the site gives them. The two that are drawn by the graphics card get more pixels, so bigger is not blurry
   ["const O = { turn: 'spin',", "const O = { size: { lap: 1, square: 1, phone: 1 }, turn: 'spin',"],
   ["maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '' }); }", "maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '', transform: O.size.lap === 1 ? '' : `scale(${O.size.lap})`, transformOrigin: `50% ${((lap.el.querySelector('.wg-card__kind').getBoundingClientRect().bottom + lap.el.querySelector('.wg-card__tags').getBoundingClientRect().top) / 2 - c.top - top).toFixed(1)}px` }); }"],

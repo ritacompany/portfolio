@@ -1,0 +1,9 @@
+Works section motion, my pick
+How they turn: B. Turntable
+What scrolling does: Flick
+The big title: hidden
+Who turns: all three
+How the section arrives: Opens up
+Hover: all move the same
+Laptop: Slim, fixed top
+Numbers: soft turn, once round 16 s, slower in the middle 50%, flick strength 1 turns, keeps spinning 0.5 s, push from scrolling 0.8 turns, length of the turn 0.56 windows, extra time facing you 0.5, each one follows by 0.04 turns, hover turn 9.4°, hover grow 13.5%, hover takes 717 ms

@@ -12,6 +12,7 @@ Agreed with Chadwick by 30 December. Nothing here changes unless they ask for th
 
 1. The laptop, the placeholder and the phone turn softly by themselves, once round in 16 seconds, slower in the middle of the window.
 2. A scroll flicks them round and they ease back. This is the turntable they called "really good", to the number: `checks/feel.cjs`.
+   As the section comes in, the objects are tipped back and small and stand up one after another; scrolling back out folds them again. Only the laptop's lid is open from the start. Their words: "if you scroll in or out, then you get that like driven by speed moment". What they sent back that evening is in `docs/motion/work-section/picks/2026-12-29-sent.txt`, and `checks/feel.cjs` reads it line by line.
 3. A card the mouse is on turns white, its object comes round to face you and stays there, and the words load in under the arrow.
 4. The laptop rests on the M. The week plays while its card is lit and stays until the mouse leaves.
 5. A trackpad keeps today's scroll to the pixel. A mouse wheel has weight: top speed 2, weight 5.

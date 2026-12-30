@@ -2,6 +2,8 @@
 
 Status: not verified
 
+Follow up, the same evening: Chadwick saw no difference in version 9. The missing part was the objects coming in and leaving, off since 29 December, 23:30. See 2026-12-30-works-arrival-lost.md.
+
 ## Evidence
 Bad output: Chadwick, about the update of 19:11: "this only has one of our animations now it only has the velocity part", "each time this opens up it's different".
 Expected: everything agreed, every time it opens.
