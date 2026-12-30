@@ -6,6 +6,16 @@ For the lead chat of this piece, 30 Dec 2026. This file replaces reading old cha
 
 The harness section of Chadwick's third case study, as one long scroll. The board opens flat with its words, tips over, and the scroll visits its parts. The argument: ten parts make one harness.
 
+## Latest, 30 Dec
+
+The scroll is on a page in its place, with the CS3 text round it: https://claude.ai/artifact/NVuf23g2jMYTDRsXdWafsV. How it is built and what differs is in `in-place/README.md`. Waiting for his notes on the animation, the pace and the words together.
+
+Open from it:
+- The canvas has nothing after the harness. The next section, how it holds my standard, is a marked box.
+- The safety net and the briefing have no sentence on the canvas. Lines from an earlier canvas round were on the scroll page and are off here, because he asked for the canvas words exactly.
+- The checkpoint and the final say have full text on the canvas and still pass quickly without it.
+- At 1440 the harness heading starts at 157 px and every other section starts at 40. It is his own layout from the Flat editor, so it stays unless he says.
+
 ## Look at these first
 
 1. The scroll, current: https://claude.ai/artifact/TBYyKg3RrTcmtd5gMde9pX (slug d406bee8-31a9-4ad2-9ba8-bc51b7407a2c). Play it all, about a minute.
@@ -14,7 +24,7 @@ The harness section of Chadwick's third case study, as one long scroll. The boar
 
 Older, for reference: his scroll page before the redraw https://claude.ai/artifact/E9GNnqNxebbPXjdDw5mPke, the plan sheet with every stop's words and moves https://claude.ai/artifact/3VS2qK35aKuAZY7kaSKZmZ, the Flat board editor https://claude.ai/artifact/766TwonVgAjZjmx8omaBwB.
 
-## The next job, in his words
+## The job of 30 Dec, in his words
 
 30 Dec: "go back to looking at it like you know in its actual place with like text and like start looking at the animation and scroll again now with this like updated stuff".
 
@@ -33,7 +43,7 @@ Read as: show the scroll sitting in the CS3 page, with the real sections and tex
 
 - The scroll visits Reliability, Loop engineering and Context engineering up close. That was the trial for comparing versions. Guardrails and Human in the loop still pass quickly without their text, though they are two of the three planned full trips. The other seven show no line of text either.
 - He has not said yes to version D as the one to build on (V8 in `board/GATES.md`), and has not judged the pace since the redraw.
-- Not in the CS3 page yet. No page for CS3 exists in `site/`.
+- No page for CS3 exists in `site/`; the page above is a preview.
 - The new drawings are not in his Flat board editor. They go in only when he says so, and his saved work there must not be overwritten.
 - Phones: the opening keeps the older layout, because his Flat board is desktop only.
 
