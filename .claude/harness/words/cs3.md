@@ -532,3 +532,6 @@ yes
 ## 2026-12-30T21:18Z session c4511739-1e0
 Is there any reason in particular you did a half-ass job of bringing you my design system? Can you please make this look a little bit more like my portfolio case studies? Because I can see some things here that aren't quite matching up
 
+## 2026-12-30T21:25Z session c4511739-1e0
+Okay, look, like, I actually like some of the output here, but what do you not understand about not being our normal process? Like, are we just doing it this way? Like, is the process the same? We're just doing it this way visually instead of like on design canvas because of the visual elements. Is that the point here? I just want to make sure I understand
+
