@@ -10,3 +10,13 @@ Own review of the film strips of all seven, and of the card at 1440, 768, 390 an
 - P2: the loading bar's dots had a darker line at every letter. The blocks follow whole pixels now. Fixed.
 - P2: on the way out, about 90 ms in, everything on the card is grey on grey. That is the card's own colour change. The name and tags do the same. Left.
 - P0: on a slow computer the words lagged behind the card, because a slow frame counted for less time than it took. Fixed.
+
+## Round 2, the tool
+Found while looking at the phone pictures: the card went dark when the real mouse left it for the controls. The pretend mouse takes over now. Fixed, checked.
+
+A fresh tester used it in odd orders and found three faults, each seen twice:
+- P1: F straight after the Compare list changed the comparison and did not go full screen. Fixed, checked.
+- P2: a Send back text opened with the wrong starting look marked. The text carries it now. Fixed, checked.
+- P2: Send back named a preset that had been changed since. It says so now. Fixed, checked.
+- Noted by the tester: in full screen the controls lie over the Haven card, right where its words come in. They can move to the left now. Added, checked.
+- Left: two presets can have the same name.

@@ -56,7 +56,7 @@
   // ---- the real pointer takes over the moment it comes in, and hands back when it leaves
   let back = 0; const own = (e) => e.isTrusted && e.pointerType !== 'touch';
   addEventListener('pointermove', (e) => { if (!own(e)) return; clearTimeout(back); if (!real) { real = true; card(null); halt(); tell({ playing: '', real: 1 }); if (finger) asTouch(false); const c = e.target.closest?.('.wg-card'); if (c) send('pointerenter', c); } }, true);
-  document.addEventListener('pointerout', (e) => { if (!own(e) || e.relatedTarget) return; clearTimeout(back); back = setTimeout(() => { real = false; tell({ real: 0 }); if (pose === 'touch') asTouch(true); rest(); }, 350); });
+  document.addEventListener('pointerout', (e) => { if (!own(e) || e.relatedTarget) return; clearTimeout(back); back = setTimeout(() => { real = false; card(null); /* the real mouse has just told the card it left */ tell({ real: 0 }); if (pose === 'touch') asTouch(true); rest(); }, 350); });
   // a finger moves it too, when he asks for that; otherwise a finger scrolls the page as always
   for (const t of ['touchstart', 'touchmove']) addEventListener(t, (e) => { if (!touch) return; e.preventDefault(); if (t === 'touchstart') { halt(); tell({ playing: '' }); } const f = e.touches[0]; go(f.clientX, f.clientY - 46); }, { passive: false }); // a little above the finger, so it can be seen
   // the links stay put. The cursor has seen the click first, so the held look is the real one; then the next page would be here

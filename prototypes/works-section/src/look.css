@@ -11,3 +11,6 @@
 @media (max-width:420px){.partbar button{font-size:12.5px}}
 @media (min-width:901px) and (max-width:1400px){.full.tuning #tour,.full.tuning #slow,.full.tuning .says{display:none!important}}
 .waysin em{float:right;font-style:normal;font-weight:400;color:var(--muted)}
+#swapSide{margin-left:auto;height:30px;padding:0 10px;font-size:13px;color:var(--muted);align-items:center}#swapSide:hover{color:var(--text)}
+@media (min-width:901px){.full.tuning.onleft .panel{right:auto;left:14px}.full.tuning.onleft .over{right:14px;left:412px}}
+@media (max-width:900px){#swapSide{display:none!important}}
