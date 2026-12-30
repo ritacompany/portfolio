@@ -136,3 +136,24 @@ Times are UTC. Their clock is six hours behind.
 
 - Let them feel the exact old versions, built from their commits and not rebuilt from memory, next to each other, and have them say which one is it. Then add what they asked for since, one thing at a time.
 - Record what their own trackpad sends and what the objects do, from inside the page, and work from that.
+
+## The new session, 30 December, evening
+
+### Z1, what was found
+- **Proven:** the hold broke at 19:11. When the cards began to wait for the scroll, the object under the mouse stopped holding too. With the mouse on a card and the page moving, it turns away in 0% of the moments on `43b423d` and `3362920` and in 100% on version 10. The check that said "the same to 0.000" had no mouse on the page. `fixes/2026-12-30-works-hold-lost.md`.
+- **Proven:** turning one way going down and the other going up is in every build since Flick, the one they called really good included. An ordinary small swipe with the cards in view (0.6 screens a second) spins them 0.6 turns a second, ten times the soft turn.
+- **Read from their words, not proven:** they describe a soft turn in view that the scroll leaves alone, and speed only as the cards come in and leave. 29 December: "if you scroll in or out, then you get that like driven by speed moment". 30 December: "we were balancing it rotating automatically and then the acceleration part where it's like leaving or it's like loading in". No build ever did that. It is built now, as version 1 on the page below.
+- **For them to say:** which one it is. `prototypes/works-section/versions/` has the exact builds of `3362920`, `43b423d` and `0362da0` beside it. It also writes down what their own trackpad or mouse sends, under `feel/` in its store. `1b39071` is left out: its turning is the same to the number as `3362920`.
+
+### Z2, every change since `1b39071`
+
+| Change | Their words | Verdict |
+|---|---|---|
+| The M until the card is lit | "it should just stay as the M in the window, and then when you highlight, then it does the thing" | asked for |
+| Cats even above and below | "make it even on the bottom and top?" | asked for |
+| Sizes of the laptop, placeholder and phone | "give me controls [...] to like play with the sizing" | asked for |
+| Weight on the mouse wheel | "I'm not getting the same feel from the mouse scroll" | asked for, but with a top speed of 2. Their own number was 4 (30 December, 02:57 UTC, "not done with it yet"). Settle after the pick |
+| Cards wait for the scroll | "Can we try that?" | asked for. The hold going with it was not: comes out |
+| The arrival, tipping up and folding back, in version 10 | sent back on 29 December as Opens up; off in `3362920` without a word about it | not clear. In versions 3 and 4, not in 1 and 2, so they can feel it |
+| Own folder for each version, a loop that cannot stop, the number at the top | not asked for | stays: nothing of it shows but the number |
+| Top speed on the trackpad and a cap on the spin | not asked for | out since `3362920` |

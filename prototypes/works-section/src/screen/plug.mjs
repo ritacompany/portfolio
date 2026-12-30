@@ -23,5 +23,11 @@ const LINES = [
   ["let D = null, REST = null, phoneAs = '',", "let phoneSize = 1, D = null, REST = null, phoneAs = '',"],
   // one frame that goes wrong must not stop the ones after it: without this the objects would only move while someone scrolls
   ['function frame(at) {\n', 'function frame(at) { try { step(at); } catch (x) { stats.broke = (stats.broke || 0) + 1; if (stats.broke < 4) console.error(x); if (!raf) raf = -setTimeout(() => { raf = 0; kick(); }, stats.broke < 60 ? 16 : 500); } }\nfunction step(at) {\n'],
+  // steady: what Chadwick describes, "rotate softly" with nothing touching it, and "if you scroll in or out, then you get that like driven by speed
+  // moment". In view the scroll leaves the soft turn alone. Only coming in and leaving speed it up, and always the same way round. Off unless asked for
+  ["const v = Math.abs(ds) < .6 ? clamp(ds / dt * O.rule.drive, -4, 4) : 0,", "const v = Math.abs(ds) >= .6 ? 0 : O.steady ? clamp(Math.abs(ds) / dt * O.rule.drive, 0, 4) * SCRUB(clamp((off - .24) / .3)) : clamp(ds / dt * O.rule.drive, -4, 4),"],
+  // holds: the object under the mouse comes round and stays while the page scrolls, as it did until the cards began to wait. Only the white and the words wait
+  ["const met = !!(c.over || c.auto || c.focus), goes", "const met = !!(c.over || c.auto || c.focus || (O.holds && window.CardWait?.under === c.el)), goes"],
+  ["let again = false; if (m.touch", "let again = false; for (const k of ['steady', 'holds']) if (m[k] !== undefined) O[k] = !!m[k]; if (m.touch"],
 ];
 export const plug = (s) => { for (const [a, b] of LINES) { if (s.split(a).length !== 2) throw new Error('home.js of the turntable changed, so look again: ' + a); s = s.replace(a, () => b); } return s.replaceAll("from './rule.js'", "from '../../work-animations/src/rule.js'").replaceAll("from './turns.js'", "from '../../work-animations/src/turns.js'"); };

@@ -10,5 +10,5 @@
   document.addEventListener('pointerenter', (e) => { const c = e.target; if (e[MINE] || e.pointerType === 'touch' || !c.classList?.contains('wg-card')) return; under = c; at = [e.clientX, e.clientY]; if (on && moving) { held = c; e.stopImmediatePropagation(); } }, true);
   document.addEventListener('pointerleave', (e) => { const c = e.target; if (e.pointerType === 'touch' || !c.classList?.contains('wg-card')) return; if (under === c) under = null; if (held === c) { held = null; e.stopImmediatePropagation(); } /* it never lit, so it has nothing to put out */ }, true);
   addEventListener('scroll', () => { const now = performance.now(), v = Math.abs(scrollY - y) / Math.max(8, now - t) * 1000 / innerHeight; y = scrollY; t = now; if (v < SLOW) return; moving = true; clearTimeout(timer); timer = setTimeout(() => { moving = false; light(); }, SETTLE); }, { passive: true });
-  window.CardWait = { set(v) { on = !!v; if (!on) light(); }, get on() { return on; }, get moving() { return moving; } };
+  window.CardWait = { set(v) { on = !!v; if (!on) light(); }, get on() { return on; }, get under() { return under; }, get moving() { return moving; } };
 })();
