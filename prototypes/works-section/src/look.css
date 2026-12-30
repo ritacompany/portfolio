@@ -14,3 +14,5 @@
 @media (min-width:901px){.full.tuning.onleft .panel{right:auto;left:14px}.full.tuning.onleft .over{right:14px;left:412px}}
 @media (max-width:900px){#swapSide{display:none!important}}
 @media (max-width:480px){.over #slow{display:none!important}}
+#version{color:var(--muted);font-size:13px;white-space:nowrap;margin-right:12px}
+@media (max-width:900px){#version{display:none}}

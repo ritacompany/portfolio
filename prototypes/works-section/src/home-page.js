@@ -43,15 +43,20 @@
   // the cards as on a screen without a mouse: nothing hovers and the mouse is away
   const asTouch = (on, again) => { if (on === finger && !again) return; finger = on; G.touch(on ? true : null); if (on) gone(); };
   let words = ''; const say = (t) => { if (t !== words) { words = t; tell({ says: t }); } };
-  let page = null; const halt = () => { run++; if (pressed) { pressed = false; dispatchEvent(new PointerEvent('pointerup', { pointerType: 'mouse' })); } C.release(); say(''); };
+  let page = null; const up = {}; let ran = -1, rolled = -1e9; const halt = () => { run++; if (pressed) { pressed = false; dispatchEvent(new PointerEvent('pointerup', { pointerType: 'mouse' })); } C.release(); say(''); };
   const rest = () => { if (real) return; if (his) return gone(); place(); if (pose === 'away' || pose === 'touch') return gone(); go(...(spot[pose] || spot.label)()); };
   const play = async (what) => { if (!PLAY[what] || calm.matches) { halt(); rest(); return; } halt(); real = false; const n = run; tell({ playing: what }); place(); await PLAY[what](); if (n !== run) return; which = 'framework'; tell({ playing: '' }); say(''); rest(); };
   addEventListener('message', (e) => {
     if (e.source !== parent || !e.data?.toCursor) return; const m = e.data;
-    if (m.set) { const list = m.set.shapes || {}; C.set({ ...m.set, shapes: list }); }
-    if (m.wait !== undefined) window.CardWait.set(m.wait); if (m.words) G.set(m.words); if (m.scroll) { const l = lenis(); if (l) page ||= window.__page = PageScroll(l, m.scroll); page?.set(m.scroll); }
+    // each part on its own, so one that did not load never takes the others with it
+    const part = (name, f) => { try { f(); up[name] = true; } catch (x) { up[name] = false; console.warn(name + ' did not start', x); } };
+    if (m.set) part('the mouse', () => C.set({ ...m.set, shapes: m.set.shapes || {} }));
+    if (m.wait !== undefined) part('the waiting cards', () => window.CardWait.set(m.wait));
+    if (m.words) part('the words on the cards', () => G.set(m.words));
+    if (m.scroll) part('the weight of the mouse wheel', () => { const l = lenis(); if (l) page ||= window.__page = PageScroll(l, m.scroll); page?.set(m.scroll); });
+    if (m.check) { const w = window.__work; const seen1 = [...document.querySelectorAll('.wg-card')].some((c) => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), turns = w?.O.turn !== 'still' && !calm.matches && seen1 && !document.hidden; up['the turning objects'] = !!w?.ready && !w.failed && !(w.broke > 3) && !(turns && w.frames === ran); ran = turns ? w?.frames : -1; tell({ up }); }
     if (m.touch !== undefined) { touch = !!m.touch; document.documentElement.style.touchAction = touch ? 'none' : ''; document.body.style.touchAction = touch ? 'none' : ''; if (touch) halt(); }
-    if (m.bring || m.play || m.home) his = false; if (m.pose) { asTouch(m.pose === 'touch'); const other = m.pose !== pose || (m.which && m.which !== which); pose = m.pose; if (m.which) which = m.which; if (!real && (other || m.again)) { halt(); tell({ playing: '' }); if (/^(label|dot|follow|away|touch|lap)$/.test(pose)) if (other && !his) home(); rest(); } }
+    if (m.soon && performance.now() - rolled < 1200) return; /* a demo that comes a moment after a slider never lands on someone who is scrolling again */ if (m.bring || m.play || m.home) his = false; if (m.pose) { asTouch(m.pose === 'touch'); const other = m.pose !== pose || (m.which && m.which !== which); pose = m.pose; if (m.which) which = m.which; if (!real && (other || m.again)) { halt(); tell({ playing: '' }); if (/^(label|dot|follow|away|touch|lap)$/.test(pose)) if (other && !his) home(); rest(); } }
     if (m.play) play(m.play); if (m.stop) { halt(); tell({ playing: '' }); rest(); } if (m.home) home(); if ((m.set || m.words) && !m.play && !words && !real) rest();
   });
   // ---- the real pointer takes over the moment it comes in, and hands back when it leaves
@@ -67,7 +72,7 @@
   addEventListener('keydown', (e) => { if (e.isTrusted && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Escape' || e.key.toLowerCase() === 'f')) tell({ key: e.key === 'Escape' ? 'Escape' : 'f' }); }); // full screen keys work with the mouse on the page too
   addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
   // hold the work section in view while pictures and fonts above it settle, until he scrolls
-  let w = innerWidth; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, (q) => { if (!q.isTrusted) return; his = true; if (e !== 'wheel' || real) return; if (words) { halt(); tell({ playing: '' }); } gone(); /* the pretend mouse steps aside for a real scroll */ }, { passive: true, capture: true });
+  let w = innerWidth; for (const e of ['wheel', 'touchstart', 'pointerdown', 'keydown']) addEventListener(e, (q) => { if (!q.isTrusted) return; his = true; rolled = performance.now(); if (e !== 'wheel' || real) return; if (words) { halt(); tell({ playing: '' }); } gone(); /* the pretend mouse steps aside for a real scroll */ }, { passive: true, capture: true });
   new ResizeObserver(() => { if (!his && !words && /^(label|dot|follow|away|touch|lap)$/.test(pose)) { home(); rest(); } }).observe(document.body);
   addEventListener('resize', () => { if (innerWidth !== w) { w = innerWidth; if (!his) home(); } rest(); });
   document.fonts.ready.then(() => { home(); rest(); tell({ ready: 1 }); });

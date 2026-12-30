@@ -54,6 +54,8 @@ Their message with a video, word for word where it asks for something.
 - [ ] H3 "I'm not asking for more sliders because that's just too much." The Scroll tab and its sliders are gone.
 - [ ] I1 "no matter what you do when you scroll, one of the cards gets activated". First idea: a frame inside each card. Then, on the cards that wait until the scroll stops: "Can we try that? Would that be a better solution?" Built that one; the frame was dropped.
 
+- [ ] J1 "each time this opens up it's different", "only has one of our animations now it only has the velocity part". What is agreed, in one place, is `prototypes/works-section/README.md`, What has to be there every time. `checks/live.cjs` opens the live version with old files kept and holds all of it.
+
 ### How to work
 - [x] P1 "make sure it's full information on the tools from the other sections": read everything under Where things are, before building.
 - [x] P2 "bangs this one out really perfectly", "proper checks", "/unlazy": gates first, every check rerun on the final version, pictures looked at.

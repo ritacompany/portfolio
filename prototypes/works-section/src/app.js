@@ -80,19 +80,20 @@ function sendAll() {
 }
 function heard(e) {
   if (e.source !== $('homeFrame').contentWindow || !e.data?.mouse) return; const m = e.data;
-  if (m.note) say(m.note); if (m.ready) { ready = true; sent = {}; $('says').textContent = ''; sendAll(); pose(true); if (touchOn) tell({ touch: 1 }); window.__mouse.ready = true; }
+  if (m.note) say(m.note); if (m.ready) { ready = true; sent = {}; $('says').textContent = ''; sendAll(); pose(true); if (touchOn) tell({ touch: 1 }); window.__mouse.ready = true; clearInterval(watch); watch = setInterval(() => { if (!document.hidden && onSite()) tell({ check: 1 }); }, 5000); }
+  if (m.up) { const PARTS_UP = ['the mouse', 'the words on the cards', 'the waiting cards', 'the weight of the mouse wheel', 'the turning objects'], out = PARTS_UP.filter((k) => !m.up[k]); window.__mouse.up = m.up; if (!out.length) warned = 0; else if (++warned === 2) { say('Something did not load: ' + out.join(', ') + '. This is not how it should feel.', 'Reload', () => location.reload()); clearTimeout(msgT); } }
   if (m.key === 'Escape' && full) goFull(false); if (m.key === 'f') goFull(!full);
   if (typeof m.says === 'string') $('says').textContent = m.says.slice(0, 60); if (typeof m.playing === 'string') { playing = m.playing; $('tour').querySelector('span').textContent = playing ? 'Stop' : playName(); $('tour').setAttribute('aria-pressed', String(!!playing)); }
 }
 // the laptop's screen only plays on a highlighted card, so while it is in hand the pretend mouse rests on the card. This can be let go to see it at rest
 const lit = () => awake && g().lit !== false; let shows = false;
 // nothing is highlighted on opening the page or going full screen: it is as a visitor finds it. The pretend mouse comes once a control is used
-let awake = false; const wake = () => { if (awake) return; awake = true; fullBar(); pose(true, 1); };
+let watch = 0, warned = 0, awake = false; const wake = () => { if (awake) return; awake = true; fullBar(); pose(true, 1); };
 const group = () => GROUPS.find((q) => q.id === at()[1]); let card = 'framework';
 const pose = (again, bring) => { sendAll(); tell({ bring, pose: !awake || (group().see === 'lap' && !lit()) ? 'away' : group().see, which: part() === 'screen' ? 'framework' : card, again }); };
 const playName = () => (part() === 'screen' ? 'Play again' : 'Play it all');
-let playT; function playSoon(patch) { const gr = group(), i = ITEMS[Object.keys(patch)[0]]; clearTimeout(playT); if (gr.play === 'done') { shows = i?.k === 'sHand' ? 'hand' : !i?.quiet; return; } if (!gr.play || i?.quiet || ['tInk', 'tInkOwn', 'tAgain', 'tCaret'].includes(i?.k)) return; playT = setTimeout(() => playNow(gr.play), 420); }
-const playNow = (what) => { clearTimeout(playT); wake(); if (part() === 'screen') { if (onSite()) { sendAll(); post({ work: 1, set: { restart: 1 } }); } return; } if (onSite() && !touchOn) { sendAll(); tell({ play: what }); } };
+let playT; function playSoon(patch) { const gr = group(), i = ITEMS[Object.keys(patch)[0]]; clearTimeout(playT); if (gr.play === 'done') { shows = i?.k === 'sHand' ? 'hand' : !i?.quiet; return; } if (!gr.play || i?.quiet || ['tInk', 'tInkOwn', 'tAgain', 'tCaret'].includes(i?.k)) return; playT = setTimeout(() => playNow(gr.play, 1), 420); }
+const playNow = (what, soon) => { clearTimeout(playT); wake(); if (part() === 'screen') { if (onSite()) { sendAll(); post({ work: 1, set: { restart: 1 } }); } return; } if (onSite() && !touchOn) { sendAll(); tell({ play: what, soon }); } };
 
 // ---- still pictures of the cursor, by the same code: for the close view, the lists and the drawings
 function still(host, opts, state, more = {}, extra = {}) {

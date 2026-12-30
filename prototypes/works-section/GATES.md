@@ -84,5 +84,9 @@ Scope: every line of reports/work-section-2026-12-30/CHECKLIST.md. Written befor
   CHECK: node checks/wait.cjs
   EXPECT: wait passed
   EVIDENCE: pending
+- [ ] G24: J1. What goes on the live page, opened with their saved settings and a browser that kept the files before it, has every part on: the soft turn, the flick, the hold, the words, the mouse's weight, the waiting cards and the laptop; a drawing that fails does not stop the rest
+  CHECK: node checks/live.cjs
+  EXPECT: live passed
+  EVIDENCE: pending
 - [ ] G20: Chadwick has felt it and answered. Theirs to close
   EVIDENCE: pending

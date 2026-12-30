@@ -6,6 +6,27 @@ Live page: https://claude.ai/artifact/8NoTHdBaX3vXXcaVqnFp5D (private to Chadwic
 
 Nothing under `site/` is changed, nor the three tools it grew out of.
 
+## What has to be there every time
+
+Agreed with Chadwick by 30 December. Nothing here changes unless they ask for that change.
+
+1. The laptop, the placeholder and the phone turn softly by themselves, once round in 16 seconds, slower in the middle of the window.
+2. A scroll flicks them round and they ease back. This is the turntable they called "really good", to the number: `checks/feel.cjs`.
+3. A card the mouse is on turns white, its object comes round to face you and stays there, and the words load in under the arrow.
+4. The laptop rests on the M. The week plays while its card is lit and stays until the mouse leaves.
+5. A trackpad keeps today's scroll to the pixel. A mouse wheel has weight: top speed 2, weight 5.
+6. Scrolling past lights no card. The one under the mouse lights up when the page settles.
+7. The tool never moves the page once someone has scrolled it. No new sliders.
+
+`checks/live.cjs` holds all of it on the version that goes live, opened with the settings and the old files a returning browser has.
+
+## Putting a new version on the live page
+
+    node build.mjs && node release.mjs <next number>   # its own folder, so old and new files never mix
+    node checks/live.cjs
+
+Send everything in `release/v<number>/`. The number shows in the tool, beside Saves by itself. Version 9 is the first one made this way.
+
 ## What is here
 
 - `engine/card-text.js`, `engine/card-text.css`: the words. This is what would ship: about 7 KB over the wire, no library. The comment at the top says how it works.
