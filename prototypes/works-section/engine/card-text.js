@@ -37,7 +37,7 @@
     for (let n = want; n <= Math.max(want, max); n++) { lay(c, split(parts, n)); if (o.lines !== 'auto' || fits(c)) break; }
     const b = c.box.getBoundingClientRect(); c.w = b.width; c.h = b.height;
     c.letters.forEach((l) => { const r = l.i.getBoundingClientRect(); l.x = r.left - b.left; l.y = r.top - b.top; l.w = r.width; l.h = r.height; l.at = Math.round(r.left); l.cut = [l.at - r.left, Math.round(r.right) - l.at]; });
-    c.units = o.look === 'slices' ? strips(c) : c.letters; const all = c.on || c.q.some((v) => v > 0); c.q = c.units.map(() => (all && c.on ? 1 : 0)); c.num = o.look === 'count' ? (c.on ? 1 : 0) : null; c.ranks = null; c.mask = null; c.shape = shape(c);
+    c.units = o.look === 'slices' ? strips(c) : c.letters; const all = c.on || c.q.some((v) => v > 0); c.q = c.units.map(() => (all && c.on ? 1 : 0)); c.num = o.look === 'count' ? (c.on ? 1 : 0) : null; c.ranks = null; c.lift = null; c.mask = null; c.shape = shape(c);
     draw(c);
   }
   const shape = (c) => [c.text, o.look, c.units.length, c.w].join();
@@ -90,13 +90,14 @@
   function signFor(c, l, i, tick) { // a sign that is not wider than the letter it stands in for
     const set = SIGNS[o.signs] || SIGNS.mixed; if (l.tried !== o.signs) { const f = getComputedStyle(c.root); pen.font = `${f.fontWeight} ${f.fontSize} ${f.fontFamily}`; const w = [...set].map((s) => [s, pen.measureText(s).width]).sort((a, b) => a[1] - b[1]), ok = w.filter((s) => s[1] <= l.w * 1.12); l.set = (ok.length > 2 ? ok : w.slice(0, 4)).map((s) => s[0]); l.tried = o.signs; } return l.set[Math.floor(chance(i, tick, c.seed) * l.set.length)];
   }
+  const topOf = (e) => { const r = document.createRange(); r.selectNodeContents(e); return r.getBoundingClientRect().top; }; // a sign stands on the same line as the letter it stands in for
   const BLOCK = ['conic-gradient(currentColor 25%,transparent 0)', 'repeating-conic-gradient(currentColor 0 25%,transparent 0 50%)', 'conic-gradient(currentColor 75%,transparent 0)', 'linear-gradient(currentColor 0 0)'];
   const block = (l, level, faint) => { const p = Math.max(1, o.pixel), key = 'k' + level + faint + p; if (l.was === key) return; l.was = key; l.b.className = 'is-block'; l.b.style.cssText = `background:${BLOCK[level]} ${-(l.at % (2 * p))}px 0/${2 * p}px ${2 * p}px;opacity:${faint};left:${l.cut[0].toFixed(2)}px;right:auto;width:${l.cut[1]}px`; };
   const LOOKS = {
     // every letter is a light that does not catch at once
     flicker(c, tick) { c.letters.forEach((l, i) => { const q = c.q[i], on = chance(i, tick, c.seed) < .2 + .8 * q; show(l.s, q <= 0 ? 0 : q >= 1 ? 1 : on ? 1 : +((1 - o.strength) * .7).toFixed(2)); }); },
     // signs run through until each letter is found. Strength is how much of a letter's time is spent looking
-    decode(c, tick) { c.letters.forEach((l, i) => { const q = c.q[i], end = .15 + .85 * o.strength; if (l.gap || q <= 0 || q >= end) { plain(l); show(l.s, q > 0 ? 1 : 0); return; } show(l.s, 0); const t = signFor(c, l, i, tick); if (l.was !== t) { l.was = t; l.b.className = 'is-sign'; l.b.textContent = t; } l.b.style.opacity = (.45 + .55 * q).toFixed(2); }); },
+    decode(c, tick) { c.letters.forEach((l, i) => { const q = c.q[i], end = .15 + .85 * o.strength; if (l.gap || q <= 0 || q >= end) { plain(l); show(l.s, q > 0 ? 1 : 0); return; } show(l.s, 0); const t = signFor(c, l, i, tick); if (l.was !== t) { l.was = t; l.b.className = 'is-sign'; l.b.textContent = t; if (c.lift === null) c.lift = topOf(l.s) - topOf(l.b); l.b.style.top = c.lift + 'px'; } l.b.style.opacity = (.45 + .55 * q).toFixed(2); }); },
     // a loading bar runs over a faint track and leaves the letters behind it. Strength is how long the full part is
     bar(c) { const any = c.q.some((v) => v > 0), solid = .25 + .7 * o.strength; c.letters.forEach((l, i) => { const q = c.q[i]; if (!any || q >= 1) { plain(l); show(l.s, q >= 1 ? 1 : 0); return; } show(l.s, 0); block(l, q >= 1 - solid ? 3 : q > (1 - solid) * .6 ? 2 : q > (1 - solid) * .25 ? 1 : 0, q > 0 ? 1 : .5); }); },
     // the words are a picture that loads: few big pixels first, then more and smaller ones

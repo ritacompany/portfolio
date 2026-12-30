@@ -27,3 +27,4 @@ A second fresh tester did fifteen jobs with it at three sizes and found four fau
 - P2: the starting look after opening a file, and the controls over the Haven card: the same two the first tester found, fixed by then.
 - Left: changing the speed plays the part being worked on. That is meant, so the speed can be seen.
 - Found by the checks at the end: with less motion set, the site's own rule gave every letter a 1 ms change, so on a busy computer the words could come a frame late. They have none now. Fixed.
+- Seen in the last pictures: the signs in Decodes stood 1 px above the letters. They stand on the same line now. Fixed, checked.

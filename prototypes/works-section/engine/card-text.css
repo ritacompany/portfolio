@@ -22,7 +22,7 @@
 .wg-go i { position: relative; }
 /* what stands in for a letter while it is not there yet: a sign, a block or a number. It never takes room */
 .wg-go b { position: absolute; display: none; }
-.wg-go i > b.is-sign { display: block; left: 50%; bottom: 0; translate: -50% 0; line-height: normal; }
+.wg-go i > b.is-sign { display: block; left: 50%; top: 0; translate: -50% 0; line-height: normal; }
 .wg-go i > b.is-block { display: block; inset: 0.12em 0 0.1em; }
 .wg-go .wg-go__num { right: 0; bottom: 0; line-height: 1; text-box: trim-both cap alphabetic; font-variant-numeric: tabular-nums; }
 .wg-go[data-place="name"] .wg-go__num { right: auto; left: 0; }
