@@ -526,3 +526,9 @@ so i have to start over? are you serious
 ## 2026-12-23T01:25Z session 7da30274-de3
 look up the concept animator.you could use centre look and put "harness" in the middle but we would hve to have soem way to differentiate the harness overall category vs indivual elements. i also think we should do a section per each section the check flow is a great example of different visualizaiton we could do i LOVE this.  for ur output  is this an animation? im confused.  its so heavy..... it doesnt need to be as complex as u made it. we can get rid of the descriptions i think because we can clarify those in each of their individual sections
 
+## 2026-12-30T21:20Z session c4511739-1e0
+yes
+
+## 2026-12-30T21:18Z session c4511739-1e0
+Is there any reason in particular you did a half-ass job of bringing you my design system? Can you please make this look a little bit more like my portfolio case studies? Because I can see some things here that aren't quite matching up
+
