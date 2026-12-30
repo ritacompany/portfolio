@@ -67,3 +67,9 @@ Fresh eyes: Chadwick, 29 December: the abstract shapes should be in the normal s
 Fresh eyes: Chadwick's three screenshots, 29 December. No Simple or Abstract switch, and no shape marked as picked.
 - P0: with the side panel folded in the normal view, the controls that open in full screen counted as hidden, so the abstract shapes, the shadow pictures and the drawings were never drawn. The tool now asks what is on the screen. Fixed, checked on all 22 tabs.
 - Rounds 7 and 8 blamed the place in the panel and the drawing zooming back. Those were real, but this is why the shapes and the drag drawing did nothing for Chadwick. Every check had opened the tool with the panel open.
+
+## Round 10
+Fresh eyes: Chadwick, 30 December: the text on the card had gone, there were too few controls for it, and words and type were in separate tabs.
+- P0: the look Circle, flips the colours had no text, and changing the text while it was off did nothing. That look has text now, and working on the text switches it on in a colour that can be read. Fixed, checked.
+- P1: one Text tab holds the words, size, weight, colour, lines, spacing and icons, with new controls for line spacing and for moving the text. Fixed, checked.
+- Left: with flipped colours the words take the colour of what is behind them, so over the green laptop screen they are harder to read. That comes with flipping.

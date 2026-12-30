@@ -88,9 +88,9 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   font: var(--cur-weight) var(--cur-font)/1.4 var(--font); letter-spacing: var(--cur-track); text-transform: var(--cur-case); /* .button-sm, his 16 Nov Small button */
   white-space: nowrap; text-box: trim-both cap alphabetic;
 }
-.site-cursor[data-lines] :is(.site-cursor__label, .site-cursor__probe) { white-space: pre; line-height: 1.16; text-align: center; }
+.site-cursor[data-lines] :is(.site-cursor__label, .site-cursor__probe) { white-space: pre; line-height: var(--cur-leading, 1.16); text-align: center; }
 .site-cursor__label {
-  position: absolute; left: var(--cur-cx, 50%); top: var(--cur-cy, 50%); transform: translate(calc(-50% + 0.02em), -50%);
+  position: absolute; left: calc(var(--cur-cx, 50%) + var(--cur-text-x, 0px)); top: calc(var(--cur-cy, 50%) + var(--cur-text-y, 0px)); transform: translate(calc(-50% + 0.02em), -50%);
   opacity: 0; transition: opacity 120ms var(--ease-quart-out);
 }
 .site-cursor[data-state="pill"] .site-cursor__label { opacity: 1; transition: opacity var(--cur-word-ms) var(--ease-quart-out) var(--cur-word-at); }

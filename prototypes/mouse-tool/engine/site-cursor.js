@@ -46,7 +46,7 @@
     // cardShapes and cardColors give one card its own; cardPull draws the shape towards the middle of the card, 0 to 1
     cardShapes: null, cardColors: null, cardPull: 0,
     card: "label", words: null, icons: null, icon: null, iconSize: 14, iconGap: 8, iconSide: "after",
-    fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1,
+    fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1, leading: 1.16, textX: 0, textY: 0,
     labelShape: "pill", labelFit: "", labelSize: 0, glass: 0, labelRound: 12, padX: 11, padY: 8, labelLine: 3, labelShadow: true, labelBlend: "normal",
     lineColor: null, fillColor: null, textColor: null,
     side: "middle", gap: 16, dotStays: false, pinColor: null, inside: false,
@@ -188,7 +188,7 @@
       set("--cur-dot-color", O.dotColor); set("--cur-line-color", O.lineColor); set("--cur-fill-color", O.fillColor); set("--cur-text-color", O.textColor);
       set("--cur-press-fill", O.pressFill); set("--cur-press-text", O.pressText);
       set("--cur-line", O.labelLine + "px"); const dl = O.dotLine || (O.dotClear ? 2 : 0); set("--cur-dot-line", dl ? dl + "px" : null); set("--cur-dot-edge", dl ? O.dotLineColor : null); flag("data-dotline", dl > 0); flag("data-dotclear", O.dotClear); set("--cur-dot-ring", (O.dotLine || 2) + "px");
-      set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
+      set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-leading", O.leading === 1.16 ? null : O.leading); set("--cur-text-x", O.textX ? O.textX + "px" : null); set("--cur-text-y", O.textY ? O.textY + "px" : null); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
       set("--cur-glass", O.glass ? `blur(${O.glass}px)` : null); flag("data-glass", O.glass > 0); set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
       const layers = shadows(O), ink = tint(O), px = (v) => (Math.abs(v) < 0.005 ? "0" : +v.toFixed(2) + "px");
       set("--cur-drop", layers.length ? layers.map(([x, y, b, a]) => `${px(x)} ${px(y)} ${px(b)} rgb(${ink} / ${+a.toFixed(4)})`).join(", ") : "0 0 0 transparent");

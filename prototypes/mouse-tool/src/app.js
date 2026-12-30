@@ -1,5 +1,5 @@
 // The page: controls, undo, presets, comparing, own shapes, saving and handing back. The cursor itself is engine/site-cursor.js.
-import { TODAY, TABS, GROUPS, ITEMS, CARDS, SIDES, STARTS, SHADOWS, SHAPE_KEYS, clean, toCursor } from './settings.js';
+import { TODAY, TABS, GROUPS, ITEMS, CARDS, SIDES, STARTS, SHADOWS, SHAPE_KEYS, TEXT, clean, toCursor } from './settings.js';
 import { OWN as BUILT, BOXES, check, isPack, readPack } from './shapes.js';
 import { readSvg } from './svg.js';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -119,10 +119,13 @@ function fullBar() { if (!full) return; $('lookName').textContent = nameOf(g().f
 // ---- controls
 const rows = [], RESET = icon('<path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/>'), shown = (i, v) => +(+v).toFixed(i.step < .1 ? 2 : i.step < 1 ? 1 : 0);
 // a drawing holds settings that have no slider of their own
-const HOLDS = { allColour: [], placeDrawing: ['side'], springDrawing: [] };
+const HOLDS = { allColour: [], showWords: [], placeDrawing: ['side'], springDrawing: [] };
 const fitsAs = (s) => { const q = find(s.labelShape), f = s.labelFit || (q?.fit ?? 'own'); return f === 'middle' && !q?.slice ? 'all' : f; };
+const withText = () => ({ card: 'label', ...(readable(S.fillColor, S.textColor) || S.labelClear ? {} : { textColor: contrast(S.fillColor) }) });
 function set(i, v, key = i.k) {
   if (i.card) { card = i.card; tell({ pose: 'label', which: card }); }
+  // working on the text while it is switched off switches it on, in a colour that can be read
+  if (S.card !== 'label' && v !== '' && (TEXT.includes(i.k) || (i.k === 'card' && v === 'label'))) return change({ ...withText(), [i.k]: v }, key + (held ? '' : Date.now()));
   if (i.k === 'dotShape') return change({ dotShape: v, dotHold: v === 'pointer' ? 'corner' : S.dotShape === 'pointer' ? 'middle' : S.dotHold }, key + Date.now()); // an arrow points with its tip
   if (/^(labelShape|shape\d)$/.test(i.k) && isPack(v) && S.lines === 1) return change({ [i.k]: v, lines: 2, ...(i.k === 'labelShape' ? { labelFit: '' } : {}) }, key + Date.now()); // on two lines the words need a much smaller shape
   const ink = i.k === 'fillColor' ? 'textColor' : /^fill\d$/.test(i.k) ? 'ink' + i.k.slice(-1) : ''; if (ink && !readable(v, S[ink])) return change({ [i.k]: v, [ink]: contrast(v) }, key);
@@ -203,6 +206,9 @@ const grip = (pad, kind, name, k, start, nudge) => { const h = el('div', 'edge '
 const at2 = (h, x, y) => { h.style.left = x + 'px'; h.style.top = y + 'px'; h.setAttribute('aria-valuenow', S[h.k]); h.setAttribute('aria-valuetext', S[h.k] + ' px'); };
 const inRange = (k, v) => { const i = ITEMS[k]; return Math.max(i.min, Math.min(i.max, Math.round(v / i.step) * i.step)); };
 const DRAWINGS = {
+  showWords() {
+    const box = el('div', 'chips'); const on = button('', 'Text on', () => change(withText(), 'text' + Date.now())), off = button('', 'No text', () => change({ card: 'shape' }, 'text' + Date.now())); box.append(on, off); box.sync = () => { on.setAttribute('aria-pressed', String(S.card === 'label')); off.setAttribute('aria-pressed', String(S.card !== 'label')); }; return box;
+  },
   allColour() {
     const box = el('div', 'wholes'), list = [['#ffffff', 'White'], ['#e8e7ee', 'Light grey, as today'], ['#040405', 'Black'], ['#3af146', 'Green'], ['#d7ff3e', 'Lime'], ['#ffd23e', 'Yellow'], ['#ff7a3d', 'Orange'], ['#ff4d6d', 'Red'], ['#ff9ecb', 'Pink'], ['#7c5cff', 'Purple'], ['#3e8bff', 'Blue']], bs = list.map(([v, t]) => { const b = button('sw1', undefined, () => wholeColour(v, 'whole' + Date.now()), t); b.title = t; b.style.background = b.v = v; box.append(b); return b; }), l = el('label', 'sw1 any'), c = el('input'); c.type = 'color'; c.id = 'wholeAny'; c.setAttribute('aria-label', 'Any colour for the whole mouse'); c.oninput = () => wholeColour(c.value, 'whole'); l.title = 'Any colour'; l.append(c); box.append(l); box.sync = () => { for (const b of bs) b.setAttribute('aria-pressed', String(S.dotColor === b.v && S.fillColor === b.v)); c.value = S.dotColor; }; return box;
   },
