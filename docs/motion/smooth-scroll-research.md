@@ -4,6 +4,9 @@
 with headless Chromium at 1440 by 900 (the in-app browser pane was hidden, which pauses animation frames).
 Scripts used are described under "How this was measured" at the end.
 
+**Extended 30 Dec 2026.** This page was judged on a trackpad and never covered a mouse wheel, where lerp 0.1 lets a hard flick move the page at
+about 14 screens a second. The wheel answer is in [wheel-scroll/RESEARCH.md](wheel-scroll/RESEARCH.md); it keeps lerp 0.1 for the trackpad.
+
 ## The short version
 
 - Run one scroll setting on every page. The sites checked do this, and no source recommends tuning feel per page.

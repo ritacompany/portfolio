@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Scroll feel</title>
+<meta name="claude:search" content="A tool for feeling how a portfolio website scrolls with a mouse wheel. It shows the real pages full size with a switch between today's scroll and a new one while scrolling, and floating controls for top speed, weight and distance. A second view records what a mouse wheel and a trackpad send. A dark tool with a floating bar, like a motion tuner.">
+<link rel="stylesheet" href="kit/tool.css">
+<link rel="stylesheet" href="tool-page.css">
+</head>
+<body>
+<div class="feel" id="feel">
+  <div class="top">
+    <span class="brand">Scroll feel</span>
+    <div class="seg" role="group" aria-label="Page"><button type="button" data-page="home">Home</button><button type="button" data-page="haven">Haven</button><button type="button" data-page="framework">Framework</button><button type="button" data-page="mondai">Mondai</button></div>
+    <button class="tb" type="button" id="recBtn" aria-pressed="false">Record my mouse</button>
+    <span class="sp"></span><span class="saved" id="saved">Saves by itself</span>
+    <button class="ghost" type="button" id="full" title="Full screen (F)">Full screen</button>
+    <button class="solid" type="button" id="send">Send back</button>
+  </div>
+  <div class="stagebox">
+    <iframe id="frame" title="A copy of your page"></iframe>
+    <div class="bar" id="bar" role="group" aria-label="Scroll">
+      <div class="seg" role="group" aria-label="Which scroll"><button type="button" data-on="0" title="Switch with T">Today</button><button type="button" data-on="1" title="Switch with T">New</button></div>
+      <div class="step" data-step="top"><span>Top speed</span><button class="ib" type="button" data-d="-1" aria-label="Lower top speed">&minus;</button><b class="n"></b><button class="ib" type="button" data-d="1" aria-label="Higher top speed">+</button></div>
+      <div class="step" data-step="weight"><span>Weight</span><button class="ib" type="button" data-d="-1" aria-label="Lighter">&minus;</button><b class="n"></b><button class="ib" type="button" data-d="1" aria-label="Heavier">+</button></div>
+      <div class="step" data-step="distance"><span>Distance</span><button class="ib" type="button" data-d="-1" aria-label="A flick goes less far">&minus;</button><b class="n"></b><button class="ib" type="button" data-d="1" aria-label="A flick goes further">+</button></div>
+      <span class="touch">A phone scrolls by itself, so nothing changes here. Open this on your Mac.</span>
+      <div class="read" id="read"><span id="kind">Opening the page</span><b class="n" id="fast"></b></div>
+      <button class="tb" type="button" id="more" aria-expanded="false" aria-controls="menu">More</button>
+      <button class="tb" type="button" id="hide">Hide</button>
+      <button class="tb only-full" type="button" id="exit" title="Leave full screen (Esc)">Exit</button>
+      <div class="menu" id="menu" hidden>
+        <span class="label">Start from</span>
+        <button class="row" type="button" data-start="light"><span>Light</span></button>
+        <button class="row" type="button" data-start="mine"><span>Recommended</span></button>
+        <button class="row" type="button" data-start="heavy"><span>Heavy</span></button>
+        <span class="label">Treat my scrolling as</span>
+        <button class="row" type="button" data-device="auto"><span>Work it out</span></button>
+        <button class="row" type="button" data-device="wheel"><span>A mouse wheel</span></button>
+        <button class="row" type="button" data-device="pad"><span>A trackpad</span></button>
+        <p class="hint">Press T to switch between today and new while you scroll. What your mouse sends is saved with this page.</p>
+      </div>
+    </div>
+    <button class="solid chip" type="button" id="show" hidden>Show controls</button>
+    <section class="rec" id="rec" hidden data-scroll-ok aria-label="Record my mouse">
+      <div class="recin">
+        <h1>Record my mouse</h1>
+        <p class="lead">Pick a row, put the pointer on the box and scroll. It stops when you do and moves to the next row.</p>
+        <div class="recgrid"><div class="nav" id="steps"></div>
+          <div class="pad" id="pad"><strong id="padSay"></strong><svg id="plot" aria-hidden="true"></svg><span id="padSub" role="status"></span></div></div>
+        <p class="hint" id="recNote"></p>
+      </div>
+    </section>
+  </div>
+</div>
+<script src="kit/tool.js"></script>
+<script src="wheel-scroll.js"></script>
+<script src="works-set.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
