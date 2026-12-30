@@ -16,7 +16,7 @@ The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main
   CHECK: node check.mjs header
   EXPECT: HEADER_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=dbb470a52891/16 entries; EXPECT=matched; output-sha256=5de8f665c83f9007c0bee77b31798a7be63a7af82d5a83480eccbef6635ba770; output-bytes=10
-- [x] K2: the page arrives the way his case study pages do: text fades over 1.4 s, 0.15 s a line, pictures open from the top in 1.2 s, once, and nothing skipped past stays hidden
+- [x] K2: the page arrives the way his case study pages do: text fades over 1.4 s, 0.15 s a line, pictures open from the top in 1.2 s, once, nothing skipped past stays hidden, and the board is there however he reaches it, up to 2560 wide
   CHECK: node check.mjs enter
   EXPECT: ENTER_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=dbb470a52891/16 entries; EXPECT=matched; output-sha256=50470036c763d733b0747eba53beb63539c294d34c1e67372d4d298e565ef7be; output-bytes=9
@@ -56,5 +56,7 @@ The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main
   CHECK: node check.mjs use
   EXPECT: USE_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=dbb470a52891/16 entries; EXPECT=matched; output-sha256=2db3441b28bcd1c1af3770b714dd27b7693446fba8a98d274f7185f99597d339; output-bytes=7
-- [ ] K12: looked at by eye beside his Figma frame and through every stop, desktop and phone, and used by a fresh tester
-- [ ] K13: his canvas and his Flat board are at the versions they were before this work, and nothing was written to his Figma file
+- [x] K12: looked at by eye beside his Figma frame and through every stop, desktop and phone, and used by a fresh tester
+  EVIDENCE: 30 Dec, the header looked at beside his frame at 1440 and at 1024, 768 and 390, every kind of stop at 1440, some at 1920, 768 and 390, and the way into the cycle at wheel speed. One tester found the board arriving black on wide windows and a typed pace staying out of range: both fixed, both now in the checks. No real phone
+- [x] K13: his canvas and his Flat board are at the versions they were before this work, and nothing was written to his Figma file
+  EVIDENCE: 30 Dec, the canvas is still at 1798073845-d989 and the Flat board at 1798565132-4cc0. Figma was only read

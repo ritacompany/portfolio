@@ -81,6 +81,8 @@ swap('document.fonts.ready.then(() => build(true));', 'document.fonts.ready.then
 // the drawing is measured before the plan is made, or the first plan is a little longer than the next one. A narrow window has fewer stretches at the start, so the place is counted from the end
 swap("V = G().ver; ({ plan, total, cues } = planOf(", "V = G().ver, had = plan.length; fit(); ({ plan, total, cues } = planOf(");
 swap("else if (s && plan[i]) y = plan[i].a + e * (plan[i].z - plan[i].a);", "else if (s) { const q = plan[Math.max(0, plan.length - had + i)]; y = q.a + e * (q.z - q.a); }");
+// a typed pace outside the range shows the value it was brought back to
+swap('$("#ctrl").addEventListener("change", sync);', '$("#ctrl").addEventListener("change", (e) => { sync(); const k = e.target.closest("[data-k]")?.dataset.k; if (k) e.target.value = v(k); });');
 // ---- play runs the whole page: the section before, the harness, the section after
 const p0 = s.indexOf('{ const btn = $("#play")'), p1 = s.indexOf("window.film = {", p0); if (p0 < 0 || p1 < 0) throw new Error("play");
 s = s.slice(0, p0) + `{ const btn = $("#play"); let on = 0, t0 = 0, at = 0; const end = () => document.documentElement.scrollHeight - innerHeight, RATE = () => { const t = topOf(); return scrollY < t || scrollY > t + total * innerHeight ? .42 : find(S.y).w ? .34 : .62; };
