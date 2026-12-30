@@ -183,7 +183,12 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 
 /* The words on a layer of their own (site-cursor.js, twin): only words show in it, and the shape under it shows none */
 .site-cursor[data-twin] .site-cursor__label { visibility: hidden; }
-.site-cursor.is-words { view-transition-name: none; mix-blend-mode: normal !important; }
+.site-cursor.is-words { view-transition-name: none; }
 .site-cursor.is-words .site-cursor__shape { background: none !important; box-shadow: none !important; overflow: visible; }
 .site-cursor.is-words .site-cursor__ink { background: none !important; }
 .site-cursor.is-words :is(.site-cursor__art, .site-cursor__glass, .site-cursor__pin) { display: none; }
+/* A stroke round the letters, outside them, and letters with nothing in them */
+.site-cursor[data-textline] .site-cursor__label { -webkit-text-stroke: calc(var(--cur-text-line) * 2) var(--cur-text-line-color, currentColor); paint-order: stroke fill; }
+.site-cursor[data-textline] .site-cursor__icon-own { stroke: var(--cur-text-line-color, currentColor); stroke-width: var(--cur-text-line); }
+.site-cursor[data-textclear] .site-cursor__label { -webkit-text-fill-color: transparent; -webkit-text-stroke-width: var(--cur-text-line); }
+.site-cursor[data-textclear] .site-cursor__icon-own { fill: none; }

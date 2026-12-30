@@ -46,7 +46,8 @@
     // cardShapes and cardColors give one card its own; cardPull draws the shape towards the middle of the card, 0 to 1
     cardShapes: null, cardColors: null, cardPull: 0,
     card: "label", words: null, icons: null, icon: null, iconSize: 14, iconGap: 8, iconSide: "after",
-    fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1, leading: 1.16, textX: 0, textY: 0,
+    fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1, leading: 1.16, textX: 0, textY: 0, textFlip: false, textLine: 0, textLineColor: null, textClear: false, // flip: the words are the opposite of whatever is under them, the shape included
+   
     labelShape: "pill", labelFit: "", labelSize: 0, glass: 0, labelRound: 12, padX: 11, padY: 8, labelLine: 3, labelShadow: true, labelBlend: "normal",
     lineColor: null, fillColor: null, textColor: null,
     side: "middle", gap: 16, dotStays: false, pinColor: null, inside: false,
@@ -177,8 +178,8 @@
     // The words get a layer of their own when the shape flips the colours under it, so they keep the colour they were given, and
     // when they may run over the edge of a shape. The layer is a second view that shows nothing but words.
     let twin = null, last = null; const layer = { O: null };
-    const wantsTwin = () => !top && O.card !== "dot" && (O.labelBlend !== "normal" || [O.labelShape, ...Object.values(O.cardShapes || {})].some((id) => id && def(id)?.cap));
-    const twinOptions = () => Object.assign(layer.O || (layer.O = {}), O, { labelBlend: "normal", dotBlend: "normal", glass: 0, dotStays: false });
+    const wantsTwin = () => !top && O.card !== "dot" && (O.textFlip || O.labelBlend !== "normal" || [O.labelShape, ...Object.values(O.cardShapes || {})].some((id) => id && def(id)?.cap));
+    const twinOptions = () => Object.assign(layer.O || (layer.O = {}), O, { labelBlend: O.textFlip ? "difference" : "normal", dotBlend: O.textFlip ? "difference" : "normal", glass: 0, dotStays: false }, O.textFlip ? { fillColor: O.fillColor || "#ffffff", lineColor: O.lineColor || "#ffffff", textColor: "#ffffff" + (O.textColor || "").slice(7), pressText: "#ffffff", cardColors: null } : {});
     const pairUp = () => {
       if (!wantsTwin()) { if (twin) { twin.remove(); twin = null; } flag("data-twin", false); return; }
       const fresh = !twin; twinOptions(); if (fresh) { twin = view(host, layer.O, still, true); mirror(); } flag("data-twin", true);
@@ -200,7 +201,7 @@
       set("--cur-dot-color", O.dotColor); set("--cur-line-color", O.lineColor); set("--cur-fill-color", O.fillColor); set("--cur-text-color", O.textColor);
       set("--cur-press-fill", O.pressFill); set("--cur-press-text", O.pressText);
       set("--cur-line", O.labelLine + "px"); const dl = O.dotLine || (O.dotClear ? 2 : 0); set("--cur-dot-line", dl ? dl + "px" : null); set("--cur-dot-edge", dl ? O.dotLineColor : null); flag("data-dotline", dl > 0); flag("data-dotclear", O.dotClear); set("--cur-dot-ring", (O.dotLine || 2) + "px");
-      set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-leading", O.leading === 1.16 ? null : O.leading); set("--cur-text-x", O.textX ? O.textX + "px" : null); set("--cur-text-y", O.textY ? O.textY + "px" : null); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
+      set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-leading", O.leading === 1.16 ? null : O.leading); flag("data-textline", O.textLine > 0 || O.textClear); flag("data-textclear", O.textClear); set("--cur-text-line", O.textLine || O.textClear ? (O.textLine || 1) + "px" : null); set("--cur-text-line-color", O.textFlip ? "#ffffff" : O.textLineColor); set("--cur-text-x", O.textX ? O.textX + "px" : null); set("--cur-text-y", O.textY ? O.textY + "px" : null); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
       set("--cur-glass", O.glass ? `blur(${O.glass}px)` : null); flag("data-glass", O.glass > 0); set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
       const layers = shadows(O), ink = tint(O), px = (v) => (Math.abs(v) < 0.005 ? "0" : +v.toFixed(2) + "px");
       set("--cur-drop", layers.length ? layers.map(([x, y, b, a]) => `${px(x)} ${px(y)} ${px(b)} rgb(${ink} / ${+a.toFixed(4)})`).join(", ") : "0 0 0 transparent");

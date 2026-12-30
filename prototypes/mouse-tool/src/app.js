@@ -119,7 +119,7 @@ function fullBar() { if (!full) return; $('lookName').textContent = nameOf(g().f
 // ---- controls
 const rows = [], RESET = icon('<path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/>'), shown = (i, v) => +(+v).toFixed(i.step < .1 ? 2 : i.step < 1 ? 1 : 0);
 // a drawing holds settings that have no slider of their own
-const HOLDS = { allColour: [], showWords: [], placeDrawing: ['side'], springDrawing: [] };
+const HOLDS = { allColour: [], dotWay: [], labelWay: [], showWords: [], placeDrawing: ['side'], springDrawing: [] };
 const fitsAs = (s) => { const q = find(s.labelShape), f = s.labelFit || (q?.fit ?? 'own'); return f === 'middle' && !q?.slice ? 'all' : f; };
 const withText = () => ({ card: 'label', ...(readable(showsAs(S.fillColor), S.textColor) || S.labelClear ? {} : { textColor: contrast(showsAs(S.fillColor)) }) });
 // a shape that flips the colours is dark on the light card when its fill is light, and the other way round
@@ -130,7 +130,12 @@ function set(i, v, key = i.k) {
   if (S.card !== 'label' && v !== '' && (TEXT.includes(i.k) || (i.k === 'card' && v === 'label'))) return change({ ...withText(), [i.k]: v }, key + (held ? '' : Date.now()));
   if (i.k === 'dotShape') return change({ dotShape: v, dotHold: v === 'pointer' ? 'corner' : S.dotShape === 'pointer' ? 'middle' : S.dotHold }, key + Date.now()); // an arrow points with its tip
   if (/^(labelShape|shape\d)$/.test(i.k) && isPack(v) && S.lines === 1) return change({ [i.k]: v, lines: 2, ...(i.k === 'labelShape' ? { labelFit: '' } : {}) }, key + Date.now()); // on two lines the words need a much smaller shape
+  if (i.k === 'fillColor' && turns(S.labelBlend)) return change({ fillColor: v, labelBlend: 'normal', ...(readable(v, S.textColor) ? {} : { textColor: contrast(v) }) }, key);
   const ink = i.k === 'fillColor' ? 'textColor' : /^fill\d$/.test(i.k) ? 'ink' + i.k.slice(-1) : ''; if (ink && !readable(showsAs(v), S[ink])) return change({ [i.k]: v, [ink]: contrast(showsAs(v)) }, key);
+  // picking a colour is asking for that colour, so whatever turned colours round stops doing that
+  if (i.k === 'textColor' && S.textFlip) return change({ textColor: v, textFlip: false }, key);
+  if (i.k === 'textLineColor' && !S.textLine) return change({ textLineColor: v, textLine: 1, ...(S.textFlip ? { textFlip: false } : {}) }, key);
+  if (i.k === 'dotColor' && turns(S.dotBlend)) return change({ dotColor: v, dotBlend: 'normal' }, key);
   if (i.k === 'dotLine' && !v && S.dotClear) { say('With no fill and no stroke there would be nothing to see, so a thin stroke stays'); return change({ dotLine: .5 }, key); }
   if (i.k === 'labelShape') return change({ labelShape: v, labelFit: S.labelSize && find(v)?.fit === 'all' ? 'own' : '' }, key + Date.now()); // each shape starts with the fit that suits it; at a size of its own it keeps its proportions
   if (i.k === 'lineColor' && !S.labelLine) return change({ lineColor: v, labelLine: 2 }, key); // choosing a stroke colour is asking for a stroke
@@ -149,10 +154,11 @@ function copyPaste(i, r) {
 const chipsOf = (i, options) => { const box = el('div', 'chips'); box.setAttribute('role', 'group'); box.setAttribute('aria-label', i.label); const bs = options.map(([v, t]) => { const b = button('', t, () => set(i, v, i.k + Date.now())); b.v = v; box.append(b); return b; }); return [box, (v) => { for (const b of bs) b.setAttribute('aria-pressed', String(b.v === v)); }]; };
 // asks what is on the screen, not what is marked hidden: in full screen a folded panel is marked hidden and still shows
 const unseen = (e) => !e.getClientRects().length;
+const turns = (b) => b === 'difference' || b === 'exclusion', plainly = (k) => (turns(S[k]) ? { [k]: 'normal' } : {});
 const shapeRows = [];
 // one colour for all of it: the dot and what it turns into, with words that can be read on it
 const shine = (h) => { const [r, q, b] = [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * q + .0722 * b; }, readable = (a, b) => { const [x, y] = [shine(a), shine(b)].sort((p, q) => q - p); return (x + .05) / (y + .05) >= 3; };
-const contrast = (v) => (lum(v) > .55 ? '#040405' : '#ffffff'), wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(showsAs(v)), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false, ...Object.fromEntries(['tint0', 'tint1', 'tint2', 'linkTint', 'buttonTint', 'textTint', 'dotPressTint'].map((k) => [k, false])) }, key, true);
+const contrast = (v) => (lum(v) > .55 ? '#040405' : '#ffffff'), wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(v), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false, ...plainly('dotBlend'), ...plainly('labelBlend'), textFlip: false, ...Object.fromEntries(['tint0', 'tint1', 'tint2', 'linkTint', 'buttonTint', 'textTint', 'dotPressTint'].map((k) => [k, false])) }, key, true);
 // every shape there is: the plain ones, his own, and the big set in a box that scrolls. Made when it is first seen
 const tileOf = (q, i, name) => { const b = button('swb', undefined, () => set(i, q.id)); b.dataset.v = q.id; b.append(picture(q), el('span', '', name || q.name)); b.title = q.name; return b; };
 const tooThin = (id, onCard) => { if (!labelled(S, onCard)) return false; const d = el('div'); d.style.cssText = 'position:fixed;left:-9999px;top:0;font-family:var(--font)'; document.body.append(d); const v = still(d, toCursor({ ...S, labelShape: id, shape0: '', shape1: '', shape2: '' }, find), 'pill', wordsFor(S, onCard)), yes = v.loose; d.remove(); return yes; };
@@ -207,10 +213,13 @@ const dragged = (e, h, move) => { if (e.button) return; e.preventDefault(); h.fo
 const grip = (pad, kind, name, k, start, nudge) => { const h = el('div', 'edge ' + kind); h.tabIndex = 0; h.setAttribute('role', 'slider'); h.setAttribute('aria-label', name); h.setAttribute('aria-valuemin', ITEMS[k].min); h.setAttribute('aria-valuemax', ITEMS[k].max); h.k = k; h.onpointerdown = (e) => start(e, h); h.onkeydown = (e) => { const d = { ArrowLeft: kind === 'y' ? 0 : -1, ArrowRight: kind === 'y' ? 0 : 1, ArrowUp: kind === 'x' ? 0 : -1, ArrowDown: kind === 'x' ? 0 : 1 }[e.key]; if (!d) return; e.preventDefault(); nudge(d * (e.shiftKey ? 10 : 1)); }; pad.append(h); return h; };
 const at2 = (h, x, y) => { h.style.left = x + 'px'; h.style.top = y + 'px'; h.setAttribute('aria-valuenow', S[h.k]); h.setAttribute('aria-valuetext', S[h.k] + ' px'); };
 const inRange = (k, v) => { const i = ITEMS[k]; return Math.max(i.min, Math.min(i.max, Math.round(v / i.step) * i.step)); };
+// plain colour, or the opposite of what is under it
+const ways = (k, fill, more) => { const box = el('div', 'chips'), a = button('', 'Plain colour', () => change({ [k]: 'normal', ...more(S[fill], false) }, 'way' + Date.now())), b = button('', 'Opposite of what is behind', () => change({ [k]: 'difference', [fill]: '#ffffff', ...more('#ffffff', true) }, 'way' + Date.now())); box.append(a, b); box.sync = () => { a.setAttribute('aria-pressed', String(S[k] === 'normal')); b.setAttribute('aria-pressed', String(turns(S[k]))); }; return box; };
 const DRAWINGS = {
   showWords() {
     const box = el('div', 'chips'); const on = button('', 'Text on', () => change(withText(), 'text' + Date.now())), off = button('', 'No text', () => change({ card: 'shape' }, 'text' + Date.now())); box.append(on, off); box.sync = () => { on.setAttribute('aria-pressed', String(S.card === 'label')); off.setAttribute('aria-pressed', String(S.card !== 'label')); }; return box;
   },
+  dotWay: () => ways('dotBlend', 'dotColor', () => ({})), labelWay: () => ways('labelBlend', 'fillColor', (fill, flip) => { const seen = flip ? '#040405' : fill; return { labelClear: false, ...(flip ? { fillStrength: 100 } : {}), ...(readable(seen, S.textColor) ? {} : { textColor: contrast(seen) }) }; }),
   allColour() {
     const box = el('div', 'wholes'), list = [['#ffffff', 'White'], ['#e8e7ee', 'Light grey, as today'], ['#040405', 'Black'], ['#3af146', 'Green'], ['#d7ff3e', 'Lime'], ['#ffd23e', 'Yellow'], ['#ff7a3d', 'Orange'], ['#ff4d6d', 'Red'], ['#ff9ecb', 'Pink'], ['#7c5cff', 'Purple'], ['#3e8bff', 'Blue']], bs = list.map(([v, t]) => { const b = button('sw1', undefined, () => wholeColour(v, 'whole' + Date.now()), t); b.title = t; b.style.background = b.v = v; box.append(b); return b; }), l = el('label', 'sw1 any'), c = el('input'); c.type = 'color'; c.id = 'wholeAny'; c.setAttribute('aria-label', 'Any colour for the whole mouse'); c.oninput = () => wholeColour(c.value, 'whole'); l.title = 'Any colour'; l.append(c); box.append(l); box.sync = () => { for (const b of bs) b.setAttribute('aria-pressed', String(S.dotColor === b.v && S.fillColor === b.v)); c.value = S.dotColor; }; return box;
   },
@@ -253,7 +262,7 @@ function syncPanel() {
 }
 
 // ---- lists of starting looks and presets, each with a small picture
-function thumb(s) { const box = el('span', 'pic' + (labelled(s, 'framework') ? '' : ' dark')), z = el('span', 'zoomed'), on = labelled(s, 'framework'); box.append(z); requestAnimationFrame(() => { if (!box.isConnected) return; const v = still(z, toCursor(s, find), on ? 'pill' : 'dot', on ? wordsFor(s, 'framework') : {}, { shadow: 0, labelBlend: 'normal' }), [w, h] = v.size, [x, y] = v.offset, k = Math.min(1, 46 / w, 38 / h); z.style.transform = `scale(${k}) translate(${-x}px, ${-y}px)`; }); return box; }
+function thumb(s) { const box = el('span', 'pic' + (labelled(s, 'framework') ? '' : ' dark')), z = el('span', 'zoomed'), on = labelled(s, 'framework'); box.append(z); requestAnimationFrame(() => { if (!box.isConnected) return; const v = still(z, toCursor(s, find), on ? 'pill' : 'dot', on ? wordsFor(s, 'framework') : {}, { shadow: 0, labelBlend: 'normal', textFlip: false, ...(turns(s.labelBlend) ? { fillColor: '#2b2b26' } : {}) }), [w, h] = v.size, [x, y] = v.offset, k = Math.min(1, 46 / w, 38 / h); z.style.transform = `scale(${k}) translate(${-x}px, ${-y}px)`; }); return box; }
 let renaming = '';
 function lists() {
   const at = g().from, box = $('starts'); box.textContent = ''; for (const p of STARTS) { const b = button('look', undefined, () => begin(p.s, p.id)); b.setAttribute('aria-current', String(at === p.id)); b.append(thumb(tidy(p.s)), el('span', '', p.name)); box.append(b); }

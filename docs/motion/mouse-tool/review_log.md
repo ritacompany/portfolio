@@ -78,3 +78,7 @@ Fresh eyes: Chadwick, 30 December: the text on the card had gone, there were too
 Fresh eyes: Chadwick, 30 December: "i still dont see the text". Their saved settings were loaded and looked at in pictures, before and after.
 - P0: words that did not fit a thin shape were hidden on purpose (round 6). With abstract shape 3 and 41 px text there was nothing to see, and making the text bigger could only keep it hidden. Words are never hidden now. The shape keeps its size and the words run over its edge, with a note in the tool. Fixed, checked on all 873 versions.
 - P0: a shape that flips the colours flipped the colour of its words too. The words have a layer of their own and keep the colour picked. Fixed, checked in pixels on all three cards.
+
+## Round 12
+Asked for by Chadwick, 30 December: the opposite effect on the text too, and controls to go back to a plain fill.
+- The text, the shape and the mouse each have a choice at the top: plain colour, or the opposite of what is behind. Picking a colour goes back to plain. The text also has a strength, a stroke and a stroke only setting. Checked in pixels: flipped text is the exact opposite of what is under it.

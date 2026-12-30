@@ -367,10 +367,15 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 
 /* The words on a layer of their own (site-cursor.js, twin): only words show in it, and the shape under it shows none */
 .site-cursor[data-twin] .site-cursor__label { visibility: hidden; }
-.site-cursor.is-words { view-transition-name: none; mix-blend-mode: normal !important; }
+.site-cursor.is-words { view-transition-name: none; }
 .site-cursor.is-words .site-cursor__shape { background: none !important; box-shadow: none !important; overflow: visible; }
 .site-cursor.is-words .site-cursor__ink { background: none !important; }
 .site-cursor.is-words :is(.site-cursor__art, .site-cursor__glass, .site-cursor__pin) { display: none; }
+/* A stroke round the letters, outside them, and letters with nothing in them */
+.site-cursor[data-textline] .site-cursor__label { -webkit-text-stroke: calc(var(--cur-text-line) * 2) var(--cur-text-line-color, currentColor); paint-order: stroke fill; }
+.site-cursor[data-textline] .site-cursor__icon-own { stroke: var(--cur-text-line-color, currentColor); stroke-width: var(--cur-text-line); }
+.site-cursor[data-textclear] .site-cursor__label { -webkit-text-fill-color: transparent; -webkit-text-stroke-width: var(--cur-text-line); }
+.site-cursor[data-textclear] .site-cursor__icon-own { fill: none; }
 </style>
 <style>:root{--lw:288px;--rw:384px}
 .stage{padding:24px;overflow:hidden;align-items:center;justify-content:center}
@@ -769,7 +774,8 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     // cardShapes and cardColors give one card its own; cardPull draws the shape towards the middle of the card, 0 to 1
     cardShapes: null, cardColors: null, cardPull: 0,
     card: "label", words: null, icons: null, icon: null, iconSize: 14, iconGap: 8, iconSide: "after",
-    fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1, leading: 1.16, textX: 0, textY: 0,
+    fontSize: 16, weight: 700, caps: true, track: -0.01, lines: 1, leading: 1.16, textX: 0, textY: 0, textFlip: false, textLine: 0, textLineColor: null, textClear: false, // flip: the words are the opposite of whatever is under them, the shape included
+   
     labelShape: "pill", labelFit: "", labelSize: 0, glass: 0, labelRound: 12, padX: 11, padY: 8, labelLine: 3, labelShadow: true, labelBlend: "normal",
     lineColor: null, fillColor: null, textColor: null,
     side: "middle", gap: 16, dotStays: false, pinColor: null, inside: false,
@@ -900,8 +906,8 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     // The words get a layer of their own when the shape flips the colours under it, so they keep the colour they were given, and
     // when they may run over the edge of a shape. The layer is a second view that shows nothing but words.
     let twin = null, last = null; const layer = { O: null };
-    const wantsTwin = () => !top && O.card !== "dot" && (O.labelBlend !== "normal" || [O.labelShape, ...Object.values(O.cardShapes || {})].some((id) => id && def(id)?.cap));
-    const twinOptions = () => Object.assign(layer.O || (layer.O = {}), O, { labelBlend: "normal", dotBlend: "normal", glass: 0, dotStays: false });
+    const wantsTwin = () => !top && O.card !== "dot" && (O.textFlip || O.labelBlend !== "normal" || [O.labelShape, ...Object.values(O.cardShapes || {})].some((id) => id && def(id)?.cap));
+    const twinOptions = () => Object.assign(layer.O || (layer.O = {}), O, { labelBlend: O.textFlip ? "difference" : "normal", dotBlend: O.textFlip ? "difference" : "normal", glass: 0, dotStays: false }, O.textFlip ? { fillColor: O.fillColor || "#ffffff", lineColor: O.lineColor || "#ffffff", textColor: "#ffffff" + (O.textColor || "").slice(7), pressText: "#ffffff", cardColors: null } : {});
     const pairUp = () => {
       if (!wantsTwin()) { if (twin) { twin.remove(); twin = null; } flag("data-twin", false); return; }
       const fresh = !twin; twinOptions(); if (fresh) { twin = view(host, layer.O, still, true); mirror(); } flag("data-twin", true);
@@ -923,7 +929,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       set("--cur-dot-color", O.dotColor); set("--cur-line-color", O.lineColor); set("--cur-fill-color", O.fillColor); set("--cur-text-color", O.textColor);
       set("--cur-press-fill", O.pressFill); set("--cur-press-text", O.pressText);
       set("--cur-line", O.labelLine + "px"); const dl = O.dotLine || (O.dotClear ? 2 : 0); set("--cur-dot-line", dl ? dl + "px" : null); set("--cur-dot-edge", dl ? O.dotLineColor : null); flag("data-dotline", dl > 0); flag("data-dotclear", O.dotClear); set("--cur-dot-ring", (O.dotLine || 2) + "px");
-      set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-leading", O.leading === 1.16 ? null : O.leading); set("--cur-text-x", O.textX ? O.textX + "px" : null); set("--cur-text-y", O.textY ? O.textY + "px" : null); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
+      set("--cur-font", O.fontSize + "px"); set("--cur-weight", O.weight); set("--cur-track", O.track + "em"); set("--cur-leading", O.leading === 1.16 ? null : O.leading); flag("data-textline", O.textLine > 0 || O.textClear); flag("data-textclear", O.textClear); set("--cur-text-line", O.textLine || O.textClear ? (O.textLine || 1) + "px" : null); set("--cur-text-line-color", O.textFlip ? "#ffffff" : O.textLineColor); set("--cur-text-x", O.textX ? O.textX + "px" : null); set("--cur-text-y", O.textY ? O.textY + "px" : null); set("--cur-case", O.caps === true ? "uppercase" : O.caps || "none");
       set("--cur-glass", O.glass ? `blur(${O.glass}px)` : null); flag("data-glass", O.glass > 0); set("--cur-pad-x", O.padX + "px"); set("--cur-pad-y", O.padY + "px"); set("--cur-icon", O.iconSize + "px"); set("--cur-icon-gap", O.iconGap + "px");
       const layers = shadows(O), ink = tint(O), px = (v) => (Math.abs(v) < 0.005 ? "0" : +v.toFixed(2) + "px");
       set("--cur-drop", layers.length ? layers.map(([x, y, b, a]) => `${px(x)} ${px(y)} ${px(b)} rgb(${ink} / ${+a.toFixed(4)})`).join(", ") : "0 0 0 transparent");
@@ -1331,13 +1337,13 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   var TABS = [["dot", "Dot"], ["label", "Cards"], ["moves", "Movement"], ["click", "Click"], ["over", "Hover"]];
   var GROUPS = [
     { tab: "dot", id: "dshape", short: "Shape", label: "Shape and size", see: "dot", items: [n("dot", "Size", 24, 6, 160, 1, { unit: "px" }), { k: "dotShape", type: "shapes", part: "dot", label: "Shape", v: "circle" }, n("dotTurn", "Turned", 0, -180, 180, 1, { unit: "°", when: (s) => s.dotShape !== "circle" }), one("dotHold", "What touches the pointer", "middle", [["middle", "Its middle"], ["corner", "Top left"], ["top", "Top"]])] },
-    { tab: "dot", id: "dcolour", short: "Colour", label: "Fill and stroke", see: "dot", items: [{ k: "allColour", type: "drawing", label: "The whole mouse, in one colour" }, col("dotColor", "Fill", "#e8e7ee", { when: (s) => !s.dotClear }), yes("dotClear", "No fill", false, { hint: "The page shows through the middle" }), n("dotLine", "Stroke", 0, 0, 12, 0.5, { unit: "px", hint: "0 is no stroke" }), col("dotLineColor", "Stroke colour", "#7b7b86"), n("dotOpacity", "Strength", 100, 10, 100, 1, { unit: "%", hint: "Lower lets the page show through" }), list("dotBlend", "Mix with the page", "normal", BLENDS)] },
+    { tab: "dot", id: "dcolour", short: "Colour", label: "Fill and stroke", see: "dot", items: [{ k: "dotWay", type: "drawing", label: "How the mouse is filled" }, { k: "allColour", type: "drawing", label: "The whole mouse, in one colour" }, col("dotColor", "Fill", "#e8e7ee", { when: (s) => !s.dotClear }), yes("dotClear", "No fill", false, { hint: "The page shows through the middle" }), n("dotLine", "Stroke", 0, 0, 12, 0.5, { unit: "px", hint: "0 is no stroke" }), col("dotLineColor", "Stroke colour", "#7b7b86"), n("dotOpacity", "Strength", 100, 10, 100, 1, { unit: "%", hint: "Lower lets the page show through" }), list("dotBlend", "Other ways to mix with the page", "normal", BLENDS)] },
     { tab: "dot", id: "shade", short: "Shadow", label: "Shadow", see: "label", note: "Pick one, then adjust it with the sliders. A shadow shows best on a light card.", items: [{ k: "shadowKind", type: "shadows", label: "Ready made", v: "single" }, n("shadow", "Strength", 20, 0, 100, 1, { unit: "%" }), n("shadowY", "Distance", 12, 0, 80, 1, { unit: "px", when: (s) => s.shadow > 0 }), n("shadowBlur", "Softness", 24, 0, 120, 1, { unit: "px", when: (s) => s.shadow > 0 && s.shadowKind !== "hard" }), n("shadowAngle", "Direction", 0, -180, 180, 1, { unit: "°", hint: "0 falls straight down", when: (s) => s.shadow > 0 && s.shadowY > 0 }), col("shadowColor", "Colour", "#000000", { when: (s) => s.shadow > 0 }), yes("labelShadow", "On the cards too", true)] },
     { tab: "dot", id: "dshow", short: "Coming and going", label: "Coming and going", see: "dot", play: "show", note: "When the pointer enters or leaves the page.", items: [one("showHow", "How it shows and hides", "fade", [["fade", "Fades"], ["grow", "Grows"]]), n("showMs", "How long it takes", 150, 0, 1e3, 10, { unit: "ms" }), n("idle", "Hide when still for", 0, 0, 10, 0.5, { unit: "s", hint: "0 never hides it", quiet: true })] },
     { tab: "label", id: "lshape", short: "Shape", label: "Shape and size", see: "label", note: "What the mouse turns into over a work card.", items: [one("card", "Over a card, the mouse becomes", "label", [["label", "A shape with words"], ["shape", "A shape alone"], ["dot", "Nothing, it stays a dot"]]), n("labelSize", "Size", 0, 0, 700, 1, { unit: "px", hint: "0 fits it to the words. It never gets too small for them" }), { k: "labelShape", type: "shapes", part: "label", label: "Shape", v: "pill" }, one("labelFit", "How it fits the words", "", [["middle", "Stretch the middle"], ["all", "Stretch all of it"], ["own", "Keep its shape"]], { when: (s) => !["pill", "round", "square"].includes(s.labelShape) }), n("labelRound", "Corners", 12, 0, 60, 1, { unit: "px", when: (s) => s.labelShape === "round" }), n("padX", "Room at the sides", 11, 0, 120, 1, { unit: "px", when: (s) => !s.labelSize }), n("padY", "Room above and below", 8, 0, 80, 1, { unit: "px", when: (s) => !s.labelSize })] },
-    { tab: "label", id: "words", short: "Text", label: "Text on the card", see: "label", note: "For an icon on its own, clear the words and pick one.", items: [{ k: "showWords", type: "drawing", label: "Show the text" }, ...CARDS.flatMap(([id, name], i) => [{ k: "word" + i, label: name, type: "words", v: i === 1 ? "Coming soon" : "View case study", card: id, icon: "icon" + i }, { k: "icon" + i, label: name + " icon", v: "none", options: ICONS, type: "select", card: id, part: true }]), n("fontSize", "Text size", 16, 8, 64, 1, { unit: "px" }), one("weight", "Weight", 700, [[400, "Regular"], [500, "Medium"], [700, "Bold"]]), col("textColor", "Text colour", "#ffffff"), one("lines", "Lines", 1, [[1, "One line"], [2, "Two lines"]]), n("leading", "Line spacing", 116, 80, 200, 1, { unit: "%", when: (s) => s.lines > 1 }), one("caps", "Capitals", "upper", [["upper", "ALL"], ["typed", "As typed"], ["lower", "none"]]), n("track", "Letter spacing", -1, -8, 30, 0.5, { unit: "%" }), n("textX", "Move left or right", 0, -80, 80, 1, { unit: "px" }), n("textY", "Move up or down", 0, -80, 80, 1, { unit: "px" }), n("iconSize", "Icon size", 14, 6, 60, 1, { unit: "px", when: (s) => hasIcon(s) }), n("iconGap", "Icon distance", 8, 0, 40, 1, { unit: "px", when: (s) => hasIcon(s) }), one("iconSide", "Icon side", "after", [["before", "Before the words"], ["after", "After the words"]], { when: (s) => hasIcon(s) })] },
+    { tab: "label", id: "words", short: "Text", label: "Text on the card", see: "label", note: "For an icon on its own, clear the words and pick one.", items: [{ k: "showWords", type: "drawing", label: "Show the text" }, ...CARDS.flatMap(([id, name], i) => [{ k: "word" + i, label: name, type: "words", v: i === 1 ? "Coming soon" : "View case study", card: id, icon: "icon" + i }, { k: "icon" + i, label: name + " icon", v: "none", options: ICONS, type: "select", card: id, part: true }]), n("fontSize", "Text size", 16, 8, 64, 1, { unit: "px" }), one("weight", "Weight", 700, [[400, "Regular"], [500, "Medium"], [700, "Bold"]]), one("textFlip", "How the text is filled", false, [[false, "Plain colour"], [true, "Opposite of what is behind"]]), col("textColor", "Text colour", "#ffffff"), n("textStrength", "Text strength", 100, 5, 100, 1, { unit: "%", hint: "Lower lets what is behind show through" }), n("textLine", "Text stroke", 0, 0, 8, 0.5, { unit: "px", hint: "0 is no stroke" }), col("textLineColor", "Text stroke colour", "#040405"), yes("textClear", "No fill, stroke only", false), one("lines", "Lines", 1, [[1, "One line"], [2, "Two lines"]]), n("leading", "Line spacing", 116, 80, 200, 1, { unit: "%", when: (s) => s.lines > 1 }), one("caps", "Capitals", "upper", [["upper", "ALL"], ["typed", "As typed"], ["lower", "none"]]), n("track", "Letter spacing", -1, -8, 30, 0.5, { unit: "%" }), n("textX", "Move left or right", 0, -80, 80, 1, { unit: "px" }), n("textY", "Move up or down", 0, -80, 80, 1, { unit: "px" }), n("iconSize", "Icon size", 14, 6, 60, 1, { unit: "px", when: (s) => hasIcon(s) }), n("iconGap", "Icon distance", 8, 0, 40, 1, { unit: "px", when: (s) => hasIcon(s) }), one("iconSide", "Icon side", "after", [["before", "Before the words"], ["after", "After the words"]], { when: (s) => hasIcon(s) })] },
     { tab: "label", id: "each", short: "Each card", label: "Each card on its own", see: "label", play: "between", note: "Going from card to card, one shape turns into the next.", items: CARDS.flatMap(([id, name], i) => [{ k: "shape" + i, label: name, type: "pick", part: "label", none: "Same shape", v: "", card: id }, yes("tint" + i, name + " has its own colours", false, { card: id }), col("fill" + i, name + " fill", ["#ff9ecb", "#ffffff", "#ffd23e"][i], { card: id, when: (s) => s["tint" + i] }), col("ink" + i, name + " words", "#040405", { card: id, when: (s) => s["tint" + i] })]) },
-    { tab: "label", id: "lcolour", short: "Colour", label: "Fill and stroke", see: "label", items: [col("fillColor", "Fill", "#040405", { when: (s) => !s.labelClear }), yes("labelClear", "No fill", false, { hint: "The card shows through the middle" }), n("fillStrength", "Fill strength", 100, 5, 100, 1, { unit: "%", hint: "Lower lets the card show through", when: (s) => !s.labelClear }), n("glass", "Frosted glass", 0, 0, 40, 1, { unit: "px", hint: "Blurs what is behind it. 0 is off" }), n("labelLine", "Stroke", 3, 0, 16, 0.5, { unit: "px", hint: "0 is no stroke" }), col("lineColor", "Stroke colour", "#ffffff"), list("labelBlend", "Mix with the page", "normal", BLENDS)] },
+    { tab: "label", id: "lcolour", short: "Colour", label: "Fill and stroke", see: "label", items: [{ k: "labelWay", type: "drawing", label: "How the shape is filled" }, col("fillColor", "Fill", "#040405", { when: (s) => !s.labelClear }), yes("labelClear", "No fill", false, { hint: "The card shows through the middle" }), n("fillStrength", "Fill strength", 100, 5, 100, 1, { unit: "%", hint: "Lower lets the card show through", when: (s) => !s.labelClear }), n("glass", "Frosted glass", 0, 0, 40, 1, { unit: "px", hint: "Blurs what is behind it. 0 is off" }), n("labelLine", "Stroke", 3, 0, 16, 0.5, { unit: "px", hint: "0 is no stroke" }), col("lineColor", "Stroke colour", "#ffffff"), list("labelBlend", "Other ways to mix with the page", "normal", BLENDS)] },
     { tab: "label", id: "place", short: "Place", label: "Where it sits", see: "label", items: [{ k: "placeDrawing", type: "drawing", label: "Drag the shape to where you want it" }, n("gap", "Distance from the pointer", 16, 0, 80, 1, { unit: "px", when: (s) => s.side !== "middle" }), yes("dotStays", "Keep the dot too", false), col("pinColor", "Colour of that dot", "#040405", { when: (s) => s.dotStays }), yes("inside", "Keep it inside the window", false)] },
     { tab: "moves", id: "follow", short: "Follow", label: "Following the pointer", see: "follow", play: "follow", items: [n("lerp", "How close it follows", 100, 3, 100, 1, { unit: "%", ends: ["Trails behind", "Right on it"] }), n("swing", "Swing past and back", 0, 0, 100, 1, { unit: "%", when: (s) => s.lerp < 100 })] },
     { tab: "moves", id: "spring", short: "Spring", label: "Spring", see: "label", play: "open", note: "This drives every change of size.", items: [one("runs", "Runs on", "spring", [["spring", "A spring"], ["beat", "The cards' timing"]]), n("beat", "How long it takes", 668, 100, 2e3, 1, { unit: "ms", hint: "The work cards take 668 ms to change colour", when: (s) => s.runs === "beat" }), { k: "springDrawing", type: "drawing", label: "Drag the curve", when: spring }, n("stiffness", "Pull", 400, 40, 1500, 5, { when: spring, ends: ["Slow", "Fast"] }), n("damping", "Brake", 30, 4, 100, 1, { when: spring, ends: ["Bouncy", "Steady"] }), n("mass", "Weight", 1, 0.2, 5, 0.1, { when: spring, ends: ["Light", "Heavy"] })] },
@@ -1380,13 +1386,13 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     return o;
   }
   function toCursor(s, find2) {
-    const pc = (v) => v / 100, used = {};
+    const thin = s.textStrength < 100 ? Math.round(s.textStrength * 2.55).toString(16).padStart(2, "0") : "", pc = (v) => v / 100, used = {};
     for (const k of SHAPE_KEYS.map((q) => s[q])) {
       const q = find2?.(k);
       if (q) used[k] = { d: q.d, w: q.w, h: q.h, rooms: q.rooms, fit: q.fit, slice: q.slice || null, most: q.most || 6, ...q.cap ? { cap: q.cap } : {} };
     }
-    const by = (p) => Object.fromEntries(CARDS.map(([id], i) => [id, p === "word" ? s[p + i].trim() : s[p + i]])), same2 = ["dot", "dotPress", "dotShape", "dotTurn", "dotHold", "dotColor", "dotLine", "dotLineColor", "dotClear", "dotBlend", "shadowY", "shadowBlur", "stiffness", "damping", "mass", "linkLook", "linkSize", "buttonLook", "buttonSize", "textLook", "textSize", "showHow", "showMs", "idle", "card", "iconSize", "iconGap", "iconSide", "fontSize", "weight", "lines", "textX", "textY", "labelShape", "labelFit", "labelSize", "glass", "labelRound", "padX", "padY", "labelLine", "labelShadow", "labelBlend", "lineColor", "textColor", "side", "gap", "dotStays", "pinColor", "inside", "shadowKind", "shadowAngle", "shadowColor", "dotSpin", "labelSpin", "linkShape", "buttonShape", "textShape", "linkWord", "buttonWord", "linkIcon", "buttonIcon", "wrapPad", "wrapRound", "open", "close", "drain", "arrive", "arriveMs", "swap", "press", "pressDur", "pressFill", "pressText", "hold"];
-    return { ...Object.fromEntries(same2.map((k) => [k, s[k]])), dotOpacity: pc(s.dotOpacity), shadow: pc(s.shadow), beat: s.runs === "beat" ? s.beat : 0, lerp: pc(s.lerp), swing: pc(s.swing), openSpeed: pc(s.openSpeed), closeSpeed: pc(s.closeSpeed), arriveAt: pc(s.arriveAt), pressScale: pc(s.pressScale), track: pc(s.track), leading: pc(s.leading), caps: { upper: true, typed: false, lower: "lowercase" }[s.caps], fillColor: s.labelClear ? "transparent" : s.fillStrength < 100 ? s.fillColor + Math.round(s.fillStrength * 2.55).toString(16).padStart(2, "0") : s.fillColor, cardShapes: by("shape"), cardColors: Object.fromEntries(CARDS.map(([id], i) => [id, s["tint" + i] ? { fill: s["fill" + i], text: s["ink" + i] } : null])), cardPull: pc(s.cardPull), dotPressColor: s.dotPressTint ? s.dotPressColor : null, linkColor: s.linkTint ? s.linkColor : null, buttonColor: s.buttonTint ? s.buttonColor : null, textLookColor: s.textTint ? s.textLookColor : null, words: by("word"), icons: by("icon"), shapes: used };
+    const by = (p) => Object.fromEntries(CARDS.map(([id], i) => [id, p === "word" ? s[p + i].trim() : s[p + i]])), same2 = ["dot", "dotPress", "dotShape", "dotTurn", "dotHold", "dotColor", "dotLine", "dotLineColor", "dotClear", "dotBlend", "shadowY", "shadowBlur", "stiffness", "damping", "mass", "linkLook", "linkSize", "buttonLook", "buttonSize", "textLook", "textSize", "showHow", "showMs", "idle", "card", "iconSize", "iconGap", "iconSide", "fontSize", "weight", "lines", "textX", "textY", "textFlip", "textLine", "textLineColor", "textClear", "labelShape", "labelFit", "labelSize", "glass", "labelRound", "padX", "padY", "labelLine", "labelShadow", "labelBlend", "lineColor", "side", "gap", "dotStays", "pinColor", "inside", "shadowKind", "shadowAngle", "shadowColor", "dotSpin", "labelSpin", "linkShape", "buttonShape", "textShape", "linkWord", "buttonWord", "linkIcon", "buttonIcon", "wrapPad", "wrapRound", "open", "close", "drain", "arrive", "arriveMs", "swap", "press", "pressDur", "pressFill", "pressText", "hold"];
+    return { ...Object.fromEntries(same2.map((k) => [k, s[k]])), dotOpacity: pc(s.dotOpacity), shadow: pc(s.shadow), beat: s.runs === "beat" ? s.beat : 0, lerp: pc(s.lerp), swing: pc(s.swing), openSpeed: pc(s.openSpeed), closeSpeed: pc(s.closeSpeed), arriveAt: pc(s.arriveAt), pressScale: pc(s.pressScale), track: pc(s.track), leading: pc(s.leading), caps: { upper: true, typed: false, lower: "lowercase" }[s.caps], textColor: s.textColor + thin, fillColor: s.labelClear ? "transparent" : s.fillStrength < 100 ? s.fillColor + Math.round(s.fillStrength * 2.55).toString(16).padStart(2, "0") : s.fillColor, cardShapes: by("shape"), cardColors: Object.fromEntries(CARDS.map(([id], i) => [id, s["tint" + i] ? { fill: s["fill" + i], text: s["ink" + i] + thin } : null])), cardPull: pc(s.cardPull), dotPressColor: s.dotPressTint ? s.dotPressColor : null, linkColor: s.linkTint ? s.linkColor : null, buttonColor: s.buttonTint ? s.buttonColor : null, textLookColor: s.textTint ? s.textLookColor : null, words: by("word"), icons: by("icon"), shapes: used };
   }
   var w = (o) => ({ ...TODAY, ...Object.keys(o).length ? SHADOWS[1][2] : {}, ...o });
   var STARTS = [
@@ -2358,7 +2364,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
   var rows = [];
   var RESET = icon('<path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"/>');
   var shown = (i, v) => +(+v).toFixed(i.step < 0.1 ? 2 : i.step < 1 ? 1 : 0);
-  var HOLDS = { allColour: [], showWords: [], placeDrawing: ["side"], springDrawing: [] };
+  var HOLDS = { allColour: [], dotWay: [], labelWay: [], showWords: [], placeDrawing: ["side"], springDrawing: [] };
   var fitsAs = (s) => {
     const q = find(s.labelShape), f = s.labelFit || (q?.fit ?? "own");
     return f === "middle" && !q?.slice ? "all" : f;
@@ -2373,8 +2379,12 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     if (S.card !== "label" && v !== "" && (TEXT.includes(i.k) || i.k === "card" && v === "label")) return change({ ...withText(), [i.k]: v }, key + (held ? "" : Date.now()));
     if (i.k === "dotShape") return change({ dotShape: v, dotHold: v === "pointer" ? "corner" : S.dotShape === "pointer" ? "middle" : S.dotHold }, key + Date.now());
     if (/^(labelShape|shape\d)$/.test(i.k) && isPack(v) && S.lines === 1) return change({ [i.k]: v, lines: 2, ...i.k === "labelShape" ? { labelFit: "" } : {} }, key + Date.now());
+    if (i.k === "fillColor" && turns(S.labelBlend)) return change({ fillColor: v, labelBlend: "normal", ...readable(v, S.textColor) ? {} : { textColor: contrast(v) } }, key);
     const ink = i.k === "fillColor" ? "textColor" : /^fill\d$/.test(i.k) ? "ink" + i.k.slice(-1) : "";
     if (ink && !readable(showsAs(v), S[ink])) return change({ [i.k]: v, [ink]: contrast(showsAs(v)) }, key);
+    if (i.k === "textColor" && S.textFlip) return change({ textColor: v, textFlip: false }, key);
+    if (i.k === "textLineColor" && !S.textLine) return change({ textLineColor: v, textLine: 1, ...S.textFlip ? { textFlip: false } : {} }, key);
+    if (i.k === "dotColor" && turns(S.dotBlend)) return change({ dotColor: v, dotBlend: "normal" }, key);
     if (i.k === "dotLine" && !v && S.dotClear) {
       say("With no fill and no stroke there would be nothing to see, so a thin stroke stays");
       return change({ dotLine: 0.5 }, key);
@@ -2448,6 +2458,8 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     }];
   };
   var unseen = (e) => !e.getClientRects().length;
+  var turns = (b) => b === "difference" || b === "exclusion";
+  var plainly = (k) => turns(S[k]) ? { [k]: "normal" } : {};
   var shapeRows = [];
   var shine = (h) => {
     const [r, q, b] = [1, 3, 5].map((i) => {
@@ -2461,7 +2473,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     return (x + 0.05) / (y + 0.05) >= 3;
   };
   var contrast = (v) => lum(v) > 0.55 ? "#040405" : "#ffffff";
-  var wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(showsAs(v)), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false, ...Object.fromEntries(["tint0", "tint1", "tint2", "linkTint", "buttonTint", "textTint", "dotPressTint"].map((k) => [k, false])) }, key, true);
+  var wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(v), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false, ...plainly("dotBlend"), ...plainly("labelBlend"), textFlip: false, ...Object.fromEntries(["tint0", "tint1", "tint2", "linkTint", "buttonTint", "textTint", "dotPressTint"].map((k) => [k, false])) }, key, true);
   var tileOf = (q, i, name) => {
     const b = button("swb", void 0, () => set(i, q.id));
     b.dataset.v = q.id;
@@ -2479,14 +2491,14 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     return yes2;
   };
   function gallery(i) {
-    const main = el("div", "gal"), same2 = button("samebtn", i.none, () => set(i, "")), swap = el("div", "seg sets"), thin = el("p", "hint thin", "Your words are bigger than this shape, so they run over its edge. Make the text smaller or the shape bigger if you want them inside."), box = el("div", "shapes basic"), big = el("div", "big"), lots = el("div", "shapes lots"), turns = el("div", "shapes turns"), head = el("div", "bighead"), at2 = () => S[i.k], groupOf = (e, t) => {
+    const main = el("div", "gal"), same2 = button("samebtn", i.none, () => set(i, "")), swap = el("div", "seg sets"), thin = el("p", "hint thin", "Your words are bigger than this shape, so they run over its edge. Make the text smaller or the shape bigger if you want them inside."), box = el("div", "shapes basic"), big = el("div", "big"), lots = el("div", "shapes lots"), turns2 = el("div", "shapes turns"), head = el("div", "bighead"), at2 = () => S[i.k], groupOf = (e, t) => {
       e.setAttribute("role", "group");
       e.setAttribute("aria-label", t);
     };
     let made = null;
     groupOf(box, i.label);
     groupOf(lots, "Abstract shapes for " + i.label.toLowerCase());
-    groupOf(turns, "Versions of this shape");
+    groupOf(turns2, "Versions of this shape");
     lots.dataset.scrollOk = "";
     lots.tabIndex = -1;
     same2.dataset.v = "";
@@ -2506,7 +2518,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       set(i, l[Math.floor(Math.random() * l.length)].id);
       main.sync(true);
     }));
-    big.append(head, lots, turns, thin);
+    big.append(head, lots, turns2, thin);
     main.fill = () => {
       box.textContent = "";
       for (const q of shapeList(i.part)) box.append(tileOf(q, i));
@@ -2558,17 +2570,17 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       head.firstChild.textContent = q ? `Number ${q.n} of ${lots.children.length}` : `${lots.children.length} shapes`;
       if (on && (jump || lots.dataset.on !== v && (on.offsetTop < lots.scrollTop || on.offsetTop + on.offsetHeight > lots.scrollTop + lots.clientHeight))) lots.scrollTop = on.offsetTop - 60;
       lots.dataset.on = v;
-      turns.hidden = !q || q.of < 2;
+      turns2.hidden = !q || q.of < 2;
       const key = q ? String(q.n) : "";
-      if (turns.dataset.n !== key) {
-        turns.dataset.n = key;
-        turns.textContent = "";
+      if (turns2.dataset.n !== key) {
+        turns2.dataset.n = key;
+        turns2.textContent = "";
         if (q) for (let k = 1; k <= q.of; k++) {
           const s = pack.get(`abs-${q.n}-${k}`);
-          if (s?.[i.part]) turns.append(tileOf(s, i, "Version " + k));
+          if (s?.[i.part]) turns2.append(tileOf(s, i, "Version " + k));
         }
       }
-      for (const b of turns.children) b.setAttribute("aria-pressed", String(b.dataset.v === v));
+      for (const b of turns2.children) b.setAttribute("aria-pressed", String(b.dataset.v === v));
     };
     main.append(...i.none ? [same2] : [], swap, box, big);
     main.box = box;
@@ -2851,6 +2863,15 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     const i = ITEMS[k];
     return Math.max(i.min, Math.min(i.max, Math.round(v / i.step) * i.step));
   };
+  var ways = (k, fill, more) => {
+    const box = el("div", "chips"), a = button("", "Plain colour", () => change({ [k]: "normal", ...more(S[fill], false) }, "way" + Date.now())), b = button("", "Opposite of what is behind", () => change({ [k]: "difference", [fill]: "#ffffff", ...more("#ffffff", true) }, "way" + Date.now()));
+    box.append(a, b);
+    box.sync = () => {
+      a.setAttribute("aria-pressed", String(S[k] === "normal"));
+      b.setAttribute("aria-pressed", String(turns(S[k])));
+    };
+    return box;
+  };
   var DRAWINGS = {
     showWords() {
       const box = el("div", "chips");
@@ -2862,6 +2883,11 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
       };
       return box;
     },
+    dotWay: () => ways("dotBlend", "dotColor", () => ({})),
+    labelWay: () => ways("labelBlend", "fillColor", (fill, flip2) => {
+      const seen = flip2 ? "#040405" : fill;
+      return { labelClear: false, ...flip2 ? { fillStrength: 100 } : {}, ...readable(seen, S.textColor) ? {} : { textColor: contrast(seen) } };
+    }),
     allColour() {
       const box = el("div", "wholes"), list2 = [["#ffffff", "White"], ["#e8e7ee", "Light grey, as today"], ["#040405", "Black"], ["#3af146", "Green"], ["#d7ff3e", "Lime"], ["#ffd23e", "Yellow"], ["#ff7a3d", "Orange"], ["#ff4d6d", "Red"], ["#ff9ecb", "Pink"], ["#7c5cff", "Purple"], ["#3e8bff", "Blue"]], bs = list2.map(([v, t]) => {
         const b = button("sw1", void 0, () => wholeColour(v, "whole" + Date.now()), t);
@@ -3097,7 +3123,7 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
     box.append(z);
     requestAnimationFrame(() => {
       if (!box.isConnected) return;
-      const v = still(z, toCursor(s, find), on ? "pill" : "dot", on ? wordsFor(s, "framework") : {}, { shadow: 0, labelBlend: "normal" }), [w2, h] = v.size, [x, y] = v.offset, k = Math.min(1, 46 / w2, 38 / h);
+      const v = still(z, toCursor(s, find), on ? "pill" : "dot", on ? wordsFor(s, "framework") : {}, { shadow: 0, labelBlend: "normal", textFlip: false, ...turns(s.labelBlend) ? { fillColor: "#2b2b26" } : {} }), [w2, h] = v.size, [x, y] = v.offset, k = Math.min(1, 46 / w2, 38 / h);
       z.style.transform = `scale(${k}) translate(${-x}px, ${-y}px)`;
     });
     return box;
