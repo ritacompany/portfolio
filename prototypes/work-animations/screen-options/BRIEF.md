@@ -1,8 +1,10 @@
 # What Chadwick wants changed on the laptop's screen
 
-For the session "Portfolio: laptop screen animation". Nothing here is built until Chadwick has picked a look; the pick goes on the first line below.
+For the session "Portfolio: laptop screen animation". It now belongs to the session "Portfolio: works section, all in one tool".
 
-**Pick:** not yet.
+**Pick:** B, the Action Hub as a week, on the green gradient with noise. Their words, 30 December: "2 kind of looks cool i mean B". `LOOKS[1]` in `looks.mjs`, still in `stills/look-b.webp`.
+
+What the click can do, from Mondai's own schedule screen (`team-handoff/custom-time/screens/schedule-view.png` in ritacompany/mondai): pressing an Action Item in the week opens a small panel with Go to action item, Mark as complete and Reschedule. Told without words: the panel opens as three bars, the one with the tick is pressed, the item turns to its done look. Check the archive for what the week shows after that before animating it.
 
 ## Their words, 30 December (spoken)
 
