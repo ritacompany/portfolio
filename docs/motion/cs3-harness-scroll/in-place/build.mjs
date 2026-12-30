@@ -68,6 +68,7 @@ s = s.slice(0, p0) + `{ const btn = $("#play"); let on = 0, t0 = 0, at = 0; cons
   btn.onclick = () => { if (on) return stop(); at = scrollY > end() - 4 ? 0 : scrollY; btn.textContent = "Pause"; t0 = performance.now(); on = requestAnimationFrame(tick); };
   for (const k of ["wheel", "touchstart"]) addEventListener(k, (e) => { if (!e.target.closest || !e.target.closest(k === "wheel" ? ".panel" : ".panel,.bar")) stop(); }, { passive: true });
   addEventListener("keydown", (e) => { if (/TEXTAREA|INPUT/.test(e.target.tagName) || e.key === "Tab" || (e.target.tagName === "BUTTON" && (e.key === " " || e.key === "Enter"))) return; stop(); });
+  $("#note").addEventListener("focus", stop); // a note is about the moment on screen, so the page waits for it
   // on a phone the buttons step out of the way going down, and come back going up
   let was = scrollY, hand = 0; for (const k of ["wheel", "touchmove"]) addEventListener(k, () => { hand = performance.now(); }, { passive: true }); addEventListener("scroll", () => { const d = scrollY - was; if (Math.abs(d) < 6) return; was = scrollY; document.body.classList.toggle("down", d > 0 && !on && performance.now() - hand < 1500); }, { passive: true });
   ` + s.slice(p1);
