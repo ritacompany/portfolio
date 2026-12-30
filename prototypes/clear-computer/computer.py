@@ -1,8 +1,8 @@
 # A clear moulded desktop computer, copied from the reference photo Chadwick sent, with a modern screen shape carrying the card's own picture.
 # Sizes were worked out from the photo: seen from 32 degrees to the side and 18 above. Centimetres.
-# Usage: python computer.py <laptop-designer folder> <out.png> key=value...   (spin tip close aim=x,y,z size samples bg)
+# Usage: python computer.py kit <out.png> key=value...   (spin tip close aim=x,y,z size samples bg)
 import os, sys
-here = os.path.dirname(os.path.abspath(__file__)); A = dict(finish='clear', tint='#ffffff', deep='0', bg='#bdbebb', spin='32', tip='18', close='1', aim='-.5,0,22.6', size='735', samples='48', blend='', tex='', stage='grey', frames='0', only='', keys='mixed', bold='.95'); des, out = sys.argv[1:3]; A.update(a.split('=', 1) for a in sys.argv[3:])
+here = os.path.dirname(os.path.abspath(__file__)); A = dict(finish='clear', tint='#ffffff', deep='0', bg='#bdbebb', spin='32', tip='18', close='1', aim='-.5,0,22.6', size='735', samples='48', blend='', tex=os.path.join(here, 'kit/tex'), stage='grey', frames='0', only='', keys='mixed', bold='.95'); des, out = sys.argv[1:3]; A.update(a.split('=', 1) for a in sys.argv[3:])
 cdir = os.path.join(here, '../laptop-clear'); sys.argv = [sys.argv[0], des, os.path.join(cdir, 'settings.json'), out]; src = open(os.path.join(cdir, 'clear.py')).read(); exec(compile(src[:src.index('# ---- base: a hollow clear case')], 'clear.py', 'exec')); FROST, IOR, tex = False, 1.49, ''
 s_ = open(os.path.join(cdir, 'real/laptop.py')).read(); exec(compile(s_[s_.index('# ---- materials'):s_.index('# ---- moulding')], 'materials', 'exec'))
 CASE = poly('case', 0, 0, .035); FINE = poly('fine', 0, 0, .1); KW_, KB_ = solid_('white key', '#e9e8e3', .42, 0, .25, 90, .0015), solid_('black key', '#121214', .42, 0, .25, 90, .0015); GREY = solid_('grey', '#2b2d31', .45); DARK = solid_('dark', '#060607', .34, 0, .1, 30, .002); PLAS = solid_('black', '#08080a', .45, 0, .3, 90, .002); INK = solid_('ink', '#d6d7d3', .6); BLU, ORG, RED2 = solid_('blue', '#3f6fb5', .4), solid_('orange', '#d9925a', .4), solid_('red', '#c0312f', .4)
@@ -190,7 +190,7 @@ for y, z, q in ((8, -24, 1.0), (6.6, -21.4, .55), (-7, -25.5, .9), (-9.4, -23.4,
 pipe([(-W / 2 + 3.5, H / 2 - .5, -15), (-W / 2 + .9, H / 2 - 1.5, -15.6), (-W / 2 + .5, H / 2 - 5, -15.8), (-W / 2 + .5, 6.2, -16.2), (-W / 2 + .3, 4.6, -17.6)], .5, FINE, mon); drop(.75, -W / 2 + .3, 4.6, -17.7, FINE, mon); pipe([(-W / 2 + 4, H / 2 - .8, -9), (-W / 2 + 1.0, H / 2 - 2.4, -8.8), (-W / 2 + .7, H / 2 - 7, -9.6), (-W / 2 + .8, 5, -10.4)], .6, FINE, mon)
 for s in (-1, 1): hoop(D - 5.5, H - 1.6, 3.2, .5, (s * (W / 2 - .75), 0, -D / 2 - 1.3), (0, pi / 2, 0), mon)
 # the screen: flat and sharp, the card's own picture, edge to edge
-done(slab('unit', SW + .44, SH + .44, 1.35, -3.6, -2.62, mon, sx, sy, n=12), PLAS, .02, 2); scr = slab('screen', SW, SH, 1.15, -2.6, -2.59, mon, sx, sy, n=14); scr.data.materials.append(glow(image=os.path.join(des, '../../site/assets/work/laptop-screen.webp'))); uv = scr.data.uv_layers.new(); k = min(SW / L.PIC, SH)
+done(slab('unit', SW + .44, SH + .44, 1.35, -3.6, -2.62, mon, sx, sy, n=12), PLAS, .02, 2); scr = slab('screen', SW, SH, 1.15, -2.6, -2.59, mon, sx, sy, n=14); scr.data.materials.append(glow(image=os.path.join(here, '../../site/assets/work/laptop-screen.webp'))); uv = scr.data.uv_layers.new(); k = min(SW / L.PIC, SH)
 for l in scr.data.loops: v = scr.data.vertices[l.vertex_index].co; uv.data[l.index].uv = (.5 + (v.x - sx) / (k * L.PIC), .5 + (v.y - sy) / k)
 # behind the screen: a dark chassis with coils and capacitors, wires looping down the open left side
 def mm(x, y, z0, z1, w, h, m=PLAS, r=.4): return done(slab('mm', w, h, r, z0, z1, mon, x, y, n=5), m, .14, 3)
@@ -233,7 +233,7 @@ for at, w, h, k in (((-58, -62, 92), 6, 116, 6.5), ((26, -104, 92), 6, 116, 5.5)
 q_ = panel((0, 170, 74), 300, 90, '#c9cbc7', 1.5); q_.visible_transmission = False  # a pale wall behind, seen only as a shine on the top
 r = scn.render; r.use_persistent_data = True; r.engine = 'CYCLES'; C = scn.cycles; C.device = 'CPU'; C.samples = int(A['samples']); C.use_adaptive_sampling = True; C.adaptive_threshold = .04; C.use_denoising = True; C.denoising_prefilter = 'ACCURATE'; C.max_bounces = 24; C.transmission_bounces = 22; C.transparent_max_bounces = 24; C.glossy_bounces = 6; C.diffuse_bounces = 2; C.caustics_reflective = C.caustics_refractive = False; C.sample_clamp_indirect = 6
 scn.view_settings.view_transform = 'Standard'; r.resolution_x, r.resolution_y = int(A['size']), round(int(A['size']) * 976 / 735); r.filepath = os.path.abspath(out)
-if A['blend']: bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A['blend']))
+if A['blend']: bpy.ops.file.pack_all(), bpy.ops.wm.save_as_mainfile(filepath=os.path.abspath(A['blend']), compress=True)
 else:
     from bpy_extras.object_utils import world_to_camera_view as see; from PIL import Image, ImageDraw; import numpy as np
     def finish_print():
