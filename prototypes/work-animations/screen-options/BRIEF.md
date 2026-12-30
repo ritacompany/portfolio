@@ -13,7 +13,7 @@ For the session "Portfolio: laptop screen animation". Nothing here is built unti
 1. Drop the first transition, Loading line. It is way too long.
 2. Keep the second, Into the dock: it opens the interface quickly. At least as quick as it is now.
 3. No zoom. The whole window stays in view from start to end.
-4. The window becomes the picked look from `looks.mjs`: no words, few big shapes, round corners. The click and the item being completed stay, told by shape and colour alone.
+4. The window becomes the picked look from `looks.mjs`: Mondai's real screen made simple, no words, tight corners. Corners were read wrong once: "the super rounded corners [...] literally the opposite of what I said". The click and the item being completed stay, told by shape and colour alone.
 5. The background is a tool, not a set of pictures: one colour, a gradient with its colours and angle, and noise with its amount and size.
 6. The window gets controls of its own: roundness, size on the screen, thickness of the shapes, its colours. Only the ones that can be felt.
 7. Sliders come after the pick, never before it.
