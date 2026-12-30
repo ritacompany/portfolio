@@ -10,7 +10,13 @@ const between = (t, a, z) => { const i = t.indexOf(a), j = t.indexOf(z, i); if (
 // ---- everything above the harness: his whole Master, from its title to "Setting it up"
 const main = readFileSync(join(canvas, "Main.dc.html"), "utf8"), ROOT = main.match(/<x-dc>[\s\S]*?<\/helmet>\s*<div style="width: 1440px;[^>]*>\n/);
 if (!ROOT || main.lastIndexOf("<h2") !== main.indexOf(main.match(/<h2[^>]*>Setting it up<\/h2>/)?.[0])) throw new Error("the Master does not end on Setting it up");
-const before = main.slice(ROOT.index + ROOT[0].length, main.indexOf("\n</div>\n</x-dc>"));
+let before = main.slice(ROOT.index + ROOT[0].length, main.indexOf("\n</div>\n</x-dc>"));
+// ---- the header is laid out as in his Framework CS Master (Figma 6766:32812, 30 Dec), with this case study's words. Every rule for it is in page.css under .hero
+const asset = (f) => "data:image/svg+xml;base64," + readFileSync(new URL("./assets/" + f, import.meta.url)).toString("base64"), here = (f) => readFileSync(new URL("./" + f, import.meta.url), "utf8");
+const nav = `<header class="cs-nav"><img src="${asset("logo.svg")}" alt="Chadwick Fenner" width="47" height="14"><span class="who">Chadwick Fenner</span><nav aria-label="Main"><span>wrk</span><span>abt</span><span>cntct<img src="${asset("arrow.svg")}" alt="" width="12" height="12"></span></nav></header>`;
+{ const h = before.indexOf('<div style="height: 72px"></div>'), parts = before.slice(0, h), one = parts.indexOf('</div><div style="padding: 64px 40px 0; display: flex; gap: 145px">'); if (h < 0 || one < 0 || !parts.startsWith('<div style="padding: 130px 40px 0;')) throw new Error("the hero on the canvas has changed");
+  const bare = (t) => t.replace(/<(h1|p|div)( style="[^"]*")/g, "<$1").replace(/<svg /, '<svg class="mark" ');
+  before = nav + '<div class="hero"><div class="hd">' + bare(parts.slice(0, one)).replace(/^<div>/, "") + '</div><div class="ld">' + bare(parts.slice(one + 6)).replace(/^<div>/, "") + "</div>" + before.slice(h + '<div style="height: 72px"></div>'.length); }
 // ---- the section after has no words on the canvas yet, so its place is held the way his canvas holds a missing picture
 const after = `<div class="slot"><p>The next section goes here: how it holds my standard. It has no words on your canvas yet.</p></div>`;
 
@@ -23,16 +29,30 @@ swap('<div id="track" aria-hidden="true"></div>', `</section><section class="cs"
 ${panel}`);
 
 // ---- the harness itself: no moment where all ten go at once, and each part brings its own piece in
-swap('move(2.2, "Work goes round all ten", (e) => std(mix(tip[1], full, e))); hold(INTRO[1], () => std(full));', "hold(INTRO[1], () => std(tip[1]));");
+// The introduction, in the canvas's own sentences, each with its picture: why, on the flat board; what the harness is, as it tips; then the ten parts, lit in turn (story.js)
+swap('move(2.2, "Work goes round all ten", (e) => std(mix(tip[1], full, e))); hold(INTRO[1], () => std(full));', "hold(DEF, () => std(tip[1]));");
+swap('px Satoshi;letter-spacing:', 'px Satoshi;opacity:var(--in,1);letter-spacing:');
+swap("INTRO = [{ tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.headline, b: WORDS.intro.body[0] }", "SPLIT = WORDS.intro.body[0].indexOf(\"So we set up\"), DEF = { tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.body[0].slice(SPLIT), b: \"\", n: 45 }, INTRO = [{ tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.headline, b: WORDS.intro.body[0].slice(0, SPLIT).trim() }");
+swap('[139.25599670410156,"we tell it. So we set up a"],[164.8159942626953,"harness, which gives AI our"],[190.37600708007812,"rules and checks what it"],[215.93600463867188,"makes."]]', '[139.25599670410156,"we tell it."]]');
+swap('add(.45, "Pause on the board", () => opening(1, 0)); move(1.4, "The board tips up", (e) => opening(1, e)); }', 'add(1, "Pause on the board", () => opening(1, 0)); cue(DEF, y + .5 * 1.4 * M); move(1.4, "The board tips up", (e) => opening(1, e)); }');
+swap('hold(INTRO[0], () => std(1e-5)); move(1.4, "The board tips up"', 'hold(INTRO[0], () => std(1e-5)); cue(DEF, y + .5 * 1.4 * M); move(1.4, "The board tips up"');
+swap('let y = 0, stop = "The opening"; const add =', 'let y = 0, stop = "The opening"; const cues = [], cue = (w, a = y) => { if (cues.length) cues.at(-1).z = Math.min(cues.at(-1).z, a); cues.push({ w, a, z: 1e9 }); }, add =');
 { const a = s.indexOf("    // A's camera and filling screen, led by C's path."), z = s.indexOf("  return { plan: out, total: y }; }", a); if (a < 0 || z < 0) throw new Error("version D"); s = s.slice(0, a) + readFileSync(new URL("./story.js", import.meta.url), "utf8") + s.slice(z); }
+swap("return { plan: out, total: y }; }", "return { plan: out, total: y, cues }; }");
 
 // a lit card's edge used to thin out in one step before it turned green
 swap("edge.style.strokeWidth = 1.2 + p;", "edge.style.strokeWidth = mix(parseFloat(getComputedStyle(edge).strokeWidth) || 1.2, 2.2, p);");
 
 // ---- words: only what is on his canvas. A part goes by its canvas name; the two parts with no sentence there show the name alone, for as long as before
 swap("const say = (p, h, b, small) => ({ tag: p.name, nick: p.eyebrow, h, b, small })", "const say = (p, h, b, small) => p.headline ? { tag: p.eyebrow, nick: \"\", h, b, small } : { tag: \"\", nick: \"\", h: p.eyebrow, b: \"\", n: count(h) }");
-swap("hold = (w, draw, x) => add((.35 + (count(w.h) + count(w.b)) * .011) * R", "hold = (w, draw, x) => add((.35 + (w.n ?? count(w.h) + count(w.b)) * .011) * R");
-swap("const inside = (w) => `<small>${esc(w.tag)}", "const inside = (w) => `${w.tag ? \"<small>\" + esc(w.tag)"); swap("${w.nick ? `<span>${esc(w.nick)}</span>` : \"\"}</small><b", " + \"</small>\" : \"\"}<b");
+swap("hold = (w, draw, x) => add((.35 + (count(w.h) + count(w.b)) * .011) * R, \"Words hold\", draw, { w, ...x })", "hold = (w, draw, x) => { if (cues.at(-1)?.w !== w) cue(w); add((.35 + (w.n ?? count(w.h) + count(w.b)) * .011) * R, \"Words hold\", draw, { w, ...x }); }");
+// ---- how the words look and arrive. Each line fades in place over 1.4 s, 0.15 s after the one before, as text does on his case study pages (site/js/mondai-motion.js); leaving takes 0.3 s. Never tied to the wheel, so words are either there or not
+{ const a = s.indexOf("const inside = (w) =>"), z = s.indexOf("\n", a); s = s.slice(0, a) + `const inside = (w) => { let n = 0; const L = (tag, t, cls = "") => (t ? "<" + tag + ' class="l ' + cls + '" style="--i:' + Math.min(4, n++) + '">' + t + "</" + tag + ">" : ""); return L("small", esc(w.tag || "")) + L("b", esc(w.h || ""), w.small ? "sm" : "") + (w.b || "").split("\\n\\n").map((t) => L("p", esc(t))).join("") + (w.items || []).map(([t, p]) => L("b", esc(t), "sm") + L("p", esc(p))).join("") + (w.lists || []).map(([t, q]) => L("b", esc(t), "sm") + L("ul", q.map((x) => "<li>" + esc(x) + "</li>").join(""))).join("") + (w.list ? L("ol", w.list.map((x) => "<li>" + esc(x) + "</li>").join("")) : ""); };
+const talk = (w, at) => { if (w !== shown) { const old = box.querySelector(".now"); shown = w; if (old) { old.className = "out"; setTimeout(() => old.remove(), still ? 0 : 300); } if (w) { const d = document.createElement("div"); d.className = "now"; d.style.setProperty("--wait", old ? ".25s" : "0s"); d.innerHTML = inside(w); box.append(d); } }
+  if (at) box.querySelectorAll(".now li").forEach((l, i) => { l.className = i === at[1] ? "at" : i < at[0] ? "done" : ""; }); };` + s.slice(z); }
+{ const a = s.indexOf("  if (w !== shown) { shown = w; box.innerHTML"), z = s.indexOf('$("#where").textContent', a); if (a < 0 || z < 0) throw new Error("words in paint"); s = s.slice(0, a) + `const here = still ? (s.a + s.z) / 2 : S.y, near = still || $(".shell").getBoundingClientRect().top < innerHeight - 100, c = near && cues.find((q) => here >= q.a && here < q.z); talk(c ? c.w : null, s.at && s.at(e)); $("#stage").classList.toggle("said", !!c); ` + s.slice(z); }
+{ const a = s.indexOf("function top0() {"), z = s.indexOf("\n", a); s = s.slice(0, a) + `function top0() { const m = document.createElement("div"); m.style.visibility = "hidden"; box.append(m); const h = Math.max(...cues.map((c) => { m.innerHTML = inside(c.w); return m.offsetHeight; })); m.remove(); box.style.top = Math.round((FM.L.H - h) / 2) + "px"; }` + s.slice(z); }
+swap("let plan = [], total = 0,", "let plan = [], cues = [], total = 0,"); swap("({ plan, total } = planOf(", "({ plan, total, cues } = planOf(");
 swap("stop = W[i].name;", "stop = W[i].eyebrow;");
 
 // ---- the scroll starts when the board reaches the top of the window. The still start is gone: the page above it does that job
@@ -59,7 +79,7 @@ if (s.split("innerWidth <= 900").length !== 4) throw new Error("narrow"); s = s.
 swap('build(); new ResizeObserver', 'build(); const KEEP = "cs3-harness-in-place-at"; let back = null; try { back = JSON.parse(sessionStorage.getItem(KEEP)); } catch (e) {} const again = () => { if (!back) return; if (back.y !== undefined) go(back.y); else jump(back.px !== undefined ? back.px : topOf() + total * innerHeight + back.under); }; again(); addEventListener("pagehide", () => { const w = where(); try { sessionStorage.setItem(KEEP, JSON.stringify(w.px === undefined && w.under === undefined ? { y: S.y } : w)); } catch (e) {} }); new ResizeObserver');
 swap('document.fonts.ready.then(() => build(true));', 'document.fonts.ready.then(() => { build(true); again(); });');
 // the drawing is measured before the plan is made, or the first plan is a little longer than the next one. A narrow window has fewer stretches at the start, so the place is counted from the end
-swap("V = G().ver; ({ plan, total } = planOf(", "V = G().ver, had = plan.length; fit(); ({ plan, total } = planOf(");
+swap("V = G().ver; ({ plan, total, cues } = planOf(", "V = G().ver, had = plan.length; fit(); ({ plan, total, cues } = planOf(");
 swap("else if (s && plan[i]) y = plan[i].a + e * (plan[i].z - plan[i].a);", "else if (s) { const q = plan[Math.max(0, plan.length - had + i)]; y = q.a + e * (q.z - q.a); }");
 // ---- play runs the whole page: the section before, the harness, the section after
 const p0 = s.indexOf('{ const btn = $("#play")'), p1 = s.indexOf("window.film = {", p0); if (p0 < 0 || p1 < 0) throw new Error("play");
@@ -74,7 +94,7 @@ s = s.slice(0, p0) + `{ const btn = $("#play"); let on = 0, t0 = 0, at = 0; cons
   ` + s.slice(p1);
 
 // a quick way down to the board, since the page above it is long. It steps aside once he is there
-swap("window.three = {", '{ const k = $("#skip"), see = () => { k.hidden = scrollY > topOf() - 4; }; k.onclick = () => { film.stop(); jump(topOf()); see(); }; addEventListener("scroll", see, { passive: true }); addEventListener("resize", see); setTimeout(see); } window.three = {');
+swap("window.three = {", '{ const k = $("#skip"), see = () => { k.hidden = scrollY > topOf() - 4; }; k.onclick = () => { film.stop(); jump(topOf()); see(); }; addEventListener("scroll", see, { passive: true }); addEventListener("scroll", () => { if (S.y === 0 && !shown) paint(); }, { passive: true }); addEventListener("resize", see); setTimeout(see); } window.three = {');
 
 const css = `<style>
 html,body{background:#000;height:auto}body{overflow:visible;overflow-x:clip}#page{background:#000}
@@ -86,20 +106,20 @@ html,body{background:#000;height:auto}body{overflow:visible;overflow-x:clip}#pag
 @media(max-width:900px){.bar .ghost{display:inline-flex}.panel{top:auto;left:0;width:auto!important;max-height:46dvh;padding-bottom:24px}body.notes .bar{display:none}
 #after{padding:72px 20px}.bar{transition:opacity .2s}body.down .bar{opacity:0;pointer-events:none}}
 /* by the room the section has, since the notes take some of it */
-.cs{container-type:inline-size}.cs h1{width:auto!important;font-size:min(212px,14.72cqi)!important;line-height:.83!important}.cs [style*="gap: 145px"]{gap:clamp(40px,calc(100cqi - 993px),145px)!important}
-@container (max-width:1039px){.cs>div[style*="gap: 145px"]{flex-direction:column!important;gap:40px!important}.cs [style*="gap: 145px"]>div{width:auto!important;max-width:560px}}
-@container (max-width:940px){.cs>div{padding-left:20px!important;padding-right:20px!important}.cs>div[style*="gap: 64px"]{padding-top:88px!important;padding-bottom:72px!important;gap:40px!important;height:auto!important}
+.cs{container-type:inline-size}
+@container (max-width:940px){.cs>div:not(.hero){padding-left:20px!important;padding-right:20px!important}.cs>div[style*="gap: 64px"]{padding-top:88px!important;padding-bottom:72px!important;gap:40px!important;height:auto!important}
 .cs [style*="gap: 80px; align-items"]{flex-direction:column!important;align-items:stretch!important;gap:24px!important}.cs [style*="width: 473px"]{width:auto!important;max-width:560px}
 .cs [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}.cs [style*="repeat(5"]{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}.cs [style*="align-items: end"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:40px!important;align-items:start!important}.cs [style*="align-items: end"]>:first-child{grid-column:1/-1}}
-@container (max-width:600px){.cs>div[style*="130px 40px"]{padding-top:88px!important;gap:48px!important}.cs h1{font-size:20.4cqi!important;line-height:.86!important}.cs [style*="gap: 141px"]{flex-wrap:wrap;gap:20px 40px!important}.cs [style*="font-size: 240px"]{font-size:52cqi!important;line-height:.87!important}}
+@container (max-width:600px){.cs [style*="font-size: 240px"]{font-size:52cqi!important;line-height:.87!important}}
 @media(max-height:480px) and (max-width:950px){#say{--w:1.4!important}}
 @media(max-width:600px){.cs [style*="font-size: 40px"]{font-size:30px!important;line-height:35px!important}}
 @media(prefers-reduced-motion:reduce){#play{display:none}}
-</style>`;
+${here("page.css").replace("__SATOSHI700__", readFileSync(new URL("../../../../site/assets/fonts/satoshi-700.woff2", import.meta.url)).toString("base64"))}</style>`;
 swap("</head><body>", css + "</head><body>");
 swap("</style></head><body><main", "</style></head><body><main");
 // the page makes room for the notes while they are open
 swap("Tool.shell(st); sync();", 'Tool.shell(st); const room = () => document.body.classList.toggle("notes", !G().panelHidden); room(); document.addEventListener("click", (e) => { if (e.target.closest("[data-collapse],[data-open]")) { room(); build(true); } }); sync();');
 s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script>history.scrollRestoration = "manual"</script>');
+swap("</script></body></html>", "</script><script>" + here("enter.js") + "</script></body></html>");
 s = s.replace(/<title>[^<]*<\/title>/, "<title>CS3 harness in place</title>").replace(/<meta name="claude:search" content="[^"]*">/, '<meta name="claude:search" content="A page of a design system case study to scroll through. The title, the start, what was built and the setting up of tokens come first, then the harness: a flat board of ten line drawings that tips over, where each part sends its own piece to the screen in the middle, then the place kept for the next section. White outlines and text on black. It can play itself, with notes and pace to the side.">');
 mkdirSync(out, { recursive: true }); writeFileSync(join(out, "index.html"), s); cpSync(join(dirname(src), "vendor"), join(out, "vendor"), { recursive: true }); console.log("page", Math.round(s.length / 1024), "KB");

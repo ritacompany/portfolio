@@ -4,13 +4,19 @@ https://claude.ai/artifact/NVuf23g2jMYTDRsXdWafsV (slug ae193000-f126-49b2-988d-
 
 One page: every section of his Master from the title to "Setting it up", the harness scroll in the line drawings, then a dashed box where the next section goes.
 
-`build.mjs` makes it from two things it only reads: the built scroll page (`../line-art/scroll`) and the canvas files Main.dc.html and harness-a.dc.html, saved from his canvas. `story.js` is how the harness moves here, in place of version D of the scroll. Run `node build.mjs SCROLL/index.html CANVAS_DIR OUTDIR`, then the checks in `GATES.md`. Read the canvas afresh before each build, since the sections above are copied from it.
+`build.mjs` makes it from two things it only reads: the built scroll page (`../line-art/scroll`) and the canvas files Main.dc.html and harness-a.dc.html, saved from his canvas. `story.js` is how the harness moves here, in place of version D of the scroll. `page.css` is the header, the type and the words beside the drawing. `enter.js` is how things arrive. Run `node build.mjs SCROLL/index.html CANVAS_DIR OUTDIR`, then the checks in `GATES.md`. Read the canvas afresh before each build, since the sections above are copied from it.
+
+The header is his Framework CS Master (Figma file "Desktop 1 (MVP)", page CS, frame 6766:32812, read 30 Dec), with the words of this case study. "Design System CS" at 164 is 1357.4 px wide, a hair over the 1357 box in the frame, which is why it wraps in Figma; here it is set not to. Below 1440 it stays one line and shrinks to fit. The sections under it take the type, the rule between sections and the space above and below from the same master.
+
+How things arrive follows `site/js/mondai-motion.js`, which is Haven's: text fades over 1.4 s, 0.15 s a line, pictures open from the top in 1.2 s, once each.
 
 What differs from the scroll page on its own:
 
-- The pieces go one at a time (his note, 30 Dec). The moment where all ten went to the middle at once is gone. Going into a part, its own piece crosses to the middle and lands, then everything else fades, then the object makes its move. The seven parts with no close visit send theirs one by one on the whole board, one screen of scroll each.
-- The path shows on the whole board only. It is gone early on the way into a part and comes back once the board is back. The green slab that rode it is gone, so the page ends with the path closing and the middle screen turning green.
-- The still start is gone. The page above the board does that job, so nothing stops as the board arrives.
-- Every word beside the drawing is on the canvas. A part goes by its canvas name ("The cycle", without "Loop engineering"). The safety net and the briefing have no sentence on the canvas, so they show their name alone, held as long as before.
-- The sections above are the canvas's own size at 1440 (4443 tall, the same as there). The canvas is one width only, so how they fold on smaller windows was made here.
+- The introduction (his note, 30 Dec: "way too blank"). The canvas's paragraph is shown in two halves: why, on the flat board, then "So we set up a harness, which gives AI our rules and checks what it makes." large beside the board as it tips. Then "There are ten parts to it." with the ten names, each turning white as its drawing lights up. The list stays beside the whole board and shows how far the work has got.
+- Words are cues, apart from the stretches of the drawing. They start while the camera goes in, stay the whole visit and change as it comes back out. They fade on the clock, never with the wheel.
+- The camera goes into three parts, the ones with full text on the canvas: the cycle, the checkpoint and the final say. That was his call of 28 Dec. The other seven send their piece on the whole board and have no words of their own on the canvas.
+- The pieces go one at a time (his note, 30 Dec). Going into a part, its own piece crosses to the middle and lands, then everything else fades, then the object makes its move.
+- The drawing goes dark behind the words, so no line of it crosses them.
+- The path shows on the whole board only, and the green slab that rode it is gone.
+- The still start is gone, so nothing stops as the board arrives.
 - Reduced motion works. The scroll page on its own stops with an error there; not fixed in that page.

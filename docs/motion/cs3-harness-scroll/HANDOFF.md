@@ -10,12 +10,13 @@ The harness section of Chadwick's third case study, as one long scroll. The boar
 
 The scroll is on the full CS3 page, from the title down: https://claude.ai/artifact/NVuf23g2jMYTDRsXdWafsV. How it is built and what differs is in `in-place/README.md`.
 
-His notes on the first version, 30 Dec, all done on it: the moment where everything shot into the middle was too fast, "why can't we just do that piece by piece so like as you're scrolling in"; no "little green corner" going between the sections; the trace is for seeing "from a distance", not when zoomed in; "add the sections above this". Waiting for his look at the new version.
+His notes so far, all done on it. First version: the pieces go one at a time, no green corner between sections, the path only from a distance, the sections above added. Second version: the harness was never introduced, the words were barely there, the page must arrive like his other pages, and the header must be his framework one in capitals at 164. He likes the piece by piece part, so keep it. He said the position of the words is something he can fix later. Waiting for his look at the third version.
+
+The look of a case study page now comes from two frames in his Figma, page CS of the MVP file: "Framework CS Master" (6766:32811) and "Haven CS Master" (6766:31790). He said some sections in them may not be up to date.
 
 Open from it:
 - The canvas has nothing after the harness. The next section, how it holds my standard, is a marked box.
-- The safety net and the briefing have no sentence on the canvas. Lines from an earlier canvas round were on the scroll page and are off here, because he asked for the canvas words exactly.
-- The checkpoint and the final say have full text on the canvas and still pass quickly without it.
+- Seven parts have no words of their own on the canvas, so they only go by on the whole board. One line each was tried on canvas round 5 and he turned it down (round 6: full sections instead), so do not bring those lines back.
 - At 1440 the harness heading starts at 157 px and every other section starts at 40. It is his own layout from the Flat editor, so it stays unless he says.
 
 ## Look at these first
@@ -43,7 +44,7 @@ Read as: show the scroll sitting in the CS3 page, with the real sections and tex
 
 ## What is open
 
-- The scroll visits Reliability, Loop engineering and Context engineering up close. That was the trial for comparing versions. Guardrails and Human in the loop still pass quickly without their text, though they are two of the three planned full trips. The other seven show no line of text either.
+- The scroll page on its own still visits Reliability, Loop engineering and Context engineering up close. The page in `in-place/` visits the three he picked.
 - He has not said yes to version D as the one to build on (V8 in `board/GATES.md`), and has not judged the pace since the redraw.
 - No page for CS3 exists in `site/`; the page above is a preview.
 - The new drawings are not in his Flat board editor. They go in only when he says so, and his saved work there must not be overwritten.

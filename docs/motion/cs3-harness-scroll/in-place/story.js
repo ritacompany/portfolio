@@ -11,14 +11,26 @@
     const trace = (r, P, s, o = 1) => { if (o <= .001) return r; const desk = [...r.children].find((c) => c.querySelector("[data-hub]")), front = desk ? desk.nextSibling : null, put = (n) => (front ? r.insertBefore(n, front) : r.append(n)); const way = path(trail(10).map((p) => iso(p, P)), `stroke:#4a5049;stroke-width:1.5;opacity:${o.toFixed(3)}`); way.dataset.way = 1; put(way); if (s > 0) { const l = path(trail(s).map((p) => iso(p, P)), `opacity:${o.toFixed(3)}`); l.dataset.trail = s.toFixed(3); put(l); } return r; };
     // the whole board: n parts done, the path at s, and maybe part i coming in: lit, its object's move u, its piece t
     const whole = (n, s, { i = -1, lit = 0, u = 0, green = 0, t = 0, all = 0, rest = .42, way = 1 } = {}) => { const V = set(), P = cam(V.board), r = tint(board(V, V.board, poses((j) => (j === i ? { o: mix(rest, 1, lit), u, green } : { o: j < n ? 1 : rest, u: j < n ? 1 : 0 })), { o: 1, each: each(n, i, t), all }), all); return fly(trace(r, P, s, way), P, i, t); };
-    move(.8, "The path shows", (e) => whole(0, 0, { i: 0, lit: 1, rest: mix(1, .42, sine(e)), way: sine(e) }));
-    three.forEach((i) => { name(i);
+    // Words come from cues, not from the stretches: a cue starts while the camera is still going in and lasts until it is on its way back out (his note, 30 Dec: "as it's zooming in, honestly, like the text should fade in")
+    const rest = (w, n, draw, x) => { if (cues.at(-1)?.w !== w) cue(w); add(n * R, "Words hold", draw, { w, ...x }); }, long = (n) => .35 + n * .011, slow = (n) => .8 + n * .015, words = (...t) => count(t.flat(3).join(" "));
+    const LIST = { tag: WORDS.intro.eyebrow, h: WORDS.intro.body[1], list: ALL.map((i) => W[i].eyebrow) };
+    // the parts the camera goes into: his three, the ones with words of their own ("sure", 28 Dec)
+    const CLOSE = { 1: 1, 6: 1, 8: 1 };
+    cue(LIST); move(2.6, "The ten parts light up in turn", (e) => { const V = set(), q = e * 10.6 - .3; return board(V, V.board, poses((j) => ({ u: 0, green: seg(q, j - .3, j + .2) * (1 - seg(q, j + .8, j + 1.5)) })), { o: 1, each: Array(10).fill(0), all: 0 }); }, { at: (e) => [Math.floor(e * 10.6 - .3 + 1), -1] });
+    rest(LIST, .5, () => whole(0, 0, { rest: 1, way: 0 }), { at: () => [10, -1] });
+    move(.8, "The path shows", (e) => whole(0, 0, { i: 0, lit: 1, rest: mix(1, .42, sine(e)), way: sine(e) }), { at: (e) => (e < .3 ? [10, -1] : [0, 0]) });
+    ALL.forEach((i) => { name(i); const p = W[i];
       // o is how much of the rest shows, way how much of the path
-      const at1 = (y0, u, g, { o = 0, way = 0, t = 1, n = i + 1 } = {}) => { const r = tint(single(set(), y0, u, g, (j) => ({ o: (j < i ? 1 : .42) * o, u: j < i ? 1 : 0 }), { o, each: each(i, i, t), all: 0 }), 0); return fly(trace(r, r.P, i, way), r.P, i, t); };
-      if (i) move(1, "The path leads to the next room", (e) => whole(i, i - 1 + sine(seg(e, 0, .8)), { i, lit: sine(seg(e, .6, 1)) }));
-      move(2.4, "Goes in as its piece crosses to the middle", (e) => at1(yOf(i, "in", .3 * e + .7 * e * e), 0, sine(seg(e, .02, .14)), { t: seg(e, .06, LAND), o: 1 - sine(seg(e, LAND, .84)), way: 1 - sine(seg(e, .04, .22)) }));
+      const at1 = (y0, u, g, { o = 0, way = 0, t = 1 } = {}) => { const r = tint(single(set(), y0, u, g, (j) => ({ o: (j < i ? 1 : .42) * o, u: j < i ? 1 : 0 }), { o, each: each(i, i, t), all: 0 }), 0); return fly(trace(r, r.P, i, way), r.P, i, t); };
+      if (!CLOSE[i]) return move(1, "Its piece crosses to the middle", (e) => whole(i, i - 1 + sine(seg(e, 0, .34)), { i, lit: i ? sine(seg(e, .2, .4)) : 1, u: seg(e, .34, .8), green: sine(seg(e, .25, .4)) * (1 - sine(seg(e, .85, 1))), t: seg(e, .38, .94) }), { at: (e) => (i && e < .2 ? [i, -1] : e < .94 ? [i, i] : [i + 1, -1]) });
+      if (i) move(1, "The path leads to the next room", (e) => whole(i, i - 1 + sine(seg(e, 0, .8)), { i, lit: sine(seg(e, .6, 1)) }), { at: (e) => (e < .6 ? [i, -1] : [i, i]) });
+      const w = { h: p.headline, tag: p.eyebrow, b: p.body.join("\n\n") }, still = () => at1(at(i, "move", 1), 1, 1);
+      cue(w, y + .18 * 2.4 * M); move(2.4, "Goes in as its piece crosses to the middle", (e) => at1(yOf(i, "in", .3 * e + .7 * e * e), 0, sine(seg(e, .02, .14)), { t: seg(e, .06, LAND), o: 1 - sine(seg(e, LAND, .84)), way: 1 - sine(seg(e, .04, .22)) }), { at: () => [i, i] });
       move(1, "Object moves", (e) => at1(yOf(i, "move", e), e, 1));
-      if (i === 1) { move(1.4, "Lies flat", (e) => at1(yOf(1, "lie", e), 1, 1)); move(1.1, "Picture draws", (e) => at1(yOf(1, "draw", e), 1, 1)); reads(() => at1(at(1, "draw", 1), 1, 1)); move(1.1, "Stands back up", (e) => at1(yOf(1, "rise", e), 1, 1), { lit: [MINE, null], quick: .5 }); } else hold(say(W[i], W[i].line, ""), () => at1(at(i, "move", 1), 1, 1));
-      move(1.4, "Back to the whole board", (e) => at1(yOf(i, "out", e), 1, 1 - sine(seg(e, .5, 1)), { o: sine(seg(e, .3, .75)), way: sine(seg(e, .75, 1)) })); });
-    ALL.slice(3).forEach((n) => { name(n); move(1, "Its piece crosses to the middle", (e) => whole(n, n - 1 + sine(seg(e, 0, .34)), { i: n, lit: sine(seg(e, .2, .4)), u: seg(e, .34, .8), green: sine(seg(e, .25, .4)) * (1 - sine(seg(e, .85, 1))), t: seg(e, .38, .94) })); });
-    stop = END.tag; move(1.4, "The path closes and the screen is whole", (e) => whole(10, 9 + sine(seg(e, 0, .55)), { all: sine(seg(e, .55, 1)) })); hold(END, () => whole(10, 10, { all: 1 })); }
+      if (i === 1) { const pic = () => at1(at(1, "draw", 1), 1, 1), [c, m] = p.items.map((q) => ({ tag: p.eyebrow, h: q[0], b: q[1], small: 1 }));
+        move(1.4, "Lies flat", (e) => at1(yOf(1, "lie", e), 1, 1)); move(1.1, "Picture draws", (e) => at1(yOf(1, "draw", e), 1, 1)); rest(w, long(words(w.h, w.b)), pic);
+        cue(c, y + .1 * M); move(.5, "Light moves", pic, { lit: [null, CRIT] }); rest(c, slow(words(c.h, c.b)), pic, { lit: [CRIT, CRIT] }); cue(m, y + .1 * M); move(.5, "Light moves", pic, { lit: [CRIT, MINE] }); rest(m, slow(words(m.h, m.b)), pic, { lit: [MINE, MINE] });
+        move(1.1, "Stands back up", (e) => at1(yOf(1, "rise", e), 1, 1), { lit: [MINE, null], quick: .5 }); }
+      else { rest(w, long(words(w.h, w.b)), still); const more = { tag: p.eyebrow, h: "", items: p.items, lists: p.lists }; rest(more, slow(words(p.items || p.lists)), still); }
+      cue(LIST, y + .5 * 1.4 * M); move(1.4, "Back to the whole board", (e) => at1(yOf(i, "out", e), 1, 1 - sine(seg(e, .5, 1)), { o: sine(seg(e, .3, .75)), way: sine(seg(e, .75, 1)) }), { at: () => [i + 1, -1] }); });
+    stop = END.tag; cue(END, y + .45 * 1.4 * M); move(1.4, "The path closes and the screen is whole", (e) => whole(10, 9 + sine(seg(e, 0, .55)), { all: sine(seg(e, .55, 1)) }), { at: () => [10, -1] }); rest(END, long(words(END.h, END.b)) + .4, () => whole(10, 10, { all: 1 })); }

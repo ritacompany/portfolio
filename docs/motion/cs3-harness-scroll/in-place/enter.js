@@ -1,0 +1,16 @@
+// How the page arrives, with the values of site/js/mondai-motion.js: text 1.4 s power1 out once it is 100 px inside the window, 0.15 s a line, five steps at most, 0.35 s after a load;
+// pictures open from the top in 1.2 s, power3 in out, as soon as any of them shows. Once each. Anything already scrolled past is simply there, and with reduced motion nothing is hidden.
+(() => { const root = document.documentElement; if (matchMedia("(prefers-reduced-motion: reduce)").matches || !Element.prototype.animate) return;
+  const texts = [...document.querySelectorAll("#before h1,#before h2,#before h3,#before p,#before .mark,#after .slot")].filter((e) => !e.closest("[data-picture-slot]")), media = [...document.querySelectorAll("#before [data-picture-slot],#art")];
+  texts.forEach((e) => e.classList.add("in-t")); media.forEach((e) => e.classList.add("in-m")); root.classList.add("enters");
+  let at = 0; const wait = () => { at ||= performance.now() + 150; return performance.now() < at ? 350 : 0; }, there = (e) => e.classList.add("shown");
+  const play = (e, frames, duration, easing, delay) => { e.dataset.enter = delay; const a = e.animate(frames, { duration, delay, easing, fill: "backwards" }); there(e); return a; };
+  const past = (q) => q.boundingClientRect.bottom < 0, watch = (list, margin, go) => { const io = new IntersectionObserver((qs) => { const now = []; for (const q of qs) if (q.isIntersecting || past(q)) { io.unobserve(q.target); past(q) ? there(q.target) : now.push(q.target); } if (now.length) go(now); }, { rootMargin: margin }); list.forEach((e) => io.observe(e)); };
+  watch(texts, "0px 0px -100px 0px", (now) => { const base = wait(), lines = new Map(); now.map((e) => [e, e.getBoundingClientRect()]).sort((a, b) => a[1].top - b[1].top || a[1].left - b[1].left).forEach(([e, r]) => { const sec = e.closest(".cs>div") || document.body, l = lines.get(sec) || { step: -1, top: -1e9 }; if (r.top - l.top > 12) { l.step++; l.top = r.top; } lines.set(sec, l); play(e, [{ opacity: 0 }, { opacity: 1 }], 1400, "cubic-bezier(.5,1,.89,1)", base + Math.min(l.step, 4) * 150); }); });
+  // a closed picture has no area of its own to see, so its place is watched through its box, which a clip does not change
+  watch(media, "0px", (now) => now.forEach((e) => play(e, [{ clipPath: "inset(0 0 100% 0)" }, { clipPath: "inset(0 0 0% 0)" }], 1200, "cubic-bezier(.76,0,.24,1)", wait())));
+  // a jump right past something never shows it to the watcher, so what is above the window is put there on any scroll
+  let left = [...texts, ...media], soon = 0; const skip = () => { soon ||= requestAnimationFrame(() => { soon = 0; left = left.filter((e) => !e.classList.contains("shown")); left.forEach((e) => { if (e.getBoundingClientRect().bottom < 0) there(e); }); if (!left.length) removeEventListener("scroll", skip); }); }; addEventListener("scroll", skip, { passive: true });
+  // the harness's opening words are part of the drawing, so they fade as one, once their first line is 100 px inside
+  const art = document.querySelector("#art"), read = () => { if (art.getBoundingClientRect().top < innerHeight - 290) { art.classList.add("read"); removeEventListener("scroll", read); } }; addEventListener("scroll", read, { passive: true }); read();
+})();
