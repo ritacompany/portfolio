@@ -30,6 +30,8 @@ Chadwick's direction, 29 December, after feeling the first four: "the drive feel
 
 - **Flick.** It turns softly by itself and slows down while the cards are in the middle of the window. The scroll's own speed spins it at once. When the page slows down the spin runs on, dies away and leaves the soft turn going the same way.
 
+  In the works section tool, from version 11, that happens only as the cards come in and leave, always the same way round. In view the scroll leaves the soft turn alone. Chadwick, 29 December: "if you scroll in or out, then you get that like driven by speed moment".
+
 - **Nothing.** It turns by itself.
 - **Pushes it.** It turns by itself. One window of scrolling adds 0.8 turns, spread over about two seconds. Scrolling up sends it the other way and it keeps going that way.
 - **Drives it.** One window of scrolling is one turn (`drive`). It stops when you stop.
@@ -62,6 +64,8 @@ The turn follows the site's own smooth scrolling (Lenis in `site/js/home-motion.
 - Colour and size use `cubic-bezier(0.25, 1, 0.5, 1)`, the site's `--ease-quart-out`.
 
 ## Arriving
+
+With the scroll speeding them up only coming in and leaving, nothing tips up: the speed of the turn is the arrival. What follows goes with the other kinds of scroll.
 
 Opens up, with the laptop's lid already open. Chadwick sent this back on 29 December and turned down only the laptop opening: "i dont think we need to open the laptop in the begining it should just already be wherever it needs to be". From that evening until 30 December the whole arrival was off by mistake. The other arrivals below are kept as ideas.
 

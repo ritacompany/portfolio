@@ -32,7 +32,7 @@ Check: `node prototypes/works-section/versions/hold.cjs`
 Result on bad output: FAIL for version 10, kept in the check as its control: turning away in 100% of the moments
 
 ## Change
-Files changed: `engine/card-wait.js`, `src/screen/plug.mjs`, both off in the tool until Chadwick has picked; `versions/`, a page with the exact old builds and the new one
+Files changed: `engine/card-wait.js`, `src/screen/plug.mjs`, on in the tool from version 11; `versions/`, a page with the exact old builds and the new one
 Instruction lines: +0 / -0
 Net growth reason: n/a
 
@@ -45,4 +45,4 @@ Second case: coming in, in view and leaving with no mouse, `versions/steady.cjs`
 Enforcement test: n/a
 
 ## Report
-Unverified: which version is the one Chadwick means. They pick it on the page. The live tool is still version 10.
+Unverified: how version 11 feels to Chadwick, and whether the turning is the one they mean. The old versions stay on the comparison page.

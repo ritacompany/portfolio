@@ -164,13 +164,16 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 
 **Works:** coming in and leaving, moving the mouse on to a card and off again, racing across cards, the words, the M and the week, the mouse as a dot, the size of each object, undo, redo, a preset, Send back, a reload, the space inside the cat banner (38 px above the heads and 37 below) and four widths without anything spilling.
 
-**Does not:**
-- [ ] The object under a resting mouse does not hold while the page scrolls. Repaired in version 1 on the comparison page, not in the tool.
-- [ ] A click on a tab of the controls throws the page back to the cards (1800 to 620).
-- [ ] Leaving full screen and going back in loses the place (1800 to 907).
-- [ ] The mouse wheel has a top speed of 2, and their own number was 4.
-- [ ] Once in a while a card turned white while the page still moved, at 7 to 9 pictures a second. It may be that slow computer: look on their Mac.
+**Did not, and does in version 11:**
+- [x] The object under a resting mouse holds while the page scrolls.
+- [x] A click on a tab leaves the page where it was scrolled to.
+- [x] Going in and out of full screen keeps the place.
+- [x] A card turned white during a slow scroll, on any computer: anything under a fifth of a screen a second counted as standing still. A slow computer made it worse. A hand that still scrolls counts as moving now.
 
-**Not tested:** their real trackpad and mouse, a Mac with a graphics card, Safari, most sliders under Card text, Mouse and Laptop, the Files menu and Compare.
+**Gone through after Chadwick asked for all of it:** every slider, choice, switch, colour and word field in the four parts at both ends or in every choice, the Files menu, adding a shape, presets with Rename, Delete and Compare, the page widths, the close view, Play it all, the touch tab, less motion, a phone and a tablet. `prototypes/works-section/audit/GATES.md`.
 
-The tool stays at version 10 until they have picked. Then the picked turning goes in with these repairs, as version 11.
+**The mouse wheel's top speed stays at 2.** Their last number in the scroll tool was 4, with "not done with it yet". The tool ran at 2 when the one thing they still found odd was cards lighting up, so 4 would be a change nobody asked for here.
+
+**Cannot be tested here:** their own trackpad and mouse, a Mac with a graphics card and Safari.
+
+- [ ] Chadwick has felt version 11. Theirs to close.
