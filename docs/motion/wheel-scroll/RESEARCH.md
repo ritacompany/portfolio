@@ -56,8 +56,8 @@ scroll changes both. What their own mouse sends is not known yet. The Record my 
 - One slow notch is about 4 px. In a real recording from 2020 the same wheel climbed from 4 to 227 px as it sped up. ([wheel-gestures recordings](https://cdn.jsdelivr.net/npm/wheel-gestures@2.3.0/src/test/fixtures/simple-mouse-continuous-horizontal/mac-chrome.json))
 - Chrome tells them apart for us: a wheel's `wheelDelta` counts notches in 120s, a trackpad's is three times its pixels. In Safari both are three times, so that well known test fails there. ([Chromium](https://github.com/chromium/chromium/blob/main/third_party/blink/renderer/core/events/wheel_event.cc), [WebKit](https://github.com/WebKit/WebKit/blob/main/Source/WebCore/dom/WheelEvent.cpp))
 - In Safari a wheel's pixels come in odd fractions such as 4.000244 and a trackpad's do not, in the recordings we have.
-- A Magic Mouse takes the same path as a trackpad, so it keeps today's scroll.
-- The makers of Lenis say a page cannot tell devices apart and point to `wheelMultiplier` and `virtualScroll`. ([issue 131](https://github.com/darkroomengineering/lenis/issues/131)) That holds for certainty. A good guess is enough here, because a wrong one costs little: when unsure we treat it as a trackpad, which is today's scroll.
+- A Magic Mouse takes the same path as a trackpad, so it keeps today's scroll. (Chromium's own comment in the same file.)
+- A maker of Lenis wrote in 2023 that "it's impossible to detect such things", and an answer posted there this month points to `wheelMultiplier` and `virtualScroll` instead. ([issue 131](https://github.com/darkroomengineering/lenis/issues/131)) That holds for certainty. A good guess is enough here, because a wrong one costs little: when unsure we treat it as a trackpad, which is today's scroll.
 
 Our sorter read all eight recordings right: mice in Chrome, Safari and Firefox on a Mac and in Chrome on Windows, trackpads in Safari and Chrome on a Mac.
 
@@ -66,7 +66,7 @@ Our sorter read all eight recordings right: mice in Chrome, Safari and Firefox o
 - **Lenis** has no limit on size or speed in 1.1.20 or in 1.3.32, the newest release. Updating would not fix this. Both let a page change an event before it is used, through `virtualScroll`. ([README](https://github.com/darkroomengineering/lenis/blob/main/README.md))
 - **GSAP ScrollSmoother** sets a catch up time and a speed multiplier. No top speed found. ([docs](https://gsap.com/docs/v3/Plugins/ScrollSmoother/))
 - **Locomotive Scroll** 5 is Lenis underneath. Version 4 has no limit either.
-- **lusion.co** cuts every event to 200 px. **igloo.inc** limits the speed used by its effects. An old Lenis option, still in metalab.com's code, cut events to 100; whether they turn it on could not be told.
+- **lusion.co** cuts every event to 200 px. **igloo.inc** limits the velocity in its own scroller. An old Lenis option, still in metalab.com's code, cut events to 100; whether they turn it on could not be told.
 - **lenis.dev, cuberto.com, locomotive.ca and dennissnellenberg.com** run a plain smooth scroll with no limit seen.
 - None of the code read limits the distance still to travel. That is the part that sets the speed, so it is the part we limit.
 
@@ -99,7 +99,9 @@ other way drops what was left of the flick.
 - `still-works`: links, a link clicked mid flick, the about panel, the end of the page, the menu lock, pinch, the week carousel, Haven's phone and hold, a finger and less motion.
 - `tool`: the page to feel it on, at four sizes, in full screen and with the controls folded.
 
-Not checked: a real Mac, Safari or Firefox. Those need Chadwick's hand.
+Not checked: a real Mac, Safari or Firefox. Those need Chadwick's hand. The outside claims were opened a second time at their source by the session that
+wrote this page, not by someone independent: the repo's limit of three helpers a turn was reached. lenis.dev, cuberto.com, locomotive.ca and
+dennissnellenberg.com rest on one reading.
 
 ## Putting it on the site, after a yes
 

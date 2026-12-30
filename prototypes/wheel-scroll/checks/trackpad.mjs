@@ -39,4 +39,15 @@ const wild = Array.from({ length: 12 }, (_, i) => [i * 25, 400, 0, 0, -120]), wa
 // one notch still goes the whole way
 const one = await run([[0, 100, 0, 0, -120]], { device: 'wheel' }); if (one.rows.at(-1) !== 20100) no('a notch of 100 went ' + (one.rows.at(-1) - 20000));
 const small = await run([[0, 4.000244140625, 0, 0, -120]], {}); if (small.rows.at(-1) !== 20004) no('a slow notch went ' + (small.rows.at(-1) - 20000));
+// moving already: a notch in the middle of a link's glide or a trackpad's must not stop the page dead, and a page that gets shorter must not leave it running
+const more = await p.evaluate(() => {
+  const go = (l, t0, n, each) => { const v = []; for (let i = 0; i < n; i++) { each && each(i); l.raf(t0 + i * 1000 / 60); v.push(l.animatedScroll); } return v; }, notch = (y = 100) => document.body.dispatchEvent(new WheelEvent('wheel', { deltaY: y, cancelable: true, bubbles: true }));
+  const make = () => { document.body.style.height = '60000px'; scrollTo(0, 5000); const l = new Lenis({ lerp: 0.1 }); WheelScroll(l, { device: 'wheel' }); return l; }, out = {};
+  let l = make(); l.scrollTo(9000); let v = go(l, 1000, 200, (i) => i === 6 && notch()); let d = v.slice(1).map((x, i) => x - v[i]); out.glide = Math.max(...d.slice(7).map((x, i) => d[i + 6] - x)) / Math.max(...d); out.done = l.isScrolling === false; l.destroy();
+  l = make(); v = go(l, 1000, 200, (i) => { if (i < 12) notch(300); if (i === 14) notch(-100); if (i === 16) notch(100); }); d = v.slice(1).map((x, i) => x - v[i]); out.turn = Math.max(...d.slice(1).map((x, i) => Math.abs(d[i] - x))); l.destroy();
+  l = make(); scrollTo(0, 60000); l.resize(); l.scrollTo(l.limit - 1500, { immediate: true }); go(l, 1000, 10, (i) => notch(300)); document.body.style.height = (scrollY + innerHeight + 200) + 'px'; l.dimensions.resize(); go(l, 2000, 200); out.short = l.isScrolling === false; l.destroy(); return out;
+});
+console.log('already moving:', JSON.stringify(more)); if (!more.done || !more.short || more.glide > 0.5 || more.turn > 16) no('a jolt or a page left running');
+// the same mouse and trackpad with the browser zoomed to 110 and 150 percent
+for (const z of [1.1, 1.5]) for (const r of rec.filter((x) => /Chrome on a Mac/.test(x.name))) { const k = await p.evaluate(({ r, z }) => { Object.defineProperty(window, 'devicePixelRatio', { value: 2 * z, configurable: true }); const s = WheelScroll.sorter(); return r.events.map((e) => s({ timeStamp: 5000 + e[0], deltaY: e[1] / z, deltaX: 0, deltaMode: 0, wheelDeltaY: Math.trunc(e[4] / z) })); }, { r, z }); if (!k.every((x) => x === r.kind)) no(`zoom ${z}: ${r.name} read as ${k.join(' ')}`); }
 await b.close(); if (bad) process.exit(1); console.log('TRACKPAD_SAME');

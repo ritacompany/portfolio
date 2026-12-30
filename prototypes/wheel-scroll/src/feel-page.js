@@ -21,7 +21,7 @@
     requestAnimationFrame(frame);
   };
   requestAnimationFrame(frame);
-  addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && /^(t|f|escape)$/i.test(e.key)) tell({ key: e.key }); });
+  addEventListener('keydown', (e) => { if (!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && /^(t|f|escape)$/i.test(e.key)) tell({ key: e.key }); });
   addEventListener('pointerdown', () => tell({ press: 1 }), { passive: true, capture: true });
 
   let tries = 0;

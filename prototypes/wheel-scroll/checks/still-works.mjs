@@ -6,6 +6,13 @@ const open = async (page, opt = {}, on = true) => { const c = await b.newContext
 const y = (p) => p.evaluate(() => Math.round(scrollY)), flick = Array.from({ length: 10 }, (_, i) => ({ at: i * 25, dy: 400 }));
 const send = (p, dy, more = {}) => p.evaluate(({ dy, more }) => { const e = new WheelEvent('wheel', { deltaY: dy, bubbles: true, cancelable: true, ...more }); document.elementFromPoint(700, 450).dispatchEvent(e); return e.defaultPrevented; }, { dy, more });
 const click = (p, h) => p.evaluate((h) => document.querySelector(`a[href="${h}"], a[href="/${h}"]`).click(), h);
+// the week carousel keeps its sideways moves. On its own first: the site ends a sideways gesture after 140 ms of quiet, so a busy machine cuts it in two
+{
+    const p = await open('framework'); await p.evaluate(() => { const el = document.querySelector('.sow__stage'); L.scrollTo(el.getBoundingClientRect().top + scrollY - 200, { immediate: true }); }); await wait(900);
+    const at = await y(p), dot = () => p.evaluate(() => [...document.querySelectorAll('.sow__dot')].findIndex((d) => d.getAttribute('aria-current') === 'true')), d0 = await dot();
+    let moved = 0; for (const dir of [1, -1, 1, -1, 1]) { const was = await dot(); await p.evaluate(async (dir) => { const el = document.querySelector('.sow__stage'); for (let i = 0; i < 10; i++) { el.dispatchEvent(new WheelEvent('wheel', { deltaX: 40 * dir, deltaY: 3, bubbles: true, cancelable: true })); await new Promise((r) => setTimeout(r, 16)); } }, dir); await wait(1100); if (await dot() === was + dir && await y(p) === at) moved++; }
+    ok('carousel moves sideways, page stays', moved === 5, `${moved} of 5, from ${d0}`); await p.evaluate(() => document.querySelector('.sow__stage').dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true, cancelable: true }))); await wait(1000); ok('a wheel over the carousel scrolls the page', await y(p) === at + 100);
+  }
 await Promise.all([
   (async () => { // links, also in the middle of a flick, land where they land today
     const p = await open('home'), t = await open('home', {}, false);
@@ -18,12 +25,6 @@ await Promise.all([
     await p.evaluate(() => document.body.classList.add('is-locked')); await wait(80); const a = await y(p); await drive(p, flick, 400); ok('menu open: the page is locked', await y(p) === a); await p.evaluate(() => document.body.classList.remove('is-locked')); await wait(80); await send(p, 100); await wait(1000); ok('menu closed: it scrolls again', await y(p) - a === 100);
     ok('pinch and zoom are left to the browser', await send(p, 100, { ctrlKey: true }) === false);
     ok('every flick event is held', (await p.evaluate(async () => { const r = []; for (let i = 0; i < 20; i++) { const e = new WheelEvent('wheel', { deltaY: -900, bubbles: true, cancelable: true }); document.body.dispatchEvent(e); r.push(e.defaultPrevented); } return r; })).every(Boolean));
-  })(),
-  (async () => { // the week carousel keeps its sideways moves
-    const p = await open('framework'); await p.evaluate(() => { const el = document.querySelector('.sow__stage'); L.scrollTo(el.getBoundingClientRect().top + scrollY - 200, { immediate: true }); }); await wait(900);
-    const at = await y(p), dot = () => p.evaluate(() => [...document.querySelectorAll('.sow__dot')].findIndex((d) => d.getAttribute('aria-current') === 'true')), d0 = await dot();
-    await p.evaluate(async () => { const el = document.querySelector('.sow__stage'); for (let i = 0; i < 10; i++) { el.dispatchEvent(new WheelEvent('wheel', { deltaX: 40, deltaY: 3, bubbles: true, cancelable: true })); await new Promise((r) => setTimeout(r, 16)); } }); await wait(1200);
-    ok('carousel moves sideways, page stays', await dot() === d0 + 1 && await y(p) === at, `${d0} to ${await dot()}`); await p.evaluate(() => document.querySelector('.sow__stage').dispatchEvent(new WheelEvent('wheel', { deltaY: 100, bubbles: true, cancelable: true }))); await wait(1000); ok('a wheel over the carousel scrolls the page', await y(p) === at + 100);
   })(),
   (async () => { // pins on Haven hold at the same place
     const at = []; for (const on of [false, true]) { const p = await open('haven', {}, on); at.push(await p.evaluate(async () => {

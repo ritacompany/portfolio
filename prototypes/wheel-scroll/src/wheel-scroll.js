@@ -28,11 +28,12 @@
       if (e.momentum === true || (dx && dy)) return say('pad');            // only a trackpad coasts or moves two ways at once
       if (e.deltaMode === 1) return say('wheel');                          // Firefox counts a wheel in lines
       const wd = Math.abs(e.wheelDeltaY || 0), three = Math.abs(wd - 3 * dy) <= 1.5;
-      if (wd && wd % 120 === 0 && !three) return say('wheel');             // Chrome: a wheel is 120 a notch whatever its pixels are
+      const zoom = window.devicePixelRatio || 1, notch = (n) => Math.abs(n - 120 * Math.round(n / 120)) <= 0.51 * zoom;
+      if (wd >= 20 && !three && (wd % 120 === 0 || notch(wd * zoom))) return say('wheel'); // Chrome: 120 a notch whatever its pixels are, less when zoomed in
       // Safari on a Mac: a wheel's speed comes in steps of 40/65536 px, a trackpad's in whole or half pixels
       const steps = dy * 1638.4, half = Math.abs(dy * 2 - Math.round(dy * 2)) < 1e-6;
       if (dy >= 3.9 && !half && Math.abs(steps - Math.round(steps)) < 1e-3) return say('wheel');
-      if (first && dy >= 40) return say('wheel');                          // fingers start small, a fast notch does not
+      if (first && dy >= 40 && !(three && half)) return say('wheel');                          // fingers start small, a fast notch does not
       if (three && half && dy && dy < 16) return say('pad');
       same = prev === dy ? same + 1 : 0; prev = dy;
       if (dy >= 16 && same >= 2) return say('wheel');                      // the same step again and again
@@ -57,6 +58,8 @@
       const at = lenis.animatedScroll, left = lenis.targetScroll - at, turned = left * d.deltaY < 0;
       const want = (turned ? 0 : left) + d.deltaY, max = lead();
       const to = at + Math.max(-max, Math.min(max, want));
+      // already moving (a link, a trackpad glide, a turn and back): keep only the speed that comes to rest at the target
+      if (v * (to - at) > 0 && Math.abs(v) > rate() * Math.abs(to - at)) v = rate() * (to - at);
       // never exactly 0: Lenis hands an empty event back to the browser, which would then scroll by itself
       d.deltaY = to - lenis.targetScroll || 0.001 * Math.sign(e.deltaY);
       next = true; queueMicrotask(() => { next = false; });                // Lenis starts the move in this same task
@@ -75,7 +78,7 @@
       v = (v - w * k * dt) * f;
       if ((d < 0 && x > this.to) || (d > 0 && x < this.to) || (Math.abs(x - this.to) < 0.5 && Math.abs(v) < 20)) { x = this.to; done = true; }
       const end = lenis.limit;
-      if (x < 0 || x > end) { x = Math.max(0, Math.min(end, x)); v = 0; }
+      if (x < 0 || x > end) { x = Math.max(0, Math.min(end, x)); done = true; } // the page got shorter on the way
       this.value = x;
       if (done) { v = 0; this.stop(); }
       if (this.onUpdate) this.onUpdate(x, done);

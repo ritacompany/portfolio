@@ -109,7 +109,7 @@
     else if (/^f$/i.test(k)) full(!f);
     else if (k === 'Escape') { if (!$('#menu').hidden) menu(false); else if (f) full(false); }
   }
-  addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) key(e.key); });
+  addEventListener('keydown', (e) => { if (!e.repeat && !e.metaKey && !e.ctrlKey && !e.altKey) key(e.key); });
 
   // ---- recorder: scroll on the box; 1.2 s of quiet ends a row and moves to the next. One slow click at a time needs longer.
   let run = [], runTimer = 0, sort = null;
