@@ -2,6 +2,8 @@
 
 The mouse, the turning objects and the words on the cards, live together on a copy of the real home page. It replaces the label that opened on the mouse with words on the card itself, under the arrow. Chadwick, 30 December: "i think we just need to combine these sessions somehow like instead of like keeping them divided". Everything they asked for is in `reports/work-section-2026-12-30/CHECKLIST.md`.
 
+Live page: https://claude.ai/artifact/8NoTHdBaX3vXXcaVqnFp5D (private to Chadwick). It keeps `tool/state`, `tool/sent`, `presets/` and `shapes/`.
+
 Nothing under `site/` is changed, nor the three tools it grew out of.
 
 ## What is here
