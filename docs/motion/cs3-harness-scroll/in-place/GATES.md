@@ -25,6 +25,6 @@ The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main
   EXPECT: USE_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=458d9551bb4d/16 entries; EXPECT=matched; output-sha256=2db3441b28bcd1c1af3770b714dd27b7693446fba8a98d274f7185f99597d339; output-bytes=7
 - [x] I5: looked at by eye through both joins and every stop, desktop and phone, and used by two fresh testers
-  EVIDENCE: 30 Dec, looked at at 1440 and 390 through every stop, at 768, 1024, 1920, 390 by 664 and 844 by 390 in parts. Two testers found eight faults between them, two of them the same: reloads, keys during play, the notes at 1024, buttons over words on a phone, a phone on its side, the page creeping with the notes open, a narrow window. All fixed, each now a check in `use`
+  EVIDENCE: 30 Dec, looked at at 1440 and 390 through every stop, at 768, 1024, 1920, 390 by 664 and 844 by 390 in parts. Two testers found seven different faults between them: reloads, keys during play, the notes at 1024, buttons over words on a phone, a phone on its side, the page creeping with the notes open, a narrow window. All fixed, each now a check in `use`
 - [x] I6: his canvas and his Flat board are at the versions they were before this work
   EVIDENCE: 30 Dec, the canvas is still at 1798073845-d989, the version read. The Flat board (1798565132-4cc0) was never opened for writing
