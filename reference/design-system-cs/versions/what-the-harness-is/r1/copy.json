@@ -1,0 +1,233 @@
+{
+ "A": {
+  "name": "One screen, start to finish",
+  "different": "It says what the harness is, then follows one new screen all the way through it.",
+  "passages": [
+   {
+    "id": "a1",
+    "eyebrow": "The harness",
+    "h40": "AI lets a small team like ours move fast, but you can't just step in and expect great results from it.",
+    "body": [
+     "AI can draw a whole screen for us, but it doesn't know what Mondai looks like or why we designed it that way. We have to tell it, and it forgets all of that when we start a new chat.",
+     "So we set up a harness, which is everything we put around the AI to help it do good work. It covers the instructions AI gets, the past decisions it can look up and the checks a screen goes through before it reaches me."
+    ],
+    "pic": "a1",
+    "plan": "The board seen from above with only the middle screen on it, empty. The ten parts arrive around it, outlines only, no names yet. AI is in the middle and the harness is what surrounds it.",
+    "moves": "The ten outlines draw in around the screen as the second paragraph is read, then hold still."
+   },
+   {
+    "id": "a2",
+    "eyebrow": "What happens to a screen",
+    "h40": "When we need a new screen for Mondai, a lot happens before I look at it, and there's more to do once I have.",
+    "steps": [
+     {
+      "t": "The brief",
+      "b": "We tell AI what the screen is for and which of our finished screens it should match. We also keep notes on why we've designed things the way we have, so it can read up on a decision before it starts."
+     },
+     {
+      "t": "The drawing",
+      "b": "AI draws it in our design file, where I can open the screen and change anything by hand."
+     },
+     {
+      "t": "The checks",
+      "b": "Before I see it, we check that everything on the screen comes from our design system. Another AI goes through it the way a fellow designer would, looking for anything confusing. Small mistakes get fixed here."
+     },
+     {
+      "t": "My review",
+      "b": "I look at whether it makes sense and feels like Mondai. Some of it I change myself, and the rest I talk through with AI. We do this as many times as it takes."
+     }
+    ],
+    "pic": "a2",
+    "plan": "One screen moving left to right through four stops: the clipboard, the empty screen where it gets drawn, the checkpoint and the final say. A line runs back from the last stop to the drawing.",
+    "moves": "The same small screen travels the line. It is blank at the brief, gets its buttons and text at the drawing, waits at the barrier until it lifts, then lands in front of me. It goes back once and comes round again."
+   },
+   {
+    "id": "a3",
+    "eyebrow": "What stays with me",
+    "h40": "I still make the design decisions, so part of setting this up was working out what AI should bring to me.",
+    "body": [
+     "Anything about taste comes to me. I get a few options and choose the one that feels right. I also decide on changes to how the product works. If it's something we've settled before, there's no need to ask me again."
+    ],
+    "pic": "a3",
+    "plan": "The final say, large: three options side by side, with me as the purple figure on the middle one.",
+    "moves": "The three options slide in, one is picked and the other two dim."
+   },
+   {
+    "id": "a4",
+    "pair": [
+     {
+      "t": "It keeps changing",
+      "b": "If I find myself giving the same note twice, we add it to the harness, so the next screen starts with it."
+     },
+     {
+      "t": "Where the idea comes from",
+      "b": "Harness engineering is a practice other teams use with AI too. Ours has ten parts, fitted to Mondai, which is still a young product, and to the way I design."
+     }
+    ]
+   }
+  ]
+ },
+ "B": {
+  "name": "Someone new on the team",
+  "different": "It explains the harness through something every design lead knows: getting a new designer started.",
+  "passages": [
+   {
+    "id": "b1",
+    "eyebrow": "The harness",
+    "h40": "When a designer joins a team, someone has to show them how things are done. We have to do that for AI too.",
+    "body": [
+     "And we have to do it every time, because AI starts each new chat without remembering the last one. It doesn't know which colours we use or what we decided last week.",
+     "What we've built to get it up to speed is called a harness. It sits around the AI and holds the things I'd otherwise be explaining over and over."
+    ],
+    "pic": "b1",
+    "plan": "The empty screen on its own in a lot of black, tipped, with nothing around it.",
+    "moves": "Nothing for a moment, so the emptiness is felt. Then the outlines of the ten parts rise around it."
+   },
+   {
+    "id": "b2",
+    "eyebrow": "Getting AI started",
+    "h40": "I'd set a new designer up with a few things before their first screen. The harness does that for AI.",
+    "cards": [
+     {
+      "t": "A brief",
+      "b": "I'd tell a new designer what the screen is for and show them the closest one we've already made. For AI, we put that in a brief.",
+      "art": [
+       "the-briefing"
+      ]
+     },
+     {
+      "t": "Someone to ask",
+      "b": "They'd want to know why a page looks the way it does. We write our decisions down with the reasons, so AI can look them up.",
+      "art": [
+       "the-notebook"
+      ]
+     },
+     {
+      "t": "The same parts",
+      "b": "They'd need our components, so they wouldn't have to draw a button from scratch. We point AI to those as well, and it draws in our design file so I can open a screen and change it by hand.",
+      "art": [
+       "the-toolbox"
+      ]
+     },
+     {
+      "t": "A second look",
+      "b": "I'd ask them to show the screen to another designer before me. For a screen AI drew, the second look comes from another AI. We also check that it matches our design system.",
+      "art": [
+       "the-checkpoint"
+      ]
+     }
+    ],
+    "plan": "Four of the drawings, one to a card: the clipboard, the notebook, the toolbox and the checkpoint.",
+    "moves": "Each drawing makes its own small move as its card comes in: the clip closes, a page turns, the lid opens, the barrier lifts. One screen passes from card to card and gains a little each time.",
+    "pic": "b2"
+   },
+   {
+    "id": "b3",
+    "eyebrow": "My part",
+    "h40": "Once it's been through all that, I review the screen the way I'd review anyone's work on the team.",
+    "body": [
+     "I check that it makes sense to use and feels like Mondai. I'll move things around in the file and say what I'd change, then AI does another version. It's finished when I approve it.",
+     "AI can also ask me things while it's still drawing. If it's a matter of taste, I get a few options to choose from, and anything that changes how the product works is my decision."
+    ],
+    "pic": "b3",
+    "plan": "The final say beside the finished screen, with a line that loops from me back to the drawing.",
+    "moves": "The screen lands in front of me, a note goes back along the line and the screen returns changed."
+   },
+   {
+    "id": "b4",
+    "pair": [
+     {
+      "t": "It keeps growing",
+      "b": "When I give the same feedback twice, we add it to the harness so I don't have to say it a third time."
+     },
+     {
+      "t": "Where it comes from",
+      "b": "This is called harness engineering, and other teams use it with AI too. Ours has ten parts. We shaped it around our product, how early we are and how I like to design."
+     }
+    ]
+   }
+  ]
+ },
+ "C": {
+  "name": "From the middle out",
+  "different": "One picture explains it, from your own talk slide: AI in the middle, the harness around it, you on the edge.",
+  "passages": [
+   {
+    "id": "c1",
+    "eyebrow": "The harness",
+    "h40": "AI can draw us a screen in minutes once we've told it what it needs to know, and that part is up to us.",
+    "body": [
+     "The setup we use for that is called a harness. It gives AI what it needs to know about Mondai, and it's where we check the work before it comes to me for a decision."
+    ],
+    "pic": "c1",
+    "plan": "The whole idea in one picture: the empty screen in the middle, a ring around it holding the ten drawings, and mine at the bottom edge with the purple figure.",
+    "moves": "It builds from the middle out: the screen, then the ring, then me."
+   },
+   {
+    "id": "c2",
+    "eyebrow": "AI on its own",
+    "h24": "If I opened a new chat and asked for a Mondai screen, AI would only have my message to go on.",
+    "body": [
+     "It wouldn't know that we have our own components, or that we only use green where we want people to look. It wouldn't remember what I told it yesterday either."
+    ],
+    "pic": "c2",
+    "plan": "Close on the middle of the same picture: the empty screen alone, with the ring gone.",
+    "moves": "The view goes in on the screen while the ring fades out."
+   },
+   {
+    "id": "c3",
+    "eyebrow": "What we put around it",
+    "h24": "So we give it what it's missing before it starts, and we look over the screen before it comes to me.",
+    "groups": [
+     {
+      "t": "Before",
+      "b": "We give it a brief and the rules for the job. Our past decisions are written down with their reasons, so it can see why a page looks the way it does.",
+      "art": [
+       "the-briefing",
+       "the-notebook"
+      ]
+     },
+     {
+      "t": "During",
+      "b": "AI draws in our design file, where I can open the screen and change it by hand.",
+      "art": [
+       "the-toolbox",
+       "the-conductor"
+      ]
+     },
+     {
+      "t": "After",
+      "b": "Another AI reviews the screen for anything confusing, and we check that it matches our design system. Mistakes we find get fixed before my review.",
+      "art": [
+       "the-checkpoint"
+      ]
+     }
+    ],
+    "pic": "c3",
+    "plan": "The ring again, lit in three groups: before, during and after the drawing.",
+    "moves": "One screen goes around the ring. Each group lights as the screen reaches it."
+   },
+   {
+    "id": "c4",
+    "eyebrow": "Where I come in",
+    "h24": "I review every screen, and it isn't done until I'm happy with it.",
+    "body": [
+     "I change what needs changing and send it back for another round. Questions of taste come to me too, and so does anything that would be hard to undo.",
+     "The harness changes along the way. If I keep repeating a note, we add it, so the next screen already follows it."
+    ],
+    "pic": "c4",
+    "plan": "Close on the edge of the ring, on me, with the line that carries a screen back in.",
+    "moves": "A screen comes out to me and goes back in. On the second pass it comes out finished."
+   },
+   {
+    "id": "c5",
+    "pair": [
+     {
+      "t": "Where it comes from",
+      "b": "This kind of setup is called harness engineering, and other teams building with AI use it too. Ours has ten parts, fitted to a product that's still early and to the way I design."
+     }
+    ]
+   }
+  ]
+ }
+}

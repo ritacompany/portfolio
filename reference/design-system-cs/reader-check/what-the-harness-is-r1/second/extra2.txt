@@ -1,0 +1,56 @@
+V1.S2 | A | stock claim with a "but you can't just" turn, "expect great results" is stiff
+V1.S5 | A | tidy definition phrase "everything we put around the AI to help it do good work"
+V1.S6 | B, C | lists what the harness contains: instructions, decision lookup and checks
+V1.S9 | B | heading names a step in the machine's process
+V1.S11 | B | told as notes the AI reads up on before starting
+V1.S15 | C | design system compliance check is setup detail
+V1.S16 | B | describes what the second agent does
+V1.S17 | C | where small mistakes get fixed is inner detail
+V1.S30 | A | stock section label
+V1.S33 | A, C | "each one has its own job" is a slogan-like clause and the part count is inner detail
+V1.S34 | C | internal part name
+V1.S35 | C | internal part name
+V1.S36 | C | internal part name
+V1.S37 | C | internal part name
+V1.S38 | C | internal part name
+V1.S39 | C | internal part name
+V1.S40 | C | internal part name
+V1.S41 | C | internal part name
+V1.S42 | C | internal part name
+V1.S43 | C | internal part name
+V2.S7 | B | told as what the harness holds around the AI
+V2.S9 | A | two matching clauses, "a new designer would need... and AI needs the same ones"
+V2.S12 | A | neat mirror of the previous sentence with a stiff "the same things in it"
+V2.S15 | B | decisions written so AI can look them up
+V2.S18 | A | mirrored "AI gets the same ones" formula joined to a second point
+V2.S21 | A, B, C | mirrored "AI gets its second look" formula that reports the agent and system checks
+V2.S34 | A, C | "each one has its own job" is slogan-like and the part count is inner detail
+V2.S35 | C | internal part name
+V2.S36 | C | internal part name
+V2.S37 | C | internal part name
+V2.S38 | C | internal part name
+V2.S39 | C | internal part name
+V2.S40 | C | internal part name
+V2.S41 | C | internal part name
+V2.S42 | C | internal part name
+V2.S43 | C | internal part name
+V2.S44 | C | internal part name
+V3.S3 | A | slogan-like reversal "the work is in everything we set up around that"
+V3.S5 | A, B | three matching "how" clauses describing what the setup does
+V3.S6 | A | abstract diagram label nobody would say aloud
+V3.S10 | A | abstract diagram label paired with "In the middle"
+V3.S11 | A | two matching "before" clauses, neatly balanced
+V3.S13 | B | told as what the AI is handed
+V3.S18 | B, C | reports the agent review and system check
+V3.S19 | C | pre-review fixing is inner detail
+V3.S29 | A, C | "each one has its own job" is slogan-like and the part count is inner detail
+V3.S30 | C | internal part name
+V3.S31 | C | internal part name
+V3.S32 | C | internal part name
+V3.S33 | C | internal part name
+V3.S34 | C | internal part name
+V3.S35 | C | internal part name
+V3.S36 | C | internal part name
+V3.S37 | C | internal part name
+V3.S38 | C | internal part name
+V3.S39 | C | internal part name

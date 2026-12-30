@@ -1,0 +1,48 @@
+V1.S2 | A | "you can't just step in and expect great results" is a stiff set-up and turn
+V1.S6 | B | lists what the AI is given and what a screen passes through instead of what I do
+V1.S8 | A | two matching clauses, before I look and once I have
+V1.S17 | C | where small mistakes get fixed is an inner detail
+V1.S22 | A | "What stays with me" is a stiff label nobody would say aloud
+V1.S27 | C | the rule for not asking twice is an inner detail
+V1.S33 | A, C | two matching clauses, and the part count is not needed for the idea
+V1.S34 | C | name of an inner part a stranger does not need
+V1.S35 | C | name of an inner part a stranger does not need
+V1.S36 | C | name of an inner part a stranger does not need
+V1.S37 | C | name of an inner part a stranger does not need
+V1.S38 | C | name of an inner part a stranger does not need
+V1.S39 | C | name of an inner part a stranger does not need
+V1.S40 | C | name of an inner part a stranger does not need
+V1.S41 | C | name of an inner part a stranger does not need
+V1.S42 | C | name of an inner part a stranger does not need
+V1.S43 | C | name of an inner part a stranger does not need
+V2.S9 | A | neat mirrored clauses, a designer needs things and AI needs the same
+V2.S12 | A | repeats the mirrored "same things" turn
+V2.S18 | A | same mirrored "AI gets the same ones" turn
+V2.S21 | A | "AI gets its second look from another AI" is a stiff phrase
+V2.S34 | A, C | two matching clauses, and the part count is not needed for the idea
+V2.S35 | C | name of an inner part a stranger does not need
+V2.S36 | C | name of an inner part a stranger does not need
+V2.S37 | C | name of an inner part a stranger does not need
+V2.S38 | C | name of an inner part a stranger does not need
+V2.S39 | C | name of an inner part a stranger does not need
+V2.S40 | C | name of an inner part a stranger does not need
+V2.S41 | C | name of an inner part a stranger does not need
+V2.S42 | C | name of an inner part a stranger does not need
+V2.S43 | C | name of an inner part a stranger does not need
+V2.S44 | C | name of an inner part a stranger does not need
+V3.S3 | A | slogan-like reversal of the sentence before
+V3.S5 | A | three matching "how" clauses
+V3.S6 | A | "In the middle" is a stiff label nobody would say aloud
+V3.S10 | A | "Around it" is a stiff label that only mirrors the one before
+V3.S19 | C | when mistakes get fixed is an inner detail
+V3.S29 | A, C | two matching clauses, and the part count is not needed for the idea
+V3.S30 | C | name of an inner part a stranger does not need
+V3.S31 | C | name of an inner part a stranger does not need
+V3.S32 | C | name of an inner part a stranger does not need
+V3.S33 | C | name of an inner part a stranger does not need
+V3.S34 | C | name of an inner part a stranger does not need
+V3.S35 | C | name of an inner part a stranger does not need
+V3.S36 | C | name of an inner part a stranger does not need
+V3.S37 | C | name of an inner part a stranger does not need
+V3.S38 | C | name of an inner part a stranger does not need
+V3.S39 | C | name of an inner part a stranger does not need
