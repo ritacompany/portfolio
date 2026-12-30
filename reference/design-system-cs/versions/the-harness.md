@@ -417,3 +417,10 @@ The two boards: the first shows AI in the middle with ten blank boxes around it,
 Not on the canvas yet. The reader check on these words has not run (sub-agent limit), and the canvas waits for Chadwick's yes in this chat.
 
 Checked after building round 9: the archive of Chadwick's build chats (March to September) never mentions the harness, which came later. It does back the line that AI starts each new chat without what came before, since that was a standing problem from May on. No words changed.
+
+### Round 9, the look
+
+Chadwick on the page: "Can you please make this look a little bit more like my portfolio case studies? Because I can see some things here that aren't quite matching up". The first page took its type from the scroll page's stylesheet and its layout from the canvas artboards, not from the built case studies. `harness-r9/page.mjs` now reads the site's tokens and follows the framework page: headlines on different grid columns, a narrow column of text beside a picture that runs off the right edge, step names as numbered capital labels, a hairline and the same space between sections, no outlined boxes added. It is at https://claude.ai/artifact/D2JY4Vn1ep5F5Eu6ywaoeS in place of round 1, which stays in `what-the-harness-is/r1/`.
+
+Readers, three runs (`../reader-check/harness-r9/`): the opening passes apart from the line on other teams using harness engineering, which all three called background. It stays because Chadwick asked for where the idea comes from. All three explained the harness back correctly. None could tell who checks a screen against the design system.
+The parts after the opening now repeat it: the rounds, the second AI and the design system check in the cycle and the checkpoint. They were left word for word. They need a trim before round 9 goes on the canvas, and `harness-r9/build.py` still draws the older layout of the opening.

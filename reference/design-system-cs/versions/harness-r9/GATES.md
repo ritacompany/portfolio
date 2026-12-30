@@ -13,8 +13,8 @@ Scope: version A with a full opening. Everything from the ten part picture on st
   EXPECT: ROUND9_OK
   EVIDENCE: ROUND9_OK, 30 Dec
 - [ ] G3: three cold readers passed the exact words on the artboard
-  EVIDENCE: pending, not run: the sub-agent limit was reached
-- [ ] G4: a fresh reader who saw only the page down to the end of the opening explains the harness back correctly, with no hint
-  EVIDENCE: pending, not run: the sub-agent limit was reached
+  EVIDENCE: run, not met. The opening passes apart from one line kept on purpose; the round 8 parts after it repeat the opening and were flagged
+- [x] G4: a fresh reader who saw only the page down to the end of the opening explains the harness back correctly, with no hint
+  EVIDENCE: three fresh readers, explain-back-1 to 3 in the reader-check folder, scored by the author
 - [ ] G5: on the canvas after Chadwick's yes in this chat, with the Master unchanged
   EVIDENCE: pending

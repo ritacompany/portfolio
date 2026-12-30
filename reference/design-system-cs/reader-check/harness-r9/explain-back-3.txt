@@ -1,0 +1,20 @@
+The last big topic is something the author calls "the harness".
+
+What it is: everything they put around the AI so it does good work when designing screens for their app, Mondai (an AI guide for newcomers from underrepresented backgrounds getting into tech). That means the instructions given to the AI, a record of past design decisions kept for it, and checks run on a screen before the author sees it.
+
+Why it was needed: AI lets a small team move fast and can draw a whole screen, but it doesn't know what Mondai looks like or why it was designed that way. You have to tell it, and it forgets all of it when you start a new chat. They say other teams do this too ("harness engineering") and they fitted it to their young product and to how the author works.
+
+What happens to a screen, four steps:
+1. The brief: the AI is told what the screen is for and which finished screen it should match. It can read notes on why things were designed as they are before starting.
+2. The drawing: the AI draws it in the design file, where the author can open it and change anything by hand.
+3. The checks: before the author sees it, "we" check that everything on the screen comes from the design system (their shared set of building blocks and rules), and another AI reviews it like a fellow designer, looking for anything confusing. Small mistakes get fixed.
+4. The review: the author goes through the screen in the file, changes some things and talks the rest through with AI.
+If the author wants changes, it goes round again.
+
+What the author does: gives the direction at the start, reviews at the end, and decides when a screen is finished.
+
+Unsure or guessed:
+- Who "we" is in the checks step: the author plus AI, the team, or something automatic.
+- Who does the writing of the brief (I assume the author).
+- "Go around again": whether it restarts from the brief or a later step.
+- Whether the harness is one tool or just a collection of habits and files. I read it as the latter.

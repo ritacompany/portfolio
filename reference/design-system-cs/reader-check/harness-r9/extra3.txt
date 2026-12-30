@@ -1,0 +1,25 @@
+V1.S2 | A | "you can't just step in and expect great results" is stock advice phrasing
+V1.S5 | A | "everything we put around the AI to help it do good work" reads as a tidy glossary definition
+V1.S6 | A | neat three part list expanding the definition
+V1.S8 | C | that other teams use harness engineering is not needed to follow the idea
+V1.S28 | A | "The safety net" is a catchy metaphor label
+V1.S28 | C | bare part name of the setup
+V1.S29 | C | bare part name of the setup
+V1.S30 | C | bare part name of the setup
+V1.S31 | A | "The toolbox" is a stock metaphor label
+V1.S31 | C | bare part name of the setup
+V1.S32 | A | "The notebook" is a stock metaphor label
+V1.S32 | C | bare part name of the setup
+V1.S33 | A | "The conductor" is a slogan like metaphor
+V1.S33 | C | bare part name of the setup
+V1.S34 | C | bare part name of the setup
+V1.S35 | A | "The test drive" is a catchy metaphor label
+V1.S35 | C | bare part name of the setup
+V1.S36 | A | "The final say" is a slogan like label
+V1.S37 | C | bare part name of the setup
+V1.S38 | A | "like it would on any team" is a tacked on comparison
+V1.S43 | B | told as what the second AI does before the designer, though it could open on the designer's time
+V1.S49 | B | follows what the check does before a screen reaches the designer
+V1.S57 | A | "Decisions I make" is set up as a mirrored pair with "Decisions AI makes"
+V1.S61 | A | mirrored half of the paired headings
+V1.S64 | C | that AI looks up facts is an inner detail

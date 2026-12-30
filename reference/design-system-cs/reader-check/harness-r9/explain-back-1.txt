@@ -1,0 +1,22 @@
+The last main topic is what the author calls a "harness".
+
+What it is: everything they put around the AI to help it do good work when it designs screens for their app, Mondai. It is the instructions they give it, a record of past design decisions kept for it, and checks run on each screen before the author sees it.
+
+Why it was needed: AI lets a small team move fast, but you can't just ask and expect good results. It can draw a whole screen, but it doesn't know what Mondai looks like or why it was designed that way. You have to tell it, and it forgets when you start a new chat.
+
+What happens to a screen (four steps):
+1. The brief. The AI is told what the screen is for and which finished screen it should match. It can read notes on why past design choices were made before it starts.
+2. The drawing. The AI draws the screen in the design file, where the author can open it and change anything by hand.
+3. The checks. Before the author sees it, someone checks that everything on the screen comes from the design system (their standard kit of parts, colours and type). A second AI looks it over like a fellow designer would, hunting for anything confusing. Small mistakes get fixed.
+4. The review. The author goes through the screen, changes some things themselves and talks the rest through with the AI.
+If the author wants more changes, it goes round again.
+
+What the author does: sets the direction at the start, reviews at the end, and decides when a screen is finished.
+
+Unsure or guessed:
+- "We check that everything comes from our design system": the page does not say who "we" is or whether a person, the AI or an automatic tool does that check.
+- Who fixes the small mistakes is not said; I guess the AI.
+- "Another AI" implies a second AI separate from the one that drew it; how it is set up is not explained.
+- "We" suggests a team, but what anyone other than the author does in these steps is not said.
+- "Go around again": unclear whether it restarts at the brief or at the drawing.
+- I took "Where I come in" to be part of the harness topic, not a topic of its own.
