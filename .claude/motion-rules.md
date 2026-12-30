@@ -64,6 +64,17 @@ Making a video in HyperFrames:
 - Animate transform, opacity and clip path only. Reserve every frame's final size before it reveals.
 - Entrances fire once. Anything a visitor triggers reverses from where it is.
 
+## Mouse wheel and trackpad (added 30 Dec 2026)
+- Anything tied to scroll is tried with a mouse wheel as well as a trackpad before Chadwick sees it. They are different: a wheel
+  arrives in kicks and a flick piles up thousands of pixels.
+- Try at least one slow notch, a steady scroll, a hard flick (12 events of 400 px, 25 ms apart), a flick that lands inside the piece and a
+  notch back the other way. `prototypes/wheel-scroll/checks/lib.mjs` has `drive` for this.
+- It passes when the piece ends in the right state after each one, nothing holds the screen half finished and it can be followed at the site's top scroll speed.
+- A change to the scroll itself is checked for speed and for distance: a flick must take longer and still end where it did.
+  Their own flicks are in `prototypes/wheel-scroll/checks/own-mouse.json`.
+- Speed is limited once, at the page's scroll, never piece by piece. Do not lag a move behind a block that holds the screen.
+  Why, and the setting: `docs/motion/wheel-scroll/RESEARCH.md`.
+
 ## Clip: the render contract
 - Every clip is a pure function of time or scroll progress. window.seek(t) paints frame t.
 - No setTimeout, no carried state between frames, no CSS transitions in render mode. requestAnimationFrame
