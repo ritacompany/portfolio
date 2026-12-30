@@ -16,8 +16,8 @@ export class FreeLaptop extends Turning {
   get() { const bg = wallpaper(this.player.S, this.shape || 1.54); this.big = kit(this.art, bg); this.tiny = kit(this.art, bg, true); this.shown = ''; }
   // how far the screen is turned from your eye, in degrees, worked out from the pose and not from the last picture
   away(S, own) { const lid = this.groups.lid; lid.updateMatrix(); const q = this.pose(S, 0), a = new THREE.Quaternion(), n = new THREE.Vector3(0, 0, 1).transformDirection(lid.matrix); if (own) q.multiply(a.setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(own.ry))).multiply(a.setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(own.rx))); return THREE.MathUtils.radToDeg(n.applyQuaternion(q).angleTo(this.camera.position.clone().sub(this.mid))); }
-  // move the clock and put that moment on the screen. Less motion: always the finished week, still
-  play(dt, see) { const P = this.player, ran = see.still ? false : P.tick(dt, see); if (see.still) P.t = P.p.done + .5; if (see.on) this.show(); return ran; }
-  show() { if (!this.big) return; const P = this.player, key = P.name; if (key === this.shown) return; this.shown = key; this.drawn++; draw(this.ink, this.screen.width, this.screen.height, P.t, P.S, this.big); this.tex.needsUpdate = true; draw(this.dot, 32, 24, P.t, P.S, this.tiny); this.small = this.dot.getImageData(0, 0, 32, 24).data; this.airKey = ''; }
+  // move the clock and put that moment on the screen. Less motion: the M, and the finished week at once when the card is highlighted
+  play(dt, see) { const P = this.player, ran = see.still ? false : P.tick(dt, see); if (see.still) { P.held = null; P.t = see.lit ? P.p.done + .5 : 0; } if (see.on) this.show(); return ran; }
+  show() { if (!this.big) return; const P = this.player, key = P.name; if (key === this.shown) return; this.shown = key; this.drawn++; draw(this.ink, this.screen.width, this.screen.height, P.t, P.S, this.big, P.content); this.tex.needsUpdate = true; draw(this.dot, 32, 24, P.t, P.S, this.tiny, P.content); this.small = this.dot.getImageData(0, 0, 32, 24).data; this.airKey = ''; }
   get moment() { return this.shown; }
 }

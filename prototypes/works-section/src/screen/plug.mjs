@@ -1,6 +1,23 @@
-// The lines that put the screen into the turntable (../../../work-animations/src/home.js), as exact replacements on a copy, so the build
-// stops when that file changes. They are the laptop screen session's own, without the one that slowed the turning down.
-import { PLUG } from '../../../laptop-screen/plug.mjs';
-const MINE = PLUG.filter(([a]) => !a.startsWith('const soft =')).map(([a, b]) => [a, b.replace("from './laptop.js'", "from './screen/laptop.js'").replace('L?.player.restart()', 'L?.player.again(); if (m.face !== undefined) O.face = m.face').replace('L?.player.show()', 'L?.player.show(m.show)')]);
-MINE.push(['const met = !!(c.over || c.auto || c.focus), goes', 'const met = !!(c.over || c.auto || c.focus || (O.face && c === lap)), goes']); // the tool can hold the laptop still, facing you
-export const plug = (s) => { if (MINE.length !== PLUG.length) throw new Error('the plug changed, look again'); for (const [a, b] of MINE) { if (s.split(a).length !== 2) throw new Error('home.js of the turntable changed, so look again: ' + a); s = s.replace(a, () => b); } return s.replaceAll("from './rule.js'", "from '../../work-animations/src/rule.js'").replaceAll("from './turns.js'", "from '../../work-animations/src/turns.js'"); };
+// The lines that go into a copy of the turntable (../../../work-animations/src/home.js), as exact replacements, so the build stops when that
+// file changes. Plugging this in for good means making these edits there.
+const LINES = [
+  // the laptop's screen: it rests on the M and plays while the card is highlighted. Without a mouse the card in the middle of the window counts as that
+  ["import { FreeLaptop, Laptop, TODAY, clean, renderer } from './laptop.js';", "import { FreeLaptop, Laptop, TODAY, clean, renderer } from './screen/laptop.js';"],
+  ['w, h, c.o.v.toFixed(3), stats.look].join()', 'w, h, c.o.v.toFixed(3), stats.look, L.moment].join()'],
+  ['busy ||= going; let by = false;', "busy ||= going; if (L) { const away = L.away(O.laptop, own(lap)), r = lap.el.getBoundingClientRect(), near = Math.abs(r.top + r.height / 2 - innerHeight / 2) < innerHeight * .28; busy = L.play(reduced ? 0 : dt * O.rate / 1000, { on: lap.on, away, still: reduced, lit: O.touch ?? !mouse ? near && away < 75 : !!(lap.over || lap.auto || lap.focus) }) || busy; } let by = false;"],
+  ["toggle('is-hover', !!(c.over || c.auto)); if (reduced) return;", "toggle('is-hover', !!(c.over || c.auto)); if (reduced) { kick(); return; }"],
+  ['Laptop.setToday(L, TODAY); stand();', "Laptop.setToday(L, TODAY); L.fresh = () => { drawnAs = ''; kick(); }; L.setScreen(O.screen || {}); stand();"],
+  ['let again = false; if (m.rule)', "let again = false; if (m.touch !== undefined) O.touch = m.touch ? true : undefined; if (m.screen) { O.screen = m.screen; L?.setScreen(m.screen); } if (m.restart) L?.player.restart(); if (m.show) L?.player.show(m.show); if (m.size) { O.size = m.size; drawnAs = phoneAs = ''; if (L) fit(); } if (m.rule)"],
+  // the objects' sizes, over what the site gives them. The two that are drawn by the graphics card get more pixels, so bigger is not blurry
+  ["const O = { turn: 'spin',", "const O = { size: { lap: 1, square: 1, phone: 1 }, turn: 'spin',"],
+  ["maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '' }); }", "maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '', transform: O.size.lap === 1 ? '' : `scale(${O.size.lap})`, transformOrigin: `50% ${((lap.el.querySelector('.wg-card__kind').getBoundingClientRect().bottom + lap.el.querySelector('.wg-card__tags').getBoundingClientRect().top) / 2 - c.top - top).toFixed(1)}px` }); }"],
+  ['dpr = Math.min(devicePixelRatio, 2) / (stats.rough', 'dpr = Math.min(devicePixelRatio, 2) * Math.max(1, O.size.lap) / (stats.rough'],
+  ['s = sh ? size(p) : 1 + .035 * p, high', 's = (sh ? size(p) : 1 + .035 * p) * O.size.square, high'],
+  ['flat.style.transform = p || tip || turned || up ?', 'flat.style.transform = p || tip || turned || up || s !== 1 ?'],
+  ['D.renderer.domElement.style.opacity = c.o.v; if (key === phoneAs)', "D.renderer.domElement.style.opacity = c.o.v; if (phoneSize !== O.size.phone) { phoneSize = O.size.phone; D.renderer.domElement.style.transform = phoneSize === 1 ? '' : `scale(${phoneSize})`; D.renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * Math.max(1, phoneSize)); phoneAs = ''; } if (key === phoneAs)"],
+  ["let D = null, REST = null, phoneAs = '',", "let phoneSize = 1, D = null, REST = null, phoneAs = '',"],
+  // a scroll's spin eases in and has a fastest speed it nears softly, so a hard scroll does not whip the objects round
+  ['const v = Math.abs(ds) < .6 ? clamp(ds / dt * O.rule.drive, -4, 4) : 0,', 'const top = O.rule.top || 4, v = Math.abs(ds) < .6 ? top * Math.tanh(ds / dt * O.rule.drive / top) : 0,'],
+  ['(more ? .05 :', '(more ? O.rule.rise || .05 :'],
+];
+export const plug = (s) => { for (const [a, b] of LINES) { if (s.split(a).length !== 2) throw new Error('home.js of the turntable changed, so look again: ' + a); s = s.replace(a, () => b); } return s.replaceAll("from './rule.js'", "from '../../work-animations/src/rule.js'").replaceAll("from './turns.js'", "from '../../work-animations/src/turns.js'"); };

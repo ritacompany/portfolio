@@ -68,9 +68,13 @@ Scope: every line of reports/work-section-2026-12-30/CHECKLIST.md. Written befor
   EVIDENCE: 30 Dec, two Sonnet testers in a real browser on copies of the page, 103 and 82 steps. Seven findings, two of them shared; all fixed but a duplicate preset name, which is named in the log
 - [x] G18: C6. What Chadwick saved in the tools before came along or is named as left behind
   EVIDENCE: 30 Dec, both stores read. The mouse in tool/state is the same as the pick this tool starts from; state4 and sent4 of the works tool gave the turning. Left behind is named in README.md
-- [x] G19: C1. The laptop's screen is in the tool with the look Chadwick picked (B, the week on green): the whole window always in view, told while it faces you, every control felt, still with less motion
+- [ ] G19: C1. The laptop's screen is in the tool with the look Chadwick picked (B, the week on green): the M until the card is highlighted and again after, the whole window always in view, every control felt, still with less motion
   CHECK: node checks/screen.cjs
   EXPECT: screen passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section; path=8af66c1eaf3a/16 entries; EXPECT=matched; output-sha256=f7931f56735df03726fc389d51234df10e140f942de2c6cfb25a37e0811ec748; output-bytes=120
+- [ ] G21: F2, F3, F4, F5. A flick of their own mouse goes as far as before and moves the page like their trackpad, up and down; the objects start softly and have a fastest spin; each object has its size; the cats are even above and below
+  CHECK: node checks/scroll.cjs
+  EXPECT: scroll passed
+  EVIDENCE: pending
 - [ ] G20: Chadwick has felt it and answered. Theirs to close
   EVIDENCE: pending

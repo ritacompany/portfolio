@@ -5,9 +5,9 @@
 // small panel with three choices, only the active item can be completed, a done item turns dim and the system makes the next one active.
 // Everything is in units: the screen is always 1000 wide.
 import { spring, clamp, lerp, range, cubicBezier, rng, UI, TYPE } from '../../../../site/lib/motion.js';
-export const DEFAULTS = { on: true, bg: 'gradient', c1: '#39f145', c2: '#0c7a3c', c3: '#04150b', angle: 123, mid: 45, noise: 45, grain: 2, size: 100, round: 11, line: 100, bars: 100, accent: '#39f145', event: '#c044f0', page: '#070807', wait: 1, speed: 100, hold: 2.5, hand: 100 };
-const LIMITS = { angle: [0, 360], mid: [5, 95], noise: [0, 100], grain: [1, 8], size: [60, 108], round: [0, 48], line: [40, 260], bars: [40, 220], wait: [.2, 5], speed: [40, 250], hold: [.5, 10], hand: [0, 200] };
-export const tidy = (s = {}) => { const o = { ...DEFAULTS }; for (const k in LIMITS) if (s[k] !== null && s[k] !== '' && Number.isFinite(+s[k])) o[k] = clamp(+s[k], ...LIMITS[k]); for (const k of ['c1', 'c2', 'c3', 'accent', 'event', 'page']) if (/^#[0-9a-f]{6}$/i.test(s[k])) o[k] = s[k]; if (/^(flat|gradient)$/.test(s.bg)) o.bg = s.bg; if (s.on !== undefined) o.on = !!s.on; return o; };
+export const DEFAULTS = { on: true, bg: 'gradient', c1: '#39f145', c2: '#0c7a3c', c3: '#04150b', angle: 123, mid: 45, noise: 45, grain: 2, size: 100, round: 11, line: 100, bars: 100, accent: '#39f145', event: '#c044f0', page: '#070807', wait: .3, speed: 100, hold: 2.5, end: 'stay', hand: 100 };
+const LIMITS = { angle: [0, 360], mid: [5, 95], noise: [0, 100], grain: [1, 8], size: [60, 108], round: [0, 48], line: [40, 260], bars: [40, 220], wait: [0, 3], speed: [40, 250], hold: [.5, 10], hand: [0, 200] };
+export const tidy = (s = {}) => { const o = { ...DEFAULTS }; for (const k in LIMITS) if (s[k] !== null && s[k] !== '' && Number.isFinite(+s[k])) o[k] = clamp(+s[k], ...LIMITS[k]); for (const k of ['c1', 'c2', 'c3', 'accent', 'event', 'page']) if (/^#[0-9a-f]{6}$/i.test(s[k])) o[k] = s[k]; if (/^(flat|gradient)$/.test(s.bg)) o.bg = s.bg; if (/^(stay|again)$/.test(s.end)) o.end = s.end; if (s.on !== undefined) o.on = !!s.on; return o; };
 const SOFT = cubicBezier(.65, 0, .35, 1), OUT = cubicBezier(.25, 1, .5, 1), GREEN = '#3af146', PW = 2048, PH = 1330;
 const reach = (p) => { p = clamp(p); return p * p * p * (10 + p * (6 * p - 15)); }; // how a hand moves
 
@@ -19,7 +19,7 @@ export function plan(S) {
 export const pace = (t, S, p = plan(S)) => (t < p.m || (t >= p.done && t < p.shut) ? 1 : S.speed / 100);
 // what is true in the product at this moment; the checks read this
 export const facts = (t, S, p = plan(S)) => ({ window: t >= p.open && t < p.back, panel: t >= p.menu && t < p.mark + .15, done: t >= p.tick && t < p.back, active: t < p.tick ? 'tuesday' : t < p.next ? '' : 'thursday' });
-export const name = (t, S, p = plan(S)) => (!S.on || t <= p.m || t >= p.end ? 'm' : t >= p.done + .4 && t < p.shut ? 'done' : t.toFixed(4)); // the same picture has the same name, so nothing is drawn twice
+export const name = (t, S, p = plan(S), c = t) => (!S.on || t <= p.m || t >= p.end ? 'm' : t >= p.done + .4 && t < p.shut ? 'done' : t.toFixed(4) + (c === t ? '' : ' ' + c.toFixed(4))); // the same picture has the same name, so nothing is drawn twice
 
 // ---- the background: one colour or a gradient, with noise on either
 const canvas = (w, h, cpu) => { const c = document.createElement('canvas'); c.width = Math.max(1, Math.round(w)); c.height = Math.max(1, Math.round(h)); c.g = c.getContext('2d', { willReadFrequently: !!cpu }); c.g.imageSmoothingQuality = 'high'; return c; };
@@ -65,22 +65,22 @@ const place = (h, S) => { const k = Math.min(1, (h - 78) / WH) * S.size / 100; r
 const ICON = 60, dockAt = (h, i = 2) => [500 - 2.5 * ICON - 28 + i * (ICON + 14), h - 24 - ICON];
 const mark = (g, K, x, y, w, h, r) => { g.save(); box(g, x, y, w, h, r); g.clip(); g.fillStyle = GREEN; g.fillRect(x, y, w, h); const s = Math.min(w / PW, h / PH), k = w > 900 ? s : lerp(s * .92, s, range(w, ICON, 1000)); g.drawImage(K.art, x + (w - PW * k) / 2, y + (h - PH * k) / 2, PW * k, PH * k); g.restore(); };
 function dock(g, K, h, S, down, noMark) { const [x] = dockAt(h, 0), y = h - 24 - ICON, q = Math.min(16, 5 + S.round * .5); g.save(); g.translate(0, down * (ICON + 60)); fill(g, 'rgba(8,10,9,.78)', x - 12, y - 12, 5 * ICON + 80, ICON + 24, q + 6); for (let i = 0; i < 5; i++) { const [a] = dockAt(h, i); if (i !== 2) { fill(g, '#2b2f2c', a, y, ICON, ICON, q); fill(g, '#7f867f', a + 19, y + 19, 22, 22, Math.min(4, q)); } else if (!noMark) mark(g, K, a, y, ICON, ICON, q); } g.restore(); }
-function windowAt(g, h, t, p, S, W) {
+function windowAt(g, h, t, p, S, W, c1) {
   const o = spring(t - p.open, 170, 23.5), c = OUT(clamp((t - p.shut) / .26)); if (o <= .002 || c >= 1) return; const to = place(h, S), [ix, iy] = dockAt(h), s = to.k * lerp(.07, 1, o) * lerp(1, .92, c), cx = lerp(ix + ICON / 2, 500, o), cy = lerp(iy + ICON / 2, h / 2, o);
-  faded(g, Math.min(1, o * 4) * (1 - c), () => { g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-WW / 2, -WH / 2); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30 * W / 1000; g.shadowOffsetY = 10 * W / 1000; fill(g, S.page, 0, 0, WW, WH, S.round); g.shadowColor = 'transparent'; g.save(); box(g, 0, 0, WW, WH, S.round); g.clip(); week(g, S, t, p); g.restore(); edge(g, look(S).rim, 3.5 * S.line / 100, 0, 0, WW, WH, S.round); g.restore(); });
+  faded(g, Math.min(1, o * 4) * (1 - c), () => { g.save(); g.translate(cx, cy); g.scale(s, s); g.translate(-WW / 2, -WH / 2); g.shadowColor = 'rgba(0,0,0,.5)'; g.shadowBlur = 30 * W / 1000; g.shadowOffsetY = 10 * W / 1000; fill(g, S.page, 0, 0, WW, WH, S.round); g.shadowColor = 'transparent'; g.save(); box(g, 0, 0, WW, WH, S.round); g.clip(); week(g, S, c1, p); g.restore(); edge(g, look(S).rim, 3.5 * S.line / 100, 0, 0, WW, WH, S.round); g.restore(); });
 }
 // the pointer: in from the lower right, to the item, to the choice with the tick, then away
 const ARROW = [[0, 0], [0, 58], [14.5, 45], [24, 67], [36, 62], [26.5, 40.5], [46, 40.5]];
 export function hand(h, t, p, S) { const w = place(h, S), on = ([x, y]) => [w.x + x * w.k, w.y + y * w.k], legs = [[p.hand, p.ring - .06, on([middle(NOW)[0] + 4, middle(NOW)[1] + 2])], [p.menu + .22, p.mark - .08, on([PANEL.x + PANEL.w - 58, ROW(1) + 4])], [p.mark + .14, p.mark + .8, on([day(6) + 40, at(7)])]]; let q = [on([WW, 0])[0] - 40, h * .97]; for (const [a, b, to] of legs) { if (t <= a) break; const k = reach((t - a) / (b - a)), dx = to[0] - q[0], dy = to[1] - q[1], bow = Math.sin(Math.PI * k) * .07; q = [q[0] + dx * k - dy * bow, q[1] + dy * k + dx * bow]; } return q; }
 function pointer(g, h, t, p, S) { const a = clamp((t - p.hand) / .16) * (1 - clamp((t - p.mark - .75) / .25)); if (a <= 0 || !S.hand) return; const [x, y] = hand(h, t, p, S), press = [p.ring, p.mark].reduce((n, c) => n + Math.exp(-(((t - c) / .07) ** 2)), 0), s = .95 * S.hand / 100 * (1 - .16 * press) * place(h, S).k; faded(g, a, () => { g.save(); g.translate(x, y); g.scale(s, s); g.beginPath(); ARROW.forEach((q, i) => (i ? g.lineTo(...q) : g.moveTo(...q))); g.closePath(); g.lineJoin = 'miter'; g.strokeStyle = '#050505'; g.lineWidth = 9; g.stroke(); g.fillStyle = '#fff'; g.fill(); g.restore(); }); }
 
-// draw the screen at story time t on a canvas W by H
-export function draw(g, W, H, t, S, K) {
+// draw the screen at story time t on a canvas W by H. now is what the week itself shows: when the mouse leaves halfway, the window closes and the week in it stays as it was
+export function draw(g, W, H, t, S, K, now = t) {
   const p = plan(S), h = H / W * 1000; g.save(); g.scale(W / 1000, W / 1000); g.imageSmoothingEnabled = true; g.imageSmoothingQuality = 'high'; const still = !S.on || t <= p.m || t >= p.end;
   if (still) { const k = Math.min(1000 / PW, h / PH); g.fillStyle = GREEN; g.fillRect(0, 0, 1000, h); g.drawImage(K.art, (1000 - k * PW) / 2, (h - k * PH) / 2, k * PW, k * PH); g.restore(); return; }
   g.drawImage(K.bg, 0, 0, 1000, h);
   // e: how far the M has gone into the dock. Going back it comes out of it again
   const e = t < p.back ? SOFT(range(t, p.m, p.desk - .05)) : 1 - SOFT(range(t, p.back, p.end)), down = t < p.back ? SOFT(range(t, p.open + .12, p.open + .5)) - SOFT(range(t, p.shut, p.shut + .22)) : 0; if (down < 1) dock(g, K, h, S, down, e < 1);
   if (e < 1) { const [ix, iy] = dockAt(h), w = 1000 * Math.pow(ICON / 1000, e), hh = h * Math.pow(ICON / h, e), q = (1000 - w) / (1000 - ICON); mark(g, K, ix * q, iy * Math.pow(q, 1.2), w, hh, lerp(0, Math.min(16, 5 + S.round * .5), e)); }
-  windowAt(g, h, t, p, S, W); pointer(g, h, t, p, S); g.restore();
+  windowAt(g, h, t, p, S, W, now); if (now === t) pointer(g, h, t, p, S); else faded(g, 1 - clamp((t - p.shut) / .12), () => pointer(g, h, now, p, S)); g.restore();
 }

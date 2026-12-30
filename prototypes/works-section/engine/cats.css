@@ -1,0 +1,5 @@
+/* The cat banner, even above and below. The section under it keeps room for the navbar at its top (the pinned row in home-mvp.css), which
+   read as a big gap under the cats. From 1200 up the banner now reaches down to that section's line, with the cats in the middle. */
+@media (min-width: 1200px) and (prefers-reduced-motion: no-preference) {
+  .cats { --cat-room: max(52px, calc(100vh - 870 / 1440 * 100vw)); position: relative; z-index: 1; height: calc(76.714 * var(--c) + var(--cat-room)); margin-bottom: calc(-1 * var(--cat-room)); }
+}
