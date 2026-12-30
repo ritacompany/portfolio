@@ -8,7 +8,7 @@ export class Player {
   set(S) { const old = this.p, t = this.t; this.S = tidy(S); this.p = plan(this.S); if (t <= 0) return; const l = Object.keys(old).filter((k) => old[k] <= t), k = l.at(-1); this.t = k ? Math.min(this.p.end - .01, this.p[k] + (t - old[k])) : Math.min(t, this.p.m); } // a new setting carries on from the same beat
   restart() { this.t = 0; this.stay = 0; this.told = false; }
   again() { this.restart(); this.t = Math.max(0, this.p.m - .25); this.force = 9; } // for the tool: now, and not at the next time round
-  show() { if (!this.S.on) return; this.t = this.p.done + .4; this.stay = 5; } // the finished week, held for a while, so a colour can be judged
+  show(what) { if (!this.S.on) return; this.t = what === 'hand' ? this.p.ring : this.p.done + .4; this.stay = 5; } // the finished week, held for a while, so a colour can be judged. 'hand' is the click, for the pointer
   // dt in seconds; on: the card is in view; away: degrees between the screen's face and your eye. Says whether the clock ran
   tick(dt, { on = true, away = 0 } = {}) {
     if (!on || !this.S.on) { this.last = null; return false; } const going = this.last === null ? 0 : away - this.last, turned = dt > 0 ? Math.abs(going) / 360 / dt : 0; this.last = away; this.spin += (turned - this.spin) * Math.min(1, dt * 8); if (this.force > 0) this.force -= dt;

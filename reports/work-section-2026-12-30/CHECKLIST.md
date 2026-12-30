@@ -24,18 +24,26 @@ One session takes over the mouse tool, the works section motion and the laptop's
 - [x] R3 A list of what was found, with links, what was taken from each and what was left. Take how it works, never the look. Check each licence before any code is used. Done: `docs/motion/card-text/21ST.md`.
 
 ### One place to feel all of it
-- [ ] C1 "combine these sessions": one tool with the mouse, the turning objects, the laptop's screen when it is ready and the card text, on the real home page at once. **Open:** the mouse, the turning and the words are in. The laptop's screen has its place and waits for Chadwick's pick.
+- [x] C1 "combine these sessions": one tool with the mouse, the turning objects, the laptop's screen when it is ready and the card text, on the real home page at once. Done: Chadwick picked B on 30 December, "2 kind of looks cool i mean B", and it is in with its controls. See The laptop's screen, below.
 - [x] C2 "with the same setup I got there, like with the way we have that tool set up": the mouse tool's setup. Full screen at true size with the controls floating on top, presets, undo, compare, saves by itself, Send back.
 - [x] C3 "still fine-tune this mouse": every control of the mouse itself stays: shape with both sets, colour, shadow, coming and going, following, spring, click, and hover over links, buttons and text. Their settings are the start: `docs/motion/mouse-tool/picks/2026-12-30-mouse-only.txt`.
 - [x] C4 The turntable with Flick and its sliders work as they do in the works section tool, which Chadwick called "really good".
 - [x] C5 Only the controls for the part being worked on are in view, so three tools in one do not become a wall of sliders.
 - [x] C6 What Chadwick saved in the tools before comes along or is named as left behind. Done: named in `prototypes/works-section/README.md`.
 
+### The laptop's screen, after the pick
+From `prototypes/work-animations/screen-options/BRIEF.md`.
+- [x] L1 The loading line is gone. The M goes into the dock and the window opens out of it at once.
+- [x] L2 No zoom: the whole window is in view from start to end, at every size and screen shape.
+- [x] L3 Look B, no words, tight corners. The click and the item being completed are told by shape and colour.
+- [x] L4 The background is a tool: one colour or a gradient, its colours and angle, noise with amount and size.
+- [x] L5 The window has controls: size, roundness, thickness of lines and bars, its colours, the pointer. Each one was seen to change the picture.
+
 ### How to work
 - [x] P1 "make sure it's full information on the tools from the other sections": read everything under Where things are, before building.
 - [x] P2 "bangs this one out really perfectly", "proper checks", "/unlazy": gates first, every check rerun on the final version, pictures looked at.
 - [x] P3 "Keep lists of everything I said here so nothing is missed": this list, kept up to date, with new asks added in their words.
-- [ ] P4 "if it's not been complete then the work is not done": never say done with a line open. Say which are open and why. **Open** while C1 is, and until Chadwick has felt it.
+- [ ] P4 "if it's not been complete then the work is not done": never say done with a line open. Say which are open and why. **Open** until Chadwick has felt it.
 
 ## Where things are
 
@@ -43,7 +51,7 @@ Everything merges cleanly: tried on 30 December with `claude/mouse-tool`, then `
 
 - **Mouse tool**: `prototypes/mouse-tool/`, README and GATES there, live at https://claude.ai/artifact/2iMhorpfpkAx3FCVyjtG99. Its log, `docs/motion/mouse-tool/review_log.md`, has twelve rounds of what Chadwick did not like and why. The mouse is `engine/site-cursor.js`; `card: 'dot'` is the setting that makes nothing open over a card. The abstract shapes are in the private swipe repo, `resources/abstract-shapes/`, and must never go into this public repo.
 - **Works section motion**: `prototypes/work-animations/`, live at https://claude.ai/artifact/B9U3RZYiujhdCp25X1sVXH. The rule for how things move is `docs/motion/work-section/MOVEMENT.md`. Direction: turntable with Flick.
-- **Laptop's screen**: `prototypes/laptop-screen/` on `claude/laptop-screen`, live at https://claude.ai/artifact/SAMXLiJGhdeGKMfxzFWqMS. Chadwick's changes are in `prototypes/work-animations/screen-options/BRIEF.md`. **Open question to Chadwick: which of three window looks.** The first three were turned down on 30 December: "these are like random things like they're not really like he Monday stuff" and "the super rounded corners. Hello, what the heck? That's like literally the opposite of what I said". Three new ones are drawn from Mondai's real screens with tight corners. Nothing on that part is built until they pick.
+- **Laptop's screen**: `prototypes/laptop-screen/` on `claude/laptop-screen`, live at https://claude.ai/artifact/SAMXLiJGhdeGKMfxzFWqMS. Chadwick's changes are in `prototypes/work-animations/screen-options/BRIEF.md`. Picked: B, the week. Built in `prototypes/works-section/src/screen/`. The first three were turned down on 30 December: "these are like random things like they're not really like he Monday stuff" and "the super rounded corners. Hello, what the heck? That's like literally the opposite of what I said". Three new ones are drawn from Mondai's real screens with tight corners.
 - **Laptop designer**: `prototypes/laptop-designer/`, live at https://claude.ai/artifact/VskoVF2AppiRc8e5a8STpF. Not part of this; do not change it.
 - **Mouse wheel scroll**: its own session, branch `claude/wheel-scroll`, draft pull request 152. It stays separate. It touches the same page, so read its README: a flick with a wheel makes the turning objects spin very fast, and anything here must be tried with a wheel as well as a trackpad.
 - **The first list**, 29 December: `reports/work-section-2026-12-29/CHECKLIST.md`.
