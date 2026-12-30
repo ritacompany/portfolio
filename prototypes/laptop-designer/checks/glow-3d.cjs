@@ -1,0 +1,16 @@
+// Is the glow really light leaving the screen? In front of the screen it is bright and behind the lid it is dark, whichever way the laptop is turned;
+// the laptop's body blocks it; what is close to the screen gets far more of it than what is far. Usage: node glow-3d.cjs [shots folder]
+const { open } = require('./lib.cjs'), fs = require('fs');
+(async () => { const { b, p } = await open(1440, 900), fails = [], ok = (n, v) => { if (!v) fails.push(n); };
+  await p.show('glow'); await p.click('.ctl[data-k=glowLook] .swb[data-v=tv]'); await p.evaluate(() => __designer.settle());
+  const r = await p.evaluate(async (keep) => { const D = __designer, W = 960, H = 1014, S = { ...D.S, glowFlicker: 0, glowHaze: 0, light: 0, fill: 0 }, out = {}, pics = {}; D.A.update(S);
+    const draw = (s, o) => { D.A.update(s); const c = D.A.render(s, W, H, o), q = document.createElement('canvas'); q.width = W; q.height = H; const x = q.getContext('2d', { willReadFrequently: true }); x.fillStyle = '#000'; x.fillRect(0, 0, W, H); x.drawImage(c, 0, 0); if (keep) pics[o.name] = q.toDataURL(); return x.getImageData(0, 0, W, H).data; };
+    const V = D.A.pivot.position.constructor, lin = (v) => ((v /= 255) > .04045 ? ((v + .055) / 1.055) ** 2.4 : v / 12.92);
+    const at = (d, group, x, y, z) => { const v = new V(x, y, z).applyMatrix4(D.A.groups[group].matrixWorld).project(D.A.camera), X = Math.round((v.x + 1) / 2 * W), Y = Math.round((1 - v.y) / 2 * H); let t = 0, n = 0; for (let j = -5; j <= 5; j++) for (let i = -5; i <= 5; i++) { const a = X + i, b = Y + j; if (a < 0 || b < 0 || a >= W || b >= H) continue; t += lin(d[(b * W + a) * 4 + 1]); n++; } return n ? t / n : null; };
+    // side on, both ways round: a hand's width in front of the glass, and the same behind the lid
+    for (const [name, turn] of [['left', -60], ['right', 110]]) { const d = draw({ ...S, size: 70 }, { look: { turn, tip: 0 }, name }); out[name] = { front: at(d, 'lid', 0, 15, 14), behind: at(d, 'lid', 0, 15, -14), above: at(d, 'base', 0, -20, 9), below: at(d, 'base', 0, -4, -9) }; }
+    // on the laptop: the row by the screen, the space bar's row and the edge of the case nearest to him
+    const d = draw(S, { name: 'card' }), T = S.baseThick + .02; out.near = at(d, 'base', -3, 8.8, T); out.far = at(d, 'base', -1, -.4, T); out.edge = at(d, 'base', 12, -10.5, T); return [out, pics]; }, !!process.argv[2]);
+  const [o, pics] = r; for (const k in pics) fs.writeFileSync(`${process.argv[2]}/${k}.png`, Buffer.from(pics[k].split(',')[1], 'base64')); console.log(JSON.stringify(o, (k, v) => (typeof v === 'number' ? +v.toFixed(5) : v)));
+  for (const k of ['left', 'right']) { ok(`turned ${k}: bright in front of the screen, dark behind the lid`, o[k].front > o[k].behind * 6 && o[k].front > .01); ok(`turned ${k}: the body blocks the light under it`, o[k].above > o[k].below * 3); } ok('the keys by the screen get at least three times the light of the space bar', o.near > o.far * 3); ok('and the front edge gets less again', o.far > o.edge * 1.3);
+  if (p.bad.length) fails.push(p.bad[0]); await b.close(); console.log(fails.length ? 'glow 3d FAILED: ' + fails.join(' | ') : 'glow 3d passed'); process.exit(fails.length ? 1 : 0); })().catch((e) => { console.log('glow 3d FAILED: ' + e.message.slice(0, 500)); process.exit(1); });
