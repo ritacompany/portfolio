@@ -157,3 +157,20 @@ Times are UTC. Their clock is six hours behind.
 | The arrival, tipping up and folding back, in version 10 | sent back on 29 December as Opens up; off in `3362920` without a word about it | not clear. In versions 3 and 4, not in 1 and 2, so they can feel it |
 | Own folder for each version, a loop that cannot stop, the number at the top | not asked for | stays: nothing of it shows but the number |
 | Top speed on the trackpad and a cap on the spin | not asked for | out since `3362920` |
+
+### Z3, the audit of version 10
+
+Tried by a fresh tester and with the checks, on a computer without a graphics card and with made up scrolling.
+
+**Works:** coming in and leaving, moving the mouse on to a card and off again, racing across cards, the words, the M and the week, the mouse as a dot, the size of each object, undo, redo, a preset, Send back, a reload, the space inside the cat banner (38 px above the heads and 37 below) and four widths without anything spilling.
+
+**Does not:**
+- [ ] The object under a resting mouse does not hold while the page scrolls. Repaired in version 1 on the comparison page, not in the tool.
+- [ ] A click on a tab of the controls throws the page back to the cards (1800 to 620).
+- [ ] Leaving full screen and going back in loses the place (1800 to 907).
+- [ ] The mouse wheel has a top speed of 2, and their own number was 4.
+- [ ] Once in a while a card turned white while the page still moved, at 7 to 9 pictures a second. It may be that slow computer: look on their Mac.
+
+**Not tested:** their real trackpad and mouse, a Mac with a graphics card, Safari, most sliders under Card text, Mouse and Laptop, the Files menu and Compare.
+
+The tool stays at version 10 until they have picked. Then the picked turning goes in with these repairs, as version 11.

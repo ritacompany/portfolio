@@ -30,7 +30,7 @@ body{display:flex;flex-direction:column;height:100dvh}
 <script>
 {
 const LIST = "LIST", MESSAGES = "MESSAGES", $ = (i) => document.getElementById(i), keep = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('versions-' + k)); localStorage.setItem('versions-' + k, JSON.stringify(v)); } catch { return null; } };
-let now = LIST.some((v) => v.id === keep('now')) ? keep('now') : LIST[0].id, chosen = keep('chosen'), at = keep('at') ?? -.75, ready = false, rows = [], size = [], part = 0, writes = Promise.resolve();
+let now = LIST.some((v) => v.id === keep('now')) ? keep('now') : LIST[0].id, chosen = keep('chosen'), at = keep('at') ?? -.75, ready = false, rows = [], size = [], part = 0, turn = 0, told = -1, writes = Promise.resolve();
 const visit = Date.now().toString(36);
 const db = window.claude?.use ? window.claude.use('db').catch(() => null) : Promise.resolve(null);
 // one at a time. The recording is cut into documents, each with the version it belongs to
@@ -38,7 +38,7 @@ const write = (path, data) => (writes = writes.then(async () => { const d = awai
 const flush = () => { if (rows.length < 2) return; const r = rows; rows = []; write(`feel/${visit}-${String(part++).padStart(3, '0')}`, { version: now, at: Date.now(), size, rows: JSON.stringify(r) }); };
 const say = (t) => { $('says').textContent = t; };
 const paint = () => { const v = LIST.find((q) => q.id === now); $('what').textContent = `${v.when}. ${v.what}`; for (const b of $('pick').children) b.setAttribute('aria-pressed', String(b.dataset.id === now)); const yes = chosen === now; $('this').textContent = yes ? 'Marked' : 'This is the one'; $('this').setAttribute('aria-pressed', String(yes)); };
-const open = (id) => { if (id === now && $('frame').src) return; flush(); now = id; keep('now', id); ready = false; $('wait').hidden = false; $('frame').src = 'home/' + id + '.html'; paint(); };
+const open = (id) => { if (id === now && $('frame').src) return; flush(); now = id; keep('now', id); ready = false; turn++; $('frame').blur(); window.focus(); /* a page on its way out loses the keys */ $('wait').hidden = false; $('frame').src = 'home/' + id + '.html'; paint(); };
 LIST.forEach((v, i) => { const b = document.createElement('button'), n = document.createElement('b'), w = document.createElement('span'); b.type = 'button'; b.dataset.id = v.id; n.textContent = `${i + 1}. ${v.name}`; w.textContent = v.when; b.append(n, w); b.onclick = () => open(v.id); $('pick').append(b); });
 const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => say('Your browser kept it in the window')); };
 const key = (k) => { if (/^f$/i.test(k)) full(); else if (LIST[k - 1]) open(LIST[k - 1].id); };
@@ -46,7 +46,8 @@ $('full').onclick = full; document.addEventListener('fullscreenchange', () => { 
 $('this').onclick = async () => { chosen = chosen === now ? null : now; keep('chosen', chosen); paint(); flush(); say('Saving'); const ok = await write('pick/now', { version: chosen, at: Date.now() }); say(ok ? (chosen ? 'Saved. Tell Claude you picked one' : 'Saves by itself') : 'Not saved here. Tell Claude the number'); };
 addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) key(e.key); });
 addEventListener('message', (e) => { if (e.source !== $('frame').contentWindow || !e.data?.rec) return; const m = e.data;
-  if (m.ready && !ready) { const go = (d) => $('frame').contentWindow.postMessage(d, '*'); for (const q of MESSAGES[now]) go(q); go({ versions: 1, at }); setTimeout(() => { ready = true; go({ versions: 1, at }); $('wait').hidden = true; $('frame').contentWindow.focus(); }, 500); }
+  if (m.page !== now) return; /* a page that is on its way out can still send */
+  if (m.ready && told !== turn) { const mine = told = turn, go = (d) => $('frame').contentWindow.postMessage(d, '*'); for (const q of MESSAGES[now]) go(q); go({ versions: 1, at }); setTimeout(() => { if (mine !== turn) return; ready = true; go({ versions: 1, at }); $('wait').hidden = true; $('frame').contentWindow.focus(); }, 500); }
   if (m.at !== undefined && ready) { at = m.at; keep('at', at); } if (m.key) key(m.key);
   if (m.rows && ready) { size = [m.wide, m.high]; rows.push(...m.rows); if (rows.length > 1500) flush(); } });
 document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); }); setInterval(flush, 12000);
