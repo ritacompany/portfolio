@@ -1,0 +1,23 @@
+A | clear 5 | human 7 | Plain voice, but "The harness has ten parts" and none is named, so what was built stays vague.
+B | clear 9 | human 8 | The new-teammate frame, "the same ones I'd hand a new designer", carries the whole idea and ends on a clear role.
+C | clear 8 | human 7 | Problem, evidence and fix in few lines: "I moved selection after the introductory chat".
+D | clear 7 | human 6 | Real calls such as "I left it out", but long stretches of spec like "Each block is as long as its Action Item takes".
+E | clear 8 | human 7 | The four steps are easy to retell, though "Where I come in" mostly repeats "The review".
+F | clear 7 | human 6 | The made-up "buttons we'd never made" story is vivid, but stacked headings like "A second pair of eyes" read as a template.
+G | clear 6 | human 6 | Friendly but general, with "The basics that make a screen look like Mondai" and little of what the designer built.
+H | clear 8 | human 7 | A complete and calm account, "the same route through the harness", that runs on a bit evenly.
+I | clear 8 | human 7 | "Before, During, After" is simple to follow, though "that part is up to us" opens softly.
+J | clear 7 | human 6 | Concrete colour choices, but phrases like "a soft touch of brutalism" and "reads as one family" sound like a brand guide.
+RANK1 | B C F H E I D J A G
+1X | clear 8 | human 7 | Tidy problem and fix, though "That creates a problem" and the headings feel slightly formal.
+1Y | clear 8 | human 8 | Sounds spoken: "Every new chat starts blank" and "the memory lives outside the chat".
+1Z | clear 7 | human 6 | Says the same thing several times, and "Take one new screen" reads like a lesson.
+2X | clear 7 | human 6 | "Following one button" wanders, moving from brief to note to colour picker.
+2Y | clear 9 | human 8 | Goal, failure and fix in order, with the sharp line "say when and why to use them".
+2Z | clear 8 | human 7 | Close and clear, but "Choosing a colour or a part becomes a question of purpose" is stiff.
+3X | clear 8 | human 7 | Clear limits with "I left that out on purpose", after a somewhat procedural middle.
+3Y | clear 8 | human 7 | Readable, but "Take one task on your list" and the switching to "you" feel like help text.
+3Z | clear 8 | human 8 | "Where I drew the line" puts the designer's judgement up front in natural words.
+RANKG1 | 1Y 1X 1Z
+RANKG2 | 2Y 2Z 2X
+RANKG3 | 3Z 3X 3Y
