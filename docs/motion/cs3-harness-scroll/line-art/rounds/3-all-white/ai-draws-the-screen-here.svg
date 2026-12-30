@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="330 721.05 547 184" width="547" height="184">
+<g data-name="AI draws the screen here">
+ <g data-name="Screen">
+  <path data-name="Outline" d="M389.52,742.54h436c7.73,0 14,6.26 14,14v122c0,7.73 -6.27,14 -14,14h-436c-7.73,0 -14,-6.27 -14,-14v-122c0,-7.74 6.27,-14 14,-14z" fill="#000" class="outline" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Screen case">
+   <path data-name="Sides" d="M389.52,742.54h436c7.73,0 14,6.26 14,14v122c0,7.73 -6.27,14 -14,14h-436c-7.73,0 -14,-6.27 -14,-14v-122c0,-7.74 6.27,-14 14,-14z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M389.52 742.54L825.52 742.54C833.25 742.54 839.52 748.8 839.52 756.54L839.52 878.54C839.52 886.27 833.25 892.54 825.52 892.54L389.52 892.54C381.79 892.54 375.52 886.27 375.52 878.54L375.52 756.54C375.52 748.8 381.79 742.54 389.52 742.54Z" fill="#000" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <path data-name="Glass" d="M390.52 750.54L824.52 750.54C828.38 750.54 831.52 753.67 831.52 757.54L831.52 877.54C831.52 881.4 828.38 884.54 824.52 884.54L390.52 884.54C386.65 884.54 383.52 881.4 383.52 877.54L383.52 757.54C383.52 753.67 386.65 750.54 390.52 750.54Z" fill="none" class="inner" stroke="#fff" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+ </g>
+</g>
+</svg>

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="351.16 752.41 189.48 124.35" width="189.48" height="124.35">
+<g data-name="The notebook">
+ <path data-name="Outline" d="M467.41,783.88882l5.28811,2.16816l1.50189,-1.57697l56.82,23.3v2.18929l1.27,0.52071c1.51999,0.62 2.35,1.69 2.35,2.78v3.02c0,0.12592 -0.01139,0.25274 -0.03426,0.3796c-0.08242,0.46849 -0.32049,0.93293 -0.72574,1.3604l-48.75,51.18c-1.47,1.54 -4.55,2.01 -6.89,1.05l-118.73,-48.68c-1.51999,-0.62 -2.35,-1.69 -2.35,-2.78v-3.02c0,-0.59 0.24,-1.2 0.76,-1.74l2.86,-3.00256v-0.32744l49.81,-52.3l56.82,23.29z" fill="#000" class="outline" stroke="#fff" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round"/>
+ <g data-name="Cover">
+  <path data-name="Outline" d="M413.56,761.81l118.73,48.68c1.51999,0.62 2.35,1.69 2.35,2.78v3.02c0,0.12592 -0.01139,0.25274 -0.03426,0.3796c-0.08242,0.46849 -0.32049,0.93293 -0.72574,1.3604l-48.75,51.18c-1.47,1.54 -4.55,2.01 -6.89,1.05l-118.73,-48.68c-1.51999,-0.62 -2.35,-1.69 -2.35,-2.78v-3.02c0,-0.59 0.24,-1.2 0.76,-1.74l48.75,-51.18c1.47,-1.54 4.55,-2.01 6.89,-1.05z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Cover board">
+   <path data-name="Sides" d="M413.56,761.81l118.73,48.68c1.51999,0.62 2.35,1.69 2.35,2.78v3.02c0,0.12592 -0.01139,0.25274 -0.03426,0.3796c-0.08242,0.46849 -0.32049,0.93293 -0.72574,1.3604l-48.75,51.18c-1.47,1.54 -4.55,2.01 -6.89,1.05l-118.73,-48.68c-1.51999,-0.62 -2.35,-1.69 -2.35,-2.78v-3.02c0,-0.59 0.24,-1.2 0.76,-1.74l48.75,-51.18c1.47,-1.54 4.55,-2.01 6.89,-1.05z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M413.56 761.81L532.29 810.49C534.63 811.45 535.34 813.47 533.88 815.01L485.13 866.19C483.66 867.73 480.58 868.2 478.24 867.24L359.51 818.56C357.17 817.6 356.46 815.58 357.92 814.04L406.67 762.86C408.14 761.32 411.22 760.85 413.56 761.81Z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+ </g>
+ <g data-name="Left page">
+  <path data-name="Outline" d="M467.41,786.99l-49.81,52.29l-56.82,-23.29v-5.28l49.81,-52.3l56.82,23.29z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Sheet 2">
+   <path data-name="Sides" d="M410.59,761.05l56.82,23.29v2.65l-49.81,52.29l-56.82,-23.29v-2.64z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Edges" d="M467.41 784.34L467.41 786.99M417.6 836.64L417.6 839.28M360.78 813.35L360.78 815.99" fill="none" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M410.59 761.05L467.41 784.34L417.6 836.64L360.78 813.35Z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g data-name="Sheet 1">
+   <path data-name="Sides" d="M410.59,758.41l56.82,23.29v2.64l-49.81,52.3l-56.82,-23.29v-2.64z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Edges" d="M467.41 781.7L467.41 784.34M417.6 834L417.6 836.64M360.78 810.71L360.78 813.35" fill="none" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M410.59 758.41L467.41 781.7L417.6 834L360.78 810.71Z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+ </g>
+ <g data-name="Right page">
+  <path data-name="Outline" d="M531.02,813.06l-49.82,52.3l-56.81,-23.29v-5.29l49.81,-52.3l56.82,23.3z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  <g data-name="Sheet 2">
+   <path data-name="Sides" d="M474.2,787.13l56.82,23.29v2.64l-49.82,52.3l-56.81,-23.29v-2.65z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Edges" d="M531.02 810.42L531.02 813.06M481.2 862.72L481.2 865.36M424.39 839.42L424.39 842.07" fill="none" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M474.2 787.13L531.02 810.42L481.2 862.72L424.39 839.42Z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+  <g data-name="Sheet 1">
+   <path data-name="Sides" d="M474.2,784.48l56.82,23.3v2.64l-49.82,52.3l-56.81,-23.3v-2.64z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Edges" d="M531.02 807.78L531.02 810.42M481.2 860.08L481.2 862.72M424.39 836.78L424.39 839.42" fill="none" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+   <path data-name="Face" d="M474.2 784.48L531.02 807.78L481.2 860.08L424.39 836.78Z" fill="#000" class="inner" stroke="#7e7e84" stroke-width="0.9" stroke-linejoin="round" stroke-linecap="round"/>
+  </g>
+ </g>
+ <path data-name="Left page lines" d="M409.01 772.46L442.93 786.36M399.47 782.47L433.39 796.38M389.93 792.49L413.67 802.22M380.39 802.5L414.31 816.41" fill="none" class="key" stroke="#7e7e84" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+ <path data-name="Right page lines" d="M477.7 800.62L511.62 814.52M468.16 810.63L490.21 819.67" fill="none" class="key" stroke="#7e7e84" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/>
+ <g data-name="Rings">
+  <g data-name="Ring 1"><path data-name="Cable outline" class="cable" d="M456.28 787.95C456.28 784.2 459.7 782.56 463.92 784.29C468.13 786.02 471.55 790.46 471.55 794.21" fill="none" stroke="#7e7e84" stroke-width="4" stroke-linecap="round"/><path data-name="Cable inside" d="M456.28 787.95C456.28 784.2 459.7 782.56 463.92 784.29C468.13 786.02 471.55 790.46 471.55 794.21" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></g>
+  <g data-name="Ring 2"><path data-name="Cable outline" class="cable" d="M447.28 797.41C447.28 793.66 450.69 792.02 454.91 793.75C459.12 795.47 462.54 799.92 462.54 803.67" fill="none" stroke="#7e7e84" stroke-width="4" stroke-linecap="round"/><path data-name="Cable inside" d="M447.28 797.41C447.28 793.66 450.69 792.02 454.91 793.75C459.12 795.47 462.54 799.92 462.54 803.67" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></g>
+  <g data-name="Ring 3"><path data-name="Cable outline" class="cable" d="M438.27 806.87C438.27 803.12 441.68 801.48 445.9 803.2C450.11 804.93 453.53 809.37 453.53 813.13" fill="none" stroke="#7e7e84" stroke-width="4" stroke-linecap="round"/><path data-name="Cable inside" d="M438.27 806.87C438.27 803.12 441.68 801.48 445.9 803.2C450.11 804.93 453.53 809.37 453.53 813.13" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></g>
+  <g data-name="Ring 4"><path data-name="Cable outline" class="cable" d="M429.26 816.33C429.26 812.58 432.68 810.94 436.89 812.66C441.11 814.39 444.52 818.83 444.52 822.58" fill="none" stroke="#7e7e84" stroke-width="4" stroke-linecap="round"/><path data-name="Cable inside" d="M429.26 816.33C429.26 812.58 432.68 810.94 436.89 812.66C441.11 814.39 444.52 818.83 444.52 822.58" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></g>
+  <g data-name="Ring 5"><path data-name="Cable outline" class="cable" d="M420.25 825.78C420.25 822.03 423.67 820.39 427.88 822.12C432.1 823.85 435.51 828.29 435.51 832.04" fill="none" stroke="#7e7e84" stroke-width="4" stroke-linecap="round"/><path data-name="Cable inside" d="M420.25 825.78C420.25 822.03 423.67 820.39 427.88 822.12C432.1 823.85 435.51 828.29 435.51 832.04" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round"/></g>
+ </g>
+</g>
+</svg>
