@@ -52,10 +52,10 @@ Scope: every line of reports/work-section-2026-12-30/CHECKLIST.md. Written befor
   CHECK: node ../mouse-tool/checks/same-as-site.cjs
   EXPECT: same as the site passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section; path=5b3c8f30bcca/16 entries; EXPECT=matched; output-sha256=677481ffe55256388e4255ab195b0c0f84449fad29cf9b74cc8a6bc382aab3cb; output-bytes=55
-- [ ] G13: The tool meets the standing defaults for a tool (five widths, folding sides, saving, plain words)
+- [x] G13: The tool meets the standing defaults for a tool (five widths, folding sides, saving, plain words)
   CHECK: node checks/tool-check.mjs page/index.html
   EXPECT: tool-check passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section; path=5b3c8f30bcca/16 entries; EXPECT=matched; output-sha256=0c31bb9940f36541e9c951e333a1318b0e11bc2058a8675401b7163a9dfda00a; output-bytes=94
 - [x] G14: Nothing under site/, the laptop designer or the three tools before this one is changed, and nothing private is in the repo
   CHECK: node checks/untouched.mjs
   EXPECT: untouched passed

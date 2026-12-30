@@ -44,6 +44,8 @@ catch { browser = await chromium.launch({ executablePath: "/opt/pw-browsers/chro
 try {
   for (const w of widths) {
     const page = await browser.newPage({ colorScheme: "dark", viewport: { width: w, height: w < 600 ? 844 : w < 1000 ? 1024 : 900 } });
+    // the 3D objects are left out: this check is about the tool around them, and without a graphics card they make every click wait
+    await page.route(/work-(motion|devices)\.js/, (r) => r.fulfill({ contentType: "text/javascript", body: "export const start = () => {}".replace("export ", /devices/.test(r.request().url()) ? "export " : "") }));
     const errors = [];
     page.on("pageerror", (e) => errors.push(String(e.message || e)));
     await page.goto(url, { waitUntil: "load" });
