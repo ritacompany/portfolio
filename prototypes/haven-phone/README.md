@@ -2,7 +2,7 @@
 
 A tool for how the phone on the Haven card looks: material, shininess, colours, light, reflections and the screen, live on a copy of the real home page. The camera area at the top is put right in it. It stays the same iPhone, as big and in the same place. Nothing under `site/` is changed.
 
-Live page: see the pull request for the link (private to Chadwick). It keeps `phone/state`, `phone/sent` and `presets/`.
+Live page: https://claude.ai/artifact/KozyD5Dm8M4ZyEmJ1QAmFa (private to Chadwick). It keeps `phone/state`, `phone/sent` and `presets/`.
 
 ## What was wrong at the top
 
@@ -37,6 +37,7 @@ The two files above, and one line in `js/work-devices.js` after `showScreen(d)` 
 - `src/haven-page.js`, `src/haven-page.css`: run in the copy of the home page. They turn the phone, show it up close, let a mouse drag it and draw two of them to compare.
 - `GATES.md`, `checks/`: what was checked and how to check it again.
 
+        node build.mjs && node release.mjs <next number>   # what goes on the live page
         node build.mjs                 # page/, not in git. Serve it over http
         node checks/top.cjs            # and same-phone, controls 0, controls 1, tool 1, tool 2, takeover, defaults, untouched
         node checks/look.cjs shots looks,close,tool     # pictures to look at

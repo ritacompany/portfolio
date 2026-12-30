@@ -5,7 +5,7 @@ import { dress } from './phone-look.js';
 const $ = (s) => document.querySelector(s), html = document.documentElement, card = $('[data-card=haven]'), media = card.querySelector('.wg-card__media'), tell = (m) => parent.postMessage({ haven: 1, ...m }, '*');
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches, rad = THREE.MathUtils.degToRad, LAP = 16, LINGER = .4;
 card.removeAttribute('data-cursor-label'); card.removeAttribute('data-cursor'); // the words on the mouse would lie over the phone
-const O = { set: {}, other: null, otherName: '', left: 0, right: 0, view: calm ? 'front' : 'turn', close: false, light: false, lap: LAP }, A = window.__haven = { O, frames: 0 };
+const O = { set: {}, other: null, otherName: '', left: 0, right: 0, foot: 0, view: calm ? 'front' : 'turn', close: false, light: false, lap: LAP }, A = window.__haven = { O, frames: 0 };
 // yaw, pitch, how much closer, and the point of the phone (in metres) that comes to the middle
 const VIEW = { front: [0, 0, 1], top: [0, 0, 3.1, [0, .064, .003]], side: [66, 0, 1], back: [206, 15, 1], camera: [158, 6, 2.1, [.006, .049, -.006]], bottom: [0, -66, 1.9, [0, -.072, 0]] };
 let D = null, look = null, yaw = 0, pitch = 0, near = 1, focus = new THREE.Vector3(), t = 0, h = 0, over = false, last = 0, raf = 0, dirty = true, REST = null, HOLD = null, own = 1, drag = null;
@@ -19,12 +19,12 @@ function pose() {
   Q.copy(REST); Q.multiply(q1.setFromAxisAngle(Y, rad(yaw))); if (h) Q.premultiply(q1.setFromAxisAngle(X, rad(window.__siteValues.phoneHoverTip * h))); if (pitch) Q.premultiply(q1.setFromAxisAngle(X, rad(pitch)));
   D.pivot.quaternion.copy(Q); D.pivot.scale.setScalar(1 + (window.__siteValues.phoneLift - 1) * h); D.pivot.updateMatrixWorld(true);
 }
-function shot(w, hh, x, wide) { // one phone in its part of the picture
-  const r = D.renderer; r.setViewport(x, 0, w, hh); r.setScissor(x, 0, w, hh);
+function shot(w, hh, x) { // one phone in its part of the picture
+  const r = D.renderer, foot = O.close ? O.foot / hh : 0; r.setScissor(x, 0, w, hh); r.setViewport(x, 0, w, hh); // foot: it stands clear of the bar at the bottom
   if (!O.close) { D.camera.projectionMatrix.copy(HOLD); D.camera.projectionMatrixInverse.copy(HOLD).invert(); return r.render(D.scene, D.camera); }
-  cam.position.copy(D.camera.position); cam.quaternion.copy(D.camera.quaternion); cam.aspect = w / hh; cam.near = D.radius * 1.5; cam.far = D.radius * 8; const tall = 2 * D.radius * 4 * Math.tan(rad(12)); cam.zoom = Math.min(tall / (.152 / (O.other ? .66 : .74)), tall * cam.aspect / (.084 / .84)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+  cam.position.copy(D.camera.position); cam.quaternion.copy(D.camera.quaternion); cam.aspect = w / hh; cam.near = D.radius * 1.5; cam.far = D.radius * 8; const tall = 2 * D.radius * 4 * Math.tan(rad(12)); cam.zoom = Math.min(tall * (1 - foot) / (.152 / (O.other ? .66 : .74)), tall * cam.aspect / (.084 / .84)); cam.updateProjectionMatrix(); cam.updateMatrixWorld();
   // closer: everything grows round the point it looks at, and that point comes to the middle
-  const k = near * own, p = v3.copy(focus).applyMatrix4(D.pivot.matrixWorld).project(cam), m = cam.projectionMatrix.elements, s = Math.min(1, Math.max(0, (near - 1) / .8)); m[0] *= k; m[4] *= k; m[8] = m[8] * k + p.x * k * s; m[5] *= k; m[9] = m[9] * k + p.y * k * s - (O.other || wide ? .03 : 0); cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); r.render(D.scene, cam);
+  const k = near * own, p = v3.copy(focus).applyMatrix4(D.pivot.matrixWorld).project(cam), m = cam.projectionMatrix.elements, s = Math.min(1, Math.max(0, (near - 1) / .8)); m[0] *= k; m[4] *= k; m[8] = m[8] * k + p.x * k * s; m[5] *= k; m[9] = m[9] * k + p.y * k * s - (O.other ? .03 : 0) - foot; cam.projectionMatrixInverse.copy(cam.projectionMatrix).invert(); r.render(D.scene, cam);
 }
 function draw() {
   if (!D?.ready || !look || (!HOLD && !O.close)) return; dirty = false; pose(); const r = D.renderer, full = D.w, hh = D.hgt, x = O.close ? O.left : 0, w = O.close ? full - O.left - O.right : full; r.setScissorTest(false); r.setViewport(0, 0, full, hh); r.clear(); r.setScissorTest(true); r.autoClear = true;
@@ -35,7 +35,7 @@ function frame() {
   raf = 0; const now = performance.now(), dt = Math.min(.1, (now - last) / 1000); last = now; A.frames++; if (!D) return; let busy = false; const k = 1 - Math.exp(-dt / .17), to = (a, b, e = 1e-3) => { if (Math.abs(b - a) < e) return b; busy = true; return a + (b - a) * k; };
   const lit = over && !O.close; h = to(h, lit && O.view === 'turn' && !calm ? 1 : 0);
   if (O.view === 'turn') { if (lit) { goal.yaw = 360 * Math.round(yaw / 360); yaw = to(yaw, goal.yaw, .01); } else if (!drag) { t += dt / O.lap; goal.yaw = face(t); const d = goal.yaw - yaw; yaw = Math.abs(d) > 2 ? yaw + d * k : goal.yaw; busy = true; } } else yaw = to(yaw, goal.yaw, .01);
-  pitch = to(pitch, goal.pitch, .01); near = to(near, goal.near); if (focus.distanceTo(goal.focus) > 1e-5) { focus.lerp(goal.focus, k); busy = true; } if ((busy || dirty) && seen()) draw(); if (busy && !document.hidden) raf = requestAnimationFrame(frame);
+  pitch = to(pitch, goal.pitch, .01); near = to(near, goal.near); if (focus.distanceTo(goal.focus) > 1e-5) { focus.lerp(goal.focus, k); busy = true; } const there = seen(); if ((busy || dirty) && there) draw(); if (busy && there && !document.hidden) raf = requestAnimationFrame(frame); // off screen nothing runs, and a scroll starts it again
 }
 function kick() { dirty = true; if (raf) return; last = performance.now() - 16; raf = requestAnimationFrame(frame); }
 
@@ -61,7 +61,7 @@ const labels = [0, 1].map((i) => { const s = document.createElement('span'); s.c
 addEventListener('message', (e) => {
   if (e.source !== parent || !e.data?.haven) return; const m = e.data;
   if (m.close !== undefined && m.close !== O.close) { O.close = m.close; html.classList.toggle('hp-close', O.close); if (O.close) lenis()?.stop(); else { lenis()?.start(); requestAnimationFrame(home); } own = 1; paint(); aim(true); }
-  if (m.room) { [O.left, O.right] = m.room; labels.forEach((l, i) => { l.style.left = `calc(${O.left}px + (100% - ${O.left + O.right}px) * ${i ? .75 : .25})`; }); }
+  if (m.room) { [O.left, O.right, O.foot = 0] = m.room; labels.forEach((l, i) => { l.style.left = `calc(${O.left}px + (100% - ${O.left + O.right}px) * ${i ? .75 : .25})`; }); }
   if (m.light !== undefined) { O.light = m.light; paint(); } if (m.other !== undefined) { O.other = m.other; O.otherName = m.otherName || ''; labels[0].textContent = 'Yours'; labels[1].textContent = O.otherName; html.classList.toggle('hp-two', !!O.other); }
   if (m.set) { O.set = m.set; look?.set(O.set, true); if (m.bring && !O.close && !(() => { const r = card.getBoundingClientRect(); return r.top > -r.height * .3 && r.bottom < innerHeight + r.height * .3; })()) home(); }
   if (m.view && (m.view !== O.view || own !== 1)) { O.view = m.view; aim(); tell({ zoom: near }); } if (m.zoom) zoomTo(own * m.zoom); kick();

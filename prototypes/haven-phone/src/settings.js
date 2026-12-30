@@ -33,7 +33,7 @@ export const LOOKS = [
   { id: 'haven', name: 'Your site today, top repaired', s: HAVEN },
   look('violet', 'Haven violet, polished', 'satin', 'glass', { cFrame: '#7a68ff', cBack: '#5b3fd6', ringShine: .85, lensShine: .92, lensShift: .5, room: 'studio', light: 1.1, edge: .25, cLines: '#a99cff' }),
   look('titanium', 'Natural titanium', 'titanium', 'frosted', { cFrame: '#b8b0a4', cBack: '#a8a197', backShine: .5, ringShine: .8, lensShine: .92, lensShift: .3, room: 'studio', light: 1.15, cLines: '#8b857b' }),
-  look('black', 'Black steel', 'steel', 'glass', { cFrame: '#8b8b96', cBack: '#16161c', cBump: '#5a5a64', ringShine: .95, lensShine: .95, lensShift: .6, room: 'strips', light: 1.4, edge: .3, cEdge: '#8d7bff', cLines: '#2a2a30' }),
+  look('black', 'Black steel', 'steel', 'glass', { cFrame: '#8b8b96', cBack: '#16161c', cBump: '#5a5a64', ringShine: .95, lensShine: .95, lensShift: .3, room: 'strips', reflect: .7, light: 1.3, edge: .3, cEdge: '#8d7bff', cLines: '#2a2a30' }),
   look('silver', 'Silver and white', 'satin', 'ceramic', { cFrame: '#e6e6ea', cBack: '#f4f3f7', ringShine: .85, lensShine: .92, lensShift: .35, room: 'studio', light: 1, cLines: '#c9c9cf' }),
   look('pearl', 'Pearl', 'pearl', 'pearl', { cFrame: '#d9d2ff', cBack: '#e4dcff', ringShine: .9, lensShine: .95, lensShift: .9, room: 'studio', light: 1.1, cLines: '#c8bfff' }),
   look('neon', 'Pink and blue lights', 'steel', 'ribbed', { cFrame: '#b9b4d8', cBack: '#8f86d6', ringShine: .95, lensShine: .95, lensShift: .7, room: 'neon', light: 1.5, key: .5, edge: .5, cEdge: '#ff4dd8', cLines: '#6e66a8' }),
