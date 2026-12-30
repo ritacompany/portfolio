@@ -1,5 +1,7 @@
 # Brief: what the harness is
 
+**Corrected 30 Dec, later.** The first brief sent this chat to write three new versions on a page of its own. His answer: "This is not our process for how we write case studies We're picking up where we left off". That was the lead's mistake. Where it left off: the harness, version A, round 8, on the CS3 canvas. A was picked on 22 Dec and the rule after a pick is to refine only that one (`reference/design-system-cs/handoff-pickup/PROCESS-NOW.md`). So this is round 9 of that version, on that canvas, with the opening made full. No new A, B and C, no separate page.
+
 For the chat that writes this one section. You own its words and the plan for its picture. Nothing else on the page is yours.
 
 ## The ask, in his words
@@ -24,7 +26,7 @@ Points P1 to P7 in `reference/design-system-cs/versions/the-harness.md` are the 
 
 ## Read, in this order
 
-1. The case-study-canvas skill. It is the method: points, then versions A, B and C, checks, his notes, one round at a time.
+1. The case-study-canvas skill. It is the method. The harness is past its three versions, so this is a round on the picked one: points, the words, checks, his notes.
 2. `reference/design-system-cs/versions/the-harness.md`, all of it: every round and every note he gave.
 3. `reference/design-system-cs/handoff-pickup/DECISIONS.md`, D52, and the top of `reference/design-system-cs/draft/HANDOFF.md`.
 4. `reference/design-system-cs/design-canvas/project/Main.dc.html` for the page above it. The section must follow on from "Setting it up".
@@ -47,11 +49,13 @@ The look is settled: his line drawings of the ten parts, in `docs/motion/cs3-har
 
 ## Rules for this chat
 
-- Do not change his canvas or the Flat board, and do not push to `claude/busy-hawking-pf14c4`, until he says yes in your chat. Until then show the versions on one private page of your own, in the look of the case study page, with the end of "Setting it up" above them so he reads it in place.
+- Work on the canvas (`b1fadeff-cc5d-411c-8ade-93b7bacb5342`), in the harness artboard left of the Master, where round 8 sits. Read the live canvas first and keep any hand edit of his. The Master and the Flat board stay as they are. Keep round 8 in `versions/` before replacing it.
+- Only the opening changes in round 9. The cycle, the checkpoint, the final say and how it changes stay word for word unless he has a note on them.
+- Do not push to `claude/busy-hawking-pf14c4` without his yes.
 - Work on your own branch, `claude/cs3-what-the-harness-is`. It starts from the canvas branch, so the canvas files and the guards are there.
 - Humanizer as the skill on every line. The three run reader check on the exact words he will see (`reference/cs2/reader-check/README.md`); a version that has not passed does not go to him.
 - Gates first with the unlazy skill. One of them: a fresh reader who has seen none of this reads the page down to this section and explains the harness back correctly, with no hint.
-- First reply to him: the versions, your pick with its reason and one question at most. No questions before that.
+- First reply to him: the canvas link, what changed since round 8 and what to look at first. One question at most, none before that.
 - No reminders, timers or PR watching.
 
 ## When he approves it

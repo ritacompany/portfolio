@@ -12,4 +12,6 @@ A section chat writes and never edits the scroll (`docs/motion/cs3-harness-scrol
 | 4 | The system at work | not created |
 | 5 | What's still open | not created |
 
+Every section is written the way his case studies are: on the CS3 canvas beside the Master, one block at a time, picking up from the round it stopped at (his correction, 30 Dec). Never a page of its own.
+
 The later ones start once the first has settled the voice, because they build on what it explains.
