@@ -1,0 +1,25 @@
+// Shared by the checks: a small server, a browser that can draw 3D, and close pictures of the phone.
+const { chromium } = require('playwright'), path = require('path'), fs = require('fs'), http = require('http');
+const T = { html: 'text/html', js: 'text/javascript', css: 'text/css', svg: 'image/svg+xml', webp: 'image/webp', png: 'image/png', woff2: 'font/woff2', glb: 'model/gltf-binary', json: 'application/json', woff: 'font/woff' };
+exports.serveDir = (dir) => new Promise((done) => { const s = http.createServer((q, r) => { const f = path.join(dir, decodeURIComponent(new URL(q.url, 'http://x').pathname)); fs.readFile(f, (e, b) => { if (e) { r.writeHead(404); return r.end(); } r.writeHead(200, { 'content-type': T[f.split('.').pop()] || 'application/octet-stream' }); r.end(b); }); }); s.listen(+process.env.PORT || 0, '127.0.0.1', () => done({ url: `http://127.0.0.1:${s.address().port}/`, close: () => s.close() })); });
+exports.dir = path.resolve(__dirname, '../page');
+exports.browser = () => chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader'] });
+// name, turned sideways, tipped, how high up the phone to look (metres, as the model)
+exports.CLOSE = [['front', 0, 0, .062], ['turned', 35, 0, .062], ['tipped', 0, -30, .055], ['back', 180, 0, .05], ['corner', 150, -15, .05]];
+// a picture from a camera of our own, so the site's framing plays no part
+exports.closeUp = async (p, ry, rx, y, dist = .16) => {
+  const u = await p.evaluate(({ ry, rx, y, dist }) => {
+    const d = __workDevices.find((q) => q.kind === 'phone'), P = d.pivot, q0 = P.quaternion.clone(), s0 = P.scale.x, cv = d.renderer.domElement, c = d.camera.clone();
+    P.rotation.set(rx * Math.PI / 180, ry * Math.PI / 180, 0); P.scale.setScalar(1); const w = d.w, h = d.hgt, r = d.renderer.getPixelRatio();
+    d.renderer.setPixelRatio(1); d.renderer.setSize(1200, 800, false); c.fov = 20; c.aspect = 1.5; c.near = .01; c.far = 2; c.zoom = 1; c.position.set(0, y, dist); c.lookAt(0, y, 0); c.updateProjectionMatrix();
+    d.renderer.render(d.scene, c); const out = cv.toDataURL(); d.renderer.setPixelRatio(r); d.renderer.setSize(w, h, false); P.quaternion.copy(q0); P.scale.setScalar(s0); d.draw(); return out;
+  }, { ry, rx, y, dist });
+  return Buffer.from(u.split(',')[1], 'base64');
+};
+exports.run = (name, f) => { const fails = []; let n = 0; const ok = (what, yes, more = '') => { n++; if (!yes) { fails.push(what); console.log('NOT OK ' + what + ' ' + more); } return yes; }; f(ok).then(() => { console.log(fails.length ? `${name} FAILED: ${fails.length} of ${n}` : `${name} passed, ${n} checked`); process.exit(fails.length ? 1 : 0); }).catch((e) => { console.log(`${name} FAILED: ${e.stack.slice(0, 900)}`); process.exit(1); }); };
+exports.tool = async (b, url, o = {}) => { const x = await b.newContext({ viewport: { width: 1440, height: 900 }, ...o }), p = await x.newPage(); p.bad = []; p.on('pageerror', (e) => p.bad.push(e.message)); p.on('console', (m) => /error|warning/.test(m.type()) && !/GPU stall|GL Driver/.test(m.text()) && p.bad.push(m.text().slice(0, 600))); await p.goto(url + 'index.html'); await p.waitForFunction(() => window.__tool?.ready, null, { timeout: +process.env.WAIT || 40000 }).catch((e) => { throw new Error("not ready: " + p.bad.join(" | ")); }); p.home = () => p.frames().find((f) => f.url().includes('home/page.html')); return p; };
+// the same picture as plain numbers: { w, h, px } with px as red, green, blue, alpha
+exports.pixels = async (p, ry, rx, y, dist = .16) => { const b = (await exports.closeUp(p, ry, rx, y, dist)).toString('base64'); const o = await p.evaluate(async (b) => { const i = new Image(); i.src = 'data:image/png;base64,' + b; await i.decode(); const c = new OffscreenCanvas(i.width, i.height), g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(i, 0, 0); const d = g.getImageData(0, 0, i.width, i.height).data; let s = ''; for (let k = 0; k < d.length; k += 32768) s += String.fromCharCode(...d.subarray(k, k + 32768)); return { w: i.width, h: i.height, s: btoa(s) }; }, b); return { w: o.w, h: o.h, px: Buffer.from(o.s, 'base64') }; };
+exports.diff = (a, b, over = 8) => { let n = 0, sum = 0, most = 0, seen = 0; for (let i = 0; i < a.px.length; i += 4) { if (!a.px[i + 3] && !b.px[i + 3]) continue; seen++; const d = Math.max(Math.abs(a.px[i] - b.px[i]), Math.abs(a.px[i + 1] - b.px[i + 1]), Math.abs(a.px[i + 2] - b.px[i + 2]), Math.abs(a.px[i + 3] - b.px[i + 3])); sum += d; if (d > most) most = d; if (d > over) n++; } return { share: n / seen, mean: sum / seen, most }; };
+exports.site = async (b, url) => { const p = await (await b.newContext({ viewport: { width: 1440, height: 900 } })).newPage(); await p.goto(url + 'index.html'); await p.evaluate(() => document.querySelector('.wg__grid').scrollIntoView({ behavior: 'instant', block: 'center' })); await p.waitForFunction(() => window.__workDevices?.find((d) => d.kind === 'phone')?.screenIs === 'his', null, { timeout: 40000 }); return p; };
+exports.wear = (p, s) => p.evaluate(async (s) => { __tool.change(s, 't' + Math.random()); await new Promise((r) => setTimeout(r, 120)); }, s);

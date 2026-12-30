@@ -1,0 +1,21 @@
+#!/usr/bin/env node
+// Builds page/: home/ (a fresh copy of the real home page with the phone dressed by look/phone-look.js) and index.html (the tool).
+// site/ and the other tools are read and never changed. Usage: node build.mjs      ESBUILD=/path/to/esbuild skips npx
+import { execFileSync } from 'node:child_process'; import { readFileSync, writeFileSync, rmSync, readdirSync, statSync, mkdirSync, copyFileSync, cpSync } from 'node:fs'; import { dirname, join } from 'node:path'; import { fileURLToPath } from 'node:url';
+const here = dirname(fileURLToPath(import.meta.url)), page = join(here, 'page'), out = join(page, 'home'), mouse = join(here, '../mouse-tool'), read = (p) => readFileSync(p, 'utf8'), file = (f) => join(out, f); mkdirSync(page, { recursive: true });
+const swap = (f, a, b) => { const s = read(file(f)); if (s.split(a).length !== 2) throw new Error(`${f} no longer has "${a.slice(0, 60)}" once. The site changed, so look again`); writeFileSync(file(f), s.replace(a, () => b)); };
+execFileSync('node', [join(here, '../../scripts/review-preview/build.mjs'), '.', out, 'Home'], { stdio: 'ignore' });
+swap('js/work-devices.js', 'const S = {', 'const S = window.__siteValues = {'); swap('js/work-devices.js', "const canHover = matchMedia('(hover: hover) and (pointer: fine)').matches;", 'const canHover = false;'); // haven-page.js turns the phone
+copyFileSync(join(here, 'look/phone-look.js'), file('js/phone-look.js')); copyFileSync(join(here, 'look/phone-screen.webp'), file('assets/work/phone-screen-haven.webp')); copyFileSync(join(here, 'src/haven-page.js'), file('js/haven-page.js')); writeFileSync(file('css/work-grid.css'), read(file('css/work-grid.css')) + '\n' + read(join(here, 'src/haven-page.css')));
+swap('page.html', '</body>', '<script type="module" src="js/haven-page.js"></script>\n</body>');
+for (const f of ['index.html', 'files.json', 'assets/framework', 'assets/haven-end', 'assets/collection']) rmSync(file(f), { recursive: true, force: true });
+// keep only what the page leads to: a file stays when a file already kept names it
+const files = [], walk = (d) => { for (const f of readdirSync(d)) { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : files.push(p); } }; walk(out);
+const kept = new Set([file('page.html')]), text = (p) => (/\.(html|css|js|svg)$/.test(p) ? read(p) : ''); for (const p of kept) { const t = text(p); for (const f of files) { const name = f.split('/').pop(), dir = f.split('/').at(-2); if (!kept.has(f) && t.includes(name) && (!/^three/.test(dir) || t.includes(dir + '/' + name) || p.includes('/' + dir + '/'))) kept.add(f); } }
+for (const f of files) if (!kept.has(f)) rmSync(f); console.log(kept.size + ' files in page/home, ' + ([...kept].reduce((q, f) => q + statSync(f).size, 0) / 1e6).toFixed(1) + ' MB');
+// the tool only needs the settings and names in the look module, so it is bundled from a copy without the 3D library
+const work = join(page, '.work'), tmp = join(page, '.app.js'), args = [join(work, 'src/app.js'), '--bundle', '--format=iife', '--charset=utf8', '--log-level=error', `--outfile=${tmp}`]; rmSync(work, { recursive: true, force: true }); for (const d of ['src', 'look']) cpSync(join(here, d), join(work, d), { recursive: true });
+{ const f = join(work, 'look/phone-look.js'), line = "import * as THREE from '../vendor/three-0.170/three.module.min.js';", s = read(f); if (!s.includes(line)) throw new Error('phone-look.js loads three differently now'); writeFileSync(f, s.replace(line, 'const THREE = { Color: class {}, MathUtils: {} };')); }
+process.env.ESBUILD ? execFileSync(process.env.ESBUILD, args, { stdio: 'inherit' }) : execFileSync('npx', ['--yes', 'esbuild@0.25.0', ...args], { stdio: 'inherit' }); const app = read(tmp).replace(/<\/script/g, '<\\/script'); rmSync(tmp); rmSync(work, { recursive: true });
+let html = read(join(here, 'src/page.html')); for (const [k, v] of [['LOOK', read(join(mouse, 'src/look.css')) + '\n' + read(join(here, 'src/look.css'))], ['APP', app]]) { if (!html.includes(`>${k}<`)) throw new Error('page.html has no place for ' + k); html = html.replace(`>${k}<`, () => `>${v}<`); }
+const mid = join(mouse, 'vendor/kit/.haven.html'); writeFileSync(mid, html); try { execFileSync('node', [join(mouse, 'vendor/kit/inline.mjs'), mid, join(page, 'index.html')], { stdio: 'inherit' }); } finally { rmSync(mid); }

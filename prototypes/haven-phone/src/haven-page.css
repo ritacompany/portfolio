@@ -1,0 +1,9 @@
+/* ---- up close: the Haven card takes the whole window */
+html.hp-close, html.hp-close body { overflow: hidden !important; }
+html.hp-close .wg-card[data-card=haven] { position: fixed !important; inset: 0; z-index: 2147483000; aspect-ratio: auto; height: 100%; padding: 0; display: block; cursor: grab; touch-action: none; user-select: none; }
+html.hp-close .wg-card[data-card=haven]:active { cursor: grabbing; }
+html.hp-close .wg-card[data-card=haven] > :not(.wg-card__media) { display: none !important; }
+html.hp-close .wg-card[data-card=haven] .wg-card__media { position: absolute; inset: 0; }
+html.hp-close .site-cursor { display: none !important; } html.hp-close.has-site-cursor, html.hp-close.has-site-cursor * { cursor: grab !important; }
+.hp-name { display: none; position: fixed; top: 20px; transform: translateX(-50%); z-index: 2147483001; padding: 5px 12px; border-radius: 10px; background: #262626; color: #fafaf9; font: 500 13px/1.5 var(--font); pointer-events: none; max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html.hp-close.hp-two .hp-name { display: block; }
