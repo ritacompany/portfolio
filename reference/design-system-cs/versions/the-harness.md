@@ -415,3 +415,5 @@ What changed: the opening is full. It says what the harness is, follows one scre
 The two boards: the first shows AI in the middle with ten blank boxes around it, no names. What moves: the boxes draw in around the middle screen. In the four steps one screen travels left to right, blank at the brief, drawn at the second, held at the barrier until it lifts, then in front of Chadwick, and back once.
 
 Not on the canvas yet. The reader check on these words has not run (sub-agent limit), and the canvas waits for Chadwick's yes in this chat.
+
+Checked after building round 9: the archive of Chadwick's build chats (March to September) never mentions the harness, which came later. It does back the line that AI starts each new chat without what came before, since that was a standing problem from May on. No words changed.
