@@ -4,15 +4,15 @@
 Fresh eyes: six P0s, on the four ways in, the click and the real card.
 
 Found and fixed:
-- "02" ran into "Cognition", so the card read "02ognition". They stand apart now.
-- The finished item and the next one slid through each other. The finished one now leaves first and comes back under Completed.
-- In the close view the black page, the black laptop and the black card ran together. The page is a little lighter while the view is close.
-- "Mark as complete" was too small on the card. It is a quarter bigger and the menu covers the label under it.
-- In Breaks into blocks the dock arrived in torn pieces. The dock and the menu bar now come in whole once the background is there, in every way in.
-- The pointer stayed parked on the next item. It leaves once its work is done.
-- The bar's ends jumped from flat to round. They round off as the line straightens.
-- About a second of bare desktop. The pointer starts sooner.
-- The colour in the loading bar snapped to the dark background. It eases over the whole opening.
+- P0: "02" ran into "Cognition", so the card read "02ognition". They stand apart now.
+- P0: The finished item and the next one slid through each other. The finished one now leaves first and comes back under Completed.
+- P0: In the close view the black page, the black laptop and the black card ran together. The page is a little lighter while the view is close.
+- P0: "Mark as complete" was too small on the card. It is a quarter bigger and the menu covers the label under it.
+- P0: In Breaks into blocks the dock arrived in torn pieces. The dock and the menu bar now come in whole once the background is there, in every way in.
+- P1: The pointer stayed parked on the next item. It leaves once its work is done.
+- P1: The bar's ends jumped from flat to round. They round off as the line straightens.
+- P1: About a second of bare desktop. The pointer starts sooner.
+- P1: The colour in the loading bar snapped to the dark background. It eases over the whole opening.
 
 Looked at and left:
 - The first frame of the turning sheet showed a later moment. That was the sheet, which took its first picture before starting over.
@@ -35,3 +35,9 @@ Two fresh testers used the page in a real browser and reported ten faults, one o
 - Send back wrote "the m". It writes "the M".
 
 One tester saw thin dark lines across the green screen. They come from the laptop when it is drawn with fewer pixels on a slow computer, and are there without this screen too.
+
+## Round 2
+Fresh eyes: the same list, checked again by the builder on new sheets of the changed parts. No P0 is left.
+- P1: on the card, the whole screen at the end is small. The close view before it carries the change.
+- P1: in Breaks into blocks the M is lost early. That is the idea itself.
+- P2: the browser opens empty for about a third of a second before Mondai is in it.
