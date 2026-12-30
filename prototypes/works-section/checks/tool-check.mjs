@@ -96,6 +96,7 @@ try {
 
     if (w >= 1280) {
       for (const s of r.sb) {
+        // six seconds and not one: without a graphics card the 3D on the page makes a click wait
         // a working toggle: some visible button or control whose click changes this sidebar's width or visibility
         const before = s.w;
         const handles = await page.$$("button, [role=button], [aria-expanded], [aria-controls], [data-sidebar-toggle], summary");
@@ -105,10 +106,10 @@ try {
           const label = ((await h.getAttribute("aria-label")) || (await h.getAttribute("title")) || (await h.innerText().catch(() => "")) || "").toLowerCase();
           const expanded = await h.getAttribute("aria-expanded");
           if (!/(collaps|expand|sidebar|side panel|panel|menu|hide|show|toggle|«|»|‹|›|☰)/.test(label) && expanded === null && !(await h.getAttribute("data-sidebar-toggle"))) continue;
-          await h.click({ timeout: 1000 }).catch(() => {});
+          await h.click({ timeout: 6000 }).catch(() => {});
           await page.waitForTimeout(450);
           const after = await page.evaluate((i) => { const el = document.querySelector(`[data-tc-sidebar="${i}"]`); if (!el) return 0; const st = getComputedStyle(el); return st.display === "none" || st.visibility === "hidden" ? 0 : el.getBoundingClientRect().width; }, s.i);
-          if (Math.abs(after - before) > 30) { works = true; await h.click({ timeout: 1000 }).catch(() => {}); await page.waitForTimeout(450); break; }
+          if (Math.abs(after - before) > 30) { works = true; await h.click({ timeout: 6000 }).catch(() => {}); await page.waitForTimeout(450); break; }
         }
         if (!works) fail("sidebar", `side panel "${String(s.name).slice(0, 40)}" (${Math.round(s.w)}px) has no toggle that collapses it at ${w}px`);
       }

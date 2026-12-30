@@ -68,7 +68,9 @@ Scope: every line of reports/work-section-2026-12-30/CHECKLIST.md. Written befor
   EVIDENCE: 30 Dec, two Sonnet testers in a real browser on copies of the page, 103 and 82 steps. Seven findings, two of them shared; all fixed but a duplicate preset name, which is named in the log
 - [x] G18: C6. What Chadwick saved in the tools before came along or is named as left behind
   EVIDENCE: 30 Dec, both stores read. The mouse in tool/state is the same as the pick this tool starts from; state4 and sent4 of the works tool gave the turning. Left behind is named in README.md
-- [ ] G19: C1. The laptop's screen is in the tool with the look Chadwick picked. Waits for the pick
+- [ ] G19: C1. The laptop's screen is in the tool with the look Chadwick picked (B, the week on green): the whole window always in view, told while it faces you, every control felt, still with less motion
+  CHECK: node checks/screen.cjs
+  EXPECT: screen passed
   EVIDENCE: pending
 - [ ] G20: Chadwick has felt it and answered. Theirs to close
   EVIDENCE: pending
