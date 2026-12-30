@@ -1,0 +1,24 @@
+    // The harness piece by piece (his words, 30 Dec: "why can't we just do that piece by piece so like as you're scrolling in").
+    // Going into a part: its room lights, its own piece crosses to the middle and lands, and only then does everything else fade. The path belongs to the whole board and is gone early in the way in.
+    const set = () => use({ ...BASE, "pic.h": 80, "pic.y": 46 }), Q = 2.3363636363636364, LAND = .58;
+    // the ten pieces of the middle screen, as the drawing of it has them: x, y, w, d
+    const SLOT = [[-210, -57, 122, 10], [-210, -36, 88, 10], [-210, -14, 122, 72], [-66, -57, 132, 52], [-66, 8, 60, 50], [6, 8, 60, 50], [88, -57, 122, 10], [88, -36, 100, 10], [88, -14, 118, 10], [88, 26, 122, 32]].map(([x, y, w, d]) => [(x + w / 2) / Q, (y + d / 2 - 11.52) / Q, w / Q, d / Q]);
+    // piece i on its way from its room to its place in the middle: t 0 to 1
+    const fly = (r, P, i, t) => { if (t <= 0 || t >= 1) return r; const [x, y] = mid(i), [sx, sy, w, d] = SLOT[i], e = sine(t), up = seg(t, 0, .12), g = document.createElementNS(NS, "g"); g.dataset.piece = i; g.dataset.t = t.toFixed(3); g.setAttribute("opacity", (up * (1 - seg(t, .94, 1))).toFixed(3));
+      g.append(...nodes(LineArt.slab(P, mix(x, sx, e) - w / 2, mix(y - 5, sy, e) - d / 2, w, d, mix(24, 5.2, e) + 20 * Math.sin(Math.PI * e), 1.6, 1.4, GREEN, 2.2)).childNodes); r.append(g); return r; };
+    const each = (n, i = -1, t = 0) => ALL.map((j) => (j < n ? 1 : j === i ? seg(t, .9, 1) : 0));
+    // the way round and how far it has got, seen from the whole board only
+    const trace = (r, P, s, o = 1) => { if (o <= .001) return r; const desk = [...r.children].find((c) => c.querySelector("[data-hub]")), front = desk ? desk.nextSibling : null, put = (n) => (front ? r.insertBefore(n, front) : r.append(n)); const way = path(trail(10).map((p) => iso(p, P)), `stroke:#4a5049;stroke-width:1.5;opacity:${o.toFixed(3)}`); way.dataset.way = 1; put(way); if (s > 0) { const l = path(trail(s).map((p) => iso(p, P)), `opacity:${o.toFixed(3)}`); l.dataset.trail = s.toFixed(3); put(l); } return r; };
+    // the whole board: n parts done, the path at s, and maybe part i coming in: lit, its object's move u, its piece t
+    const whole = (n, s, { i = -1, lit = 0, u = 0, green = 0, t = 0, all = 0, rest = .42, way = 1 } = {}) => { const V = set(), P = cam(V.board), r = tint(board(V, V.board, poses((j) => (j === i ? { o: mix(rest, 1, lit), u, green } : { o: j < n ? 1 : rest, u: j < n ? 1 : 0 })), { o: 1, each: each(n, i, t), all }), all); return fly(trace(r, P, s, way), P, i, t); };
+    move(.8, "The path shows", (e) => whole(0, 0, { i: 0, lit: 1, rest: mix(1, .42, sine(e)), way: sine(e) }));
+    three.forEach((i) => { name(i);
+      // o is how much of the rest shows, way how much of the path
+      const at1 = (y0, u, g, { o = 0, way = 0, t = 1, n = i + 1 } = {}) => { const r = tint(single(set(), y0, u, g, (j) => ({ o: (j < i ? 1 : .42) * o, u: j < i ? 1 : 0 }), { o, each: each(i, i, t), all: 0 }), 0); return fly(trace(r, r.P, i, way), r.P, i, t); };
+      if (i) move(1, "The path leads to the next room", (e) => whole(i, i - 1 + sine(seg(e, 0, .8)), { i, lit: sine(seg(e, .6, 1)) }));
+      move(2.4, "Goes in as its piece crosses to the middle", (e) => at1(yOf(i, "in", .3 * e + .7 * e * e), 0, sine(seg(e, .02, .14)), { t: seg(e, .06, LAND), o: 1 - sine(seg(e, LAND, .84)), way: 1 - sine(seg(e, .04, .22)) }));
+      move(1, "Object moves", (e) => at1(yOf(i, "move", e), e, 1));
+      if (i === 1) { move(1.4, "Lies flat", (e) => at1(yOf(1, "lie", e), 1, 1)); move(1.1, "Picture draws", (e) => at1(yOf(1, "draw", e), 1, 1)); reads(() => at1(at(1, "draw", 1), 1, 1)); move(1.1, "Stands back up", (e) => at1(yOf(1, "rise", e), 1, 1), { lit: [MINE, null], quick: .5 }); } else hold(say(W[i], W[i].line, ""), () => at1(at(i, "move", 1), 1, 1));
+      move(1.4, "Back to the whole board", (e) => at1(yOf(i, "out", e), 1, 1 - sine(seg(e, .5, 1)), { o: sine(seg(e, .3, .75)), way: sine(seg(e, .75, 1)) })); });
+    ALL.slice(3).forEach((n) => { name(n); move(1, "Its piece crosses to the middle", (e) => whole(n, n - 1 + sine(seg(e, 0, .34)), { i: n, lit: sine(seg(e, .2, .4)), u: seg(e, .34, .8), green: sine(seg(e, .25, .4)) * (1 - sine(seg(e, .85, 1))), t: seg(e, .38, .94) })); });
+    stop = END.tag; move(1.4, "The path closes and the screen is whole", (e) => whole(10, 9 + sine(seg(e, 0, .55)), { all: sine(seg(e, .55, 1)) })); hold(END, () => whole(10, 10, { all: 1 })); }

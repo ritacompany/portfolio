@@ -8,7 +8,9 @@ The harness section of Chadwick's third case study, as one long scroll. The boar
 
 ## Latest, 30 Dec
 
-The scroll is on a page in its place, with the CS3 text round it: https://claude.ai/artifact/NVuf23g2jMYTDRsXdWafsV. How it is built and what differs is in `in-place/README.md`. Waiting for his notes on the animation, the pace and the words together.
+The scroll is on the full CS3 page, from the title down: https://claude.ai/artifact/NVuf23g2jMYTDRsXdWafsV. How it is built and what differs is in `in-place/README.md`.
+
+His notes on the first version, 30 Dec, all done on it: the moment where everything shot into the middle was too fast, "why can't we just do that piece by piece so like as you're scrolling in"; no "little green corner" going between the sections; the trace is for seeing "from a distance", not when zoomed in; "add the sections above this". Waiting for his look at the new version.
 
 Open from it:
 - The canvas has nothing after the harness. The next section, how it holds my standard, is a marked box.

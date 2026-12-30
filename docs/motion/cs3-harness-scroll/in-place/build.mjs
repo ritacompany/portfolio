@@ -1,15 +1,16 @@
 // node build.mjs SCROLL/index.html CANVAS_DIR OUTDIR
 // The harness scroll in its place on the CS3 page. SCROLL is the built page from ../line-art/scroll; CANVAS_DIR holds Main.dc.html and
-// harness-a.dc.html as saved from his canvas. Both are read, never changed. The section before is his canvas markup itself, so its words cannot drift.
+// harness-a.dc.html as saved from his canvas. Both are read, never changed. The sections above are his canvas markup itself, so their words cannot drift.
+// How the harness moves is in story.js, which takes the place of version D of the scroll.
 import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs"; import { join, dirname } from "node:path";
 const [src, canvas, out] = process.argv.slice(2); let s = readFileSync(src, "utf8");
 const swap = (a, b, n = 1) => { const c = s.split(a).length - 1; if (c !== n) throw new Error(`expected ${n}, found ${c}: ${a.slice(0, 90)}`); s = s.split(a).join(b); };
 const between = (t, a, z) => { const i = t.indexOf(a), j = t.indexOf(z, i); if (i < 0 || j < 0) throw new Error("not on the canvas: " + a.slice(0, 60)); return t.slice(i, j); };
 
-// ---- the section before: "Setting it up", the last one in his Master
-const main = readFileSync(join(canvas, "Main.dc.html"), "utf8"), MARK = '<div style="padding: 160px 40px 120px;';
-if (main.split(MARK).length !== 2 || !main.slice(main.indexOf(MARK)).includes(">Setting it up</h2>")) throw new Error("the last section of the Master is not Setting it up");
-const before = between(main, MARK, "\n</div>\n</x-dc>");
+// ---- everything above the harness: his whole Master, from its title to "Setting it up"
+const main = readFileSync(join(canvas, "Main.dc.html"), "utf8"), ROOT = main.match(/<x-dc>[\s\S]*?<\/helmet>\s*<div style="width: 1440px;[^>]*>\n/);
+if (!ROOT || main.lastIndexOf("<h2") !== main.indexOf(main.match(/<h2[^>]*>Setting it up<\/h2>/)?.[0])) throw new Error("the Master does not end on Setting it up");
+const before = main.slice(ROOT.index + ROOT[0].length, main.indexOf("\n</div>\n</x-dc>"));
 // ---- the section after has no words on the canvas yet, so its place is held the way his canvas holds a missing picture
 const after = `<div class="slot"><p>The next section goes here: how it holds my standard. It has no words on your canvas yet.</p></div>`;
 
@@ -18,8 +19,15 @@ swap('<body><div class="shell">', `<body><main id="page"><section class="cs" id=
 const panel = between(s, '  <aside class="panel"', "</aside>") + "</aside>"; swap(panel, "");
 const bar = between(s, '  <div class="bar">', "\n"); swap(bar, ""); const open = between(s, '  <div class="open"', "</div></div>") + "</div>"; swap(open, "");
 swap('<div id="track" aria-hidden="true"></div>', `</section><section class="cs" id="after">${after}</section></main>
-<div class="bar"><button class="solid" type="button" id="play">Play it all</button><button class="ghost" type="button" data-open="panel" data-rail="panel">Notes and pace</button></div>
+<div class="bar"><button class="solid" type="button" id="play">Play it all</button><button class="ghost" type="button" id="skip">Go to the harness</button><button class="ghost" type="button" data-open="panel" data-rail="panel">Notes and pace</button></div>
 ${panel}`);
+
+// ---- the harness itself: no moment where all ten go at once, and each part brings its own piece in
+swap('move(2.2, "Work goes round all ten", (e) => std(mix(tip[1], full, e))); hold(INTRO[1], () => std(full));', "hold(INTRO[1], () => std(tip[1]));");
+{ const a = s.indexOf("    // A's camera and filling screen, led by C's path."), z = s.indexOf("  return { plan: out, total: y }; }", a); if (a < 0 || z < 0) throw new Error("version D"); s = s.slice(0, a) + readFileSync(new URL("./story.js", import.meta.url), "utf8") + s.slice(z); }
+
+// a lit card's edge used to thin out in one step before it turned green
+swap("edge.style.strokeWidth = 1.2 + p;", "edge.style.strokeWidth = mix(parseFloat(getComputedStyle(edge).strokeWidth) || 1.2, 2.2, p);");
 
 // ---- words: only what is on his canvas. A part goes by its canvas name; the two parts with no sentence there show the name alone, for as long as before
 swap("const say = (p, h, b, small) => ({ tag: p.name, nick: p.eyebrow, h, b, small })", "const say = (p, h, b, small) => p.headline ? { tag: p.eyebrow, nick: \"\", h, b, small } : { tag: \"\", nick: \"\", h: p.eyebrow, b: \"\", n: count(h) }");
@@ -64,17 +72,25 @@ s = s.slice(0, p0) + `{ const btn = $("#play"); let on = 0, t0 = 0, at = 0; cons
   let was = scrollY, hand = 0; for (const k of ["wheel", "touchmove"]) addEventListener(k, () => { hand = performance.now(); }, { passive: true }); addEventListener("scroll", () => { const d = scrollY - was; if (Math.abs(d) < 6) return; was = scrollY; document.body.classList.toggle("down", d > 0 && !on && performance.now() - hand < 1500); }, { passive: true });
   ` + s.slice(p1);
 
+// a quick way down to the board, since the page above it is long. It steps aside once he is there
+swap("window.three = {", '{ const k = $("#skip"), see = () => { k.hidden = scrollY > topOf() - 4; }; k.onclick = () => { film.stop(); jump(topOf()); see(); }; addEventListener("scroll", see, { passive: true }); addEventListener("resize", see); setTimeout(see); } window.three = {');
+
 const css = `<style>
 html,body{background:#000;height:auto}body{overflow:visible;overflow-x:clip}#page{background:#000}
 #track{position:relative}.shell{position:sticky;inset:auto;top:0;height:100vh;z-index:1}
-.cs{font-family:Satoshi,system-ui,sans-serif;font-size:16px;max-width:1440px;margin:0 auto}.cs p,.cs h2,.cs h3{text-wrap:wrap}
+.cs{font-family:Satoshi,system-ui,sans-serif;font-size:16px;max-width:1440px;margin:0 auto}.cs p,.cs h1,.cs h2,.cs h3{text-wrap:wrap}.cs :not([style*="box-sizing"]){box-sizing:content-box}[hidden]{display:none!important}
 #after{padding:120px 40px}.slot{min-height:56vh;border:1px dashed #4a4a52;border-radius:12px;background:#0c0c0f;display:grid;place-items:center;padding:24px;text-align:center;font-size:16px;line-height:22px;color:#90909d}
 .bar{position:fixed;left:auto;right:16px;bottom:16px;translate:none;z-index:6}.panel{position:fixed;right:0;top:0;bottom:0;z-index:7}
 @media(min-width:901px){body.notes{padding-right:300px}body.notes .bar{right:316px}}
 @media(max-width:900px){.bar .ghost{display:inline-flex}.panel{top:auto;left:0;width:auto!important;max-height:46dvh;padding-bottom:24px}body.notes .bar{display:none}
 #after{padding:72px 20px}.bar{transition:opacity .2s}body.down .bar{opacity:0;pointer-events:none}}
 /* by the room the section has, since the notes take some of it */
-.cs{container-type:inline-size}@container (max-width:940px){.cs>div{padding:88px 20px 72px!important;gap:40px!important}.cs [style*="gap: 80px"]{flex-direction:column!important;align-items:stretch!important;gap:24px!important}.cs [style*="width: 473px"]{width:auto!important;max-width:560px}.cs [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}}
+.cs{container-type:inline-size}.cs h1{width:auto!important;font-size:min(212px,14.72cqi)!important;line-height:.83!important}.cs [style*="gap: 145px"]{gap:clamp(40px,calc(100cqi - 993px),145px)!important}
+@container (max-width:1039px){.cs>div[style*="gap: 145px"]{flex-direction:column!important;gap:40px!important}.cs [style*="gap: 145px"]>div{width:auto!important;max-width:560px}}
+@container (max-width:940px){.cs>div{padding-left:20px!important;padding-right:20px!important}.cs>div[style*="gap: 64px"]{padding-top:88px!important;padding-bottom:72px!important;gap:40px!important;height:auto!important}
+.cs [style*="gap: 80px; align-items"]{flex-direction:column!important;align-items:stretch!important;gap:24px!important}.cs [style*="width: 473px"]{width:auto!important;max-width:560px}
+.cs [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}.cs [style*="repeat(5"]{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}.cs [style*="align-items: end"]{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:40px!important;align-items:start!important}.cs [style*="align-items: end"]>:first-child{grid-column:1/-1}}
+@container (max-width:600px){.cs>div[style*="130px 40px"]{padding-top:88px!important;gap:48px!important}.cs h1{font-size:20.4cqi!important;line-height:.86!important}.cs [style*="gap: 141px"]{flex-wrap:wrap;gap:20px 40px!important}.cs [style*="font-size: 240px"]{font-size:52cqi!important;line-height:.87!important}}
 @media(max-height:480px) and (max-width:950px){#say{--w:1.4!important}}
 @media(max-width:600px){.cs [style*="font-size: 40px"]{font-size:30px!important;line-height:35px!important}}
 @media(prefers-reduced-motion:reduce){#play{display:none}}
@@ -84,5 +100,5 @@ swap("</style></head><body><main", "</style></head><body><main");
 // the page makes room for the notes while they are open
 swap("Tool.shell(st); sync();", 'Tool.shell(st); const room = () => document.body.classList.toggle("notes", !G().panelHidden); room(); document.addEventListener("click", (e) => { if (e.target.closest("[data-collapse],[data-open]")) { room(); build(true); } }); sync();');
 s = s.replace('<meta charset="utf-8">', '<meta charset="utf-8"><script>history.scrollRestoration = "manual"</script>');
-s = s.replace(/<title>[^<]*<\/title>/, "<title>CS3 harness in place</title>").replace(/<meta name="claude:search" content="[^"]*">/, '<meta name="claude:search" content="A page of a design system case study to scroll through. The section on setting up tokens comes first, then the harness: a flat board of ten line drawings that tips over and is visited part by part along a green path, then the place kept for the next section. White outlines and text on black. It can play itself, with notes and pace to the side.">');
+s = s.replace(/<title>[^<]*<\/title>/, "<title>CS3 harness in place</title>").replace(/<meta name="claude:search" content="[^"]*">/, '<meta name="claude:search" content="A page of a design system case study to scroll through. The title, the start, what was built and the setting up of tokens come first, then the harness: a flat board of ten line drawings that tips over, where each part sends its own piece to the screen in the middle, then the place kept for the next section. White outlines and text on black. It can play itself, with notes and pace to the side.">');
 mkdirSync(out, { recursive: true }); writeFileSync(join(out, "index.html"), s); cpSync(join(dirname(src), "vendor"), join(out, "vendor"), { recursive: true }); console.log("page", Math.round(s.length / 1024), "KB");
