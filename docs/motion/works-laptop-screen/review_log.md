@@ -12,3 +12,18 @@ A fresh tester did fourteen jobs with it at four sizes. No P0 and no script erro
 - P2: in a light window the greys and the done items were too faint. They are darker there now. Fixed.
 - Left: a reload keeps the settings but not the steps to undo. The mouse tool does the same.
 - Left: on a phone the bar in full screen takes several rows.
+
+## Round 3, after Chadwick felt it
+They sent a video. Measured from it, frame by frame:
+- P0: the story ran by itself while the laptop turned. It waits for the highlight now. Fixed, checked.
+- P0: the scroll from the scroll feel tool had never been put in here, so the mouse was still today's. Their trackpad peaks at 0.5 to 2.1 screens a second, their mouse at 2.4 to 5.1 and is done in half a second. It is in now, set to match the trackpad: the same distance in 1.1 s instead of 0.6. Fixed, checked with their own recorded flicks, up and down.
+- P1: with the trackpad the page moved evenly, but an ordinary swipe threw the objects round one or two whole turns in about a second. That is the jumpy part. The spin eases in and has a fastest speed now. Fixed, checked.
+- P1: the cats had 13 px above and 64 below. The 52 the next section keeps for the navbar read as a gap. Even now at five window sizes. Fixed, checked.
+
+## Round 4
+A fresh tester did ten jobs at four sizes. No P0 and no script errors.
+- P1: the tool opened with its pretend mouse on the laptop's card, so the week played before anyone highlighted it. Nothing is highlighted now on opening or on going full screen, until a control is used. Fixed, checked.
+- P1: big objects lay over the words on their card. The words are on top now and the sliders end at 160%. A very big laptop is still cut by the edge of its card. Left: that is what the slider is for.
+- P2: Send back had two lines called Top speed. The trackpad's says Top speed of a swipe. Fixed.
+- P2: on a phone the buttons took several rows. One fewer now. The rest is left.
+- P2: at tablet width View case study is on three lines beside a long name. That is the rule from the card text: it breaks when it does not fit.

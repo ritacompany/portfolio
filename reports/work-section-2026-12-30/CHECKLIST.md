@@ -41,12 +41,12 @@ From `prototypes/work-animations/screen-options/BRIEF.md`.
 
 ### After feeling it, 30 December
 Their message with a video, word for word where it asks for something.
-- [ ] F1 "the whole animation with like the M and stuff, that doesn't happen until you highlight, so it should just stay as the M in the window, and then when you highlight, then it does the thing."
-- [ ] F2 The cat banner: "there's a huge gap in the bottom. Can you just like make it even on the bottom and top?"
-- [ ] F3 "can you give me controls like just to like play with the sizing of like the visual elements like the laptop, the placeholder, and like the phone".
-- [ ] F4 "I'm not getting the same feel from the mouse scroll still for the mouse. It's like jumping, it goes really quick", "also like look at scrolling up too because that's important".
-- [ ] F5 "even feel like when I use my trackpad I'm noticing that it's kind of jumpy", "it goes really really fast and it looks funky so we had to like figure that speeding up".
-- [ ] F6 "just let me know which where to do it", "if you think if you've got to fix something then do that": fixed, and told where the controls are.
+- [x] F1 "the whole animation with like the M and stuff, that doesn't happen until you highlight, so it should just stay as the M in the window, and then when you highlight, then it does the thing."
+- [x] F2 The cat banner: "there's a huge gap in the bottom. Can you just like make it even on the bottom and top?"
+- [x] F3 "can you give me controls like just to like play with the sizing of like the visual elements like the laptop, the placeholder, and like the phone".
+- [x] F4 "I'm not getting the same feel from the mouse scroll still for the mouse. It's like jumping, it goes really quick", "also like look at scrolling up too because that's important".
+- [x] F5 "even feel like when I use my trackpad I'm noticing that it's kind of jumpy", "it goes really really fast and it looks funky so we had to like figure that speeding up".
+- [x] F6 "just let me know which where to do it", "if you think if you've got to fix something then do that": fixed, and told where the controls are.
 
 ### How to work
 - [x] P1 "make sure it's full information on the tools from the other sections": read everything under Where things are, before building.

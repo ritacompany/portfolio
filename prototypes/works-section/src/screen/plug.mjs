@@ -11,6 +11,7 @@ const LINES = [
   // the objects' sizes, over what the site gives them. The two that are drawn by the graphics card get more pixels, so bigger is not blurry
   ["const O = { turn: 'spin',", "const O = { size: { lap: 1, square: 1, phone: 1 }, turn: 'spin',"],
   ["maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '' }); }", "maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '', transform: O.size.lap === 1 ? '' : `scale(${O.size.lap})`, transformOrigin: `50% ${((lap.el.querySelector('.wg-card__kind').getBoundingClientRect().bottom + lap.el.querySelector('.wg-card__tags').getBoundingClientRect().top) / 2 - c.top - top).toFixed(1)}px` }); }"],
+  ['[data-card=framework] > :not(canvas){position:relative;z-index:1}', '[data-card=framework] > :not(canvas){position:relative;z-index:1}:is([data-card=haven],[data-card=design-system]) > :is(.wg-card__head,.wg-card__kind,.wg-card__tags){position:relative;z-index:1}'],
   ['dpr = Math.min(devicePixelRatio, 2) / (stats.rough', 'dpr = Math.min(devicePixelRatio, 2) * Math.max(1, O.size.lap) / (stats.rough'],
   ['s = sh ? size(p) : 1 + .035 * p, high', 's = (sh ? size(p) : 1 + .035 * p) * O.size.square, high'],
   ['flat.style.transform = p || tip || turned || up ?', 'flat.style.transform = p || tip || turned || up || s !== 1 ?'],
