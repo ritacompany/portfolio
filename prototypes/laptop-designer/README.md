@@ -43,3 +43,18 @@ Add `hover` for the hovered pose and `blend` to keep the Blender file. The setti
 - The panel's two rows of tabs: `TABS` in `settings.js` is the top row and each group in `GROUPS` names its top tab, so moving a group is one word. A setting lives in one group only. A dot marks every tab with a change in it. Each side panel folds on its own at every width; under 900 pixels it folds to a bar.
 - Key styles and colour patterns: `KEYSTYLES` in `settings.js` sets the sliders, `dish` and `keys` in `shape.js` make the shape. The patterns (`wears` in `shape.js`) were read off Keychron's best sellers on keychron.com, 28 December: escape only (K3 Max), escape and return (K2 HE, K10 HE), an outer edge with F5 to F8 (Q1 Max, Q6 Max), bright ends and spacebar (their retro keycap sets), escape, return and arrows (their Cherry sets), a striped edge and a fade. They take which keys are coloured, never the colours: everything is drawn in his own four key colours.
 - Screen glow: the screen is treated as a lamp. `LAMP` in `laptop3d.js` works out how much of it each point on the laptop can see and which part of the picture is nearest, so the light takes the picture's own colour. The haze starts at the picture's edge and never crosses it. What is close to the screen gets far more light than what is far from it. The light in the air (`BEAM`) is worked out in 3D too: it only leaves the front of the screen and the laptop's body blocks it, so it is dark behind the lid and under the base, whichever way the laptop is turned. The laptop floats, so nothing here may suggest a floor, and the shadow under it is off while the glow is on. It can flicker, but not for people who ask their computer for less motion. The Blender script draws a still glow. The 3D file does not hold it.
+
+## Paused on 30 December 2026
+
+Chadwick is settling on a style, maybe one of these, and wants to pick this up later. Nothing here is on the live site.
+
+- Everything is on the branch `claude/laptop-designer` (draft pull request 146). Do not delete the branch. The page is https://claude.ai/artifact/VskoVF2AppiRc8e5a8STpF.
+- `saved/presets-2026-12-30.json` is a copy of the presets in the page on that day, Chadwick's own included.
+- `tools/` holds the scripts used to draw the laptops beside pictures and to match their colours. Set `NODE_PATH` to where Playwright is.
+- The turning laptop is on `claude/work-animations` and the mouse on `claude/mouse-tool`.
+
+### Doing the same for a phone
+
+They would like something similar for the iPhone. What carries over as it is: the materials, light, glow, tone and shade in `laptop3d.js`, the page with its presets, undo, compare and Your site view, and the parts list idea in `parts.json` (shapes placed by names and built by `fit`). What has to be new: the shape itself, one rounded slab with a screen, a frame, side buttons and a camera group in place of `base`, `keys` and `lid`, its Python twin and its own names for `fit`. The real phone card on the site is in `site/js/work-devices.js`; start from its size and pose, as this page did with the laptop.
+
+What made the old laptops work, after a first set was turned down: study the picture at full size, write the check so it fails on the bad version first, measure colours off the picture, then have someone who did not build it compare the two.

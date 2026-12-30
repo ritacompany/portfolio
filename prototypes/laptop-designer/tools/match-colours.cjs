@@ -1,0 +1,8 @@
+// Finds the colours that land on the card as the ones in AIM. Usage: node tools/match-colours.cjs out.json
+const L=require('../checks/likeness.cjs'),{open}=require('../checks/lib.cjs'),fs=require('fs');
+const AIM={beige:{case:'#cfc1a9',frame:'#c9bca5',keys:'#cfc4ae',keysMod:'#978c7e',pad:'#968d81'},toshiba:{case:'#93979e',frame:'#93979d',deck:'#7a7f8a',keys:'#afb6b7',keysMod:'#7f868e',pad:'#7c8187'},duo:{case:'#5f5f5d',frame:'#5f5f5d',keys:'#9f9f95'},titanium:{case:'#c8c9ca',deck:'#999b9d',frame:'#ada59b',keys:'#2e2e2a',pad:'#847b6c'},powerbook:{case:'#7b7a76',frame:'#7d7d78',keys:'#73736f'},letsnote:{case:'#babdbf',deck:'#a0a3a5',frame:'#c6c8cb',keys:'#b2b5b7'}};const lin=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(v=>v>.04045?((v+.055)/1.055)**2.4:v/12.92),hx=c=>'#'+c.map(v=>Math.round(255*Math.min(1,Math.max(0,v<=.0031308?v*12.92:1.055*v**(1/2.4)-.055))).toString(16).padStart(2,'0')).join('');
+const K={case:'cCase',deck:'cDeck',frame:'cFrame',keys:'cKeys',keysMod:'cKeysMod',pad:'cPad'};
+(async()=>{const {PRESETS,clean}=await import('../src/settings.js');const {b,p}=await open(1440,900);const out={};
+for(const id in L.PHOTO){const s=clean(PRESETS.find(q=>q.id===id).s);for(let n=0;n<4;n++){const r=await L.measure(p,s);for(const k in K)if(AIM[id][k]&&r[k]){const t=lin(AIM[id][k]),m=lin(r[k]),c=lin(s[K[k]]);s[K[k]]=hx(c.map((v,i)=>Math.min(.93,v*Math.min(1.8,Math.max(.5,(t[i]+.004)/(m[i]+.004))))));}}
+const o={};for(const k in K)if(AIM[id][k])o[K[k]]=s[K[k]];out[id]=o;}
+fs.writeFileSync(process.argv[2],JSON.stringify(out,null,1));console.log(JSON.stringify(out));await b.close()})();
