@@ -1,0 +1,72 @@
+VERSION V1: The harness, round 9
+V1.S1 The harness
+V1.S2 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S3 AI can draw a whole screen for us, but it doesn't know what Mondai looks like or why we designed it that way.
+V1.S4 We have to tell it, and it forgets all of that when we start a new chat.
+V1.S5 So we set up a harness, which is everything we put around the AI to help it do good work.
+V1.S6 That means the instructions we give it, the past decisions we keep for it and the checks we run on a screen before it reaches me.
+V1.S7 What happens to a screen
+V1.S8 We take every new screen for Mondai through four steps, and if I want changes we go around again.
+V1.S9 The brief
+V1.S10 We tell AI what the screen is for and which of our finished screens it should match.
+V1.S11 We also keep notes on why we've designed things the way we have, so it can read up on a decision before it starts.
+V1.S12 The drawing
+V1.S13 AI draws it in our design file, where I can open the screen and change anything by hand.
+V1.S14 The checks
+V1.S15 Before I see it, we check that everything on the screen comes from our design system.
+V1.S16 Another AI goes through it the way a fellow designer would, looking for anything confusing.
+V1.S17 Small mistakes get fixed here.
+V1.S18 The review
+V1.S19 I go through the screen in the file.
+V1.S20 Some things I change myself, and the rest I talk through with AI.
+V1.S21 Where I come in
+V1.S22 The direction comes from me at the start.
+V1.S23 After that I'm the one who decides when a screen is finished.
+V1.S24 Where the idea comes from
+V1.S25 Harness engineering is a practice other teams use with AI too.
+V1.S26 We fitted ours to Mondai, which is still a young product, and to the way I design.
+V1.S27 There are ten parts to it.
+V1.S28 The safety net
+V1.S29 The cycle
+V1.S30 The briefing
+V1.S31 The toolbox
+V1.S32 The notebook
+V1.S33 The conductor
+V1.S34 The checkpoint
+V1.S35 The test drive
+V1.S36 The final say
+V1.S37 The dashboard
+V1.S38 The cycle
+V1.S39 When AI designs a screen, the work goes through a few rounds before it's finished, like it would on any team.
+V1.S40 AI would hand me its first version as if it were finished, and there was usually more to do.
+V1.S41 Now every screen gets a critique before it comes to me.
+V1.S42 I give my feedback, AI works on the next version, and we keep going until I'm happy with it.
+V1.S43 The critique
+V1.S44 A second AI catches the obvious problems first, which gives me more time with the design.
+V1.S45 My review
+V1.S46 I check that the screen makes sense to use and feels like Mondai.
+V1.S47 If I change something there, it changes on every other screen that has it too, unless I say otherwise.
+V1.S48 The checkpoint
+V1.S49 AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
+V1.S50 A made up button is easy to miss when the colours and type around it are right.
+V1.S51 So we check for it, and by the time a screen gets to me its parts should all be from our design system.
+V1.S52 What we check
+V1.S53 The basics that make a screen look like Mondai: the buttons, the spacing and the text styles.
+V1.S54 Adding new checks
+V1.S55 If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it.
+V1.S56 The final say
+V1.S57 There are decisions I always want to make myself, so AI has to know which ones to bring to me.
+V1.S58 If it's a question of taste, I get a few options and I choose from those.
+V1.S59 A lot of other questions don't need me, because we've already settled them in past work.
+V1.S60 Decisions I make
+V1.S61 How a screen looks and feels
+V1.S62 How the product works
+V1.S63 Anything that's hard to undo
+V1.S64 Decisions AI makes
+V1.S65 Small choices once I've set a direction
+V1.S66 Fixes for small mistakes
+V1.S67 Facts it can look up
+V1.S68 How it changes
+V1.S69 The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+V1.S70 When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice.
+V1.S71 Those are the parts we adjust before the next one starts.

@@ -405,3 +405,13 @@ Copy on the artboard:
 Chadwick restyled the "Screen" label on the canvas by hand, then asked: "make all thesse labels 14px and brighter white like the one above". Every picture label is now 14px, #f2f1f8, regular weight. Labels on a green tile stay dark. No words changed.
 
 The canvas showed 16 when a label was selected, because the 14 sat on the text inside the box. `harness-r8/labels.py` now puts it on the box, for all 26 labels, and the build runs it.
+
+## Round 9, 30 Dec
+
+Chadwick, through the lead chat: "This is not our process for how we write case studies We're picking up where we left off". The three new versions in `what-the-harness-is/` are set aside, and this is a round on version A.
+
+What changed: the opening is full. It says what the harness is, follows one screen through four steps, says where Chadwick comes in and where the idea comes from, then names the ten. Everything from the ten part picture on is round 8, word for word. The words are in `harness-r9/opening.json` and the pictures are his line drawings, still.
+
+The two boards: the first shows AI in the middle with ten blank boxes around it, no names. What moves: the boxes draw in around the middle screen. In the four steps one screen travels left to right, blank at the brief, drawn at the second, held at the barrier until it lifts, then in front of Chadwick, and back once.
+
+Not on the canvas yet. The reader check on these words has not run (sub-agent limit), and the canvas waits for Chadwick's yes in this chat.
