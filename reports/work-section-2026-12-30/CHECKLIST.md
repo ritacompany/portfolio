@@ -1,0 +1,69 @@
+# Works section, one session: everything Chadwick asked for on 30 December
+
+One session takes over the mouse tool, the works section motion and the laptop's screen, and adds the new card text. Use they/them for Chadwick. Tick a line only when it was seen working, by the real person's setup and not only by a check. **The work is not done while a line is open.** That is Chadwick's own rule, below.
+
+## Their message, word for word (dictated)
+
+> Okay, I think what this tells me now is I want to just like get rid of this whole thing and instead how come how about when we hover like okay so they keep the mouse but just like the whole like floating effect where like it you know says view case city let's not do it that way I'm not feeling it that's actually just like when you have the car turns white like have a view case study kind of like animated in like maybe flickers in or something like that when it gets highlighted maybe look at 21st dev and actually let me think about this okay so we're also doing that work in the other session right now with the like animation like rotating effect and stuff i think we just need to combine these sessions somehow like instead of like keeping them divided so we're not doing this separetly   So basically, I wanted to be able to see that, feel that, and everything with the same setup I got there, like with the way we have that tool set up, but I want to be able to still fine-tune this mouse, like and then I want to be able to play with different settings for like that animation I was just talking about with the like view case study text loading and below the arrow. Like, I want to be able to like, you know, tools if it'll play with that and change that and modify how I want. What I was trying to say is that we go to 21st dev, like use a connector, and look for a bunch of different ones. You don't just have to look in like text animation sections, there's a few other sections in there too that have things that are basically text animations, but they might be labeled or something else or whatever. Even like hero animations can sometimes use smaller text animation. But I'm really looking for something kind of like digitally probably like that kind of like loads in, you know, like stat like staggers in or like something like that. So if we can go ahead and have just a new session star and kind of take over and like make sure it's full information on the tools from the other sections and just kind of like bangs this one out really perfectly and then make sure you're using the proper checks. Keep lists of everything I said here so nothing is missed making sure that the final output is not being or you know the final work is not being done until everything has been complete and if it's not been complete then the work is not done /unlazy
+
+"view case city" is "view case study" and "the car turns white" is "the card turns white".
+
+## The list
+
+### The card text, the new thing
+- [ ] T1 "get rid of this whole thing", "the whole like floating effect ... let's not do it that way": nothing opens on the mouse over a card any more. The mouse stays the mouse.
+- [ ] T2 "when you have the card turns white like have a view case study kind of like animated in": the words sit on the card itself and come in as the card turns white, on the card's own beat of 668 ms. All three cards; Design system says Coming soon.
+- [ ] T3 "maybe flickers in", "kind of like digitally", "loads in", "staggers in": the directions must feel digital. Several that differ in how they work, not one idea with other numbers.
+- [ ] T4 "below the arrow": the words sit under the arrow at the top right of the card. Read as the place it starts in; other places can be a control.
+- [ ] T5 "I want to be able to play with different settings for like that animation", "change that and modify how I want": its own controls. At least which animation, speed, stagger, order, how strong the flicker or scramble is, delay after the card turns, how it leaves, words for each card, size, weight, colour and place. Presets to save.
+- [ ] T6 It leaves well too, and holds when the mouse races across cards, turns back halfway or comes straight back.
+
+### Where to look
+- [ ] R1 "go to 21st dev, like use a connector, and look for a bunch of different ones": search with the 21st tools, look at the previews moving and not only the names.
+- [ ] R2 "You don't just have to look in like text animation sections", "Even like hero animations": also search heroes, buttons and hovers, loaders, terminals, badges, counters, cards, navigation and backgrounds.
+- [ ] R3 A list of what was found, with links, what was taken from each and what was left. Take how it works, never the look. Check each licence before any code is used.
+
+### One place to feel all of it
+- [ ] C1 "combine these sessions": one tool with the mouse, the turning objects, the laptop's screen when it is ready and the card text, on the real home page at once.
+- [ ] C2 "with the same setup I got there, like with the way we have that tool set up": the mouse tool's setup. Full screen at true size with the controls floating on top, presets, undo, compare, saves by itself, Send back.
+- [ ] C3 "still fine-tune this mouse": every control of the mouse itself stays: shape with both sets, colour, shadow, coming and going, following, spring, click, and hover over links, buttons and text. Their settings are the start: `docs/motion/mouse-tool/picks/2026-12-30-mouse-only.txt`.
+- [ ] C4 The turntable with Flick and its sliders work as they do in the works section tool, which Chadwick called "really good".
+- [ ] C5 Only the controls for the part being worked on are in view, so three tools in one do not become a wall of sliders.
+- [ ] C6 What Chadwick saved in the tools before comes along or is named as left behind.
+
+### How to work
+- [ ] P1 "make sure it's full information on the tools from the other sections": read everything under Where things are, before building.
+- [ ] P2 "bangs this one out really perfectly", "proper checks", "/unlazy": gates first, every check rerun on the final version, pictures looked at.
+- [ ] P3 "Keep lists of everything I said here so nothing is missed": this list, kept up to date, with new asks added in their words.
+- [ ] P4 "if it's not been complete then the work is not done": never say done with a line open. Say which are open and why.
+
+## Where things are
+
+Everything merges cleanly: tried on 30 December with `claude/mouse-tool`, then `claude/work-animations`, then `claude/laptop-screen`.
+
+- **Mouse tool**: `prototypes/mouse-tool/`, README and GATES there, live at https://claude.ai/artifact/2iMhorpfpkAx3FCVyjtG99. Its log, `docs/motion/mouse-tool/review_log.md`, has twelve rounds of what Chadwick did not like and why. The mouse is `engine/site-cursor.js`; `card: 'dot'` is the setting that makes nothing open over a card. The abstract shapes are in the private swipe repo, `resources/abstract-shapes/`, and must never go into this public repo.
+- **Works section motion**: `prototypes/work-animations/`, live at https://claude.ai/artifact/B9U3RZYiujhdCp25X1sVXH. The rule for how things move is `docs/motion/work-section/MOVEMENT.md`. Direction: turntable with Flick.
+- **Laptop's screen**: `prototypes/laptop-screen/` on `claude/laptop-screen`, live at https://claude.ai/artifact/SAMXLiJGhdeGKMfxzFWqMS. Chadwick's changes are in `prototypes/work-animations/screen-options/BRIEF.md`. **Open question to Chadwick there: which of three window looks.** Nothing on that part is built until they pick.
+- **Laptop designer**: `prototypes/laptop-designer/`, live at https://claude.ai/artifact/VskoVF2AppiRc8e5a8STpF. Not part of this; do not change it.
+- **Mouse wheel scroll**: its own session, branch `claude/wheel-scroll`, draft pull request 152. It stays separate. It touches the same page, so read its README: a flick with a wheel makes the turning objects spin very fast, and anything here must be tried with a wheel as well as a trackpad.
+- **The first list**, 29 December: `reports/work-section-2026-12-29/CHECKLIST.md`.
+
+## What the mouse tool taught, the hard way
+
+1. **Chadwick's real setup is full screen, with the side panel folded, in Chrome on a Mac.** Every check opened the tool with the panel open, so for three rounds the shapes were not drawn for them and the wrong causes were blamed. Test that way first: folded before the visit, reloaded, full screen.
+2. **When they say something is missing, load their saved settings and take a picture before explaining anything.** The page keeps them in its store, `tool/state`.
+3. **Never hide something because a rule says it does not fit.** Show it and say so.
+4. **A control that does nothing in the current state must switch on what it needs.** Changing text while text was off did nothing.
+5. **Keep what belongs together together.** "why does text and font have to be in a separate tab? That makes no sense".
+6. **Put sets behind a switch in the place people already look**, not further down.
+7. Picking a colour means that colour. Whatever turned colours round stops.
+8. Nothing should cover the laptop: "it shouldnt be big enough to hide it".
+9. They want to feel sizes at the real size of their screen.
+10. The full screen setup is something they love. They want it for the editor in swipe one day (swipe, `editor/context/2026-12-29-feel-mode.md`).
+
+## Limits
+
+- Nothing under `site/` changes until Chadwick has felt it and said yes.
+- FLORA is never opened, read or run. Nothing is paid for.
+- No scheduled check ins and no pull request watching.
+- The repo is public. No private details, no abstract shapes, nothing from swipe's `branding/`.
