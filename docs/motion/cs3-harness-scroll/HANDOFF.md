@@ -14,6 +14,8 @@ His notes so far, all done on it. First version: the pieces go one at a time, no
 
 The look of a case study page now comes from two frames in his Figma, page CS of the MVP file: "Framework CS Master" (6766:32811) and "Haven CS Master" (6766:31790). He said some sections in them may not be up to date.
 
+30 Dec, later: he sees the missing explanation of what the harness is as "a huge miss", since it sets up the rest of the case study. Each section now gets a chat of its own and this lead keeps the animation. The list and the briefs are in `sections/README.md`.
+
 Open from it:
 - The canvas has nothing after the harness. The next section, how it holds my standard, is a marked box.
 - Seven parts have no words of their own on the canvas, so they only go by on the whole board. One line each was tried on canvas round 5 and he turned it down (round 6: full sections instead), so do not bring those lines back.
