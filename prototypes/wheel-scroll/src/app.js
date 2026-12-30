@@ -2,13 +2,13 @@
 (() => {
   const $ = (s) => document.querySelector(s), all = (s) => [...document.querySelectorAll(s)];
   const PAGES = { home: 'pages/index.html', haven: 'pages/haven/index.html', framework: 'pages/mondai/framework/index.html', mondai: 'pages/mondai/index.html' };
-  const RANGE = { top: [1, 10, 0.5], glide: [0.3, 1.5, 0.1] }, REC = window.WheelScroll.DEFAULTS;
-  const STARTS = { calm: { top: 2, glide: 0.8 }, mine: { top: REC.top, glide: REC.glide }, quick: { top: 5, glide: 0.5 } };
+  const RANGE = { top: [1, 8, 0.5], weight: [1, 10, 1], distance: [0.5, 1.5, 0.1] }, REC = window.WheelScroll.DEFAULTS;
+  const STARTS = { light: { top: 4, weight: 3, distance: 1 }, mine: { top: REC.top, weight: REC.weight, distance: REC.distance }, heavy: { top: 2, weight: 8, distance: 1 } };
   const STEPS = [
     ['mouse-slow', 'Mouse: one click of the wheel at a time, slowly'], ['mouse-normal', 'Mouse: scroll as you would to read'], ['mouse-flick', 'Mouse: a few hard flicks'],
     ['pad-slow', 'Trackpad: scroll as you would to read'], ['pad-flick', 'Trackpad: a few hard flicks'],
   ];
-  const st = Tool.store('scroll-feel-tool-1', { page: 'home', on: true, top: REC.top, glide: REC.glide, device: 'auto', recs: {}, stepAt: 'mouse-slow', at: 0 });
+  const st = Tool.store('scroll-feel-tool-2', { page: 'home', on: true, top: REC.top, weight: REC.weight, distance: REC.distance, device: 'auto', recs: {}, stepAt: 'mouse-slow', at: 0 });
   const s = () => st.get(), frame = $('#frame');
 
   // ---- saving: this browser at once, and the page's own store when it has one, so Claude can read it
@@ -20,13 +20,13 @@
     $('#saved').textContent = ok ? 'Saved' : 'Saved in this browser';
   };
   const keep = (path, data) => { waiting.set(path, JSON.parse(JSON.stringify(data))); clearTimeout(timer); timer = setTimeout(flush, 800); };
-  const values = () => { const { page, on, top, glide, device } = s(); return { page, on, top, glide, device }; };
-  const change = (p) => { heard = true; st.set({ ...p, at: Date.now() }); $('#saved').textContent = 'Saved'; keep('tool/state', { ...values(), at: s().at }); draw(); };
+  const values = () => { const { page, on, top, weight, distance, device } = s(); return { page, on, top, weight, distance, device }; };
+  const change = (p) => { heard = true; st.set({ ...p, at: Date.now() }); $('#saved').textContent = 'Saved'; keep('tool/state-2', { ...values(), at: s().at }); draw(); };
   (async () => {
     try { db = window.claude && window.claude.use ? await window.claude.use('db') : null; } catch { db = null; }
     if (!db) return;
     try {
-      const d = await db.doc('tool/state').get();
+      const d = await db.doc('tool/state-2').get();
       if (d.exists && !heard && d.data().at > s().at) { const was = s().page; st.set(d.data()); draw(); if (s().page !== was) open(s().page); }
     } catch {}
     flush();
@@ -34,7 +34,7 @@
 
   // ---- the page
   let smooth = true, kind = '', using = [];
-  const push = () => frame.contentWindow && frame.contentWindow.postMessage({ feelSet: { on: s().on, top: s().top, glide: s().glide, device: s().device } }, '*');
+  const push = () => frame.contentWindow && frame.contentWindow.postMessage({ feelSet: { on: s().on, top: s().top, weight: s().weight, distance: s().distance, device: s().device } }, '*');
   const open = (p) => { $('#kind').textContent = 'Opening the page'; $('#fast').textContent = ''; frame.src = PAGES[p]; };
   const size = () => ({ w: innerWidth, h: innerHeight, dpr: devicePixelRatio });
   addEventListener('message', (e) => {
@@ -54,7 +54,7 @@
   });
 
   // ---- controls
-  const say = { top: (v) => String(v), glide: (v) => v.toFixed(1) + ' s' };
+  const say = { top: (v) => String(v), weight: (v) => String(v), distance: (v) => Math.round(v * 100) + '%' }, tip = { top: 'The fastest the wheel moves the page, in screens a second. A flick still goes as far, it takes longer', weight: '1 is light, 10 is very heavy: slower to get going and longer to settle', distance: 'How far a flick goes' };
   function draw() {
     const v = s(), recording = !$('#rec').hidden;
     all('[data-page]').forEach((b) => b.setAttribute('aria-pressed', String(!recording && b.dataset.page === v.page)));
@@ -62,10 +62,10 @@
     all('[data-step]').forEach((el) => {
       const k = el.dataset.step, [lo, hi] = RANGE[k];
       el.querySelector('b').textContent = say[k](v[k]); el.classList.toggle('off', !v.on);
-      el.title = k === 'top' ? 'The fastest the wheel can move the page, in screens a second' : 'How long one click of the wheel takes to come to rest';
+      el.title = tip[k];
       el.querySelector('[data-d="-1"]').disabled = v[k] <= lo; el.querySelector('[data-d="1"]').disabled = v[k] >= hi;
     });
-    all('[data-start]').forEach((b) => { const p = STARTS[b.dataset.start]; b.setAttribute('aria-current', String(p.top === v.top && p.glide === v.glide)); });
+    all('[data-start]').forEach((b) => { const p = STARTS[b.dataset.start]; b.setAttribute('aria-current', String(p.top === v.top && p.weight === v.weight && p.distance === v.distance)); });
     all('[data-device]').forEach((b) => b.setAttribute('aria-current', String(b.dataset.device === v.device)));
     $('#recBtn').setAttribute('aria-pressed', String(recording));
     push();
@@ -153,7 +153,7 @@
 
   // ---- send back
   $('#send').addEventListener('click', () => {
-    done(); const v = s(), lines = ['Scroll feel', `Scroll: ${v.on ? 'New' : 'Today'}`, `Top speed: ${v.top} screens a second`, `Glide: ${v.glide} s`, `Scrolling read as: ${{ auto: 'worked out', wheel: 'always a mouse wheel', pad: 'always a trackpad' }[v.device]}`];
+    done(); const v = s(), lines = ['Scroll feel', `Scroll: ${v.on ? 'New' : 'Today'}`, `Top speed: ${v.top} screens a second`, `Weight: ${v.weight} of 10`, `Distance: ${say.distance(v.distance)}`, `Scrolling read as: ${{ auto: 'worked out', wheel: 'always a mouse wheel', pad: 'always a trackpad' }[v.device]}`];
     for (const [id, name] of STEPS) if (v.recs[id]) lines.push(`${name}: ${tale(nums(v.recs[id]))}`);
     if (!Object.keys(v.recs).length) lines.push('Nothing recorded yet');
     keep('tool/sent', { ...values(), text: lines.join('\n'), at: Date.now() }); Tool.send('Send this back', lines.join('\n'));

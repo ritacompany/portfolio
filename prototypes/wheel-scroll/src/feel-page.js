@@ -13,8 +13,8 @@
 
   let last = scrollY, fast = 0, quiet = 0, n = 0, moved = false; const rows = [];
   const frame = (t) => {
-    const y = scrollY; rows.push([t, y]); while (rows.length > 2 && t - rows[0][0] > 60) rows.shift();
-    const dt = t - rows[0][0], speed = dt > 30 ? Math.abs(y - rows[0][1]) / dt * 1000 / innerHeight : 0;
+    const y = scrollY; rows.push([t, y]); while (rows.length > 2 && t - rows[0][0] > 130) rows.shift();
+    const dt = t - rows[0][0], speed = dt > 90 ? Math.abs(y - rows[0][1]) / dt * 1000 / innerHeight : 0;
     if (y !== last) { if (!moved) fast = 0; moved = true; quiet = 0; fast = Math.max(fast, speed); } else if (moved && ++quiet > 12) moved = false;
     last = y;
     if (++n % 6 === 0 && (moved || batch.length)) { tell({ fast, events: batch }); batch = []; }

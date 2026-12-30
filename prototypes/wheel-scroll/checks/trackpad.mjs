@@ -34,7 +34,7 @@ for (let k = 0; k < 40; k++) {
   let t = 0; const ev = Array.from({ length: 60 }, () => { t += 4 + rnd() * 60; return [t, (rnd() < 0.1 ? -1 : 1) * (4 + rnd() * 1500), 0, 0, -120]; }), hz = k % 2 ? 60 : 120;
   const r = await run(ev, { device: 'wheel' }, hz); worst = Math.max(worst, top(r.rows, hz)); if (!r.held) no('an event was left to the browser');
 }
-console.log(`40 made up spins: fastest ${worst.toFixed(3)} screens a second, limit 3`); if (worst > 3.001) no('passed the limit');
+console.log(`40 made up spins: fastest ${worst.toFixed(3)} screens a second, limit 2.5`); if (worst > 2.501) no('passed the limit');
 const wild = Array.from({ length: 12 }, (_, i) => [i * 25, 400, 0, 0, -120]), was = top((await run(wild, null)).rows, 60); console.log(`the same check on today's scroll with a hard flick: ${was.toFixed(1)}`); if (was < 6) no('the check cannot see a fast page');
 // one notch still goes the whole way
 const one = await run([[0, 100, 0, 0, -120]], { device: 'wheel' }); if (one.rows.at(-1) !== 20100) no('a notch of 100 went ' + (one.rows.at(-1) - 20000));

@@ -70,6 +70,8 @@ Making a video in HyperFrames:
 - Try at least one slow notch, a steady scroll, a hard flick (12 events of 400 px, 25 ms apart), a flick that lands inside the piece and a
   notch back the other way. `prototypes/wheel-scroll/checks/lib.mjs` has `drive` for this.
 - It passes when the piece ends in the right state after each one, nothing holds the screen half finished and it can be followed at the site's top scroll speed.
+- A change to the scroll itself is checked for speed and for distance: a flick must take longer and still end where it did.
+  Their own flicks are in `prototypes/wheel-scroll/checks/own-mouse.json`.
 - Speed is limited once, at the page's scroll, never piece by piece. Do not lag a move behind a block that holds the screen.
   Why, and the setting: `docs/motion/wheel-scroll/RESEARCH.md`.
 

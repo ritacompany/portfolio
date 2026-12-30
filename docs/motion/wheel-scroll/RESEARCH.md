@@ -5,17 +5,35 @@
 
 ## The answer
 
-Give the mouse wheel a top speed. A flick can never move the page faster than 3 screens a second, one notch still goes its
-whole way and the page starts from still instead of jerking. A trackpad, a finger, links and the keyboard keep today's scroll.
+Give the mouse wheel weight. A flick goes as far as it does today, but the page takes its time: it eases into the move, never passes a top
+speed and settles slowly. A trackpad, a finger, links and the keyboard keep today's scroll.
 
-It is one small file on top of the Lenis we have, `prototypes/wheel-scroll/src/wheel-scroll.js`, with two numbers for every page:
+It is one small file on top of the Lenis we have, `prototypes/wheel-scroll/src/wheel-scroll.js`, with the same numbers for every page:
 
-| Setting | Pick | What it does |
+| Setting | Start from | What it changes |
 | --- | --- | --- |
-| Top speed | 3 screens a second | the fastest a wheel can move the page |
-| Glide | 0.6 s | how long one notch takes to come to rest |
+| Top speed | 2.5 screens a second | how long a flick takes, never how far it goes |
+| Weight | 5 of 10 | how slowly it gets going and settles (1 is light) |
+| Distance | 100% | how far a flick goes |
 
-The 3 is a judgment, not a finding: no source gives a number. It is there to be felt and moved.
+The numbers are a judgment to be felt, not a finding: no source gives one.
+
+## The first try was wrong
+
+The first version, felt by Chadwick on 30 December, held the speed by cutting how far a flick could go. Their words: "it's not actually adjusting
+the speed. It's just adjusting like how far a scroll goes" and "it doesn't have that like resistance feel". They were right. It was tested for a limit
+on speed and for one notch keeping its distance, never for a whole flick keeping its distance. `checks/distance.mjs` now holds that.
+
+## What their mouse sends
+
+Read from the tool while they tried it: a notched wheel in Chrome on a Mac. One flick is 2 to 6 events in about a tenth of a second, each bigger than
+the last (4, 47, 202, 302 and 342 px in one of them), mostly 400 to 1,390 px in all, then about half a second of nothing. All 28 flicks were read as a mouse. They are kept in `checks/own-mouse.json`.
+On average one of those flicks, in their window:
+
+| | Distance | Half way in | 90 percent in | Fastest flick |
+| --- | --- | --- | --- | --- |
+| Today | 785 px | 0.19 s | 0.46 s | 10.4 screens a second |
+| New | 785 px | 0.50 s | 1.00 s | 2.2 |
 
 ## The cause
 
@@ -24,10 +42,10 @@ frame. The more you pile up, the faster it goes. On a hard flick (12 notches of 
 
 | Page | Today, fastest | New, fastest | Today, distance | New, distance |
 | --- | --- | --- | --- | --- |
-| Haven | 14.5 screens a second | 2.8 | 5.3 screens | 1.2 |
-| Framework | 14.7 | 2.8 | 5.3 | 1.2 |
+| Haven | 14.7 screens a second | 2.4 | 5.3 screens | 3.4 |
+| Framework | 14.5 | 2.4 | 5.3 | 3.4 |
 
-Home is too short to show it: the same flick hits the end of the page.
+That made up flick is over three times their hardest one, so it meets the one place distance is still dropped: a pile of more than three screens. Home is too short to show it: the same flick hits the end of the page.
 
 **The motion rides on the scroll.** The site has these moves drawn straight from the scroll position, so they play at whatever speed the
 page moves:
@@ -48,7 +66,7 @@ by themselves, so it never shows. Notches do not, so each one is a small kick.
 
 **What this does not prove.** A recorded trackpad flick moves today's page even faster, 12 to 25 screens a second, and Chadwick does not
 complain about that. So speed alone may not be the whole story: the kicks and the stop and go between flicks are likely part of it, and the new
-scroll changes both. What their own mouse sends is not known yet. The Record my mouse view in the tool saves it.
+scroll changes both.
 
 ## What a page can know about the mouse
 
@@ -68,36 +86,37 @@ Our sorter read all eight recordings right: mice in Chrome, Safari and Firefox o
 - **Locomotive Scroll** 5 is Lenis underneath. Version 4 has no limit either.
 - **lusion.co** cuts every event to 200 px. **igloo.inc** limits the velocity in its own scroller. An old Lenis option, still in metalab.com's code, cut events to 100; whether they turn it on could not be told.
 - **lenis.dev, cuberto.com, locomotive.ca and dennissnellenberg.com** run a plain smooth scroll with no limit seen.
-- None of the code read limits the distance still to travel. That is the part that sets the speed, so it is the part we limit.
+- None of the code read limits the speed of the page itself. That is the part we add.
 
 ## What people dislike
 
-- NN/g calls it scrolljacking when a site changes the speed or direction of scrolling, and quotes someone saying "That was a full swipe, and it moved nowhere". ([Scrolljacking 101](https://www.nngroup.com/articles/scrolljacking-101/)) A top speed set too low is exactly that. It is why a notch keeps its full distance and why the limit is a number to feel.
+- NN/g calls it scrolljacking when a site changes the speed or direction of scrolling, and quotes someone saying "That was a full swipe, and it moved nowhere". ([Scrolljacking 101](https://www.nngroup.com/articles/scrolljacking-101/)) The first version did exactly that. It is why a flick now keeps its distance.
 - WCAG asks that people can turn off motion they do not need. ([2.3.3](https://www.w3.org/WAI/WCAG22/Understanding/animation-from-interactions.html)) With less motion on, the site has no smooth scroll at all, as today.
 - No solid source was found on smoothing that feels like lag.
 
 ## Ideas left out
 
 - **Smoothing the animations on their own clock** (GSAP calls it `scrub: 1`). It would lag behind the blocks that hold the screen: the about panel could still be half open when its section lets go. Calming the page calms everything on it.
-- **Cutting each event to a size.** Twelve small events still pile up. It limits the notch, not the flick.
+- **Cutting how far a flick goes**, by event or in all. Tried and felt wrong: see The first try was wrong.
 - **A lower wheel multiplier.** It makes gentle scrolling slow too, and on a Mac one slow notch is only 4 px already.
 - **Handing the wheel back to the browser.** Chrome on a Mac does not smooth a wheel unless a system setting says so, and the motion would step with every notch.
 - **A slower setting for everyone** (0.075 and 0.9, picked on 2 December and paused on 8 December). It slows the trackpad too and still has no limit.
 
 ## How it works
 
-The page follows its target on a spring that never overshoots. The top speed of such a spring is fixed by how far ahead the target is, so the
-target is never let further ahead than the distance that gives 3 screens a second. There is no brake to feel. A notch the
-other way drops what was left of the flick.
+The page wants a speed that grows with the distance left and levels off at the top speed. Its real speed follows that with a short lag, which is
+the soft start. A little constant speed at the end stops the last pixels from crawling. A notch the other way drops what was left. Only a pile of
+flicks more than three screens ahead is trimmed, so the page does not run on for seconds after the hand stops.
 
 ## What was checked
 
 `node prototypes/wheel-scroll/checks/<name>.mjs`, all on the real pages or real recordings:
 
 - `trackpad`: four trackpad recordings land on the same pixel at every frame as today. Forty made up spins, with events up to 1,500 px, never pass the limit.
-- `speed`: the table above.
+- `distance`: their own 28 flicks. Top speed and Weight change the time and never the distance.
+- `speed`: the Haven and Framework table.
 - `still-works`: links, a link clicked mid flick, the about panel, the end of the page, the menu lock, pinch, the week carousel, Haven's phone and hold, a finger and less motion.
-- `tool`: the page to feel it on, at four sizes, in full screen and with the controls folded.
+- `tool`: the page to feel it on, at five sizes, their own window included, in full screen and with the controls folded.
 
 Not checked: a real Mac, Safari or Firefox. Those need Chadwick's hand. The outside claims were opened a second time at their source by the session that
 wrote this page, not by someone independent: the repo's limit of three helpers a turn was reached. lenis.dev, cuberto.com, locomotive.ca and

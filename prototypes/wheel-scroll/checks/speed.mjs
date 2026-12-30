@@ -14,7 +14,7 @@ for (const [name, url] of Object.entries(PAGES)) {
     const panel = name === 'home' ? await p.evaluate(() => { window.__go = false; const w = window.__w; let m = 0, j = 0; w.forEach((x, i) => { while (x[0] - w[j][0] > 60) j++; const d = x[0] - w[j][0]; if (d >= 40) m = Math.max(m, Math.abs(x[1] - w[j][1]) / d * 1000); }); return Math.round(m / innerWidth * 10) / 10; }) : null;
     console.log(`${name} ${on ? 'new' : 'today'}: top ${out[on].toFixed(1)} screens a second, went ${(travel(r) / 900).toFixed(1)} screens${panel ? `, about panel closes at up to ${panel} screen widths a second` : ''}`);
   }
-  if (out.true > 3.4) { bad++; console.log('FAIL over the limit'); } if (name !== 'home' && out.false < 6) { bad++; console.log('FAIL today should be fast'); }
+  if (out.true > 2.85) { bad++; console.log('FAIL over the limit'); } if (name !== 'home' && out.false < 6) { bad++; console.log('FAIL today should be fast'); }
   await p.close();
 }
 await b.close(); s.close(); if (bad) process.exit(1); console.log('SPEED_OK');
