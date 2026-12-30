@@ -80,5 +80,9 @@ Scope: every line of reports/work-section-2026-12-30/CHECKLIST.md. Written befor
   CHECK: node checks/feel.cjs
   EXPECT: feel passed
   EVIDENCE: pending
+- [ ] G23: I1. Scrolling past with a still mouse lights no card, with a trackpad and with a mouse, up and down; the one under the mouse lights up when the page settles; moving the mouse lights at once
+  CHECK: node checks/wait.cjs
+  EXPECT: wait passed
+  EVIDENCE: pending
 - [ ] G20: Chadwick has felt it and answered. Theirs to close
   EVIDENCE: pending

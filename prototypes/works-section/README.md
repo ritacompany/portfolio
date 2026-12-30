@@ -13,6 +13,7 @@ Nothing under `site/` is changed, nor the three tools it grew out of.
 - `src/home-page.js`: runs in the copy of the page. Hands the settings on and moves a pretend mouse when no real one is there.
 - `src/screen/`: the laptop's screen. `story.js` draws any moment of it, `player.js` says when it runs, `laptop.js` puts it on the turning laptop and `plug.mjs` holds the few lines that change in a copy of the turning code.
 - `engine/page-scroll.js`: a mouse wheel gets weight (`../wheel-scroll/src/wheel-scroll.js`, top speed 2, weight 5). A trackpad keeps exactly the scroll it always had. Not a setting in the tool.
+- `engine/card-wait.js`: a card does not light up while the page scrolls under a still mouse. It waits until the page settles. Loads before the scripts that light the cards.
 - `engine/cats.css`: the cat banner, even above and below.
 - `src/app.js`, `src/page.html`, `src/look.css`: the tool. Grown from the mouse tool's.
 - Used from the other folders as they are: the mouse (`../mouse-tool/engine`), the turning (`../work-animations/src/home.js`) and the list of laptops.

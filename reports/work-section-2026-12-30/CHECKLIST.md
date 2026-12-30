@@ -52,6 +52,7 @@ Their message with a video, word for word where it asks for something.
 - [ ] H1 "it's like jumping now", "it jumped me back there", "This worked really well and was really great, and I don't know what happened".
 - [ ] H2 "the effect that we were trying to get originally is completely gone".
 - [ ] H3 "I'm not asking for more sliders because that's just too much." The Scroll tab and its sliders are gone.
+- [ ] I1 "no matter what you do when you scroll, one of the cards gets activated". First idea: a frame inside each card. Then, on the cards that wait until the scroll stops: "Can we try that? Would that be a better solution?" Built that one; the frame was dropped.
 
 ### How to work
 - [x] P1 "make sure it's full information on the tools from the other sections": read everything under Where things are, before building.

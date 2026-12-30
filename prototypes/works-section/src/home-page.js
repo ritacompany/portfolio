@@ -49,14 +49,14 @@
   addEventListener('message', (e) => {
     if (e.source !== parent || !e.data?.toCursor) return; const m = e.data;
     if (m.set) { const list = m.set.shapes || {}; C.set({ ...m.set, shapes: list }); }
-    if (m.words) G.set(m.words); if (m.scroll) { const l = lenis(); if (l) page ||= window.__page = PageScroll(l, m.scroll); page?.set(m.scroll); }
+    if (m.wait !== undefined) window.CardWait.set(m.wait); if (m.words) G.set(m.words); if (m.scroll) { const l = lenis(); if (l) page ||= window.__page = PageScroll(l, m.scroll); page?.set(m.scroll); }
     if (m.touch !== undefined) { touch = !!m.touch; document.documentElement.style.touchAction = touch ? 'none' : ''; document.body.style.touchAction = touch ? 'none' : ''; if (touch) halt(); }
     if (m.bring || m.play || m.home) his = false; if (m.pose) { asTouch(m.pose === 'touch'); const other = m.pose !== pose || (m.which && m.which !== which); pose = m.pose; if (m.which) which = m.which; if (!real && (other || m.again)) { halt(); tell({ playing: '' }); if (/^(label|dot|follow|away|touch|lap)$/.test(pose)) if (other && !his) home(); rest(); } }
     if (m.play) play(m.play); if (m.stop) { halt(); tell({ playing: '' }); rest(); } if (m.home) home(); if ((m.set || m.words) && !m.play && !words && !real) rest();
   });
   // ---- the real pointer takes over the moment it comes in, and hands back when it leaves
   let back = 0; const own = (e) => e.isTrusted && e.pointerType !== 'touch';
-  addEventListener('pointermove', (e) => { if (!own(e)) return; clearTimeout(back); if (!real) { real = true; card(null); halt(); tell({ playing: '', real: 1 }); if (finger) asTouch(false); const c = e.target.closest?.('.wg-card'); if (c) send('pointerenter', c); } }, true);
+  addEventListener('pointermove', (e) => { if (!own(e)) return; clearTimeout(back); if (!real) { real = true; at = [e.clientX, e.clientY]; card(null); halt(); tell({ playing: '', real: 1 }); if (finger) asTouch(false); const c = e.target.closest?.('.wg-card'); if (c) send('pointerenter', c); } }, true);
   document.addEventListener('pointerout', (e) => { if (!own(e) || e.relatedTarget) return; clearTimeout(back); back = setTimeout(() => { real = false; card(null); /* the real mouse has just told the card it left */ tell({ real: 0 }); if (pose === 'touch') asTouch(true); rest(); }, 350); });
   // a finger moves it too, when he asks for that; otherwise a finger scrolls the page as always
   for (const t of ['touchstart', 'touchmove']) addEventListener(t, (e) => { if (!touch) return; e.preventDefault(); if (t === 'touchstart') { halt(); tell({ playing: '' }); } const f = e.touches[0]; go(f.clientX, f.clientY - 46); }, { passive: false }); // a little above the finger, so it can be seen
