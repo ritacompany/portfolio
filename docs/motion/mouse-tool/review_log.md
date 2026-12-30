@@ -73,3 +73,8 @@ Fresh eyes: Chadwick, 30 December: the text on the card had gone, there were too
 - P0: the look Circle, flips the colours had no text, and changing the text while it was off did nothing. That look has text now, and working on the text switches it on in a colour that can be read. Fixed, checked.
 - P1: one Text tab holds the words, size, weight, colour, lines, spacing and icons, with new controls for line spacing and for moving the text. Fixed, checked.
 - Left: with flipped colours the words take the colour of what is behind them, so over the green laptop screen they are harder to read. That comes with flipping.
+
+## Round 11
+Fresh eyes: Chadwick, 30 December: "i still dont see the text". Their saved settings were loaded and looked at in pictures, before and after.
+- P0: words that did not fit a thin shape were hidden on purpose (round 6). With abstract shape 3 and 41 px text there was nothing to see, and making the text bigger could only keep it hidden. Words are never hidden now. The shape keeps its size and the words run over its edge, with a note in the tool. Fixed, checked on all 873 versions.
+- P0: a shape that flips the colours flipped the colour of its words too. The words have a layer of their own and keep the colour picked. Fixed, checked in pixels on all three cards.

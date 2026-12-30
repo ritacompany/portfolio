@@ -180,3 +180,10 @@ body:has(.wg-card.is-hover) .site-cursor:not([data-own])[data-state="pill"] .sit
 
 .site-cursor.is-jump :is(.site-cursor__shape, .site-cursor__art .is-face) { transition: none !important; }
 .site-cursor.is-reduced, .site-cursor.is-reduced * { transition: none !important; animation: none !important; }
+
+/* The words on a layer of their own (site-cursor.js, twin): only words show in it, and the shape under it shows none */
+.site-cursor[data-twin] .site-cursor__label { visibility: hidden; }
+.site-cursor.is-words { view-transition-name: none; mix-blend-mode: normal !important; }
+.site-cursor.is-words .site-cursor__shape { background: none !important; box-shadow: none !important; overflow: visible; }
+.site-cursor.is-words .site-cursor__ink { background: none !important; }
+.site-cursor.is-words :is(.site-cursor__art, .site-cursor__glass, .site-cursor__pin) { display: none; }

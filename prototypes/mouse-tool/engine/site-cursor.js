@@ -159,7 +159,7 @@
 
   // ---- the drawing
   const SVG = "http://www.w3.org/2000/svg";
-  const view = (host, O, still) => {
+  const view = (host, O, still, top) => {
     const root = document.createElement("div");
     root.className = "site-cursor" + (still ? " is-still is-shown" : "");
     root.setAttribute("aria-hidden", "true");
@@ -174,6 +174,18 @@
     const def = (id) => (BOX[id] ? null : O.shapes[id]);
     const labelId = () => (now.card && O.cardShapes?.[now.card]) || O.labelShape;
     const paths = () => !!([O.dotShape, O.labelShape, O.linkShape, O.buttonShape, O.textShape, ...Object.values(O.cardShapes || {})].some((id) => id && def(id)) || O.dotTurn || O.dotSpin || O.labelSpin);
+    // The words get a layer of their own when the shape flips the colours under it, so they keep the colour they were given, and
+    // when they may run over the edge of a shape. The layer is a second view that shows nothing but words.
+    let twin = null, last = null; const layer = { O: null };
+    const wantsTwin = () => !top && O.card !== "dot" && (O.labelBlend !== "normal" || [O.labelShape, ...Object.values(O.cardShapes || {})].some((id) => id && def(id)?.cap));
+    const twinOptions = () => Object.assign(layer.O || (layer.O = {}), O, { labelBlend: "normal", dotBlend: "normal", glass: 0, dotStays: false });
+    const pairUp = () => {
+      if (!wantsTwin()) { if (twin) { twin.remove(); twin = null; } flag("data-twin", false); return; }
+      const fresh = !twin; twinOptions(); if (fresh) { twin = view(host, layer.O, still, true); mirror(); } flag("data-twin", true);
+      if (!fresh) twin.redraw(); else if (last) { twin.root.classList.add("is-jump"); twin.show(...last); twin.place(...spot); void twin.shape.offsetWidth; if (!still) twin.root.classList.remove("is-jump"); }
+    };
+    const mirror = () => { if (twin) for (const c of ["is-shown", "is-idle", "is-held", "is-reduced"]) twin.root.classList.toggle(c, root.classList.contains(c)); };
+    let spot = [0, 0]; if (!top) new MutationObserver(mirror).observe(root, { attributes: true, attributeFilter: ["class"] });
     // a path casts its shadow from blurred copies of itself, one for each layer
     const cast = (svg) => { for (const g of svg.querySelectorAll("g")) g.remove(); const g = document.createElementNS(SVG, "g"), ink = tint(O); for (const [x, y, b, a] of shadows(O).reverse()) { const p = document.createElementNS(SVG, "path"); p.style.cssText = `fill:rgb(${ink});stroke:rgb(${ink});opacity:${a};transform:translate(${x}px,${y}px);${b ? `filter:blur(${b / 2}px)` : ""}`; g.append(p); } svg.prepend(g); return g; };
     const drawAll = (svg, d) => { for (const p of svg.querySelectorAll("path")) p.setAttribute("d", d); };
@@ -278,7 +290,7 @@
       drawAll(art.svg, d);
       // where the inside can be seen through, the shadow is kept to the outside, as a box's is
       const seen = O.glass || O.dotClear || /^transparent$|^#.{8}$/.test(O.fillColor || ""); art.g.style.clipPath = seen ? `path(evenodd, "M-400 -400H${Math.ceil(w) + 400}V${Math.ceil(h) + 400}H-400Z${d}")` : "";
-      clip.style.clipPath = art.glass.style.clipPath = state === "pill" ? `path("${d}")` : "";
+      art.glass.style.clipPath = state === "pill" ? `path("${d}")` : ""; clip.style.clipPath = top && loose ? "" : art.glass.style.clipPath;
     };
     // slow turning begins from the drawn angle once the shape has settled, and the next shape grows out of the angle it is at
     let spunAt = 0, turned = 0; const tilt = (list, w, h, deg) => { const a = deg * Math.PI / 180, c = Math.cos(a), s = Math.sin(a), f = ([x, y]) => { x = (x - 0.5) * w; y = (y - 0.5) * h; return [(x * c - y * s) / w + 0.5, (x * s + y * c) / h + 0.5]; }; return list.map((o) => ({ ...o, pts: o.pts.map(f), c: f(o.c) })); };
@@ -345,13 +357,13 @@
       root.style.mixBlendMode = look === "flip" ? "difference" : O.dotBlend === "normal" ? "" : O.dotBlend; W = w; H = h;
       reshape(id, w, h, bar || box ? 0 : O.dotTurn, ms);
     };
-    let bare = false;
+    let loose = false;
     const layLabel = (ms) => {
       fillWords(now.text, now.icon); root.toggleAttribute("data-fill", !!now.fill);
       const id = labelId(), own = O.cardColors?.[now.card]; set("--cur-fill-color", own?.fill || O.fillColor); set("--cur-text-color", own?.text || O.textColor);
       let q = fitLabel(...measure()); const cap = def(id)?.cap;
-      // a shape too thin for these words would have to be huge to hold them, so it goes without them
-      bare = !!cap && Math.max(q.w, q.h) > Math.max(cap, big()); if (bare) { fillWords("", null); const d = def(id), k = (big() || 112) / Math.max(d.w, d.h); q = { w: d.w * k, h: d.h * k }; }
+      // a shape like these keeps the size it is given, and never grows past its cap for the words: they run over its edge instead
+      loose = !!cap && Math.max(q.w, q.h) > (big() || cap) + 0.5; if (loose) { const d = def(id), k = (big() || cap) / Math.max(d.w, d.h); q = { w: d.w * k, h: d.h * k }; }
       const s = SIDES[O.side] || SIDES.middle, g = s[0] && s[1] ? O.gap * 0.7071 : O.gap; sizing(W, H, q.w, q.h); W = q.w; H = q.h;
       set("--cur-pill-w", q.w + "px"); set("--cur-pill-h", q.h + "px"); set("--cur-cx", q.cx && Math.abs(q.cx - 0.5) > 0.001 ? q.cx * 100 + "%" : null); set("--cur-cy", q.cy && Math.abs(q.cy - 0.5) > 0.001 ? q.cy * 100 + "%" : null);
       set("--cur-pill-r", id === "pill" ? null : id === "circle" ? "50%" : id === "square" ? "0px" : O.labelRound + "px");
@@ -392,22 +404,23 @@
       set("--cur-t", sp.ms + "ms"); go(was && was !== "hidden" ? sp.ms : 0);
     };
     vars(); { const [w, h] = dotSize(O.dot); set("--cur-w", w + "px"); set("--cur-h", h + "px"); set("--cur-t", sp.ms + "ms"); W = w; H = h; } // a dot until told otherwise, so a label on arrival grows from it
-    host.append(root);
+    host.append(root); if (top) root.classList.add("is-words"); else pairUp();
     return {
-      root, shape, show, paint, get state() { return state; }, get size() { return [W, H]; }, get ms() { return sp.ms; },
+      root, shape, show(next, more) { last = [next, more]; show(next, more); if (twin) twin.show(next, more); }, paint() { paint(); if (twin) twin.paint(); }, get state() { return state; }, get size() { return [W, H]; }, get ms() { return sp.ms; },
       get offset() { return [parseFloat(root.style.getPropertyValue("--cur-ox")) || 0, parseFloat(root.style.getPropertyValue("--cur-oy")) || 0]; },
       place(x, y) {
+        spot = [x, y]; if (twin) twin.place(x, y);
         root.style.transform = `translate3d(${x}px, ${y}px, 0)`;
         if (O.inside && state === "pill") { const [ox, oy] = this.offset, in1 = (c, half, max) => (half * 2 + 16 > max ? 0 : Math.max(8 + half - c, Math.min(0, max - 8 - half - c))); shape.style.left = in1(x + ox, W / 2, innerWidth) + "px"; shape.style.top = in1(y + oy, H / 2, innerHeight) + "px"; }
         else if (shape.style.left) shape.style.left = shape.style.top = "";
       },
       // the size this label would have with other padding, for dragging its edges
       sizeWith(px, py) { const a = [O.padX, O.padY]; O.padX = px; O.padY = py; set("--cur-pad-x", px + "px"); set("--cur-pad-y", py + "px"); const q = fitLabel(...measure()); [O.padX, O.padY] = a; set("--cur-pad-x", a[0] + "px"); set("--cur-pad-y", a[1] + "px"); return [q.w, q.h]; },
-      options: O, get bare() { return bare; },
-      press(on) { root.classList.toggle("is-pressed", on); if (art) { again = performance.now() + Math.max(sp.ms, O.pressDur) + 80; run(); } },
+      options: O, get loose() { return loose; },
+      press(on) { if (twin) twin.press(on); root.classList.toggle("is-pressed", on); if (art) { again = performance.now() + Math.max(sp.ms, O.pressDur) + 80; run(); } },
       // the settings changed: draw the state it is in again, at once
-      redraw() { vars(); clearTimeout(later); later = 0; for (const g of ghosts.splice(0)) g.remove(); for (const a of arriving) a.cancel(); arriving = []; flag("data-roll", false); if (!state || state === "hidden") return; root.classList.add("is-jump"); set("--cur-t", sp.ms + "ms"); state === "pill" ? layLabel(0) : layDot(0); void shape.offsetWidth; paint(); root.classList.remove("is-jump"); },
-      remove() { clearTimeout(later); cancelAnimationFrame(raf); root.remove(); },
+      redraw() { if (!top) queueMicrotask(() => root.isConnected && twin && twin.paint()); vars(); if (!top) pairUp(); clearTimeout(later); later = 0; for (const g of ghosts.splice(0)) g.remove(); for (const a of arriving) a.cancel(); arriving = []; flag("data-roll", false); if (!state || state === "hidden") return; root.classList.add("is-jump"); set("--cur-t", sp.ms + "ms"); state === "pill" ? layLabel(0) : layDot(0); void shape.offsetWidth; paint(); root.classList.remove("is-jump"); },
+      remove() { if (twin) twin.remove(); clearTimeout(later); cancelAnimationFrame(raf); root.remove(); },
     };
   };
 

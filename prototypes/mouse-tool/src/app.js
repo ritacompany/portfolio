@@ -121,14 +121,16 @@ const rows = [], RESET = icon('<path d="M4 10a6 6 0 106-6H6M8.5 1.5L6 4l2.5 2.5"
 // a drawing holds settings that have no slider of their own
 const HOLDS = { allColour: [], showWords: [], placeDrawing: ['side'], springDrawing: [] };
 const fitsAs = (s) => { const q = find(s.labelShape), f = s.labelFit || (q?.fit ?? 'own'); return f === 'middle' && !q?.slice ? 'all' : f; };
-const withText = () => ({ card: 'label', ...(readable(S.fillColor, S.textColor) || S.labelClear ? {} : { textColor: contrast(S.fillColor) }) });
+const withText = () => ({ card: 'label', ...(readable(showsAs(S.fillColor), S.textColor) || S.labelClear ? {} : { textColor: contrast(showsAs(S.fillColor)) }) });
+// a shape that flips the colours is dark on the light card when its fill is light, and the other way round
+const showsAs = (v) => (/^(difference|exclusion)$/.test(S.labelBlend) ? '#' + [1, 3, 5].map((i) => (255 - parseInt(v.slice(i, i + 2), 16)).toString(16).padStart(2, '0')).join('') : v);
 function set(i, v, key = i.k) {
   if (i.card) { card = i.card; tell({ pose: 'label', which: card }); }
   // working on the text while it is switched off switches it on, in a colour that can be read
   if (S.card !== 'label' && v !== '' && (TEXT.includes(i.k) || (i.k === 'card' && v === 'label'))) return change({ ...withText(), [i.k]: v }, key + (held ? '' : Date.now()));
   if (i.k === 'dotShape') return change({ dotShape: v, dotHold: v === 'pointer' ? 'corner' : S.dotShape === 'pointer' ? 'middle' : S.dotHold }, key + Date.now()); // an arrow points with its tip
   if (/^(labelShape|shape\d)$/.test(i.k) && isPack(v) && S.lines === 1) return change({ [i.k]: v, lines: 2, ...(i.k === 'labelShape' ? { labelFit: '' } : {}) }, key + Date.now()); // on two lines the words need a much smaller shape
-  const ink = i.k === 'fillColor' ? 'textColor' : /^fill\d$/.test(i.k) ? 'ink' + i.k.slice(-1) : ''; if (ink && !readable(v, S[ink])) return change({ [i.k]: v, [ink]: contrast(v) }, key);
+  const ink = i.k === 'fillColor' ? 'textColor' : /^fill\d$/.test(i.k) ? 'ink' + i.k.slice(-1) : ''; if (ink && !readable(showsAs(v), S[ink])) return change({ [i.k]: v, [ink]: contrast(showsAs(v)) }, key);
   if (i.k === 'dotLine' && !v && S.dotClear) { say('With no fill and no stroke there would be nothing to see, so a thin stroke stays'); return change({ dotLine: .5 }, key); }
   if (i.k === 'labelShape') return change({ labelShape: v, labelFit: S.labelSize && find(v)?.fit === 'all' ? 'own' : '' }, key + Date.now()); // each shape starts with the fit that suits it; at a size of its own it keeps its proportions
   if (i.k === 'lineColor' && !S.labelLine) return change({ lineColor: v, labelLine: 2 }, key); // choosing a stroke colour is asking for a stroke
@@ -150,12 +152,12 @@ const unseen = (e) => !e.getClientRects().length;
 const shapeRows = [];
 // one colour for all of it: the dot and what it turns into, with words that can be read on it
 const shine = (h) => { const [r, q, b] = [1, 3, 5].map((i) => { const c = parseInt(h.slice(i, i + 2), 16) / 255; return c <= .04045 ? c / 12.92 : ((c + .055) / 1.055) ** 2.4; }); return .2126 * r + .7152 * q + .0722 * b; }, readable = (a, b) => { const [x, y] = [shine(a), shine(b)].sort((p, q) => q - p); return (x + .05) / (y + .05) >= 3; };
-const contrast = (v) => (lum(v) > .55 ? '#040405' : '#ffffff'), wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(v), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false, ...Object.fromEntries(['tint0', 'tint1', 'tint2', 'linkTint', 'buttonTint', 'textTint', 'dotPressTint'].map((k) => [k, false])) }, key, true);
+const contrast = (v) => (lum(v) > .55 ? '#040405' : '#ffffff'), wholeColour = (v, key) => change({ dotColor: v, fillColor: v, textColor: contrast(showsAs(v)), pressFill: contrast(v), pressText: v, dotClear: false, labelClear: false, ...Object.fromEntries(['tint0', 'tint1', 'tint2', 'linkTint', 'buttonTint', 'textTint', 'dotPressTint'].map((k) => [k, false])) }, key, true);
 // every shape there is: the plain ones, his own, and the big set in a box that scrolls. Made when it is first seen
 const tileOf = (q, i, name) => { const b = button('swb', undefined, () => set(i, q.id)); b.dataset.v = q.id; b.append(picture(q), el('span', '', name || q.name)); b.title = q.name; return b; };
-const tooThin = (id, onCard) => { if (!labelled(S, onCard)) return false; const d = el('div'); d.style.cssText = 'position:fixed;left:-9999px;top:0;font-family:var(--font)'; document.body.append(d); const v = still(d, toCursor({ ...S, labelShape: id, shape0: '', shape1: '', shape2: '' }, find), 'pill', wordsFor(S, onCard)), yes = v.bare; d.remove(); return yes; };
+const tooThin = (id, onCard) => { if (!labelled(S, onCard)) return false; const d = el('div'); d.style.cssText = 'position:fixed;left:-9999px;top:0;font-family:var(--font)'; document.body.append(d); const v = still(d, toCursor({ ...S, labelShape: id, shape0: '', shape1: '', shape2: '' }, find), 'pill', wordsFor(S, onCard)), yes = v.loose; d.remove(); return yes; };
 function gallery(i) {
-  const main = el('div', 'gal'), same = button('samebtn', i.none, () => set(i, '')), swap = el('div', 'seg sets'), thin = el('p', 'hint thin', 'This shape is too thin for your words, so it shows without them. Pick a fuller one, or make the words shorter or smaller.'), box = el('div', 'shapes basic'), big = el('div', 'big'), lots = el('div', 'shapes lots'), turns = el('div', 'shapes turns'), head = el('div', 'bighead'), at = () => S[i.k], groupOf = (e, t) => { e.setAttribute('role', 'group'); e.setAttribute('aria-label', t); }; let made = null;
+  const main = el('div', 'gal'), same = button('samebtn', i.none, () => set(i, '')), swap = el('div', 'seg sets'), thin = el('p', 'hint thin', 'Your words are bigger than this shape, so they run over its edge. Make the text smaller or the shape bigger if you want them inside.'), box = el('div', 'shapes basic'), big = el('div', 'big'), lots = el('div', 'shapes lots'), turns = el('div', 'shapes turns'), head = el('div', 'bighead'), at = () => S[i.k], groupOf = (e, t) => { e.setAttribute('role', 'group'); e.setAttribute('aria-label', t); }; let made = null;
   groupOf(box, i.label); groupOf(lots, 'Abstract shapes for ' + i.label.toLowerCase()); groupOf(turns, 'Versions of this shape'); lots.dataset.scrollOk = ''; lots.tabIndex = -1;
   same.dataset.v = '';
   // the same place shows one set or the other, and follows the shape in use when that changes. Every list has a switch of its own
