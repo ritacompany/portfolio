@@ -1,0 +1,17 @@
+// The mouse is over everything on the page, everywhere, and its fill is solid. Found by Chadwick, 29 December: a dot with a stroke
+// had lost its fill, so the page showed through it and it seemed to be behind things.
+const L = require('./lib.cjs');
+L.run('on top', async (ok) => {
+  const s = await L.serve(), b = await L.browser(), tool = await L.tool(b, s.url), set = (o) => tool.evaluate((o) => __mouse.toCursor({ ...__mouse.today, ...o }), o);
+  // the setting itself, by hand, from his own cursor: 44 px with a 0.5 px stroke
+  await tool.evaluate(() => { __mouse.set({ dot: 44 }); __mouse.show('dcolour'); }); await tool.fill('#dcolour-dotLine-n', '0.5'); await tool.fill('#dcolour-dotLineColor-hex', '#ff0000'); await tool.press('#dcolour-dotLineColor-hex', 'Enter'); ok('the dot has a stroke colour', (await tool.evaluate(() => __mouse.S.dotLineColor)) === '#ff0000' && (await tool.evaluate(() => __mouse.S.dotLine)) === 0.5);
+  await tool.evaluate(() => { __mouse.set({ ...__mouse.today, labelLine: 0 }); __mouse.show('lcolour'); }); await tool.waitForTimeout(100); ok('the stroke colour on the cards is always there', await tool.isVisible('#lcolour-lineColor-hex')); await tool.fill('#lcolour-lineColor-hex', '#00ff00'); await tool.press('#lcolour-lineColor-hex', 'Enter'); const S = await tool.evaluate(() => __mouse.S); ok('choosing one gives it a stroke', S.lineColor === '#00ff00' && S.labelLine === 2);
+  const p = await L.page(b, s.url + 'home/page.html', { devices: true }); await p.waitForTimeout(7000); let n = 0; const rgb = async (x, y) => { const i = await p.screenshot({ clip: { x: Math.round(x) - 1, y: Math.round(y) - 1, width: 3, height: 3 } }); return p.evaluate(async (q) => { const m = new Image(); m.src = 'data:image/png;base64,' + q; await m.decode(); const c = new OffscreenCanvas(3, 3), g = c.getContext('2d'); g.drawImage(m, 0, 0); return [...g.getImageData(1, 1, 1, 1).data].slice(0, 3); }, i.toString('base64')); };
+  for (const [name, o] of [['circle', {}], ['circle with a stroke', { dotLine: 0.5 }], ['star with a stroke', { dotShape: 'star', labelShape: 'star', dotLine: 3 }]]) {
+    await p.evaluate((q) => SiteCursor.set(q), await set({ dot: 44, dotColor: '#ff00ff', dotLineColor: '#00ffff', fillColor: '#ff00ff', word0: 'I', word1: 'I', word2: 'I', textColor: '#ff00ff', lineColor: '#ff00ff', ...o }));
+    const tall = await p.evaluate(() => document.documentElement.scrollHeight); for (const y of [0, 0.25, 0.4, 0.55, 0.8, 1]) { await p.evaluate((y) => scrollTo({ top: y, behavior: 'instant' }), y * (tall - 900)); await p.waitForTimeout(120); for (const [x, h] of [[90, 30], [1230, 26], [240, 540], [720, 520], [1200, 560], [700, 700]]) { await p.evaluate((q) => __page.go(...q), [x, h]); await p.waitForTimeout(o.dotShape ? 460 : 430); const c = await rgb(x, h); n++; ok(`${name}: on top and solid at ${x}, ${h}, scrolled ${y}`, c[0] > 245 && c[1] < 10 && c[2] > 245, c.join()); } }
+  }
+  // no fill is still there for those who want it
+  await p.evaluate((q) => { SiteCursor.set(q); scrollTo(0, 0); __page.go(700, 700); }, await set({ dot: 44, dotColor: '#ff00ff', dotClear: true, dotLine: 3 })); await p.waitForTimeout(300); const c = await rgb(700, 700); ok('no fill lets the page through', !(c[0] > 245 && c[1] < 10 && c[2] > 245), c.join());
+  console.log(n + ' places looked at'); ok('no script errors', !tool.bad.length, tool.bad.join()); await b.close(); s.close();
+});

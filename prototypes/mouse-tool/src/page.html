@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en" data-site-cursor="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mouse tool</title>
+<meta name="claude:search" content="A tool for designing a website's mouse cursor and the label that opens over a work card. It shows the cursor live on a copy of the real home page, with controls for size, colour, shape, spring, words, press and hover, drawings with edges to drag, saved presets and a place to add SVG shapes. A dark tool with a right control panel, like a style or motion tuner.">
+<link rel="stylesheet" href="tool.css">
+<style>FONTS</style>
+<style>TOKENS</style>
+<style>CURSOR</style>
+<style>LOOK</style>
+</head>
+<body>
+<div class="app" id="app">
+  <aside class="side" data-part="side" aria-label="Presets" data-scroll-ok>
+    <div class="brandrow"><span class="brand">Mouse tool</span><button class="ib" type="button" data-collapse="side" aria-label="Hide your presets" title="Hide your presets"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <div><span class="label">Your presets</span>
+      <div class="savebox"><button class="solid" type="button" id="saveOver" hidden>Save changes</button><button class="solid" type="button" id="saveNew">Save as a preset</button></div>
+      <div id="versions"></div></div>
+    <div><span class="label">Start from</span><div id="starts" class="nav"></div></div>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show your presets" title="Show your presets"><span class="rl">Presets</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <button class="ib" type="button" id="undo" aria-label="Undo" title="Undo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 010 9H8"/></svg></button>
+      <button class="ib" type="button" id="redo" aria-label="Redo" title="Redo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l3.5 3.5L13 11M16 7.5H8.5a4.5 4.5 0 000 9H12"/></svg></button>
+      <label class="sel">Compare <select id="compare"></select></label>
+      <span class="sp"></span><span class="saved" id="savedSay">Saves by itself</span><span id="savedKit" data-saved hidden></span>
+      <div class="hold"><button class="ghost" type="button" id="files" aria-expanded="false" aria-controls="fileMenu">Files</button>
+        <div class="menu" id="fileMenu" hidden><button class="row" type="button" id="addShape"><span>Add an SVG shape</span></button><button class="row" type="button" id="dlSet"><span>Download the settings</span></button><button class="row" type="button" id="opSet"><span>Open a settings file</span></button></div></div>
+      <button class="solid" type="button" id="send">Send back</button>
+      <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
+    </div>
+    <div class="views"><div class="seg" role="group" aria-label="Where to see it"><button type="button" data-view="site" aria-pressed="true">Your site</button><button type="button" data-view="close" aria-pressed="false">Up close</button></div>
+      <div class="strip" id="strip" role="group" aria-label="Your presets" data-scroll-ok></div>
+      <div class="seg wides" role="group" aria-label="Page width"><button type="button" data-wide="0" title="The page as wide as this space, so the cursor is its true size">True size</button><button type="button" data-wide="390">Phone</button><button type="button" data-wide="768">Tablet</button><button type="button" data-wide="1440">Desktop</button></div>
+      <button class="solid" type="button" id="goFull" title="Full screen (F)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg>Full screen</button></div>
+    <div id="home"><iframe id="homeFrame" title="A copy of your home page with this cursor on it"></iframe>
+      <div class="over" id="over"><button class="solid fullonly" type="button" id="noFull" title="Leave full screen (Esc)">Exit</button><button class="solid" type="button" id="tour"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 4l10 6-10 6z"/></svg><span>Play it all</span></button><button class="solid" type="button" id="finger" aria-pressed="false" hidden>Move it with a finger</button>
+        <div class="seg" id="which" role="group" aria-label="Which cursor is on the page" hidden><button type="button" data-which="mine" aria-pressed="true">Yours</button><button type="button" data-which="other" aria-pressed="false">Today</button></div>
+        <div class="stepper fullonly" role="group" aria-label="Look"><button class="ib" type="button" id="lookBack" aria-label="Previous look" title="Previous look"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><span id="lookName"></span><button class="ib" type="button" id="lookOn" aria-label="Next look" title="Next look"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button></div>
+        <div class="stepper fullonly" id="sizer" role="group" aria-label="Size over a card"><button class="ib" type="button" id="smaller" aria-label="Smaller" title="Smaller"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg></button><span id="sizeNow"></span><button class="ib" type="button" id="bigger" aria-label="Bigger" title="Bigger"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div>
+        <label class="solid fullonly barclr" title="The colour of the whole mouse">Colour<input type="color" id="barColour" aria-label="Colour of the whole mouse"></label>
+        <button class="solid fullonly" type="button" id="tune" aria-pressed="false">Controls</button><button class="solid fullonly" type="button" id="tuck">Hide</button>
+        <span class="says" id="says" role="status">Opening your home page</span><span class="scale" id="scale"></span></div></div>
+    <div class="stage" id="stage" data-scroll-ok><div class="tiles" id="tiles"></div></div>
+    <div id="msg" role="status" hidden></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs phead"><span style="padding:7px 8px;font-weight:500">Controls</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the controls" title="Hide the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div id="panelTabs"></div>
+    <div class="pane" id="paneDesign" data-scroll-ok></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the controls" title="Show the controls"><span class="rl">Controls</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<dialog id="shapeBox" aria-labelledby="shapeTitle">
+  <h2 id="shapeTitle">Add a shape</h2>
+  <p>Paste an SVG or drop a file. In Figma: right click the shape, Copy as, Copy as SVG.</p>
+  <div class="addgrid dropz" id="dropz"><div class="cols"><textarea id="svgText" spellcheck="false" aria-label="Paste the SVG here" placeholder="Paste here, or drop an SVG file"></textarea><button class="ghost" type="button" id="pickSvg">Choose a file</button><input type="file" id="svgFile" accept=".svg,image/svg+xml" multiple hidden></div>
+    <div class="cols"><span class="show" id="asDot"></span><span class="show light" id="asLabel"></span></div></div>
+  <p id="shapeSays" role="status"></p>
+  <div class="addrow"><input class="rename" id="shapeName" aria-label="Name of the shape" placeholder="Name" maxlength="40"><label class="tick"><input type="checkbox" id="forDot" checked>For the dot</label><label class="tick"><input type="checkbox" id="forLabel" checked>For the cards</label><button class="solid" type="button" id="keepShape" disabled>Add this shape</button></div>
+  <div id="mineBox" hidden><h3>Your shapes</h3><div id="mineList"></div></div>
+  <div class="addrow" style="justify-content:flex-end"><button class="ghost" type="button" id="shapeDone">Close</button></div>
+</dialog>
+<script src="tool.js"></script>
+<script>ENGINE</script>
+<script>APP</script>
+</body>
+</html>
