@@ -2,11 +2,11 @@
 # Usage: python laptop_from_settings.py settings.json out.png [samples] [height in pixels] [rest|hover] [blend]   (needs: pip install bpy)
 # The first half is ../src/shape.js in Python, step for step (checks/same-shape.mjs compares the two). The second half is
 # the camera, pose, light and surface of ../src/laptop3d.js. Lengths are centimetres.
-import json, math, os, sys
+import json, math, os, re, sys
 from math import floor, pi, cos, sin, sqrt, hypot, atan2, radians
 HERE = os.path.dirname(os.path.abspath(__file__)); HALF = pi / 2; CORNERS = [(1, 1), (-1, 1), (-1, -1), (1, -1)]; PIC = 2048 / 1330; M32 = 0xffffffff
 clamp = lambda v, a, b: max(a, min(b, v)); mix = lambda a, b, t: a + (b - a) * t; rnd = lambda v: floor(v + .5)
-DATA = json.load(open(os.path.join(HERE, '../src/data.json')))
+DATA, PLANS, PARTS = [json.load(open(os.path.join(HERE, f'../src/{f}.json'))) for f in ('data', 'plans', 'parts')]
 
 
 def hsh(x, y, z, s):
@@ -159,7 +159,7 @@ class Sizes:
         T, W, D = d.T, d.W, d.D = S['baseThick'], S['width'], S['depth']; d.flat = S['facets'] > 0
         d.n = rnd(mix(4, 1, min(1, S['facets'] * 2))) if d.flat else 6 if S['clay'] > 0 else 8; d.seg = 1 if d.flat else 3 if S['clay'] > 0 else 6; d.step = .25 + S['steps'] * .9 if S['steps'] > 0 else 0; d.edge = min(S['edge'], T * .49)
         m = clamp(rnd(S['corner'] / d.step), 2, 12) if d.step else 0; C = m * d.step if m else S['corner']; bite = max(min(c, k + 1) for k, c in enumerate(stair_cuts(m))) * d.step if m else .293 * C; cut_in = max(0, bite - .3); straight = D / 2 - C - .1; lim = lambda v, size, room: clamp(v, -(room / 2 - size / 2), room / 2 - size / 2)
-        room_x, room_y = W - 2 * d.edge - .7, D - 2 * d.edge - .7; front = -room_y / 2 + cut_in; d.margin = .28; wide = room_x - 2 * cut_in; d.kw = min(S['kbW'], wide - 2 * d.margin); d.kh = min(S['kbH'], room_y - 2 * cut_in - 2 * d.margin - 1.6, room_y / 2 - cut_in + straight - 2 * d.margin - .15)
+        trim = 2 * d.edge + .7 + (2 * min(.95, W * .021) if S['deck'] == 'inset' else 0); room_x, room_y = W - trim, D - trim; front = -room_y / 2 + cut_in; d.margin = .1 if S['deck'] == 'strip' else .28; d.frame = min(.95, W * .021); wide = room_x - 2 * cut_in; d.kw = min(S['kbW'], wide - 2 * d.margin); d.kh = min(S['kbH'], room_y - 2 * cut_in - 2 * d.margin - 1.6, room_y / 2 - cut_in + straight - 2 * d.margin - .15)
         d.kx = lim(S['kbX'], d.kw + 2 * d.margin, wide); d.ky = clamp(S['kbY'], max(front + 1.5, .15 - straight) + d.margin + d.kh / 2, room_y / 2 - d.kh / 2 - d.margin - cut_in); d.sink = clamp(S['keySink'], .02, T - .12)
         back = d.ky - d.kh / 2 - d.margin - .15; room = max(.6, back - front)
         d.pw = min(S['padW'], wide - .1); d.ph = min(S['padH'], room - .1); d.px = lim(S['padX'], d.pw + .1, wide); d.py = clamp(S['padY'], front + d.ph / 2 + .05, back - d.ph / 2 - .05)
@@ -174,8 +174,8 @@ X0, X1, Y0, Y1, GX, GY = -13.614, 13.614, -1.23, 9.63, .249, .25
 
 def key_rects(S, d):
     mx, my = (X0 + X1) / 2, (Y0 + Y1) / 2; fx, fy = (d.kw + S['gapX']) / (X1 - X0 + GX), (d.kh + S['gapY']) / (Y1 - Y0 + GY); out = []
-    for i, (x0, x1, y0, y1, label) in enumerate(DATA['keys']):
-        half = y1 - y0 < 1; gy, hy = (S['gapY'] * .32, .08) if half else (S['gapY'], GY); C = S['clay']
+    for i, (x0, x1, y0, y1, label, *_) in enumerate(PLANS.get(S['kbPlan']) or DATA['keys']):
+        half = S['kbPlan'] == 'laptop' and y1 - y0 < 1; gy, hy = (S['gapY'] * .32, .08) if half else (S['gapY'], GY); C = S['clay']
         k = dict(i=i, w=max(.12, (x1 - x0 + GX) * fx - S['gapX']), h=max(.12, (y1 - y0 + hy) * fy - gy), x=d.kx + ((x0 + x1) / 2 - mx) * fx, y=d.ky + ((y0 + y1) / 2 - my) * fy, a=0, label=label)
         if C > 0: k['x'] += noise(i * 1.7, .5, .5, 31) * .1 * C; k['y'] += noise(i * 1.7, 5.5, .5, 31) * .1 * C; k['a'] = noise(i * 1.7, 9.5, .5, 31) * .09 * C
         out.append(k)
@@ -184,16 +184,22 @@ def key_rects(S, d):
 
 key_group = lambda i: 2 if i < 14 else 3 if i == 72 else 1 if i in (27, 28, 42, 54, 55) or i > 65 else 0
 def wears(S, i):  # a pattern shares his own key colours out differently
-    m, g, end, arrow = S['keyLayout'], key_group(i), i in (0, 54), i == 67 or i > 74; edge = (g == 1 and not arrow) or 4 < i < 9 or i == 13
+    m, P = S['keyLayout'], PLANS.get(S['kbPlan'])
+    if P: l = P[i][4]; word = isinstance(l, str); g = P[i][5]; end = l in ('<esc', '<enter', '>enter', '<return', '>return'); space = g == 3; arrow = word and l[:1] == '*' and len(l) > 2; edge = (g == 1 and not arrow) or (g == 2 and 4 < i < 9)
+    else: g, end, arrow, space = key_group(i), i in (0, 54), i == 67 or i > 74, i == 72; edge = (g == 1 and not arrow) or 4 < i < 9 or i == 13
     if m == 'one': w = 0
     elif m == 'own': w = g
     elif m == 'esc': w = int(i == 0)
     elif m == 'pair': w = int(end)
-    elif m == 'trio': w = int(end or i == 72)
+    elif m == 'trio': w = int(end or space)
     elif m == 'arrows': w = int(end or arrow)
     elif m == 'edge': w = int(edge)
     elif m == 'pop': w = 2 if end else int(edge)
-    elif m == 'popspace': w = 2 if end or i == 72 else int(edge)
+    elif m == 'popspace': w = 2 if end or space else int(edge)
+    elif P:
+        row = lambda k: floor(k[3] * 10 + .5)
+        if m == 'stripe': w = 1 + len({row(k) for k in P[:i + 1]}) % 2 if end or (g == 1 and not arrow) else 0
+        else: R = [n for n, k in enumerate(P) if row(k) == row(P[i])]; t = R.index(i) / (len(R) - 1) + (hsh(i, 3, 0, 61) - .5) * .14; w = 0 if t < .3 else 2 if t < .64 else 1
     elif m == 'stripe': w = 1 + sum(i >= q for q in (0, 14, 28, 42, 55, 68)) % 2 if i in (0, 13) or (g == 1 and not arrow) else 0
     else: at = [0, 14, 28, 42, 55, 68, 78]; r = sum(i >= q for q in at) - 1; t = (i - at[r]) / (at[r + 1] - at[r] - 1) + (hsh(i, 3, 0, 61) - .5) * .14; w = 0 if t < .3 else 2 if t < .64 else 1
     return 1 - w if S['keySwap'] and w < 2 else w
@@ -206,11 +212,11 @@ def dish(S, d, k, x, y):  # the top of a styled key: how far a point sits above 
 
 
 def accent(S, k, i, d):
-    m, l = S['accentKeys'], k['label']; word = isinstance(l, str)
-    if m == 'few': return 2 if i == 0 else 1 if l == '>return' or i == 72 else 0
+    m, l, P = S['accentKeys'], k['label'], PLANS.get(S['kbPlan']); word = isinstance(l, str)
+    if m == 'few': return 2 if i == 0 else 1 if l in ('<enter', '>enter', '<return', '>return') or (P[i][5] == 3 if P else i == 72) else 0
     if m == 'arrows': return int(word and l[:1] == '*' and len(l) >= 3)
     if m == 'words': return int(word and len(l) > 1 and l[0] in '<>')
-    if m == 'top': return int(i < 14)
+    if m == 'top': return int(P[i][5] == 2 if P else i < 14)
     if m == 'sweep': return 1 + clamp(floor(((k['x'] - d.kx) / d.kw + .5 + noise(i * 1.3, .5, .5, 57) * .12) * 3), 0, 2)
     return 0
 
@@ -220,9 +226,15 @@ def letters(S, rects, who=None):  # each letter as closed outlines on its key, t
     def put(k, loops): c, q = cos(k['a']), sin(k['a']); who is not None and who.append(wears(S, k['i'])); out.append([[(k['x'] + x * c - y * q, k['y'] + x * q + y * c, k['z'] + .004 + (k['bend'](x, y) if 'bend' in k else 0)) for x, y in l] for l in loops])
     def word(k, s, size, x, y, align):
         gap = S['letterSpace'] * size; w = sum(adv(c) * size for c in s) + gap * (len(s) - 1); p = -w / 2 if align == 0 else 0 if align < 0 else -w
-        for c in s: put(k, [[(x + p + mix(a[0], b[0], t) * size, y + mix(a[1], b[1], t) * size) for a, b in zip(A, B)] for A, B in zip(DATA['thin'][c][1], DATA['heavy'][c][1])]); p += adv(c) * size + gap
+        for c in s: put(k, [[(x + p + mix(a[0], b[0], t) * size + mix(a[1], b[1], t) * size * S['letterLean'], y + mix(a[1], b[1], t) * size) for a, b in zip(A, B)] for A, B in zip(DATA['thin'][c][1], DATA['heavy'][c][1])]); p += adv(c) * size + gap
     for k in rects:
-        l, e, cap = k['label'], .17, .711
+        l, e, cap = k['label'], .17, .711; pair = isinstance(l, list)
+        if S['letterPlace'] == 'corner' and not (not pair and l[:1] == '*' and len(l) > 2):
+            x, top = -k['tw'] / 2 + z * .16, k['th'] / 2 - z * .12
+            if pair: s = min(z * .72, k['th'] * .42); word(k, l[0], s, x, top - s * cap, -1); word(k, l[1], s, x, top - s * cap * 2 - s * .22, -1)
+            elif len(l) > 1: s = min(z * .62, k['th'] * .6); word(k, l[1:], s, x, top - s * cap, -1)
+            elif l: word(k, l, z, x, top - z * cap, -1)
+            continue
         if isinstance(l, list): s = z * .86; g = s * .2 * (1 + S['letterSpace'] * 4); H = 2 * s * cap + g; word(k, l[0], s, 0, H / 2 - s * cap, 0); word(k, l[1], s, 0, -H / 2, 0)
         elif l[:1] == '*' and len(l) > 2: r, a = z * .36, dict(up=1, left=2, down=3, right=0)[l[1:]] * HALF; put(k, [[(r * cos(a + q * pi * 2 / 3), r * sin(a + q * pi * 2 / 3)) for q in range(3)]])
         elif l[:1] in ('<', '>') and len(l) > 1: s = z * .66; left = l[0] == '<'; word(k, l[1:], s, -k['w'] / 2 + e if left else k['w'] / 2 - e, -k['h'] / 2 + e + s * .12, -1 if left else 1)
@@ -231,14 +243,104 @@ def letters(S, rects, who=None):  # each letter as closed outlines on its key, t
     return out
 
 
+def dome(m, r, h, x, y, z, coarse):  # a round cap standing on z
+    t, n, k = Mesh(), 1 if coarse else 5, 1 if coarse else 6; L = Line(2 * r, 2 * r, r, n); rings = [(r * (1 - cos(a)), z + h * sin(a), a) for a in (HALF * i / k * .96 for i in range(k + 1))]
+    loft(t, L, rings); fan(t, flat(L.at(rings[k][0])), rings[k][1]); m.p += [(p[0] + x, p[1] + y, p[2]) for p in t.p]; m.n += t.n
+
+
+# the copied details, read from ../src/parts.json the way fit() in ../src/shape.js does
+def length(e, names): return e if not isinstance(e, str) else sum((-1 if s == '-' else 1) * (float(n) if n else 1) * (names[k] if k else 1) for s, n, k in re.findall(r'([+-]?)(\d*\.?\d*)([A-Za-z]*)', e) if n or k)
+
+
+def band(m, r0, r1, a0, a1, z0, z1, b=0):
+    n, u = max(2, math.ceil((a1 - a0) / 9)), (0, 0, 1); at = lambda j: radians(a0 + (a1 - a0) * j / n); P = lambda r, j, z: (r * cos(at(j)), r * sin(at(j)), z); N = lambda j, s: (s * cos(at(j)), s * sin(at(j)), 0)
+    top, A, B = z1, r0, r1; U = lambda j, s: (N(j, s)[0] * .7071, N(j, s)[1] * .7071, .7071)
+    if b:
+        z1 -= b
+        for j in range(n): k = j + 1; m.quad(P(B, j, z1), P(B, k, z1), P(B - b, k, top), P(B - b, j, top), N(j, 1), N(k, 1), U(k, 1), U(j, 1)); m.quad(P(A, k, z1), P(A, j, z1), P(A + b, j, top), P(A + b, k, top), N(k, -1), N(j, -1), U(j, -1), U(k, -1))
+        for j, s in () if a1 - a0 > 359 else ((0, -1), (n, 1)):
+            e = (-s * sin(at(j)), s * cos(at(j)), 0); q = [P(A, j, z0), P(B, j, z0), P(B, j, z1), P(B - b, j, top), P(A + b, j, top), P(A, j, z1)]
+            for i in range(1, 5): m.tri(q[0], *((q[i], q[i + 1]) if s < 0 else (q[i + 1], q[i])), e, e, e)
+    for j in range(n): k = j + 1; m.quad(P(r0 + b, j, top), P(r1 - b, j, top), P(r1 - b, k, top), P(r0 + b, k, top), u, u, u, u); m.quad(P(r1, j, z0), P(r1, k, z0), P(r1, k, z1), P(r1, j, z1), N(j, 1), N(k, 1), N(k, 1), N(j, 1)); m.quad(P(r0, k, z0), P(r0, j, z0), P(r0, j, z1), P(r0, k, z1), N(k, -1), N(j, -1), N(j, -1), N(k, -1))
+
+
+def rod(m, x0, x1, y, z, r, e, n):
+    k, low = 5 if e > .3 else 1, min(e, r * .8); H = [(x0, r - low, -1)]
+    for i in range(1, k + 1): a = HALF * i / k; H.append((x0 + e * (1 - cos(a)), r - low * (1 - sin(a)), -cos(a)) if k > 1 else (x0 + e, r, 0))
+    H += [(x0 + x1 - x, q, -t) for x, q, t in reversed(H)]; c = lambda j: (cos(j / n * HALF * 4), sin(j / n * HALF * 4)); P = lambda h, j: (h[0], y + h[1] * c(j)[0], z + h[1] * c(j)[1])
+    def N(t, j): w = sqrt(1 - t * t); return (t, w * c(j)[0], w * c(j)[1])
+    for a, b in zip(H, H[1:]):
+        ta, tb = (a[2], b[2]) if k > 1 else (0, 0)
+        for j in range(n): m.quad(P(a, j + 1), P(b, j + 1), P(b, j), P(a, j), N(ta, j + 1), N(tb, j + 1), N(tb, j), N(ta, j))
+    for j in range(n): m.tri((x1, y, z), P(H[-1], j), P(H[-1], j + 1), *[(1, 0, 0)] * 3); m.tri((x0, y, z), P(H[0], j + 1), P(H[0], j), *[(-1, 0, 0)] * 3)
+
+
+def fit(out, parts, names, S, d, edge=None):
+    seg, here, L = 1 if d.flat else 3, 'lid part ' if edge else 'part ', lambda e: length(e, names)
+    for q in parts:
+        on = 'deck' if q['k'] == 'bar' else q['on']
+        if (on in ('lid', 'back')) != bool(edge): continue
+        for side in (('right', 'left') if q.get('mirrorSide') else (on,)):
+            for flip in ((1, -1) if q.get('mirror') else (1,)):
+                x, y = L(q.get('x', 0)) * flip, L(q.get('y', 0)); z0, z1 = q['z'] if isinstance(q.get('z'), list) else (0, 0); w = L(q['w']) if 'w' in q else L(q['d']) if 'd' in q else 0; h = L(q['h']) if 'h' in q else w; r = w / 2 if q['k'] == 'disc' else L(q.get('r', 0)); shapes = []; b = q.get('b', 0)
+                p_, n_ = dict(deck=(lambda p: (x + p[0], y + p[1], d.T + p[2]), lambda n: n), lid=(lambda p: (x + p[0], y + p[1], d.face + p[2]), lambda n: n), back=(lambda p: (x - p[0], y + p[1], -d.LT - p[2]), lambda n: (-n[0], n[1], -n[2])), rear=(lambda p: (x - p[0], d.D / 2 + p[2], y + p[1]), lambda n: (-n[0], n[2], n[1])), front=(lambda p: (x + p[0], -d.D / 2 - p[2], y + p[1]), lambda n: (n[0], -n[2], n[1])), right=(lambda p: (d.W / 2 + p[2], x + p[0], y + p[1]), lambda n: (n[2], n[0], n[1])), left=(lambda p: (-d.W / 2 - p[2], x - p[0], y + p[1]), lambda n: (-n[2], -n[0], n[1])))[side]
+                if q['k'] in ('plate', 'disc'):
+                    if w < .02 or h < .02: continue
+                    def make(g, a, c, e, mat):
+                        m = Mesh(); plate(m, Line(w + 2 * g, h + 2 * g, max(r + g, .01), 2 if d.flat else 8 if q['k'] == 'disc' else 4), a, c, e, seg, foot=False)
+                        if 'bend' in q: subdivide(m, w / 6); m.p = [(p[0], p[1] - q['bend'] * (2 * p[0] / w) ** 2, p[2]) for p in m.p]
+                        shapes.append((mat, m))
+                    low = max(.012, min(z1 * .4, z0 + .02))
+                    if 'seam' in q: make(q['seam'] * 2.1, min(z0, -.01), low - .004, 0, 'soft'); make(q['seam'], min(z0, -.01), low, 0, 'groove')
+                    if q['m'] == 'groove' and min(w, h) < .1: make(.045, z0, z1 - .004, 0, 'soft')
+                    make(0, z0, z1, b, q['m'])
+                elif q['k'] in ('ring', 'edge'):
+                    m, ln, i, t = Mesh(), edge if q['k'] == 'edge' else Line(w, h, max(r, .01), 2 if d.flat else 6), q.get('i', 0), q['t']; loft(m, ln, [(i, z0, 0)] + (round_top(i, z1, b, seg) if b else [(i, z1, 0)])); ring_face(m, ln.at(i + b), ln.at(i + t - b), z1); loft(m, ln, ([(i + t - a, z, u) for a, z, u in reversed(round_top(0, z1, b, seg))] if b else [(i + t, z1, 0)]) + [(i + t, z0, 0)], True)
+                    if q['k'] == 'edge': m.p = [(p[0] - x, p[1] - y, p[2]) for p in m.p]
+                    shapes.append((q['m'], m))
+                else:
+                    m = Mesh(); shapes.append((q['m'], m))
+                    if q['k'] == 'arc': band(m, L(q['r0']), L(q['r1']), q['a0'], q['a1'], z0, z1, b)
+                    if q['k'] == 'bowl': ln = Line(2 * r, 2 * r, r, 8); R_ = [(r * i / 7, q['z'] + (.01 if q.get('floor') else -q['h'] * (1 - (1 - i / 7) ** 2)), HALF + math.atan(2 * q['h'] * (1 - i / 7) / r * 2.2)) for i in range(7)]; loft(m, ln, R_); fan(m, flat(ln.at(R_[6][0])), R_[6][1])
+                    if q['k'] == 'dome': dome(m, r, L(q['h']), 0, 0, q['z'], d.flat)
+                    if q['k'] == 'dots': [dome(m, q['s'], .006, (i - (q['nx'] - 1) / 2) * q['d'], (j - (q['ny'] - 1) / 2) * q['d'], q.get('z', 0), d.flat or q['s'] < .15) for i in range(q['nx']) for j in range(q['ny'])]
+                    if q['k'] == 'bar': rod(m, -w / 2, w / 2, 0, q['z'], q['r'], q['e'], 8 if d.flat else 22)
+                for mat, m in shapes:
+                    name = q['n'] if 'n' in q and mat == q['m'] else here + mat; o = next((o for o in out if o.name == name and o.mat == mat and hasattr(o, 'copied')), None)
+                    if not o: o = Mesh(name, mat); o.copied = True; out.append(o)
+                    o.p += [p_(p) for p in m.p]; o.n += [n_(n) for n in m.n]
+
+
+def bulge(m, amount, W, y0, y1):  # an edge pushed out in the middle
+    s = 1 if y1 > y0 else -1
+    for i, ((x, y, z), n) in enumerate(zip(m.p, m.n)): u, t = clamp(2 * x / W, -1, 1), clamp((y - y0) / (y1 - y0), 0, 1); k = s * amount * (1 - u * u); fx = -s * amount * t * 4 * u / W; fy = k / (y1 - y0) if 0 < t < 1 else 0; a = n[1] / (1 + fy); m.p[i] = (x, y + k * t, z); m.n[i] = unit((n[0] - fx * a, a, n[2]))
+    for i in range(0, len(m.p), 3):  # slivers that turned over on the way
+        g, n = cross(*m.p[i:i + 3]), m.n[i]
+        if g[0] * n[0] + g[1] * n[1] + g[2] * n[2] < -1e-9:
+            for l in (m.p, m.n): l[i + 1], l[i + 2] = l[i + 2], l[i + 1]
+
+
 def base(S):
     d = Sizes(S); T, W, D = d.T, d.W, d.D; out = []
     def add(*a): out.append(Mesh(*a)); return out[-1]
     body, sides, line = add('body', 'case'), add('edges', 'sides'), Line(W, D, S['corner'], d.n, step=d.step, mid=d.split); top = plate(body, line, 0, T, d.edge, d.seg, open=True, sides=sides)
-    A, well, pr = line.at(top), Line(d.kw + 2 * d.margin, d.kh + 2 * d.margin, .3, 1 if d.flat else 4, d.kx, d.ky), min(S['padRound'], d.ph / 2, d.pw / 2); slot = Line(d.pw + .1, d.ph + .1, pr + .05, 2 if d.flat else 8, d.px, d.py)
-    ring_face(body, [A[0], A[1], A[2], A[5]], well.at(0), T); ring_face(body, [A[5], A[2], A[3], A[4]], slot.at(0), T); deep = T - min(d.pad_top, T) + .1; loft(body, slot, [(0, T, 0), (0, T - deep, 0)], True)
-    bed = add('bed', 'bed'); loft(bed, well, [(0, T, 0), (0, T - d.sink, 0)], True); fan(bed, flat(well.at(-.2)), T - d.sink); fan(add('slot', 'bed'), flat(slot.at(-.1)), T - deep)
-    up = max(0, d.pad_top - T); plate(add('trackpad', 'pad'), Line(d.pw, d.ph, pr, 2 if d.flat else 8, d.px, d.py), T - deep, d.pad_top, min(up * .85, S['edge'] * .4), d.seg, foot=False)
+    A, well, pr = line.at(top), Line(d.kw + 2 * d.margin, d.kh + 2 * d.margin, .3, 1 if d.flat else 4, d.kx, d.ky), min(S['padRound'], d.ph / 2, d.pw / 2); kind = S['padStyle']; seam = .1 if kind == 'flat' else 0; slot = Line(d.pw + seam, d.ph + seam, pr + seam / 2, 2 if d.flat else 8, d.px, d.py)
+    panel, E = body, A
+    if S['deck'] == 'inset': E = line.at(top + d.frame); panel = add('panel', 'deck'); ring_face(body, A, E, T)
+    ring_face(panel, [E[0], E[1], E[2], E[5]], well.at(0), T); ring_face(panel, [E[5], E[2], E[3], E[4]], slot.at(0), T)
+    bed = add('bed', 'bed'); loft(bed, well, [(0, T, 0), (0, T - d.sink, 0)], True); fan(bed, flat(well.at(-.2)), T - d.sink)
+    if kind == 'flat':
+        deep = T - min(d.pad_top, T) + .1; up = max(0, d.pad_top - T); loft(body, slot, [(0, T, 0), (0, T - deep, 0)], True); fan(add('slot', 'bed'), flat(slot.at(-.1)), T - deep)
+        plate(add('trackpad', 'pad'), Line(d.pw, d.ph, pr, 2 if d.flat else 8, d.px, d.py), T - deep, d.pad_top, min(up * .85, S['edge'] * .4), d.seg, foot=False)
+    else: fan(panel, flat(slot.at(0)), T)
+    names = dict(W=d.W, D=d.D, T=T, c=S['corner'], R=d.W / 2, F=-d.D / 2, B=d.D / 2, kx=d.kx, kl=d.kx - d.kw / 2 - d.margin, kr=d.kx + d.kw / 2 + d.margin, kb=d.ky - d.kh / 2 - d.margin, kt=d.ky + d.kh / 2 + d.margin, px=d.px, py=d.py, pw=d.pw, ph=d.ph, pm=min(d.pw, d.ph), pc=min(d.pw, d.ph * .68), pe=min(d.pw, d.ph * 1.4), pl=d.px - d.pw / 2, pr=d.px + d.pw / 2, pb=d.py - d.ph / 2, pt=d.py + d.ph / 2, pround=pr)
+    if kind != 'flat': fit(out, PARTS['pad'][kind], names, S, d)
+    for k in ('deck', 'hinge', 'front', 'rear'): fit(out, PARTS[k].get(S[k], []), names, S, d)
+    if S['grille'] == 'deck':
+        m = add('grille', 'hole'); room = (W - d.kw) / 2 - d.margin - d.edge - abs(d.kx) - .3
+        for q in (-1, 1):
+            for i in range(min(4, floor(room / .34))):
+                for j in range(14): dome(m, .1, .006, d.kx + q * (d.kw / 2 + d.margin + .3 + (i + .5) * .34), d.ky + d.kh / 2 - .2 - j * .34, T, True)
     if S['thumb'] > .2:
         m, w, e = add('thumb', 'case'), min(S['thumb'], W - 2 * max(S['corner'], 5 * d.step) - .4) / 2, .008; R = [(-D / 2 + i - e * cos(t), z + e * sin(t), t) for i, z, t in [(0, min(max(d.edge, T - .62), T - d.edge), 0)] + round_top(0, T, max(d.edge, .001), d.seg) + [(d.edge + .28, T, HALF)]]
         if w > .1:
@@ -247,6 +349,11 @@ def base(S):
     for j in range(n):
         a, b = [(0, cos(q / n * HALF * 4), sin(q / n * HALF * 4)) for q in (j, j + 1)]; bar.quad(P(-ln, b), P(ln, b), P(ln, a), P(-ln, a), b, b, a, a)
         bar.tri((ln, d.hinge_y, d.hinge_z), P(ln, a), P(ln, b), *[(1, 0, 0)] * 3); bar.tri((-ln, d.hinge_y, d.hinge_z), P(-ln, b), P(-ln, a), *[(-1, 0, 0)] * 3)
+    if S['bow'] > 0:
+        for m in out:
+            if m.name != 'hinge': subdivide(m, 2.0137); bulge(m, S['bow'], W, -D / 2 + 1.4, -D / 2 + .7)
+    if S['wedge'] > 0:
+        for m in out: m.p = [(p[0], p[1], p[2] + S['wedge'] * T * clamp(1 - p[2] / T, 0, 1) * clamp((D / 2 - p[1]) / D, 0, 1)) for p in m.p]
     if S['facets'] > 0:
         for m in (body, sides): subdivide(m, 7); facet(m, S['facets'] * .42, 3, T)
     if S['clay'] > 0:
@@ -257,7 +364,7 @@ def base(S):
 
 
 def keys(S):
-    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
+    d = Sizes(S); out = [Mesh(m, m) for m in ('keys', 'accent1', 'accent2', 'accent3', 'keysMod', 'keysTop', 'keysSpace', 'keyRing', 'stick')]; z0 = d.T - d.sink; z1 = z0 + S['keyHeight']; tops = key_rects(S, d)
     for i, k in enumerate(tops):
         m, rim, stem, s, up, seg = Mesh(), Mesh(), Mesh(), min(k['w'], k['h']), 0, 1 if d.flat else 3; R, b = min(S['keyRound'], s * .48), min(S['keyEdge'], s * .22); lift = 0
         if S['keyStyle'] == 'round':  # a cap on a stem, held in a metal rim
@@ -271,8 +378,10 @@ def keys(S):
                 for j, (p, v) in enumerate(zip(q.p, q.n)): f = clamp((p[2] - z0) / (z1 - z0), 0, 1); g = dish(S, d, k, p[0], p[1]); q.p[j] = (p[0], p[1], p[2] + f * g[0]); q.n[j] = unit((v[0] - f * g[1] * v[2], v[1] - f * g[2] * v[2], v[2]))
         if S['clay'] > 0: f = field((k['x'], k['y'], d.T), .23, 11); lift = f[2] * S['clay'] * .3; k['x'] += f[0] * S['clay'] * .3; k['y'] += f[1] * S['clay'] * .3
         if d.flat: flatten(m, min(1, S['facets'] * 5)); flatten(rim, min(1, S['facets'] * 5))
-        c, q, o = cos(k['a']), sin(k['a']), out[key_colour(S, k, i, d)]; k['z'] = z1 + lift + up; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in m.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in m.n]
+        c, q, o = cos(k['a']), sin(k['a']), out[key_colour(S, k, i, d)]; k['z'] = z1 + lift + up; E = (0 if S['keyStyle'] == 'round' else S['keyTaper'] * .25 * s) + b * .6 + (min(.12, s * .1) if S['keyStyle'] == 'round' else 0); k['tw'], k['th'] = k['w'] - 2 * E, k['h'] - 2 * E; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in m.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in m.n]
         o = out[7]; o.p += [(k['x'] + p[0] * c - p[1] * q, k['y'] + p[0] * q + p[1] * c, p[2] + lift) for p in rim.p]; o.n += [(v[0] * c - v[1] * q, v[0] * q + v[1] * c, v[2]) for v in rim.n]
+    if S['stick']:
+        g, h, b = [next(k for k in tops if k['label'] == l) for l in 'GHB']; x, y, r = (g['x'] + h['x']) / 2, (g['y'] + b['y']) / 2, .3; plate(out[8], Line(2 * r, 2 * r, r, 1 if d.flat else 5, x, y), z0, g['z'] + .04, 0, 1, foot=False, open=True); dome(out[8], r, .16, x, y, g['z'] + .04, d.flat)
     return [m for m in out if m.p], tops
 
 
@@ -286,20 +395,31 @@ def lid(S):
         if S['facets'] > 0: subdivide(m, 7); facet(m, S['facets'] * .42, 8, 0)
         if S['clay'] > 0: subdivide(m, 3); uneven(m, S['clay'] * .3); m.p = [(p[0], p[1], min(p[2], -.004)) for p in m.p]
     frame, thin = add('frame', 'frame'), min(d.fl, d.fr, d.ft, d.fb) - d.rim; b = min(S['edge'] * .6, d.face * .7, thin * .3); hole = Line(d.sw, d.sh, d.sr, 3 if d.flat else 8, d.sx, d.sy)
-    top = plate(frame, line, -.02, d.face, b, d.seg, inset=d.rim, open=True, foot=False); hb = b * .8; H = [(-hb, d.face, HALF)]
-    if hb > .002: H += [(-hb * (1 - cos(HALF * k / d.seg)), d.face - hb + hb * sin(HALF * k / d.seg), HALF * k / d.seg) for k in range(d.seg - 1, -1, -1)]
-    ring_face(frame, line.at(top), hole.at(-hb), d.face); loft(frame, hole, H + [(0, 0, 0)], True)
+    top = plate(frame, line, -.02, d.face, b, d.seg, inset=d.rim, open=True, foot=False); hb = b * .8; H = [(-hb, d.face, HALF)]; sl = min(S['screenSlope'], thin * .75); tilt = atan2(sl, d.face)
+    if sl > .02: hb, H = sl, [(-sl, d.face, tilt)]
+    elif hb > .002: H += [(-hb * (1 - cos(HALF * k / d.seg)), d.face - hb + hb * sin(HALF * k / d.seg), HALF * k / d.seg) for k in range(d.seg - 1, -1, -1)]
+    ring_face(frame, line.at(top), hole.at(-hb), d.face); loft(frame, hole, H + [(0, 0, tilt if sl > .02 else 0)], True); hb = b * .8
     if S['clay'] > 0:
         subdivide(frame, 3); f = S['clay'] * .22
         frame.p = [(p[0], p[1], max(.02, p[2] + noise(p[0] * .3, p[1] * .3, 2.5, 77) * f * .35 * min(1, p[2] / .3))) if p[2] > .02 else p for p in frame.p]
     if S['notch']: nw, nh = min(S['notchW'], d.sw * .8), min(S['notchH'], d.sh * .5); plate(add('notch', 'frame'), Line(nw, nh + .2, min(.22, nw / 2, nh / 2), 1 if d.flat else 5, d.sx, d.sy + d.sh / 2 - nh / 2 + .1), .013, max(.02, d.face - hb * .5), 0, 1, foot=False)
+    if S['latch']: w, h = min(3.6, d.W * .2), min(.7, max(.3, d.ft * .45)); plate(add('latch', 'lidRim'), Line(w, h, .12, 1 if d.flat else 4, 0, d.low + d.LH - h / 2 - .06), d.face - .01, d.face + .16, .05, 1 if d.flat else 3, foot=False)
+    if S['grille'] == 'lid':
+        m, u = add('lidGrille', 'hole'), .4; up = .5 if S['hinge'] == 'plain' else 1.5; nx, ny = clamp(floor((d.fl - .5) / u) + 1, 3, 9), min(9, floor((d.fb - .2 - up) / u) + 1)
+        for i in range(nx):
+            for j in range(ny): dome(m, .12, .006, -d.W / 2 + .6 + (i + .5) * u, d.low + up + (j + .5) * u, d.face, True)
+    names = dict(W=d.W, LH=d.LH, c=S['corner'], R=d.W / 2, top=d.low + d.LH, bot=d.low, sl=d.sx - d.sw / 2, sr=d.sx + d.sw / 2, sb=d.sy - d.sh / 2, st=d.sy + d.sh / 2)
+    for k in ('bezel', 'hinge', 'back'): fit(out, PARTS[k].get(S[k], []), names, S, d, line)
+    if S['arch'] > 0:
+        y1 = d.low + d.LH
+        for m in out: subdivide(m, 2.0137); bulge(m, S['arch'], d.W, y1 - d.ft + d.ft * .1, y1 - d.ft * .45)
     if d.flat: [flatten(m, min(1, S['facets'] * 5)) for m in out]
     s = add('screen', 'screen'); fan(s, flat(Line(d.sw + .12, d.sh + .12, d.sr + .06, 8, d.sx, d.sy).at(0)), .012); k = min(d.sw / PIC, d.sh); s.uv = [(.5 + (p[0] - d.sx) / (k * PIC), .5 + (p[1] - d.sy) / k) for p in s.p]
     return out
 
 
 # ---------------------------------------------------------------- the picture
-TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', keyRing='cRing', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', bed='cBed')
+TILE = dict(onyx=34, terrazzo=24); CASE = ('case', 'sides', 'lidBack', 'lidRim', 'pad', 'deck'); COLOUR = dict(case='cCase', sides='cSides', lidBack='cBack', lidRim='cRim', frame='cFrame', keys='cKeys', keysMod='cKeysMod', keysTop='cKeysTop', keysSpace='cKeysSpace', keyRing='cRing', stick='cStick', ball='cBall', accent1='cAcc1', accent2='cAcc2', accent3='cAcc3', pad='cPad', deck='cDeck', bed='cBed', hole=None, blue=None, groove=None, soft=None)
 
 
 # the screen as a lamp, the same sums as LAMP in ../src/laptop3d.js
@@ -346,10 +466,16 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
         t = np.where(ok, -P[:, 2] / np.minimum(R[:, 2], -1e-3), 0); hx, hy = P[:, 0] + R[:, 0] * t, P[:, 1] + R[:, 1] * t; soft = 1.2 + t * (.12 + .5 * rough); st = lambda v: (lambda q: q * q * (3 - 2 * q))(np.clip((v + soft) / (2 * soft), 0, 1))
         put('sheen', colour(hx, hy, soft * .8) * (ok * st(half[0] - abs(hx)) * st(half[1] - abs(hy)) * (.03 + .7 * (1 - np.clip(nv, 0, 1)) ** 5) * np.exp(-t / (5 + 26 * S['glowReach'])) * min(glow, 8) * .3 * open_ * (1 - (S['mirror'] if m.mat in CASE else 0)))[:, None])
 
+    def room(me, m, g):  # the light of the room the laptop keeps from itself, the same sums as SHADE in ../src/laptop3d.js
+        T = np.array((local['lid'] @ Matrix.Translation((0, d.low + d.LH / 2, 0))).inverted() @ local[g]); P, N = np.array(m.p) @ T[:3, :3].T + T[:3, 3], np.array(m.n) @ T[:3, :3].T; N = N / np.linalg.norm(N, axis=-1, keepdims=True); e = lamp(np, P, N, (d.W / 2, d.LH / 2), 1); y = np.maximum(P[:, 1] + d.LH / 2, 0)
+        e = np.where(P[:, 2] > .3, e, np.where(N[:, 2] > .3, .5 * (1 - y / np.sqrt(y * y + 90)), 0)); k = 1 - S['contact'] * .8 * e
+        if m.mat.startswith(('keys', 'accent')): z = np.clip((np.array(m.p)[:, 2] - d.T + d.sink) / (S['keyHeight'] * .9), 0, 1); k = k * (1 + (.3 + .7 * z * z * (3 - 2 * z) - 1) * S['contact'])
+        c = me.color_attributes.new('dim', 'FLOAT_COLOR', 'POINT'); c.data.foreach_set('color', np.stack([k, k, k, np.ones(len(P))], 1).astype('f4').ravel())
+
     def material(k):
-        m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; col = lin(S[COLOUR[k]]); on = S['material'] != 'none'; worn = k in CASE or (S['matKeys'] and on and k.startswith(('keys', 'accent'))); metal, shine = (.3, .2) if on and not worn else (S['metal'], S['shine']); pattern = S['material'] if worn and S['material'] in TILE else None
+        m = bpy.data.materials.new(k); m.use_nodes = True; N, L = m.node_tree.nodes, m.node_tree.links; b = N['Principled BSDF']; col = lin(S[COLOUR[k]]) if COLOUR[k] else lin(dict(hole='#17171a', blue='#2f4fb0').get(k) or S['cCase']); col = [c * dict(groove=.19, soft=.62).get(k, 1) for c in col[:3]] + [1]; on = S['material'] != 'none'; skin = S['material'] if S['material'] in ('plastic', 'paint', 'brushed') else None; worn = k in CASE or (skin and k == 'frame') or (S['matKeys'] and on and k.startswith(('keys', 'accent'))); metal, shine = (.3, .2) if on and not worn else (S['metal'], S['shine']); pattern = S['material'] if worn and S['material'] in TILE else None
         if k == 'keyRing': metal, shine, worn = .95, .72 / .95, True
-        b.inputs['Metallic'].default_value = metal * (1 if worn else .9 if k in ('frame', 'bed') else .2); b.inputs['Roughness'].default_value = 1 - shine * (.95 if worn else .8)
+        b.inputs['Metallic'].default_value = metal * (1 if worn else .9 if k in ('frame', 'bed', 'hole', 'blue', 'groove', 'soft') else .2); b.inputs['Roughness'].default_value = 1 - shine * (.95 if worn else .8)
         def new(t, **a): n = N.new('ShaderNode' + t); [setattr(n, i, v) for i, v in a.items()]; return n
         def math(op, a, z=0, clamp=False): n = new('Math', operation=op, use_clamp=clamp); [L.new(v, n.inputs[i]) if hasattr(v, 'links') else setattr(n.inputs[i], 'default_value', v) for i, v in enumerate((a, z))]; return n.outputs[0]
         at = new('TexCoord').outputs['Object']; shade = None
@@ -359,6 +485,12 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
         if S['grain'] > 0:
             z = new('TexNoise'); z.inputs['Scale'].default_value = 8; L.new(at, z.inputs['Vector']); t = math('ADD', 1, math('MULTIPLY', math('SUBTRACT', z.outputs[0], .5), S['grain'] * 1.1)); shade = math('MULTIPLY', shade, t) if shade else t
             u = new('Bump'); u.inputs['Strength'].default_value = min(1, S['grain']); u.inputs['Distance'].default_value = .07; L.new(z.outputs[0], u.inputs['Height']); L.new(u.outputs[0], b.inputs['Normal'])
+        if skin and (worn or (skin == 'plastic' and k.startswith(('keys', 'accent')))):  # moulded plastic, silver paint or long brushed scratches
+            z = new('TexNoise'); z.inputs['Scale'].default_value = dict(plastic=17, paint=26, brushed=1)[skin]
+            if skin == 'brushed': s = new('VectorMath', operation='MULTIPLY'); L.new(at, s.inputs[0]); s.inputs[1].default_value = (.5, 15, 15); L.new(s.outputs[0], z.inputs['Vector'])
+            else: L.new(at, z.inputs['Vector'])
+            t = math('ADD', 1, math('MULTIPLY', math('SUBTRACT', z.outputs[0], .5), .2)); shade = math('MULTIPLY', shade, t) if shade else t
+        if S['contact'] > 0: a = new('VertexColor'); a.layer_name = 'dim'; shade = math('MULTIPLY', shade, a.outputs['Color']) if shade else a.outputs['Color']
         if shade: v = new('VectorMath', operation='SCALE'); v.inputs[0].default_value = col[:3]; L.new(math('MAXIMUM', shade, 0), v.inputs['Scale']); L.new(v.outputs[0], b.inputs['Base Color'])
         else: b.inputs['Base Color'].default_value = col
         if pattern:  # the same picture the page lays on the case, on all three sides
@@ -387,8 +519,8 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     pose = up @ q.to_matrix().to_4x4() @ Matrix.Scale(grow, 4); mats = {k: material(k) for k in COLOUR}; mats['screen'] = shine('screen', image=os.path.abspath(os.path.join(HERE, '../../../site/assets/work/laptop-screen.webp'))); solid, screen = [], None
     for g in groups:
         for m in groups[g]:
-            if glow and m.name in ('body', 'edges', 'trackpad', 'bed', 'thumb', 'hinge'): subdivide(m, 1.2)
-            me = bpy.data.meshes.new(m.name); me.from_pydata(m.p, [], [(i, i + 1, i + 2) for i in range(0, len(m.p), 3)]); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.normals_split_custom_set(m.n); glow and m.mat != 'screen' and light_on(me, m, g); o = bpy.data.objects.new(m.name, me); scn.collection.objects.link(o); o.matrix_world = pose @ local[g]; me.materials.append(mats[m.mat])
+            if (glow or S['contact'] > 0) and m.name in ('body', 'edges', 'trackpad', 'bed', 'thumb', 'hinge', 'panel', 'part deck'): subdivide(m, 1.2)
+            me = bpy.data.meshes.new(m.name); me.from_pydata(m.p, [], [(i, i + 1, i + 2) for i in range(0, len(m.p), 3)]); me.polygons.foreach_set('use_smooth', [True] * len(me.polygons)); me.normals_split_custom_set(m.n); glow and m.mat != 'screen' and light_on(me, m, g); S['contact'] > 0 and m.mat != 'screen' and room(me, m, g); o = bpy.data.objects.new(m.name, me); scn.collection.objects.link(o); o.matrix_world = pose @ local[g]; me.materials.append(mats[m.mat])
             if m.name == 'screen': screen = o; u = me.uv_layers.new(); [setattr(u.data[i], 'uv', v) for i, v in enumerate(m.uv)]
             else: solid.append(o)
     if S['letters']:
@@ -417,7 +549,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
     screen.is_holdout = True; body = shoot(); screen.is_holdout = False; under = None
     for o in solid: o.is_holdout = True
     scn.cycles.samples = 32; scn.cycles.use_denoising = False; pic = shoot()
-    if s > 0 and not glow:  # the shadow on the card, left out with the glow, which floats
+    if s > 0 and not glow and not S['contact']:  # the shadow on the card, left out with the glow, which floats
         for o in solid + [screen]: o.is_holdout = False; o.visible_camera = False
         bg.inputs[1].default_value = 0; suns[0].hide_render = True; bpy.ops.mesh.primitive_plane_add(size=800); fl = bpy.context.object; fl.matrix_world = pose @ root @ Matrix.Translation((0, 0, -.02)); fl.is_shadow_catcher = True; under = shoot()[..., 3] * S['shadow'] * .55
     # tone and dots, the same sums the page does; the screen's picture goes on last, untouched
@@ -453,7 +585,7 @@ def render(S, out, samples=48, H=1014, hover=0, blend=False):
 if __name__ == '__main__':
     raw = json.load(open(sys.argv[1])); S = raw.get('settings', raw)
     [S.setdefault(k + g, S[k]) for k, gs in (('cKeys', ('Mod', 'Top', 'Space')), ('cLetters', ('Mod', 'Top'))) for g in gs]
-    [S.setdefault(k, v) for k, v in dict(keyStyle='flat', keyLayout='own', keySwap=False, cRing='#85858c', material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
+    [S.setdefault(k, v) for k, v in dict(padStyle='flat', cBall='#6d7076', hinge='barrels' if S.get('bigHinge') else 'plain', front='drive' if S.get('drive') else 'plain', bezel='plain', back='plain', rear='plain', deck='plain', cDeck='#8b8d91', arch=0, bow=0, wedge=0, screenSlope=0, kbPlan='laptop', letterPlace='middle', letterLean=0, contact=0, latch=False, grille='none', stick=False, cStick='#3fae6b', keyStyle='flat', keyLayout='own', keySwap=False, cRing='#85858c', material='none', matKeys=False, matSize=1, matMix=0, mirror=0, glowLook='none', glow=.5, glowReach=.6, glowRoom=.4, glowHaze=.3, glowDim=.3, glowOwn=True, cGlow='#4a7dff').items()]
     S.setdefault('cRim', S['cBack']); S.setdefault('rim', .1 if S['edge'] > .2 else .18)  # files saved before the lid's edge had its own colour
     if sys.argv[2] == '--points':  # for checks/same-shape.mjs
         ks, tops = keys(S); json.dump({m.name: [m.p, m.n] for m in base(S) + ks + lid(S)} | {'letters': letters(S, tops)}, open(sys.argv[3], 'w'))
