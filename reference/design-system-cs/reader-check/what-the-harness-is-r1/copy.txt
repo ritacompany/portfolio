@@ -2,9 +2,9 @@
 The harness
 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
 AI can draw a whole screen for us, but it doesn't know what Mondai looks like or why we designed it that way. We have to tell it, and it forgets all of that when we start a new chat.
-So we set up a harness, which is everything we put around the AI to help it do good work. It covers the instructions AI gets, the past decisions it can look up and the checks a screen goes through before it reaches me.
+So we set up a harness, which is everything we put around the AI to help it do good work. That means the instructions we give it, the past decisions we keep for it and the checks we run on a screen before it reaches me.
 What happens to a screen
-When we need a new screen for Mondai, a lot happens before I look at it, and there's more to do once I have.
+We take every new screen for Mondai through four steps, and if I want changes we go around again.
 The brief
 We tell AI what the screen is for and which of our finished screens it should match. We also keep notes on why we've designed things the way we have, so it can read up on a decision before it starts.
 The drawing
@@ -12,14 +12,14 @@ AI draws it in our design file, where I can open the screen and change anything 
 The checks
 Before I see it, we check that everything on the screen comes from our design system. Another AI goes through it the way a fellow designer would, looking for anything confusing. Small mistakes get fixed here.
 My review
-I look at whether it makes sense and feels like Mondai. Some of it I change myself, and the rest I talk through with AI. We do this as many times as it takes.
+I look at whether it makes sense and feels like Mondai. Some of it I change myself, and the rest I talk through with AI until I'm happy with it.
 What stays with me
 I still make the design decisions, so part of setting this up was working out what AI should bring to me.
-Anything about taste comes to me. I get a few options and choose the one that feels right. I also decide on changes to how the product works. If it's something we've settled before, there's no need to ask me again.
+Anything about taste comes to me. I get a few options and choose the one that feels right. I also decide on changes to how the product works. If we've settled a question before, there's no need to ask me again.
 It keeps changing
 If I find myself giving the same note twice, we add it to the harness, so the next screen starts with it.
 Where the idea comes from
-Harness engineering is a practice other teams use with AI too. Ours has ten parts, fitted to Mondai, which is still a young product, and to the way I design.
+Harness engineering is a practice other teams use with AI too. We fitted ours to Mondai, which is still a young product, and to the way I design.
 
 === B
 The harness
@@ -27,7 +27,7 @@ When a designer joins a team, someone has to show them how things are done. We h
 And we have to do it every time, because AI starts each new chat without remembering the last one. It doesn't know which colours we use or what we decided last week.
 What we've built to get it up to speed is called a harness. It sits around the AI and holds the things I'd otherwise be explaining over and over.
 Getting AI started
-I'd set a new designer up with a few things before their first screen. The harness does that for AI.
+The things AI needs before it can draw a good screen are the same ones I'd hand a new designer.
 A brief
 I'd tell a new designer what the screen is for and show them the closest one we've already made. For AI, we put that in a brief.
 Someone to ask
@@ -35,25 +35,25 @@ They'd want to know why a page looks the way it does. We write our decisions dow
 The same parts
 They'd need our components, so they wouldn't have to draw a button from scratch. We point AI to those as well, and it draws in our design file so I can open a screen and change it by hand.
 A second look
-I'd ask them to show the screen to another designer before me. For a screen AI drew, the second look comes from another AI. We also check that it matches our design system.
+I'd ask them to show the screen to another designer before me. AI's screens get reviewed by another AI, and we check that they match our design system.
 My part
 Once it's been through all that, I review the screen the way I'd review anyone's work on the team.
-I check that it makes sense to use and feels like Mondai. I'll move things around in the file and say what I'd change, then AI does another version. It's finished when I approve it.
-AI can also ask me things while it's still drawing. If it's a matter of taste, I get a few options to choose from, and anything that changes how the product works is my decision.
+I check that it makes sense to use and feels like Mondai. I'll move things around in the file and say what I'd change, then AI does another version until I approve it.
+Not everything waits for the review. If AI has a question about taste while it's drawing, I get a few options to choose from, and anything that changes how the product works is my decision.
 It keeps growing
 When I give the same feedback twice, we add it to the harness so I don't have to say it a third time.
 Where it comes from
-This is called harness engineering, and other teams use it with AI too. Ours has ten parts. We shaped it around our product, how early we are and how I like to design.
+This is called harness engineering, and other teams use it with AI too. We shaped ours around our product, how early we are and how I like to design.
 
 === C
 The harness
 AI can draw us a screen in minutes once we've told it what it needs to know, and that part is up to us.
-The setup we use for that is called a harness. It gives AI what it needs to know about Mondai, and it's where we check the work before it comes to me for a decision.
+The setup we use for that is called a harness. It gives AI what it needs to know about Mondai, and we use it to check the work before it comes to me for a decision.
 AI on its own
 If I opened a new chat and asked for a Mondai screen, AI would only have my message to go on.
 It wouldn't know that we have our own components, or that we only use green where we want people to look. It wouldn't remember what I told it yesterday either.
 What we put around it
-So we give it what it's missing before it starts, and we look over the screen before it comes to me.
+We make up for that at three points: before AI draws a screen, while it's drawing and once it's done.
 Before
 We give it a brief and the rules for the job. Our past decisions are written down with their reasons, so it can see why a page looks the way it does.
 During
@@ -65,4 +65,4 @@ I review every screen, and it isn't done until I'm happy with it.
 I change what needs changing and send it back for another round. Questions of taste come to me too, and so does anything that would be hard to undo.
 The harness changes along the way. If I keep repeating a note, we add it, so the next screen already follows it.
 Where it comes from
-This kind of setup is called harness engineering, and other teams building with AI use it too. Ours has ten parts, fitted to a product that's still early and to the way I design.
+This kind of setup is called harness engineering, and other teams building with AI use it too. We fitted ours to a product that's still early and to the way I design.

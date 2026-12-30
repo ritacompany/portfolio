@@ -56,7 +56,9 @@ const VIEW = {
   c3: (x) => `<div class="half">${PIC.c3}<div class="tx">${eb(x)}${hd(x)}${x.groups.map((c) => `<div class="grp"><h3>${esc(c.t)}</h3>${p(c.b)}</div>`).join('')}</div></div>`,
   c4: (x) => `<div class="half">${PIC.c4}<div class="tx">${eb(x)}${hd(x)}${body(x)}</div></div>`
 };
-const next = `<div class="next">${svg('20 250 1400 880', board, 'The ten part board')}<span>The ten part board starts here, as it is now</span></div>`;
+// the words that already open the board on the page, unchanged
+const now = fs.readFileSync(path.join(here, '../../harness-r8/lines.txt'), 'utf8').split('\n').map((x) => x.trim()), ten = now.slice(now.indexOf('There are ten parts to it.'), now.indexOf('There are ten parts to it.') + 11);
+const next = `<div class="next"><span>What follows on the page now, not part of this section</span><p class="h24">${ten[0]}</p><div class="names">${ten.slice(1).map((n) => p(n)).join('')}</div>${svg('20 250 1400 880', board, 'The ten part board')}</div>`;
 const vers = Object.entries(copy).map(([k, v]) => `<section class="cs" id="v${k}" data-v="${k}" hidden><div class="above">${above}</div><div class="sec">${v.passages.map((x) => `<div class="ps" id="${x.id}">${x.pair ? pair(x) : VIEW[x.id](x)}</div>`).join('')}</div>${next}</section>`).join('');
 const PICK = 'A';
 const plans = Object.entries(copy).map(([k, v]) => `<div data-plan="${k}" hidden>${v.passages.filter((x) => x.plan).map((x) => `<button type="button" class="pl" data-go="${x.id}"><b>${esc(x.eyebrow)}</b><span>${esc(x.plan)}</span><i>${esc(x.moves)}</i></button>`).join('')}</div>`).join('');
@@ -73,7 +75,7 @@ const html = `<!DOCTYPE html>
 .cs p,.cs h2,.cs h3{margin:0;text-wrap:wrap}.cs p{font-size:16px;line-height:1.4;font-weight:500;color:#d2d2db}
 .cs h2{font-size:20px;line-height:1.32;font-weight:500;letter-spacing:-.02em;color:#7b7b86}.cs h3{font-size:20px;line-height:1.32;font-weight:500;letter-spacing:-.02em;color:#f2f1f8}
 .cs .h40{max-width:720px;font-size:40px;line-height:46px;letter-spacing:-.04em;color:#f2f1f8}.cs .h24{max-width:560px;font-size:24px;line-height:1.24;letter-spacing:-.03em;color:#f2f1f8}
-.above>div{border-bottom:1px solid #1d1d21;padding:64px var(--side) 120px!important}.above p[style*="font-size: 16px"]{line-height:1.4!important;letter-spacing:0!important}.above h2{color:#7b7b86!important}.above :not([style*="box-sizing"]){box-sizing:content-box}
+#b2 .h40{max-width:840px}.above>div{border-bottom:1px solid #1d1d21;padding:64px var(--side) 120px!important}.above p[style*="font-size: 16px"]{line-height:1.4!important;letter-spacing:0!important}.above h2{color:#7b7b86!important}.above :not([style*="box-sizing"]){box-sizing:content-box}
 .sec{padding:64px var(--side) 120px;display:flex;flex-direction:column;gap:176px}.ps{display:flex;flex-direction:column;gap:72px}
 .tx{display:flex;flex-direction:column;gap:24px}.tx>p:not(.h40):not(.h24),.bd p{max-width:473px}
 .split{display:flex;gap:80px;align-items:flex-end}.split>.tx{flex:1}.bd{width:473px;flex:none;display:flex;flex-direction:column;gap:16px}
@@ -85,11 +87,11 @@ const html = `<!DOCTYPE html>
 .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:72px 40px}.cards>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;align-items:center}.cards>div>div{display:flex;flex-direction:column;gap:10px}
 .mid{width:min(100%,780px);margin:0 auto}
 .pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px}.pair>div{display:flex;flex-direction:column;gap:12px}.pair p{max-width:473px}
-.next{border-top:1px solid #1d1d21;padding:64px var(--side) 80px;position:relative}.next .pic{opacity:.4;width:min(100%,900px);margin:0 auto}.next span{display:block;margin-top:24px;text-align:center;color:#90909d;font-size:16px}
+.next{border-top:1px solid #1d1d21;padding:64px var(--side) 80px;position:relative}.next .pic{opacity:.4;width:min(100%,900px);margin:0 auto}.next span{display:block;margin-bottom:40px;color:#90909d;font-size:16px}.names{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px 40px;margin:24px 0 48px}
 @container (max-width:1140px){.split{flex-direction:column;align-items:stretch;gap:24px}.split>.tx{flex:none}.bd{width:auto}.half{gap:48px}.above [style*="gap: 80px; align-items"]{flex-direction:column!important;align-items:stretch!important;gap:24px!important}.above [style*="width: 473px"]{width:auto!important;max-width:473px}.above [style*="box-sizing"],.above{min-width:0}}
 @container (max-width:1240px){#a3 .half,#b1 .half{grid-template-columns:minmax(0,1fr);gap:40px}#a3 .pic,#b1 .pic{order:2;max-width:620px}}
-@container (max-width:1000px){.stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}.back{display:none}.half,.half.flip{grid-template-columns:minmax(0,1fr);gap:40px}.half:not(.flip)>.pic{order:2;max-width:620px}.cards>div{grid-template-columns:minmax(0,1fr);align-content:start;gap:20px}.cards .pic{max-width:240px}}
-@container (max-width:600px){.cs>*{--side:20px}.sec{gap:112px;padding-bottom:88px}.ps{gap:48px}.stops,.cards,.pair{grid-template-columns:minmax(0,1fr)}.stops .pic{max-width:260px;margin-bottom:0}.cs .h40,.above p[style*="font-size: 40px"]{font-size:30px!important;line-height:35px!important}.above [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}.pic text{font-size:32px}.empty~text{font-size:56px}}
+@container (max-width:1000px){.cs #b2 .h40{font-size:36px;line-height:42px}.stops{grid-template-columns:repeat(2,minmax(0,1fr));gap:56px 40px}.back{display:none}.half,.half.flip{grid-template-columns:minmax(0,1fr);gap:40px}.half:not(.flip)>.pic{order:2;max-width:620px}.cards>div{grid-template-columns:minmax(0,1fr);align-content:start;gap:20px}.cards .pic{max-width:240px}}
+@container (max-width:600px){.cs>*{--side:20px}.sec{gap:112px;padding-bottom:88px}.ps{gap:48px}.names{grid-template-columns:repeat(2,minmax(0,1fr))}.stops,.cards,.pair{grid-template-columns:minmax(0,1fr)}.stops .pic{max-width:260px;margin-bottom:0}.cs .h40,.above p[style*="font-size: 40px"]{font-size:30px!important;line-height:35px!important}.above [style*="grid-template-columns"]{grid-template-columns:minmax(0,1fr)!important}.pic text{font-size:32px}.empty~text{font-size:56px}}
 @media(max-width:900px){html,body{overflow:visible}body{overflow-x:clip}}
 .pl{display:block;width:100%;text-align:left;padding:12px;border-radius:var(--r-ctl);margin-bottom:4px}.pl:hover{background:var(--fill)}.pl:active{background:var(--fill2)}.pl b{display:block;font-weight:500;margin-bottom:4px}.pl span,.pl i{display:block;font-style:normal;color:var(--muted)}.pl i{margin-top:8px}.pl i::before{content:"What moves: ";color:var(--text)}
 .top .what{font-size:var(--fs-m);color:var(--muted);white-space:normal}

@@ -1,0 +1,14 @@
+V1.S2 | A | "you can't just step in and expect great results" is a stiff setup line
+V1.S5 | A | "everything we put around the AI to help it do good work" is a tidy definition phrased more abstractly than speech
+V1.S8 | A | matching before and after clauses that announce without saying anything
+V1.S22 | A | "What stays with me" reads like a slogan label
+V1.S32 | C | the count of ten parts is inner setup detail that is never explained
+V2.S2 | A | polished analogy opener, "how things are done"
+V2.S10 | A | "The harness does that for AI" is a neat slogan-like turn
+V2.S12 | A | first half of a repeated new designer versus AI mirror pattern
+V2.S13 | A | the mirrored "For AI" reply completes a matching pair
+V2.S22 | A | "the second look" mirrors the line before it and sounds stiff
+V2.S35 | C | the count of ten parts is inner setup detail that is never explained
+V3.S4 | A | two matched "It gives... and it's where..." clauses that sound like a summary formula
+V3.S9 | A | "What we put around it" is a stiff label
+V3.S27 | C | the count of ten parts is inner setup detail that is never explained

@@ -1,0 +1,10 @@
+V1.S2 | A | "you can't just step in and expect great results" is a stiff, stock opener
+V1.S5 | A | "everything we put around the AI to help it do good work" is a tidy definition line with vague phrasing
+V1.S22 | A | "working out what AI should bring to me" is a stiff phrase nobody would say aloud
+V2.S3 | A | short punchline that turns the new designer setup into a neat parallel
+V2.S7 | B | told from what the harness "sits around" and "holds" rather than what the designer does
+V2.S9 | A | forced two sided parallel between AI and a new designer
+V2.S13 | A | "Someone to ask" is a slogan like label stretching the analogy
+V2.S29 | A | "so I don't have to say it a third time" is a neat closing turn on "twice"
+V3.S2 | A | "and that part is up to us" is a tacked on reversal
+V3.S4 | A | two matching clauses, "gives AI what it needs" and "we use it to check the work", repeating S2 wording
