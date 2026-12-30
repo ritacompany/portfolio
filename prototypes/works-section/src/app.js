@@ -82,7 +82,7 @@ function heard(e) {
   if (e.source !== $('homeFrame').contentWindow || !e.data?.mouse) return; const m = e.data;
   if (m.note) say(m.note); if (m.ready) { ready = true; sent = {}; $('says').textContent = ''; sendAll(); pose(true); if (touchOn) tell({ touch: 1 }); window.__mouse.ready = true; clearInterval(watch); watch = setInterval(() => { if (!document.hidden && onSite()) tell({ check: 1 }); }, 5000); }
   if (m.up) { const PARTS_UP = ['the mouse', 'the words on the cards', 'the waiting cards', 'the weight of the mouse wheel', 'the turning objects'], out = PARTS_UP.filter((k) => !m.up[k]); window.__mouse.up = m.up; if (!out.length) warned = 0; else if (++warned === 2) { say('Something did not load: ' + out.join(', ') + '. This is not how it should feel.', 'Reload', () => location.reload()); clearTimeout(msgT); } }
-  if (m.key === 'Escape' && full) goFull(false); if (m.key === 'f') goFull(!full);
+  if (m.key === 'Escape' && full) goFull(false); if (m.key === 'f') goFull(!full); if (m.key === 'undo') step(past, future); if (m.key === 'redo') step(future, past);
   if (typeof m.says === 'string') $('says').textContent = m.says.slice(0, 60); if (typeof m.playing === 'string') { playing = m.playing; $('tour').querySelector('span').textContent = playing ? 'Stop' : playName(); $('tour').setAttribute('aria-pressed', String(!!playing)); }
 }
 // the laptop's screen only plays on a highlighted card, so while it is in hand the pretend mouse rests on the card. This can be let go to see it at rest

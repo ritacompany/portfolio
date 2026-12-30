@@ -7,7 +7,7 @@ Chadwick, 30 December: "your job was to audit all of it" and "I don't want to he
 - [x] A1: Every slider, choice, switch, colour and word field in all four parts changes what is on the page, at both ends or in every choice
   CHECK: node ../checks/text-controls.cjs && node ../checks/mouse-controls.cjs && node ../checks/screen.cjs story && node ../checks/screen.cjs card && node ../checks/screen.cjs tool && node controls.cjs
   EXPECT: controls audit passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=6304f782bc8a/16 entries; EXPECT=matched; output-sha256=0bd16e0fb9625efae722d23c77b3ddab01456cf41f71be3e1dc86c9ba566a4ea; output-bytes=733
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=6304f782bc8a/16 entries; EXPECT=matched; output-sha256=350bd1c1e1a2a271e1dbd83e0231d15a26625b5c6f6c2790422ef5887e4e0995; output-bytes=733
 - [x] A2: The Files menu, adding a shape, presets with Rename and Compare, the page widths and the close view all do what they say
   CHECK: node menus.cjs
   EXPECT: menus passed

@@ -176,4 +176,6 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 
 **Cannot be tested here:** their own trackpad and mouse, a Mac with a graphics card and Safari.
 
+- [x] In full screen undo and redo stopped working after a click on the page. Found by a fresh tester on version 11 and repaired before it went up.
+
 - [ ] Chadwick has felt version 11. Theirs to close.
