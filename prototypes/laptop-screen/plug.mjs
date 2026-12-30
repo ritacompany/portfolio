@@ -5,7 +5,7 @@ export const PLUG = [
   ["w, h, c.o.v.toFixed(3), stats.look].join()", "w, h, c.o.v.toFixed(3), stats.look, L.moment].join()"],
   ["busy ||= going; let by = false;", "busy ||= going; if (L) { const g = own(lap); busy = L.play(reduced ? 0 : dt * O.rate / 1000, { on: lap.on, away: L.away(O.laptop, g), still: reduced }) || busy; } let by = false;"],
   ["const soft = 1 / (O.rule.lap * (O.turn === 'sway' ? .6 : 1));", "const soft = (L ? L.player.drag : 1) / (O.rule.lap * (O.turn === 'sway' ? .6 : 1));"],
-  ["let again = false; if (m.rule)", "let again = false; if (m.screen) { O.screen = m.screen; O.own = m.own; L?.setScreen(m.screen, m.own); } if (m.restart) L?.player.restart(); if (m.rule)"],
+  ["let again = false; if (m.rule)", "let again = false; if (m.screen) { O.screen = m.screen; O.own = m.own; L?.setScreen(m.screen, m.own); } if (m.restart) L?.player.restart(); if (m.show) L?.player.show(); if (m.rule)"],
   ["renderer(); L = new FreeLaptop(data, a,", "renderer(); await screenReady(); L = new FreeLaptop(data, a,"],
   ["Laptop.setToday(L, TODAY); stand();", "Laptop.setToday(L, TODAY); L.fresh = () => { drawnAs = ''; kick(); }; L.setScreen(O.screen || {}, O.own); stand();"],
 ];

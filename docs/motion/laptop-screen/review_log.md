@@ -22,3 +22,16 @@ Looked at and left:
 Found by the builder in the same round:
 - The laptop had turned away by the time of the click. It now turns at half speed until the story is told, and every time round starts from the M.
 - A picture of your own never reached the laptop, because two things shared a name.
+
+Two fresh testers used the page in a real browser and reported ten faults, one of them twice. All nine are fixed:
+- Send back left out whether the laptop turns or stands still. It says so now, and the last line names the laptop too.
+- A new background was often out of sight, behind the M or the close view. Any change to the background now shows the whole desktop.
+- Only one picture of your own could be kept. It keeps up to six, side by side.
+- Picking a laptop in Large or All four showed nothing. It takes you to your page.
+- In a window of 1100 by 700 the laptop was cut off. Beside the panel the page keeps its three cards.
+- The laptop left the view when the page got narrower. It comes back by itself.
+- A paused moment got lost between Large and All four. It comes along.
+- The note about less motion was cut off. It has its own line.
+- Send back wrote "the m". It writes "the M".
+
+One tester saw thin dark lines across the green screen. They come from the laptop when it is drawn with fewer pixels on a slow computer, and are there without this screen too.

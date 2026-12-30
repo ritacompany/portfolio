@@ -16,7 +16,7 @@
 .way{display:grid;grid-template-columns:1fr;gap:4px;text-align:left;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-card);padding:8px 8px 14px;align-content:start}.way:hover{background:var(--raise)}.way:active{background:#202020}.way[aria-pressed=true]{background:#262626;border-color:var(--line3)}.way canvas{border-radius:8px}
 .way .t{display:flex;gap:10px;align-items:baseline;padding:10px 8px 0;font-size:var(--fs-l)}.way b{font-weight:500}.way i{font-style:normal;font-size:var(--fs-s);color:var(--muted)}.way .d{padding:0 8px;color:var(--muted);max-width:62ch}
 .pics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-bottom:10px}.pic{aspect-ratio:1.5;border-radius:10px;background-size:cover;background-position:center;position:relative;border:1px solid var(--line2);overflow:hidden}.pic:hover{border-color:rgba(255,255,255,.5)}.pic:active{opacity:.85}.pic[aria-pressed=true]{outline:2px solid var(--text);outline-offset:2px}.pic span{position:absolute;left:6px;bottom:6px;padding:1px 7px;border-radius:6px;background:rgba(0,0,0,.78);font-size:var(--fs-s)}
-.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+#add:disabled{opacity:.4;cursor:default}.acts{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
 .slide{grid-column:1/-1;display:grid;gap:2px;padding-bottom:8px}input[type=range]{width:100%;height:22px;margin:0;accent-color:#d8d8d6;cursor:pointer}
 .about{color:var(--muted);margin:8px 0 16px}.rows{display:flex;flex-direction:column;gap:2px;margin:0 -8px}.block{display:grid;gap:8px;padding-bottom:16px}.block>.label{padding:0;margin:0}.panel .label{padding:0}.seg.full{display:flex}.seg.full button{flex:1}.nf .u{padding-right:10px;font-size:var(--fs-s);color:var(--dim)}.msg{font-size:var(--fs-s);color:var(--muted)}.msg:empty,.hint:empty{display:none}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:9px 14px;background:var(--raise);border:1px solid var(--line2);border-radius:var(--r-ctl);opacity:0;visibility:hidden;transition:opacity .15s;z-index:40}#toast.on{opacity:1;visibility:visible}
@@ -37,7 +37,7 @@
       <div class="seg" role="group" aria-label="How to look at it"><button type="button" data-view="card">On your page</button><button type="button" data-view="large">Large</button><button type="button" data-view="four">All four</button></div>
       <div class="seg" role="group" aria-label="Page width" id="widths"><button type="button" data-w="fill">Fill</button><button type="button" data-w="1440">Desktop</button><button type="button" data-w="768">Tablet</button><button type="button" data-w="390">Phone</button></div>
       <button class="solid" type="button" id="goFull" title="Full screen (F)">Full screen</button>
-      <span class="what" id="what"></span><span class="saved" data-saved>All changes saved</span>
+      <span class="what"></span><span class="saved" data-saved>All changes saved</span>
       <button class="solid" type="button" id="send">Send back</button>
     </div>
     <div class="stage" id="stage" data-scroll-ok>
@@ -52,6 +52,7 @@
     <div class="tabs" role="tablist" id="tabs" aria-label="Controls"><button role="tab" id="tabS" aria-controls="paneS" aria-selected="true">Screen</button><button role="tab" id="tabB" aria-controls="paneB" aria-selected="false">Background</button><button role="tab" id="tabL" aria-controls="paneL" aria-selected="false">Laptop</button><button role="tab" id="tabN" aria-controls="paneN" aria-selected="false">Notes</button>
       <button class="ib" type="button" data-collapse="panel" aria-label="Hide the right panel" title="Hide the right panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
     <div class="pane" id="paneS" role="tabpanel" aria-labelledby="tabS">
+      <p class="hint" id="calm" style="margin-bottom:12px"></p>
       <span class="label">From the M to the desktop</span><div class="rows" id="ways"></div><p class="about" id="about"></p>
       <div class="acts"><button class="solid" type="button" id="again">Start from the M</button><button class="ghost" type="button" id="pause">Pause</button></div>
       <div class="block" id="scrub"><label class="label" for="at">Drag to any moment</label><input type="range" id="at" min="0" max="15" step="0.01" value="0"></div>
@@ -60,12 +61,12 @@
       <details class="group"><summary>Slow motion <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8l5 5 5-5"/></svg></summary><div class="block"><div class="seg full" role="group" aria-label="Slow motion"><button type="button" data-rate="1">Real speed</button><button type="button" data-rate="0.5">Half</button><button type="button" data-rate="0.25">Quarter</button></div><p class="hint">Only for looking. It slows everything and is not part of your pick.</p></div></details>
     </div>
     <div class="pane" id="paneB" role="tabpanel" aria-labelledby="tabB" hidden>
-      <div class="pics"><button class="pic" type="button" data-bg="blocks"><span>Blocks</span></button><button class="pic" type="button" data-bg="streaks"><span>Streaks</span></button><button class="pic" type="button" data-bg="bands"><span>Bands</span></button><button class="pic" type="button" data-bg="own" id="ownPic" hidden><span>Yours</span></button></div>
-      <div class="acts"><button class="ghost" type="button" id="add">Use another picture</button><button class="ghost" type="button" id="dropOwn" hidden>Remove yours</button><input type="file" id="file" accept="image/*" hidden></div><p class="msg" id="msg" role="status"></p>
+      <div class="pics" id="pics"><button class="pic" type="button" data-bg="blocks"><span>Blocks</span></button><button class="pic" type="button" data-bg="streaks"><span>Streaks</span></button><button class="pic" type="button" data-bg="bands"><span>Bands</span></button></div>
+      <div class="acts"><button class="ghost" type="button" id="add">Use your own pictures</button><button class="ghost" type="button" id="dropOwn" hidden>Remove yours</button><input type="file" id="file" accept="image/*" multiple hidden></div><p class="msg" id="msg" role="status"></p>
       <div class="fields" id="back"></div><div class="acts"><button class="ghost" type="button" id="resetBack">Back to the default look</button></div>
     </div>
     <div class="pane" id="paneL" role="tabpanel" aria-labelledby="tabL" hidden>
-      <div class="block" id="onCard"><span class="label">On your page it</span><div class="seg full" role="group" aria-label="On your page it"><button type="button" data-turns="yes">Turns</button><button type="button" data-turns="no">Stands still</button></div><p class="hint">Turning uses the turntable with Flick, as you had it. The story waits while the back is to you.</p></div>
+      <div class="block" id="onCard"><span class="label">On your page the laptop</span><div class="seg full" role="group" aria-label="On your page it"><button type="button" data-turns="yes">Turns</button><button type="button" data-turns="no">Stands still</button></div><p class="hint">Turning uses the turntable with Flick, as you had it. The story waits while the back is to you.</p></div>
       <span class="label">Laptop</span><div class="rows" id="laptops"></div>
     </div>
     <div class="pane" id="paneN" role="tabpanel" aria-labelledby="tabN" hidden><label class="label" for="notes">Your notes, sent with your pick</label><textarea id="notes" rows="10" placeholder="What should change, in your words"></textarea></div>
