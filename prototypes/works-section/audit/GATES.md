@@ -41,7 +41,7 @@ Chadwick, 30 December, late: too slow and no control for it, the laptop not leve
   CHECK: node laptop.cjs speed
   EXPECT: laptop passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=9fa95ad4c800/16 entries; EXPECT=matched; output-sha256=908707f313cc1775580ea47ff340d1244313589785dea7ebe1fa38bfaf269cac; output-bytes=72
-- [ ] B2: The laptop is level all the way round and straight at you under the mouse, has one light at every angle, a halo that is even on both sides and gone from behind, and no glow while its card is not dark
+- [ ] B2: Set to Level, the laptop is level all the way round and straight at you under the mouse, has one light at every angle, a halo that is even on both sides and gone from behind, and no glow while its card is not dark
   CHECK: node laptop.cjs look
   EXPECT: laptop passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=9fa95ad4c800/16 entries; EXPECT=matched; output-sha256=41f5f8d8ac26a25130117b8239a879708ff827b4a8b8a9510f94e59b6ed578f4; output-bytes=110
@@ -57,3 +57,16 @@ Chadwick, 30 December, late: too slow and no control for it, the laptop not leve
   CHECK: node laptop.cjs whole && node laptop.cjs plays
   EXPECT: laptop passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=9fa95ad4c800/16 entries; EXPECT=matched; output-sha256=18c957a12096ee058a53bd559e9555d1d9493d7f68a918e1b393bae48cd8d60e; output-bytes=130
+
+## Version 13: one pace, the angle back
+
+Chadwick, 31 December: the laptop slows down at a certain point, the three do not always match pace, a little angle was nice and there have to be controls for it.
+
+- [ ] C1: All three turn at one speed and stay the same distance apart for minutes, with stalls too, and after a hold of any length each is back in step within three seconds
+  CHECK: node pace.cjs
+  EXPECT: pace passed
+  EVIDENCE: pending
+- [ ] C2: Each way for the laptop to stand is one tap and leaves the lid alone, a moved slider makes it their own, undo brings it back, and what version 12 kept gets the old angle
+  CHECK: node laptop.cjs controls
+  EXPECT: laptop passed
+  EVIDENCE: pending

@@ -13,7 +13,7 @@ Agreed with Chadwick by 30 December. Nothing here changes unless they ask for th
 1. The laptop, the placeholder and the phone turn softly by themselves, once round in 14 seconds while you look at them and quicker at the top and bottom of the window. 14 seconds is what the turntable had from its first day until Flick halved it. Speed is the first control under Objects and is in the bar in full screen: 100% is that speed.
 2. In view a scroll leaves that soft turn alone. As the cards come in and leave, the scroll's own speed spins them up and they ease back, always the same way round. Their words: "rotate softly", "if you scroll in or out, then you get that like driven by speed moment". Chosen in version 11 from what they wrote; whether it feels right is theirs to say. Every scroll spinning them is one choice away: Objects, Turning, When the scroll speeds them up.
 3. A card the mouse is on turns white, its object comes round to face you and stays there, and the words load in under the arrow. The object comes round at once, also while the page still scrolls under a resting mouse. The white and the words wait (7).
-4. The laptop stands level, all the way round, and is straight at you under the mouse. It has one light at every angle. The halo lies round the screen as you see it: even on both sides, weaker from the side and gone from behind. It fades with the card, so nothing glows on a white one.
+4. The laptop stands a bit off, as it does on the site: 4.6 degrees higher on one side, tipped 2.5 and turned 15.6 from straight under the mouse, with the lid at 99. Laptop, Position has that, halfway and level as one tap, and a slider for each part. It has one light at every angle. The halo lies round the screen as you see it: even on both sides, weaker from the side and gone from behind. It fades with the card, so nothing glows on a white one.
 5. The laptop rests on the M. The week plays while its card is lit and stays until the mouse leaves.
 6. A trackpad keeps today's scroll to the pixel. A mouse wheel has weight: top speed 2, weight 5.
 7. Scrolling past lights no card, however slow the scroll. The one under the mouse lights up when the page settles.
@@ -57,7 +57,8 @@ The abstract shapes come from the private swipe repo when it is beside this one.
 - Turning: what they sent on 29 December, with the scroll speeding them up only as they come in and leave. Turntable with Flick, once round in 14 seconds in view, the card's colour in 717 ms, Slim, fixed top, without the big title.
 - Words: Loading bar, with the arrow flickering.
 - Scroll: the mouse wheel at top speed 2 and weight 5, which moves like the trackpad in Chadwick's video of 30 December. The trackpad and what a scroll does to the objects are left alone: `checks/feel.cjs` holds both to the version they liked.
-- The laptop itself: Slim, fixed top, with its lean and tip at 0. Position, colours and glow are under Laptop. Another laptop brings its own, level.
+- The laptop itself: Slim, fixed top, standing a bit off. Position, colours and glow are under Laptop. Another laptop brings its own.
+- One steady speed for all three, .04 of a turn apart. "Slows down when it faces you" is at 0, under Objects. After the mouse has held one it goes round to its place in one move, within about three seconds.
 - Laptop: look B, Action Hub's week on the green gradient with noise. Chadwick, 30 December: "2 kind of looks cool i mean B".
 
 Left behind from the older tools: the label over a card and all that was set on it (abstract shape 294, 189 px, black), the arrivals and films of the works section tool, and pasting a laptop from the designer (none was saved there).

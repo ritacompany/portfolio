@@ -34,10 +34,12 @@ const LINES = [
   // steady: what Chadwick describes, "rotate softly" with nothing touching it, and "if you scroll in or out, then you get that like driven by speed
   // moment". In view the scroll leaves the soft turn alone. Only coming in and leaving speed it up, and always the same way round. Off unless asked for
   ["const v = Math.abs(ds) < .6 ? clamp(ds / dt * O.rule.drive, -4, 4) : 0,", "const v = Math.abs(ds) >= .6 ? 0 : O.steady ? clamp(Math.abs(ds) / dt * O.rule.drive, 0, 4) * SCRUB(clamp((off - .24) / .3)) : clamp(ds / dt * O.rule.drive, -4, 4),"],
-  // always the same way round, also after a stall or after the mouse was on one. An object that is ahead of its place counts as being there and lets the others
-  // catch up while it turns a little slower, instead of coming back or standing still
-  ["else if (!met) c.off *= Math.exp(-dt / O.rule.rejoin);", "else if (!met) { const z = c.off * Math.exp(-dt / O.rule.rejoin); c.off = O.steady && c.off > 0 ? Math.max(z, c.off - .6 * Math.max(0, speed) * dt) : z; }"],
-  ["else want += Math.round(c.turn.t - want); // the same facing", "else { want += Math.round(c.turn.t - want); if (O.steady && self && goes && want < c.turn.t) { c.off += c.turn.t - want; c.off -= Math.round(c.off); want = c.turn.t; } } // the same facing"],
+  // always the same way round and always back in step. When the mouse lets go of an object, or it got ahead in a stall, it goes round to its place with the others in one
+  // smooth move: forwards, or by turning a little slower when it is hardly ahead
+  ["c.off = c.goal - place; c.off -= Math.round(c.off); }", "c.off = c.goal - place; if (O.steady) join(c, speed); else c.off -= Math.round(c.off); }"],
+  ["else if (!met) c.off *= Math.exp(-dt / O.rule.rejoin);", "else if (!met && O.steady) { if (c.off) { c.late += dt; const k = Math.min(1, c.late / c.long); c.off = k < 1 ? c.from * (1 + Math.cos(Math.PI * k)) / 2 : 0; } } else if (!met) c.off *= Math.exp(-dt / O.rule.rejoin);"],
+  ["else want += Math.round(c.turn.t - want); // the same facing", "else { want += Math.round(c.turn.t - want); if (O.steady && self && goes && c.turn.t - want > .03) { c.off += c.turn.t - want; join(c, speed); want = c.turn.t; } } // the same facing"],
+  ["function turning(dt) {", "const join = (c, speed) => { c.off -= Math.ceil(c.off - .1); c.from = c.off; c.late = 0; c.long = c.off > 0 ? Math.max(.6, c.off * 1.571 / (.55 * Math.max(.03, Math.min(speed, .3)))) : 1.4 + 1.6 * -c.off; };\nfunction turning(dt) {"],
   // when the page itself is moved, like going into full screen, that is not a scroll and must not spin them
   ["jump = (y) => (lenis() ? lenis().scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }));", "jump = (y) => { lenis() ? lenis().scrollTo(y, { immediate: true, force: true }) : scrollTo({ top: y, behavior: 'instant' }); lastY = at_(); }; stats.moved = () => { lastY = at_(); };"],
   ["if (Math.abs(v) > .03) way = Math.sign(v);", "if (O.steady) way = 1; else if (Math.abs(v) > .03) way = Math.sign(v);"],

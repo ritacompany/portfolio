@@ -1,6 +1,6 @@
 // The page around it: controls for one part at a time, undo, presets, comparing, own shapes, saving and handing back. Grown from the
 // mouse tool's app.js. What it drives: ../mouse-tool/engine/site-cursor.js, ../work-animations/src/home.js and engine/card-text.js.
-import { bodyOf, TODAY, MINE, FIRST, PARTS, TABS, GROUPS, ITEMS, CARDS, STARTS, LOOKS, SHADOWS, SHAPE_KEYS, partOf, clean, toCursor, toText, toWork, toScreen, toScroll } from './settings.js';
+import { bodyOf, standOf, TODAY, MINE, FIRST, PARTS, TABS, GROUPS, ITEMS, CARDS, STARTS, LOOKS, SHADOWS, SHAPE_KEYS, partOf, clean, toCursor, toText, toWork, toScreen, toScroll } from './settings.js';
 import { OWN as BUILT, BOXES, check, isPack, readPack } from '../../mouse-tool/src/shapes.js';
 import { readSvg } from '../../mouse-tool/src/svg.js';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, all = (s, r = document) => [...r.querySelectorAll(s)];
@@ -29,6 +29,8 @@ const past = [], future = []; let lastKey = '', lastAt = 0, held = false; addEve
 function change(patch, key, quiet) {
   // another laptop comes with its own colours, light and lid, standing level
   if (patch.wLaptop && patch.wLaptop !== S.wLaptop && !('oOpen' in patch)) patch = { ...bodyOf(patch.wLaptop, patch.wTurn === 'still'), ...patch };
+  // a way to stand sets its sliders, and moving one of those makes it their own
+  if (patch.oStand && patch.oStand !== 'own' && !('oLean' in patch)) patch = { ...patch, ...standOf(patch.wLaptop || S.wLaptop, patch.oStand) }; else if (!('oStand' in patch) && ['oLean', 'oTip', 'oSide'].some((k) => k in patch)) patch = { ...patch, oStand: 'own' };
   const next = tidy({ ...S, ...patch }); if (same(next, S)) { paintAll(); return; }
   const t = Date.now(); if (key !== lastKey || (!held && t - lastAt > 700)) { past.push({ s: S, ...mark() }); if (past.length > 200) past.shift(); } lastKey = key; lastAt = t; future.length = 0;
   S = next; keepIt(); mineOn(); paintAll(); wake(); if (!quiet) playSoon(patch);

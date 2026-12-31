@@ -19,7 +19,7 @@ Three kinds to choose from. Each goes round the object's own middle, which stays
 | Name | Value | What it is |
 |---|---|---|
 | lap | 14 s | Once all the way round. A sway takes 60 percent of that. In the works section tool it is the speed in the middle of the window, from version 12 |
-| linger | 0.5 | How much longer it faces you than it shows its back. 0 is an even speed |
+| linger | 0.5 | How much longer it faces you than it shows its back. 0 is an even speed, and where the works section tool starts from version 13: above 0 each object slows at its own moment, so three side by side look out of step |
 | behind | 0.04 turns | How far each object follows the one before it |
 | behindEdge | 30 | A thin light from above while a dark laptop's back is to you. It draws the lid's outline and the line on it. Only while the laptop is upright, so not end over end |
 | behindLight | 2.6 | How much more light a dark laptop gets while its back is to you, so a black lid never disappears on a black card. Light laptops get none |
@@ -57,7 +57,7 @@ The turn follows the site's own smooth scrolling (Lenis in `site/js/home-motion.
 | grow | 13.5% | How much bigger it gets |
 | sink | 14% | Only when the objects stand still: the share of the growth that goes down. Turning, they grow from the middle |
 | chase | 6 | How firmly an object goes to where it should be. It takes about a beat |
-| rejoin | 1.5 s | How gently it falls back in with the others afterwards |
+| rejoin | 1.5 s | How gently it falls back in with the others afterwards. In the works section tool, with one steady speed, it is one move forward to its place instead, 0.6 to 3 s |
 
 - It takes the short way round, forwards or back, and starts in the same frame as the colour.
 - Everything reverses from where it is. Nothing jumps or starts over.

@@ -189,3 +189,11 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] M5 The glow from the side: the light in the air hung in front of the screen, so it was beside the laptop from the side and in the open air from behind. One halo round the screen as you see it, from every angle.
 - [ ] M6 The phone on the Haven card, its look and its top: a session of its own, branch `claude/haven-phone`.
 - [ ] Chadwick has felt version 12. Theirs to close.
+
+## After version 12, 31 December
+
+- [x] N1 The laptop slowed down at a certain point: "Extra time facing you" stood at half, so each object went three times slower facing you than past its back. It starts at 0 now, one speed all the way round, and the control stays under a clearer name.
+- [x] N2 The three were not in step. The same setting slowed each at its own moment, and version 12 had a mistake of its own: an object the mouse had held could stay ahead of the others for good. Over two minutes there is no drift now, and after a hold it is back in step within three seconds.
+- [x] N3 The laptop has its old angle back, with halfway and level as one tap and a slider for each part. The lid was at 99 degrees before and after version 12, so it was never opened further.
+- [x] N4 Specks of the lid came through the screen nearly edge on, only in a small picture. Found while checking the angle and repaired.
+- [ ] Chadwick has felt version 13. Theirs to close.
