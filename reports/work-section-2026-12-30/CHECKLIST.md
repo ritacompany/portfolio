@@ -196,4 +196,5 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] N2 The three were not in step. The same setting slowed each at its own moment, and version 12 had a mistake of its own: an object the mouse had held could stay ahead of the others for good. Over two minutes there is no drift now, and after a hold it is back in step within three seconds.
 - [x] N3 The laptop has its old angle back, with halfway and level as one tap and a slider for each part. The lid was at 99 degrees before and after version 12, so it was never opened further.
 - [x] N4 Specks of the lid came through the screen nearly edge on, only in a small picture. Found while checking the angle and repaired.
-- [ ] Chadwick has felt version 13. Theirs to close.
+- [x] N5 With the old angle back the week on the screen would have started 26 degrees too early. The full run caught it in version 13 and version 14 has the old moment again.
+- [ ] Chadwick has felt version 14. Theirs to close.
