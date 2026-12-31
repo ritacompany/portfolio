@@ -4,10 +4,10 @@ OWNS: prototypes/works-section/**
 
 Chadwick, 30 December: "your job was to audit all of it" and "I don't want to hear anything until you're done". Written before the work. How it feels is theirs to say, so no gate claims it.
 
-- [ ] A1: Every slider, choice, switch, colour and word field in all four parts changes what is on the page, at both ends or in every choice
+- [x] A1: Every slider, choice, switch, colour and word field in all four parts changes what is on the page, at both ends or in every choice
   CHECK: node ../checks/text-controls.cjs && node ../checks/mouse-controls.cjs && node ../checks/screen.cjs story && node ../checks/screen.cjs card && node ../checks/screen.cjs tool && node controls.cjs
   EXPECT: controls audit passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=9fa95ad4c800/16 entries; EXPECT=matched; output-sha256=e2c6a45ece1497f2b6a79e5e1c1b52d364cb1297d414aec296293e3d3bfcf67c; output-bytes=733
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=0db94559c99a/16 entries; EXPECT=matched; output-sha256=38da850f03575dba25d0af7cea005e5b00c57602ed1c941b57276219367f960a; output-bytes=733
 - [x] A2: The Files menu, adding a shape, presets with Rename and Compare, the page widths and the close view all do what they say
   CHECK: node menus.cjs
   EXPECT: menus passed
@@ -65,7 +65,7 @@ Chadwick, 31 December: the laptop slows down at a certain point, the three do no
 - [x] C1: All three turn at one speed and stay the same distance apart for minutes, with stalls too, and after a hold of any length each is back in step within three seconds
   CHECK: node pace.cjs
   EXPECT: pace passed
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=0db94559c99a/16 entries; EXPECT=matched; output-sha256=fa70ec8842e93be70e94e54485f3f98f5dee9b72ab79d6ac457f9ba73654697f; output-bytes=1286
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=0db94559c99a/16 entries; EXPECT=matched; output-sha256=93adb9719031fa5fbdf5d2d692bb573e405695d85e89f068f69c9e14b8f82f43; output-bytes=1286
 - [x] C2: Each way for the laptop to stand is one tap and leaves the lid alone, a moved slider makes it their own, undo brings it back, and what version 12 kept gets the old angle
   CHECK: node laptop.cjs controls
   EXPECT: laptop passed
