@@ -18,7 +18,7 @@ Three kinds to choose from. Each goes round the object's own middle, which stays
 
 | Name | Value | What it is |
 |---|---|---|
-| lap | 14 s | Once all the way round. A sway takes 60 percent of that |
+| lap | 14 s | Once all the way round. A sway takes 60 percent of that. In the works section tool it is the speed in the middle of the window, from version 12 |
 | linger | 0.5 | How much longer it faces you than it shows its back. 0 is an even speed |
 | behind | 0.04 turns | How far each object follows the one before it |
 | behindEdge | 30 | A thin light from above while a dark laptop's back is to you. It draws the lid's outline and the line on it. Only while the laptop is upright, so not end over end |

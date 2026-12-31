@@ -179,3 +179,13 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] In full screen undo and redo stopped working after a click on the page. Found by a fresh tester on version 11 and repaired before it went up.
 
 - [ ] Chadwick has felt version 11. Theirs to close.
+
+## After version 11, 30 December, late
+
+- [x] M1 The turning was too slow with no clear control. The turntable went round in 14 seconds from its first day. Flick halved that in view and 16 was set on top, so it was 32. While every scroll still spun them that did not show. Version 11 took the scroll out of it in view and left the slow turn bare. It is 14 again, to the hundredth, with Speed as the first control and in the bar.
+- [x] M2 The laptop leaned: 4.6 degrees to one side and 2.5 forward, values from the laptop on the site. Both are 0 now, it is straight at you under the mouse and there is a control for each, for the side it shows and for the lid.
+- [x] M3 The light was not one light. A black lid got nearly four times the light with its back to you, so the whole laptop went grey there. Now nothing changes with the angle.
+- [x] M4 The glow when the mouse leaves: the screen's halo and its light in the air were drawn over the card while it was still grey. They fade with the card now.
+- [x] M5 The glow from the side: the light in the air hung in front of the screen, so it was beside the laptop from the side and in the open air from behind. One halo round the screen as you see it, from every angle.
+- [ ] M6 The phone on the Haven card, its look and its top: a session of its own, branch `claude/haven-phone`.
+- [ ] Chadwick has felt version 12. Theirs to close.
