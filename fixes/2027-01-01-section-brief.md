@@ -21,8 +21,8 @@ History: 26 Oct, 28 Oct and 3 Dec each added a check or an input for one case st
 Chosen cause: cause 1. It explains the older failures as well as this one.
 
 ## Layer
-Layer: 3, held by layer 4
-Why not earlier layers: 1, nothing to delete fixes it; 2, the source is step 3 itself, and it is changed here.
+Layer: 4
+Why not earlier layers: 1, nothing to delete fixes it; 2 and 3, step 3 is rewritten so the brief comes first, but text alone can be skipped, so the guard holds it.
 Replaces: step 3's opening, a list of decisions
 
 ## Check
