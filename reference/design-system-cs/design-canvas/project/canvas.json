@@ -10,7 +10,7 @@
       "y": 0
     },
     "harness-a.dc.html": {
-      "h": 4918,
+      "h": 8508,
       "title": "The harness · A",
       "w": 1440,
       "x": -1520,
@@ -34,7 +34,7 @@
     "s-master": {
       "fill": "gray",
       "size": 40,
-      "text": "The harness, round 8, is to the left. B and C are off the canvas.",
+      "text": "The harness, round 9, is to the left.",
       "w": 520,
       "x": 1520,
       "y": 0
@@ -42,7 +42,7 @@
     "harness-title": {
       "kind": "title1",
       "maxW": 1440,
-      "text": "The harness, round 8",
+      "text": "The harness, round 9",
       "w": 240,
       "x": -1520,
       "y": 3723
@@ -50,7 +50,7 @@
     "harness-A": {
       "fill": "gray",
       "size": 40,
-      "text": "A, in plain words\nThe intro, the cycle, the checkpoint and the final say, reworded until three cold readers passed them. Look at whether they sound like you.",
+      "text": "A, with a full opening\nIt now says what the harness is and follows one screen through it before the ten parts. The cycle and the checkpoint are shorter, so nothing is said twice.\nLook at the opening and the four steps first.",
       "w": 640,
       "x": -1520,
       "y": 3983

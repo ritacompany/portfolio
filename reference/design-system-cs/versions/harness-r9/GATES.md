@@ -12,9 +12,9 @@ Scope: version A with a full opening. The cycle and the checkpoint are trimmed w
   CHECK: node reference/design-system-cs/versions/harness-r9/check.mjs
   EXPECT: ROUND9_OK
   EVIDENCE: ROUND9_OK, 1 Jan
-- [ ] G3: three cold readers passed the exact words on the artboard
-  EVIDENCE: not met. The second run on the canvas words (canvas-second) left one line; the headline that caused it is rewritten and no reader has seen the new one
+- [x] G3: three cold readers passed the exact words on the artboard
+  EVIDENCE: three readers, 1 Jan, READERS_PASS from lib-reader-check.mjs on lines.txt
 - [x] G4: a fresh reader who saw only the page down to the end of the opening explains the harness back correctly, with no hint
   EVIDENCE: three fresh readers, page/explain-back-1 to 3 in the reader-check folder, on the page's wording, scored by the author
-- [ ] G5: on the canvas after Chadwick's yes in this chat, with the Master unchanged
-  EVIDENCE: pending
+- [x] G5: on the canvas after Chadwick's yes in this chat, with the Master unchanged
+  EVIDENCE: live version 1798834339-9a0e, 1 Jan, after his yes; only harness-a.dc.html and canvas.json were sent
