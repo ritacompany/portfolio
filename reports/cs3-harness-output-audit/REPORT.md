@@ -8,7 +8,7 @@
 
 **Proposed change**, in `.claude/skills/case-study-canvas/SKILL.md`, step 3. It replaces starting from a list of decisions. Nothing else in the loop moves.
 
-> 3. **Brief, then points.** Before any draft, write a half page brief at the top of `reference/<case study>/versions/<block>.md`: (a) what he said this section needs, in his words; (b) what a stranger can say after reading it: what the thing is, why it's there, what happens and what he does; (c) what he has already turned down on this section or ones like it; (d) the finished section of a built case study the writer read first, for how it sounds. Then list the points that do that job, each with its source.
+> 3. **Brief, then points.** Before any draft, write a half page brief at the top of `reference/<case study>/versions/<block>.md`: (a) what he said this section needs, in his words; (b) what a stranger can say after reading it: what the thing is, why it's there, what happens and what he does; (c) what he has already turned down on this section or ones like it; (d) the finished section of a built case study the writer read first, for how it sounds. Then list the points that do that job, each with its source. If (a) is empty or thin because he hasn't talked about this section, ask him one open question before drafting: what's this section for, and what should someone get from it? He answers by talking. If he has already said it, don't ask.
 
 **How to tell if it works:** use it on the next two sections. If he likes both at the first or second round, keep it. If not, take it out.
 
