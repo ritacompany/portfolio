@@ -513,3 +513,24 @@ Chadwick on the round 10 draft, 1 Jan: "this is a better direction". It still do
 "this is a better direction", and it still doesn't get across why the harness matters. His points, in order: people think AI can design anything and make it look good; AI slop, in looks and in organisation; AI is bad at UX too; the product has depth and many connected parts, which also shows the system thinking; AI can't do that and makes mistakes; so it takes a really strong structure, and that structure has to be personalised; the work isn't possible without it. The whole case study is on this, so the section goes into it fully.
 
 He asked for a new session to research it first: branch `claude/cs3-harness-context-research`, report at `reports/cs3-harness-context/REPORT.md`. The next draft waits for that report. Round 9 stays on the canvas until then.
+
+### Round 10, the outline after the research, 1 Jan
+
+Research: `reports/cs3-harness-context/REPORT.md` on `claude/cs3-harness-context-research`. Three separate checkers who did none of it opened every source: 93 of 117 claims hold as written, 21 hold in part and 3 don't. The argument and the order still stand. What changes for the copy:
+- The hours someone has in a week is still the example. A change takes effect the following week, and the product can also adjust the target itself, so the page never shows or says that everything moves at once.
+- "Points that need judgement tied" is out. That test did not sort its points that way.
+- Nothing on the page about results, speed or fewer corrections. The record is mixed.
+- "A structure that doesn't fit can make the work worse" holds. No cases are told on the page.
+
+Argument: AI can make a screen look finished, but Mondai is a lot of decisions that depend on each other, and AI doesn't have them unless they are built in around it.
+
+1. AI can make a good looking screen in no time. Granted in full, with Chadwick's opening line.
+2. Looking finished hides what's wrong: it looks like everything else, it's organised badly and it doesn't work for the person using it.
+3. Mondai isn't one screen. One example: the hours someone has in a week.
+4. Those connections are decisions somebody made, with reasons. AI doesn't know them and fills the gap with a guess.
+5. So we built a harness: what it is and its three jobs, telling, checking and bringing decisions back.
+6. It had to be ours. The practice is known; this one is fitted to Mondai and to how Chadwick designs.
+7. The ten parts and why they need each other.
+8. What it makes possible: AI does a lot of the drawing, and the direction and last look stay with Chadwick.
+
+All ten drawings stay on screen from the first line, as Chadwick asked. Waiting for Chadwick's yes on this outline before any copy.
