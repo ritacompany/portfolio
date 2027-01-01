@@ -82,7 +82,7 @@
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a && a.getAttribute('href') === '#' && !a.closest('.wg-card')) { e.preventDefault(); e.stopPropagation(); } }, true);
   addEventListener('click', (e) => { if (e.target.closest?.('a')) { e.preventDefault(); if (e.isTrusted && e.target.closest('.wg-card')) tell({ note: 'On your site this opens the case study' }); // the scroll event makes the cursor look again at what is under it
     if (e.isTrusted) setTimeout(() => { C.release(); dispatchEvent(new Event('scroll')); }, 1200); } });
-  addEventListener('keydown', (e) => { if (e.isTrusted && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Escape' || /^[fp]$/i.test(e.key))) tell({ key: e.key === 'Escape' ? 'Escape' : e.key.toLowerCase() }); }); // full screen keys work with the mouse on the page too
+  addEventListener('keydown', (e) => { if (e.isTrusted && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Escape' || /^[fph]$/i.test(e.key))) tell({ key: e.key === 'Escape' ? 'Escape' : e.key.toLowerCase() }); }); // full screen keys work with the mouse on the page too
   addEventListener('keydown', (e) => { if (!e.isTrusted || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; e.preventDefault(); tell({ key: e.shiftKey ? 'redo' : 'undo' }); }); // and so do undo and redo
   addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
   // hold the work section in view while pictures and fonts above it settle, until he scrolls

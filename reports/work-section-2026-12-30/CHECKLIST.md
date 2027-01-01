@@ -218,3 +218,11 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] R4 Twelve more problems from that session's review, repaired.
 - [x] R5 A short check of two minutes before a version goes up, because this one took far too long to reach them.
 - [ ] Chadwick has felt version 17. Theirs to close.
+
+## After version 17, 1 January
+
+- [x] T1 The buttons at the bottom lay over the page and had piled up. They are in one row above it, in groups by what they act on.
+- [x] T2 Doubles are gone: the part, speed, size and colour of the mouse were also in the panel.
+- [x] T3 Full screen shows the page alone, and H brings the controls and takes them away.
+- [x] T4 A slip of version 17: a change to the laptop's window did not show the finished week.
+- [ ] Chadwick has felt version 18. Theirs to close.

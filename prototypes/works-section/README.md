@@ -83,3 +83,7 @@ Left behind from the older tools: the label over a card and all that was set on 
 ## Getting a change to Chadwick quickly
 
 A few small edits take minutes, not an hour. In this order: make the change, `node build.mjs`, `node checks/quick.mjs` (two minutes, stops itself at three), put the version up and say so. Only then the long checks, and only those for what changed. Problems found on the way that Chadwick did not ask about go on a list for the next version; they do not hold this one up.
+
+## Where the controls are
+
+Nothing of the tool lies on the page. Each control sits with what it acts on: the whole file on the top row (undo, Compare with Yours and Today beside it, Files, Send back), what the preview does on the row under it (Pause, Play, slow motion; At rest or Highlighted; width and full screen), and what an object or a card is in the panel on the right. What only matters on a pause (Straighten, Keep for rest, Keep for highlighted) is there only then, in the place of Play and Width, so the row keeps its height. Full screen is the page alone: H brings all of it in one panel and takes it off again. A new button goes with what it acts on, never over the page. `audit/bar.cjs` fails when something lies on it.
