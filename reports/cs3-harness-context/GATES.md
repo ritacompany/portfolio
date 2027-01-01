@@ -17,6 +17,6 @@ Scope: a report the section writer can work from, every claim traceable, nothing
 - [ ] G4: agents that did none of the research opened every outside source and every cited repository path and confirmed each claim; each failure was fixed or removed
   EVIDENCE: not met. The separate agent was refused by the helper limit. Checked by the research chat itself instead, see CLAIM-CHECK.md
 - [x] G5: reread against the brief: one argument, one outline with the reason it wins, ranked missing points, banned claims, no polished section copy
-  EVIDENCE: reread by the chat that wrote it, 1 Jan 2027: one argument, one outline with two orders weighed against it, eight ranked points, eleven claims not to make, no page copy
+  EVIDENCE: reread by the chat that wrote it, 1 Jan 2027: one argument, one outline with two orders weighed against it, eight ranked points, 12 claims not to make, no page copy
 
 ABANDON: G4 the helper limit in this repo refused the separate checker, so the chat that writes the section has to run it. The brief is in CLAIM-CHECK.md

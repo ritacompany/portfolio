@@ -27,7 +27,7 @@ The round 10 draft says AI lacks background and forgets. That is true and it sou
 - **Definition first**, which is close to round 10. He has already said that it doesn't get across why it matters (`P:reference/design-system-cs/versions/the-harness.md:509`). A reader can't value a structure before they know what it holds up.
 - **A Mondai mistake first.** He turned that down for this section (`P:reference/design-system-cs/versions/the-harness.md:6`) and called the test, fail and fix shape a rescue story (`P:reference/design-system-cs/realign/CONTEXT.md:146`). Beat 2 is about AI in general. A real Mondai mistake gets one line at most, in beat 4.
 
-**Who is reading.** A hiring manager or design lead who has never seen Mondai (`P:reference/design-system-cs/restart/AUDIENCE.md:15`). They already know what AI slop is, and explaining basics is what he has said reads as junior (`P:reference/design-system-cs/realign/CONTEXT.md:195`). So beat 2 is short on looks and spends its words on organisation and UX, which fewer people talk about. Inferred.
+**Who is reading.** A hiring manager or design lead who has never seen Mondai (`P:reference/design-system-cs/restart/AUDIENCE.md:15`). They already know what AI slop is, and explaining basics is what he has said reads as junior (`P:reference/design-system-cs/restart/AUDIENCE.md:56`). So beat 2 is short on looks and spends its words on organisation and UX, which fewer people talk about. Inferred.
 
 **What would change the pick:** if a stranger reads beat 3 and can't say why the screens depend on each other, the example is too heavy and needs a picture with fewer words.
 
