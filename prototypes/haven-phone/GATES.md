@@ -27,3 +27,23 @@ Written before the build. Each one is a thing Chadwick would notice.
   EVIDENCE: 30 December, two testers on their own copies. Nine reports, eight different faults: Black steel white from behind, a white band round the screen at full shine, a number box that kept its old number (both testers), the side of the phone forgotten on reload, a preset's old name in Compare, a spoked front lens, the name of an opened file lost, the full screen arrows skipping presets. All fixed, and one seen once on a small screen: the bar over the foot of the phone. checks/tool.cjs holds the ones a script can see.
 
 Run on 30 December before version 1 went live: top 15, same-phone 27, controls 76 and 191, tool 26 and 31, takeover 3, untouched and the defaults checker, all passed. No separate code review ran: the session's limit on helpers was reached, so the code was read through by its own builder.
+
+## Round 2, 1 January: what Chadwick asked after using it
+
+- [x] R1 The light line round the cameras has its own colour and shininess, easy to find under Cameras, and the thin lines in the frame stay as they are.
+  CHECK: node checks/round2.cjs
+  EXPECT: round2 passed
+- [x] R2 Shininess at 0 is matte whatever the material, their own settings of 1 January included: no reflection moves over it when the light turns.
+  CHECK: node checks/round2.cjs
+  EXPECT: round2 passed
+- [x] R3 The back can have the fine matte grain of the blue paper in their picture, seen on the card and up close, subtle and not shiny. Likeness is Chadwick's to judge.
+  CHECK: node checks/round2.cjs
+  EXPECT: round2 passed
+- [x] R4 Velvet and suede, for the frame and the back, that look different from each other and from the rest.
+  CHECK: node checks/controls.cjs 1
+  EXPECT: controls passed
+- [x] R5 Nothing of before is lost: saved settings and presets open as they were, today's phone is still the site's to the pixel, the works section can still take it over.
+  CHECK: node checks/same-phone.cjs
+  EXPECT: same-phone passed
+
+  Run on 1 January before version 2 went live: round2 20, wide 4, controls 82 and 265, tool 26 and 31, same-phone 27, top 15, takeover 3, untouched and the defaults checker, all passed. One fresh tester: the soft materials could not be seen on a black back, and the raised camera area kept its shine when the back was matte. Both fixed.

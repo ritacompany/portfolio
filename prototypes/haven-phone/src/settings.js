@@ -7,23 +7,23 @@ const pat = (s, part) => MATERIALS[s[part + 'Mat']]?.pat, two = (s, part) => /ca
 const surface = (part, K, see) => [
   { k: part + 'Mat', label: 'Material', type: 'material', part, see },
   col('c' + K, 'Colour', { see }), col('c' + K + '2', 'Second colour', { see, when: (s) => two(s, part) }),
-  pc(part + 'Shine', 'Shininess', { see, ends: ['Dull', 'Mirror'] }), pc(part + 'Metal', 'Metal look', { see, ends: ['Plastic or glass', 'Bare metal'] }), pc(part + 'Polish', 'Glossy layer on top', { see }), pc(part + 'Shift', 'Pearl colour shift', { see }),
+  pc(part + 'Shine', 'Shininess', { see, ends: ['Matte', 'Mirror'] }), pc(part + 'Metal', 'Metal look', { see, ends: ['Plastic or glass', 'Bare metal'] }), pc(part + 'Polish', 'Glossy layer on top', { see }), pc(part + 'Shift', 'Pearl colour shift', { see }),
   pc(part + 'Pat', 'Pattern strength', { see, when: (s) => !!pat(s, part) }), pc(part + 'Size', 'Pattern size', { see, min: .3, max: 5, step: .05, when: (s) => !!pat(s, part) }),
 ];
 export const TABS = [
   { id: 'whole', label: 'Whole phone', short: 'Whole', items: [
-    { k: 'allShine', label: 'Shininess of everything', type: 'made', min: 0, max: 1, step: .01, x: 100, unit: '%', keys: ['frameShine', 'backShine', 'ringShine', 'lensShine', 'borderShine'], ends: ['Dull', 'Mirror'] },
+    { k: 'allShine', label: 'Shininess of everything', type: 'made', min: 0, max: 1, step: .01, x: 100, unit: '%', keys: ['frameShine', 'backShine', 'ringShine', 'camLineShine', 'lensShine', 'borderShine'], ends: ['Matte', 'Mirror'] },
     { k: 'allColour', label: 'One colour for all of it', type: 'swatches', keys: ['cFrame', 'cBack', 'cButtons', 'cBump', 'cRings'] },
     { k: 'allMat', label: 'One material for frame and back', type: 'material', part: 'both', keys: ['frame', 'back'].flatMap((p) => Object.keys(wear(p, 'marble')).filter((k) => !/2$/.test(k))) },
   ] },
   { id: 'frame', label: 'Frame', short: 'Frame', items: [...surface('frame', 'Frame', 'side'), col('cButtons', 'Buttons', { see: 'side', follows: 'cFrame' }), col('cLines', 'Thin lines in the frame', { see: 'side' }), col('cPorts', 'Speaker holes and screws', { see: 'bottom' })] },
   { id: 'back', label: 'Back', short: 'Back', items: [...surface('back', 'Back', 'back'), { k: 'logo', label: 'Apple logo', type: 'switch', see: 'back' }, col('cLogo', 'Logo colour', { see: 'back', follows: 'cBack', sameAs: 'As the glass, a little lighter', when: (s) => s.logo })] },
-  { id: 'camera', label: 'Cameras', short: 'Cameras', items: [col('cBump', 'Raised camera area', { see: 'camera', follows: 'cFrame' }), col('cRings', 'Rings round the lenses', { see: 'camera', follows: 'cFrame' }), pc('ringShine', 'Shininess of the rings', { see: 'camera', ends: ['Dull', 'Mirror'] }), col('cLens', 'Lens glass', { see: 'camera' }), pc('lensShine', 'Shininess of the lenses', { see: 'camera', ends: ['Dull', 'Mirror'] }), pc('lensShift', 'Coloured coating on the lenses', { see: 'camera' }), col('cFlash', 'Flash', { see: 'camera' })] },
+  { id: 'camera', label: 'Cameras', short: 'Cameras', items: [col('cCamLine', 'Light line round the cameras', { see: 'camera', follows: 'cLines', sameAs: 'Same as the thin lines' }), pc('camLineShine', 'Shininess of that line', { see: 'camera', ends: ['Matte', 'Mirror'] }), col('cBump', 'Raised camera area', { see: 'camera', follows: 'cFrame' }), pc('bumpShine', 'Shininess of that area', { see: 'camera', follows: 'frameShine', ends: ['Matte', 'Mirror'] }), col('cRings', 'Rings round the lenses', { see: 'camera', follows: 'cFrame' }), pc('ringShine', 'Shininess of the rings', { see: 'camera', ends: ['Matte', 'Mirror'] }), col('cLens', 'Lens glass', { see: 'camera' }), pc('lensShine', 'Shininess of the lenses', { see: 'camera', ends: ['Matte', 'Mirror'] }), pc('lensShift', 'Coloured coating on the lenses', { see: 'camera' }), col('cFlash', 'Flash', { see: 'camera' })] },
   { id: 'light', label: 'Light and reflections', short: 'Light', items: [
     pc('light', 'All the light', { max: 2.5 }), pc('key', 'Main lamp', { max: 8, step: .05, x: 1, unit: '' }), { k: 'keyTurn', label: 'Lamp from the left or right', min: -180, max: 180, step: 1, unit: '°' }, { k: 'keyUp', label: 'Lamp from below or above', min: -80, max: 89, step: 1, unit: '°' }, col('cKey', 'Lamp colour'),
     { k: 'room', label: 'What it reflects', type: 'chips', options: Object.entries(ROOMS) }, { k: 'roomTurn', label: 'Turn the reflections', min: -180, max: 180, step: 1, unit: '°' }, pc('reflect', 'Strength of the reflections', { max: 2.5 }),
     pc('edge', 'Light along the edges'), col('cEdge', 'Colour of the edge light', { turnsOn: ['edge', .5] }) ] },
-  { id: 'screen', label: 'Screen', short: 'Screen', items: [pc('screen', 'Screen brightness', { min: .1, max: 1.8, see: 'front' }), pc('screenColour', 'Colour strength', { max: 2, see: 'front' }), pc('glass', 'Reflections on the glass', { see: 'front' }), pc('glassSharp', 'Sharpness of those reflections', { see: 'front', turnsOn: ['glass', .5] }), col('cBorder', 'Border round the screen', { see: 'front' }), pc('borderShine', 'Shininess of the border', { see: 'front', ends: ['Dull', 'Mirror'] })] },
+  { id: 'screen', label: 'Screen', short: 'Screen', items: [pc('screen', 'Screen brightness', { min: .1, max: 1.8, see: 'front' }), pc('screenColour', 'Colour strength', { max: 2, see: 'front' }), pc('glass', 'Reflections on the glass', { see: 'front' }), pc('glassSharp', 'Sharpness of those reflections', { see: 'front', turnsOn: ['glass', .5] }), col('cBorder', 'Border round the screen', { see: 'front' }), pc('borderShine', 'Shininess of the border', { see: 'front', ends: ['Matte', 'Mirror'] })] },
 ];
 export const ITEMS = Object.fromEntries(TABS.flatMap((t) => t.items.map((i) => [i.k, { ...i, tab: t.id }])));
 export const keysOf = (i) => i.keys || [i.k];
@@ -46,7 +46,7 @@ export const WHOLES = [['#5d4fc4', 'Haven purple, as today'], ['#a897ff', 'Lilac
 export function clean(s) {
   const out = { ...HAVEN }; if (!s || typeof s !== 'object') return out;
   for (const k of Object.keys(HAVEN)) { const v = s[k], was = HAVEN[k], i = ITEMS[k]; if (v === undefined || v === null) continue;
-    if (k === 'top') out[k] = v === 'old' ? 'old' : 'right'; else if (typeof was === 'number') { if (Number.isFinite(+v)) out[k] = i && i.min !== undefined ? Math.max(i.min, Math.min(i.max, +v)) : +v; } else if (typeof was === 'boolean') out[k] = !!v;
+    if (k === 'bumpShine') out[k] = v !== '' && Number.isFinite(+v) ? Math.max(0, Math.min(1, +v)) : ''; else if (k === 'top') out[k] = v === 'old' ? 'old' : 'right'; else if (typeof was === 'number') { if (Number.isFinite(+v)) out[k] = i && i.min !== undefined ? Math.max(i.min, Math.min(i.max, +v)) : +v; } else if (typeof was === 'boolean') out[k] = !!v;
     else if (/^c[A-Z]/.test(k)) { if (/^#[0-9a-f]{6}$/i.test(v) || (v === '' && was === '')) out[k] = String(v).toLowerCase(); } else if (k === 'room') { if (Object.hasOwn(ROOMS, v)) out[k] = v; } else if (/Mat$/.test(k)) { if (FOR[k.slice(0, -3)].includes(v)) out[k] = v; } }
   return out;
 }

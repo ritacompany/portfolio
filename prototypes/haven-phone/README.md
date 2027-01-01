@@ -47,6 +47,9 @@ The two files above, and one line in `js/work-devices.js` after `showScreen(d)` 
 - three 0.170 no longer lets one part have stronger reflections than another (`envMapIntensity` does nothing when the light comes from the scene). So the site's `shine` never changed the reflections, only the roughness. The module does it in the shader (`uRef`).
 - The frame, the buttons and the camera bump are one piece in the model. `parts()` tells them apart by where they are.
 - Shininess at 33 percent is exactly the site's. From there it runs on to a mirror, which the site's own setting cannot reach.
+- Shininess at 0 takes every reflection away, those of the glossy layer and of metal too, so any material can be matte.
+- Matte grain, velvet and suede (1 January) keep their grain about as fine as the screen can show, near by and far away. On a black phone they add a little light, or nothing would show.
+- The light line round the cameras (`cCamLine`) is one piece with the thin lines in the model. It follows their colour until it gets its own.
 - The patterns (brushed, leather, carbon, marble, ribs, flecks) are worked out from the place on the phone, in millimetres, and fade away when they are finer than the screen can show.
 - The turning here is a plain one, once round in 16 seconds. How the phone turns and answers a scroll belongs to `../works-section`.
 - In full screen the controls start on the left, because the Haven card is on the right.

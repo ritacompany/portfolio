@@ -17,8 +17,8 @@ export const TODAY = {
   top: 'old',
   frameMat: 'soft', cFrame: '#5d4fc4', frameShine: .33, frameMetal: .918, framePolish: 0, frameShift: 0, framePat: .5, frameSize: 1, cFrame2: '#ffffff',
   backMat: 'frosted', cBack: '#5d4fc4', backShine: .33, backMetal: 0, backPolish: 0, backShift: 0, backPat: .5, backSize: 1, cBack2: '#ffffff',
-  cButtons: '', cBump: '', cRings: '', ringShine: .33, // an empty colour follows the frame, and for the logo the glass behind it
-  cLens: '#1b1c2a', lensShine: .33, lensShift: 0, cLines: '#9d9d9d', cPorts: '#e7e7e7', cFlash: '#fff9c8', logo: true, cLogo: '', cBorder: '#000000', borderShine: .33,
+  cButtons: '', cBump: '', bumpShine: '', cRings: '', ringShine: .33, // an empty colour follows the frame, for the logo the glass behind it and for the line round the cameras the thin lines
+  cLens: '#1b1c2a', lensShine: .33, lensShift: 0, cLines: '#9d9d9d', cCamLine: '', camLineShine: .33, cPorts: '#e7e7e7', cFlash: '#fff9c8', logo: true, cLogo: '', cBorder: '#000000', borderShine: .33,
   light: .9, key: 1.2, keyTurn: -26.57, keyUp: 33.86, cKey: '#ffffff', room: 'room', roomTurn: 0, reflect: 1, edge: 0, cEdge: '#b06cff',
   screen: 1, screenColour: 1, glass: 0, glassSharp: .9,
 };
@@ -26,17 +26,18 @@ export const TODAY = {
 export const HAVEN = { ...TODAY, top: 'right' };
 
 // what a material sets. The sliders go on from there
-const M = (name, metal, shine, polish = 0, shift = 0, pat = '', amount = .5, size = 1, second = '') => ({ name, metal, shine, polish, shift, pat, amount, size, second });
+const M = (name, metal, shine, polish = 0, shift = 0, pat = '', amount = .5, size = 1, second = '', sheen = 0) => ({ name, metal, shine, polish, shift, pat, amount, size, second, sheen });
 export const MATERIALS = {
   soft: M('Soft aluminium', .918, .33), frosted: M('Frosted glass', 0, .33), satin: M('Satin aluminium', 1, .7), steel: M('Polished steel', 1, .97),
   titanium: M('Brushed titanium', 1, .66, 0, 0, 'brushed', .6), glass: M('Glossy glass', .4, .95, 1), ribbed: M('Ribbed glass', .15, .92, 0, 0, 'ribs', .6),
   ceramic: M('Ceramic', 0, .62, 1), rubber: M('Soft rubber', 0, .1, 0, 0, 'grain', .5), leather: M('Leather', 0, .42, 0, 0, 'leather', .6),
   pearl: M('Pearl', .35, .82, .7, .9), carbon: M('Carbon fibre', .2, .72, 1, 0, 'carbon', .7, 1, '#17171b'), marble: M('Marble', 0, .85, 1, 0, 'marble', .75, 1, '#ffffff'), flecks: M('Recycled plastic', 0, .4, 0, 0, 'flecks', .6, 1, '#ffffff'),
+  paper: M('Matte grain', 0, 0, 0, 0, 'paper', .5), velvet: M('Velvet', 0, 0, 0, 0, 'velvet', .6, 1, '', .9), suede: M('Suede', 0, 0, 0, 0, 'suede', .55),
 };
-export const FOR = { frame: ['soft', 'satin', 'steel', 'titanium', 'ceramic', 'rubber', 'pearl', 'carbon', 'flecks'], back: ['frosted', 'glass', 'ribbed', 'ceramic', 'satin', 'titanium', 'leather', 'rubber', 'pearl', 'carbon', 'marble', 'flecks'] };
+export const FOR = { frame: ['soft', 'satin', 'steel', 'titanium', 'ceramic', 'rubber', 'velvet', 'suede', 'pearl', 'carbon', 'flecks'], back: ['frosted', 'paper', 'velvet', 'suede', 'glass', 'ribbed', 'ceramic', 'satin', 'titanium', 'leather', 'rubber', 'pearl', 'carbon', 'marble', 'flecks'] };
 // the settings a material brings for the frame or the back
 export const wear = (part, id) => { const m = MATERIALS[id]; return { [part + 'Mat']: id, [part + 'Metal']: m.metal, [part + 'Shine']: m.shine, [part + 'Polish']: m.polish, [part + 'Shift']: m.shift, [part + 'Pat']: m.amount, [part + 'Size']: m.size, ...(m.second ? { ['c' + (part === 'frame' ? 'Frame' : 'Back') + '2']: m.second } : {}) }; };
-const PATS = ['', 'brushed', 'grain', 'leather', 'carbon', 'marble', 'ribs', 'flecks'];
+const PATS = ['', 'brushed', 'grain', 'leather', 'carbon', 'marble', 'ribs', 'flecks', 'paper', 'velvet', 'suede'];
 export const ROOMS = { room: 'Room', studio: 'Studio', strips: 'Light strips', window: 'Window', sunset: 'Sunset', neon: 'Pink and blue' };
 
 // ---- patterns, worked out from where on the phone a point is, in millimetres. Finer than the screen can show, they fade away
@@ -46,6 +47,8 @@ varying vec3 vMm; varying vec3 vOn; uniform int uPat; uniform float uAmt, uSize,
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
 float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * vn(p); p = p * 2.03 + 17.; a *= .5; } return s; }
+// grain that is always about as fine as the screen can show, near by and far away. It sits on the phone and does not swim when that turns
+float grain(vec2 q, float w, float most) { float l = clamp(log2(1. / max(w * 1.7, 1e-4)), -2., log2(most)), a = floor(l), k = exp2(a); return mix(vn(q * k + 3.7), vn(q * k * 2. + 3.7), l - a) - .5; }
 // x: height in mm, y: how much of the second colour, z: lighter or darker, w: rougher
 vec4 pattern(vec2 q, float w) {
   if (uPat == 1) { q /= uSize; float f1 = clamp(1.5 - w / uSize * 5., 0., 1.), f2 = clamp(1.5 - w / uSize * 1.4, 0., 1.), n = (vn(vec2(q.x * 15., q.y * .035)) - .5) * clamp(1.5 - w / uSize * 10., 0., 1.) + .8 * (vn(vec2(q.x * 6. + 5., q.y * .02)) - .5) * f1 + .35 * (vn(vec2(q.x * 1.9 + 9., q.y * .012)) - .5) * f2; return vec4(n * .008, 0., n * .5, n * .35); }
@@ -55,6 +58,9 @@ vec4 pattern(vec2 q, float w) {
   if (uPat == 5) { q /= 22. * uSize; vec2 r = vec2(fbm(q * 1.6 + 3.), fbm(q * 1.6 + 31.)); float n = abs(fbm(q * 1.3 + r * 2.2) - .47), v = smoothstep(.055, 0., n) * .9 + smoothstep(.02, 0., abs(fbm(q * 2.7 + r * 1.5 + 9.) - .5)) * .45; return vec4(0., clamp(v + .25 * smoothstep(.45, .75, fbm(q + r)), 0., 1.), 0., 0.); }
   if (uPat == 6) { float s = 3. * uSize, c = q.x / s, k = clamp(1.7 - w / s * 2.2, 0., 1.), t = fract(c) * 2. - 1.; return vec4(sqrt(max(0., 1. - t * t * .92)) * .42 * s * k, 0., -pow(abs(t), 6.) * .55 * k, 0.); }
   if (uPat == 7) { q /= 1.5 * uSize; vec2 i = floor(q), f = fract(q); float a = 9., id = 0.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y), r = g + vec2(h21(i + g), h21(i + g + 71.)) - f; float d = abs(r.x) * (1. + h21(i + g + 5.)) + abs(r.y) * (1. + h21(i + g + 8.)); if (d < a) { a = d; id = h21(i + g + 13.); } } float on = step(.52, id) * smoothstep(.62 * id, .62 * id - .1 - w, a); return vec4(0., on, 0., 0.); }
+  if (uPat == 8) { q /= uSize; w /= uSize; float n = grain(q, w * .8, 12.) + .35 * grain(q.yx + 40., w * 1.9, 5.), m = fbm(q * .09 + 5.) - .48; return vec4(n * .012, 0., n * .6 + m * .34, 0.); }
+  if (uPat == 9) { q /= uSize; w /= uSize; float n = grain(vec2(q.x, q.y * .55), w, 8.), m = fbm(vec2(q.x * .07, q.y * .022) + 1.4 * vn(q * .03) + 2.) - .48; return vec4(n * .02, 0., n * .5 + m * .75, 0.); }
+  if (uPat == 10) { q /= uSize; w /= uSize; float n = grain(q, w, 7.) + .5 * grain(q * vec2(1., .4) + 9., w * 2.2, 3.), m = smoothstep(.22, .76, fbm(q * vec2(.11, .05) + fbm(q * .09 + 8.) * 1.3)) - .5; return vec4(n * .05, 0., n * .8 + m * .36, 0.); }
   return vec4(0.);
 }
 void patternHere() {
@@ -63,9 +69,9 @@ void patternHere() {
 }`;
 const FRAG = [
   ['#include <common>', '#include <common>\n' + FUNCS],
-  ['#include <color_fragment>', '#include <color_fragment>\npatternHere(); if (uPat > 0) { diffuseColor.rgb = mix(diffuseColor.rgb, uC2, patAt.y * uAmt); diffuseColor.rgb *= max(0., 1. + patAt.z * uAmt); }'],
+  ['#include <color_fragment>', '#include <color_fragment>\npatternHere(); if (uPat > 0) { diffuseColor.rgb = mix(diffuseColor.rgb, uC2, patAt.y * uAmt); diffuseColor.rgb *= max(0., 1. + patAt.z * uAmt); if (uPat > 7) diffuseColor.rgb += max(0., patAt.z + .25) * uAmt * .055 * pow(1. - max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), 6.); }'],
   ['#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif (uPat > 0) roughnessFactor = clamp(roughnessFactor + patAt.w * uAmt, .02, 1.);'],
-  ['#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (uPat > 0 && patN.z > .5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection; normal = normalize(abs(det) * normal - sign(det) * (patN.x * r1 + patN.y * r2)); }'],
+  ['#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (uPat > 0 && patN.z > .5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection; normal = normalize(abs(det) * normal - sign(det) * (patN.x * r1 + patN.y * r2)); }\nif (uPat == 9) { float away = 1. - abs(dot(normal, normalize(vViewPosition))); diffuseColor.rgb *= mix(1., .62 + 2.1 * pow(away, 1.3), uAmt); }'], // velvet: dark where you look straight into it, light where it turns away
   ['#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectSpecular *= uRef;\n#ifdef USE_CLEARCOAT\nclearcoatSpecularIndirect *= uRef;\n#endif'], // how strong the reflections are, which three no longer has a setting for per part
 ];
 const patterned = (m) => {
@@ -93,7 +99,7 @@ function buildRoom(renderer, id) {
 // ---- the parts. The frame, its buttons and the camera bump are one piece in the model, told apart by where they are
 function parts(d) {
   const P = {}, by = {}; d.pivot.traverse((o) => { if (o.isMesh && o.material) (by[o.material.name] ||= []).push(o); });
-  const made = (from, more = {}) => { const m = patterned(new THREE.MeshPhysicalMaterial({ color: from.color, metalness: from.metalness, roughness: from.userData.rough ?? from.roughness, transparent: from.transparent, opacity: from.opacity, side: from.side, depthWrite: from.depthWrite, ...more })); m.name = from.name; m.userData.rough = from.userData.rough ?? from.roughness; m.userData.base = (from.userData.base || from.color).clone(); return m; };
+  const made = (from, more = {}) => { const m = patterned(new THREE.MeshPhysicalMaterial({ color: from.color, metalness: from.metalness, roughness: from.userData.rough ?? from.roughness, transparent: from.transparent, opacity: from.opacity, side: from.side, depthWrite: from.depthWrite, ...more })); m.name = from.name; m.userData.rough = from.userData.rough ?? from.roughness; m.userData.metal = from.userData.metal ?? from.metalness; m.userData.base = (from.userData.base || from.color).clone(); return m; };
   const box = (o) => { o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox; return [b.min.x, b.max.x, b.min.y, b.max.y, b.min.z, b.max.z].map((v) => v * 1000); }, near = (a, b, e = .6) => Math.abs(a - b) < e;
   const put = (name, list, more) => { P[name] = made(list[0].material, more); for (const o of list) o.material = P[name]; };
   // splits one piece into groups of triangles, each with a material of its own
@@ -114,7 +120,7 @@ function parts(d) {
   P.frame = made(body.material); P.buttons = made(body.material); P.bump = made(body.material);
   { const low = pieces(body); split(body, (p, t) => (low(t)[1] > 20 ? 2 : Math.max(...p.map((q) => Math.abs(q[0]))) > 35.97 ? 1 : 0), [P.frame, P.buttons, P.bump]); }
   put('rings', rings); const tint = by.Tint_back_glass, control = tint.find((o) => box(o)[0] > 30); put('back2', tint.filter((o) => o !== control)); put('back', by.Frosted_glass); P.control = made(control.material); control.material = P.control;
-  const metal = by.Metal_Screw, ring = metal.find((o) => box(o)[0] > 30); P.controlRing = made(ring.material); ring.material = P.controlRing; put('ports', metal.filter((o) => o !== ring)); put('lines', by.Plastic_antena); put('flash', by.material); put('led', by.Plastic_LED);
+  const metal = by.Metal_Screw, ring = metal.find((o) => box(o)[0] > 30); P.controlRing = made(ring.material); ring.material = P.controlRing; put('ports', metal.filter((o) => o !== ring)); put('lines', by.Plastic_antena); P.camLine = made(P.lines); { const o = by.Plastic_antena[0], low = pieces(o); split(o, (p, t) => (low(t)[1] > 20 && p.every((q) => Math.abs(q[0]) < 32.9 && q[2] < -3.9) ? 1 : 0), [P.lines, P.camLine]); } put('flash', by.material); put('led', by.Plastic_LED);
   const frames = by.Frame, front = frames.find((o) => box(o)[1] > 30); P.border = made(front.material); P.island = made(front.material, { specularIntensity: 1 });
   { const low = pieces(front); split(front, (p, t) => (low(t)[1] > 50 ? 1 : 0), [P.border, P.island]); } put('barrel', frames.filter((o) => o !== front));
   const lens = by.Lens, selfie = lens.find((o) => box(o)[4] > 0 && near(box(o)[4], 3, 1) && box(o)[2] > 60); P.selfie = made(selfie.material); selfie.material = P.selfie; put('lens', lens.filter((o) => o !== selfie)); put('sapphire', by.Sapphire_miror); put('mirror', by.Mirror_filter); put('filter', by.Camera_filter);
@@ -135,9 +141,10 @@ async function picture(url, like) {
   const t = new THREE.CanvasTexture(c); t.flipY = false; t.colorSpace = THREE.SRGBColorSpace; t.wrapS = like.wrapS; t.wrapT = like.wrapT; t.anisotropy = like.anisotropy; return t;
 }
 
-const REF = new THREE.Color('#cdcdcd'), col = new THREE.Color(), num = (v, a, b, or) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : or), rad = THREE.MathUtils.degToRad;
+const REF = new THREE.Color('#cdcdcd'), WHITE = new THREE.Color('#ffffff'), col = new THREE.Color(), num = (v, a, b, or) => (Number.isFinite(+v) ? Math.max(a, Math.min(b, +v)) : or), rad = THREE.MathUtils.degToRad;
 const hex = (v, or) => (/^#[0-9a-f]{6}$/i.test(v) ? v : or);
-// Shininess: at 33 percent every part is exactly as dull as on the site, and from there it goes all the way to a mirror
+// Shininess: at 33 percent every part is exactly as dull as on the site. From there it goes all the way to a mirror, and down to 0 every
+// reflection goes, those of a glossy layer and of metal too, so 0 is matte whatever the material was
 const rough = (own, s) => { const at33 = 1 - (1 - own) * .33; return s <= .33 ? 1 - (1 - at33) * s / .33 : at33 + (Math.min(at33, .03) - at33) * (s - .33) / .67; };
 
 class Look {
@@ -150,19 +157,19 @@ class Look {
     const s = { ...HAVEN, ...more }, d = this.d, P = this.P, R = num(s.reflect, 0, 3, 1), right = s.top !== 'old'; this.settings = s;
     const paint = (m, c, shine, o = {}) => { // a colour over the part's own, as the site does it
       col.set(c); const b = o.base || m.userData.base; if (o.plain) m.color.copy(col); else m.color.setRGB(Math.min(1, b.r * col.r / REF.r), Math.min(1, b.g * col.g / REF.g), Math.min(1, b.b * col.b / REF.b));
-      m.roughness = rough(m.userData.rough, shine); if (o.metal !== undefined) m.metalness = o.metal; m.userData.u.uRef.value = R * (1 + (1 - m.metalness) * (2.4 * Math.max(0, shine - .33) / .67) * (1 - .8 * (o.polish || 0))); /* glass and plastic reflect so little that a polish would hardly show on a phone this small */ m.clearcoat = o.polish || 0; m.clearcoatRoughness = .04; m.iridescence = o.shift || 0; m.iridescenceIOR = 1.9; m.iridescenceThicknessRange = [260, 260];
-      const u = m.userData.u, mat = MATERIALS[o.mat]; u.uPat.value = o.pat === 0 || !mat ? 0 : Math.max(0, PATS.indexOf(mat.pat)); u.uAmt.value = o.pat || 0; u.uSize.value = o.size || 1; if (o.second) u.uC2.value.set(o.second);
+      const sat = Math.min(1, shine / .33), polish = (o.polish || 0) * sat; m.roughness = rough(m.userData.rough, shine); m.metalness = (o.metal ?? m.userData.metal) * sat; m.specularIntensity = sat; m.userData.u.uRef.value = R * (1 + (1 - m.metalness) * (2.4 * Math.max(0, shine - .33) / .67) * (1 - .8 * polish)); /* glass and plastic reflect so little that a polish would hardly show on a phone this small */ m.clearcoat = polish; m.clearcoatRoughness = .04; m.iridescence = o.shift || 0; m.iridescenceIOR = 1.9; m.iridescenceThicknessRange = [260, 260];
+      const u = m.userData.u, mat = MATERIALS[o.mat]; m.sheen = mat?.sheen || 0; if (m.sheen) { m.sheenRoughness = .45; m.sheenColor.copy(m.color).lerp(WHITE, .35); } u.uPat.value = o.pat === 0 || !mat ? 0 : Math.max(0, PATS.indexOf(mat.pat)); u.uAmt.value = o.pat || 0; u.uSize.value = o.size || 1; if (o.second) u.uC2.value.set(o.second);
     };
     const suit = (k) => { const K = k === 'frame' ? 'Frame' : 'Back'; return { mat: MATERIALS[s[k + 'Mat']] ? s[k + 'Mat'] : HAVEN[k + 'Mat'], metal: num(s[k + 'Metal'], 0, 1, 0), polish: num(s[k + 'Polish'], 0, 1, 0), shift: num(s[k + 'Shift'], 0, 1, 0), pat: num(s[k + 'Pat'], 0, 1, .5), size: num(s[k + 'Size'], .3, 5, 1), second: hex(s['c' + K + '2'], '#ffffff') }; };
     const F = suit('frame'), B = suit('back'), fs = num(s.frameShine, 0, 1, .33), bs = num(s.backShine, 0, 1, .33), cF = hex(s.cFrame, HAVEN.cFrame), cB = hex(s.cBack, HAVEN.cBack), plainer = { ...F, pat: 0 };
-    paint(P.frame, cF, fs, F); paint(P.buttons, hex(s.cButtons, cF), fs, plainer); paint(P.bump, hex(s.cBump, cF), fs, F); paint(P.rings, hex(s.cRings, cF), num(s.ringShine, 0, 1, .33), plainer);
+    paint(P.frame, cF, fs, F); paint(P.buttons, hex(s.cButtons, cF), fs, plainer); paint(P.bump, hex(s.cBump, cF), s.bumpShine === '' ? fs : num(s.bumpShine, 0, 1, fs), F); paint(P.rings, hex(s.cRings, cF), num(s.ringShine, 0, 1, .33), plainer);
     // the camera button on the right is a sheet of glass in a metal ring in the model. Left alone it stays as it is on the site
     if (hex(s.cButtons, '') || s.cFrame !== TODAY.cFrame || s.frameMat !== TODAY.frameMat) { paint(P.control, hex(s.cButtons, cF), fs, { ...plainer, base: P.buttons.userData.base }); paint(P.controlRing, hex(s.cButtons, cF), fs, { ...plainer, base: P.buttons.userData.base }); } else { paint(P.control, cF, fs, { metal: 0 }); paint(P.controlRing, TODAY.cPorts, .33, { plain: true, metal: .94 }); }
     paint(P.back, cB, bs, B); paint(P.back2, cB, bs, { ...B, metal: B.metal }); P.back.opacity = B.mat === 'frosted' ? .9318 : 1;
-    paint(P.lines, hex(s.cLines, TODAY.cLines), .33, { plain: true }); paint(P.ports, hex(s.cPorts, TODAY.cPorts), .33, { plain: true }); paint(P.flash, hex(s.cFlash, TODAY.cFlash), .33, { plain: true }); paint(P.led, s.cFlash === TODAY.cFlash ? '#ffffff' : hex(s.cFlash, '#ffffff'), .33, { plain: true });
-    { const c = hex(s.cLens, TODAY.cLens), own = c.toLowerCase() === TODAY.cLens, ls = num(s.lensShine, 0, 1, .33), sh = num(s.lensShift, 0, 1, 0); for (const [k, by] of [['lens', 1], ['sapphire', .25], ['mirror', .55], ['filter', .3], ['barrel', .12]]) { const m = P[k]; paint(m, c, ls, { plain: true, metal: k === 'barrel' ? .018 : 0, shift: k === 'sapphire' || k === 'lens' ? sh : 0 }); m.userData.u.uRef.value *= ls > .33 ? 1 - .87 * (ls - .33) / .67 : 1; m.iridescenceThicknessRange = [330, 330]; if (own) m.color.copy(m.userData.base); else m.color.multiplyScalar(by); if (k === 'sapphire') m.opacity = own ? .6364 : .4; } paint(P.selfie, '#1b1c2a', .33, { plain: true }); P.selfie.specularIntensity = right ? .35 : 1; if (right) P.selfie.userData.u.uRef.value = .3; /* its facets glitter in a bright room */ }
+    paint(P.lines, hex(s.cLines, TODAY.cLines), .33, { plain: true }); paint(P.camLine, hex(s.cCamLine, hex(s.cLines, TODAY.cLines)), num(s.camLineShine, 0, 1, .33), { plain: true, metal: .85 * Math.max(0, num(s.camLineShine, 0, 1, .33) - .33) / .67 }); paint(P.ports, hex(s.cPorts, TODAY.cPorts), .33, { plain: true }); paint(P.flash, hex(s.cFlash, TODAY.cFlash), .33, { plain: true }); paint(P.led, s.cFlash === TODAY.cFlash ? '#ffffff' : hex(s.cFlash, '#ffffff'), .33, { plain: true });
+    { const c = hex(s.cLens, TODAY.cLens), own = c.toLowerCase() === TODAY.cLens, ls = num(s.lensShine, 0, 1, .33), sh = num(s.lensShift, 0, 1, 0); for (const [k, by] of [['lens', 1], ['sapphire', .25], ['mirror', .55], ['filter', .3], ['barrel', .12]]) { const m = P[k]; paint(m, c, ls, { plain: true, metal: k === 'barrel' ? .018 : 0, shift: k === 'sapphire' || k === 'lens' ? sh : 0 }); m.userData.u.uRef.value *= ls > .33 ? 1 - .76 * (ls - .33) / .67 : 1; m.iridescenceThicknessRange = [330, 330]; if (own) m.color.copy(m.userData.base); else m.color.multiplyScalar(by); if (k === 'sapphire') m.opacity = own ? .6364 : .4; } paint(P.selfie, '#1b1c2a', .33, { plain: true }); P.selfie.specularIntensity = right ? .35 : 1; if (right) P.selfie.userData.u.uRef.value = .3; /* its facets glitter in a bright room */ }
     // the logo is cut out of the back, so the glass under it shows. A colour fills it, and leaving it out closes it with the back's own glass
-    P.logoMesh.visible = !s.logo || !!hex(s.cLogo, ''); P.logoMesh.material = s.logo ? P.logo : P.back; paint(P.logo, hex(s.cLogo, '#ffffff'), Math.max(.4, bs), { plain: true, metal: .6 });
+    P.logoMesh.visible = !s.logo || !!hex(s.cLogo, ''); P.logoMesh.material = s.logo ? P.logo : P.back; paint(P.logo, hex(s.cLogo, '#ffffff'), bs, { plain: true, metal: .6 });
     { const c = hex(s.cBorder, '#000000'), b = num(s.borderShine, 0, 1, .33); paint(P.border, c, b, { plain: true }); paint(P.island, right ? '#000000' : c, b, { plain: true }); if (right) { P.island.metalness = 0; P.island.specularIntensity = 0; P.island.roughness = 1; } else P.island.specularIntensity = 1; P.border.specularIntensity = right ? .12 + .1 * b * b : 1; if (right) P.border.userData.u.uRef.value *= 1 - 1.1 * Math.max(0, b - .33); P.slot.visible = right; } // the border is as black as the pill, as on a real phone
     d.scene.environmentIntensity = num(s.light, 0, 4, .9); d.key.intensity = num(s.key, 0, 12, 1.2) * num(s.light, 0, 4, .9); d.key.color.set(hex(s.cKey, '#ffffff')); { const a = rad(num(s.keyTurn, -180, 180, -26.57)), e = rad(num(s.keyUp, -90, 90, 33.86)), r = 5.385; d.key.position.set(Math.sin(a) * Math.cos(e) * r, Math.sin(e) * r, Math.cos(a) * Math.cos(e) * r); }
     for (const l of this.rims) { l.intensity = num(s.edge, 0, 1, 0) * 9; l.visible = l.intensity > 0; l.color.set(hex(s.cEdge, '#b06cff')); }
