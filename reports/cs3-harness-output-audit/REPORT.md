@@ -1,5 +1,26 @@
 # Did the harness round really come out better?
 
+## The other case studies, 1 Jan 2027: this is the current answer on the words
+
+Read: the saved versions of every framework block, the framework and Haven tactics passes with Chadwick's marks, the leadership draft review and the CS2 retrospective. Not read: the chats themselves, or the framework canvas notes, which sit on the other account.
+
+| Case study | Went well | Went badly |
+|---|---|---|
+| Framework | Buffer flow: approved at round 3, built on Chadwick's points and edits. Start of week: settled at round 7 on his own simplified text. Small line by line fixes across the whole page in November: every one accepted | Falling behind: 8 rounds. The ending: 8 or more |
+| Haven | Small fixes to the existing page: 19 of 21 accepted as written, 2 reworded from his notes | Nothing comparable on record |
+| Leadership (not finished) | His own rewrite of one part is kept as the base | The AI draft: "too much fluff", below what "basic Claude produces quickly" |
+| Design system | The system I designed: approved once its intro was in his words | Harness round 6: told from AI's side |
+
+**What holds across them**
+1. **Say what the thing is and why it is there, before its parts.** He asked for this on Pathway and Start of week in the framework and on the harness. It is the clearest difference between harness round 8 and round 9. Medium confidence.
+2. **Start from his words and points.** This is the strongest pattern across all four. It does not separate round 9 from round 8, because both open on his line.
+3. **People do things in the sentences, not the system.** The framework makes the user the subject. Harness round 6 did not do it, and round 9 does.
+4. **Once he likes the words, change single lines only.** Redrafting is where good text got lost.
+
+**Humanizer** ran on good and bad rounds of this case study. In the framework a voice pass also ran on Start of week round 5, which he still read as AI.
+
+**This corrects the next section.** It says writing fresh beats patching. The wider record does not support that as a rule: small fixes worked best on text that was already right. A new draft helps only when the section is saying the wrong thing, as round 8 was.
+
 ## Correction, 1 Jan 2027: the writing history, read after Chadwick asked
 
 The answer below says no writing cause was found. That was too strong. The first pass had not read the writing history properly, and its judges were already known not to share Chadwick's taste. What the history adds:
