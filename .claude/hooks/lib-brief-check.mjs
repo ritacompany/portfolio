@@ -6,6 +6,8 @@ import path from 'node:path';
 import { flat, record } from './lib-reader-check.mjs';
 
 const LINES = ['What he wants', 'A stranger can say', 'Already turned down', 'Read for the sound'];
+// A case study from before the word log keeps his words in files of its own, such as the leadership one's verbatim evidence.
+const notes = (dir) => ' ' + fs.readdirSync(dir).filter((x) => /(VERBATIM|WHATS-BROKEN).*\.md$/.test(x)).map((x) => flat(fs.readFileSync(path.join(dir, x), 'utf8'))).join(' ');
 export function briefCheck(project, block) {
   const ref = path.join(project, 'reference'), how = `Step 3 of the case-study-canvas skill says how to write it. If he hasn't talked about this section, ask him what it's for first.`;
   for (const cs of fs.existsSync(ref) ? fs.readdirSync(ref) : []) {
@@ -17,7 +19,7 @@ export function briefCheck(project, block) {
       const said = Object.fromEntries(LINES.map((k) => [k, (part.match(new RegExp(`^- \\**${k}:?\\**:?[ \\t]*(.*(?:\\n(?!- |#).*)*)`, 'mi')) || [])[1] || '']));
       const empty = LINES.filter((k) => flat(said[k]).split(' ').length < 3);
       if (empty.length) return `the brief in ${cs}/versions/${f} has nothing under: ${empty.join(', ')}. ${how}`;
-      const quotes = [...said[LINES[0]].matchAll(/["“]([^"”]+)["”]/g)].map((m) => flat(m[1])).filter((q) => q.split(' ').length >= 4), his = record(project, cs);
+      const quotes = [...said[LINES[0]].matchAll(/["“]([^"”]+)["”]/g)].map((m) => flat(m[1])).filter((q) => q.split(' ').length >= 4), his = record(project, cs) + notes(path.join(ref, cs));
       if (!quotes.some((q) => his.includes(q))) return `the brief in ${cs}/versions/${f} does not quote anything he said about this section that is in the word record. ${how}`;
       return null;
     }
