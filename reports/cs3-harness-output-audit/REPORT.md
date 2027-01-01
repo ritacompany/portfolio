@@ -1,5 +1,17 @@
 # Did the harness round really come out better?
 
+## What was done differently, and the process change proposed (1 Jan 2027, waiting for his yes)
+
+**What was different that time.** The chat that wrote the section was handed a one page brief first. It held his words on what was missing, what a stranger should be able to say after reading, what he had already turned down and what to read. The same chat then also read the words of the built framework page before its first draft. No brief like it was found for the earlier harness rounds or the other sections. `fixes/` records the same gap three times: 26 Oct (content picked from the record, not from the reader's questions), 28 Oct (the block did not pay off what came before) and 3 Dec (writers never told who the reader was).
+
+**Confidence:** medium. In Test 2 the stated reader job did not win. That test used one writer per method and judges who don't share his taste.
+
+**Proposed change**, in `.claude/skills/case-study-canvas/SKILL.md`, step 3. It replaces starting from a list of decisions. Nothing else in the loop moves.
+
+> 3. **Brief, then points.** Before any draft, write a half page brief at the top of `reference/<case study>/versions/<block>.md`: (a) what he said this section needs, in his words; (b) what a stranger can say after reading it: what the thing is, why it's there, what happens and what he does; (c) what he has already turned down on this section or ones like it; (d) the finished section of a built case study the writer read first, for how it sounds. Then list the points that do that job, each with its source.
+
+**How to tell if it works:** use it on the next two sections. If he likes both at the first or second round, keep it. If not, take it out.
+
 ## The other case studies, 1 Jan 2027: this is the current answer on the words
 
 Read: the saved versions of every framework block, the framework and Haven tactics passes with Chadwick's marks, the leadership draft review and the CS2 retrospective. Not read: the chats themselves, or the framework canvas notes, which sit on the other account.
