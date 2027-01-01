@@ -492,3 +492,16 @@ Every line:
 - How it changes
 - The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
 - When a sprint ends we look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.
+
+## Round 10, notes on round 9 and a first draft, 1 Jan
+
+Chadwick's notes on round 9, as passed on by the lead chat (the full text is in the "Round 10" part of `docs/motion/cs3-harness-scroll/sections/01-what-the-harness-is.md` on `claude/lucid-cray-wtaoux`):
+1. It doesn't tell us what the harness is.
+2. It doesn't say why it's needed, or why AI can't run on its own.
+3. The background is gone: that it is something other people use.
+4. Show the whole harness while explaining what it is and why it exists.
+5. Then go into its parts and why they matter, then the sections.
+
+Draft words are in `harness-r10/lines-draft.txt`. Not read by the readers, not on the canvas, not approved. All ten drawings stay on screen from the first line. The four steps and "Where I come in" come out, because the cycle and the final say cover them. One line per part is back, although on 22 Dec he cut the descriptions from the picture because each part would get its own section: seven of the ten have no section yet.
+
+Sources for the background lines, opened 1 Jan: OpenAI "Harness engineering" (11 Feb 2026), Augment Code's guide to harness engineering for AI coding agents and Anthropic's post on harnesses for long running agents. All three are about software work. "Established" is a judgement from those, and the page cites none of them.
