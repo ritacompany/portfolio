@@ -35,3 +35,6 @@ Sorry if I was if I'm not doing a good enough job like understanding but you don
 ## 2027-01-01T19:47Z session 5aadd801-410
 So no, I don't want you to send the four points to the section current, but I want to send something if I have a really good output. Shouldn't I say, wow, I want to figure out how I get the really good output and make sure we adapt that as part of our process going like that's what I'm trying to do clearly. So, what you need to say to me is why it worked that time. You said that you had ideas that you think it's because of how it worked, but what does that even mean? I don't understand what that means. And how do we work that into our existing plan? /unlazy
 
+## 2027-01-01T19:53Z session 5aadd801-410
+Why it matters? Yeah, so what's the idea of the stop? Are you just gonna like have it ask me first before or something
+
