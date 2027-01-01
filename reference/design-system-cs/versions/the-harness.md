@@ -1,5 +1,13 @@
 # The harness: points
 
+## Brief: The harness
+- What he wants: "its like we talk about parts of the harness but never introduce it as a concept as a whole. we need to provide that context" (11 Dec) and "it's like about mentioning the most important parts and where this comes from", with "important we stress the human element here" (21 Nov). On 30 Dec he called it the setup for the rest of the case study.
+- A stranger can say: the harness is everything the team puts around the AI to help it do good work. It's there because AI doesn't know Mondai or remember it between chats. A screen goes from a brief to the drawing, the checks and his review, and he sets the direction and decides when it's finished.
+- Already turned down: an opening too thin to explain the harness (round 8), parts named before the whole, opening on a mistake AI made, a long passage about him, the ten names presented as invented at Mondai and copy told from the AI's side (round 6).
+- Read for the sound: the words of the built framework page, read before the first draft of this opening on 30 Dec.
+
+Written down on 1 Jan 2027, after the draft, when the brief became a step for every section. The quotes and the turned down list were already in this file and in `what-the-harness-is/POINTS.md` before drafting.
+
 22 Dec 2026. Chadwick confirmed the section on 22 Dec. It sits after setting it up and before how it holds my standard. These are the points it has to carry. No version is drafted yet.
 
 Most of this comes from the team talk Chadwick built in November, in the Mondai repo. The first pickup pass missed it, because it searched only the portfolio's chats. Paths below are in the Mondai repo unless they start with `../`.
