@@ -1,6 +1,6 @@
 # Did the harness round really come out better?
 
-## What was done differently, and the process change proposed (1 Jan 2027, waiting for his yes)
+## What was done differently and the process change (he said yes, 1 Jan 2027; made on this branch, see fixes/2027-01-01-section-brief.md)
 
 **What was different that time.** The chat that wrote the section was handed a one page brief first. It held his words on what was missing, what a stranger should be able to say after reading, what he had already turned down and what to read. The same chat then also read the words of the built framework page before its first draft. No brief like it was found for the earlier harness rounds or the other sections. `fixes/` records the same gap three times: 26 Oct (content picked from the record, not from the reader's questions), 28 Oct (the block did not pay off what came before) and 3 Dec (writers never told who the reader was).
 
