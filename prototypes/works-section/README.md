@@ -79,3 +79,7 @@ Left behind from the older tools: the label over a card and all that was set on 
 - A screen reader gets the words once per card, whole, from a hidden line. What flickers is hidden from it.
 - The laptop rests on the M. The week plays while its card is highlighted and closes back into the M after. On a phone nothing can be highlighted, so there it plays while the card is in the middle of the window.
 - In the tool the pretend mouse keeps the card highlighted while the laptop is in hand. The Highlighted button lets go of it.
+
+## Getting a change to Chadwick quickly
+
+A few small edits take minutes, not an hour. In this order: make the change, `node build.mjs`, `node checks/quick.mjs` (two minutes, stops itself at three), put the version up and say so. Only then the long checks, and only those for what changed. Problems found on the way that Chadwick did not ask about go on a list for the next version; they do not hold this one up.

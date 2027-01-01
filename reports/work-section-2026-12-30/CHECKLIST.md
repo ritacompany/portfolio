@@ -209,3 +209,12 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] Q1 A pause for the turning, with each object turned by hand, and back to the settings when it is off.
 - [x] Q2 The phone could only change size. It has the same three stand sliders as the laptop now.
 - [ ] Chadwick has felt version 16. Theirs to close.
+
+## After version 16, 1 January
+
+- [x] R1 The laptop turns to the place in their picture when its card is highlighted, and that place has sliders.
+- [x] R2 The laptop, the square and the phone each have their own size, height, stand at rest and stand highlighted, and what a hand made of one can be kept.
+- [x] R3 The look of a card at rest and highlighted, and how the colour comes in, worked out by a second session and built here.
+- [x] R4 Twelve more problems from that session's review, repaired.
+- [x] R5 A short check of two minutes before a version goes up, because this one took far too long to reach them.
+- [ ] Chadwick has felt version 17. Theirs to close.
