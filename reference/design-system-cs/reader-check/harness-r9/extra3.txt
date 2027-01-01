@@ -1,0 +1,5 @@
+V1.S2 | A | "you can't just step in and expect great results" is a loose, stock phrase, and it switches from "us" to "you"
+V1.S8 | A | a setup line written to be answered by the next sentence
+V1.S31 | A | "as if it were finished, and there was usually more to do" reads as a crafted turn
+V1.S38 | A | "The checkpoint" is a stiff label nobody would say for this problem
+V1.S45 | A | "The final say" is a slogan-like label
