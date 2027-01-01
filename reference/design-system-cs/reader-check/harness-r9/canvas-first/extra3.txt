@@ -1,0 +1,8 @@
+V1.S7 | A | slogan-like label
+V1.S21 | B | told as what the automatic check does, not what I get from it
+V1.S22 | B | told as what the second AI does step by step
+V1.S28 | A | stiff phrasing, nobody would say it this way aloud
+V1.S30 | C | the number of parts is setup detail a stranger does not need
+V1.S31 | C | naming three of the ten parts is inner structure
+V1.S43 | A | neat sign-off clause that reads as a slogan
+V1.S43 | B | told from what the check looks for

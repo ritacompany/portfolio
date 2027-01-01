@@ -1,0 +1,4 @@
+V1.S22 | A | "my review isn't taken up by small mistakes" is a stiff phrase nobody would say aloud
+V1.S28 | A | "The direction comes from me at the start" is stiff and set up as a neat pair with S29
+V1.S35 | C | the order of empty and error versions is workflow detail a stranger does not need
+V1.S56 | C | which facts AI can look up is an inner detail of the setup

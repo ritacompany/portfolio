@@ -1,0 +1,7 @@
+V1.S15 | B | turns to what the AI can read before it starts, rather than what the designer keeps and why
+V1.S21 | B | told as what an automatic check does before the designer sees the screen
+V1.S22 | B | told as what a second AI does with the screen
+V1.S30 | C | the count of ten parts is setup detail a stranger does not need, with only three shown
+V1.S31 | A | stiff list of internal part names that nobody would say aloud
+V1.S31 | C | naming which parts of the ten these are is inner structure of the setup
+V1.S43 | A | neat payoff ending, "so I don't have to", reads as a slogan

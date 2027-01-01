@@ -424,3 +424,9 @@ Chadwick on the page: "Can you please make this look a little bit more like my p
 
 Readers, three runs (`../reader-check/harness-r9/`): the opening passes apart from the line on other teams using harness engineering, which all three called background. It stays because Chadwick asked for where the idea comes from. All three explained the harness back correctly. None could tell who checks a screen against the design system.
 The parts after the opening now repeat it: the rounds, the second AI and the design system check in the cycle and the checkpoint. They were left word for word. They need a trim before round 9 goes on the canvas, and `harness-r9/build.py` still draws the older layout of the opening.
+
+### Round 9 on the canvas artboard, 1 Jan
+
+Chadwick asked to move forward, so round 9 goes back to the canvas as version A in place of round 8 (saved as `harness-r9/round-8.dc.html`). The words are in `harness-r9/canvas-copy.json` and `canvas.py` builds the artboard. The cycle and the checkpoint lost the lines that repeated the opening, and the ten parts are named inside their picture with no sentence over it.
+
+Readers, two rounds of three (`../reader-check/harness-r9/canvas-first/` and `canvas-second/`). The first left five lines: the two on the ten parts are gone, the checks step is told from the team's side and the last line of the checkpoint is cut. The second left one: the cycle's "So we plan on more than one round" repeated the four steps headline, which ended "if I want changes we go around again". That headline now reads "We take every new screen for Mondai through the same four steps, starting with a brief and ending with my review." No reader has seen it yet, so the canvas still shows round 8.

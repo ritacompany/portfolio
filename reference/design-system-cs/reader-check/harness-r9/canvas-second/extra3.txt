@@ -1,0 +1,3 @@
+V1.S28 | A | "The direction comes from me at the start" is a stiff phrase nobody would say aloud
+V1.S46 | B | the second half is told as what AI has to know, not as what the designer wants brought to them
+V1.S56 | B | "Facts it can look up" is told from what the machine can do
