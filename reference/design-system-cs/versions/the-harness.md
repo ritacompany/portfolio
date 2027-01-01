@@ -507,3 +507,9 @@ Draft words are in `harness-r10/lines-draft.txt`. Not read by the readers, not o
 Sources for the background lines, opened 1 Jan: OpenAI "Harness engineering" (11 Feb 2026), Augment Code's guide to harness engineering for AI coding agents and Anthropic's post on harnesses for long running agents. All three are about software work. "Established" is a judgement from those, and the page cites none of them.
 
 Chadwick on the round 10 draft, 1 Jan: "this is a better direction". It still doesn't explain why the harness matters. His points: people think AI can just design things and make them look good; AI slop is a problem in visual design, organization and UX; Mondai has depth and many connected parts, which takes systems thinking; AI makes mistakes, so it needs a strong structure; that structure has to be personal to the product and to him; the work isn't possible without it; the case study is about this, so the section has to explain it. He asked for a new session to research further before the next round. Brief: `research/cs3-why-the-harness/BRIEF.md`. Round 10 waits for it.
+
+### Round 10, Chadwick on the draft, 1 Jan
+
+"this is a better direction", and it still doesn't get across why the harness matters. His points, in order: people think AI can design anything and make it look good; AI slop, in looks and in organisation; AI is bad at UX too; the product has depth and many connected parts, which also shows the system thinking; AI can't do that and makes mistakes; so it takes a really strong structure, and that structure has to be personalised; the work isn't possible without it. The whole case study is on this, so the section goes into it fully.
+
+He asked for a new session to research it first: branch `claude/cs3-harness-context-research`, report at `reports/cs3-harness-context/REPORT.md`. The next draft waits for that report. Round 9 stays on the canvas until then.
