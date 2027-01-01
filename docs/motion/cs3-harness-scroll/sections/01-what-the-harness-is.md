@@ -61,3 +61,35 @@ The look is settled: his line drawings of the ten parts, in `docs/motion/cs3-har
 ## When he approves it
 
 Save the exact words in `reference/design-system-cs/versions/` with one line on what each passage shows, commit and push, then message the lead chat, session `session_01NtNprsnDVfvksJij7CRdmq`, with the file path. The lead puts it on the page and times it.
+
+## Round 10: his notes on round 9, 1 Jan 2027
+
+His words: "it doesn't really tell us what the harness is anymore, does it? [...] we don't really say why harness does need it. Definitely why AI can't just run on its own. I thought there was information there before, too, about like artists being something that like other people use, like that there's a background for, right? [...] it's supposed to like you're showing the visual of the entire harness at the same time, you're explaining what the harness is and why it exists. And then you go into why we're building it or how we how we like what its individual parts are, right, and why they're important, and just whatever information we intend to put in those sections". ("artists" is read as dictation for "harness".)
+
+What round 9 does instead, read on the artboard:
+
+- The explanation is two small paragraphs in a side column, next to a board of blank tiles.
+- The full board, with all ten drawings, comes two sections later with no words on it.
+- Why AI can't run on its own is two sentences.
+- The background went. Round 1 said harness engineering is an established practice and that ours worked from ten parts of it. Now it is "Plenty of teams that work with AI have a harness".
+- Nothing leads into the parts or says why they matter. The four steps of a screen come first and overlap the cycle after them.
+
+The order he described:
+
+1. **The whole harness on screen, and the explanation with it.** All ten drawings and their names, from the start. Beside or over it, large enough to be the main thing read: why AI can't do this on its own, what a harness is, where the idea comes from, why ours exists. Several beats, one picture that stays.
+2. **Into the parts.** A line that takes the reader from the whole to its parts and says why they matter together. Then each part: what it is and why it is important. The seven with no section yet say what they are in the picture or in a line of their own until theirs is written.
+3. **The sections** as they stand.
+
+What happens to a screen and where he comes in only stay if they help 1 or 2. If they stay, they come after the whole and do not repeat the cycle or the final say.
+
+Background, with sources, for the facts and not for the page to cite:
+
+- The term spread in February 2026. Mitchell Hashimoto's post "My AI Adoption Journey" is the one most often credited and OpenAI published a piece on it the same month. Who said it first is disputed, so the page names nobody and gives no date. Seen in search summaries only: https://www.augmentcode.com/guides/harness-engineering-ai-coding-agents and https://www.i-scoop.eu/harness-engineering/. Open one before any fact from it is used.
+- "each new session begins with no memory of what came before": Anthropic, https://anthropic.com/engineering/effective-harnesses-for-long-running-agents. Backs the line that AI forgets between chats.
+- The ten parts came from slides he found. The page never presents them as invented at Mondai.
+
+Tests before he sees it:
+
+- Every beat of the explanation is on screen with the full board, never with blank tiles.
+- A fresh reader, shown only the part before the first section, answers four questions from the page alone: why can't AI just do this on its own, what is a harness, is it something only this team does, and why does it have parts. All four right.
+- The usual readers, humanizer and canvas guard.
