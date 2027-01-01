@@ -1,5 +1,20 @@
 # Did the harness round really come out better?
 
+## Correction, 1 Jan 2027: the writing history, read after Chadwick asked
+
+The answer below says no writing cause was found. That was too strong. The first pass had not read the writing history properly, and its judges were already known not to share Chadwick's taste. What the history adds:
+
+- **Whose side it is told from.** In the 23 Dec calibration this was the only question that separated copy Chadwick rejected (18 of 68 lines) from copy he approved (1 of 30). Version A, which round 9's opening comes from, went from 4 of 23 lines in its first draft to 0 of 24 after the readers' notes. On round 9 itself the readers flagged one line of the opening. Round 8 was already low on this, so it does not explain round 9 against round 8 alone.
+- **Written fresh, not patched.** Round 8 was round 7 with flagged lines swapped, in the same turn as a hook repair. Version A was a new draft, written after reading Chadwick's notes on every harness round, the brief's list of what he had turned down and the words of the built framework page. In the part of the rounds 7 and 8 chat that was read, neither built case study was opened.
+- **Humanizer.** It ran on rejected rounds too. It catches stock phrases. It does not change whose side a line is told from, or what a section chooses to say.
+- **Struggles that kept coming back:** matched or reversed sentences, terms nobody explained, copy written to pass rules, and sections picked from the record and not for the reader. Sources: `fixes/`, the words log and the CS2 retrospective on main.
+
+Confidence: medium. It fits the history, and it has not been shown on a second section. Test 2 below tried a related recipe on other topics and lost, with judges who do not stand in for him.
+
+Read this time: the CS2 retrospective, ten of the writing fix records (the opening part of each), Chadwick's messages about CS3 writing in the words log and the chat behind rounds 7 and 8 from 19:43 to 20:27 on 23 Dec. Not read: the chats behind Haven, the framework page and the other CS3 sections.
+
+---
+
 30 Dec 2026. Answer first, then what it rests on. The plan was committed before any test ran (`PLAN.md`).
 
 ## Answer
