@@ -30,7 +30,7 @@ Check: `.claude/hooks/lib-brief-check.mjs`, run by the canvas guard on every ver
 Result on bad output: FAIL. "no brief for "The harness""
 
 ## Change
-Files changed: `.claude/skills/case-study-canvas/SKILL.md` (steps 3 and 7, Copy), `.claude/hooks/lib-brief-check.mjs`, `.claude/hooks/case-study-canvas-guard.mjs`, `.claude/hooks/lib-reader-check.mjs` (two exports), the guard's tests, `reference/design-system-cs/handoff-pickup/PROCESS-NOW.md`
+Files changed: `.claude/skills/case-study-canvas/SKILL.md` (steps 3 and 7, Copy), `.claude/hooks/lib-brief-check.mjs`, `.claude/hooks/case-study-canvas-guard.mjs`, the guard's tests, `reference/design-system-cs/handoff-pickup/PROCESS-NOW.md`
 Instruction lines: +8 / -3
 Net growth reason: the brief's four lines are a form to fill in, and the guard reads them.
 

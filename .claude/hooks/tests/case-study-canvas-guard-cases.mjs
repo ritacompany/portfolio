@@ -15,7 +15,7 @@ function projectWith(how = 'pass') {
   fs.symlinkSync(path.join(repo, 'reference/cs2'), path.join(dir, 'reference/cs2')); fs.symlinkSync(path.join(repo, 'site'), path.join(dir, 'site'));
   fs.mkdirSync(path.join(dir, 'reference/test-cs/versions'), { recursive: true });
   fs.writeFileSync(path.join(dir, 'reference/test-cs/asks/source/brief.md'), '> this one should say what the system is before the parts');
-  const quote = how === 'fakebrief' ? 'make it sing for everyone who reads it' : 'say what the system is before the parts', stranger = how === 'thinbrief' ? '' : 'what the system is, why it exists and what he did';
+  const quote = how === 'chatbrief' ? 'start the next block' : how === 'fakebrief' ? 'make it sing for everyone who reads it' : 'say what the system is before the parts', stranger = how === 'thinbrief' ? '' : 'what the system is, why it exists and what he did';
   if (how !== 'nobrief') fs.writeFileSync(path.join(dir, 'reference/test-cs/versions/the-system.md'), `# The system\n\n## Brief: ${how === 'otherbrief' ? 'The hero' : 'The system'}\n- What he wants: "${quote}"\n- A stranger can say: ${stranger}\n- Already turned down: a list of parts with no reason\n- Read for the sound: the Action Hub on the framework page\n\n## Points\n`);
   if (how === 'none') return dir;
   const L = ['The system', OK_HEAD, how === 'reworded' ? 'The page is built from containers the AI fills.' : BODY];
@@ -106,6 +106,7 @@ const cases = [
   ['brief: written for another block', run(good, 'sys-a.dc.html', true, 'otherbrief'), 2],
   ['brief: a line left empty', run(good, 'sys-a.dc.html', true, 'thinbrief'), 2],
   ['brief: quotes something he never said', run(good, 'sys-a.dc.html', true, 'fakebrief'), 2],
+  ['brief: quotes what he typed in this chat', run(good, 'sys-a.dc.html', true, 'chatbrief'), 0],
   ['not a case study canvas', run(other, 'b.dc.html', false), 0],
 ];
 let ok = true;

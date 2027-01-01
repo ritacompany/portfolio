@@ -14,8 +14,8 @@ const read = (f) => fs.readFileSync(f, 'utf8');
 function* folders(dir) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) if (e.isDirectory()) { yield path.join(dir, e.name); yield* folders(path.join(dir, e.name)); }
 }
-export const flat = (s) => (norm(s).match(/[a-z0-9']+/g) || []).join(' ');
-export function record(project, cs) {
+const flat = (s) => (norm(s).match(/[a-z0-9']+/g) || []).join(' ');
+function record(project, cs) {
   const out = [], add = (d, re) => { if (fs.existsSync(d)) for (const x of fs.readdirSync(d)) if (re.test(x)) out.push(read(path.join(d, x))); };
   add(path.join(project, '.claude/harness/words'), /\.md$/); add(path.join(project, 'reference', cs, 'asks/source'), /\.md$/); add(path.join(project, 'reference', cs, 'handoff-pickup'), /^MESSAGE-INDEX\.json$/);
   return flat(out.join(' ').replace(/\\n/g, ' '));

@@ -87,7 +87,9 @@ if (blocks.size > 1) problems.push(`Versions of ${blocks.size} blocks are on the
 // 8. The block being sent had its brief before its versions
 {
   const sending = new Set(sent.filter(f => /\.dc\.html$/.test(f)).map(f => ((((index.boards || {})[path.basename(f)] || {}).title || '').trim().match(/^(.+?)\s+·\s+[ABC]$/) || [])[1]).filter(Boolean));
-  for (const b of sending) { const r = briefCheck(process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd(), b); if (r) problems.push(`${b}: ${r}`); }
+  // What he typed in this chat counts as his words too, since the log may not have it yet.
+  const typed = sending.size && p.transcript_path && fs.existsSync(p.transcript_path) ? fs.readFileSync(p.transcript_path, 'utf8').split('\n').map(l => { try { return JSON.parse(l); } catch { return null; } }).filter(e => e && e.type === 'user' && !e.isMeta && e.message && typeof e.message.content === 'string').map(e => e.message.content).join(' ') : '';
+  for (const b of sending) { const r = briefCheck(process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd(), b, typed); if (r) problems.push(`${b}: ${r}`); }
 }
 
 // 3 and 4. Anatomy and copy on every artboard sent
