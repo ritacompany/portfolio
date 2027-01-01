@@ -198,3 +198,8 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] N4 Specks of the lid came through the screen nearly edge on, only in a small picture. Found while checking the angle and repaired.
 - [x] N5 With the old angle back the week on the screen would have started 26 degrees too early. The full run caught it in version 13 and version 14 has the old moment again.
 - [ ] Chadwick has felt version 14. Theirs to close.
+
+## After version 14, 1 January
+
+- [x] P1 The speed sliders seemed dead. Speed itself worked; the other three under it only showed while the page scrolled. They have their own tab now and the page scrolls by itself after a change.
+- [ ] Chadwick has felt version 15. Theirs to close.

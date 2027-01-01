@@ -70,3 +70,12 @@ Chadwick, 31 December: the laptop slows down at a certain point, the three do no
   CHECK: node laptop.cjs controls
   EXPECT: laptop passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=0db94559c99a/16 entries; EXPECT=matched; output-sha256=5c2d372954b82083bebfd5d7b2096dc1b1ddf8718637f13e36b63b778e4f3d18; output-bytes=44
+
+## Version 15: the speed sliders do something you can see
+
+Chadwick, 1 January: changing the speed does nothing. Three of the four sliders under Speed only showed while the page scrolled, and no check had moved them by hand with the page left alone.
+
+- [x] D1: Every speed slider, dragged by hand in the real tool with the page left alone, changes how the objects turn
+  CHECK: node speed.cjs
+  EXPECT: speed passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=8d513892905f/16 entries; EXPECT=matched; output-sha256=e3e84ba68fb4015ad9c3d44a0412b4fff0ed56ac7ed8c5a624206cfd2156b689; output-bytes=236

@@ -37,6 +37,8 @@
     async follow() { say('Following'); const [x, y] = spot.dot(), r = Math.min(innerWidth * .22, 220); go(x, y); for (const [a, b, ms] of [[x - r, y + 10, 260], [x + r * .9, y - 20, 300], [x - r * .5, y + 60, 240], [x + r * .3, y, 280]]) { await glide(a, b, ms); await wait(260); } await wait(400); },
     async press() { go(...spot.dot()); await wait(200); for (let i = 0; i < 2; i++) { say('Pressed'); await press(420); say('Let go'); await wait(520); } },
     async show() { for (let i = 0; i < 2; i++) { go(...spot.dot()); say('Showing'); await wait(C.options.showMs + 600); say('Hiding'); gone(); await wait(C.options.showMs + 400); } go(...spot.dot()); },
+    // after a slider that only shows while the page scrolls: away from the cards, a moment there, and back
+    async roll() { gone(); home(); const y = scrollY; say('Scrolling'); await ride(y, y + innerHeight * .55, 420); await wait(1300); await ride(scrollY, y, 420); say('Easing back'); await wait(1800); },
     async tour() { home(); await wait(60); which = 'framework'; await PLAY.words(); await PLAY.between(); await PLAY.race(); await PLAY.flick(); await PLAY.follow(); await PLAY.press(); for (const [k, t] of [['link', 'Over a link'], ['button', 'Over a button'], ['text', 'Over text']]) { const p = spot[k](); say(t); await glide(...p, 600); await wait(900); } home(); say('Leaving the page'); go(...spot.dot()); await wait(500); gone(); await wait(600); },
   };
   const ride = (from, to, ms) => new Promise((done) => { const n = run, t0 = performance.now(), f = (t) => { if (n !== run) return; const p = Math.min(1, (t - t0) / ms); jump(from + (to - from) * (p < .5 ? 2 * p * p : 1 - (-2 * p + 2) ** 2 / 2)); p < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
