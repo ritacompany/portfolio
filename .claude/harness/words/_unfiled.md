@@ -23,3 +23,9 @@ go
 ## 2026-12-30T21:18Z session c4511739-1e0
 Is there any reason in particular you did a half-ass job of bringing you my design system? Can you please make this look a little bit more like my portfolio case studies? Because I can see some things here that aren't quite matching up
 
+## 2027-01-01T19:32Z session 5aadd801-410
+So, this is a lot. Can you kind of give me a simplified version? I don't know what you mean about look being better. I don't think that's anything to do with anything. I don't know how that came into the picture. I mean, I guess this looks not horrible from the pictures here. I didn't even see these though. I don't know, is this a test you ran or something? I'm confused of what we're looking at because I don't know what you're talking about from visual, so I don't even know what to show. Like, when you say, because you're saying yes on that, but I'm confused. I don't know, like, there's just so much, like, can you just help me here? Because, like, I don't know if the text works. Like, you said it shouldn't be maybe just a fluke thing, but I just don't understand because it feels like it was written like so much more human, and we always use humanizer anyway, so but did you actually go through how we've been doing things before and like any of the struggles with writing and shit like that? Like, like, did you what did you go through too? /unlazy
+
+## 2027-01-01T19:34Z session 5aadd801-410
+Alright, but it's not just this case study too, right? You have to be checking the other case studies as well to see how we did it there This is a process of multiple case studies /unlazy
+
