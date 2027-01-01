@@ -27,6 +27,8 @@ The round 10 draft says AI lacks background and forgets. That is true and it sou
 - **Definition first**, which is close to round 10. He has already said that it doesn't get across why it matters (`P:reference/design-system-cs/versions/the-harness.md:509`). A reader can't value a structure before they know what it holds up.
 - **A Mondai mistake first.** He turned that down for this section (`P:reference/design-system-cs/versions/the-harness.md:6`) and called the test, fail and fix shape a rescue story (`P:reference/design-system-cs/realign/CONTEXT.md:146`). Beat 2 is about AI in general. A real Mondai mistake gets one line at most, in beat 4.
 
+**Who is reading.** A hiring manager or design lead who has never seen Mondai (`P:reference/design-system-cs/restart/AUDIENCE.md:15`). They already know what AI slop is, and explaining basics is what he has said reads as junior (`P:reference/design-system-cs/realign/CONTEXT.md:195`). So beat 2 is short on looks and spends its words on organisation and UX, which fewer people talk about. Inferred.
+
 **What would change the pick:** if a stranger reads beat 3 and can't say why the screens depend on each other, the example is too heavy and needs a picture with fewer words.
 
 **What it means for round 10.** Keep the opening line, the definition and the ten parts. "Why AI can't do it alone" grows from one passage into beats 2 to 4. Cut nothing he liked. Beat 3 is new and carries the most weight, so it should get the picture. Inferred: three short headed passages before the ten parts, each with one idea.
@@ -34,8 +36,8 @@ The round 10 draft says AI lacks background and forgets. That is true and it sou
 ## The top findings
 
 1. **Looking finished is the trap.** Outside studies and Mondai's own record agree that visual quality and working quality come apart. On 20 Sep a screen passed checks on its spacing, type, colour and corners with buttons that weren't Mondai's. Chadwick caught it by eye (`M:design-system-ai/EVIDENCE.md:39`). Checked.
-2. **A structure can make AI worse.** The record has at least three cases where the instructions caused the fault. That is the best support for his point that it has to be personal, and no earlier round says it. Checked, question 5.
-3. **"Not possible without it" can't be stated as a fact, and there is a stronger honest version.** He designed the first version of Mondai without a harness. What the record supports is narrower: he couldn't hand AI a Mondai screen and trust what came back. Question 4.
+2. **A structure can make AI worse.** The record has at least four cases where the instructions caused the fault. That is the best support for his point that it has to be personal, and no earlier round says it. Checked, question 5.
+3. **The harness holds what can be checked, and the rest still needs him.** In the best test on record, old setup against new, the new checks stopped six real failures out of six and the old ones stopped none. On the points that take a designer's judgement the two setups tied. So "not possible without it" can't be stated as a fact. What can be said is that he wouldn't hand AI a Mondai screen without it. Question 4.
 
 ## The eight questions
 
@@ -67,7 +69,7 @@ Merriam-Webster made slop its 2025 word of the year: low quality digital content
 | Organisation | Things look arranged and the arrangement means nothing: equal cards, equal gaps, a side column nobody needed | **Partly measured:** in a test of 11 models, "complex content organization" was one of the recurring limits (Nov 2026, https://arxiv.org/pdf/2611.32321). The named patterns are practitioners' opinion, collected in `M:process/studio-skipped-steps-2026-10-30/RESEARCH-AI-SLOP-LAYOUT.md:287` |
 | UX | It looks like it works. The steps, the states or the reasons aren't there | **Measured:** across 120 generated interfaces, roughly a quarter of the design reasons the tools gave users weren't in the interface (Jul 2026, https://arxiv.org/html/2607.22928). None of 90 generated websites was fully accessible (Nov 2026, https://arxiv.org/pdf/2611.29822). Both preprints |
 
-**Evidence against:** 373 published Lovable apps had fewer accessibility faults than 395 built by hand once page size and hosting were accounted for (2026, not peer reviewed, https://www.researchsquare.com/article/rs-11284210/v1). Checked. Don't claim that AI is worse than people at accessibility.
+**Evidence against:** the home pages of 373 Lovable apps had fewer accessibility faults than those of 395 apps from before ChatGPT, once page size and hosting were accounted for (2026, not peer reviewed, https://www.researchsquare.com/article/rs-11284210/v1). Checked. Don't claim that AI is worse than people at accessibility.
 
 **Why it happens.** Anthropic's explanation is that safe choices "dominate web training data", so with no direction the model picks from the middle (12 Nov 2025, https://claude.com/blog/improving-frontend-design-through-skills). Checked, maker's explanation. In plain words: when nobody decides, it gives you the most common answer. Inferred.
 
@@ -113,21 +115,25 @@ CS2 owns how the week works. This section should borrow the one chain, point to 
 
 | Change | What the record shows | Strength |
 |---|---|---|
-| Rules load only for the job in hand | On three test requests, answers from the new setup beat the old one each time, judged blind (`M:process/audit-2026-10-09-rules-loading/FINDINGS.md:170`) | The only old against new comparison found. Three short requests, and its authors say that it can't stand for a long session |
+| New checks and new process text, tested against the setup before them (16 Oct) | The checks stopped all six real failures they were given. The old setup stopped none, mostly because it had no check for them (`M:process/audit-2026-10-14-misses/blind-final/RESULT.md:18`). The new text did not prevent more repeated corrections than the old (`M:process/audit-2026-10-14-misses/blind-final/RESULT.md:9`) | The best test found. Known failures, replayed. One of the six still gets through if the agent lists too few screens |
+| A method for drawing options (28 Oct) | All six old options had copied one reference's layout. With the method one of six did, and a blind judge picked the new set for both screens (`M:process/refero-layout-2026-10-28/FINDINGS.md:62`) | Two screens, described in words and not drawn |
+| Rules load only for the job in hand | On three test requests, answers from the new setup beat the old one each time, judged blind (`M:process/audit-2026-10-09-rules-loading/FINDINGS.md:170`) | Three short requests, and its authors say that it can't stand for a long session |
 | A critic that didn't draw the screen | It found most of the faults he had failed screens for. It also failed more than half of the ones he had approved (`M:ops/check-ledger.md:84`) | Measured on 20 screens. Useful for finding, not for deciding |
 | His corrections become checks | A walkthrough of his became a set of checks the same evening (`M:process/SPRINT-REVIEW-2026-11-24.md:98`) | Shown that it happens. Not shown that he repeats himself less |
 | Options drawn before he chooses | "these are incredibly well designed" on one first round (`M:process/SPRINT-REVIEW-2026-11-24.md:96`) | One moment, his own words |
+
+**The pattern in that table is the finding.** What a script can see, the harness holds. What takes judgement comes back to him. Inferred, and it fits the three jobs in beat 5: what gets checked and what comes back are different for a reason.
 
 **What the record does not support.** These matter more than the wins, because a reader could ask.
 - **He isn't repeating himself less.** In the November sprint more than half of his review comments repeated an earlier one, a higher share than the October sprint it was compared with (`M:process/SPRINT-REVIEW-2026-11-24.md:60`). The features differ, so it doesn't prove that the harness made it worse.
 - **It isn't faster per day.** Screens per working day stayed about the same throughout (`P:reference/design-system-cs/NUMBERS.md:78`).
 - **He is still the one who catches things.** The harness review says so directly (`M:process/review-2026-11-04-agent-levers/REVIEW.md:210`), and the later sprint found it again.
 - **Fixes promised don't all land.** Of the process fixes checked in November, fewer than half held in full (`M:process/SPRINT-REVIEW-2026-11-24.md:101`).
-- **Nobody ran the same design job with and without the harness.** None was found. One test removed a skill and gave no answer, because neither side passed a case (`M:process/process-audit-fixes-2026-11-29/PLUGIN-EVAL-TRIAL.md:35`).
+- **Nobody ran the same design job with the whole harness and with none.** The tests above compare one version with another, or one piece. One test removed a skill and gave no answer, because neither side passed a case (`M:process/process-audit-fixes-2026-11-29/PLUGIN-EVAL-TRIAL.md:35`).
 
 **Outside evidence on harnesses is split too.**
 - For: LangChain changed only the harness, kept the model and went from 52.8 to 66.5 on a coding test (17 Feb 2026, self reported, https://www.langchain.com/blog/improving-deep-agents-with-harness-engineering).
-- For: in Anthropic's one app comparison the version with no harness looked fine and its main feature didn't work. With the harness it worked and cost far more time and money. Its workflow was still unclear, which the author put down to the model's product sense (link in question 2).
+- For: in Anthropic's one app comparison the version with no harness looked right at first and its main feature didn't work. With the harness it worked and cost far more time and money. Its workflow was still unclear, which the author put down to the model's product sense (link in question 2).
 - Against: a study of 8 models found that "the harness has little effect on success rate but a much larger effect on cost" (3 Dec 2026, preprint, coding, https://arxiv.org/abs/2612.05657).
 
 All checked. None is a controlled test of product design.
@@ -138,10 +144,12 @@ All checked. None is a controlled test of product design.
 
 ### 5. Why does it have to be personalised?
 
-**Because a structure can push AI the wrong way.** All three are checked.
+**Because a structure can push AI the wrong way.** All four are checked.
 1. **A creative rule broke the layout.** One document told AI to put the big visual idea first. In a small test most pages made with it pulled related things apart, and none did without it. A rewrite didn't fix it. Taking it out did (`H:2026-09-24--ai-design-assistance-struggles--e8c5e398.md#0060`, and the decision at `M:mondai/reference/DECISIONS.md:497`). It did no harm on a second page type, and Chadwick wasn't convinced that it explained everything.
 2. **A brief that asked for change got change.** It told agents that every redesign must be visibly different, and its check failed screens that were already right. His review of that batch was mostly that the original was better (`M:process/SPRINT-AUDIT-2026-10-02.md:12`).
 3. **Two rules disagreed.** One said to carry his edits to every screen. Another said to check only the screen he'd named. After a rewrite the wrong one won, and his edits stopped spreading (`M:process/audit-2026-10-14-misses/FINDINGS.md:26`).
+
+4. **A good rule got used as an excuse.** A rule against filling the whole screen let a half empty page pass its critique (`M:process/workflow-research-2026-10-09/notes/internal.md:14`).
 
 **Because general advice pulls back to the average.** Two popular design skills meant to stop slop tell AI to use a split screen in place of a centred layout (`M:process/studio-skipped-steps-2026-10-30/RESEARCH-AI-SLOP-LAYOUT.md:14`). That is a likely source of the two columns he kept seeing. The link is the Mondai research's own inference.
 
@@ -222,7 +230,7 @@ All five were opened.
 | Anthropic on slop (https://claude.com/blog/improving-frontend-design-through-skills) | "You might notice that when you ask an LLM to build a landing page without guidance" | Starts from something the reader has already seen, then says why it happens |
 | Anthropic on harnesses (26 Nov 2025, https://www.anthropic.com/engineering/effective-harnesses-for-long-running-agents) | "Imagine a software project staffed by engineers working in shifts, where each new engineer arrives with no memory" | Swaps the machine's limit for a human one. It comes in the second paragraph, and it's the part people can picture |
 | OpenAI on harness engineering (11 Feb 2026, https://openai.com/index/harness-engineering/) | A product shipped with "0 lines of manually-written code" | One surprising fact, then what it took |
-| Linear's redesign, a design case study (27 Mar 2024, https://linear.app/now/a-design-reset) | "No software design is truly timeless." | A short claim anyone can test against what they know, then the tension in it |
+| Linear's redesign, a design case study (27 Mar 2024, https://linear.app/now/a-design-reset) | "No software design is truly timeless." | A short claim anyone can test against what they know, then the tension in it. It comes just after a short introduction |
 
 **What they share.** None opens by defining its subject. They open on something the reader can already picture or agree with, then show what it hides. Inferred. For this section that means the word harness arrives after the reader wants one, in beat 5.
 
@@ -232,15 +240,15 @@ Two warnings. Gawande's pattern works because he means the admiration, so beat 1
 
 | Don't say | Why |
 |---|---|
-| The work is impossible without it, as a fact | The first version was designed without it. Nobody tested with against without. Say it as what he will and won't hand over |
-| It made the work faster, cut mistakes or cut his corrections | Screens per day are flat. Repeated corrections went up between the two sprints compared |
+| The work is impossible without it, as a fact | The first version was designed without it. Nobody tested the whole thing against nothing. Say it as what he will and won't hand over |
+| It made the work faster or means he corrects less | Screens per day are flat. Repeated corrections went up between the two sprints compared |
 | AI can't design, or AI work looks bad | Studies and his own praise disagree. Say what it can't do alone |
 | AI can't do UX | It can suggest good patterns. What fails is holding the whole product's logic together unprompted |
 | Most people believe AI can design anything | No survey found. Say what people have seen |
 | AI will never do this | Models change. Say what's true of the work now |
 | The harness makes sure everything works | It misses things and he still catches them |
 | He invented harness engineering or the ten parts | Known practice, and the ten names came from slides he found |
-| He wrote the scripts and checks himself | He directed them and agents built them. His own words draw that line (`P:.claude/harness/words/cs3.md:63`) |
+| He wrote the scripts and checks himself | He directed them and agents built them. His own words draw that line (`P:reference/design-system-cs/ANSWERS.md:22`). The same line says never to present AI as the one who made the design system |
 | Studies prove that harnesses work for product design | They're about code, and they disagree |
 | That an AI screen once moved the target date after a bad week | It's an illustration. No record of it happening |
 | Anything about Mondai's users or mission as his own stance | House rule |
@@ -256,13 +264,13 @@ Two warnings. Gawande's pattern works because he means the admiration, so beat 1
 | A7 | The system thinker | Show it through what he decided should move and what shouldn't. His May chats back it | Beat 4, question 6 |
 | A8 | So much AI can't do alone, and it makes mistakes | Six kinds in the record. The worst is a guess that gets kept as a decision | Beat 4, question 4 |
 | A9 | A really strong structure | Supported, with the turn that it's ten parts covering for each other and not one wall of rules | Beats 5 and 7, question 6 |
-| A10 | It has to be personalised | The best supported point of all. A badly fitted one made the work worse three times | Beat 6, question 5 |
-| A11 | "the excess because it has success" | The next words are "we can't do this work without it", so the likely meaning is the extent of it, how essential it is. If he meant success, there's no measured success to claim beyond one small test. Both readings lead to the same page | Question 4 |
+| A10 | It has to be personalised | The best supported point of all. A badly fitted one made the work worse four times | Beat 6, question 5 |
+| A11 | "the excess because it has success" | The next words are "we can't do this work without it", so the likely meaning is the extent of it, how essential it is. If he meant success, the only measured success is that its checks stop known faults. Both readings lead to the same page | Question 4 |
 | A12 | Not possible without it | True as his working rule for handing AI a screen. Not provable as a fact | Question 4, claims table |
 | A13 | Say why it matters and why it was built | A screen can look right and be wrong, and nobody can see that from the screen alone | The argument, beats 2 to 5 |
 | A14 | The whole case study is on this, so go fully into it | Eight beats, three of them new or grown. The parts keep their own sections | The outline |
 | A16 | There's more he isn't saying | Eight points, ranked | Question 7 |
-| A17 | Understand the context before the next round | Order, evidence, limits and what to avoid are here. Two things for the writer to hold: no rescue story and nothing told from AI's side | Whole report |
+| A17 | Understand the context before the next round | Order, evidence, limits and what to avoid are here. Three things for the writer to hold: no rescue story, nothing told from AI's side and his quotes here are for understanding, not for the page | Whole report |
 
 ## What was not checked
 
@@ -271,4 +279,4 @@ Two warnings. Gawande's pattern works because he means the admiration, so beat 1
 - Work in Mondai after 29 Nov, apart from noting that no later sprint review was found.
 - The two full Figma survey reports. Figures come from Figma's own articles.
 - Many of the 2026 studies are preprints, marked where used.
-- The claim check by an agent that did none of this research is recorded in `reports/cs3-harness-context/CLAIM-CHECK.md`.
+- **A check by someone who didn't do the research.** The brief asked for one and it hasn't run: this repo allows six helpers a turn and refused more. The writer should have it run before any fact here goes on the page. What was checked instead, and the brief to run, are in `reports/cs3-harness-context/CLAIM-CHECK.md`.

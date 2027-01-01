@@ -47,7 +47,7 @@ const names = fs.existsSync(path.join(root, '.unlazy/private-names.txt')) ? read
 const mode = process.argv[2];
 const done = (bad, ok) => { console.log(bad.length ? bad.join('\n') : ok); process.exit(bad.length ? 1 : 0); };
 if (mode === 'coverage') done(coverage(report()), 'COVERAGE OK');
-if (mode === 'copy') { if (!names) done(['the name list is missing, so names were not checked'], ''); done(['REPORT.md', 'GATES.md'].flatMap(f => copy(read(path.join(here, f)), names).map(b => `${f} ${b}`)), 'COPY OK'); }
+if (mode === 'copy') { if (!names) done(['the name list is missing, so names were not checked'], ''); done(['REPORT.md', 'GATES.md', 'CLAIM-CHECK.md'].flatMap(f => copy(read(path.join(here, f)), names).map(b => `${f} ${b}`)), 'COPY OK'); }
 if (mode === 'paths') done(paths(report()), 'PATHS OK');
 if (mode === 'plant') { // each check must fail on a planted fault
   const got = [coverage('| A3 | x |').length > 0, copy('a \u2014 b', []).length === 1, copy('red, green, and blue', []).length === 1, copy('Zed', ['Zed']).length === 1, copy('red, green and blue', []).length === 0, paths('`M:no/such/file.md`').some(b => /missing/.test(b)), paths('`P:CLAUDE.md:99999`').some(b => /no line/.test(b))];
