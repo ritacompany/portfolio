@@ -516,7 +516,7 @@ He asked for a new session to research it first: branch `claude/cs3-harness-cont
 
 ### Round 10, the outline after the research, 1 Jan
 
-Research: `reports/cs3-harness-context/REPORT.md` on `claude/cs3-harness-context-research`. Three separate checkers who did none of it opened every source: 93 of 117 claims hold as written, 21 hold in part and 3 don't. The argument and the order still stand. What changes for the copy:
+Research: `reports/cs3-harness-context/REPORT.md` on `claude/cs3-harness-context-research`. Three separate checkers who did none of it opened every source: 93 of 118 claims hold as written, 22 hold in part and 3 don't. The argument and the order still stand. What changes for the copy:
 - The hours someone has in a week is still the example. A change takes effect the following week, and the product can also adjust the target itself, so the page never shows or says that everything moves at once.
 - "Points that need judgement tied" is out. That test did not sort its points that way.
 - Nothing on the page about results, speed or fewer corrections. The record is mixed.
