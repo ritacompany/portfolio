@@ -538,3 +538,6 @@ Okay, look, like, I actually like some of the output here, but what do you not u
 ## 2026-12-30T21:27Z session c4511739-1e0
 I'm curious though, like something about your output for the text itself and like whatever I just viewed about the harness almost seemed better than some of my output that I get, which is kind of interesting. So I have a new session audit and see if they can figure out why, or maybe I'm just imagining it could have been lucky, and that's totally possible as well. So if there's nothing, that's fine, but just have a check and figure it out. I'm fine doing the way we're doing it front, probably, but I just want to pause until we have another session figure that out just so we make sure going forward we have the best practice. I'm not against us visualizing it this way and stuff since we already have like an idea. It's just I just want to make sure best practices for all because if we don't if this was just a luck by chance thing and then like the next session like it doesn't look as good you know like or the next section maybe like doesn't sound as good then you know I don't want to wait have to find that out until then
 
+## 2027-01-01T19:33Z session c4511739-1e0
+The look? What do you mean, the look? I never said anything about the look. I was completely talking about copy. What else would I write? Like, am I confusing myself??
+
