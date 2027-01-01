@@ -88,3 +88,16 @@ Chadwick, 1 January: a way to pause the turning and move the objects around, and
   CHECK: node pause.cjs
   EXPECT: pause passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=84866bf488da/16 entries; EXPECT=matched; output-sha256=ec72b38061c4aa75536fc4aceb6759cdb0f871ad8c6dbb104e5e8f63a560c90c; output-bytes=13
+
+## Version 17: where each object stands
+
+Chadwick, 1 January: no control for where an object turns to while highlighted, make the laptop turn to the place in the picture, sliders for each object on its own with its height too, and controls for how a card looks highlighted.
+
+- [ ] F1: Every slider of the laptop, the square and the phone acts in the state it belongs to with the button saying so, the laptop turns to within 5 pixels of the picture, and what a hand makes of an object can be kept at rest and highlighted
+  CHECK: node stand.cjs
+  EXPECT: stand passed
+  EVIDENCE: pending
+- [ ] F2: Every control of a card's look colours or times its own part and nothing else, at the start it is the site's own look, and each way of filling ends over the whole card with readable words
+  CHECK: node cards.cjs
+  EXPECT: cards passed
+  EVIDENCE: pending

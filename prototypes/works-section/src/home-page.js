@@ -55,6 +55,7 @@
     if (m.set) part('the mouse', () => C.set({ ...m.set, shapes: m.set.shapes || {} }));
     if (m.wait !== undefined) part('the waiting cards', () => window.CardWait.set(m.wait));
     if (m.words) part('the words on the cards', () => G.set(m.words));
+    if (m.ground) part('the look of the cards', () => window.CardGround.set(m.ground));
     if (m.scroll) part('the weight of the mouse wheel', () => { const l = lenis(); if (l) page ||= window.__page = PageScroll(l, m.scroll); page?.set(m.scroll); });
     if (m.pause !== undefined) hold(!!m.pause); if (m.front) window.__work?.front?.(); if (m.put) window.__work?.put?.($(`[data-card="${m.put}"]`)); if (m.ask) { const c = $(`[data-card="${m.ask}"]`), a = window.__work?.standing?.(c); if (a) tell({ standing: a, card: m.ask, as: m.as }); }
     if (m.check) { const w = window.__work; const seen1 = [...document.querySelectorAll('.wg-card')].some((c) => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), turns = w?.O.turn !== 'still' && !w?.O.pause && !calm.matches && seen1 && !document.hidden; up['the turning objects'] = !!w?.ready && !w.failed && !(w.broke > 3) && !(turns && w.frames === ran); ran = turns ? w?.frames : -1; tell({ up }); }

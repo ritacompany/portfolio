@@ -1,0 +1,27 @@
+/* What a card looks like at rest and highlighted, and how the colour gets there. At the values the tool starts with this is the site's own look. Comes after
+   card-text.css. The tool writes the --cg names only, never --wg: inline those would beat the site's own rules */
+.wg {
+  --wg-rule: var(--cg-rule, var(--neutral-675)); --wg-head: var(--cg-ink, var(--neutral-000)); --wg-tag: var(--cg-tag, var(--neutral-000)); --wg-sep: var(--cg-sep, var(--neutral-675));
+  --wg-ph: var(--cg-box, var(--neutral-050)); --wg-ph-hover: var(--cg-box-hot, var(--neutral-300)); --wg-hover-bg: var(--cg-bg-hot, var(--neutral-050)); --wg-hover-ink: var(--cg-ink-hot, var(--neutral-900));
+  --cg-t: var(--cg-ms, var(--wg-fade)); --cg-it: var(--cg-ink-ms, var(--wg-fade));
+}
+.wa i { background: var(--cg-rule, var(--neutral-675)) !important; }
+.wg .wg-card { background: var(--cg-bg, var(--wg-paper)); isolation: isolate; transition: background-color var(--cg-t) var(--ease-quart-out), color var(--cg-it) var(--ease-quart-out); }
+.wg .wg-card :is(.wg-card__name, .wg-card__kind, .wg-card__tags, .wg-go) { transition: color var(--cg-it) var(--ease-quart-out); }
+.wg .wg-card .wg-card__arrow { transition: color var(--cg-it) var(--ease-quart-out), transform var(--wg-fade) var(--ease-quart-out); }
+.wg .wg-card .wg-card__ph { transition: background-color var(--cg-t) var(--ease-quart-out) !important; }
+.wg .wg-card:is(:focus-visible, .is-hover) { background: var(--wg-hover-bg); transition-delay: var(--cg-wait, 0ms), var(--cg-ink-wait, 0ms); }
+.wg .wg-card:is(:focus-visible, .is-hover) :is(.wg-card__name, .wg-card__kind, .wg-card__tags) { transition-delay: var(--cg-ink-wait, 0ms); }
+.wg .wg-card:is(:focus-visible, .is-hover) .wg-card__arrow { transition-delay: var(--cg-ink-wait, 0ms), 0ms; }
+.wg .wg-card:is(:focus-visible, .is-hover) .wg-card__ph { transition-delay: var(--cg-wait, 0ms) !important; }
+.wg .wg-card:is(:focus-visible, .is-hover) .wg-go { transition-delay: var(--cg-wait, 0ms); }
+.wg .wg-card:is(:focus-visible, .is-hover) .wg-card__tags { color: var(--cg-tag-hot, var(--wg-hover-ink)); }
+.wg .wg-card:focus-visible { outline-color: var(--wg-hover-ink); }
+/* a sheet of the highlighted colour under everything on the card; only its edge moves */
+.wg[data-fill] .wg-card::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: var(--wg-hover-bg); clip-path: var(--cg-empty, inset(100% 0 0 0)); transition: clip-path var(--cg-t) var(--ease-quart-out); }
+.wg[data-fill] .wg-card:is(:focus-visible, .is-hover) { background: var(--cg-bg, var(--wg-paper)); }
+.wg[data-fill] .wg-card:is(:focus-visible, .is-hover)::before { clip-path: var(--cg-full, inset(0 0 0 0)); transition-delay: var(--cg-wait, 0ms); }
+.wg[data-fill] .wg-card.is-placing::before { transition: none !important; }
+.wg[data-fill] .wg-card :is(.wg-card__name, .wg-card__kind, .wg-card__tags, .wg-go, .wg-card__arrow) { transition-duration: var(--cg-turn, 120ms); transition-delay: var(--cg-out, 0ms); }
+.wg[data-fill] .wg-card:is(:focus-visible, .is-hover) :is(.wg-card__name, .wg-card__kind, .wg-card__tags, .wg-go, .wg-card__arrow) { transition-delay: var(--cg-in, 0ms); }
+@media (prefers-reduced-motion: reduce) { .wg { --cg-wait: 0ms !important; --cg-ink-wait: 0ms !important; } .wg .wg-card, .wg .wg-card * { --cg-in: 0ms !important; --cg-out: 0ms !important; } }
