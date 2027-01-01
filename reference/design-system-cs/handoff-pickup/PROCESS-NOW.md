@@ -7,7 +7,7 @@
 - An approved outline comes before any copy. **Guard**. [D1, `../../../.claude/hooks/cs3-stage-gate.mjs`]
 - Read the canvas notes, the section above and Chadwick's earlier words on the topic first. **Me**. [D49, `../../../.claude/skills/case-study-canvas/SKILL.md`]
 - Walk both tactics banks for the section before its copy, with reasons recorded. **Me** per section; the script checks a walk once it exists. [D41, `../../../docs/tactics/PROCESS.md`]
-- Write the points the block must make into its versions file before drafting. **Me**. [`../../../.claude/skills/case-study-canvas/SKILL.md`]
+- Write the brief (**Guard**), then the points (**Me**), into the block's versions file before drafting. [`../../../.claude/skills/case-study-canvas/SKILL.md`]
 - Three versions that say different things while the copy is open. **Guard**: more than 70% shared words is refused. [D39, `../../../.claude/hooks/case-study-canvas-guard.mjs`]
 - Once one is picked, refine only that one unless new versions are asked for. **Me**. [D39]
 - Layout waits for the end, on Chadwick's other Figma account. While the copy is written, say which ideas need a visual and what it must show. **Me**. [D39, `VISUALS.md`, `../asks/source/2026-12-22-messages.md`]
