@@ -534,3 +534,11 @@ Argument: AI can make a screen look finished, but Mondai is a lot of decisions t
 8. What it makes possible: AI does a lot of the drawing, and the direction and last look stay with Chadwick.
 
 All ten drawings stay on screen from the first line, as Chadwick asked. Waiting for Chadwick's yes on this outline before any copy.
+
+### Round 10, Chadwick on the outline, 1 Jan
+
+"Okay, I think kind of", then the correction: the outline made it sound as if AI handles the look well. "there's literally a look for AI slop ... That's why, like, design skills exist". The sources back this: Anthropic's post on its own design skill (12 Nov 2025) says that without guidance the model nearly always lands on the same font, purple gradients and little motion, and names that look AI slop. The Lovable study found 88% of 73 sites in six visual groups.
+
+Beats 1 and 2 change. Out: "AI can make a good looking screen in no time" and "looking finished hides the problems" as the main idea. In: what AI does on its own has a look, it's bad and it isn't Mondai. Then the organisation and the UX, then the connected parts. The argument is now: on its own AI gets the look, the organisation and the UX wrong, and it doesn't know how Mondai fits together, so it can't do this work without a harness around it.
+
+Full words are in `harness-r10/lines-draft.txt`; the earlier draft is `lines-draft-1.txt`. Copy check passes. No reader has seen them and they are not on the canvas.

@@ -1,20 +1,16 @@
 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
-Why AI can't do it alone
-AI can draw a whole screen, but it only knows what we tell it. It doesn't know what Mondai looks like or what we've already tried and turned down. Every new chat starts without any of that, so we'd have to explain it all again.
-It can also get something wrong without noticing, so someone has to check what it makes.
-What a harness is
-A harness is everything we put around the AI to help it do good work. It gives AI the background it's missing and keeps our decisions from one chat to the next. It also checks what AI makes and brings the bigger decisions back to me.
-Where the idea comes from
-Harness engineering is an established practice for teams that work with AI. Much of what's written about it is for engineers, so we worked out what it should mean for design.
-We built ours around Mondai, which is still a young product, and around the way I design.
-Our harness has ten parts, and each one helps with something AI can't be left to do alone.
-The safety net saves the work as we go, so we don't lose it if a chat stops halfway.
-The cycle sets how a round of design runs, so we don't stop at AI's first try.
-The briefing tells AI what it needs to know for one screen, so it isn't sorting through everything we've written.
-The toolbox holds the checks and scripts AI can use while it works.
-The notebook keeps our decisions and the reasons for them, so we don't have to explain them again.
-The conductor splits up the work, so the AI that draws a screen isn't the one reviewing it.
-The checkpoint stops a screen that isn't using our design system.
-The test drive tries a new rule against my past feedback, so fixing one thing doesn't undo another.
-The final say brings the design decisions to me.
-The dashboard keeps a record of each sprint, so we can see where the work slowed down.
+What AI does on its own
+When AI designs something by itself, you can usually tell. There's a look to it that people call AI slop: the same few fonts, purple gradients and layouts you've already seen everywhere else. It doesn't look good and it doesn't look like Mondai. There are even instructions, called design skills, made just to steer AI away from it.
+It goes deeper than the look
+The way a screen is organised suffers too. Things that belong together end up apart, and everything gets the same weight, so you don't know where to look first. Then you try to use it, and a step is missing or a button doesn't go anywhere.
+Mondai has a lot of connected parts
+Take the number of hours someone has in a week. It affects their target date, their pace and what we plan for each week. If one screen gets that wrong, the others stop making sense.
+I had to work out what should change, what should stay put and why. AI doesn't know any of that unless we tell it, so it guesses.
+So we built a harness
+A harness is everything we put around the AI to help it do good work. It tells AI what it needs to know before it draws, and it checks what comes out. When a decision is mine to make, it comes back to me.
+I wouldn't hand AI a Mondai screen without it.
+Why it had to be our own
+Other teams use harnesses too, and plenty has been written about how to build one. But rules that don't fit your product can make the work worse. We built ours around Mondai and the way I design.
+Our harness has ten parts, and they rely on each other.
+Writing down a decision doesn't help much if AI never gets to read it.
+With all ten in place, AI can do a lot of the drawing while I set the direction and have the last look.
