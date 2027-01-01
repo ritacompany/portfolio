@@ -4,12 +4,12 @@
 // pointer is on a slider, and on a screen with no mouse at all.
 (function () {
   const C = window.SiteCursor, G = window.CardText, $ = (s) => document.querySelector(s), tell = (m) => parent.postMessage({ mouse: 1, ...m }, '*'), wait = (ms) => new Promise((r) => { const n = run; setTimeout(() => (n === run ? r() : 0), ms); }), calm = matchMedia('(prefers-reduced-motion: reduce)');
-  let run = 0, real = false, at = [innerWidth / 2, 120], over = null, onCard = null, pose = 'label', which = 'framework', touch = false, pressed = false, finger = false;
+  let hands = null, run = 0, real = false, at = [innerWidth / 2, 120], over = null, onCard = null, pose = 'label', which = 'framework', touch = false, pressed = false, finger = false;
   C.always(true); $('html').style.scrollBehavior = 'auto';
   // ---- the pretend pointer: the same events a mouse sends
   const send = (type, el, more = {}) => el.dispatchEvent(new PointerEvent(type, { bubbles: !/enter|leave/.test(type), cancelable: true, composed: true, pointerType: 'mouse', isPrimary: true, clientX: at[0], clientY: at[1], button: type === 'pointermove' ? -1 : 0, ...more }));
   const card = (el) => { const c = el?.closest?.('.wg-card') || null; if (c === onCard) return; if (onCard) send('pointerleave', onCard); onCard = c; if (c) send('pointerenter', c); };
-  const go = (x, y) => { at = [Math.max(1, Math.min(innerWidth - 2, x)), Math.max(1, Math.min(innerHeight - 2, y))]; over = document.elementFromPoint(...at) || document.body; card(over); send('pointermove', over); };
+  const go = (x, y) => { at = [Math.max(1, Math.min(innerWidth - 2, x)), Math.max(1, Math.min(innerHeight - 2, y))]; over = document.elementsFromPoint(...at).find((e) => e !== hands) || document.body; card(over); send('pointermove', over); };
   const gone = () => { card(null); document.dispatchEvent(new PointerEvent('pointerout', { bubbles: true, relatedTarget: null, pointerType: 'mouse' })); };
   const glide = (x, y, ms = 520) => new Promise((done) => { const n = run, [x0, y0] = at, t0 = performance.now(), bend = Math.min(60, Math.hypot(x - x0, y - y0) * .12); const f = (t) => { if (n !== run) return; const p = Math.min(1, (t - t0) / ms), e = p < .5 ? 4 * p * p * p : 1 - (-2 * p + 2) ** 3 / 2; go(x0 + (x - x0) * e, y0 + (y - y0) * e - Math.sin(Math.PI * e) * bend); p < 1 ? requestAnimationFrame(f) : done(); }; requestAnimationFrame(f); });
   const press = async (ms, click) => { pressed = true; send('pointerdown', over); await wait(ms); send('pointerup', over); pressed = false; if (click) over.dispatchEvent(new MouseEvent('click', { bubbles: true, cancelable: true, button: 0, clientX: at[0], clientY: at[1] })); };
@@ -56,11 +56,21 @@
     if (m.wait !== undefined) part('the waiting cards', () => window.CardWait.set(m.wait));
     if (m.words) part('the words on the cards', () => G.set(m.words));
     if (m.scroll) part('the weight of the mouse wheel', () => { const l = lenis(); if (l) page ||= window.__page = PageScroll(l, m.scroll); page?.set(m.scroll); });
-    if (m.check) { const w = window.__work; const seen1 = [...document.querySelectorAll('.wg-card')].some((c) => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), turns = w?.O.turn !== 'still' && !calm.matches && seen1 && !document.hidden; up['the turning objects'] = !!w?.ready && !w.failed && !(w.broke > 3) && !(turns && w.frames === ran); ran = turns ? w?.frames : -1; tell({ up }); }
+    if (m.pause !== undefined) hold(!!m.pause); if (m.front) window.__work?.front?.();
+    if (m.check) { const w = window.__work; const seen1 = [...document.querySelectorAll('.wg-card')].some((c) => { const r = c.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight; }), turns = w?.O.turn !== 'still' && !w?.O.pause && !calm.matches && seen1 && !document.hidden; up['the turning objects'] = !!w?.ready && !w.failed && !(w.broke > 3) && !(turns && w.frames === ran); ran = turns ? w?.frames : -1; tell({ up }); }
     if (m.touch !== undefined) { touch = !!m.touch; document.documentElement.style.touchAction = touch ? 'none' : ''; document.body.style.touchAction = touch ? 'none' : ''; if (touch) halt(); }
     if (m.soon && performance.now() - rolled < 1200) return; /* a demo that comes a moment after a slider never lands on someone who is scrolling again */ if (m.stay && his && m.play && !(/^(words|leave|between|race)$/.test(m.play) && seen($(`[data-card="${which}"]`).getBoundingClientRect()))) return; if (m.bring || (m.play && !m.stay) || m.home) his = false; if (m.pose) { asTouch(m.pose === 'touch'); const other = m.pose !== pose || (m.which && m.which !== which); pose = m.pose; if (m.which) which = m.which; if (!real && (other || m.again)) { halt(); tell({ playing: '' }); if (/^(label|dot|follow|away|touch|lap)$/.test(pose)) if (other && !his) home(); rest(); } }
     if (m.play) play(m.play); if (m.stop) { halt(); tell({ playing: '' }); rest(); } if (m.home) home(); if ((m.set || m.words) && !m.play && !words && !real) rest();
   });
+  // ---- paused: a sheet over the cards takes the mouse, so no card lights up and each object can be turned by hand. Double click puts one back
+  const hold = (on) => { const w = window.__work; if (!w?.pause) return; w.pause(on); if (!on) { hands?.remove(); hands = null; document.documentElement.classList.remove('is-hand'); return; } if (hands) return; halt(); tell({ playing: '' });
+    hands = document.createElement('div'); hands.className = 'hands'; $('.wg').append(hands); const put = () => { if (!hands) return; const a = $('.wg').getBoundingClientRect(), b = $('.wg__grid').getBoundingClientRect(); Object.assign(hands.style, { left: b.left - a.left + 'px', top: b.top - a.top + 'px', width: b.width + 'px', height: b.height + 'px' }); }; put(); const see = new ResizeObserver(put); see.observe($('.wg'));
+    const under = (e) => document.elementsFromPoint(e.clientX, e.clientY).map((q) => q.closest('.wg-card')).find(Boolean); let c = null, x = 0, y = 0;
+    hands.onpointerenter = () => document.documentElement.classList.add('is-hand'); hands.onpointerleave = () => document.documentElement.classList.remove('is-hand');
+    hands.onpointerdown = (e) => { if (e.button) return; c = under(e); x = e.clientX; y = e.clientY; hands.setPointerCapture(e.pointerId); hands.classList.add('is-held'); };
+    hands.onpointermove = (e) => { if (!c) return; w.hand(c, (e.clientX - x) * .5, (e.clientY - y) * .4); x = e.clientX; y = e.clientY; };
+    hands.onpointerup = hands.onpointercancel = () => { c = null; hands?.classList.remove('is-held'); }; hands.ondblclick = (e) => { const q = under(e); if (q) w.front(q); };
+    if (!$('#handsLook')) { const s = document.createElement('style'); s.id = 'handsLook'; s.textContent = '.hands{position:absolute;z-index:30;touch-action:pan-y;user-select:none}html .hands,html.has-site-cursor .hands{cursor:grab!important}html .hands.is-held,html.has-site-cursor .hands.is-held{cursor:grabbing!important}html.is-hand .site-cursor{opacity:0!important}'; document.head.append(s); } rest(); };
   // ---- the real pointer takes over the moment it comes in, and hands back when it leaves
   let back = 0; const own = (e) => e.isTrusted && e.pointerType !== 'touch';
   addEventListener('pointermove', (e) => { if (!own(e)) return; clearTimeout(back); if (!real) { real = true; at = [e.clientX, e.clientY]; card(null); halt(); tell({ playing: '', real: 1 }); if (finger) asTouch(false); const c = e.target.closest?.('.wg-card'); if (c) send('pointerenter', c); } }, true);
@@ -71,7 +81,7 @@
   document.addEventListener('click', (e) => { const a = e.target.closest?.('a'); if (a && a.getAttribute('href') === '#' && !a.closest('.wg-card')) { e.preventDefault(); e.stopPropagation(); } }, true);
   addEventListener('click', (e) => { if (e.target.closest?.('a')) { e.preventDefault(); if (e.isTrusted && e.target.closest('.wg-card')) tell({ note: 'On your site this opens the case study' }); // the scroll event makes the cursor look again at what is under it
     if (e.isTrusted) setTimeout(() => { C.release(); dispatchEvent(new Event('scroll')); }, 1200); } });
-  addEventListener('keydown', (e) => { if (e.isTrusted && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Escape' || e.key.toLowerCase() === 'f')) tell({ key: e.key === 'Escape' ? 'Escape' : 'f' }); }); // full screen keys work with the mouse on the page too
+  addEventListener('keydown', (e) => { if (e.isTrusted && !e.metaKey && !e.ctrlKey && !e.altKey && !/^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName) && (e.key === 'Escape' || /^[fp]$/i.test(e.key))) tell({ key: e.key === 'Escape' ? 'Escape' : e.key.toLowerCase() }); }); // full screen keys work with the mouse on the page too
   addEventListener('keydown', (e) => { if (!e.isTrusted || !(e.metaKey || e.ctrlKey) || e.key.toLowerCase() !== 'z' || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return; e.preventDefault(); tell({ key: e.shiftKey ? 'redo' : 'undo' }); }); // and so do undo and redo
   addEventListener('contextmenu', (e) => { if (touch) e.preventDefault(); });
   // hold the work section in view while pictures and fonts above it settle, until he scrolls

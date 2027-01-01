@@ -79,3 +79,12 @@ Chadwick, 1 January: changing the speed does nothing. Three of the four sliders 
   CHECK: node speed.cjs
   EXPECT: speed passed
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=8d513892905f/16 entries; EXPECT=matched; output-sha256=e3e84ba68fb4015ad9c3d44a0412b4fff0ed56ac7ed8c5a624206cfd2156b689; output-bytes=236
+
+## Version 16: pause and turn by hand
+
+Chadwick, 1 January: a way to pause the turning and move the objects around, and when it is off they snap to what the settings say, to work on the phone and the laptop.
+
+- [x] E1: Paused, all three stand still and each can be dragged, the settings of the laptop and the phone still act, and off again each goes to how it is set to stand before it turns on, never backwards
+  CHECK: node pause.cjs
+  EXPECT: pause passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=84866bf488da/16 entries; EXPECT=matched; output-sha256=ec72b38061c4aa75536fc4aceb6759cdb0f871ad8c6dbb104e5e8f63a560c90c; output-bytes=13

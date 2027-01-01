@@ -203,3 +203,9 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 
 - [x] P1 The speed sliders seemed dead. Speed itself worked; the other three under it only showed while the page scrolled. They have their own tab now and the page scrolls by itself after a change.
 - [ ] Chadwick has felt version 15. Theirs to close.
+
+## After version 15, 1 January
+
+- [x] Q1 A pause for the turning, with each object turned by hand, and back to the settings when it is off.
+- [x] Q2 The phone could only change size. It has the same three stand sliders as the laptop now.
+- [ ] Chadwick has felt version 16. Theirs to close.

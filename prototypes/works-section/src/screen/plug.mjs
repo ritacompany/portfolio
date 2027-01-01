@@ -45,6 +45,22 @@ const LINES = [
   ["if (Math.abs(v) > .03) way = Math.sign(v);", "if (O.steady) way = 1; else if (Math.abs(v) > .03) way = Math.sign(v);"],
   // holds: the object under the mouse comes round and stays while the page scrolls, as it did until the cards began to wait. Only the white and the words wait
   ["const met = !!(c.over || c.auto || c.focus), goes", "const met = !!(c.over || c.auto || c.focus || (O.holds && window.CardWait?.under === c.el)), goes"],
-  ["let again = false; if (m.touch", "let again = false; for (const k of ['steady', 'holds']) if (m[k] !== undefined) O[k] = !!m[k]; if (m.touch"],
+  // paused: they stay as they are and a hand can turn each one, over what the settings say. Let go of the pause and each goes back to how it is set to stand, and turns on from there
+  ["function own(c) { return spins(c) || c.turn.t % 1 ? TURNS[O.turn](c.turn.t, O.rule.linger) : null; }", "function own(c) { const g = spins(c) || c.turn.t % 1 ? TURNS[O.turn](c.turn.t, O.rule.linger) : null, h = c.hand; return h && (h.x || h.y) ? { ...(g || { rx: 0, ry: 0, up: 0, back: 0 }), ry: (g ? g.ry : 0) + h.y, tilt: h.x } : g; }"],
+  ["return g ? [g.rx, g.ry, g.up].map(", "return g ? [g.rx, g.ry, g.up, g.tilt || 0].map("],
+  ["let speed = 0, busy = false; const at = cards.map((c) => inView(c) + slip / innerHeight), any", "let speed = 0, busy = false; if (O.pause || again1) return stopped(dt); const at = cards.map((c) => inView(c) + slip / innerHeight), any"],
+  ["let round = 0, pushed = 0,", `let again1 = 0; const HOME = .4, REST1 = .35; // seconds to go back, and to stand there before they turn on
+function stopped(dt) { let busy = false; pushed = fling = 0; drift = null; for (const c of cards) { inView(c); const b = c.back; if (!b) continue; b.t += dt; const e = 1 - (1 - Math.min(1, b.t / HOME)) ** 3; c.turn.set(mix(b.from, b.to, e)); c.hand = { x: b.x * (1 - e), y: b.y * (1 - e) }; if (b.t >= HOME) { c.turn.set(0); c.hand = c.back = null; } busy = true; }
+  if (!O.pause && !busy && (again1 += dt) > REST1) { again1 = 0; round = 0; for (const c of cards) { c.met = false; c.want = 0; c.off = c.from = alone() ? c.i * O.rule.behind : 0; c.late = 0; c.long = Math.max(1.5, c.off * 1.571 * O.rule.lap / (1 - O.rule.calm / 100) * 1.6); } } return busy || !O.pause; }
+const front = (c) => { const h = c.hand || { x: 0, y: 0 }, y = h.y - 360 * Math.round(h.y / 360); c.back = { t: 0, from: c.turn.t, to: Math.round(c.turn.t), x: h.x, y }; };
+stats.pause = (on) => { if (!!on === !!O.pause) return; O.pause = !!on; if (!on) { cards.forEach(front); again1 = 1e-6; } kick(); }; stats.front = (el) => { if (O.pause) { cards.filter((c) => !el || c.el === el).forEach(front); kick(); } };
+stats.hand = (el, dx, dy) => { const c = cards.find((q) => q.el === el); if (!c || !O.pause) return; c.back = null; const h = c.hand || { x: 0, y: 0 }; c.hand = { x: clamp(h.x + dy, -60, 60), y: h.y + dx }; kick(); };
+let round = 0, pushed = 0,`],
+  ["`perspective(${(high * 2.35).toFixed(0)}px) translateY(${(-up).toFixed(2)}px) rotateY(", "`perspective(${(high * 2.35).toFixed(0)}px) translateY(${(-up).toFixed(2)}px) rotateX(${-(g?.tilt || 0)}deg) rotateY("],
+  ["flat.style.transform = p || tip", "flat.style.transform = g?.tilt || p || tip"],
+  // how the phone is set to stand, over how the site has it
+  ["sh = O.move === 'shared', g = own(c), site = window.__siteValues,", "sh = O.move === 'shared', P = O.phone, set1 = P && (P.lean || P.tip || P.side), g = own(c) || (set1 ? { rx: 0, ry: 0, up: 0 } : null), site = window.__siteValues,"],
+  ["Q.multiply(round(0, 1, g.ry)); Q.multiply(round(1, 0, g.rx)); }", "Q.multiply(round(0, 1, g.ry + (P?.side || 0))); Q.multiply(round(1, 0, g.rx)); if (P?.tip) Q.premultiply(round(1, 0, P.tip)); if (P?.lean) Q.premultiply(by.setFromAxisAngle(axis.set(0, 0, 1), rad(P.lean))); if (g.tilt) Q.premultiply(round(1, 0, g.tilt)); }"],
+  ["let again = false; if (m.touch", "let again = false; if (m.phone) O.phone = m.phone; for (const k of ['steady', 'holds']) if (m[k] !== undefined) O[k] = !!m[k]; if (m.touch"],
 ];
 export const plug = (s) => { for (const [a, b] of LINES) { if (s.split(a).length !== 2) throw new Error('home.js of the turntable changed, so look again: ' + a); s = s.replace(a, () => b); } return s.replaceAll("from './rule.js'", "from '../../work-animations/src/rule.js'").replaceAll("from './turns.js'", "from '../../work-animations/src/turns.js'"); };

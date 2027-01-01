@@ -58,7 +58,8 @@ The abstract shapes come from the private swipe repo when it is beside this one.
 - Words: Loading bar, with the arrow flickering.
 - Scroll: the mouse wheel at top speed 2 and weight 5, which moves like the trackpad in Chadwick's video of 30 December. The trackpad and what a scroll does to the objects are left alone: `checks/feel.cjs` holds both to the version they liked.
 - The laptop itself: Slim, fixed top, standing a bit off. Position, colours and glow are under Laptop. Another laptop brings its own.
-- One steady speed for all three, .04 of a turn apart. "Slows down when it faces you" is at 0, under Objects, Speed. What a scroll adds has its own tab, Scroll, and the page scrolls by itself after each change there, because nothing of it shows on a still page. After the mouse has held one it goes round to its place in one move, within about three seconds.
+- One steady speed for all three, .04 of a turn apart. "Slows down when it faces you" is at 0, under Objects, Speed. What a scroll adds has its own tab, Scroll, and the page scrolls by itself after each change there, because nothing of it shows on a still page.
+- Pause (or P) stops all three and each can be dragged round. Double click or Straighten puts them back. The settings still act, and turning them on again brings each to how it is set to stand first. What a hand does is never saved. The phone has its own stand under Objects, Phone. After the mouse has held one it goes round to its place in one move, within about three seconds.
 - Laptop: look B, Action Hub's week on the green gradient with noise. Chadwick, 30 December: "2 kind of looks cool i mean B".
 
 Left behind from the older tools: the label over a card and all that was set on it (abstract shape 294, 189 px, black), the arrivals and films of the works section tool, and pasting a laptop from the designer (none was saved there).
