@@ -21,3 +21,4 @@
 /* inside claude.ai a button of its own floats over the bottom middle */
 @media (min-width:901px){html.embed:not(:has(:fullscreen)) .over{bottom:66px}}
 .partbar{grid-template-columns:repeat(5,auto)!important}.partbar button{padding:0 2px}
+.clr .nl small{display:block;font-size:12px;color:var(--dim)}
