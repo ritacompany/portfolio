@@ -16,3 +16,7 @@
 @media (max-width:480px){.over #slow{display:none!important}}
 #version{color:var(--muted);font-size:13px;white-space:nowrap;margin-right:12px}
 @media (max-width:900px){#version{display:none}}
+
+.subhead{margin:22px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-size:13px;font-weight:500;color:var(--text)}
+/* inside claude.ai a button of its own floats over the bottom middle */
+@media (min-width:901px){html.embed:not(:has(:fullscreen)) .over{bottom:66px}}

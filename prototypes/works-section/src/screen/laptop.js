@@ -33,6 +33,8 @@ export class FreeLaptop extends Turning {
   setScreen(S) { this.player.set(S); const k = BACK.map((q) => this.player.S[q]).join(); if (k !== this.back) { this.back = k; this.get(); } this.shown = ''; this.fresh?.(); }
   get() { const bg = wallpaper(this.player.S, this.shape || 1.54); this.big = kit(this.art, bg); this.tiny = kit(this.art, bg, true); this.shown = ''; }
   // how far the screen is turned from your eye, in degrees, worked out from the pose and not from the last picture
+  // from how it stands at rest to how it stands highlighted, each angle on its own
+  pose(S, hover = 0, look = null) { const h = S.high; if (!h || !hover) return super.pose(S, hover, look); const m = (a, b) => a + (b - a) * hover; return super.pose({ ...S, lean: m(S.lean, h.lean), tip: m(S.tip, h.tip), turn: m(S.turn, h.side), hoverTurn: 0 }, 0, look); }
   // tipped by hand while paused, as seen from the front and round its own middle
   frame(S, hover = 0, look = null, close = 1) { const f = super.frame(S, hover, look, close), t = this.own?.tilt; if (!t) return f; const m = this.mid.clone().multiplyScalar(f.sc), was = m.clone().applyQuaternion(f.q); f.q = f.q.clone().premultiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(t))); this.pivot.position.add(was).sub(m.applyQuaternion(f.q)); return f; }
   away(S, own) { const lid = this.groups.lid; lid.updateMatrix(); const q = this.pose(S, 0), a = new THREE.Quaternion(), n = new THREE.Vector3(0, 0, 1).transformDirection(lid.matrix); if (own) q.multiply(a.setFromAxisAngle(new THREE.Vector3(0, 1, 0), THREE.MathUtils.degToRad(own.ry))).multiply(a.setFromAxisAngle(new THREE.Vector3(1, 0, 0), THREE.MathUtils.degToRad(own.rx))); return THREE.MathUtils.radToDeg(n.applyQuaternion(q).angleTo(this.camera.position.clone().sub(this.mid))); }
@@ -41,3 +43,7 @@ export class FreeLaptop extends Turning {
   show() { if (!this.big) return; const P = this.player, key = P.name; if (key === this.shown) return; this.shown = key; this.drawn++; draw(this.ink, this.screen.width, this.screen.height, P.t, P.S, this.big, P.content); this.tex.needsUpdate = true; draw(this.dot, 32, 24, P.t, P.S, this.tiny, P.content); this.small = this.dot.getImageData(0, 0, 32, 24).data; this.airKey = ''; }
   get moment() { return this.shown; }
 }
+
+// the three angles that make an object stand as it does now: side round its own height, then tip, then lean, with the turn and the hand in it. rest: what the
+// model itself already stands at, which comes between its stand and its turn
+export function standing(A, g, rest) { const V = (x, y, z) => new THREE.Vector3(x, y, z), r = THREE.MathUtils.degToRad, by = (v, d) => new THREE.Quaternion().setFromAxisAngle(v, r(d)), X = V(1, 0, 0), Y = V(0, 1, 0), q = by(X, g.tilt || 0).multiply(by(V(0, 0, 1), A.lean)).multiply(by(X, A.tip)).multiply(by(Y, A.side)), own = by(Y, g.ry || 0).multiply(by(X, g.rx || 0)); if (rest) own.premultiply(rest).multiply(rest.clone().invert()); const e = new THREE.Euler().setFromQuaternion(q.multiply(own), 'ZXY'), d = (v) => Math.round(THREE.MathUtils.radToDeg(v) * 10) / 10; return { lean: d(e.z), tip: d(e.x), side: d(e.y) }; }

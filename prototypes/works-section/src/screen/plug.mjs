@@ -2,7 +2,7 @@
 // file changes. Plugging this in for good means making these edits there.
 const LINES = [
   // the laptop's screen: it rests on the M and plays while the card is highlighted. Without a mouse the card in the middle of the window counts as that
-  ["import { FreeLaptop, Laptop, TODAY, clean, renderer } from './laptop.js';", "import { FreeLaptop, Laptop, TODAY, clean, renderer } from './screen/laptop.js';"],
+  ["import { FreeLaptop, Laptop, TODAY, clean, renderer } from './laptop.js';", "import { FreeLaptop, Laptop, TODAY, clean, renderer, standing } from './screen/laptop.js';"],
   ['w, h, c.o.v.toFixed(3), stats.look].join()', 'w, h, c.o.v.toFixed(3), stats.look, L.moment].join()'],
   ['busy ||= going; let by = false;', "busy ||= going; if (L) { const away = L.away(O.laptop, own(lap)), r = lap.el.getBoundingClientRect(), near = Math.abs(r.top + r.height / 2 - innerHeight / 2) < innerHeight * .28; busy = L.play(reduced ? 0 : dt * O.rate / 1000, { on: lap.on, away: lap.met && Math.abs(lap.turn.t - lap.goal) * 360 < 4 ? 0 : away /* set to stand far from straight it never faces you: then it starts once it has come round */, still: reduced, lit: O.touch ?? !mouse ? near && away < 75 : !!(lap.over || lap.auto || lap.focus) }) || busy; } let by = false;"],
   ["toggle('is-hover', !!(c.over || c.auto)); if (reduced) return;", "toggle('is-hover', !!(c.over || c.auto)); if (reduced) { kick(); return; }"],
@@ -21,11 +21,16 @@ const LINES = [
   // thin light along its edges comes on. And the glow goes with a card that is not dark: light in the air does not show in a bright room. It comes back once the card is dark again
   ["const behind = back * back * dark(S.cBack), more = 1 + O.rule.behindLight * behind; S.fill *= more; S.light *= more;", "const behind = back * back * dark(S.cBack), night = clamp(1 - 1.25 * c.h.v) ** 3; S.glowHaze *= night; S.glowRoom *= night;"],
   // the objects' sizes, over what the site gives them. The two that are drawn by the graphics card get more pixels, so bigger is not blurry
-  ["const O = { turn: 'spin',", "const O = { size: { lap: 1, square: 1, phone: 1 }, turn: 'spin',"],
+  ["const O = { turn: 'spin',", "const ZERO = { lean: 0, tip: 0, side: 0 }, STAND = { rest: ZERO, high: { ...ZERO, side: RULE.turn }, grow: RULE.grow, y: 0, rise: 0 }, O = { stand: { framework: STAND, 'design-system': STAND, haven: STAND }, size: { lap: 1, square: 1, phone: 1 }, turn: 'spin',"],
   ["maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '' }); }", "maskImage: top + H < c.height - 2 ? 'linear-gradient(#000 88%, transparent)' : '', transform: O.size.lap === 1 ? '' : `scale(${O.size.lap})`, transformOrigin: `50% ${((lap.el.querySelector('.wg-card__kind').getBoundingClientRect().bottom + lap.el.querySelector('.wg-card__tags').getBoundingClientRect().top) / 2 - c.top - top).toFixed(1)}px` }); }"],
   ['[data-card=framework] > :not(canvas){position:relative;z-index:1}', '[data-card=framework] > :not(canvas){position:relative;z-index:1}:is([data-card=haven],[data-card=design-system]) > :is(.wg-card__head,.wg-card__kind,.wg-card__tags){position:relative;z-index:1}'],
   ['dpr = Math.min(devicePixelRatio, 2) / (stats.rough', 'dpr = Math.min(devicePixelRatio, 2) * Math.max(1, O.size.lap) / (stats.rough'],
-  ['s = sh ? size(p) : 1 + .035 * p, high', 's = (sh ? size(p) : 1 + .035 * p) * O.size.square, high'],
+  // where each object stands, at rest and while its card is highlighted, how much it grows and how high it sits. p is how far the highlight has come
+  ["size = (p) => 1 + O.rule.grow / 100 * p;", "size = (p, c) => 1 + O.stand[c.kind].grow / 100 * p, posed = (c, p) => { const { rest, high } = O.stand[c.kind]; return O.move === 'shared' ? { lean: mix(rest.lean, high.lean, p), tip: mix(rest.tip, high.tip, p), side: mix(rest.side, high.side, p) } : rest; }, lift = (c, p, e) => { const s = O.stand[c.kind], y = (s.y + (O.move === 'shared' ? s.rise * p : 0)) * (c.el.clientHeight || 507) / 507, v = y ? `0 ${(-y).toFixed(2)}px` : ''; if (e.style.translate !== v) e.style.translate = v; };"],
+  ["{ hoverTurn: O.rule.turn, hoverSize: 100 + O.rule.grow }", "{ high: O.stand.framework.high, hoverTurn: 0, hoverSize: 100 + O.stand.framework.grow }"],
+  ["if (!L || !W) return; const c = lap, p = dial(c),", "if (!L || !W) return; const c = lap, p = dial(c); lift(c, p, cv); const"],
+  ['s = sh ? size(p) : 1 + .035 * p, high', 's = (sh ? size(p, c) : 1 + .035 * p) * O.size.square, A = posed(c, p), high'],
+  ["const turned = (sh ? O.rule.turn * p : 0) + (g ? g.ry : 0),", "lift(c, p, flat); const turned = A.side + (g ? g.ry : 0),"],
   ['flat.style.transform = p || tip || turned || up ?', 'flat.style.transform = p || tip || turned || up || s !== 1 ?'],
   ['D.renderer.domElement.style.opacity = c.o.v; if (key === phoneAs)', "D.renderer.domElement.style.opacity = c.o.v; if (phoneSize !== O.size.phone) { phoneSize = O.size.phone; D.renderer.domElement.style.transform = phoneSize === 1 ? '' : `scale(${phoneSize})`; D.renderer.setPixelRatio(Math.min(devicePixelRatio, 2) * Math.max(1, phoneSize)); phoneAs = ''; } if (key === phoneAs)"],
   ["let D = null, REST = null, phoneAs = '',", "let phoneSize = 1, D = null, REST = null, phoneAs = '',"],
@@ -54,13 +59,19 @@ function stopped(dt) { let busy = false; pushed = fling = 0; drift = null; for (
   if (!O.pause && !busy && (again1 += dt) > REST1) { again1 = 0; round = 0; for (const c of cards) { c.met = false; c.want = 0; c.off = c.from = alone() ? c.i * O.rule.behind : 0; c.late = 0; c.long = Math.max(1.5, c.off * 1.571 * O.rule.lap / (1 - O.rule.calm / 100) * 1.6); } } return busy || !O.pause; }
 const front = (c) => { const h = c.hand || { x: 0, y: 0 }, y = h.y - 360 * Math.round(h.y / 360); c.back = { t: 0, from: c.turn.t, to: Math.round(c.turn.t), x: h.x, y }; };
 stats.pause = (on) => { if (!!on === !!O.pause) return; O.pause = !!on; if (!on) { cards.forEach(front); again1 = 1e-6; } kick(); }; stats.front = (el) => { if (O.pause) { cards.filter((c) => !el || c.el === el).forEach(front); kick(); } };
+// how an object stands this moment, with what the hand and the turn did, as the three angles of its settings. put: it stands there by its settings now, so the hand lets go at once
+stats.standing = (el) => { const c = cards.find((q) => q.el === el), g = own(c) || { ry: 0, rx: 0 }, p = dial(c); let A = posed(c, p); if (c === lap) { const s = O.laptop, h = O.stand.framework.high, k = O.move === 'shared' ? p : 0; A = { lean: mix(s.lean, h.lean, k), tip: mix(s.tip, h.tip, k), side: mix(s.turn, h.side, k) }; } return standing(A, g, c === phone ? REST : null); };
+stats.put = (el) => { const c = cards.find((q) => q.el === el); c.turn.set(0); c.hand = c.back = null; kick(); };
 stats.hand = (el, dx, dy) => { const c = cards.find((q) => q.el === el); if (!c || !O.pause) return; c.back = null; const h = c.hand || { x: 0, y: 0 }; c.hand = { x: clamp(h.x + dy, -60, 60), y: h.y + dx }; kick(); };
 let round = 0, pushed = 0,`],
-  ["`perspective(${(high * 2.35).toFixed(0)}px) translateY(${(-up).toFixed(2)}px) rotateY(", "`perspective(${(high * 2.35).toFixed(0)}px) translateY(${(-up).toFixed(2)}px) rotateX(${-(g?.tilt || 0)}deg) rotateY("],
-  ["flat.style.transform = p || tip", "flat.style.transform = g?.tilt || p || tip"],
+  ["`perspective(${(high * 2.35).toFixed(0)}px) translateY(${(-up).toFixed(2)}px) rotateY(", "`perspective(${(high * 2.35).toFixed(0)}px) translateY(${(-up).toFixed(2)}px) rotateX(${-(g?.tilt || 0)}deg) rotateZ(${-A.lean}deg) rotateX(${-A.tip}deg) rotateY("],
+  ["flat.style.transform = p || tip", "flat.style.transform = g?.tilt || A.lean || A.tip || p || tip"],
   // how the phone is set to stand, over how the site has it
-  ["sh = O.move === 'shared', g = own(c), site = window.__siteValues,", "sh = O.move === 'shared', P = O.phone, set1 = P && (P.lean || P.tip || P.side), g = own(c) || (set1 ? { rx: 0, ry: 0, up: 0 } : null), site = window.__siteValues,"],
-  ["Q.multiply(round(0, 1, g.ry)); Q.multiply(round(1, 0, g.rx)); }", "Q.multiply(round(0, 1, g.ry + (P?.side || 0))); Q.multiply(round(1, 0, g.rx)); if (P?.tip) Q.premultiply(round(1, 0, P.tip)); if (P?.lean) Q.premultiply(by.setFromAxisAngle(axis.set(0, 0, 1), rad(P.lean))); if (g.tilt) Q.premultiply(round(1, 0, g.tilt)); }"],
-  ["let again = false; if (m.touch", "let again = false; if (m.phone) O.phone = m.phone; for (const k of ['steady', 'holds']) if (m[k] !== undefined) O[k] = !!m[k]; if (m.touch"],
+  ["sh = O.move === 'shared', g = own(c), site = window.__siteValues,", "sh = O.move === 'shared', A = posed(c, p), set1 = A.lean || A.tip || O.stand.haven.rest.side, g = own(c) || (set1 ? { rx: 0, ry: 0, up: 0 } : null), site = window.__siteValues,"],
+  ["D.renderer.domElement.style.opacity = c.o.v;", "lift(c, p, D.renderer.domElement); D.renderer.domElement.style.opacity = c.o.v;"],
+  ["if (sh) Q.premultiply(round(0, 1, O.rule.turn * p)); else Q.premultiply(round(1, 0, site.phoneHoverTip * p));", "if (A.side) Q.premultiply(round(0, 1, A.side)); if (!sh) Q.premultiply(round(1, 0, site.phoneHoverTip * p)); if (A.tip) Q.premultiply(round(1, 0, A.tip)); if (A.lean) Q.premultiply(by.setFromAxisAngle(axis.set(0, 0, 1), rad(A.lean)));"],
+  ["D.pivot.scale.setScalar(sh ? size(p) :", "D.pivot.scale.setScalar(sh ? size(p, c) :"],
+  ["Q.multiply(round(0, 1, g.ry)); Q.multiply(round(1, 0, g.rx)); }", "Q.multiply(round(0, 1, g.ry)); Q.multiply(round(1, 0, g.rx)); if (g.tilt) Q.premultiply(round(1, 0, g.tilt)); }"],
+  ["let again = false; if (m.touch", "let again = false; if (m.stand) { O.stand = m.stand; drawnAs = phoneAs = ''; } for (const k of ['steady', 'holds']) if (m[k] !== undefined) O[k] = !!m[k]; if (m.touch"],
 ];
 export const plug = (s) => { for (const [a, b] of LINES) { if (s.split(a).length !== 2) throw new Error('home.js of the turntable changed, so look again: ' + a); s = s.replace(a, () => b); } return s.replaceAll("from './rule.js'", "from '../../work-animations/src/rule.js'").replaceAll("from './turns.js'", "from '../../work-animations/src/turns.js'"); };
