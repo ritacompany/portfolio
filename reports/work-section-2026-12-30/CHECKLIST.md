@@ -230,4 +230,5 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 ## After version 18, 1 January, evening
 
 - [x] U1 Why the phone seems to turn at another rate. Recorded with their settings: both go 38.6 degrees a second. The phone is 79 degrees behind by "Each one follows by", and it goes from 73 pixels wide to 12 while the laptop never gets narrower than 150. And a mistake of the pause: after "Turn again" the phone went at 15 degrees a second for six seconds. Repaired, measured at 39 from its first moment.
-- [ ] Version 19 is ready and not up yet, because Chadwick is working in the tool.
+- [x] Version 19 is up.
+- [ ] Chadwick has felt version 19. Theirs to close.
