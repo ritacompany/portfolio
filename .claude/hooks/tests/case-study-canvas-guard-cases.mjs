@@ -13,6 +13,10 @@ function projectWith(how = 'pass') {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'csgp-')), rc = path.join(dir, 'reference/test-cs/reader-check/r1');
   fs.mkdirSync(rc, { recursive: true }); fs.mkdirSync(path.join(dir, 'reference/test-cs/asks/source'), { recursive: true });
   fs.symlinkSync(path.join(repo, 'reference/cs2'), path.join(dir, 'reference/cs2')); fs.symlinkSync(path.join(repo, 'site'), path.join(dir, 'site'));
+  fs.mkdirSync(path.join(dir, 'reference/test-cs/versions'), { recursive: true });
+  fs.writeFileSync(path.join(dir, 'reference/test-cs/asks/source/brief.md'), '> this one should say what the system is before the parts');
+  const quote = how === 'fakebrief' ? 'make it sing for everyone who reads it' : 'say what the system is before the parts', stranger = how === 'thinbrief' ? '' : 'what the system is, why it exists and what he did';
+  if (how !== 'nobrief') fs.writeFileSync(path.join(dir, 'reference/test-cs/versions/the-system.md'), `# The system\n\n## Brief: ${how === 'otherbrief' ? 'The hero' : 'The system'}\n- What he wants: "${quote}"\n- A stranger can say: ${stranger}\n- Already turned down: a list of parts with no reason\n- Read for the sound: the Action Hub on the framework page\n\n## Points\n`);
   if (how === 'none') return dir;
   const L = ['The system', OK_HEAD, how === 'reworded' ? 'The page is built from containers the AI fills.' : BODY];
   fs.writeFileSync(path.join(rc, 'copy_num.txt'), L.map((x, i) => `V1.S${i + 1} ${x}`).join('\n'));
@@ -98,6 +102,10 @@ const cases = [
   ['publish_files: skipped reader check is refused too', run(good, 'sys-a.dc.html', true, 'none', 'publish_files'), 2],
   ['publish_files: a passing version goes through', run(good, 'sys-a.dc.html', true, 'pass', 'publish_files'), 0],
   ['edit_version: copy edited in place', run(good, 'sys-a.dc.html', true, 'pass', 'edit_version'), 2],
+  ['brief: none written', run(good, 'sys-a.dc.html', true, 'nobrief'), 2],
+  ['brief: written for another block', run(good, 'sys-a.dc.html', true, 'otherbrief'), 2],
+  ['brief: a line left empty', run(good, 'sys-a.dc.html', true, 'thinbrief'), 2],
+  ['brief: quotes something he never said', run(good, 'sys-a.dc.html', true, 'fakebrief'), 2],
   ['not a case study canvas', run(other, 'b.dc.html', false), 0],
 ];
 let ok = true;

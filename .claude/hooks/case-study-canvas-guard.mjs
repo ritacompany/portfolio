@@ -7,6 +7,7 @@
 //   3. every artboard sent keeps his block anatomy: no capitals except numbered sub point labels ("01. Progress"),
 //      headlines (40px) at exactly three lines at their width;
 //   7. three cold readers passed the exact words of the version being sent (his 23 Dec: "why would you skip the reader check?");
+//   8. the block has a brief: what he wants, what a stranger should get from it, what he turned down (his 1 Jan 2027 yes);
 //   4. its copy passes reference/cs2/check-copy.mjs (dashes, Oxford commas, quotes, AI vocabulary, colleague names).
 // Headline lines are estimated at 0.42em a character, calibrated on his built framework headlines (121 characters at 719px
 // and 135 at 842px are three lines each). The method itself lives in .claude/skills/case-study-canvas/SKILL.md. Tests: .claude/hooks/tests/case-study-canvas-guard-cases.mjs
@@ -15,6 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { readerCheck } from './lib-reader-check.mjs';
+import { briefCheck } from './lib-brief-check.mjs';
 
 let p; try { p = JSON.parse(fs.readFileSync(0, 'utf8')); } catch { process.exit(0); }
 const input = p.tool_input || {};
@@ -81,6 +83,12 @@ for (const [file, b] of boards) {
 if (!master) problems.push('No artboard titled Master. The master is the case study page that fills in as blocks are approved.');
 if (stray.length) problems.push(`Artboards that are neither the Master nor a version: ${stray.join(', ')}. Approved blocks go into the Master; only the block in work has versions, titled "<Block> · A" to "· C".`);
 if (blocks.size > 1) problems.push(`Versions of ${blocks.size} blocks are on the canvas (${[...blocks].join(', ')}). Work one block at a time.`);
+
+// 8. The block being sent had its brief before its versions
+{
+  const sending = new Set(sent.filter(f => /\.dc\.html$/.test(f)).map(f => ((((index.boards || {})[path.basename(f)] || {}).title || '').trim().match(/^(.+?)\s+·\s+[ABC]$/) || [])[1]).filter(Boolean));
+  for (const b of sending) { const r = briefCheck(process.env.CLAUDE_PROJECT_DIR || p.cwd || process.cwd(), b); if (r) problems.push(`${b}: ${r}`); }
+}
 
 // 3 and 4. Anatomy and copy on every artboard sent
 const pieces = [];
