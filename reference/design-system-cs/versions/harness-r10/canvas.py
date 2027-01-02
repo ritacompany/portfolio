@@ -35,9 +35,9 @@ i=t.index('<div style="width: 1440px'); z=t.index('</x-dc>')
 for f,o,H in(('a',out,HA),('b',outb,HB)):
     body=f'<div style="width: 1440px; min-height: {H}px; box-sizing: border-box; background: #000000; font-family: Satoshi, system-ui, sans-serif; display: flex; flex-direction: column">\n'+'\n'.join(o)+'\n</div>\n'
     open(f'{here}/harness-{f}.dc.html','w').write(t[:i]+body+re.sub(r'"height":\d+',f'"height":{H}',t[z:]))
-x=json.load(open(here+'/round-9.canvas.json')); bo=x['boards']; bo['harness-a.dc.html']['h']=HA; bo['harness-b.dc.html']={**bo['harness-a.dc.html'],'h':HB,'title':'The harness · B','x':-3040}; x['order']=['Main.dc.html','harness-a.dc.html','harness-b.dc.html']
-n=x['notes']; n['s-master']['text']='The harness, round 10, is to the left. My pick is A.'; n['harness-title'].update(text='The harness, round 10',x=-3040)
-n['harness-A']['text']='A, one section you step through\nOne headline, then smaller headers. Each one opens on a bolder first line while the same picture stays and different parts light up.\nLook at whether those first lines are strong enough without their own big headlines. The cycle and everything after it are below.'
-n['harness-B']={**n['harness-A'],'x':-3040,'text':'B, the short one\nOne headline, one picture and three short columns under it. Fewer words, rewritten to fit.\nLook at whether it says enough. Only the opening is here, since the rest would stay the same.'}
-x['noteOrder']=['s-master','harness-title','harness-B','harness-A']
+x=json.load(open(here+'/round-9.canvas.json')); bo=x['boards']; bo['harness-a.dc.html']['h']=HA; x['order']=['Main.dc.html','harness-a.dc.html']   # A picked 2 Jan; B stays here as a file only
+n=x['notes']; n['s-master']['text']='The harness, round 10, is to the left.'; n['harness-title']['text']='The harness, round 10'
+n['harness-A']['text']='A, one section you step through\nOne headline, then smaller headers that open on a bolder first line. The same picture stays and different parts light up.\nThe cycle, the checkpoint, the final say and how it changes are below, and their words are not approved yet.'
+n['harness-A']['y']=3932   # where the live canvas has it, 2 Jan
+x['noteOrder']=['s-master','harness-title','harness-A']
 json.dump(x,open(here+'/canvas.json','w'),indent=2,ensure_ascii=False)

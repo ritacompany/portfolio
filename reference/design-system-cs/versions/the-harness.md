@@ -612,3 +612,11 @@ Pick: A, because the parts light up as the words need them, which is what the sc
 Changed in the words since he said fine: the research line moved into the first part, "All of this is specific to Mondai" became "They're specific to Mondai", and in the cycle "The first round" and "My changes" are out, since one was the detail he called "not the point" and the other repeats the opening. "Facts it can look up" is out of the final say, since it isn't a decision. "Unless I say otherwise", his own words, went with "My changes".
 
 Covers: both carry what a harness is, the rules, the look, the decisions and his part. B leaves out the research and how mistakes carry over.
+
+### Round 10, A picked and on the canvas, 2 Jan
+
+"I think overall this makes sense and this is good ... So I guess that means I like A". Readers passed A's exact words. It replaced round 9 in the harness artboard, and B stays in `harness-r10/` only. Words and what each passage shows: `harness-r10/PASSAGES.md`. The live canvas had one change saved from the page, the artboard height (8508 to 8000), replaced by the new height.
+
+Chadwick is worried about the timing: that the text stays up long enough on scroll for nobody to feel they're speeding through it. He asked for a new session to work that out.
+
+Still to ask him: the words in the cycle, the checkpoint, the final say and how it changes. The Master has not been changed.

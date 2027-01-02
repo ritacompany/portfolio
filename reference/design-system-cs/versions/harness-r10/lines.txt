@@ -35,11 +35,3 @@ Fixes for small mistakes
 How it changes
 The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
 When a sprint ends we look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.
-The harness
-Designing Mondai with AI takes a lot of structure, and we built a harness to give it that structure.
-We set the rules
-I decide where a design is going. Before AI starts, we give it a brief and tell it when to stop and ask me.
-We built in our branding
-Without it, AI gives you the same generic look as every other site, which people call AI slop. We put our colours, type and layouts in, so new screens look like ours.
-We keep our decisions in it
-When one screen changes, others usually have to change with it. AI needs to know which ones, and why we made them that way.

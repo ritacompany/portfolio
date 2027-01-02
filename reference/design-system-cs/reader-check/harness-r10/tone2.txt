@@ -1,0 +1,2 @@
+NONE
+Yes. The writer names failures you mostly learn from regular use (parts made up instead of reused, dependent screens missed, a first version handed over as finished) and gives plain fixes for them, such as turning repeated feedback into a check.
