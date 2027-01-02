@@ -51,7 +51,8 @@ if (mode === 'pre') {
     //   for judgment work and for no mechanical work. Mechanical words only: refused as mislabelled. Both: refused,
     //   split the mechanical part into a Sonnet agent. Neither: refused, the brief names no such work.
     //   No model (a fork runs on the main model): refused.
-    // Every call that would run on the main model is logged to .claude/logs/agent-models.jsonl, kept in git.
+    // Every call that would run on the main model is logged to .claude/logs/agent-models.jsonl, kept in git. The repo is
+    // public, so the log holds no description, brief text or session id: time, model, Kind line, matched words, outcome.
     const model = String(inp.model || '').trim();
     const small = /\b(sonnet|haiku)\b/i.test(model);
     if (!small) {
@@ -66,8 +67,14 @@ if (mode === 'pre') {
       const strip = t => String(t || '').replace(/(^|\n)\s*Kind:[^\n]*/gi, '\n');
       const hits = (list, text) => [...new Set((list || []).flatMap(src => { const m = text.match(new RegExp('(?<![\\w-])(' + src + ')', 'gi')); return m ? m.map(x => x.toLowerCase()) : []; }))];
       const j = hits(lists.judgment, strip(inp.prompt)), m = hits(lists.mechanical, body);
+      // His fresh tester step (harness tool-defaults, 28 Dec) runs two testers on the main model, and taking
+      // screenshots is how they judge, so its prompt is judgment work whatever words it holds. It is known by the
+      // prompt's fixed opening line and still needs a named model.
+      const FRESH_TESTER = /^\s*You are the first person to use a tool before its owner does\./;
+      const fresh = FRESH_TESTER.test(strip(inp.prompt).replace(/^\s+/, ''));
       let reason = '';
       if (/\bopus\b/i.test(ask)) reason = '';
+      else if (fresh && model) reason = '';
       else if (!model) reason = 'Name a model: "sonnet" or "haiku" for mechanical work, the main model only with a Kind line for building, critique or judgment.';
       else if (!/^(building|critique|judgment)$/i.test(kind)) reason = 'The main model is for building, critique or judgment: add a line "Kind: building|critique|judgment", or pass model: "sonnet".';
       else if (j.length && m.length) reason = `Mixed brief: it asks for ${j.join(', ')} and for mechanical work (${m.join(', ')}). Split the mechanical part into a Sonnet agent.`;
@@ -76,7 +83,7 @@ if (mode === 'pre') {
       try {
         const logDir = path.join(root, '.claude/logs');
         fs.mkdirSync(logDir, { recursive: true });
-        fs.appendFileSync(path.join(logDir, 'agent-models.jsonl'), JSON.stringify({ at: new Date().toISOString(), session: p.session_id || '', model: model || '(none)', description: inp.description || '', kind: kindLine, judgment: j, mechanical: m, his_opus_ask: /\bopus\b/i.test(ask), outcome: reason ? 'refuse' : 'pass', reason }) + '\n');
+        fs.appendFileSync(path.join(logDir, 'agent-models.jsonl'), JSON.stringify({ at: new Date().toISOString(), model: model || '(none)', kind: kindLine, fresh_tester: fresh, judgment: j, mechanical: m, his_opus_ask: /\bopus\b/i.test(ask), outcome: reason ? 'refuse' : 'pass', reason }) + '\n');
       } catch {}
       if (reason) out({ hookSpecificOutput: { hookEventName: 'PreToolUse', permissionDecision: 'deny', permissionDecisionReason: reason } });
     }

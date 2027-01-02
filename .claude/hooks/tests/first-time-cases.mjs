@@ -89,9 +89,14 @@ check('label check: planted, make sure is not a request for work', denied(agentK
 const gamed = agentK('opus', 'Kind: building\nThe story tab for the concept editor, one slider per beat.', 'Story tab build');
 check('label check: planted, a judgment word in the description does not carry the brief', denied(gamed) && /names no building/.test(reasonOf(gamed)), reasonOf(gamed));
 check('label check: planted, a mechanical word in the description still catches a mislabel', denied(agentK('opus', 'Kind: critique\nReview the hero copy.', 'Screenshot each page')));
+// 2 Jan: his fresh tester step runs on the main model and takes screenshots to judge; the guard passes it.
+check('label check: the harness fresh tester prompt on the main model passes, with no Kind line', !denied(agentK('opus', FX.fresh_tester.text, 'Fresh tester')));
+check('label check: planted, the fresh tester prompt with no model is still refused', denied(agentK(undefined, FX.fresh_tester.text, 'Fresh tester')));
+check('label check: planted, the fresh tester line buried inside another brief does not excuse it', denied(agentK('opus', 'Kind: judgment\nScreenshot each page.\n' + FX.fresh_tester.text.split('\n')[0])));
 const logRows = fs.existsSync(logFile) ? fs.readFileSync(logFile, 'utf8').trim().split('\n').map(l => JSON.parse(l)) : [];
-const shotRow = logRows.find(r => r.description === 'Describe visuals');
-check('label check: every main model call is logged with time, session, description, Kind line, words matched and outcome', shotRow && shotRow.at && 'session' in shotRow && shotRow.kind === 'Kind: judgment' && shotRow.mechanical.includes('describe every visual') && shotRow.outcome === 'refuse');
+const shotRow = logRows.find(r => (r.mechanical || []).includes('describe every visual') && r.outcome === 'refuse');
+check('label check: every main model call is logged with time, model, Kind line, words matched and outcome', shotRow && shotRow.at && shotRow.model === 'opus' && shotRow.kind === 'Kind: judgment');
+check('label check: the public log holds no description, brief text or session id', logRows.length && logRows.every(r => !('description' in r) && !('session' in r) && !('prompt' in r)) && !fs.readFileSync(logFile, 'utf8').includes('Describe visuals'));
 check('label check: Sonnet calls are not logged', !logRows.some(r => r.model === 'sonnet'));
 check('label check: passes are logged too', logRows.some(r => r.outcome === 'pass' && r.judgment.length));
 check('cost guard: planted, a fourth agent in a turn is still refused', denied(agent([user('go'), tool('Agent', { model: 'sonnet' }), tool('Agent', { model: 'sonnet' }), tool('Agent', { model: 'sonnet' })], 'sonnet')));
