@@ -23,6 +23,10 @@ method and his block anatomy; a case study's own WORKING_LOOP adds only its spec
 **CS3 work (the design system case study):** load the case-study-canvas skill, then read
 `reference/design-system-cs/WORKING_LOOP.md` and the CS3 handoff it names. Do not open TRACKER.md or LEDGER.md for CS3 work either.
 
+**Rebus composer (also the rebus tool, rebus layout tool, free transform tool, board 51):** parked and kept in the private repo
+`ritacompany/Swipe`. Attach it if needed and run pickup on Swipe `branding/from-the-other-account/rebus-section/tools/rebus-composer/LEDGER.md`,
+nothing else first. Its code, pictures and saved boards never go in this public repo.
+
 **Rebus objects and personal brand:** the home is the private repo `ritacompany/Swipe`. Attach it if needed, read Swipe `branding/README.md` and
 nothing else first. `research_notes/Personal branding rebus/` here is older background. This repo is public: never copy anything from there into it.
 
