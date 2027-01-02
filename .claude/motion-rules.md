@@ -15,6 +15,22 @@ If a case study has a motion plan of its own, that plan wins wherever the two di
   layers) or has to leave the page.
 - Say which one at the top of the piece's style guide.
 
+## Which tool makes it (his yes, 22 Dec 2026)
+- **Live motion**: the page's own setup, site/js/motion.js. HyperFrames makes video, so it is never used here.
+- **Mockup clips and scroll scrubs**: scripts/render.mjs. HyperFrames was tried on the capacity card and gave the
+  same look at about the same speed (docs/motion/capacity-hyperframes/review_log.md).
+- **Produced videos**: HyperFrames. Case study teasers, social cuts, captioned or narrated walkthroughs, launch
+  films: anything with scenes, titles, captions, sound or a voice.
+
+Making a video in HyperFrames:
+- Load the hyperframes skill. It builds; these rules decide. Where the two differ, these win: the bans, real
+  product UI only, reference first, and his yes to the video.
+- Agree the storyboard with him before building. Search its ready made blocks before hand building an effect, and
+  drop any block that breaks a ban.
+- Projects live in site/motion-lab/<piece>/. Final render at 60 fps (`--fps 60`); its default is 30.
+- `check` passes with no errors, then the review loop below runs as for any clip.
+- Usage reporting to HeyGen stays off (HYPERFRAMES_NO_TELEMETRY in .claude/settings.json).
+
 ## Interactive pieces
 - Interactive UI motion, such as a hover or press effect on a button, gets a scripted pointer through window.seek(t) so it renders and reviews the same way, plus a live page he can use.
 - An interactive piece is never done until Chadwick has felt it on a published tuner page (the shipped code
@@ -52,6 +68,8 @@ If a case study has a motion plan of its own, that plan wins wherever the two di
 - Every clip is a pure function of time or scroll progress. window.seek(t) paints frame t.
 - No setTimeout, no carried state between frames, no CSS transitions in render mode. requestAnimationFrame
   only drives seek in live preview, never in render mode (window.__RENDER__ is true there).
+- A UI clip whose values swap in one frame renders with `--sub 1`. The default blur blends the old and new
+  values into one ghosted frame.
 - Never Math.random. Use rng(seed) or noise(x, seed) from site/lib/motion.js. The renderer fails any render
   that calls Math.random during a seek.
 - Scroll driven clips read progress from the scroll position, so the renderer can scrub them. Never a lagging

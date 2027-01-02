@@ -18,11 +18,16 @@ The one home for how a case study gets written. It is the CS2 loop of 26 Oct to 
 
 1. **He names the block and says what it needs.** Draft nothing he did not ask for. Start from the top of the page unless he names another.
 2. **Read first**: his notes on the canvas, the master text above the block (the block must read as the next sentence after it), the case study's handoff and context file, and his own words on the topic. Look up product facts in the Mondai repo; never from memory.
-3. **Points**: list what the block must say, A, B, C, each a decision: what was decided, what else was weighed and why it won, with its source. Save them in `reference/<case study>/versions/<block>.md` before any version is drafted.
+3. **Brief, then points.** Both go in `reference/<case study>/versions/<block>.md` before any version is drafted. The brief is half a page under `## Brief: <Block>`, with four lines; the guard refuses versions without it:
+   - `- What he wants:` what he said this section is for, quoted from his words. If he hasn't said, ask him one question before anything else: what's this section for, and what should someone get from it? If he has, don't ask.
+   - `- A stranger can say:` what someone who has never seen the product can say after reading: what the thing is, why it's there, what happens and what he does. The section says what the thing is before it names its parts.
+   - `- Already turned down:` what he has rejected here or in sections like it.
+   - `- Read for the sound:` the section of a built case study the writer read right before drafting.
+   Then the points that do that job, A, B, C, each with its source. A decision also says what else was weighed and why it won.
 4. **Versions A, B and C.** Every version carries every point. They differ in structure, layout, order and emphasis, never by dropping points. Each version's label has a Covers line naming its points. Count the images the points need (an interaction that is talked about gets shown) and pick a layout from his pool with that many image frames; no two versions in a round share a layout.
 5. **Checks before he sees it**, in this order: humanizer run as the skill on every line; the copy guards (they run on publish); the reader check, three Sonnet runs on all versions together (`reference/cs2/reader-check/README.md`). Say which ran.
 6. **Show him**: the chat message names the block, what to look at first and the link. One question at most.
-7. **His comments**: he talks through each version. Read his notes back as a numbered list before changing anything. The next round changes only what he talked about; versions he drops are deleted. Narrowing is the method working.
+7. **His comments**: he talks through each version. Read his notes back as a numbered list before changing anything. The next round changes only what he talked about; versions he drops are deleted. Narrowing is the method working. Once he likes the words, change single lines and leave the rest word for word.
 8. **Save every round**: the full text of every version into the versions file, then commit and push, so the other account can run the next round from GitHub.
 
 ## Block anatomy
@@ -39,7 +44,7 @@ Taken from his built pages (`site/mondai/framework/index.html`, `site/haven/inde
 
 ## Copy
 
-No quotes from anyone, no colleague names, no dashes, no Oxford commas, no process story (who asked whom, asking an AI). Plain spoken, for a stranger who has never seen the product. Every claim traces to `reference/`; mark what is asserted.
+No quotes from anyone, no colleague names, no dashes, no Oxford commas, no process story (who asked whom, asking an AI). Plain spoken, for a stranger who has never seen the product. People do things in the sentences ("we tell AI what the screen is for"), not the system ("AI receives a brief"). Every claim traces to `reference/`; mark what is asserted.
 
 ## What this replaces
 

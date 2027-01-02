@@ -17,8 +17,8 @@ import { RoomEnvironment } from '../vendor/three-0.170/addons/environments/RoomE
 const at = (f) => new URL(`../assets/work/${f}`, import.meta.url).href;
 const MODELS = { laptop: at('laptop.glb'), phone: at('phone.glb') };
 // the screens are his own pictures (his 15 Dec Send back): the green Mondai mark on the laptop (MKDAF.png) and
-// the Haven welcome screen on the phone (hvn.png)
-const SCREENS = { laptop: at('laptop-screen.webp'), phone: at('phone-screen.webp') };
+// the Haven welcome screen on the phone (hvn.png), since 2 Jan without the notch that was painted in it
+const SCREENS = { laptop: at('laptop-screen.webp'), phone: at('phone-screen-haven.webp') };
 const MODEL_CASE = { laptop: '#3e3b3f', phone: '#cdcdcd' };
 // his final values (page/js/defaults.js, 14 Dec); the hover timing is css/work-grid.css --wg-fade
 const S = {
@@ -239,10 +239,14 @@ function makeDevice(card, kind) {
     sample(d);
     finish(d);
     if (kind === 'laptop') setLid(d);
+    if (kind === 'phone') renderer.domElement.style.visibility = 'hidden'; // until it is dressed, so its old look never flashes
     media.prepend(renderer.domElement);
     d.ready = true; resize(); pose(d); draw();
     new ResizeObserver(() => { resize(); draw(); }).observe(media);
-    showScreen(d);
+    const shown = showScreen(d);
+    // the phone's look (the pick "Glossy", 2 Jan): js/phone-look.js. If it fails, the phone shows as it was
+    if (kind === 'phone') shown.then(() => import('./phone-look.js')).then((m) => m.dress(m.PICKED, { device: d, screen: SCREENS.phone }))
+      .catch(() => {}).then(() => { renderer.domElement.style.visibility = ''; });
   }, undefined, () => { renderer.dispose(); media.classList.remove('has-device'); }); // the frame's square comes back
 
   if (canHover && !still) {
