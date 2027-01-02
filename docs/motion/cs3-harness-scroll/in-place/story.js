@@ -13,12 +13,15 @@
     const whole = (n, s, { i = -1, lit = 0, u = 0, green = 0, t = 0, all = 0, rest = .42, way = 1 } = {}) => { const V = set(), P = cam(V.board), r = tint(board(V, V.board, poses((j) => (j === i ? { o: mix(rest, 1, lit), u, green } : { o: j < n ? 1 : rest, u: j < n ? 1 : 0 })), { o: 1, each: each(n, i, t), all }), all); return fly(trace(r, P, s, way), P, i, t); };
     // Words come from cues, not from the stretches: a cue starts while the camera is still going in and lasts until it is on its way back out (his note, 30 Dec: "as it's zooming in, honestly, like the text should fade in")
     const rest = (w, n, draw, x) => { if (cues.at(-1)?.w !== w) cue(w); add(n * R, "Words hold", draw, { w, ...x }); }, long = (n) => .35 + n * .011, slow = (n) => .8 + n * .015, words = (...t) => count(t.flat(3).join(" "));
-    const LIST = { tag: WORDS.intro.eyebrow, h: WORDS.intro.body[1], list: ALL.map((i) => W[i].eyebrow) };
+    // the names beside the whole board on the way between parts, and how far the work has got
+    const LIST = { tag: WORDS.intro.eyebrow, h: "", list: ALL.map((i) => W[i].eyebrow) };
     // the parts the camera goes into: his three, the ones with words of their own ("sure", 28 Dec)
     const CLOSE = { 1: 1, 6: 1, 8: 1 };
-    cue(LIST); move(2.6, "The ten parts light up in turn", (e) => { const V = set(), q = e * 10.6 - .3; return board(V, V.board, poses((j) => ({ u: 0, green: seg(q, j - .3, j + .2) * (1 - seg(q, j + .8, j + 1.5)) })), { o: 1, each: Array(10).fill(0), all: 0 }); }, { at: (e) => [Math.floor(e * 10.6 - .3 + 1), -1] });
-    rest(LIST, .5, () => whole(0, 0, { rest: 1, way: 0 }), { at: () => [10, -1] });
-    move(.8, "The path shows", (e) => whole(0, 0, { i: 0, lit: 1, rest: mix(1, .42, sine(e)), way: sine(e) }), { at: (e) => (e < .3 ? [10, -1] : [0, 0]) });
+    // the whole harness stays on screen while the page says what it is: all ten lit, then the parts each passage is about
+    const OFF = .22, lit = OPEN.steps.map((p) => KEYS.map((k) => (p.lit.includes(k) ? 1 : OFF))), FIRST = ALL.map((i) => (i ? .42 : 1));
+    const shine = (a, b, e, way = 0) => { const V = set(); return trace(board(V, V.board, poses((j) => ({ o: mix(a[j], b[j], sine(e)), u: 0 })), { o: 1, each: Array(10).fill(0), all: 0 }), cam(V.board), 0, way); };
+    STEPS.forEach((w, i) => { if (i) { cue(w, y + .1 * M); move(.6, "The light moves on the board", (e) => shine(lit[i - 1], lit[i], e)); } rest(w, long(words(w.h, w.b)), () => shine(lit[i], lit[i], 1)); });
+    cue(LIST, y + .2 * M); move(.8, "The path shows", (e) => shine(lit.at(-1), FIRST, e, sine(e)), { at: () => [0, 0] });
     ALL.forEach((i) => { name(i); const p = W[i];
       // o is how much of the rest shows, way how much of the path
       const at1 = (y0, u, g, { o = 0, way = 0, t = 1 } = {}) => { const r = tint(single(set(), y0, u, g, (j) => ({ o: (j < i ? 1 : .42) * o, u: j < i ? 1 : 0 }), { o, each: each(i, i, t), all: 0 }), 0); return fly(trace(r, r.P, i, way), r.P, i, t); };

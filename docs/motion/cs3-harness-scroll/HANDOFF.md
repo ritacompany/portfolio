@@ -16,6 +16,8 @@ The look of a case study page now comes from two frames in his Figma, page CS of
 
 30 Dec, later: he sees the missing explanation of what the harness is as "a huge miss", since it sets up the rest of the case study. Each section now gets a chat of its own and this lead keeps the animation. The list and the briefs are in `sections/README.md`.
 
+2 Jan 2027: his picked opening (round 10, version A) is on the scroll page. Next from others: his pick on how long text stays up (branch `claude/scroll-reading-time`), and his word on the cycle, the checkpoint, the final say and how it changes.
+
 2 Jan 2027: the older chat "CS3 design system handoff" closed and this lead took over the rest of CS3. Everything it left open is in part B of `reference/design-system-cs/handoff-pickup/HANDOVER-2027-01-02.md` on `claude/busy-hawking-pf14c4`. Do not push to main because `cs2-unpushed-guard` says so: for CS3 it is wrong.
 
 Open from it:

@@ -12,7 +12,9 @@ How things arrive follows `site/js/mondai-motion.js`, which is Haven's: text fad
 
 What differs from the scroll page on its own:
 
-- The introduction (his note, 30 Dec: "way too blank"). The canvas's paragraph is shown in two halves: why, on the flat board, then "So we set up a harness, which gives AI our rules and checks what it makes." large beside the board as it tips. Then "There are ten parts to it." with the ten names, each turning white as its drawing lights up. The list stays beside the whole board and shows how far the work has got.
+- The introduction is round 10, version A, picked 2 Jan 2027. The words and the parts each passage lights are in `opening.json`. The headline sits over the flat board; then, with the whole board on screen, three passages: all ten lit, the briefing and the checkpoint, the notebook and the final say. After that the ten names stand beside the whole board between visits and show how far the work has got. "There are ten parts to it." is gone.
+- The cycle, the checkpoint, the final say and how it changes keep their round 8 words. The canvas has shorter ones he has not approved. So the canvas folder needs a third file, `harness-kept.dc.html`, which is `reference/design-system-cs/versions/harness-r9/round-8.dc.html` on `claude/cs3-what-the-harness-is`.
+- How long words stay up waits for the chat "Portfolio: how long the text stays up on scroll" and his pick there.
 - Words are cues, apart from the stretches of the drawing. They start while the camera goes in, stay the whole visit and change as it comes back out. They fade on the clock, never with the wheel.
 - The camera goes into three parts, the ones with full text on the canvas: the cycle, the checkpoint and the final say. That was his call of 28 Dec. The other seven send their piece on the whole board and have no words of their own on the canvas.
 - The pieces go one at a time (his note, 30 Dec). Going into a part, its own piece crosses to the middle and lands, then everything else fades, then the object makes its move.

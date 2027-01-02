@@ -29,13 +29,15 @@ swap('<div id="track" aria-hidden="true"></div>', `</section><section class="cs"
 ${panel}`);
 
 // ---- the harness itself: no moment where all ten go at once, and each part brings its own piece in
-// The introduction, in the canvas's own sentences, each with its picture: why, on the flat board; what the harness is, as it tips; then the ten parts, lit in turn (story.js)
-swap('move(2.2, "Work goes round all ten", (e) => std(mix(tip[1], full, e))); hold(INTRO[1], () => std(full));', "hold(DEF, () => std(tip[1]));");
+// The introduction is his round 10, version A (opening.json): the headline over the flat board, then three passages beside the whole board, each with its own parts lit (story.js)
+const OPEN = JSON.parse(here("opening.json"));
+swap('move(2.2, "Work goes round all ten", (e) => std(mix(tip[1], full, e))); hold(INTRO[1], () => std(full));', "");
 swap('px Satoshi;letter-spacing:', 'px Satoshi;opacity:var(--in,1);letter-spacing:');
-swap("INTRO = [{ tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.headline, b: WORDS.intro.body[0] }", "SPLIT = WORDS.intro.body[0].indexOf(\"So we set up\"), DEF = { tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.body[0].slice(SPLIT), b: \"\", n: 45 }, INTRO = [{ tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.headline, b: WORDS.intro.body[0].slice(0, SPLIT).trim() }");
-swap('[139.25599670410156,"we tell it. So we set up a"],[164.8159942626953,"harness, which gives AI our"],[190.37600708007812,"rules and checks what it"],[215.93600463867188,"makes."]]', '[139.25599670410156,"we tell it."]]');
-swap('add(.45, "Pause on the board", () => opening(1, 0)); move(1.4, "The board tips up", (e) => opening(1, e)); }', 'add(1, "Pause on the board", () => opening(1, 0)); cue(DEF, y + .5 * 1.4 * M); move(1.4, "The board tips up", (e) => opening(1, e)); }');
-swap('hold(INTRO[0], () => std(1e-5)); move(1.4, "The board tips up"', 'hold(INTRO[0], () => std(1e-5)); cue(DEF, y + .5 * 1.4 * M); move(1.4, "The board tips up"');
+swap("INTRO = [{ tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.headline, b: WORDS.intro.body[0] }", `OPEN = ${JSON.stringify(OPEN)}, STEPS = OPEN.steps.map((p) => ({ tag: p.small, nick: "", h: p.lead, b: p.body.join("\\n\\n"), small: 1 })), INTRO = [{ tag: OPEN.eyebrow, nick: "", h: OPEN.headline, b: "" }`);
+// over the flat board: the headline breaks where it does on the canvas, and the column to the right of the board has gone with its words
+{ const a = s.indexOf('OPENING = ['), z = s.indexOf(', letters = (dy, o)', a), O = JSON.parse(s.slice(a + 10, z)); if (a < 0 || O.length !== 3 || O[1].lines.length !== 3) throw new Error("the opening"); O.pop(); ["A harness is everything around the AI that", "controls how it works and what it gets to", "decide."].forEach((t, i) => { O[1].lines[i][1] = t; }); O[0].lines[0][1] = OPEN.eyebrow; O[0].s[3] = "#90909d"; if (O[1].lines.map((l) => l[1]).join(" ") !== OPEN.headline) throw new Error("the headline"); s = s.slice(0, a + 10) + JSON.stringify(O) + s.slice(z); }
+swap('add(.45, "Pause on the board", () => opening(1, 0)); move(1.4, "The board tips up", (e) => opening(1, e)); }', 'add(1, "Pause on the board", () => opening(1, 0)); cue(STEPS[0], y + .5 * 1.4 * M); move(1.4, "The board tips up", (e) => opening(1, e)); }');
+swap('hold(INTRO[0], () => std(1e-5)); move(1.4, "The board tips up"', 'hold(INTRO[0], () => std(1e-5)); cue(STEPS[0], y + .5 * 1.4 * M); move(1.4, "The board tips up"');
 swap('let y = 0, stop = "The opening"; const add =', 'let y = 0, stop = "The opening"; const cues = [], cue = (w, a = y) => { if (cues.length) cues.at(-1).z = Math.min(cues.at(-1).z, a); cues.push({ w, a, z: 1e9 }); }, add =');
 { const a = s.indexOf("    // A's camera and filling screen, led by C's path."), z = s.indexOf("  return { plan: out, total: y }; }", a); if (a < 0 || z < 0) throw new Error("version D"); s = s.slice(0, a) + readFileSync(new URL("./story.js", import.meta.url), "utf8") + s.slice(z); }
 swap("return { plan: out, total: y }; }", "return { plan: out, total: y, cues }; }");

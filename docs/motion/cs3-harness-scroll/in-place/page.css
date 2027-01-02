@@ -19,7 +19,7 @@
 /* ---- words beside the drawing: they arrive on the page's own clock and stay */
 #say{opacity:1!important}#say>div{width:100%}#say .out{position:absolute;inset:0 0 auto 0;animation:say-out .3s linear forwards}@keyframes say-out{to{opacity:0}}@keyframes say-in{from{opacity:0}}
 #say .now .l{animation:say-in 1.4s cubic-bezier(.5,1,.89,1) calc(var(--wait) + var(--i)*.15s) both}
-#say b.sm:not(:first-child){margin-top:28px}#say b.sm+p{margin-top:10px}#say small+b.sm{margin-top:0}
+#say b.sm:not(:first-child){margin-top:28px}#say b.sm+p{margin-top:10px}#say small+b.sm{margin-top:0}#say small{color:#90909d}#say small+b.sm+p,#say b.sm:first-child+p{margin-top:18px}
 #say ul,#say ol{list-style:none;margin:0;padding:0;font-size:calc(18px*var(--w));line-height:1.6;color:#d2d2db}#say ul{margin-top:10px}#say ol{margin-top:26px;font-size:calc(20px*var(--w));line-height:1.7;font-weight:500}#say ol li{color:#7b7b86;transition:color .4s}#say ol li.done{color:#f2f1f8}#say ol li.at{color:#39f145}
 .stage.slim #say{position:relative!important;left:auto;right:auto;top:auto!important}.stage.slim #say .out{padding:4px 20px}.stage.slim #say ol{columns:2;column-gap:24px;font-size:16px;margin-top:16px}.stage.slim #say ul{font-size:16px}
 @media(max-width:600px){#before p[style*="font-size: 40px"]{letter-spacing:-.04em}}
