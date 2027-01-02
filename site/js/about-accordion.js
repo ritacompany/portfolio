@@ -39,14 +39,25 @@ if (section) {
     range = (UNITS * vh) / 12;
     section.style.setProperty("--ab-range", range + "px");
     open = 1283 * s;
+    top = section.getBoundingClientRect().top + scrollY;
+    drawn = "";
   }
 
+  // The section's top on the page, measured with the sizes, so a frame reads only the scroll (17 Dec).
+  let top = 0;
   function progress() {
-    return range > 0 ? clamp01(-section.getBoundingClientRect().top / range) : 0;
+    return range > 0 ? clamp01((scrollY - top) / range) : 0;
   }
 
+  // Lenis and the page's own scroll event both call draw in a frame; the second call, and any frame where nothing
+  // moved, writes nothing.
+  let drawn = "";
   function draw() {
-    if (!live()) {
+    const on = live();
+    const key = on ? String(progress()) : "off";
+    if (key === drawn) return;
+    drawn = key;
+    if (!on) {
       panel.style.width = ""; label.style.flexBasis = ""; row.style.height = ""; section.style.removeProperty("--ab-line");
       if (header) header.style.transform = "";
       fades.forEach((el) => (el.style.opacity = "")); if (end) end.style.opacity = ""; return;
@@ -72,10 +83,12 @@ if (section) {
   desktop.addEventListener("change", update);
   reduced.addEventListener("change", update);
   if (document.fonts) document.fonts.ready.then(update);
+  // Anything above that changes height (images, the work devices) moves the section; measure again.
+  if ("ResizeObserver" in window) new ResizeObserver(update).observe(document.body);
 
   // The footer lives in the end panel, which only shows once the accordion has run, so a link to #contact goes to the
   // end of the section rather than to its top.
-  const toEnd = () => section.getBoundingClientRect().top + scrollY + range + 1;
+  const toEnd = () => top + range + 1;
   document.addEventListener("click", (e) => {
     const a = e.target.closest && e.target.closest('a[href="#contact"]');
     if (!a || !live()) return;

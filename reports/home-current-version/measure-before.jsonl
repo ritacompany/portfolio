@@ -1,0 +1,3 @@
+{"page":"/","reachedBottom":true,"frames":218,"p50":16.7,"p95":16.8,"p99":16.8,"slowFrames":2,"longTasks":1,"longMax":70,"layoutsPerFrame":0.46,"hitTestsPerFrame":0.55,"boxReadsPerFrame":1.19,"scriptMs":57,"layoutMs":14,"errors":[]}
+{"page":"/haven/","reachedBottom":true,"frames":786,"p50":16.7,"p95":16.8,"p99":83.4,"slowFrames":35,"longTasks":37,"longMax":564,"layoutsPerFrame":0.27,"hitTestsPerFrame":0.88,"boxReadsPerFrame":5.35,"scriptMs":476,"layoutMs":59,"errors":[]}
+{"page":"/mondai/framework/","reachedBottom":true,"frames":847,"p50":16.7,"p95":16.7,"p99":16.8,"slowFrames":0,"longTasks":0,"longMax":0,"layoutsPerFrame":2.18,"hitTestsPerFrame":0.89,"boxReadsPerFrame":1.12,"scriptMs":335,"layoutMs":137,"errors":[]}
