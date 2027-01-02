@@ -615,8 +615,8 @@ Covers: both carry what a harness is, the rules, the look, the decisions and his
 
 ### Round 10, A picked and on the canvas, 2 Jan
 
-"I think overall this makes sense and this is good ... So I guess that means I like A". Readers passed A's exact words. It replaced round 9 in the harness artboard, and B stays in `harness-r10/` only. Words and what each passage shows: `harness-r10/PASSAGES.md`. The live canvas had one change saved from the page, the artboard height (8508 to 8000), replaced by the new height.
+"I think overall this makes sense and this is good ... So I guess that means I like A". Readers passed A's exact words. It replaced round 9 in the harness artboard, and B stays in `harness-r10/` only. Words and what each passage shows: `harness-r10/PASSAGES.md`. The live canvas had one change saved from the page, the artboard height (8508 to 8000). It is kept, so there is some empty black under the content, which is 7136 high.
 
-Chadwick is worried about the timing: that the text stays up long enough on scroll for nobody to feel they're speeding through it. He asked for a new session to work that out.
+Chadwick is worried about the timing: that the text stays up long enough on scroll for nobody to feel they're speeding through it. He asked for a new session to work that out: "Portfolio: how long the text stays up on scroll", branch `claude/scroll-reading-time`.
 
 Still to ask him: the words in the cycle, the checkpoint, the final say and how it changes. The Master has not been changed.

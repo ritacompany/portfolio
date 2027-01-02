@@ -35,7 +35,8 @@ i=t.index('<div style="width: 1440px'); z=t.index('</x-dc>')
 for f,o,H in(('a',out,HA),('b',outb,HB)):
     body=f'<div style="width: 1440px; min-height: {H}px; box-sizing: border-box; background: #000000; font-family: Satoshi, system-ui, sans-serif; display: flex; flex-direction: column">\n'+'\n'.join(o)+'\n</div>\n'
     open(f'{here}/harness-{f}.dc.html','w').write(t[:i]+body+re.sub(r'"height":\d+',f'"height":{H}',t[z:]))
-x=json.load(open(here+'/round-9.canvas.json')); bo=x['boards']; bo['harness-a.dc.html']['h']=HA; x['order']=['Main.dc.html','harness-a.dc.html']   # A picked 2 Jan; B stays here as a file only
+# 8000 is the frame height saved on the live canvas, kept as it is; the content is shorter
+x=json.load(open(here+'/round-9.canvas.json')); bo=x['boards']; bo['harness-a.dc.html']['h']=8000; x['order']=['Main.dc.html','harness-a.dc.html']   # A picked 2 Jan; B stays here as a file only
 n=x['notes']; n['s-master']['text']='The harness, round 10, is to the left.'; n['harness-title']['text']='The harness, round 10'
 n['harness-A']['text']='A, one section you step through\nOne headline, then smaller headers that open on a bolder first line. The same picture stays and different parts light up.\nThe cycle, the checkpoint, the final say and how it changes are below, and their words are not approved yet.'
 n['harness-A']['y']=3932   # where the live canvas has it, 2 Jan
