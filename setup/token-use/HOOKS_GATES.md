@@ -19,9 +19,10 @@ Scope: every hook keeps its rule and its strictness; only when and how it speaks
   EXPECT: /^KIT CASES OK\s+RELAY CASES OK\s+TURN CASES OK\s+HARNESS TESTS OK/
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=d94143696b37/16 entries; EXPECT=matched; output-sha256=7adc3e0038e39072284891c6c8cd70d00bf204114f0f6c748e85a8d2e4749404; output-bytes=59
 
-- [ ] G4: the harness kit change is on harness main: first-touch delivers on Read
+- [x] G4: the harness kit change is on harness main: first-touch delivers on Read
   CHECK: d=$(mktemp -d) && git clone -q --depth 1 https://github.com/ritacompany/Claude-Harness "$d/h" && grep -q 'hookEventName: "PostToolUse", additionalContext: msg' "$d/h/kit/hooks/first-touch.mjs" && echo KIT_ON_MAIN
   EXPECT: KIT_ON_MAIN
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=516157d2309f/16 entries; EXPECT=matched; output-sha256=c8ae115fcdaa4bd26317222f3c255bf920b1d550b4160005fdff4ff45d5d28f4; output-bytes=12
 
 - [x] G5: HOOKS.md has a row for every hook wired in settings.json and every harness hook
   CHECK: node -e "const fs=require('fs');const t=fs.readFileSync('setup/token-use/HOOKS.md','utf8');const s=fs.readFileSync('.claude/settings.json','utf8');const names=[...new Set([...s.matchAll(/hooks\/([\w.-]+\.(?:mjs|sh|py))/g)].map(m=>m[1]).concat(['first-touch.mjs','brief.mjs','words.mjs','kit-relay.mjs','turn-check.mjs','unlazy-stop.sh','usage-guard.sh','auto-update.sh','portfolio-rules.md']))];const miss=names.filter(n=>!t.includes(n));if(miss.length){console.log('missing',miss);process.exit(1)}console.log('rows ok '+names.length)"
@@ -56,7 +57,8 @@ Scope: every hook keeps its rule and its strictness; only when and how it speaks
   EXPECT: LIVE_GAPS_CLOSED
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=0bbfdf2f1e14/16 entries; EXPECT=matched; output-sha256=a2719d64bad8268ae896d43799fc1625bedd569cd3fbdd4d85d002e755fa1f89; output-bytes=17
 
-- [ ] G12: the 2 Jan recheck clashes are fixed: the harness fresh tester prompt passes on the main model, it is refused with no model, and the public agent log holds no description or session id
+- [x] G12: the 2 Jan recheck clashes are fixed: the harness fresh tester prompt passes on the main model, it is refused with no model, and the public agent log holds no description or session id
   CHECK: node .claude/hooks/tests/first-time-cases.mjs | node -e "const t=require('fs').readFileSync(0,'utf8');const n=['the harness fresh tester prompt on the main model passes, with no Kind line','planted, the fresh tester prompt with no model is still refused','planted, the fresh tester line buried inside another brief does not excuse it','the public log holds no description, brief text or session id'];const ok=n.filter(x=>t.includes('ok   label check: '+x));console.log(ok.length===4&&/FIRST_TIME_CASES_PASS/.test(t)?'RECHECK_FIXED':'RECHECK_OPEN '+ok.length)"
   EXPECT: RECHECK_FIXED
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio; path=516157d2309f/16 entries; EXPECT=matched; output-sha256=f36a63fd6cbe9eaf4e357331342385f67f6ac852e3aba3076b2876911a52c3b3; output-bytes=14
 
