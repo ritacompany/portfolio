@@ -1,0 +1,107 @@
+{
+ "from": "the CS3 canvas, project/Master-2.dc.html, approved 2 Jan 2027 (reference/design-system-cs/versions/harness-r10/PASSAGES.md on claude/cs3-what-the-harness-is). Copied, not written here. lit names the parts that stay lit.",
+ "eyebrow": "The harness",
+ "headline": "A harness is everything around the AI that controls how it works and what it gets to decide.",
+ "steps": [
+  {
+   "small": "",
+   "lead": "Designing with AI takes a lot of structure.",
+   "body": [
+    "Without it, mistakes end up in one screen and get carried into the next, and they're hard to untangle later.",
+    "I set the direction, and before AI starts we tell it what it has to know, how we want the job done and when to stop and ask. We also have it look at how other products have done the same kind of screen. We check the work along the way, then I go through it and change what isn't right."
+   ],
+   "lit": [
+    "net",
+    "cycle",
+    "clip",
+    "tools",
+    "book",
+    "baton",
+    "gate",
+    "car",
+    "stamp",
+    "dials"
+   ]
+  },
+  {
+   "small": "How a screen looks",
+   "lead": "Without direction, AI gives every product the same generic look. People call it AI slop.",
+   "body": [
+    "It's the same few fonts and purple gradients on a layout you'd see on any other site.",
+    "We built Mondai's branding into our harness, along with how we put screens together, so a new screen feels like it belongs with the rest."
+   ],
+   "lit": [
+    "clip",
+    "gate"
+   ]
+  },
+  {
+   "small": "How a screen works",
+   "lead": "When I change how one part of Mondai works, the screens that depend on it have to change too.",
+   "body": [
+    "AI tends to miss those, or it leaves out a step someone needs. If it doesn't know why we designed something a certain way, it guesses.",
+    "I work out how everything connects, and we put those decisions in the harness for AI to work from. They're specific to Mondai, so we had to build the harness ourselves."
+   ],
+   "lit": [
+    "book",
+    "stamp"
+   ]
+  }
+ ],
+ "parts": {
+  "cycle": {
+   "headline": "AI would hand me its first version as if it were finished, and there was usually more to do.",
+   "body": [
+    "It usually takes a few rounds of my notes before a screen is right."
+   ],
+   "items": []
+  },
+  "gate": {
+   "headline": "AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.",
+   "body": [
+    "A made up button is easy to miss when the colours and type around it are right."
+   ],
+   "items": [
+    [
+     "What we check",
+     "The basics that make a screen look like Mondai: the buttons, the spacing and the text styles."
+    ],
+    [
+     "Adding new checks",
+     "If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it."
+    ]
+   ]
+  },
+  "stamp": {
+   "headline": "There are decisions I always want to make myself, so AI has to know which ones to bring to me.",
+   "body": [
+    "If it's a question of taste, I get a few options and I choose from those.",
+    "A lot of other questions don't need me, because we've already settled them in past work."
+   ],
+   "lists": [
+    [
+     "Decisions I make",
+     [
+      "How a screen looks and feels",
+      "How the product works",
+      "Anything that's hard to undo"
+     ]
+    ],
+    [
+     "Decisions AI makes",
+     [
+      "Small choices once I've set a direction",
+      "Fixes for small mistakes"
+     ]
+    ]
+   ]
+  }
+ },
+ "loop": {
+  "eyebrow": "How it changes",
+  "headline": "The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.",
+  "body": [
+   "When a sprint ends we look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts."
+  ]
+ }
+}

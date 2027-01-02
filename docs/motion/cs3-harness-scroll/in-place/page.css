@@ -1,0 +1,34 @@
+/* ---- his Framework CS Master, 30 Dec: header, and the type every section shares */
+@font-face{font-family:Satoshi;font-weight:700;src:url(data:font/woff2;base64,__SATOSHI700__) format("woff2")}
+.cs .cs-nav{display:flex;align-items:center;height:52px;padding:0 40px}.cs-nav>img{width:47.36px;height:14.04px;flex:none}.cs-nav .who{margin-left:302px;font-size:16px;font-weight:500;line-height:1.4;color:#7b7b86;white-space:nowrap}
+.cs-nav nav{margin-left:auto;display:flex;gap:32px}.cs-nav nav span{display:flex;align-items:center;gap:4px;font-size:14px;line-height:1;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#e8e7ee}.cs-nav nav img{width:12px;height:12px}
+.hero{--side:40px}.hero p,.hero h1{margin:0;text-box:trim-both cap alphabetic}
+.hero .hd{padding:112px var(--side) 24px;border-bottom:1px solid #1d1d21;display:flex;flex-direction:column;gap:80px}
+/* one line at every width: 164 where it fits, then as large as the line allows. The words are 8.277 of their own size wide */
+.cs .hero h1{height:153px;margin-left:-18px;font-size:164px;font-weight:500;line-height:.98;letter-spacing:-.06em;text-transform:uppercase;white-space:nowrap;color:#e8e7ee}
+.hero .hd>div{display:flex;gap:143px}.hero .hd>div>div{display:flex;flex-direction:column;gap:16px}.hero .hd p{font-size:16px;line-height:1.4;font-weight:500;color:#f2f1f8}.hero .hd p:first-child{font-size:12px;font-weight:400;letter-spacing:.1em;text-transform:uppercase;color:#90909d}
+.hero .ld{padding:64px var(--side) 72px;border-bottom:1px solid #121214;display:flex;gap:145px}.hero .ld>div{flex:none;width:473px;display:flex;flex-direction:column;gap:40px}.hero .ld>div:first-child{width:440px;gap:32px}
+.hero .ld p{font-size:16px;line-height:1.4;font-weight:500;color:#f2f1f8}.hero .ld p+p{color:#90909d}.hero .ld>div:first-child p{font-size:24px;line-height:1.16;letter-spacing:-.04em;color:#f2f1f8}
+/* Body/16, Heading/20 and the rule between sections, as they are in the master now */
+#before>div:not(.hero){border-bottom:1px solid #1d1d21;padding-top:64px!important;padding-bottom:164px!important;height:auto!important}#before>div:last-child{border-bottom:0}
+#before>div:not(.hero) p[style*="font-size: 16px"]{font-weight:500;letter-spacing:0!important;line-height:1.4!important}#before h2{color:#7b7b86!important}#before h2,#before h3{letter-spacing:-.02em;line-height:1.32!important}
+@container (max-width:1439px){.cs .hero h1{height:auto;margin-left:-.09em;font-size:min(164px,calc((100cqi - 2*var(--side))/8.2))}.hero .ld{gap:clamp(40px,calc(100cqi - 993px),145px)}}
+@container (max-width:1039px){.hero .ld{flex-direction:column;gap:56px}.hero .ld>div,.hero .ld>div:first-child{width:auto;max-width:560px}.cs-nav .who{margin-left:15cqi}}
+@container (max-width:940px){.cs .cs-nav{padding:0 20px}.hero{--side:20px}.hero .hd{padding-top:88px;gap:64px}.hero .hd>div{gap:clamp(28px,8cqi,143px)}#before>div:not(.hero){padding-top:64px!important;padding-bottom:88px!important}}
+@container (max-width:600px){.cs-nav .who{display:none}.cs-nav nav{gap:20px}.hero .hd{padding-top:72px;gap:48px}.hero .hd>div{flex-wrap:wrap;gap:24px 40px}}
+/* ---- words beside the drawing: they arrive on the page's own clock and stay */
+#say{opacity:1!important}#say>div{width:100%}#say .out{position:absolute;inset:0 0 auto 0;animation:say-out .3s linear forwards}@keyframes say-out{to{opacity:0}}@keyframes say-in{from{opacity:0}}
+#say .now .l{animation:say-in 1.4s cubic-bezier(.5,1,.89,1) calc(var(--wait) + var(--i)*.15s) both}
+#say b.sm:not(:first-child){margin-top:28px}#say b.sm+p{margin-top:10px}#say small+b.sm{margin-top:0}#say small{color:#90909d}#say small+b.sm+p,#say b.sm:first-child+p{margin-top:18px}
+#say ul,#say ol{list-style:none;margin:0;padding:0;font-size:calc(18px*var(--w));line-height:1.6;color:#d2d2db}#say ul{margin-top:10px}#say ol{margin-top:26px;font-size:calc(20px*var(--w));line-height:1.7;font-weight:500}#say ol li{color:#7b7b86;transition:color .4s}#say ol li.done{color:#f2f1f8}#say ol li.at{color:#39f145}
+.stage.slim #say{position:relative!important;left:auto;right:auto;top:auto!important}.stage.slim #say .out{padding:4px 20px}.stage.slim #say ol{columns:2;column-gap:24px;font-size:16px;margin-top:16px}.stage.slim #say ul{font-size:16px}
+@media(max-width:600px){#before p[style*="font-size: 40px"]{letter-spacing:-.04em}}
+@property --in{syntax:"<number>";inherits:true;initial-value:1}
+/* ---- arriving, as on his case study pages: text fades, pictures open from the top */
+@media(prefers-reduced-motion:no-preference){html.enters .in-t:not(.shown){opacity:0}html.enters .in-m:not(.shown){clip-path:inset(0 0 100% 0)}html.enters #art{--in:0}html.enters #art.read{--in:1;transition:--in 1.4s cubic-bezier(.5,1,.89,1)}}
+@media(prefers-reduced-motion:reduce){#say .now .l,#say .out{animation-duration:0s;animation-delay:0s}}
+/* the drawing goes dark behind the words, so a room passing under them never crosses a line of text */
+#stage:not(.slim) #real::after{content:"";position:absolute;top:0;bottom:0;right:0;left:57%;background:linear-gradient(90deg,transparent,#000 11%);opacity:0;transition:opacity .5s;pointer-events:none}#stage.said:not(.slim) #real::after{opacity:1}#say{z-index:1}
+
+/* words still to be written: a dashed box, as his canvas marks a missing picture */
+#say .now.stand b,#say .now.stand p{color:#90909d}#say .now.stand{outline:1px dashed #4a4a52;outline-offset:20px;border-radius:2px}.stage.slim #say .now.stand{outline-offset:-4px;padding:12px}
