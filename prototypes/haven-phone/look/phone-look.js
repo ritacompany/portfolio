@@ -29,7 +29,7 @@ export const HAVEN = { ...TODAY, top: 'right' };
 const M = (name, metal, shine, polish = 0, shift = 0, pat = '', amount = .5, size = 1, second = '', sheen = 0) => ({ name, metal, shine, polish, shift, pat, amount, size, second, sheen });
 export const MATERIALS = {
   soft: M('Soft aluminium', .918, .33), frosted: M('Frosted glass', 0, .33), satin: M('Satin aluminium', 1, .7), steel: M('Polished steel', 1, .97),
-  titanium: M('Brushed titanium', 1, .66, 0, 0, 'brushed', .6), glass: M('Glossy glass', .4, .95, 1), ribbed: M('Ribbed glass', .15, .92, 0, 0, 'ribs', .6),
+  titanium: M('Brushed titanium', .82, .62, 0, 0, 'brushed', .6), glass: M('Glossy glass', .4, .95, 1), ribbed: M('Ribbed glass', .15, .92, 0, 0, 'ribs', .6),
   ceramic: M('Ceramic', 0, .62, 1), rubber: M('Soft rubber', 0, .1, 0, 0, 'grain', .5), leather: M('Leather', 0, .42, 0, 0, 'leather', .6),
   pearl: M('Pearl', .35, .82, .7, .9), carbon: M('Carbon fibre', .2, .72, 1, 0, 'carbon', .7, 1, '#17171b'), marble: M('Marble', 0, .85, 1, 0, 'marble', .75, 1, '#ffffff'), flecks: M('Recycled plastic', 0, .4, 0, 0, 'flecks', .6, 1, '#ffffff'),
   paper: M('Matte grain', 0, 0, 0, 0, 'paper', .5), velvet: M('Velvet', 0, 0, 0, 0, 'velvet', .6, 1, '', .9), suede: M('Suede', 0, 0, 0, 0, 'suede', .55),
@@ -43,24 +43,29 @@ export const ROOMS = { room: 'Room', studio: 'Studio', strips: 'Light strips', w
 // ---- patterns, worked out from where on the phone a point is, in millimetres. Finer than the screen can show, they fade away
 const VERT = ['#include <begin_vertex>', '#include <begin_vertex>\nvMm = position * 1000.; vOn = normal;'];
 const FUNCS = `
-varying vec3 vMm; varying vec3 vOn; uniform int uPat; uniform float uAmt, uSize, uRef; uniform vec3 uC2; vec3 patN = vec3(0.); vec4 patAt = vec4(0.);
+varying vec3 vMm; varying vec3 vOn; uniform int uPat; uniform float uAmt, uSize, uRef, uPanel; uniform vec3 uC2; vec3 patN = vec3(0.); vec4 patAt = vec4(0.);
 float h21(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
 float vn(vec2 p) { vec2 i = floor(p), f = fract(p); f = f * f * (3. - 2. * f); return mix(mix(h21(i), h21(i + vec2(1, 0)), f.x), mix(h21(i + vec2(0, 1)), h21(i + vec2(1, 1)), f.x), f.y); }
 float fbm(vec2 p) { float a = .5, s = 0.; for (int i = 0; i < 5; i++) { s += a * vn(p); p = p * 2.03 + 17.; a *= .5; } return s; }
 // grain that is always about as fine as the screen can show, near by and far away. It sits on the phone and does not swim when that turns
 float grain(vec2 q, float w, float most) { float l = clamp(log2(1. / max(w * 1.7, 1e-4)), -2., log2(most)), a = floor(l), k = exp2(a); return mix(vn(q * k + 3.7), vn(q * k * 2. + 3.7), l - a) - .5; }
+// small on the site's card the eye needs more contrast to see the same cloth: 0 up close, 1 as small as on the card
+float small(float w) { return smoothstep(.09, .34, w); }
+// how near the edge of the back glass, so velvet rolls off there
+float rim(vec2 p) { if (uPanel < .5) return 0.; vec2 d = vec2(32.1 - abs(p.x), 48.6 - abs(p.y + 22.6)); float r = 9.; vec2 c = max(r - d, 0.); return smoothstep(r, 0., d.x < r && d.y < r ? r - length(c) : min(d.x, d.y)); }
 // x: height in mm, y: how much of the second colour, z: lighter or darker, w: rougher
 vec4 pattern(vec2 q, float w) {
-  if (uPat == 1) { q /= uSize; float f1 = clamp(1.5 - w / uSize * 5., 0., 1.), f2 = clamp(1.5 - w / uSize * 1.4, 0., 1.), n = (vn(vec2(q.x * 15., q.y * .035)) - .5) * clamp(1.5 - w / uSize * 10., 0., 1.) + .8 * (vn(vec2(q.x * 6. + 5., q.y * .02)) - .5) * f1 + .35 * (vn(vec2(q.x * 1.9 + 9., q.y * .012)) - .5) * f2; return vec4(n * .008, 0., n * .5, n * .35); }
-  if (uPat == 2) { q /= uSize; float f = clamp(1.5 - w / uSize * 2.5, 0., 1.), n = (vn(q * 3.2) - .5 + .6 * (vn(q * 7.) - .5)) * f; return vec4(n * .16, 0., n * .5, 0.); }
+  float s1 = small(w);
+  if (uPat == 1) { q /= uSize; float f1 = clamp(1.5 - w / uSize * 5., 0., 1.), f2 = clamp(1.5 - w / uSize * 1.4, 0., 1.), n = (vn(vec2(q.x * 15., q.y * .035)) - .5) * clamp(1.5 - w / uSize * 10., 0., 1.) + .8 * (vn(vec2(q.x * 6. + 5., q.y * .02)) - .5) * f1 + mix(.35, .6, s1) * (vn(vec2(q.x * 1.3 + 9., q.y * .012)) - .5) * f2; return vec4(n * .008, 0., n * mix(.5, 1.25, s1), n * .35); }
+  if (uPat == 2) { q /= uSize; float n = grain(q, w / uSize * 1.25, 6.) + .6 * grain(q + 21., w / uSize * .8, 9.); return vec4(n * .16, 0., n * mix(.5, 1., s1), 0.); }
   if (uPat == 3) { q /= 1.9 * uSize; vec2 i = floor(q), f = fract(q); float a = 9., b = 9.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y), o = vec2(h21(i + g), h21(i + g + 71.)) * .85, r = g + o - f; float d = dot(r, r); if (d < a) { b = a; a = d; } else if (d < b) b = d; } float e = smoothstep(0., .28, sqrt(b) - sqrt(a)) , k = clamp(1.6 - w / uSize * .8, 0., 1.); return vec4(e * .34 * uSize * k, 0., (e - .8) * .7 * k, (1. - e) * .3 * k); }
   if (uPat == 4) { q /= 2.4 * uSize; vec2 i = floor(q), f = fract(q) - .5; bool up = mod(i.x + i.y, 4.) < 2.; float t = up ? f.x : f.y, l = up ? f.y : f.x, k = clamp(1.8 - w / uSize * .9, 0., 1.), b = 1. - 4. * t * t, fine = (vn((up ? vec2(q.x * 14., q.y) : vec2(q.y * 14., q.x)) * 1.) - .5) * clamp(1.4 - w / uSize * 6., 0., 1.); return vec4(b * .1 * k, mix(.5, (up ? 1. : 0.), k) * .85, (b - .6) * .5 * k + fine * .35 + l * .15 * k, 0.); }
   if (uPat == 5) { q /= 22. * uSize; vec2 r = vec2(fbm(q * 1.6 + 3.), fbm(q * 1.6 + 31.)); float n = abs(fbm(q * 1.3 + r * 2.2) - .47), v = smoothstep(.055, 0., n) * .9 + smoothstep(.02, 0., abs(fbm(q * 2.7 + r * 1.5 + 9.) - .5)) * .45; return vec4(0., clamp(v + .25 * smoothstep(.45, .75, fbm(q + r)), 0., 1.), 0., 0.); }
   if (uPat == 6) { float s = 3. * uSize, c = q.x / s, k = clamp(1.7 - w / s * 2.2, 0., 1.), t = fract(c) * 2. - 1.; return vec4(sqrt(max(0., 1. - t * t * .92)) * .42 * s * k, 0., -pow(abs(t), 6.) * .55 * k, 0.); }
   if (uPat == 7) { q /= 1.5 * uSize; vec2 i = floor(q), f = fract(q); float a = 9., id = 0.; for (int y = -1; y <= 1; y++) for (int x = -1; x <= 1; x++) { vec2 g = vec2(x, y), r = g + vec2(h21(i + g), h21(i + g + 71.)) - f; float d = abs(r.x) * (1. + h21(i + g + 5.)) + abs(r.y) * (1. + h21(i + g + 8.)); if (d < a) { a = d; id = h21(i + g + 13.); } } float on = step(.52, id) * smoothstep(.62 * id, .62 * id - .1 - w, a); return vec4(0., on, 0., 0.); }
-  if (uPat == 8) { q /= uSize; w /= uSize; float n = grain(q, w * .8, 12.) + .35 * grain(q.yx + 40., w * 1.9, 5.), m = fbm(q * .09 + 5.) - .48; return vec4(n * .012, 0., n * .6 + m * .34, 0.); }
-  if (uPat == 9) { q /= uSize; w /= uSize; float n = grain(vec2(q.x, q.y * .55), w, 8.), m = fbm(vec2(q.x * .07, q.y * .022) + 1.4 * vn(q * .03) + 2.) - .48; return vec4(n * .02, 0., n * .5 + m * .75, 0.); }
-  if (uPat == 10) { q /= uSize; w /= uSize; float n = grain(q, w, 7.) + .5 * grain(q * vec2(1., .4) + 9., w * 2.2, 3.), m = smoothstep(.22, .76, fbm(q * vec2(.11, .05) + fbm(q * .09 + 8.) * 1.3)) - .5; return vec4(n * .05, 0., n * .8 + m * .36, 0.); }
+  if (uPat == 8) { q /= uSize; w /= uSize; float n = grain(q, w * .8, 12.) + .35 * grain(q.yx + 40., w * 1.9, 5.), m = fbm(q * .09 + 5.) - .48; return vec4(n * .012, 0., n * mix(.6, 1.15, s1) + m * mix(.34, .6, s1), 0.); }
+  if (uPat == 9) { q /= uSize; w /= uSize; float n = grain(vec2(q.x, q.y * .55), w, 8.), m = smoothstep(.3, .68, fbm(vec2(q.x * .05 + q.y * .018, q.y * .02) + 1.5 * vn(q * .026 + 4.) + 2.)) - .45, e = rim(q * uSize); return vec4(n * .02, 0., n * mix(.5, .8, s1) + m * mix(.65, 1.1, s1) + e * e * mix(.9, 1.7, s1), 0.); }
+  if (uPat == 10) { q /= uSize; w /= uSize; float n = grain(q, w * 1.15, 7.) + .6 * grain(q * vec2(1., .4) + 9., w * 2.2, 3.), m = smoothstep(.2, .8, fbm(vec2(q.x * .13 + q.y * .03, q.y * .035) + 1.2 * vn(q * .045 + 8.))) - .5; return vec4(n * .05, 0., n * mix(.85, 1.9, s1) + m * mix(.5, .8, s1), 0.); }
   return vec4(0.);
 }
 void patternHere() {
@@ -69,13 +74,13 @@ void patternHere() {
 }`;
 const FRAG = [
   ['#include <common>', '#include <common>\n' + FUNCS],
-  ['#include <color_fragment>', '#include <color_fragment>\npatternHere(); if (uPat > 0) { diffuseColor.rgb = mix(diffuseColor.rgb, uC2, patAt.y * uAmt); diffuseColor.rgb *= max(0., 1. + patAt.z * uAmt); if (uPat > 7) diffuseColor.rgb += max(0., patAt.z + .25) * uAmt * .055 * pow(1. - max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)), 6.); }'],
+  ['#include <color_fragment>', '#include <color_fragment>\npatternHere(); if (uPat > 0) { diffuseColor.rgb = mix(diffuseColor.rgb, uC2, patAt.y * uAmt); diffuseColor.rgb *= max(0., 1. + patAt.z * uAmt); if (uPat > 7 || uPat == 1 || uPat == 2) { float top = max(diffuseColor.r, max(diffuseColor.g, diffuseColor.b)); diffuseColor.rgb += max(0., patAt.z + .42) * uAmt * pow(1. - min(top, 1.), 3.) * mix(vec3(.05), diffuseColor.rgb / max(top, .004) * .17, smoothstep(.004, .05, top)); } }'],
   ['#include <roughnessmap_fragment>', '#include <roughnessmap_fragment>\nif (uPat > 0) roughnessFactor = clamp(roughnessFactor + patAt.w * uAmt, .02, 1.);'],
-  ['#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (uPat > 0 && patN.z > .5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection; normal = normalize(abs(det) * normal - sign(det) * (patN.x * r1 + patN.y * r2)); }\nif (uPat == 9) { float away = 1. - abs(dot(normal, normalize(vViewPosition))); diffuseColor.rgb *= mix(1., .62 + 2.1 * pow(away, 1.3), uAmt); }'], // velvet: dark where you look straight into it, light where it turns away
+  ['#include <normal_fragment_maps>', '#include <normal_fragment_maps>\nif (uPat > 0 && patN.z > .5) { vec3 sx = dFdx(-vViewPosition), sy = dFdy(-vViewPosition), r1 = cross(sy, normal), r2 = cross(normal, sx); float det = dot(sx, r1) * faceDirection; normal = normalize(abs(det) * normal - sign(det) * (patN.x * r1 + patN.y * r2)); }\nif (uPat == 9) { float away = 1. - abs(dot(normal, normalize(vViewPosition))); diffuseColor.rgb *= mix(1., .8 + 2. * pow(away, 1.3), uAmt); }'], // velvet: dark where you look straight into it, light where it turns away
   ['#include <lights_fragment_end>', '#include <lights_fragment_end>\nreflectedLight.indirectSpecular *= uRef;\n#ifdef USE_CLEARCOAT\nclearcoatSpecularIndirect *= uRef;\n#endif'], // how strong the reflections are, which three no longer has a setting for per part
 ];
 const patterned = (m) => {
-  m.userData.u = { uPat: { value: 0 }, uAmt: { value: 0 }, uSize: { value: 1 }, uRef: { value: 1 }, uC2: { value: new THREE.Color('#ffffff') } };
+  m.userData.u = { uPat: { value: 0 }, uAmt: { value: 0 }, uSize: { value: 1 }, uRef: { value: 1 }, uPanel: { value: 0 }, uC2: { value: new THREE.Color('#ffffff') } };
   m.onBeforeCompile = (s) => { Object.assign(s.uniforms, m.userData.u); s.vertexShader = s.vertexShader.replace('#include <common>', '#include <common>\nvarying vec3 vMm; varying vec3 vOn;').replace(...VERT); for (const [a, b] of FRAG) s.fragmentShader = s.fragmentShader.replace(a, () => b); };
   m.customProgramCacheKey = () => 'haven-pattern'; return m;
 };
@@ -158,10 +163,10 @@ class Look {
     const paint = (m, c, shine, o = {}) => { // a colour over the part's own, as the site does it
       col.set(c); const b = o.base || m.userData.base; if (o.plain) m.color.copy(col); else m.color.setRGB(Math.min(1, b.r * col.r / REF.r), Math.min(1, b.g * col.g / REF.g), Math.min(1, b.b * col.b / REF.b));
       const sat = Math.min(1, shine / .33), polish = (o.polish || 0) * sat; m.roughness = rough(m.userData.rough, shine); m.metalness = (o.metal ?? m.userData.metal) * sat; m.specularIntensity = sat; m.userData.u.uRef.value = R * (1 + (1 - m.metalness) * (2.4 * Math.max(0, shine - .33) / .67) * (1 - .8 * polish)); /* glass and plastic reflect so little that a polish would hardly show on a phone this small */ m.clearcoat = polish; m.clearcoatRoughness = .04; m.iridescence = o.shift || 0; m.iridescenceIOR = 1.9; m.iridescenceThicknessRange = [260, 260];
-      const u = m.userData.u, mat = MATERIALS[o.mat]; m.sheen = mat?.sheen || 0; if (m.sheen) { m.sheenRoughness = .45; m.sheenColor.copy(m.color).lerp(WHITE, .35); } u.uPat.value = o.pat === 0 || !mat ? 0 : Math.max(0, PATS.indexOf(mat.pat)); u.uAmt.value = o.pat || 0; u.uSize.value = o.size || 1; if (o.second) u.uC2.value.set(o.second);
+      const u = m.userData.u, mat = MATERIALS[o.mat]; m.sheen = mat?.sheen || 0; if (m.sheen) { m.sheenRoughness = .45; m.sheenColor.copy(m.color).lerp(WHITE, .35); } u.uPat.value = o.pat === 0 || !mat ? 0 : Math.max(0, PATS.indexOf(mat.pat)); u.uAmt.value = o.pat || 0; u.uSize.value = o.size || 1; u.uPanel.value = o.panel ? 1 : 0; if (o.second) u.uC2.value.set(o.second);
     };
     const suit = (k) => { const K = k === 'frame' ? 'Frame' : 'Back'; return { mat: MATERIALS[s[k + 'Mat']] ? s[k + 'Mat'] : HAVEN[k + 'Mat'], metal: num(s[k + 'Metal'], 0, 1, 0), polish: num(s[k + 'Polish'], 0, 1, 0), shift: num(s[k + 'Shift'], 0, 1, 0), pat: num(s[k + 'Pat'], 0, 1, .5), size: num(s[k + 'Size'], .3, 5, 1), second: hex(s['c' + K + '2'], '#ffffff') }; };
-    const F = suit('frame'), B = suit('back'), fs = num(s.frameShine, 0, 1, .33), bs = num(s.backShine, 0, 1, .33), cF = hex(s.cFrame, HAVEN.cFrame), cB = hex(s.cBack, HAVEN.cBack), plainer = { ...F, pat: 0 };
+    const F = suit('frame'), B = { ...suit('back'), panel: true }, fs = num(s.frameShine, 0, 1, .33), bs = num(s.backShine, 0, 1, .33), cF = hex(s.cFrame, HAVEN.cFrame), cB = hex(s.cBack, HAVEN.cBack), plainer = { ...F, pat: 0 };
     paint(P.frame, cF, fs, F); paint(P.buttons, hex(s.cButtons, cF), fs, plainer); paint(P.bump, hex(s.cBump, cF), s.bumpShine === '' ? fs : num(s.bumpShine, 0, 1, fs), F); paint(P.rings, hex(s.cRings, cF), num(s.ringShine, 0, 1, .33), plainer);
     // the camera button on the right is a sheet of glass in a metal ring in the model. Left alone it stays as it is on the site
     if (hex(s.cButtons, '') || s.cFrame !== TODAY.cFrame || s.frameMat !== TODAY.frameMat) { paint(P.control, hex(s.cButtons, cF), fs, { ...plainer, base: P.buttons.userData.base }); paint(P.controlRing, hex(s.cButtons, cF), fs, { ...plainer, base: P.buttons.userData.base }); } else { paint(P.control, cF, fs, { metal: 0 }); paint(P.controlRing, TODAY.cPorts, .33, { plain: true, metal: .94 }); }

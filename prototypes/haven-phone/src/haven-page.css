@@ -7,3 +7,5 @@ html.hp-close .wg-card[data-card=haven] .wg-card__media { position: absolute; in
 html.hp-close .site-cursor { display: none !important; } html.hp-close.has-site-cursor, html.hp-close.has-site-cursor * { cursor: grab !important; }
 .hp-name { display: none; position: fixed; top: 20px; transform: translateX(-50%); z-index: 2147483001; padding: 5px 12px; border-radius: 10px; background: #262626; color: #fafaf9; font: 500 13px/1.5 var(--font); pointer-events: none; max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 html.hp-close.hp-two .hp-name { display: block; }
+/* on the site's own card a finger still scrolls the page up and down, and turns the phone sideways */
+.wg-card[data-card=haven] { touch-action: pan-y; user-select: none; -webkit-user-drag: none; }

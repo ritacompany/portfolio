@@ -25,7 +25,7 @@
 @media (min-width:901px){.full.tuning.onleft .panel{right:auto;left:14px}.full.tuning.onleft .over{right:14px;left:412px}}
 #swapSide{margin-left:auto;height:30px;padding:0 10px;font-size:13px;color:var(--muted);align-items:center}#swapSide:hover{color:var(--text)}
 .barpart{display:inline-flex;align-items:center;height:34px;border-radius:var(--r-ctl);background:#262626;padding:0 10px}.barpart select{appearance:none;cursor:pointer;color:var(--text);outline:none}.barpart select option{background:var(--raise)}.barpart:focus-within{outline:2px solid #fff;outline-offset:1px}.barpart:hover{background:#333}
-@media (max-width:1500px){.over #sees{display:none}.over .barpart:has(#see){display:inline-flex}}
+@media (max-width:1860px){.over #sees{display:none}.over .barpart:has(#see){display:inline-flex}}
 @media (max-width:900px){.over .solid,.over .seg button,.over .barpart,.zooms .ib{min-height:44px}.barpart{height:44px}#swapSide{display:none!important}.close .strip{display:none}#wait{bottom:64px}.tops.six button{min-height:56px}}
 @media (max-width:480px){.views{gap:8px}.views .seg button{padding:5px 9px}#goFull{padding:0 10px}.over{gap:6px}.over .seg button{padding:5px 9px}.over .barpart{padding:0 8px}}
 .full .over #sees{display:none}.full .over .barpart:has(#see){display:inline-flex}
@@ -35,3 +35,6 @@
 .chip.mat[data-m=velvet]{background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.6),transparent 75%),linear-gradient(90deg,rgba(255,255,255,.45),transparent 18%,transparent 82%,rgba(255,255,255,.45)),var(--c)}
 .chip.mat[data-m=suede]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .5' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.7'/%3E%3C/filter%3E%3Crect width='90' height='60' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E"),linear-gradient(105deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.2) 70%),var(--c)}
 .ctl .nm small[hidden]{display:none}
+.turning{display:inline-flex;gap:8px}#pause{min-width:92px}
+.full.tuning .over .barpart:has(#barTab){display:none!important}.full #lookName{min-width:120px;max-width:170px}
+@media (max-width:480px){.turning{order:5;flex-basis:100%}.over .turning .barpart{flex:1}.turning select{width:100%}}

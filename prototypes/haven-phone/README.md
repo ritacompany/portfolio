@@ -49,6 +49,8 @@ The two files above, and one line in `js/work-devices.js` after `showScreen(d)` 
 - Shininess at 33 percent is exactly the site's. From there it runs on to a mirror, which the site's own setting cannot reach.
 - Shininess at 0 takes every reflection away, those of the glossy layer and of metal too, so any material can be matte.
 - Matte grain, velvet and suede (1 January) keep their grain about as fine as the screen can show, near by and far away. On a black phone they add a little light, or nothing would show.
+- Small on the card a cloth needs more contrast to be seen as the same cloth, so the patterns get stronger as the phone gets smaller (`small` in the shader, 2 January). The settings stay the same.
+- `picks/` holds what Chadwick sent back. The newest is the phone to put on the site when Chadwick says yes.
 - The light line round the cameras (`cCamLine`) is one piece with the thin lines in the model. It follows their colour until it gets its own.
 - The patterns (brushed, leather, carbon, marble, ribs, flecks) are worked out from the place on the phone, in millimetres, and fade away when they are finer than the screen can show.
 - The turning here is a plain one, once round in 16 seconds. How the phone turns and answers a scroll belongs to `../works-section`.

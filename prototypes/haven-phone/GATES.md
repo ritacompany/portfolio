@@ -47,3 +47,17 @@ Run on 30 December before version 1 went live: top 15, same-phone 27, controls 7
   EXPECT: same-phone passed
 
   Run on 1 January before version 2 went live: round2 20, wide 4, controls 82 and 265, tool 26 and 31, same-phone 27, top 15, takeover 3, untouched and the defaults checker, all passed. One fresh tester: the soft materials could not be seen on a black back, and the raised camera area kept its shine when the back was matte. Both fixed.
+
+## Round 3, 2 January
+
+- [x] T1 On the site's own card the phone can be taken and turned by hand, also while the card is white under the mouse, and it stays where it was put. A plain click still does what it did and a drag never counts as one.
+  CHECK: node checks/round3.cjs
+  EXPECT: round3 passed
+- [x] T2 The turning can be held at any moment and goes on from there, and its speed can be set. The mouse on the card does not undo a pause.
+  CHECK: node checks/round3.cjs
+  EXPECT: round3 passed
+- [x] T3 Velvet, suede and the other cloths can be told from a plain back at the size on the site, in the colour Chadwick picked, without touching a slider. Whether they look like the real thing is Chadwick's to judge.
+  CHECK: node checks/round3.cjs
+  EXPECT: round3 passed
+
+  One fresh tester before version 3 went live, seven faults: a slow drag counted as a click, the space bar stuck on a clicked button, a speed started a held phone, the held angle lost up close and on a reload, suede like marble, brushed titanium nearly flat and the page left scrolled after full screen. All fixed and held by checks/round3.cjs, except how suede and titanium look, which is for the eye.
