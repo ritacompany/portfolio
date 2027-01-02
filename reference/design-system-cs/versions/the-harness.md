@@ -542,3 +542,11 @@ All ten drawings stay on screen from the first line, as Chadwick asked. Waiting 
 Beats 1 and 2 change. Out: "AI can make a good looking screen in no time" and "looking finished hides the problems" as the main idea. In: what AI does on its own has a look, it's bad and it isn't Mondai. Then the organisation and the UX, then the connected parts. The argument is now: on its own AI gets the look, the organisation and the UX wrong, and it doesn't know how Mondai fits together, so it can't do this work without a harness around it.
 
 Full words are in `harness-r10/lines-draft.txt`; the earlier draft is `lines-draft-1.txt`. Copy check passes. No reader has seen them and they are not on the canvas.
+
+### Round 10, Chadwick on the words, 1 Jan
+
+"It's getting better". His notes: the "goes deeper than the look" line ranks the problems, and neither the look nor the rest should sound more or less important; it must not sound as if AI builds everything without his input; the harness needs a fuller, more general explanation (what controls the AI, how it works, the instructions, avoiding errors, the checks, the person) without naming the parts; why it had to be our own is about Mondai's branding, consistency, how AI uses information and research, not about teams; clear for someone who knows nothing about harnesses; split into two sections.
+
+Now two sections: "Why AI needs help", then "The harness". Words in `harness-r10/lines-draft.txt`, the version he read is `lines-draft-2.txt`, gates in `harness-r10/GATES.md`. The full harness picture with all ten drawings stays through the second section. The first section gets its own picture. Not on the canvas, and no cold reader has seen them.
+
+Source for the research lines: in the Mondai repo, `.claude/skills/new-work/SKILL.md` (stage 2) and `mondai/kit/SCREEN-BRIEF.md` ("What a reference sets").
