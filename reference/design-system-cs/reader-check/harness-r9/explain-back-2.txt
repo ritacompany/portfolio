@@ -1,0 +1,18 @@
+The last part is about something they call a "harness". It isn't a physical thing or really one program. It's all the support they put around an AI so it does good work on screen designs for their app, Mondai: the instructions they give it, a record of past decisions it can read, and checks on each screen before the designer (the author) sees it.
+
+Why it was needed: AI lets a small team move fast and can draw a whole screen, but it doesn't know what Mondai looks like or why it was designed that way. They have to tell it, and it forgets everything when a new chat starts. So they set up something that holds that knowledge and checks the work.
+
+What happens to a new screen, four steps:
+1. The brief. They tell the AI what the screen is for and which finished screens it should match. There are also notes on why things were designed the way they were, so it can read up first.
+2. The drawing. The AI draws the screen in their design file, where the author can open it and change anything by hand.
+3. The checks. Before the author sees it, someone checks that everything on the screen comes from their design system (their agreed set of parts, colours and type). A second AI looks it over like a fellow designer would, hunting for confusing things. Small mistakes get fixed here.
+4. The review. The author goes through the screen, changes some things themselves and talks the rest through with the AI.
+If the author wants changes, it goes round again.
+
+What the author does: gives the direction at the start, reviews and edits at the end, and is the one who decides when a screen is finished. The page also says they fitted this to Mondai and to the way they design.
+
+Unsure or guessed:
+- In the checks step it says "we check" that everything comes from the design system. I couldn't tell who or what does that: the author, teammates, the AI or some automatic tool. It's odd to say "we" check "before I see it".
+- I don't know which AI draws, or how the second "another AI" differs from the first.
+- "Go around again" doesn't say which step you go back to.
+- "Harness engineering" is mentioned as something other teams do, but not explained beyond that.

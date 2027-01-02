@@ -405,3 +405,22 @@ Copy on the artboard:
 Chadwick restyled the "Screen" label on the canvas by hand, then asked: "make all thesse labels 14px and brighter white like the one above". Every picture label is now 14px, #f2f1f8, regular weight. Labels on a green tile stay dark. No words changed.
 
 The canvas showed 16 when a label was selected, because the 14 sat on the text inside the box. `harness-r8/labels.py` now puts it on the box, for all 26 labels, and the build runs it.
+
+## Round 9, 30 Dec
+
+Chadwick, through the lead chat: "This is not our process for how we write case studies We're picking up where we left off". The three new versions in `what-the-harness-is/` are set aside, and this is a round on version A.
+
+What changed: the opening is full. It says what the harness is, follows one screen through four steps, says where Chadwick comes in and where the idea comes from, then names the ten. Everything from the ten part picture on is round 8, word for word. The words are in `harness-r9/opening.json` and the pictures are his line drawings, still.
+
+The two boards: the first shows AI in the middle with ten blank boxes around it, no names. What moves: the boxes draw in around the middle screen. In the four steps one screen travels left to right, blank at the brief, drawn at the second, held at the barrier until it lifts, then in front of Chadwick, and back once.
+
+Not on the canvas yet. The reader check on these words has not run (sub-agent limit), and the canvas waits for Chadwick's yes in this chat.
+
+Checked after building round 9: the archive of Chadwick's build chats (March to September) never mentions the harness, which came later. It does back the line that AI starts each new chat without what came before, since that was a standing problem from May on. No words changed.
+
+### Round 9, the look
+
+Chadwick on the page: "Can you please make this look a little bit more like my portfolio case studies? Because I can see some things here that aren't quite matching up". The first page took its type from the scroll page's stylesheet and its layout from the canvas artboards, not from the built case studies. `harness-r9/page.mjs` now reads the site's tokens and follows the framework page: headlines on different grid columns, a narrow column of text beside a picture that runs off the right edge, step names as numbered capital labels, a hairline and the same space between sections, no outlined boxes added. It is at https://claude.ai/artifact/D2JY4Vn1ep5F5Eu6ywaoeS in place of round 1, which stays in `what-the-harness-is/r1/`.
+
+Readers, three runs (`../reader-check/harness-r9/`): the opening passes apart from the line on other teams using harness engineering, which all three called background. It stays because Chadwick asked for where the idea comes from. All three explained the harness back correctly. None could tell who checks a screen against the design system.
+The parts after the opening now repeat it: the rounds, the second AI and the design system check in the cycle and the checkpoint. They were left word for word. They need a trim before round 9 goes on the canvas, and `harness-r9/build.py` still draws the older layout of the opening.

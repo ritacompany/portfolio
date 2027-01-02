@@ -1,0 +1,13 @@
+V1.S5 | A | "everything we put around the AI to help it do good work" is a stiff definition phrase
+V1.S6 | B | lists what the harness holds (instructions, kept decisions, checks) rather than what the designer does
+V1.S11 | B | ends on what the AI can read up on before it starts
+V1.S29 | A | "Where the idea comes from" is a stock label, though mild
+V2.S3 | A | short echo of the previous sentence, a neat setup and payoff
+V2.S7 | A | "sits around the AI and holds the things" is a stiff figurative description
+V2.S7 | B | describes what the harness holds
+V2.S9 | A | tidy parallel between AI and a new designer, reads as a constructed thesis
+V2.S13 | A | "Someone to ask" is a slogan-like label forced into the analogy
+V2.S19 | A | "A second look" is part of the run of matched analogy labels
+V3.S4 | B | describes what the setup gives the AI and does
+V3.S9 | A | "What we put around it" is a stiff label
+V3.S10 | A | neat three-part "before, while, once" construction

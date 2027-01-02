@@ -526,3 +526,15 @@ so i have to start over? are you serious
 ## 2026-12-23T01:25Z session 7da30274-de3
 look up the concept animator.you could use centre look and put "harness" in the middle but we would hve to have soem way to differentiate the harness overall category vs indivual elements. i also think we should do a section per each section the check flow is a great example of different visualizaiton we could do i LOVE this.  for ur output  is this an animation? im confused.  its so heavy..... it doesnt need to be as complex as u made it. we can get rid of the descriptions i think because we can clarify those in each of their individual sections
 
+## 2026-12-30T21:20Z session c4511739-1e0
+yes
+
+## 2026-12-30T21:18Z session c4511739-1e0
+Is there any reason in particular you did a half-ass job of bringing you my design system? Can you please make this look a little bit more like my portfolio case studies? Because I can see some things here that aren't quite matching up
+
+## 2026-12-30T21:25Z session c4511739-1e0
+Okay, look, like, I actually like some of the output here, but what do you not understand about not being our normal process? Like, are we just doing it this way? Like, is the process the same? We're just doing it this way visually instead of like on design canvas because of the visual elements. Is that the point here? I just want to make sure I understand
+
+## 2026-12-30T21:27Z session c4511739-1e0
+I'm curious though, like something about your output for the text itself and like whatever I just viewed about the harness almost seemed better than some of my output that I get, which is kind of interesting. So I have a new session audit and see if they can figure out why, or maybe I'm just imagining it could have been lucky, and that's totally possible as well. So if there's nothing, that's fine, but just have a check and figure it out. I'm fine doing the way we're doing it front, probably, but I just want to pause until we have another session figure that out just so we make sure going forward we have the best practice. I'm not against us visualizing it this way and stuff since we already have like an idea. It's just I just want to make sure best practices for all because if we don't if this was just a luck by chance thing and then like the next session like it doesn't look as good you know like or the next section maybe like doesn't sound as good then you know I don't want to wait have to find that out until then
+

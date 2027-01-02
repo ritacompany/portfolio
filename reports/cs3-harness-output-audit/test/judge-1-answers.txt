@@ -1,0 +1,23 @@
+A | clear 5 | human 6 | Easy opening, but "The harness has ten parts" never says what any of them are, so the designer's work stays vague.
+B | clear 7 | human 6 | Real choices such as "a soft touch of brutalism" and a blue for colour blindness, though "so the system has a colour" turns a bit manual.
+C | clear 9 | human 8 | The new joiner comparison carries it, and "so I don't have to say it a third time" sounds like a person.
+D | clear 8 | human 7 | Plain and complete, with "before it reaches me" and a clear route, though the headed steps read a little like process notes.
+E | clear 7 | human 6 | "A made up button is easy to miss" is good, but the sections circle the same checking idea and blur.
+F | clear 8 | human 6 | Orderly and easy to follow, but "We take every new screen for Mondai through four steps" reads like a procedure.
+G | clear 7 | human 4 | Specific behaviour and one good call, "I left it out", but most of it is a spec: "The list stays the default view".
+H | clear 8 | human 8 | The missed buttons story, "I caught the buttons by eye", gives a real problem and fix, despite doubled headings.
+I | clear 8 | human 6 | Neat before, during and after shape, but "We make up for that at three points" and repeated setup lines feel assembled.
+J | clear 9 | human 6 | Problem, evidence and fix are crisp, "users hesitating over which Confidante to pick", in a report voice.
+RANK1 | H C J D B F I E A G
+1X | clear 7 | human 6 | "Take one new screen" and "meaning a judgement about what looks or feels right" over-explain.
+1Y | clear 8 | human 7 | The concrete "remembers last week's debate about a screen" makes the problem land fast.
+1Z | clear 8 | human 7 | Tight and natural with "Every new chat starts blank", though "So the memory lives outside the chat" is slightly slogan-like.
+2X | clear 8 | human 7 | Problem, failure and fix in order, ending on "much as you'd explain it to a new teammate".
+2Y | clear 7 | human 6 | "Following one button" promises a walkthrough that gets muddled between briefs, notes and colour names.
+2Z | clear 8 | human 6 | Clean structure, but "a question of purpose as well as looks" is abstract.
+3X | clear 8 | human 7 | "A list says what to do but leaves open when to do it" frames the need well, and the steps are easy to follow.
+3Y | clear 8 | human 7 | Lean and direct, "A list says what to do but not when", with the restraint decision clearly owned.
+3Z | clear 8 | human 7 | "Where I drew the line" puts the designer's judgement up front, in plain speech.
+RANKG1 | 1Z 1Y 1X
+RANKG2 | 2X 2Z 2Y
+RANKG3 | 3Z 3Y 3X

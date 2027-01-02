@@ -1,0 +1,83 @@
+{
+ "1A": {
+  "A": "round2",
+  "B": "approved_started",
+  "C": "r9_versionB",
+  "D": "r9_firstdraft",
+  "E": "round8",
+  "F": "r9",
+  "G": "approved_framework",
+  "H": "round6",
+  "I": "r9_versionC",
+  "J": "approved_haven"
+ },
+ "1B1": {
+  "X": "R",
+  "Y": "Q",
+  "Z": "P"
+ },
+ "1B2": {
+  "X": "P",
+  "Y": "R",
+  "Z": "Q"
+ },
+ "1B3": {
+  "X": "R",
+  "Y": "Q",
+  "Z": "P"
+ },
+ "2A": {
+  "A": "r9",
+  "B": "approved_started",
+  "C": "r9_versionC",
+  "D": "r9_firstdraft",
+  "E": "round2",
+  "F": "approved_framework",
+  "G": "round8",
+  "H": "approved_haven",
+  "I": "round6",
+  "J": "r9_versionB"
+ },
+ "2B1": {
+  "X": "R",
+  "Y": "P",
+  "Z": "Q"
+ },
+ "2B2": {
+  "X": "R",
+  "Y": "Q",
+  "Z": "P"
+ },
+ "2B3": {
+  "X": "R",
+  "Y": "Q",
+  "Z": "P"
+ },
+ "3A": {
+  "A": "round2",
+  "B": "r9_versionB",
+  "C": "approved_haven",
+  "D": "approved_framework",
+  "E": "r9",
+  "F": "round6",
+  "G": "round8",
+  "H": "r9_firstdraft",
+  "I": "r9_versionC",
+  "J": "approved_started"
+ },
+ "3B1": {
+  "X": "Q",
+  "Y": "P",
+  "Z": "R"
+ },
+ "3B2": {
+  "X": "R",
+  "Y": "P",
+  "Z": "Q"
+ },
+ "3B3": {
+  "X": "Q",
+  "Y": "R",
+  "Z": "P"
+ }
+}

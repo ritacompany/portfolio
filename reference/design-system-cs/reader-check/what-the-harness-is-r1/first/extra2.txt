@@ -1,0 +1,19 @@
+V1.S8 | B | follows the screen through a route instead of saying what the designer does with it
+V1.S11 | A | stiff phrasing that gives AI wants and answers with a passive "the reasons are written down"
+V1.S15 | B | says what the check and the second AI do, step by step
+V1.S21 | A | neat handover reversal: AI draws, the decisions stay mine
+V1.S30 | C | a count of parts the reader does not need
+V2.S2 | A | two matching clauses with a slogan-like turn on "new"
+V2.S16 | A | neat matching clauses: "and so does AI"
+V2.S20 | B | lists what the check and the second AI hold and do
+V2.S34 | C | a count of parts the reader does not need
+V3.S2 | A | balanced contrast between a few minutes of drawing and a lot more work
+V3.S4 | B | lists what the harness does as a three-beat run
+V3.S8 | A | "save green for the moments that matter" reads as a slogan
+V3.S9 | A | neat yesterday and today pairing
+V3.S11 | B | told as what the harness does from stage to stage
+V3.S17 | B | describes one AI checking another from the machine's side
+V3.S19 | B | says what the comparison checks, down to spacing and text styles
+V3.S20 | B | machine step stated with no person in it
+V3.S21 | A | "On the edge" is a stiff label nobody would say
+V3.S30 | C | a count of parts the reader does not need

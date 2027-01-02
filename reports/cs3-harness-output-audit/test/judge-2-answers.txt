@@ -1,0 +1,23 @@
+A | clear 7 | human 7 | Plain opening, "it forgets all of that", but the many tiny sections chop the story and the designer's part arrives late.
+B | clear 7 | human 6 | Concrete choices like "a very soft tint of green", though "strongest voice on a screen" and "one family" sound like brand guide talk.
+C | clear 8 | human 7 | "Before", "During" and "After" make it easy to retell, if a little tidy and procedural.
+D | clear 8 | human 7 | "the decisions about how Mondai looks and works are still mine" lands well, but it circles the point across many headings.
+E | clear 5 | human 6 | "The harness has ten parts" never says what they are, so I can't picture what was built.
+F | clear 7 | human 7 | Real judgment in "I left it out because a plan that rearranges itself gets confusing", buried under spec detail like "8am for instance".
+G | clear 6 | human 6 | "A made up button is easy to miss" is good, but the short sections repeat one another and read like a process page.
+H | clear 9 | human 7 | Problem, evidence and fix at once: users "undid their choice", so selection moved after the chat. Slightly report-like.
+I | clear 7 | human 7 | The "buttons we'd never made" story is vivid and specific, but doubled headings and "harness" style process steps slow the start.
+J | clear 9 | human 8 | The new designer comparison, "someone has to show them how things are done", carries the whole piece in a natural voice.
+RANK1 | J H I C D F A B G E
+1X | clear 7 | human 5 | Over-explains, as in "meaning a judgement about what looks or feels right", and reads like a careful manual.
+1Y | clear 8 | human 8 | "So the memory lives outside the chat" states the idea crisply and the voice stays relaxed.
+1Z | clear 8 | human 7 | "last week's debate about a screen" is a nice human contrast, though "That creates a problem" and "The reason matters because" are stiffer.
+2X | clear 6 | human 6 | "Following one button" promises a story but drifts into briefs and colour pickers, with stilted "Picture AI building".
+2Y | clear 8 | human 7 | Goal, failure and fix run in order, with "Early tests showed the gap", if slightly formal.
+2Z | clear 8 | human 8 | "I needed it to say when and why to use them" names the problem in one plain line.
+3X | clear 7 | human 6 | Addressing the reader as "you stay free to move them" makes it read like product help, and the designer shows up late.
+3Y | clear 8 | human 7 | Orderly and clear, "A list says what to do but not when", though it shifts between "people" and "you".
+3Z | clear 8 | human 7 | "Where I drew the line" puts the designer's decision up front and the sentences flow naturally.
+RANKG1 | 1Y 1Z 1X
+RANKG2 | 2Z 2Y 2X
+RANKG3 | 3Z 3Y 3X
