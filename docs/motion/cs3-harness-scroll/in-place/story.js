@@ -38,9 +38,8 @@
       const w = { h: p.headline, tag: p.eyebrow, b: p.body.join("\n\n") }, still = () => at1(at(i, "move", 1), 1, 1);
       cue(w, y + .18 * 2.4 * M); move(2.4, "Goes in as its piece crosses to the middle", (e) => at1(yOf(i, "in", .3 * e + .7 * e * e), 0, sine(seg(e, .02, .14)), { t: seg(e, .06, LAND), o: 1 - sine(seg(e, LAND, .84)), way: 1 - sine(seg(e, .04, .22)) }), { at: () => [i, i] });
       move(1, "Object moves", (e) => at1(yOf(i, "move", e), e, 1));
-      if (i === 1) { const pic = () => at1(at(1, "draw", 1), 1, 1), [c, m] = p.items.map((q) => ({ tag: p.eyebrow, h: q[0], b: q[1], small: 1 }));
-        move(1.4, "Lies flat", (e) => at1(yOf(1, "lie", e), 1, 1)); move(1.1, "Picture draws", (e) => at1(yOf(1, "draw", e), 1, 1)); rest(w, long(words(w.h, w.b)), pic);
-        cue(c, y + .1 * M); move(.5, "Light moves", pic, { lit: [null, CRIT] }); rest(c, slow(words(c.h, c.b)), pic, { lit: [CRIT, CRIT] }); cue(m, y + .1 * M); move(.5, "Light moves", pic, { lit: [CRIT, MINE] }); rest(m, slow(words(m.h, m.b)), pic, { lit: [MINE, MINE] });
+      if (i === 1) { const pic = () => at1(at(1, "draw", 1), 1, 1);
+        move(1.4, "Lies flat", (e) => at1(yOf(1, "lie", e), 1, 1)); move(1.1, "Picture draws", (e) => at1(yOf(1, "draw", e), 1, 1)); rest(w, long(words(w.h, w.b)), pic); move(.5, "Light moves", pic, { lit: [null, MINE] }); rest(w, .35, pic, { lit: [MINE, MINE] });
         move(1.1, "Stands back up", (e) => at1(yOf(1, "rise", e), 1, 1), { lit: [MINE, null], quick: .5 }); }
       else { rest(w, long(words(w.h, w.b)), still); const more = { tag: p.eyebrow, h: "", items: p.items, lists: p.lists }; rest(more, slow(words(p.items || p.lists)), still); }
       cue(LIST, y + .5 * 1.4 * M); move(1.4, "Back to the whole board", (e) => at1(yOf(i, "out", e), 1, 1 - sine(seg(e, .5, 1)), { o: sine(seg(e, .3, .75)), way: sine(seg(e, .75, 1)) }), { at: () => [i + 1, -1] }); });

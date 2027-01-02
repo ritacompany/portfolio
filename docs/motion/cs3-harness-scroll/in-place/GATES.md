@@ -14,7 +14,7 @@ His words, 2 Jan, on the plan for the ten parts: "Shorter stop or full section, 
 
 The gates of the first two asks (I1 to I6, J1 to J10) were all met on commits 3104b5a and the ones after it; what they held is carried into the ones below.
 
-The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main.dc.html and harness-a.dc.html) and SCROLL (the built scroll page).
+The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main.dc.html and Master-2.dc.html) and SCROLL (the built scroll page).
 
 - [x] K1: the header is his Framework CS Master with this case study's words: DESIGN SYSTEM CS in capitals at 164, one line at every width and filling the frame, his new nav bar, and every part where the frame has it at 1440
   CHECK: node check.mjs header
@@ -28,10 +28,10 @@ The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main
   CHECK: node check.mjs says
   EXPECT: SAYS_OK
   EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=06ddd4264e52/16 entries; EXPECT=matched; output-sha256=0b184978d7367e2d0e8a2ed76bca1b0573edb392ef4e6eb207e52ec27c0147a3; output-bytes=8
-- [x] K4: every word above the harness is on his canvas letter for letter, the opening is round 10 version A whole and in order, and the cycle, the checkpoint and the final say keep their full round 8 words until he approves new ones
+- [x] K4: every word above the harness and in it is on his canvas letter for letter: the opening, the three close visits and the ending he approved on 2 Jan, whole, in order and nothing left out. Only the briefing's stand ins are not
   CHECK: node check.mjs words
   EXPECT: WORDS_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=06ddd4264e52/16 entries; EXPECT=matched; output-sha256=ad09ce321556ff815dacf5ab8cdc66f6b8841eee73697d0414539d8732424782; output-bytes=46
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=06ddd4264e52/16 entries; EXPECT=matched; output-sha256=cee68b2150a5e1d7fa7b1e269e71b858c230cfcea357594dc03297181ff1ae43; output-bytes=46
 - [x] K5: the piece by piece part he liked still holds: one piece at a time, in order, in view, at least a third of a screen each
   CHECK: node check.mjs pieces
   EXPECT: PIECES_OK
@@ -63,10 +63,10 @@ The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main
 - [x] K12: looked at by eye, desktop and phone
   EVIDENCE: 2 Jan, the new opening looked at stop by stop at 1440, 1280 and 390 beside the canvas's picture of version A. The parts after it are unchanged since 30 Dec, when a fresh tester used the page. No new tester this round and no real phone
 - [x] K13: his canvas and his Flat board are not changed by this work
-  EVIDENCE: 2 Jan, the canvas was only read, at 1798909928-92d6. The Flat board is still at 1798565132-4cc0
-- [x] K14: the two kinds of stop can be felt one after the other on the page. The briefing is a short stop: one thing said, the camera closer but at least three other parts still in view, under two thirds of the shortest section. The sections say more than one thing with nothing else in view. One button goes to each
+  EVIDENCE: 2 Jan, the canvas was only read, at 1798911041-f329. The Flat board is still at 1798565132-4cc0
+- [x] K14: the two kinds of stop can be felt one after the other on the page. The briefing is a short stop: one thing said, the camera closer but at least three other parts still in view, under two thirds of the shortest section. The sections have nothing else in view, and either say more than one thing or, in the cycle, draw a second picture. One button goes to each
   CHECK: node check.mjs stops
   EXPECT: STOPS_OK
-  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=06ddd4264e52/16 entries; EXPECT=matched; output-sha256=c0ec68136a155f61c0fbeb21cad5a7bf017c39b87b04c12b952e0922ed0e0f60; output-bytes=78
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=06ddd4264e52/16 entries; EXPECT=matched; output-sha256=f90c1cd5908be17b77be004bb9616c9eed174f5b4240b6a94f5be29bdabd0311; output-bytes=78
 - [x] K15: nobody can take the briefing's words for real ones, and the timing chat has been told about the two kinds
   EVIDENCE: 2 Jan, the words are stand ins in a dashed box, looked at on desktop and phone; the words check leaves out only that box. Message sent to "Portfolio: how long the text stays up on scroll"

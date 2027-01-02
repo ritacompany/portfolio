@@ -6,7 +6,7 @@ A section chat writes and never edits the scroll (`docs/motion/cs3-harness-scrol
 
 | Order | Section | Chat |
 |---|---|---|
-| 1 | What the harness is | [created 30 Dec](https://claude.ai/code/session_01NtNprrCdsgTDvyUNqQxcN6), brief in `01-what-the-harness-is.md` |
+| 1 | What the harness is | [created 30 Dec](https://claude.ai/code/session_01NtNprrCdsgTDvyUNqQxcN6), done: approved and in the Master, 2 Jan 2027. Brief in `01-what-the-harness-is.md` |
 | 2 | The seven parts with no words yet: the safety net, the briefing, the toolbox, the notebook, the conductor, the test drive, the dashboard | not created |
 | 3 | How it holds my standard | not created |
 | 4 | The system at work | not created |

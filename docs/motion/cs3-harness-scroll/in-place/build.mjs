@@ -1,6 +1,6 @@
 // node build.mjs SCROLL/index.html CANVAS_DIR OUTDIR
 // The harness scroll in its place on the CS3 page. SCROLL is the built page from ../line-art/scroll; CANVAS_DIR holds Main.dc.html and
-// harness-a.dc.html as saved from his canvas. Both are read, never changed. The sections above are his canvas markup itself, so their words cannot drift.
+// Master-2.dc.html as saved from his canvas. Both are read, never changed. The sections above are his canvas markup itself, so their words cannot drift.
 // How the harness moves is in story.js, which takes the place of version D of the scroll.
 import { readFileSync, writeFileSync, mkdirSync, cpSync } from "node:fs"; import { join, dirname } from "node:path";
 const [src, canvas, out] = process.argv.slice(2); let s = readFileSync(src, "utf8");
@@ -29,8 +29,10 @@ swap('<div id="track" aria-hidden="true"></div>', `</section><section class="cs"
 ${panel}`);
 
 // ---- the harness itself: no moment where all ten go at once, and each part brings its own piece in
-// The introduction is his round 10, version A (opening.json): the headline over the flat board, then three passages beside the whole board, each with its own parts lit (story.js)
-const OPEN = JSON.parse(here("opening.json"));
+// The introduction is his round 10, version A (words.json): the headline over the flat board, then three passages beside the whole board, each with its own parts lit (story.js)
+const { parts: SAID, loop: ENDS, ...OPEN } = JSON.parse(here("words.json"));
+// the three close visits and the ending, as approved 2 Jan: they take the place of the older words the scroll page was built with
+{ const a = s.indexOf("WORDS = {") + 8, old = s.slice(a).match(/^\{[\s\S]*?\n\}/)[0], W = JSON.parse(old); for (const p of W.parts) Object.assign(p, SAID[p.key]); W.loop = ENDS; s = s.slice(0, a) + JSON.stringify(W) + s.slice(a + old.length); }
 swap('move(2.2, "Work goes round all ten", (e) => std(mix(tip[1], full, e))); hold(INTRO[1], () => std(full));', "");
 swap('px Satoshi;letter-spacing:', 'px Satoshi;opacity:var(--in,1);letter-spacing:');
 swap("INTRO = [{ tag: WORDS.intro.eyebrow, nick: \"\", h: WORDS.intro.headline, b: WORDS.intro.body[0] }", `OPEN = ${JSON.stringify(OPEN)}, STEPS = OPEN.steps.map((p) => ({ tag: p.small, nick: "", h: p.lead, b: p.body.join("\\n\\n"), small: 1 })), INTRO = [{ tag: OPEN.eyebrow, nick: "", h: OPEN.headline, b: "" }`);
