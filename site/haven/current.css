@@ -322,6 +322,8 @@
   .site-nav .navbar { display: flex; align-items: center; padding-block: 18px; }
   .site-nav .navbar__links { display: none; }
   .site-nav .navbar__logo img { content: url("/assets/ui/logo-300.svg"); filter: none; }
+  /* The bar stays black over the light bridge here, so the logo is never inverted (haven.css does on desktop). */
+  .site-nav.is-on-light .navbar__logo img, .site-nav.is-on-light .navbar__logo:is(:hover, :active) img { filter: none; }
   .site-nav.is-on-light { background: var(--neutral-1000); }
   .navbar__menu { display: grid; place-items: center; margin: -16px -13px -16px auto; padding: 16px 13px; background: none; border: 0; cursor: pointer; pointer-events: auto; -webkit-tap-highlight-color: transparent; }
   .navbar__menu img { width: 18px; height: 12px; }
@@ -330,6 +332,9 @@
   .menu[hidden] { display: none; }
   .menu[data-open] { opacity: 1; }
   .menu__bar { display: flex; align-items: center; }
+  /* Haven does not load base.css, and its body is a size container, so a lock on body never reaches the
+     page scroll: it goes on html. */
+  html:has(> body.is-locked) { overflow: hidden; }
   .menu__bar .navbar__logo { display: block; }
   .menu .navbar__logo img { content: url("/assets/ui/logo-300.svg"); }
   .menu__close { padding: 15px; margin: -15px -15px -15px auto; }

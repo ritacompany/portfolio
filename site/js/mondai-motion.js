@@ -303,6 +303,9 @@
     lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     const raf = (t) => { lenis.raf(t); requestAnimationFrame(raf); };
     requestAnimationFrame(raf);
+    // The phone menu locks the page (body.is-locked); Lenis stops with it.
+    new MutationObserver(() => (document.body.classList.contains("is-locked") ? lenis.stop() : lenis.start()))
+      .observe(document.body, { attributes: true, attributeFilter: ["class"] });
     window.__mm.lenis = lenis;
   }
 })();

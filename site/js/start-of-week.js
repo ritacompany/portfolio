@@ -86,7 +86,7 @@
   // ignored. A short nudge springs back.
   let g = null, wheelEnd = 0;
   const endGesture = () => {
-    if (g && g.axis === "x" && !g.done) go(Math.abs(pos - g.from) > 0.12 ? g.from + Math.sign(pos - g.from) : g.from);
+    if (g && g.axis === "x" && !g.done) go(Math.abs(pos - g.p0) > 0.12 ? g.from + Math.sign(pos - g.p0) : g.from);
     g = null;
   };
   stage.addEventListener("wheel", (e) => {
@@ -96,6 +96,7 @@
       g.sx += Math.abs(e.deltaX); g.sy += Math.abs(e.deltaY);
       if (g.sx + g.sy < 6) { if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) { e.preventDefault(); e.stopPropagation(); } return; }
       g.axis = g.sx > g.sy * 1.2 ? "x" : "y";
+      g.p0 = pos; // a swipe can start mid slide, so its travel counts from here, not from the card being slid to
     }
     if (g.axis === "y") return;
     // Sideways: keep the event from the page's smooth scroll (Lenis listens on window), so the page
@@ -106,7 +107,7 @@
     let p = pos + e.deltaX / SPACING;
     if (p < 0) p = Math.max(p, -0.15); if (p > N - 1) p = Math.min(p, N - 1 + 0.15);
     pos = p; paint();
-    if (Math.abs(pos - g.from) > 0.12) { g.done = true; go(g.from + Math.sign(pos - g.from)); }
+    if (Math.abs(pos - g.p0) > 0.12) { g.done = true; go(g.from + Math.sign(pos - g.p0)); }
   }, { passive: false });
 
   // Drag (mouse or touch): the cards follow the pointer, then settle one template over.
