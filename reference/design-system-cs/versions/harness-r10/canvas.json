@@ -1,0 +1,82 @@
+{
+  "v": 3,
+  "attachments": {},
+  "boards": {
+    "Main.dc.html": {
+      "h": 4443,
+      "title": "Master",
+      "w": 1440,
+      "x": 0,
+      "y": 0
+    },
+    "harness-a.dc.html": {
+      "h": 7136,
+      "title": "The harness · A",
+      "w": 1440,
+      "x": -1520,
+      "y": 4443
+    },
+    "harness-b.dc.html": {
+      "h": 1682,
+      "title": "The harness · B",
+      "w": 1440,
+      "x": -3040,
+      "y": 4443
+    }
+  },
+  "createdOnFiles": {
+    "at": "2026-12-18T19:40:00Z",
+    "v": 1
+  },
+  "designSystems": [],
+  "launch": {
+    "view": "canvas"
+  },
+  "noteOrder": [
+    "s-master",
+    "harness-title",
+    "harness-B",
+    "harness-A"
+  ],
+  "notes": {
+    "s-master": {
+      "fill": "gray",
+      "size": 40,
+      "text": "The harness, round 10, is to the left. My pick is A.",
+      "w": 520,
+      "x": 1520,
+      "y": 0
+    },
+    "harness-title": {
+      "kind": "title1",
+      "maxW": 1440,
+      "text": "The harness, round 10",
+      "w": 240,
+      "x": -3040,
+      "y": 3723
+    },
+    "harness-A": {
+      "fill": "gray",
+      "size": 40,
+      "text": "A, one section you step through\nOne headline, then smaller headers. Each one opens on a bolder first line while the same picture stays and different parts light up.\nLook at whether those first lines are strong enough without their own big headlines. The cycle and everything after it are below.",
+      "w": 640,
+      "x": -1520,
+      "y": 3983
+    },
+    "harness-B": {
+      "fill": "gray",
+      "size": 40,
+      "text": "B, the short one\nOne headline, one picture and three short columns under it. Fewer words, rewritten to fit.\nLook at whether it says enough. Only the opening is here, since the rest would stay the same.",
+      "w": 640,
+      "x": -3040,
+      "y": 3983
+    }
+  },
+  "order": [
+    "Main.dc.html",
+    "harness-a.dc.html",
+    "harness-b.dc.html"
+  ],
+  "pages": [],
+  "title": "CS3 design system case study"
+}

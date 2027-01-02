@@ -1,14 +1,16 @@
-# Gates: the harness, round 10, words only
+# Gates: the harness, round 10, versions A and B
 
 OWNS: reference/design-system-cs/versions/harness-r10/**
 
-- [x] G1: every line passes the copy check
-  CHECK: node reference/cs2/check-copy.mjs reference/design-system-cs/versions/harness-r10/lines-draft.txt --fragments
+- [x] G1: every line on both artboards passes the copy check
+  CHECK: node reference/cs2/check-copy.mjs reference/design-system-cs/versions/harness-r10/lines.txt --fragments
   EXPECT: CS2COPY_PASS
-  EVIDENCE: CS2COPY_PASS, 1 Jan
-- [x] G2: a fresh judge finds every ask in Chadwick's 1 Jan notes answered in the words
-  EVIDENCE: fresh judge, 1 Jan, 16 of 16 asks enough. Two lines changed after: the harness's make up is one sentence on instructions, checks and the person, clearer on a point the judge raised
-- [ ] G3: three cold readers pass the exact words on the artboard
-  EVIDENCE: two draft rounds run on 2 Jan, one line left and cut; the final run waits for the artboard
-- [ ] G4: on the canvas as two sections after Chadwick's yes, with the Master unchanged and round 9 saved
-  EVIDENCE: waits for Chadwick's yes
+  EVIDENCE: CS2COPY_PASS, 2 Jan
+- [x] G2: both artboards are 1440 wide with nothing spilling and every 40px headline runs three lines
+  CHECK: node reference/design-system-cs/versions/harness-r10/shot.cjs
+  EXPECT: "w":1440,"lines":\[3
+  EVIDENCE: a 3,3,3,3,3 and b 3, both 1440 wide, 2 Jan
+- [ ] G3: three cold readers pass the exact words on both artboards
+  EVIDENCE: two rounds on 2 Jan (canvas-first, canvas-second) left one line in each version; both are changed and one more round is needed, past the limit of six helpers a message
+- [ ] G4: on the canvas with the Master unchanged and round 9 saved
+  EVIDENCE: waits for G3

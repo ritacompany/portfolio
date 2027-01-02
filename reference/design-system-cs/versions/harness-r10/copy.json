@@ -1,0 +1,47 @@
+{
+ "a": {
+  "eyebrow": "The harness",
+  "headline": "A harness is everything around the AI that controls how it works and what it gets to decide.",
+  "intro": [
+   "Without it, mistakes end up in one screen and get carried into the next, and they're hard to untangle later.",
+   "I set the direction, and before AI starts we tell it what it has to know, how we want the job done and when to stop and ask. We also have it look at how other products have done the same kind of screen. We check the work along the way, then I go through it and change what isn't right."
+  ],
+  "steps": [
+   {
+    "small": "How a screen looks",
+    "lead": "Without direction, AI gives every product the same generic look. People call it AI slop.",
+    "body": [
+     "It's the same few fonts and purple gradients on a layout you'd see on any other site.",
+     "We built Mondai's branding into our harness, along with how we put screens together, so a new screen feels like it belongs with the rest."
+    ]
+   },
+   {
+    "small": "How a screen works",
+    "lead": "When I change how one part of Mondai works, the screens that depend on it have to change too.",
+    "body": [
+     "AI tends to miss those, or it leaves out a step someone needs. If it doesn't know why we designed something a certain way, it guesses.",
+     "I work out how everything connects, and we put those decisions in the harness for AI to work from. They're specific to Mondai, so we had to build the harness ourselves."
+    ]
+   }
+  ],
+  "lead": "Designing with AI takes a lot of structure."
+ },
+ "b": {
+  "eyebrow": "The harness",
+  "headline": "Designing Mondai with AI takes a lot of structure, and we built a harness to give it that structure.",
+  "cols": [
+   [
+    "We set the rules",
+    "I decide where a design is going. Before AI starts, we give it a brief and tell it when to stop and ask me."
+   ],
+   [
+    "We built in our branding",
+    "Without it, AI gives you the same generic look as every other site, which people call AI slop. We put our colours, type and layouts in, so new screens look like ours."
+   ],
+   [
+    "We keep our decisions in it",
+    "When one screen changes, others usually have to change with it. AI needs to know which ones, and why we made them that way."
+   ]
+  ]
+ }
+}

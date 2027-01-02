@@ -1,0 +1,2 @@
+NONE
+Yes: the writer names concrete failures that come from daily use (invented parts that pass because colour and type look right, first versions handed over as finished, missed dependent screens) and what they do about each, without arguing for or against AI.

@@ -599,3 +599,16 @@ Chadwick: keep the three paragraph shape, with the context spread through the ha
 Now three parts: the harness, how a screen looks, how a screen works. The context sits inside each one, told as what happens when he designs with AI. Out: what AI tools promise, AI grading its own work and the opening line "AI lets a small team like ours move fast, but you can't just step in and expect great results from it". That line is Chadwick's own, and it has the same "AI can, but" shape he objected to, so it comes back if he wants it.
 
 Readers were asked one extra question this time: which lines sound defensive. First pass (`draft-fourth`): four lines, by all three. After the rewrite (`draft-fifth`): two lines by all three, plus one repeat. Those are reworded and not read again yet. All three said the writer sounds like someone who designs with AI every day.
+
+### Round 10 as artboards, 2 Jan
+
+Chadwick: "Sure, this is fine", and asked if it should be one section, with smaller headers and the first sentence bolder as you step into each part, as one option. Built in `harness-r10/` by `canvas.py` from `copy.json`; pictures in `shots/`.
+
+- A, the option he described: one section and one big headline. Each part opens on a bolder first line beside the same picture. All ten parts are lit, then the briefing and the checkpoint, then the notebook and the final say.
+- B, the short one: one headline, the picture across the full width and three short columns in their own words.
+
+Pick: A, because the parts light up as the words need them, which is what the scroll does.
+
+Changed in the words since he said fine: the research line moved into the first part, "All of this is specific to Mondai" became "They're specific to Mondai", and in the cycle "The first round" and "My changes" are out, since one was the detail he called "not the point" and the other repeats the opening. "Facts it can look up" is out of the final say, since it isn't a decision. "Unless I say otherwise", his own words, went with "My changes".
+
+Covers: both carry what a harness is, the rules, the look, the decisions and his part. B leaves out the research and how mistakes carry over.

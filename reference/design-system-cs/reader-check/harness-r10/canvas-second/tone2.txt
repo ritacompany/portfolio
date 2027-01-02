@@ -1,0 +1,4 @@
+V1.S9 | opens the section by knocking AI's default output before saying what was done, slightly on guard
+V1.S10 | "People call it AI slop" borrows a put-down and sounds like arguing with a critic
+V2.S7 | same knock on AI plus "AI slop" packed into one line, slightly on guard
+Verdict: yes, the writer sounds like someone who designs with AI every day, because the problems are concrete (made up buttons, missed dependent screens, first drafts presented as finished) and each comes with a working habit; no sentence gives AI credit before saying what it can't do.
