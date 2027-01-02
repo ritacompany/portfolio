@@ -1,6 +1,6 @@
 // How the laptop on the Framework card looks: what each part is made of, how glossy it is, what it reflects and the light on it.
 // It dresses the laptop the works section draws (the Laptop of ../../laptop-designer/src/laptop3d.js and what is built on it) and never touches
-// its shape, size, place, colours or glow. With TODAY it is the laptop as it was.
+// its shape, size, place or glow. Its colors only change where a color is set. With TODAY it is the laptop as it was.
 //
 //   import { dress, TODAY } from '…/laptop-look/look/laptop-look.js';
 //   const look = dress(laptop, { ...TODAY, lidGloss: .5 }, { draw });   // right after the laptop is made. draw: what to call after a change
@@ -20,7 +20,11 @@ export const TODAY = {
   keysGloss: AS_IS, keysCoat: 0, padGloss: AS_IS, padCoat: 0, frameGloss: AS_IS, frameCoat: 0,
   reflect: 1, sharp: .5, room: 'auto', roomTurn: 0, mirror: 1, glass: 0,
   lamp: 1, fill: 1, keyTurn: -27, keyUp: 34, edge: 0, cEdge: '#ffffff',
+  cLid: '', cLidEdge: '', cFrame: '', cBase: '', cBaseEdge: '', cPad: '', cKeys: '', cKeysMod: '', cKeysTop: '', cKeysSpace: '', cBed: '', cLetters: '', // empty is the color the laptop has of itself
 };
+// which of the laptop's own colors each one is
+export const COLORS = { cLid: ['cBack'], cLidEdge: ['cRim'], cFrame: ['cFrame'], cBase: ['cCase'], cBaseEdge: ['cSides'], cPad: ['cPad'], cKeys: ['cKeys'], cKeysMod: ['cKeysMod'], cKeysTop: ['cKeysTop'], cKeysSpace: ['cKeysSpace'], cBed: ['cBed'], cLetters: ['cLetters', 'cLettersMod', 'cLettersTop'] };
+const HEX = /^#[0-9a-f]{6}$/i;
 
 // what a material sets. The sliders go on from there. It never brings a colour
 const M = (name, metal, gloss, coat = 0, pat = '', amount = .5, size = 1, more = {}) => ({ name, metal, gloss, coat, pat, amount, size, ...more });
@@ -105,8 +109,11 @@ export class Look {
   }
   make(name, side, own) { const L = this.L, room = this.room, m = new THREE.MeshPhysicalMaterial({ side }), u = { uRef: { value: 1 }, uGain: { value: 1 }, uCoatMir: { value: 0 }, uKind: { value: 0 }, uAmt: { value: 0 }, uSz: { value: 1 } }; m.name = name; m.userData = { u: own, look: u }; m.clearcoat = 1e-5; /* never 0, so the first step of the glossy layer does not wait for a new program */
     m.onBeforeCompile = (s) => { L.inject(s, own); Object.assign(s.uniforms, room, u); for (const [a, b] of EDITS) { if (!s.fragmentShader.includes(a)) throw new Error('no place for ' + a); s.fragmentShader = s.fragmentShader.replace(a, () => b); } s.fragmentShader = s.fragmentShader.replace('.rgb * F * on; } }', '.rgb * F * on * uGain; } }'); }; m.customProgramCacheKey = () => 'laptop-look'; return m; }
-  // the lamp, over the laptop's own light settings
-  light(S) { const s = this.s, lamp = num(s.lamp, 0, 6, 1), edge = num(s.edge, 0, 1, 0); return { ...S, light: S.light * lamp, lightTurn: S.lightTurn + num(s.keyTurn, -180, 180, TODAY.keyTurn) - TODAY.keyTurn, lightUp: clamp(S.lightUp + num(s.keyUp, -89, 89, TODAY.keyUp) - TODAY.keyUp, -89, 89), ...(edge > 0 ? { edgeLight: Math.min(1, S.edgeLight + edge), cEdge: /^#[0-9a-f]{6}$/i.test(s.cEdge) ? s.cEdge : '#ffffff' } : {}) }; }
+  // the lamp over the laptop's own light settings, and the colors that are set over its own colors
+  light(S) { const s = this.s, lamp = num(s.lamp, 0, 6, 1), edge = num(s.edge, 0, 1, 0); const c = {}; for (const k in COLORS) if (HEX.test(s[k])) for (const q of COLORS[k]) c[q] = s[k];
+    // a laptop with keys of one color keeps them that way until a group gets its own. It always wears them by group, which looks the same and never has to build the keys again
+    if (S.keyLayout === 'one') { const K = c.cKeys || S.cKeys, T = c.cLetters || S.cLetters; Object.assign(c, { keyLayout: 'own', cLettersMod: T, cLettersTop: T }); for (const q of ['cKeysMod', 'cKeysTop', 'cKeysSpace']) c[q] ||= K; }
+    return { ...S, ...c, light: S.light * lamp, lightTurn: S.lightTurn + num(s.keyTurn, -180, 180, TODAY.keyTurn) - TODAY.keyTurn, lightUp: clamp(S.lightUp + num(s.keyUp, -89, 89, TODAY.keyUp) - TODAY.keyUp, -89, 89), ...(edge > 0 ? { edgeLight: Math.min(1, S.edgeLight + edge), cEdge: HEX.test(s.cEdge) ? s.cEdge : '#ffffff' } : {}) }; }
   set(more = {}, quiet) { this.s = { ...TODAY, ...more }; if (this.L.S) this.fresh = true; if (!quiet) this.draw?.(); return this; }
   // after every update of the laptop: its own roughness and metal are in the materials now, and the look goes on from those
   apply() {

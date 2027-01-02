@@ -1,6 +1,6 @@
 # The laptop look
 
-An editor for what the laptop on the Framework card is made of and how glossy it is, live on a copy of the real home page, with the phone in Glossy on the Haven card beside it. It opens with the laptop exactly as the works section has it now. Its shape, size, place, colors and glow are never touched. Nothing under `site/` is changed.
+An editor for what the laptop on the Framework card is made of and how glossy it is, live on a copy of the real home page, with the phone in Glossy on the Haven card beside it. It opens with the laptop exactly as the works section has it now. Its shape, size, place and glow are never touched. Its colors only change where a color is set. Nothing under `site/` is changed.
 
 Live page: https://claude.ai/artifact/ALrekkRdtbBpKNYWUhoeRf (private to Chadwick). It keeps `laptop/state`, `laptop/sent` and `presets/`.
 
@@ -29,12 +29,13 @@ In `../works-section/src/screen/plug.mjs`, where the laptop is made:
 - `GATES.md`, `checks/`: what was checked and how to check it again.
 
         node build.mjs && node release.mjs <next number>   # what goes on the live page
-        node checks/same-laptop.cjs                        # and controls 0, controls 1, hand, tool 1, tool 2, tool 3, takeover, defaults, untouched
+        node checks/same-laptop.cjs                        # and controls 0, controls 1, hand, tool 1, tool 2, tool 3, tool 4, takeover, defaults, untouched
         node checks/sheet.cjs looks shots/looks.png        # pictures to look at: looks, mats, gloss, coat, rooms
 
 ## Good to know
 
 - Glossiness at 20 percent is the shine the laptop has of itself. Under it every reflection goes, over it the case goes to a mirror.
+- An empty color is the one the laptop has of itself. A start brings a finish and leaves the colors alone; only As it is now puts those back too. The side keys, the top row and the space bar follow the letter keys until they get a color of their own.
 - The room the laptop has of itself is bright all round, so a shiny black case in it turns gray. "Automatic" lets what is glossy reflect a dark room with bars of light instead: black stays black, and the lid catches one bar after the other as it turns. What is as dull as today still reflects today's room.
 - Another room only changes the reflections, never the light on the matte parts. That is done in the shader (`uRoomMap`), because in three 0.170 one room gives both.
 - Black plastic reflects a twenty fifth of the light and black metal less, so both get a push as they get glossier (`uRef`), or nothing would show on a laptop this small.

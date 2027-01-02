@@ -34,5 +34,14 @@ Run on the version that went live, 2 January 2027: same-laptop 48, controls 229 
 ## Round 2, 2 January 2027: full screen at full size
 
 - [x] R1 In full screen the page keeps its full size when the controls come or go, and they lie over it. One button, Show both, makes the page smaller so neither card is covered, and the same button brings the full size back.
-  CHECK: node checks/tool.cjs 2
+  CHECK: node checks/tool.cjs 4
+  EXPECT: tool passed
+
+## Round 3, 2 January 2027: colors
+
+- [x] C1 Every part of the laptop has a color that can be changed: lid, lid edges, screen frame, base, base edges, trackpad, keys by group, letters and the gaps between the keys. One color for all of it too. Each shows at card size.
+  CHECK: node checks/controls.cjs 1
+  EXPECT: controls passed
+- [x] C2 With no color set the laptop is still as it was, and a start leaves the colors alone.
+  CHECK: node checks/tool.cjs 1
   EXPECT: tool passed

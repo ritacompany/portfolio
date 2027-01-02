@@ -70,7 +70,7 @@
   Object.assign(A, { draw, home, kick, aim, shot, NEAR, SITE, jumpTo: (y, p = 0, n = 1) => { O.view = 'hand'; yaw = goal.yaw = y; tip = goal.tip = p; near = goal.near = n; own = 1; }, state: () => ({ yaw, tip, near, own, card: W.at(lap), phone: W.at(phone), paused: !!W.O.pause }) });
 
   try {
-    await wait(() => W.ready && (W.dressed || W.failed), 60000); if (W.failed) throw new Error(W.failed); L = W.laptop(); aimCamera(); A.L = L; W.canvas.addEventListener('webglcontextlost', () => tell({ lost: 1 })); wearIt(); if (calm) aim(true); home(); tell({ ready: 1, calm });
+    await wait(() => W.ready && (W.dressed || W.failed), 60000); if (W.failed) throw new Error(W.failed); L = W.laptop(); aimCamera(); A.L = L; W.canvas.addEventListener('webglcontextlost', () => tell({ lost: 1 })); wearIt(); if (calm) aim(true); home(); { const S = W.O.laptop; tell({ ready: 1, calm, colors: { cLid: S.cBack, cLidEdge: S.cRim, cFrame: S.cFrame, cBase: S.cCase, cBaseEdge: S.cSides, cPad: S.cPad, cKeys: S.cKeys, ...Object.fromEntries(['cKeysMod', 'cKeysTop', 'cKeysSpace'].map((k) => [k, S.keyLayout === 'one' ? '' : S[k]])), cBed: S.cBed, cLetters: S.cLetters } }); }
     const { dress, PICKED } = await import('./phone-look.js'); A.phone = await dress(PICKED, { draw: () => W.set1({}) }); await wait(() => W.phoneReady, 60000); W.set1({}); A.phoneReady = true; if (!theirs && !O.close) home(); tell({ phone: 1 });
   } catch (e) { if (!L) tell({ failed: String(e) }); else { console.error(e); tell({ note: 'The phone did not load. Reload the page to see it beside the laptop.' }); } }
 })();
