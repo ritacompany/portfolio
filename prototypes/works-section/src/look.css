@@ -35,3 +35,6 @@
 #msg{pointer-events:none}#msg button{pointer-events:auto}
 @media (min-width:901px){.full.tuning.onleft .panel{right:auto;left:14px}}
 @media (max-width:900px){.partbar button{height:44px}.waysin button{min-height:52px}}
+
+.drop{display:grid;gap:2px;width:100%;padding:14px 12px;border-radius:var(--r-ctl);border:1px dashed var(--line2);background:var(--fill);text-align:center;color:var(--text)}.drop:hover{background:var(--fill2)}.drop b{font-weight:500}.drop small{font-size:12px;color:var(--muted)}
+.pics{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:8px}.pics[hidden]{display:none}.pic1{padding:0;border-radius:8px;overflow:hidden;border:2px solid transparent;aspect-ratio:120/76;background:var(--fill)}.pic1 canvas{width:100%;height:100%;display:block}.pic1[aria-pressed=true]{border-color:#fff}.picbox{flex:1 0 100%;max-width:100%}

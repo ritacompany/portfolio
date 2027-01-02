@@ -5,7 +5,7 @@ import { FreeLaptop as Turning, Laptop, renderer, TODAY, clean } from '../../../
 import { sizes } from '../../../laptop-designer/src/shape.js';
 import { draw, kit, wallpaper } from './story.js'; import { Player } from './player.js';
 export { Laptop, renderer, TODAY, clean }; export const screenReady = async () => {};
-const WIDE = 1024, BACK = ['bg', 'c1', 'c2', 'c3', 'angle', 'mid', 'noise', 'grain'];
+const WIDE = 1024, BACK = ['bg', 'c1', 'c2', 'c3', 'angle', 'mid', 'noise', 'grain', 'pic', 'zoom', 'px', 'py'];
 // The halo round the lit screen. It is the shine a bright screen gives in the eye that looks at it, so it lies round the screen as you see it, evenly,
 // and is as strong as the part of the screen that shows: full from the front, less from the side, none from behind. The designer's own halo lies
 // in the plane of the lid and its light in the air hangs in front of the screen, so from the side the glow sat beside the laptop
@@ -31,7 +31,9 @@ export class FreeLaptop extends Turning {
     if (m.userData.fit !== m.geometry) { m.userData.fit = m.geometry; const p = m.geometry.attributes.position, uv = m.geometry.attributes.uv; for (let i = 0; i < p.count; i++) uv.setXY(i, .5 + (p.getX(i) - d.sx) / d.sw, .5 + (p.getY(i) - d.sy) / d.sh); uv.needsUpdate = true; } // the canvas is the whole screen, whatever its shape
     this.u.uUv.value.set(1 / d.sw, 1 / d.sh); const shape = d.sw / d.sh; if (Math.abs(shape - this.shape) > 1e-3) { this.shape = shape; this.screen.height = Math.round(WIDE / shape); this.tex.dispose(); this.get(); } }
   setScreen(S) { this.player.set(S); const k = BACK.map((q) => this.player.S[q]).join(); if (k !== this.back) { this.back = k; this.get(); } this.shown = ''; this.fresh?.(); }
-  get() { const bg = wallpaper(this.player.S, this.shape || 1.54); this.big = kit(this.art, bg); this.tiny = kit(this.art, bg, true); this.shown = ''; }
+  // an uploaded picture, as pixels, by its name
+  picture(p) { if (!p?.image) return; (this.pics ||= new Map()).set(p.id, p.image); if (this.player.S.pic === p.id) { this.get(); this.fresh?.(); } }
+  get() { const bg = wallpaper(this.player.S, this.shape || 1.54, 1024, this.pics?.get(this.player.S.pic)); this.big = kit(this.art, bg); this.tiny = kit(this.art, bg, true); this.shown = ''; }
   // how far the screen is turned from your eye, in degrees, worked out from the pose and not from the last picture
   // from how it stands at rest to how it stands highlighted, each angle on its own
   pose(S, hover = 0, look = null) { const h = S.high; if (!h || !hover) return super.pose(S, hover, look); const m = (a, b) => a + (b - a) * hover; return super.pose({ ...S, lean: m(S.lean, h.lean), tip: m(S.tip, h.tip), turn: m(S.turn, h.side), hoverTurn: 0 }, 0, look); }

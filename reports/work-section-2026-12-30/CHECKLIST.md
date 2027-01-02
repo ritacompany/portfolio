@@ -244,3 +244,10 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] W1 The window on the laptop has sliders for its size, width, height and place, and can fill the whole screen.
 - [x] W2 A bar along the top of the screen as on a MacBook, with the marks of a menu. The camera sits in it and never on the picture.
 - [ ] Chadwick has felt version 21. Theirs to close.
+
+## After version 21, 2 January
+
+- [x] X1 An image of their own behind the window on the laptop, with zoom and which part shows. Kept as a file with the tool, the settings hold only its name.
+- [x] X2 The bar at the top can be see through, blurred, from 0 (solid, as it was) to 100.
+- [x] Version 22 is up. The short check passed. Keeping an image after a reload was checked with a stand in, not on the real page.
+- [ ] Chadwick has felt version 22. Theirs to close.
