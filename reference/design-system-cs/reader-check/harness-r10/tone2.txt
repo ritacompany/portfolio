@@ -1,2 +1,2 @@
 NONE
-Yes. The writer names failures you mostly learn from regular use (parts made up instead of reused, dependent screens missed, a first version handed over as finished) and gives plain fixes for them, such as turning repeated feedback into a check.
+Yes: the writer names concrete habits of working with AI (made up components that hide behind correct colours and type, first versions handed over as if finished, several rounds of notes, repeated feedback turned into checks) and states AI's limits plainly, without praising it first or arguing for their own worth.

@@ -1,3 +1,1 @@
-V1.S2 | A | "controls how it works and what it gets to decide" is two matching clauses and reads like a stock definition
-V1.S5 | A | "what it has to know, how we want the job done and when to stop and ask" is a tidy three beat list
-V1.S30 | B | "AI has to know which ones to bring to me" is told as what the machine must hold, when it could be what I want brought to me
+NONE

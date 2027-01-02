@@ -23,7 +23,7 @@ a=d['a']; out=[sec(head(a['eyebrow'],a['headline'],3),beside(col(20,lead(a['lead
 pics={}
 for k in('02','07','09'):
     i=t.index(f'<div class="ca hxfig h{k}'); z=t.index('<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 24px',i); pics[k]=t[i:z]
-c=old['parts']['02']; c['items']=[]   # out: the empty and error versions (he called that "not the point") and My changes, which the opening now says
+c=old['parts']['02']; c['body']=['It usually takes a few rounds of my notes before a screen is right.']; c['items']=[]   # out: the empty and error versions (he called that "not the point") and My changes, which the opening now says
 r8['full']['09']['lists'][1][1].remove('Facts it can look up')   # not a decision, two of three readers
 for k in('02','07'):
     v=old['parts'][k]; out.append(sec(col(32,head(v['eyebrow'],v['headline'],v['at']),f'<div style="margin-left: {X(v["at"])}px">{p(v["body"][0],473)}</div>'),pics[k],*([two(*[col(14,h3(q),p(b,473)) for q,b in v['items']])] if v['items'] else []),gap=88))

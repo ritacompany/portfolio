@@ -19,7 +19,7 @@ V1.S17 I work out how everything connects, and we put those decisions in the har
 V1.S18 They're specific to Mondai, so we had to build the harness ourselves.
 V1.S19 The cycle
 V1.S20 AI would hand me its first version as if it were finished, and there was usually more to do.
-V1.S21 So we plan on more than one round for every screen, and each new round starts from my notes.
+V1.S21 It usually takes a few rounds of my notes before a screen is right.
 V1.S22 The checkpoint
 V1.S23 AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
 V1.S24 A made up button is easy to miss when the colours and type around it are right.

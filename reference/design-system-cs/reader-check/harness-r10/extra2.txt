@@ -1,3 +1,3 @@
-V1.S2 | A | two matching clauses ("how it works and what it gets to decide") in a dictionary-style definition
-V1.S5 | A | three matching "what, how, when" clauses give it a tidy, constructed rhythm
-V1.S26 | A | a colon-led fragment, not something a person would say aloud
+V1.S2 | A | reads as a glossary definition with two paired clauses, stiffer than how someone would say it aloud
+V1.S5 | A | packs a neat three-part list (what to know, how to do it, when to stop) that sounds composed
+V1.S22 | A | 'The checkpoint' is a stiff title nobody would say for AI inventing its own parts

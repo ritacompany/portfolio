@@ -1,1 +1,3 @@
-V1.S4 | A | "mistakes end up in one screen and get carried into the next" is a stiff phrasing nobody would say aloud
+V1.S5 | A | tidy three-part run ("what it has to know, how we want the job done and when to stop and ask") reads composed, not spoken
+V1.S33 | A | mirrored pair of headings with S37, a neat two-sided setup
+V1.S37 | A | mirrored pair of headings with S33, a neat two-sided setup

@@ -1,4 +1,4 @@
-V1 Q1 yes | V1.S12, V1.S17, V1.S21, V1.S28, V1.S30
+V1 Q1 yes | V1.S12, V1.S17, V1.S18, V1.S28, V1.S30
 V1.S1 Q2 no
 V1.S1 Q3 no
 V1.S1 Q4 no
@@ -42,7 +42,7 @@ V1.S10 Q5 no
 V1.S11 Q2 no
 V1.S11 Q3 no
 V1.S11 Q4 no
-V1.S11 Q5 yes | describes the generic look again after S9 and S10 have already made it clear
+V1.S11 Q5 no
 V1.S12 Q2 no
 V1.S12 Q3 no
 V1.S12 Q4 no
@@ -70,7 +70,7 @@ V1.S17 Q5 no
 V1.S18 Q2 no
 V1.S18 Q3 no
 V1.S18 Q4 no
-V1.S18 Q5 no
+V1.S18 Q5 yes | S12 already said 'our harness' holds Mondai's own material, so saying we had to build it ourselves is an extra point the reader does not need
 V1.S19 Q2 no
 V1.S19 Q3 no
 V1.S19 Q4 no
@@ -90,7 +90,7 @@ V1.S22 Q5 no
 V1.S23 Q2 no
 V1.S23 Q3 no
 V1.S23 Q4 no
-V1.S23 Q5 yes | the label promises a checkpoint, but the sentence gives a problem and no checkpoint is described
+V1.S23 Q5 no
 V1.S24 Q2 no
 V1.S24 Q3 no
 V1.S24 Q4 no

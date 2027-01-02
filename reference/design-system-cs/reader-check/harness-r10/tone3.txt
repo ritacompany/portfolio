@@ -1,2 +1,2 @@
-V1.S30 | mildly defensive: "There are decisions I always want to make myself" sounds like guarding the designer's territory
-Yes: the problems are specific things you only see from daily use (made up parts, missed dependent screens, first versions presented as finished) and they are stated plainly, without hype or apology.
+NONE
+yes: the writer names concrete failures seen in daily use (generic fonts and purple gradients, made up buttons, missed dependent screens, first versions handed over as finished) and a working routine of rounds, checks and decisions kept by the designer.

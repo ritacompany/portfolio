@@ -1,0 +1,3 @@
+V1.S2 | A | two matching clauses ("how it works and what it gets to decide") in a dictionary-style definition
+V1.S5 | A | three matching "what, how, when" clauses give it a tidy, constructed rhythm
+V1.S26 | A | a colon-led fragment, not something a person would say aloud

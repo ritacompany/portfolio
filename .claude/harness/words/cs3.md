@@ -586,3 +586,6 @@ k
 ## 2027-01-02T17:27Z session c4511739-1e0
 What is this section for??
 
+## 2027-01-02T17:28Z session c4511739-1e0
+they're okay. Are you using humanizer though? Because like so we plan on more than one round for every screen and each new round starts from my notes. Like, that's very AI saying, I guess. So, I'm just saying that one saying, I don't want to go through more, but I'm just it stands out to me, so I guess I'm curious about that
+

@@ -620,3 +620,11 @@ Covers: both carry what a harness is, the rules, the look, the decisions and his
 Chadwick is worried about the timing: that the text stays up long enough on scroll for nobody to feel they're speeding through it. He asked for a new session to work that out: "Portfolio: how long the text stays up on scroll", branch `claude/scroll-reading-time`.
 
 Still to ask him: the words in the cycle, the checkpoint, the final say and how it changes. The Master has not been changed.
+
+### The harness approved into the Master, 2 Jan
+
+Chadwick on the four lower parts: "they're okay", apart from "So we plan on more than one round for every screen, and each new round starts from my notes", which read as very AI. It was written in round 9 when the cycle was shortened. It is two matching clauses, a pattern the humanizer names, and it was missed on that pass. It is now "It usually takes a few rounds of my notes before a screen is right."
+
+Three readers read the whole section and none flagged the new line. Two of them flagged a line in the opening that Chadwick had already approved and an earlier round had passed ("They're specific to Mondai, so we had to build the harness ourselves"). It stays as approved.
+
+A canvas frame can be 8000 high at most. The Master with the harness is 11557, so the harness is a second frame titled Master, right under the first (`master.py`). The change of the harness frame from 8508 to 8000 was this limit. The round 10 frame is still to the left as an old copy, since the canvas would not let it be removed without undoing changes saved from the page.

@@ -13,7 +13,7 @@ AI tends to miss those, or it leaves out a step someone needs. If it doesn't kno
 I work out how everything connects, and we put those decisions in the harness for AI to work from. They're specific to Mondai, so we had to build the harness ourselves.
 The cycle
 AI would hand me its first version as if it were finished, and there was usually more to do.
-So we plan on more than one round for every screen, and each new round starts from my notes.
+It usually takes a few rounds of my notes before a screen is right.
 The checkpoint
 AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
 A made up button is easy to miss when the colours and type around it are right.
