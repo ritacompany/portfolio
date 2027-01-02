@@ -1,0 +1,25 @@
+:root { --ink: #f2f1f8; --soft: #d2d2db; --dim: #a0a0ac; --green: #39f145; --panel: #121214; }
+section { background: #000000; color: var(--ink); font-family: 'Satoshi', Arial, sans-serif; padding: 96px 96px; }
+h1 { font-size: 104px; line-height: 1; font-weight: 500; letter-spacing: -4px; margin: 0; }
+h2 { font-size: 64px; line-height: 1.08; font-weight: 500; letter-spacing: -2px; margin: 0; }
+h3 { font-size: 36px; line-height: 1.2; font-weight: 500; margin: 0; }
+p { font-size: 30px; line-height: 1.4; margin: 0; color: var(--soft); }
+.sub { font-size: 38px; line-height: 1.3; }
+.hero { position: absolute; left: 420px; top: 60px; width: 1500px; height: 844px; object-fit: contain; }
+.title { position: absolute; left: 96px; top: 810px; width: 1240px; display: flex; flex-direction: column; gap: 24px; }
+.head { width: 1700px; }
+.film { position: absolute; left: 96px; top: 230px; width: 1296px; height: 729px; object-fit: contain; }
+.wide { position: absolute; left: 240px; top: 200px; width: 1440px; height: 750px; object-fit: contain; }
+.under { position: absolute; left: 96px; top: 956px; width: 1728px; text-align: center; }
+.side { position: absolute; left: 1440px; top: 300px; width: 384px; display: flex; flex-direction: column; gap: 30px; }
+.pages { position: absolute; left: 96px; top: 220px; width: 1728px; display: flex; gap: 40px; }
+.pg { flex: 1; display: flex; flex-direction: column; gap: 14px; }
+.pg img { width: 844px; height: 586px; object-fit: contain; border: 1px solid #28282b; border-radius: 16px; margin-bottom: 14px; box-sizing: border-box; }
+.pairs { position: absolute; left: 96px; top: 230px; width: 1728px; display: flex; gap: 36px; }
+.pair { flex: 1; display: flex; flex-direction: column; gap: 20px; }
+.pair img { width: 552px; height: 228px; object-fit: contain; border-radius: 12px; }
+.three { position: absolute; left: 96px; top: 240px; width: 1728px; display: flex; gap: 32px; }
+.box { flex: 1; background: var(--panel); border: 2px solid #121214; border-radius: 16px; padding: 40px; display: flex; flex-direction: column; gap: 24px; box-sizing: border-box; }
+.box.on { border-color: #39f145; }
+.box p { font-size: 28px; }
+.end { position: absolute; left: 96px; top: 868px; width: 1600px; color: var(--ink); font-size: 34px; }

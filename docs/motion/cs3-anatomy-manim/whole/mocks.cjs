@@ -1,0 +1,14 @@
+// node mocks.cjs HARNESS_A_HTML FONT_DIR STILLS OUT   the harness and checkpoint sections as they stand on the canvas, with each whole placed in them.
+const { chromium } = require('playwright'), fs = require('fs'), [, , src, fonts, st, out] = process.argv, b64 = (f) => fs.readFileSync(f).toString('base64');
+(async () => { const b = await chromium.launch(), body = fs.readFileSync(src, 'utf8').match(/<x-dc[^>]*>([\s\S]*)<\/x-dc>/)[1], img = (n) => 'data:image/png;base64,' + b64(`${st}/${n}.png`);
+  const run = async ([name, key, title, n, css, clip, mode, extra]) => { const p = await b.newPage({ viewport: { width: 1440, height: 1000 }, deviceScaleFactor: 1.5 });
+    await p.setContent(`<style>${[400, 500].map((w) => `@font-face{font-family:Satoshi;font-weight:${w};src:url(data:font/woff2;base64,${b64(`${fonts}/satoshi-${w}.woff2`)})}`).join('')}body{margin:0;background:#000;font-family:Satoshi}</style>` + body);
+    await p.evaluate(() => document.fonts.ready); await p.evaluate(() => document.getAnimations().forEach((a) => { a.pause(); a.currentTime = a.effect.getComputedTiming().duration * .82; }));
+    const y = await p.evaluate(async ([key, title, src, css, mode, extra]) => { const f = document.querySelector('.hxfig.' + key), h = [...document.querySelectorAll('h2')].find((e) => e.textContent.startsWith(title)); let B = h; while (!B.contains(f)) B = B.parentElement; let R = h; while (R.parentElement !== B) R = R.parentElement;
+      const i = new Image(); i.src = src; i.style.cssText = css; await i.decode(); if (mode === 'swap') f.replaceWith(i); else if (mode === 'above') B.insertBefore(i, R); else { const c = R.lastElementChild; c.prepend(i); R.style.alignItems = 'flex-end'; } if (extra) B.style.cssText += extra; const s = B.getBoundingClientRect(); return s.top + scrollY; }, [key, title, img(n), css, mode, extra]);
+    await p.waitForTimeout(150); await p.screenshot({ path: `${out}/${name}.png`, clip: { x: 0, y, width: 1440, height: clip }, fullPage: true }); await p.close(); };
+  await Promise.all([
+    ['page-1a', 'hhub', 'The harness', 'whole', 'width:1240px;display:block;margin:-50px auto 0', 1000, 'swap'], ['page-1b', 'h07', '07. The checkpoint', 'room07', 'width:1360px;display:block;border-radius:16px;background:#000', 1000, 'swap'],
+    ['page-2a', 'hhub', 'The harness', 'line', 'width:1440px;display:block;margin:60px -40px 0', 1000, 'swap'], ['page-2b', 'h07', '07. The checkpoint', 'line-strip', 'width:1440px;display:block;margin:0 -40px 40px', 1000, 'above', ';padding-top:0'],
+    ['page-3a', 'hhub', 'The harness', 'stack', 'width:1300px;display:block;margin:-30px auto 0', 1000, 'swap'], ['page-3b', 'h07', '07. The checkpoint', 'stack-out', 'width:1180px;display:block;margin:-40px auto 0', 1000, 'swap'],
+  ].map(run)); console.log('mocks'); await b.close(); })();

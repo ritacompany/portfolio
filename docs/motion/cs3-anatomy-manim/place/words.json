@@ -1,0 +1,129 @@
+{
+ "from": "the CS3 canvas, harness round 8 (45d4e19). Copied, not written here.",
+ "intro": {
+  "eyebrow": "The harness",
+  "headline": "AI lets a small team like ours move fast, but you can't just step in and expect great results from it.",
+  "body": [
+   "We want new features to look like they belong with everything I'd already designed, and AI doesn't know what that is unless we tell it. So we set up a harness, which gives AI our rules and checks what it makes.",
+   "There are ten parts to it."
+  ]
+ },
+ "parts": [
+  {
+   "key": "net",
+   "eyebrow": "The safety net",
+   "line": "Work saves itself as it goes. If a session stops, the next one picks it up from there.",
+   "name": "Reliability"
+  },
+  {
+   "key": "cycle",
+   "eyebrow": "The cycle",
+   "headline": "When AI designs a screen, the work goes through a few rounds before it's finished, like it would on any team.",
+   "body": [
+    "AI would hand me its first version as if it were finished, and there was usually more to do. Now every screen gets a critique before it comes to me. I give my feedback, AI works on the next version, and we keep going until I'm happy with it."
+   ],
+   "items": [
+    [
+     "The critique",
+     "A second AI catches the obvious problems first, which gives me more time with the design."
+    ],
+    [
+     "My review",
+     "I check that the screen makes sense to use and feels like Mondai. If I change something there, it changes on every other screen that has it too, unless I say otherwise."
+    ]
+   ],
+   "name": "Loop engineering"
+  },
+  {
+   "key": "clip",
+   "eyebrow": "The briefing",
+   "line": "AI gets the brief, the sources and the rules for the job in front of it.",
+   "name": "Context engineering"
+  },
+  {
+   "key": "tools",
+   "eyebrow": "The toolbox",
+   "line": "AI reads its values from the design file, so it doesn't have to guess a colour or a size.",
+   "name": "Tool design"
+  },
+  {
+   "key": "book",
+   "eyebrow": "The notebook",
+   "line": "Decisions are written down with their reasons. A new session can see why a screen looks the way it does.",
+   "name": "Memory architecture"
+  },
+  {
+   "key": "baton",
+   "eyebrow": "The conductor",
+   "line": "The work is split between agents, so no single session has to hold all of it.",
+   "name": "Orchestration patterns"
+  },
+  {
+   "key": "gate",
+   "eyebrow": "The checkpoint",
+   "headline": "AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.",
+   "body": [
+    "A made up button is easy to miss when the colours and type around it are right.",
+    "So we check for it, and by the time a screen gets to me its parts should all be from our design system."
+   ],
+   "items": [
+    [
+     "What we check",
+     "The basics that make a screen look like Mondai: the buttons, the spacing and the text styles."
+    ],
+    [
+     "Adding new checks",
+     "If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it."
+    ]
+   ],
+   "name": "Guardrails"
+  },
+  {
+   "key": "car",
+   "eyebrow": "The test drive",
+   "line": "A change to the setup is tried on real cases before we rely on it.",
+   "name": "Evals for agents"
+  },
+  {
+   "key": "stamp",
+   "eyebrow": "The final say",
+   "headline": "There are decisions I always want to make myself, so AI has to know which ones to bring to me.",
+   "body": [
+    "If it's a question of taste, I get a few options and I choose from those.",
+    "A lot of other questions don't need me, because we've already settled them in past work."
+   ],
+   "lists": [
+    [
+     "Decisions I make",
+     [
+      "How a screen looks and feels",
+      "How the product works",
+      "Anything that's hard to undo"
+     ]
+    ],
+    [
+     "Decisions AI makes",
+     [
+      "Small choices once I've set a direction",
+      "Fixes for small mistakes",
+      "Facts it can look up"
+     ]
+    ]
+   ],
+   "name": "Human in the loop"
+  },
+  {
+   "key": "dials",
+   "eyebrow": "The dashboard",
+   "line": "Each sprint leaves a record of how the setup did, and that's where the next changes start.",
+   "name": "Observability and tracing"
+  }
+ ],
+ "loop": {
+  "eyebrow": "How it changes",
+  "headline": "The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.",
+  "body": [
+   "When a sprint ends we go back over the ten parts and look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts."
+  ]
+ }
+}

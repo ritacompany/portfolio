@@ -1,0 +1,40 @@
+{
+ "a": {
+  "font400": "/_blob/f07c0946f2e4f9bda140e41c87039f47",
+  "font500": "/_blob/dabf7e499aefe2c91f11aadcebfb1991",
+  "flat": "/_blob/d71f94c2adcdfa963b9d5a7126210b33",
+  "mid": "/_blob/d5e7acede09d811ef730aca56fc72eb6",
+  "work": "/_blob/62f8efec68df00391940b776f5bedf71",
+  "real": "/_blob/59a4eed0910353e69d9e2f9f7a819cd6",
+  "end": "/_blob/bf542b26e3e329e330b4b38b24ac2b9a",
+  "match": "/_blob/8403cbfe5fd434a6ec5f521d476ab6f3",
+  "page": "/_blob/4402494f149863368833198f96b921d6",
+  "tip": "/_blob/292685a1a8d6372f0bfac54510ac1a68"
+ },
+ "b": {
+  "font400": "/_blob/0fd19e1f000d1107a6cf1c7cb8ce4b4a",
+  "font500": "/_blob/5bbf1aa1a9b4a88ae199749edd9e84a7",
+  "full": "/_blob/be817b4c6646f0a1bcc1ee7abe0124ef",
+  "half": "/_blob/decb915df4842221881dffc010b6d7e7",
+  "up1": "/_blob/750d9a395cc5c3e046fa4e91184916e1",
+  "up6": "/_blob/b6669b547e14ea45cadc54965ed146ce",
+  "up8": "/_blob/0d75fbc68ad8d373fa2d46e1e90d54b1",
+  "match": "/_blob/ea4165932b4ea662c58c036fe46625dd",
+  "page": "/_blob/f689e60341c4e6dbd85412f3ac1ff1aa",
+  "page2": "/_blob/8b99f36963f127371196af496815c2a4",
+  "machine": "/_blob/add9eb21fcfc4463d3e6a8156cc9fdd5"
+ },
+ "c": {
+  "font400": "/_blob/c0d1ff3b5d5a4765eea353fd1af3e69e",
+  "font500": "/_blob/8312aac15ab9e4ad198fd7b17689ccb4",
+  "row": "/_blob/af0e13afdca68503abe8fc7908befa39",
+  "cycle": "/_blob/74cdd063a6064e204af4f6001421ddea",
+  "plate": "/_blob/b881e977a6187a5b6f51112f623a3ed3",
+  "say": "/_blob/0fd37c782fa5fb10fbe9f92184931f83",
+  "gauge": "/_blob/544bca9c58982f8f778b3781a760eeb4",
+  "flat07": "/_blob/f94cde16d32ae9e4c1b7e39cc8113b24",
+  "match": "/_blob/793597e426b1f3275fc9c2d8175dd97f",
+  "page": "/_blob/5bfeb856d5d041f0eee3b4dca5307261",
+  "objects": "/_blob/7d9cd0814191d2ecf37d31051b8e427c"
+ }
+}

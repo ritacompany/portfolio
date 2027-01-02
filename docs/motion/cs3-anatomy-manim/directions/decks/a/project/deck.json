@@ -1,0 +1,57 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T02:44:05Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "CS3 idea A: tip it up",
+ "order": [
+  "a-cover",
+  "a-idea",
+  "a-film",
+  "a-moments",
+  "a-match",
+  "a-page",
+  "a-where",
+  "a-why"
+ ],
+ "cover": "a-cover",
+ "sections": {
+  "s1": {
+   "description": "What the idea is and how it moves",
+   "start": "a-cover"
+  },
+  "s2": {
+   "description": "How it matches the flat style and sits on the page",
+   "start": "a-match"
+  },
+  "s3": {
+   "description": "Where it goes and why",
+   "start": "a-where"
+  }
+ },
+ "faces": {
+  "satoshi": {
+   "family": "Satoshi",
+   "src": "/_blob/f07c0946f2e4f9bda140e41c87039f47",
+   "files": [
+    {
+     "src": "/_blob/f07c0946f2e4f9bda140e41c87039f47",
+     "weight": 400
+    },
+    {
+     "src": "/_blob/dabf7e499aefe2c91f11aadcebfb1991",
+     "weight": 500
+    }
+   ]
+  }
+ },
+ "designSystems": []
+}

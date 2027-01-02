@@ -1,0 +1,57 @@
+{
+ "v": 5,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-23T02:44:05Z"
+ },
+ "lists": "css",
+ "format": {
+  "v": 1,
+  "shared": [
+   "project/deck.css"
+  ]
+ },
+ "title": "CS3 idea C: small objects",
+ "order": [
+  "c-cover",
+  "c-idea",
+  "c-film",
+  "c-objects",
+  "c-match",
+  "c-page",
+  "c-where",
+  "c-why"
+ ],
+ "cover": "c-cover",
+ "sections": {
+  "s1": {
+   "description": "What the idea is and how it moves",
+   "start": "c-cover"
+  },
+  "s2": {
+   "description": "How it matches the flat style and sits on the page",
+   "start": "c-match"
+  },
+  "s3": {
+   "description": "Where it goes and why",
+   "start": "c-where"
+  }
+ },
+ "faces": {
+  "satoshi": {
+   "family": "Satoshi",
+   "src": "/_blob/c0d1ff3b5d5a4765eea353fd1af3e69e",
+   "files": [
+    {
+     "src": "/_blob/c0d1ff3b5d5a4765eea353fd1af3e69e",
+     "weight": 400
+    },
+    {
+     "src": "/_blob/8312aac15ab9e4ad198fd7b17689ccb4",
+     "weight": 500
+    }
+   ]
+  }
+ },
+ "designSystems": []
+}
