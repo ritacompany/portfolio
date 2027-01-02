@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wordmark stretch tuner</title>
+<meta name="claude:search" content="A tuner for a website hero where a giant four letter wordmark, CDWK, stretches like rubber toward the pointer while its total width stays fixed, with a liquify brush that bloats, pinches, pushes, twirls or ripples the letters. Move over the dark page preview to feel it, then change stretch, reach, follow, idle and load in values with sliders and draggable graphs. Presets, compare, undo, saved versions and a copyable list of values. Also known as a kinetic typography playground or variable width type tester.">
+<link rel="stylesheet" href="tool.css">
+<link rel="stylesheet" href="tuner.css">
+</head>
+<body>
+<div class="app">
+  <main class="centre" id="centre">
+    <h1 class="vh">Wordmark stretch tuner</h1>
+    <div class="view" id="view" aria-label="Preview: Hero option 4. Move over the word to stretch it"></div>
+    <p class="note" id="calmNote" hidden>Your device asks for less motion, so the word is at rest. <button class="ghost" type="button" id="playAnyway">Play it anyway</button></p>
+  </main>
+
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls. Double click for the default width" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs" role="tablist" id="paneTabs" aria-label="Controls">
+      <button role="tab" id="tabMotion" aria-controls="paneMotion" aria-selected="true">Motion</button>
+      <button role="tab" id="tabLiquify" aria-controls="paneLiquify" aria-selected="false">Liquify</button>
+      <button role="tab" id="tabWord" aria-controls="paneWord" aria-selected="false">Word</button>
+      <button role="tab" id="tabNotes" aria-controls="paneNotes" aria-selected="false">Notes</button>
+      <span class="tools">
+        <button class="ib" type="button" id="undo" aria-label="Undo" title="Undo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4.5 3.5 8 7 11.5M4 8h8a4 4 0 0 1 0 8H8.5"/></svg></button>
+        <button class="ib" type="button" id="redo" aria-label="Redo" title="Redo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 4.5 16.5 8 13 11.5M16 8H8a4 4 0 0 0 0 8h3.5"/></svg></button>
+        <button class="ib" type="button" data-collapse="panel" aria-label="Hide the control panel" title="Hide the control panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button>
+      </span>
+    </div>
+    <div class="transport" aria-label="Preview">
+      <div class="play">
+        <button class="ib solid" type="button" id="play" aria-label="Play a pointer pass" title="Play a pointer pass"></button>
+        <input type="range" id="scrub" min="0" max="9" step="0.01" value="0" aria-label="Place in the pointer pass">
+        <span class="n time" id="time">0.0 s</span>
+      </div>
+      <div class="opts">
+        <div class="seg" role="group" aria-label="Preview width" data-ui="page"><button type="button" data-v="desktop">Desktop</button><button type="button" data-v="tablet">Tablet</button><button type="button" data-v="phone">Phone</button></div>
+        <div class="seg" role="group" aria-label="Preview speed" data-ui="rate"><button type="button" data-v="1">1×</button><button type="button" data-v="0.5">½×</button><button type="button" data-v="0.25">¼×</button></div>
+      </div>
+      <label class="cmp"><span class="label">Compare with</span>
+        <select id="compare"></select></label>
+    </div>
+    <div class="pane" id="paneMotion" role="tabpanel" aria-labelledby="tabMotion"></div>
+    <div class="pane" id="paneLiquify" role="tabpanel" aria-labelledby="tabLiquify" hidden></div>
+    <div class="pane" id="paneWord" role="tabpanel" aria-labelledby="tabWord" hidden></div>
+    <div class="pane" id="paneNotes" role="tabpanel" aria-labelledby="tabNotes" hidden>
+      <label class="label" for="notes">Notes to send back with the values</label>
+      <textarea id="notes" rows="8"></textarea>
+    </div>
+    <div class="foot">
+      <span class="saved" data-saved>All changes saved</span>
+      <button class="ghost" type="button" id="reset">Reset all</button>
+      <button class="solid" type="button" id="sendBtn">Send back</button>
+    </div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the control panel" title="Show the control panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script src="glyphs.js"></script>
+<script src="engine.js"></script>
+<script src="tuner.js"></script>
+</body>
+</html>
