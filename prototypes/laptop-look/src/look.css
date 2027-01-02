@@ -33,3 +33,5 @@
 .full.tuning .over .barpart:has(#barTab){display:none!important}.full #lookName{min-width:120px;max-width:170px}
 @media (max-width:480px){.turning{order:5;flex-basis:100%}.over .turning .barpart{flex:1}.turning select{width:100%}}
 #peek button{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#peek[hidden]{display:none}
+/* a notice never lies over the menus at the top, and the row of presets is only there when the list on the left is not */
+@media (min-width:901px){#msg{top:auto;bottom:112px}.app:has(.side:not([hidden])) .strip{display:none}}.hold .menu{z-index:12}

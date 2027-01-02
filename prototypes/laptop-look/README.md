@@ -2,7 +2,7 @@
 
 An editor for what the laptop on the Framework card is made of and how glossy it is, live on a copy of the real home page, with the phone in Glossy on the Haven card beside it. It opens with the laptop exactly as the works section has it now. Its shape, size, place, colors and glow are never touched. Nothing under `site/` is changed.
 
-Live page: LINK (private to Chadwick). It keeps `laptop/state`, `laptop/sent` and `presets/`.
+Live page: https://claude.ai/artifact/ALrekkRdtbBpKNYWUhoeRf (private to Chadwick). It keeps `laptop/state`, `laptop/sent` and `presets/`.
 
 ## Taking the look over: one import
 
@@ -39,5 +39,5 @@ In `../works-section/src/screen/plug.mjs`, where the laptop is made:
 - Another room only changes the reflections, never the light on the matte parts. That is done in the shader (`uRoomMap`), because in three 0.170 one room gives both.
 - Black plastic reflects a twenty fifth of the light and black metal less, so both get a push as they get glossier (`uRef`), or nothing would show on a laptop this small.
 - The thin line in the lid is made of the edges' material. It stays as it is: glossy and thinner than a pixel, it broke into dashes.
-- The bar "the screen seen in the case" is the lit screen in the base, sharper as the base gets glossier.
+- The slider "The screen seen in the case" is the lit screen in the base, sharper as the base gets glossier.
 - Checks run without a graphics card. How smooth it is on a real Mac is not measured.

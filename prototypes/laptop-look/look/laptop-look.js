@@ -25,7 +25,7 @@ export const TODAY = {
 // what a material sets. The sliders go on from there. It never brings a colour
 const M = (name, metal, gloss, coat = 0, pat = '', amount = .5, size = 1, more = {}) => ({ name, metal, gloss, coat, pat, amount, size, ...more });
 export const MATERIALS = {
-  own: M('As today', .16, AS_IS), plastic: M('Glossy plastic', 0, .66), lacquer: M('Piano lacquer', 0, .3, 1),
+  own: M('As it is now', .16, AS_IS), plastic: M('Glossy plastic', 0, .66), lacquer: M('Piano lacquer', 0, .3, 1),
   satin: M('Satin metal', 1, .46), steel: M('Polished metal', 1, .94), brushed: M('Brushed metal', .9, .5, 0, 'brushed', .7),
   rubber: M('Soft rubber', 0, .1, 0, 'grain', .7), velvet: M('Velvet', 0, .02, 0, 'velvet', .8, 1, { sheen: .9 }), leather: M('Leather', 0, .36, 0, 'leather', .7),
   carbon: M('Carbon fiber', .2, .5, 1, 'carbon', .55), pearl: M('Pearl, shifts color', .35, .56, .5, '', .5, 1, { shift: .4 }),
@@ -33,7 +33,7 @@ export const MATERIALS = {
 const PATS = ['', 'brushed', 'grain', 'leather', 'carbon', 'velvet'];
 export const WEARS = ['lid', 'base', 'edges']; // the parts that can be made of something else
 export const wear = (part, id) => { const m = MATERIALS[id]; return { [part + 'Mat']: id, [part + 'Metal']: m.metal, [part + 'Gloss']: m.gloss, [part + 'Coat']: m.coat, [part + 'Pat']: m.amount, [part + 'Size']: m.size }; };
-export const ROOMS = { auto: 'Automatic', own: 'As today', sweep: 'Glints', studio: 'Studio', strips: 'Light strips', window: 'Window', sunset: 'Sunset', neon: 'Pink and blue' };
+export const ROOMS = { auto: 'Automatic', own: 'As it is now', sweep: 'Glints', studio: 'Studio', strips: 'Light strips', window: 'Window', sunset: 'Sunset', neon: 'Pink and blue' };
 
 // ---- the reflections come from a room of their own, so another room never changes the colours or the light on the matte parts. Automatic: what is
 // as dull as today reflects today's room. That one is bright all round, which turns a shiny black case gray, so what is glossier sees a dark room with bars of light
@@ -76,13 +76,13 @@ if (uCoatMir > 0.) { vec3 V = normalize(vViewPosition), N = clearcoatNormal, R =
 #include <opaque_fragment>`],
 ];
 
-// ---- the rooms: width, height, place, brightness, colour and slant of their lights. The same ones the phone has
+// ---- the rooms: width, height, place, brightness, colour and slant of their lights. The same ones the phone has, with the glints added and the window lower, where a lid catches it
 const ROOM = {
   // bars all round, so a lid that turns catches one after the other. The two behind lie on the base beside the screen, the low one draws the front edge
   sweep: [.035, [...[[8, 1.7, 4.6, 16], [64, .7, 8, 10], [298, .9, 7, -12], [163, .75, 7, 6], [197, .75, 7, -6], [128, 1.4, 3, 12], [238, 1.4, 3, -12]].map(([a, w, k, slant]) => [w, 24, 9 * Math.sin(a * Math.PI / 180), 0, 9 * Math.cos(a * Math.PI / 180), k, '#ffffff', slant]), [6, 1.6, -1, 8, 1.5, 2.6, '#ffffff', 24], [17, 1.3, 0, -1.3, 9.4, 3]]],
   studio: [.07, [[4, 7, -7, 1, 2, 5], [4, 7, 7, 1, 1, 2.6], [9, 3, 0, 8, 0, 4.2], [4.6, 16, -3.4, .5, 9, 1.7, '#ffffff', 24]]],
   strips: [.06, [[.45, 13, -6, 0, 5, 12], [.45, 13, 6, 0, 5, 12], [.4, 13, 0, 0, -8, 10], [10, .5, 0, 7, 0, 10], [.35, 16, -1.1, 0, 9, 4, '#ffffff', 22], [.15, 16, .1, 0, 9, 4, '#ffffff', 22]]],
-  window: [.09, [[2.6, 3.4, -7, 3.6, 3.4, 8], [2.6, 3.4, -7, 0, 3.4, 8], [2.6, 3.4, -7, 3.6, .4, 8], [2.6, 3.4, -7, 0, .4, 8], [8, 5, 6, -1, -6, 1.6], [2, 2.6, -1.7, 1.9, 9, 5, '#ffffff', 8], [2, 2.6, .5, 1.6, 9, 5, '#ffffff', 8], [2, 2.6, -1.3, -.9, 9, 5, '#ffffff', 8], [2, 2.6, .9, -1.2, 9, 5, '#ffffff', 8]]],
+  window: [.09, [[2.6, 3.4, -7, 3.6, 3.4, 8], [2.6, 3.4, -7, 0, 3.4, 8], [2.6, 3.4, -7, 3.6, .4, 8], [2.6, 3.4, -7, 0, .4, 8], [8, 5, 6, -1, -6, 1.6], [2, 2.6, -1.7, -1.5, 9, 4, '#ffffff', 8], [2, 2.6, .5, -1.8, 9, 4, '#ffffff', 8], [2, 2.6, -1.3, -4.3, 9, 4, '#ffffff', 8], [2, 2.6, .9, -4.6, 9, 4, '#ffffff', 8]]],
   sunset: [.12, [[20, 3, 0, -1, 8, 9, '#ff7a2e'], [20, 3, 0, 2, 8, 5, '#ff4d8b'], [20, 5, 0, 7, 5, 3, '#6b4dff'], [20, 3, 0, -1, -8, 6, '#ff9c4a'], [4, 12, -9, 2, 0, 4, '#ff5a6e'], [4, 12, 9, 2, 0, 3, '#5a6bff'], [9, 2.2, -1, 1.2, 9, 3.4, '#ff8a4a', 14], [9, 1.6, -1, -.9, 9, 2.2, '#ff4d8b', 14]]],
   neon: [.07, [[2.2, 12, -7, 0, 2, 9, '#ff2bd6'], [2.2, 12, 7, 0, 2, 12, '#2b6bff'], [10, 2, 0, 8, 0, 5, '#b06cff'], [3, 9, -5, 0, -7, 7, '#2b6bff'], [3, 9, 5, 0, -7, 7, '#ff2bd6'], [1.6, 16, -1.9, 0, 9, 4.5, '#ff2bd6', 20], [1.6, 16, 1.9, 0, 9, 5, '#2b6bff', 20]]],
 };
