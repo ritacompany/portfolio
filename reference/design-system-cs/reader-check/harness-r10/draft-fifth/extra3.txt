@@ -1,0 +1,4 @@
+V1.S5 | A | a tidy three-part list (what to know, how to do it, when to stop) reads as composed
+V1.S8 | A | pairs with S13 as matching labels, a neat two-sided setup
+V1.S13 | A | pairs with S8 as matching labels, a neat two-sided setup
+V1.S14 | A | broad maxim with a stiff tail, "someone has to think all of that through"

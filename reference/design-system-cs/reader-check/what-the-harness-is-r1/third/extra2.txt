@@ -1,0 +1,15 @@
+V1.S2 | A | a generic "move fast, but" turn with the stiff "step in and expect great results"
+V1.S8 | A | two matching clauses, before I look and once I have
+V1.S17 | C | where small fixes happen is an inner detail
+V1.S27 | C | a rule for when the AI should ask, not needed to get the idea
+V1.S32 | C | the count of ten parts means nothing to a stranger
+V2.S7 | B | describes what the harness holds and where it sits, not what I do
+V2.S10 | A | a neat handoff line, "The harness does that for AI"
+V2.S13 | A | mirrored "for a new designer / for AI" pairing
+V2.S22 | A | stiff, balanced phrasing nobody would say aloud
+V2.S32 | A | the twice, third time count reads as a slogan
+V2.S35 | C | the count of ten parts means nothing to a stranger
+V3.S2 | A | "and that part is up to us" is a stiff tacked on turn
+V3.S4 | B | told as what the setup gives and holds, not what I do
+V3.S10 | A | two matching clauses, at the start and before it comes to me
+V3.S27 | C | the count of ten parts means nothing to a stranger

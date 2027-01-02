@@ -1,0 +1,6 @@
+// Renders both artboards with the site's own font. Usage: node shot.cjs OUTDIR
+const {chromium}=require('playwright'),fs=require('fs'),path=require('path'),d=__dirname+'/';(async()=>{const b=await chromium.launch(),p=await b.newPage({deviceScaleFactor:2,viewport:{width:1440,height:900},reducedMotion:'reduce'});
+const f=w=>`@font-face{font-family:Satoshi;font-weight:${w};src:url(data:font/woff2;base64,${fs.readFileSync(path.join(d,'../../../../site/assets/fonts/satoshi-'+w+'.woff2')).toString('base64')})}`;
+for(const k of['a','b']){await p.setContent(fs.readFileSync(d+`harness-${k}.dc.html`,'utf8').replace(/<script[\s\S]*?<\/script>/g,'').replace(/<\/?(x-dc|helmet)>/g,'').replace('</style>',f(400)+f(500)+'</style>').replace(/min-height: \d+px/,'min-height:0'));await p.waitForTimeout(400);
+console.log(k,JSON.stringify(await p.evaluate(()=>({h:Math.ceil(document.querySelector('div[style*="width: 1440px"]').getBoundingClientRect().height),w:document.documentElement.scrollWidth,lines:[...document.querySelectorAll('p[style*="font-size: 40px"]')].map(e=>e.offsetHeight/46)}))));
+if(process.argv[2])await p.screenshot({path:process.argv[2]+`/r10-${k}.png`,fullPage:true,clip:k=='a'?{x:0,y:0,width:1440,height:2700}:undefined})}await b.close()})()

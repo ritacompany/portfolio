@@ -1,0 +1,21 @@
+The last main part of the page is about something the author calls a "harness". Think of it as the onboarding kit you give a new colleague, except the colleague is an AI. It sits around the AI and holds the things the author would otherwise have to explain again and again.
+
+Why it was needed: the author now has AI draw screens for their app. A new designer has to be shown how things are done, and so does AI, but AI forgets everything when a new chat starts. It doesn't know the colours they use or what was decided last week.
+
+What happens to a piece of work (a screen), step by step:
+1. It starts with a brief: what the screen is for, plus the closest screen already made.
+2. The AI can look up past decisions and why they were made.
+3. It builds with the team's existing parts (buttons and so on) and draws in the design file, so the author can open it and change it by hand. While drawing, if it has a question of taste, the author gets a few options to pick from. Anything that changes how the product works is the author's call.
+4. Another AI reviews the screen, and it gets checked against the design system (the team's rulebook and parts kit).
+5. Then the author reviews it like a teammate's work: does it make sense to use, does it feel like Mondai (the product)? They move things around and say what they'd change.
+6. The AI makes another version, and this repeats until the author approves.
+7. If the author gives the same feedback twice, it gets added to the harness so they don't have to say it a third time.
+
+What the author does: does the final review, edits by hand, gives feedback, chooses between options, decides on anything affecting how the product works, and approves. They also feed repeated feedback back in. The page says this is called "harness engineering", other teams do it too, and theirs is shaped around their product, how early they are and how the author likes to design.
+
+Unsure or guessed:
+- What a harness physically is (documents, software, settings) is not said.
+- "We check that they match our design system": unclear whether "we" means people, the other AI or both.
+- Who writes the brief and who builds or maintains the harness is not fully clear ("we").
+- The order of looking up decisions and using the parts is my reading; the page lists them as things the AI needs, not strict steps.
+- When the taste questions happen relative to the second AI review: the page says during drawing.

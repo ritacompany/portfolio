@@ -1,0 +1,2 @@
+NONE
+Yes: the problems named are concrete ones from daily use (first versions handed over as finished, made up buttons that pass at a glance, missed dependent screens, repeated feedback) and each is stated plainly with what gets done about it.

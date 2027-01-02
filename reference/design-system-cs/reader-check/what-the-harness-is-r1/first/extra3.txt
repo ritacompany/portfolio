@@ -1,0 +1,26 @@
+V1.S3 | A | two matching clauses set up as a contrast ("can draw ... but it doesn't know")
+V1.S8 | B | told as a screen's route through the harness, and "it can go around more than once" is stiff
+V1.S11 | B | told from what the AI wants and can look up
+V1.S15 | B | step by step account of what the checks do
+V1.S16 | C | where small mistakes get fixed is an inner detail
+V1.S21 | A | neat reversal between AI's drawing and my decisions
+V1.S24 | B | told from what the AI can look up before carrying on
+V2.S2 | A | polished parallel between a new hire and AI being new in every chat
+V2.S3 | A | two matching clauses in a neat reversal
+V2.S6 | A | stiff, slogan like framing of what it gives
+V2.S20 | B | lists what the checks hold, from the machine's side
+V2.S30 | A | tidy closing line that restates the point
+V2.S31 | A | slogan like label
+V3.S2 | A | neat reversal of a few minutes against a lot more work
+V3.S4 | A | three part list in a slogan rhythm
+V3.S4 | B | describes what the harness does step by step
+V3.S5 | A | stiff diagram label nobody would say aloud
+V3.S7 | B | told from what the AI has to go on
+V3.S11 | A | stiff phrase "fills in the rest" with a from and until frame
+V3.S17 | C | that a second AI critiques so the first is not checking itself is setup detail
+V3.S19 | B | told from what the comparison checks
+V3.S19 | C | spacing and text style matching is an inner detail
+V3.S20 | B | machine side step
+V3.S20 | C | inner detail of the fix step
+V3.S21 | A | stiff label "On the edge"
+V3.S29 | A | three matching "to" clauses read as a slogan

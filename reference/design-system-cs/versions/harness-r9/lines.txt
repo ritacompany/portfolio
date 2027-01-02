@@ -1,0 +1,47 @@
+The harness
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+AI can draw a whole screen for us, but it doesn't know what Mondai looks like or why we designed it that way. We have to tell it, and it forgets all of that when we start a new chat.
+So we set up a harness, which is everything we put around the AI to help it do good work. That means the instructions we give it, the past decisions we keep for it and the checks we run on a screen before it reaches me.
+Making it ours
+Plenty of teams that work with AI have a harness. We built ours around Mondai, which is still a young product, and around the way I design.
+What happens to a screen
+We take every new screen for Mondai through the same four steps, starting with a brief and ending with my review.
+01. The brief
+We tell AI what the screen is for and which of our finished screens it should match. We also keep notes on why we've designed things the way we have, so it can read up on a decision before it starts.
+02. The drawing
+AI draws it in our design file, where I can open the screen and change anything by hand.
+03. The checks
+We run a check to make sure everything on the screen comes from our design system, and we get a second opinion from another AI. That way my review isn't taken up by small mistakes.
+04. The review
+I go through the screen in the file. Some things I change myself, and the rest I talk through with AI.
+Where I come in
+The direction comes from me at the start. After that I'm the one who decides when a screen is finished.
+The cycle
+AI would hand me its first version as if it were finished, and there was usually more to do.
+So we plan on more than one round for every screen, and each new round starts from my notes.
+The first round
+We get the main version of a screen right before anything else. The empty and error versions come once I've approved it.
+My changes
+When I change something on one screen, AI makes the same change everywhere else it appears, unless I say otherwise.
+The checkpoint
+AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
+A made up button is easy to miss when the colours and type around it are right.
+What we check
+The basics that make a screen look like Mondai: the buttons, the spacing and the text styles.
+Adding new checks
+If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it.
+The final say
+There are decisions I always want to make myself, so AI has to know which ones to bring to me.
+If it's a question of taste, I get a few options and I choose from those.
+A lot of other questions don't need me, because we've already settled them in past work.
+Decisions I make
+How a screen looks and feels
+How the product works
+Anything that's hard to undo
+Decisions AI makes
+Small choices once I've set a direction
+Fixes for small mistakes
+Facts it can look up
+How it changes
+The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+When a sprint ends we look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.

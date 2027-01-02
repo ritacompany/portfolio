@@ -1,0 +1,5 @@
+V1.S5 | A | three matching clauses (what it has to know, how we want the job done, when to stop and ask) sound composed
+V1.S36 | A | "A lot of other questions don't need me" is a stiff phrase nobody would say aloud
+V1.S44 | C | AI looking up facts is a setup detail the reader does not need
+V2.S2 | A | "takes a lot of structure, and all of that structure together is" is a stiff, circular construction
+V2.S10 | A | "Change one screen and others have to follow" reads as a slogan

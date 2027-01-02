@@ -1,0 +1,22 @@
+The last big topic on the page is something called "the harness".
+
+What it is: everything they put around the AI so it does good work. That is the instructions they give it, a record of past design decisions it can read, and checks run on each screen before the designer sees it.
+
+Why it was needed: AI lets their small team move fast, and it can draw a whole screen, but it doesn't know what their product (Mondai) looks like or why it was designed that way. You have to tell it, and it forgets when you start a new chat.
+
+What happens to a new screen:
+1. The brief. They tell the AI what the screen is for and which finished screens it should match. It can read notes on why things were designed the way they were.
+2. The drawing. The AI draws the screen in their design file, where the designer can open it and change anything by hand.
+3. The checks. Before the designer sees it, someone checks that everything on the screen comes from their design system (their set of approved parts, colours and type). A second AI reviews it like a fellow designer would, looking for anything confusing. Small mistakes get fixed here.
+4. Review. The designer asks whether it makes sense and feels like Mondai, changes some things by hand and talks the rest through with the AI until happy.
+If changes are wanted, it goes round again.
+
+What the author does: makes the design decisions. Matters of taste come to them (they get a few options and pick one), as do changes to how the product works. Settled questions aren't asked again. If they find themselves giving the same note twice, it gets added to the harness so the next screen starts with it. The page says other teams do this too ("harness engineering") and theirs is fitted to their young product and the way the author works.
+
+Unsure or guessed:
+- In step 3 it says "we check" the screen uses the design system, but not who or what does that check, or whether it is automatic. I also don't know who fixes the small mistakes.
+- "We" is used throughout; I can't tell how many people are involved or who writes the brief.
+- "Go around again" doesn't say which step it goes back to.
+- "Design file" and "design system" are not fully explained in that section; I took them to be the shared drawing document and the reusable set of parts described earlier.
+- "Harness" is an odd word; I took the page's own definition.
+- It doesn't say what happens to a screen after it passes review (whether it gets built into the app).

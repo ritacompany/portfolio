@@ -1,0 +1,5 @@
+V1.S4 | A | three matching clauses in a row, a tidy list of faults
+V1.S6 | A | stiff definition built on two matching halves ("how AI works and what it gets to decide")
+V1.S7 | A | three matching clauses (what, how, when) in a neat run
+V1.S15 | A | slogan-like punch line
+V1.S19 | A | clipped reversal of the sentence before, reads as a slogan

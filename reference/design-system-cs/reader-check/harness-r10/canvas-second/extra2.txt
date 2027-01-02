@@ -1,0 +1,4 @@
+V1.S2 | A | "how it works and what it gets to decide" is two matching clauses and reads like a prepared definition
+V1.S6 | C | looking up other products' screens is one setup step a stranger does not need for the idea
+V1.S22 | C | "main version of a screen first" is an inner working order that does not help explain the idea
+V2.S2 | A | "the harness is where all of it lives" is a slogan-like, stiff phrase

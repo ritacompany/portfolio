@@ -1,0 +1,6 @@
+V1.S5 | A | short punchy tag line
+V1.S20 | A, C | teaser phrasing and a count of setup parts a stranger does not need
+V2.S1 | A | slogan
+V2.S4 | A | matching clauses "what should change, what should stay put"
+V3.S8 | A | sets up a reversal with the next sentence
+V3.S15 | B | told as what the AI reads before it starts

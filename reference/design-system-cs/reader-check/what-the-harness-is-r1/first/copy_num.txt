@@ -1,0 +1,99 @@
+VERSION V1: A
+V1.S1 The harness
+V1.S2 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S3 AI can draw a whole screen for us, but it doesn't know what Mondai looks like or why we designed it that way.
+V1.S4 We have to tell it, and it forgets all of that when we start a new chat.
+V1.S5 So we set up a harness, which is everything we put around the AI to help it do good work.
+V1.S6 It covers the instructions AI gets, the past decisions it can look up and the checks a screen goes through before it reaches me.
+V1.S7 What happens to a screen
+V1.S8 Every new screen for Mondai takes the same route through the harness, and it can go around more than once.
+V1.S9 The brief
+V1.S10 AI starts with a brief that says what the screen is for and which of our finished screens it should match.
+V1.S11 If it wants to know why we did something a certain way, the reasons are written down.
+V1.S12 The drawing
+V1.S13 It draws the screen in our design file, using the same buttons, text styles and spacing that I use.
+V1.S14 The checks
+V1.S15 The screen is compared with our design system, and a second AI looks for anything that would confuse people.
+V1.S16 Small mistakes get fixed here, before I see it.
+V1.S17 My review
+V1.S18 Then I look at it.
+V1.S19 I change some things in the file myself and talk through the rest, and AI works on the next version until I'm happy with it.
+V1.S20 What stays with me
+V1.S21 AI does most of the drawing now, and the decisions about how Mondai looks and works are still mine to make.
+V1.S22 When a question comes down to taste, AI shows me a few options and I pick one.
+V1.S23 It also checks with me before it changes how the product works.
+V1.S24 A lot of other questions have already been answered, so it can look up what we decided and carry on.
+V1.S25 Where the idea comes from
+V1.S26 Harness engineering is something a lot of teams building with AI do.
+V1.S27 We fitted ours to Mondai, which is still a young product, and to the way I design.
+V1.S28 It keeps changing
+V1.S29 If I find myself giving the same note twice, we add it to the harness, so the next screen starts with it.
+V1.S30 There are ten parts to it.
+
+VERSION V2: B
+V2.S1 The harness
+V2.S2 Anyone new to a design team needs time to learn how it works, and AI is new to ours every time we open a chat.
+V2.S3 It draws quickly, and it has never seen Mondai before.
+V2.S4 It doesn't know which colours we use, what we decided last week or what I'd send back.
+V2.S5 What we've built to get it up to speed is called a harness.
+V2.S6 It sits around the AI and gives it what a new designer would get from the rest of us.
+V2.S7 Getting AI started
+V2.S8 Most of what's in the harness is what I'd give a new designer too, written down where AI can find it.
+V2.S9 A brief
+V2.S10 A new designer would hear what the screen is for and see the closest one we've already made.
+V2.S11 AI gets that before it draws anything.
+V2.S12 Someone to ask
+V2.S13 They'd ask why a page looks the way it does.
+V2.S14 We write our decisions down with the reasons, so AI can look them up.
+V2.S15 The same parts
+V2.S16 They'd design with our library of components, and so does AI.
+V2.S17 It works in the same design file as I do.
+V2.S18 A second look
+V2.S19 They'd show the screen to someone before it came to me.
+V2.S20 For AI, that's a check against our design system and a second AI that looks for problems.
+V2.S21 My part
+V2.S22 Once it's been through all that, I review the screen the way I'd review anyone's work on the team.
+V2.S23 I check that it makes sense to use and feels like Mondai.
+V2.S24 I'll move things around in the file and say what I'd change, then AI does another version.
+V2.S25 It's finished when I approve it.
+V2.S26 Some questions come to me earlier.
+V2.S27 If it's about taste, I get a few options to choose from, and anything that changes how the product works is my decision.
+V2.S28 It learns as we go
+V2.S29 When I give the same feedback twice, it goes into the harness.
+V2.S30 That way I don't have to say it on the next screen.
+V2.S31 We didn't invent it
+V2.S32 Teams building with AI call this harness engineering.
+V2.S33 We shaped ours around our product, how early we are and how I like to design.
+V2.S34 There are ten parts to it.
+
+VERSION V3: C
+V3.S1 The harness
+V3.S2 It takes AI a few minutes to draw a screen, and a lot more goes into making that screen belong in Mondai.
+V3.S3 All of that work sits around the AI, and it's called a harness.
+V3.S4 It tells AI what it needs to know, checks what it makes and brings the design decisions to me.
+V3.S5 In the middle
+V3.S6 AI does the drawing.
+V3.S7 Without anything around it, all it has to go on is what you typed.
+V3.S8 It wouldn't know that we have our own components, or that we save green for the moments that matter.
+V3.S9 If you told it yesterday, it won't remember today.
+V3.S10 Around it
+V3.S11 The harness fills in the rest, from before a screen is drawn until it's ready for me.
+V3.S12 Before
+V3.S13 Each screen gets a brief with the rules that apply to it.
+V3.S14 Our past decisions are kept with their reasons, so AI can see why a page looks the way it does.
+V3.S15 During
+V3.S16 AI draws with our own components, in our design file.
+V3.S17 Another AI critiques the screen, so the one that drew it isn't checking its own work.
+V3.S18 After
+V3.S19 The finished drawing is compared with our design system, down to the spacing and the text styles.
+V3.S20 What doesn't match gets fixed.
+V3.S21 On the edge
+V3.S22 When a screen comes out of the harness it comes to me, and it isn't done until I say so.
+V3.S23 I change what needs changing and send it around again.
+V3.S24 AI also asks me when something is a matter of taste, or when it would be hard to undo.
+V3.S25 The harness changes too.
+V3.S26 A note I keep repeating becomes part of it, so the next screen already follows it.
+V3.S27 Where it comes from
+V3.S28 The idea is called harness engineering, and other teams building with AI use it too.
+V3.S29 We fitted it to our product, to how early we are and to how I design.
+V3.S30 There are ten parts to it.

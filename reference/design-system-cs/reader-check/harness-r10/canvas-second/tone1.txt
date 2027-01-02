@@ -1,0 +1,2 @@
+V1.S18 | 'so we had to build the harness ourselves' sounds like it is justifying why the work was needed
+Yes: the failures it names (made up parts, missed dependent screens, a first version handed over as finished) are specific things someone only learns by designing with AI often, though the run of AI faults in V1 leans a little toward making a case.

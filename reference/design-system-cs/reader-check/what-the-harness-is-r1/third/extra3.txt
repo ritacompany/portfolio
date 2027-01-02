@@ -1,0 +1,11 @@
+V1.S2 | A | "you can't just step in and expect great results from it" is a stiff phrase nobody would say aloud
+V1.S8 | A | two matching clauses, "before I look at it" against "once I have"
+V1.S17 | C | where small mistakes get fixed is an inner step the idea does not need
+V1.S27 | C | not being asked settled questions again is an inner rule of the setup
+V1.S32 | C | the count of ten parts means nothing to a stranger when the parts are not shown
+V2.S10 | A | short slogan-like turn that mirrors the sentence before it
+V2.S22 | A | stiff, neatly turned phrasing ("the second look comes from another AI")
+V2.S35 | C | the count of ten parts means nothing to a stranger when the parts are not shown
+V3.S2 | A | "and that part is up to us" is a stiff tacked-on turn
+V3.S18 | C | when found mistakes get fixed is an inner step the idea does not need
+V3.S27 | C | the count of ten parts means nothing to a stranger when the parts are not shown

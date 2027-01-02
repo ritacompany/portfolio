@@ -1,0 +1,6 @@
+V1.S2 | A | two matching clauses, "how it works and what it gets to decide", reads as a crafted definition
+V1.S20 | C | the count of parts and how they lean on each other is setup detail not needed for the idea
+V2.S1 | A | slogan
+V2.S2 | C | inner product rules about hours, dates and pace that a stranger does not need
+V2.S4 | A | matching clauses, "what should change, what should stay put and why"
+V3.S8 | A | setup line for a neat turn in the next sentence

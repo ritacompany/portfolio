@@ -1,5 +1,13 @@
 # The harness: points
 
+## Brief: The harness
+- What he wants: "its like we talk about parts of the harness but never introduce it as a concept as a whole. we need to provide that context" (11 Dec), "u need to distinguish between the harness part and the harness as a whole" (22 Dec) and "it's like about mentioning the most important parts and where this comes from", with "important we stress the human element here" (21 Nov). On 30 Dec he called it the setup for the rest of the case study.
+- A stranger can say: the harness is everything the team puts around the AI to help it do good work. It's there because AI doesn't know Mondai or remember it between chats. A screen goes from a brief to the drawing, the checks and his review, and he sets the direction and decides when it's finished.
+- Already turned down: an opening too thin to explain the harness (round 8), parts named before the whole, opening on a mistake AI made, a long passage about him, the ten names presented as invented at Mondai and copy told from the AI's side (round 6).
+- Read for the sound: the words of the built framework page, read before the first draft of this opening on 30 Dec.
+
+Written down on 1 Jan 2027, after the draft, when the brief became a step for every section. The quotes and the turned down list were already in this file and in `what-the-harness-is/POINTS.md` before drafting.
+
 22 Dec 2026. Chadwick confirmed the section on 22 Dec. It sits after setting it up and before how it holds my standard. These are the points it has to carry. No version is drafted yet.
 
 Most of this comes from the team talk Chadwick built in November, in the Mondai repo. The first pickup pass missed it, because it searched only the portfolio's chats. Paths below are in the Mondai repo unless they start with `../`.
@@ -405,3 +413,218 @@ Copy on the artboard:
 Chadwick restyled the "Screen" label on the canvas by hand, then asked: "make all thesse labels 14px and brighter white like the one above". Every picture label is now 14px, #f2f1f8, regular weight. Labels on a green tile stay dark. No words changed.
 
 The canvas showed 16 when a label was selected, because the 14 sat on the text inside the box. `harness-r8/labels.py` now puts it on the box, for all 26 labels, and the build runs it.
+
+## Round 9, 30 Dec
+
+Chadwick, through the lead chat: "This is not our process for how we write case studies We're picking up where we left off". The three new versions in `what-the-harness-is/` are set aside, and this is a round on version A.
+
+What changed: the opening is full. It says what the harness is, follows one screen through four steps, says where Chadwick comes in and where the idea comes from, then names the ten. Everything from the ten part picture on is round 8, word for word. The words are in `harness-r9/opening.json` and the pictures are his line drawings, still.
+
+The two boards: the first shows AI in the middle with ten blank boxes around it, no names. What moves: the boxes draw in around the middle screen. In the four steps one screen travels left to right, blank at the brief, drawn at the second, held at the barrier until it lifts, then in front of Chadwick, and back once.
+
+Not on the canvas yet. The reader check on these words has not run (sub-agent limit), and the canvas waits for Chadwick's yes in this chat.
+
+Checked after building round 9: the archive of Chadwick's build chats (March to September) never mentions the harness, which came later. It does back the line that AI starts each new chat without what came before, since that was a standing problem from May on. No words changed.
+
+### Round 9, the look
+
+Chadwick on the page: "Can you please make this look a little bit more like my portfolio case studies? Because I can see some things here that aren't quite matching up". The first page took its type from the scroll page's stylesheet and its layout from the canvas artboards, not from the built case studies. `harness-r9/page.mjs` now reads the site's tokens and follows the framework page: headlines on different grid columns, a narrow column of text beside a picture that runs off the right edge, step names as numbered capital labels, a hairline and the same space between sections, no outlined boxes added. It is at https://claude.ai/artifact/D2JY4Vn1ep5F5Eu6ywaoeS in place of round 1, which stays in `what-the-harness-is/r1/`.
+
+Readers, three runs (`../reader-check/harness-r9/`): the opening passes apart from the line on other teams using harness engineering, which all three called background. It stays because Chadwick asked for where the idea comes from. All three explained the harness back correctly. None could tell who checks a screen against the design system.
+The parts after the opening now repeat it: the rounds, the second AI and the design system check in the cycle and the checkpoint. They were left word for word. They need a trim before round 9 goes on the canvas, and `harness-r9/build.py` still draws the older layout of the opening.
+
+### Round 9 on the canvas artboard, 1 Jan
+
+Chadwick asked to move forward, so round 9 goes back to the canvas as version A in place of round 8 (saved as `harness-r9/round-8.dc.html`). The words are in `harness-r9/canvas-copy.json` and `canvas.py` builds the artboard. The cycle and the checkpoint lost the lines that repeated the opening, and the ten parts are named inside their picture with no sentence over it.
+
+Readers, two rounds of three (`../reader-check/harness-r9/canvas-first/` and `canvas-second/`). The first left five lines: the two on the ten parts are gone, the checks step is told from the team's side and the last line of the checkpoint is cut. The second left one: the cycle's "So we plan on more than one round" repeated the four steps headline, which ended "if I want changes we go around again". That headline now reads "We take every new screen for Mondai through the same four steps, starting with a brief and ending with my review." No reader has seen it yet, so the canvas still shows round 8.
+
+### Round 9 is on the canvas, 1 Jan
+
+Chadwick said yes. The third reader round passed on the final words, the brief check passes and round 9 replaced round 8 in the harness artboard. The Master was not touched. Two readers out of three still find the opening line stiff; it is built on Chadwick's own words (23 Nov) and stays. Not approved yet. The separate page is retired.
+
+Every line:
+
+- The harness
+- AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+- AI can draw a whole screen for us, but it doesn't know what Mondai looks like or why we designed it that way. We have to tell it, and it forgets all of that when we start a new chat.
+- So we set up a harness, which is everything we put around the AI to help it do good work. That means the instructions we give it, the past decisions we keep for it and the checks we run on a screen before it reaches me.
+- Making it ours
+- Plenty of teams that work with AI have a harness. We built ours around Mondai, which is still a young product, and around the way I design.
+- What happens to a screen
+- We take every new screen for Mondai through the same four steps, starting with a brief and ending with my review.
+- 01. The brief
+- We tell AI what the screen is for and which of our finished screens it should match. We also keep notes on why we've designed things the way we have, so it can read up on a decision before it starts.
+- 02. The drawing
+- AI draws it in our design file, where I can open the screen and change anything by hand.
+- 03. The checks
+- We run a check to make sure everything on the screen comes from our design system, and we get a second opinion from another AI. That way my review isn't taken up by small mistakes.
+- 04. The review
+- I go through the screen in the file. Some things I change myself, and the rest I talk through with AI.
+- Where I come in
+- The direction comes from me at the start. After that I'm the one who decides when a screen is finished.
+- The cycle
+- AI would hand me its first version as if it were finished, and there was usually more to do.
+- So we plan on more than one round for every screen, and each new round starts from my notes.
+- The first round
+- We get the main version of a screen right before anything else. The empty and error versions come once I've approved it.
+- My changes
+- When I change something on one screen, AI makes the same change everywhere else it appears, unless I say otherwise.
+- The checkpoint
+- AI would sometimes make up its own parts for a screen when it should have used the ones we'd already designed.
+- A made up button is easy to miss when the colours and type around it are right.
+- What we check
+- The basics that make a screen look like Mondai: the buttons, the spacing and the text styles.
+- Adding new checks
+- If I keep giving the same feedback, we can add it as a check so I don't have to keep looking for it.
+- The final say
+- There are decisions I always want to make myself, so AI has to know which ones to bring to me.
+- If it's a question of taste, I get a few options and I choose from those.
+- A lot of other questions don't need me, because we've already settled them in past work.
+- Decisions I make
+- How a screen looks and feels
+- How the product works
+- Anything that's hard to undo
+- Decisions AI makes
+- Small choices once I've set a direction
+- Fixes for small mistakes
+- Facts it can look up
+- How it changes
+- The harness keeps changing as we use it, because every sprint brings design work it hasn't handled before.
+- When a sprint ends we look at where the work slowed down, or where I had to correct the same thing twice. Those are the parts we adjust before the next one starts.
+
+## Round 10, notes on round 9 and a first draft, 1 Jan
+
+Chadwick's notes on round 9, as passed on by the lead chat (the full text is in the "Round 10" part of `docs/motion/cs3-harness-scroll/sections/01-what-the-harness-is.md` on `claude/lucid-cray-wtaoux`):
+1. It doesn't tell us what the harness is.
+2. It doesn't say why it's needed, or why AI can't run on its own.
+3. The background is gone: that it is something other people use.
+4. Show the whole harness while explaining what it is and why it exists.
+5. Then go into its parts and why they matter, then the sections.
+
+Draft words are in `harness-r10/lines-draft.txt`. Not read by the readers, not on the canvas, not approved. All ten drawings stay on screen from the first line. The four steps and "Where I come in" come out, because the cycle and the final say cover them. One line per part is back, although on 22 Dec he cut the descriptions from the picture because each part would get its own section: seven of the ten have no section yet.
+
+Sources for the background lines, opened 1 Jan: OpenAI "Harness engineering" (11 Feb 2026), Augment Code's guide to harness engineering for AI coding agents and Anthropic's post on harnesses for long running agents. All three are about software work. "Established" is a judgement from those, and the page cites none of them.
+
+Chadwick on the round 10 draft, 1 Jan: "this is a better direction". It still doesn't explain why the harness matters. His points: people think AI can just design things and make them look good; AI slop is a problem in visual design, organization and UX; Mondai has depth and many connected parts, which takes systems thinking; AI makes mistakes, so it needs a strong structure; that structure has to be personal to the product and to him; the work isn't possible without it; the case study is about this, so the section has to explain it. He asked for a new session to research further before the next round. Brief: `research/cs3-why-the-harness/BRIEF.md`. Round 10 waits for it.
+
+### Round 10, Chadwick on the draft, 1 Jan
+
+"this is a better direction", and it still doesn't get across why the harness matters. His points, in order: people think AI can design anything and make it look good; AI slop, in looks and in organisation; AI is bad at UX too; the product has depth and many connected parts, which also shows the system thinking; AI can't do that and makes mistakes; so it takes a really strong structure, and that structure has to be personalised; the work isn't possible without it. The whole case study is on this, so the section goes into it fully.
+
+He asked for a new session to research it first: branch `claude/cs3-harness-context-research`, report at `reports/cs3-harness-context/REPORT.md`. The next draft waits for that report. Round 9 stays on the canvas until then.
+
+### Round 10, the outline after the research, 1 Jan
+
+Research: `reports/cs3-harness-context/REPORT.md` on `claude/cs3-harness-context-research`. Three separate checkers who did none of it opened every source: 93 of 118 claims hold as written, 22 hold in part and 3 don't. The argument and the order still stand. What changes for the copy:
+- The hours someone has in a week is still the example. A change takes effect the following week, and the product can also adjust the target itself, so the page never shows or says that everything moves at once.
+- "Points that need judgement tied" is out. That test did not sort its points that way.
+- Nothing on the page about results, speed or fewer corrections. The record is mixed.
+- "A structure that doesn't fit can make the work worse" holds. No cases are told on the page.
+
+Argument: AI can make a screen look finished, but Mondai is a lot of decisions that depend on each other, and AI doesn't have them unless they are built in around it.
+
+1. AI can make a good looking screen in no time. Granted in full, with Chadwick's opening line.
+2. Looking finished hides what's wrong: it looks like everything else, it's organised badly and it doesn't work for the person using it.
+3. Mondai isn't one screen. One example: the hours someone has in a week.
+4. Those connections are decisions somebody made, with reasons. AI doesn't know them and fills the gap with a guess.
+5. So we built a harness: what it is and its three jobs, telling, checking and bringing decisions back.
+6. It had to be ours. The practice is known; this one is fitted to Mondai and to how Chadwick designs.
+7. The ten parts and why they need each other.
+8. What it makes possible: AI does a lot of the drawing, and the direction and last look stay with Chadwick.
+
+All ten drawings stay on screen from the first line, as Chadwick asked. Waiting for Chadwick's yes on this outline before any copy.
+
+### Round 10, Chadwick on the outline, 1 Jan
+
+"Okay, I think kind of", then the correction: the outline made it sound as if AI handles the look well. "there's literally a look for AI slop ... That's why, like, design skills exist". The sources back this: Anthropic's post on its own design skill (12 Nov 2025) says that without guidance the model nearly always lands on the same font, purple gradients and little motion, and names that look AI slop. The Lovable study found 88% of 73 sites in six visual groups.
+
+Beats 1 and 2 change. Out: "AI can make a good looking screen in no time" and "looking finished hides the problems" as the main idea. In: what AI does on its own has a look, it's bad and it isn't Mondai. Then the organisation and the UX, then the connected parts. The argument is now: on its own AI gets the look, the organisation and the UX wrong, and it doesn't know how Mondai fits together, so it can't do this work without a harness around it.
+
+Full words are in `harness-r10/lines-draft.txt`; the earlier draft is `lines-draft-1.txt`. Copy check passes. No reader has seen them and they are not on the canvas.
+
+### Round 10, Chadwick on the words, 1 Jan
+
+"It's getting better". His notes: the "goes deeper than the look" line ranks the problems, and neither the look nor the rest should sound more or less important; it must not sound as if AI builds everything without his input; the harness needs a fuller, more general explanation (what controls the AI, how it works, the instructions, avoiding errors, the checks, the person) without naming the parts; why it had to be our own is about Mondai's branding, consistency, how AI uses information and research, not about teams; clear for someone who knows nothing about harnesses; split into two sections.
+
+Now two sections: "Why AI needs help", then "The harness". Words in `harness-r10/lines-draft.txt`, the version he read is `lines-draft-2.txt`, gates in `harness-r10/GATES.md`. The full harness picture with all ten drawings stays through the second section. The first section gets its own picture. Not on the canvas, and no cold reader has seen them.
+
+Source for the research lines: in the Mondai repo, `.claude/skills/new-work/SKILL.md` (stage 2) and `mondai/kit/SCREEN-BRIEF.md` ("What a reference sets").
+
+### Carried into round 10 from the handover, 2 Jan
+
+Full list: part A of `../handoff-pickup/HANDOVER-2027-01-02.md`. Two things to act on:
+- The cycle still says "The empty and error versions come once I've approved it". Chadwick's canvas comment on round 6 called that kind of detail "not the point", so it comes out when round 10 is built.
+- The words in the cycle, the checkpoint, the final say and how it changes are not approved. Ask about them once the two new sections are settled.
+
+### Round 10, Chadwick on the length, 2 Jan
+
+"it seems like it's a little bit longer than before ... are we sure we don't mean to pick us up in more parts? Like I don't want it to be feeling too much to read either". Measured: the two sections ran 202 and 233 words, and most blocks on the built framework page run 72 to 169. So both: cut, and split into four, one idea and one picture each. The version he read is `harness-r10/lines-draft-3.txt`.
+
+1. Why AI needs help. Picture: one screen with the problems in it.
+2. Everything is connected. Picture: one number reaching several screens.
+3. The harness. Picture: the whole harness with all ten drawings.
+4. Made for Mondai. The same picture stays and leads into the ten parts.
+
+### Round 10, two sections again, 2 Jan
+
+Chadwick's notes on the four sections: the picture is one thing that animates along the scroll, so a split has to make sense for the animation; "one screen with those problems in it" made no sense; the target date example needs the framework case study, and the reader may not have read it; say what a harness is, then why we need it, split into the visual side and the non visual side; it may not need three sections.
+
+Now: "The harness" (what it is), then "Why we need one" (how a screen looks, how a screen works). The version he read is `lines-draft-4.txt`. Two rounds of three readers: `../reader-check/harness-r10/draft-first/` and `draft-second/`. The second flagged one line, the count of ten parts, and it is cut. No reader has read the words since that cut, and the canvas needs one more run on the final artboard.
+
+The reader check had passed the target date line. Cause and fix: `fixes/2027-01-02-reader-check-product-rules.md`.
+
+One picture the whole way, the harness board. For the scroll chat to build, not built here:
+1. What it is: the board is flat with AI in the middle, and the ten parts arrive around it.
+2. How a screen looks: the board tips, and the briefing and the checkpoint light up.
+3. How a screen works: those dim, and the notebook and the final say light up.
+4. All ten light up and the path starts into the parts.
+
+The one line for each part is out. Chadwick turned those lines down in round 5 and asked for full sections, and putting them back in the first round 10 draft was a mistake. The names stay in the picture.
+
+### Round 10, the context back in, 2 Jan
+
+Chadwick: "This is good. I think the only thing that's missing is that it doesn't set up the context of like AI not working on its own". The cut to two sections took it out. It's back as one passage under the second headline, before the look: what AI tools promise, that a product is a lot of decisions that have to fit together, that AI can't plan that on its own and that it says its own work is good. Everything else stays word for word, apart from the research line, joined to the sentence before it. The version he called good is `lines-draft-5.txt`.
+
+Sources, from the research report: Lovable's own claim of production ready apps from a chat, and Anthropic (24 Mar 2026) on agents skewing positive when they grade their own work. "AI can't plan that on its own" is Chadwick's own view (1 Jan).
+
+Readers (`../reader-check/harness-r10/draft-third/`): the new passage passed apart from its last sentence, and the research line didn't follow. Both are reworded and not read again yet.
+
+Picture for the passage: everything around the AI goes dark and it's left alone in the middle of the board. Then the parts come back: first the ones for the look, then the ones for how a screen works, then all ten.
+
+### Round 10, three parts and no case against AI, 2 Jan
+
+Chadwick: keep the three paragraph shape, with the context spread through the harness, the visual side and the other side. The separate passage sounded defensive, as if AI wrote it: "actually AI can build a website on its own but here's what it can't do". The version he read is `lines-draft-6.txt`.
+
+Now three parts: the harness, how a screen looks, how a screen works. The context sits inside each one, told as what happens when he designs with AI. Out: what AI tools promise, AI grading its own work and the opening line "AI lets a small team like ours move fast, but you can't just step in and expect great results from it". That line is Chadwick's own, and it has the same "AI can, but" shape he objected to, so it comes back if he wants it.
+
+Readers were asked one extra question this time: which lines sound defensive. First pass (`draft-fourth`): four lines, by all three. After the rewrite (`draft-fifth`): two lines by all three, plus one repeat. Those are reworded and not read again yet. All three said the writer sounds like someone who designs with AI every day.
+
+### Round 10 as artboards, 2 Jan
+
+Chadwick: "Sure, this is fine", and asked if it should be one section, with smaller headers and the first sentence bolder as you step into each part, as one option. Built in `harness-r10/` by `canvas.py` from `copy.json`; pictures in `shots/`.
+
+- A, the option he described: one section and one big headline. Each part opens on a bolder first line beside the same picture. All ten parts are lit, then the briefing and the checkpoint, then the notebook and the final say.
+- B, the short one: one headline, the picture across the full width and three short columns in their own words.
+
+Pick: A, because the parts light up as the words need them, which is what the scroll does.
+
+Changed in the words since he said fine: the research line moved into the first part, "All of this is specific to Mondai" became "They're specific to Mondai", and in the cycle "The first round" and "My changes" are out, since one was the detail he called "not the point" and the other repeats the opening. "Facts it can look up" is out of the final say, since it isn't a decision. "Unless I say otherwise", his own words, went with "My changes".
+
+Covers: both carry what a harness is, the rules, the look, the decisions and his part. B leaves out the research and how mistakes carry over.
+
+### Round 10, A picked and on the canvas, 2 Jan
+
+"I think overall this makes sense and this is good ... So I guess that means I like A". Readers passed A's exact words. It replaced round 9 in the harness artboard, and B stays in `harness-r10/` only. Words and what each passage shows: `harness-r10/PASSAGES.md`. The live canvas had one change saved from the page, the artboard height (8508 to 8000). It is kept, so there is some empty black under the content, which is 7136 high.
+
+Chadwick is worried about the timing: that the text stays up long enough on scroll for nobody to feel they're speeding through it. He asked for a new session to work that out: "Portfolio: how long the text stays up on scroll", branch `claude/scroll-reading-time`.
+
+Still to ask him: the words in the cycle, the checkpoint, the final say and how it changes. The Master has not been changed.
+
+### The harness approved into the Master, 2 Jan
+
+Chadwick on the four lower parts: "they're okay", apart from "So we plan on more than one round for every screen, and each new round starts from my notes", which read as very AI. It was written in round 9 when the cycle was shortened. It is two matching clauses, a pattern the humanizer names, and it was missed on that pass. It is now "It usually takes a few rounds of my notes before a screen is right."
+
+Three readers read the whole section and none flagged the new line. Two of them flagged a line in the opening that Chadwick had already approved and an earlier round had passed ("They're specific to Mondai, so we had to build the harness ourselves"). It stays as approved.
+
+A canvas frame can be 8000 high at most. The Master with the harness is 11557, so the harness is a second frame titled Master, right under the first (`master.py`). The change of the harness frame from 8508 to 8000 was this limit. The round 10 frame is still to the left as an old copy, since the canvas would not let it be removed without undoing changes saved from the page.

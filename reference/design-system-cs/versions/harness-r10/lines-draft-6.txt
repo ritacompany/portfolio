@@ -1,0 +1,16 @@
+SECTION 1
+The harness
+A harness is everything around the AI that controls how it works and what it gets to decide.
+Before AI starts, we tell it what it has to know, how we want the job done and when to stop and ask. We also check the work along the way, so mistakes don't build up.
+I'm part of it too. I set the direction, go through what AI makes and change what isn't right.
+SECTION 2
+Why we need one
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+It can seem like AI can design a whole product by itself now, and some tools promise to build you a finished app from a chat. But a product is a lot of decisions that have to fit together, and AI can't plan that on its own. It works on whatever is in front of it, and if you ask whether the result is any good, it'll usually say yes.
+How a screen looks
+You can usually tell when AI designed something by itself. It has a generic look people call AI slop, and you get much the same thing whatever the product is.
+We built Mondai's branding into our harness, along with how we put screens together, so a new screen feels like it belongs with the rest.
+How a screen works
+AI gets the thinking behind a screen wrong too. It might leave out a step, or change something on one screen and forget the others that depend on it. It doesn't know why we designed things the way we did, and it guesses.
+So we give it those decisions to work from, and we have it look at how other products have solved the same problem before it starts.
+A harness made for another product wouldn't cover any of this, so we built ours around Mondai.

@@ -1,0 +1,25 @@
+V1.S8 | C | where the term harness engineering comes from is not needed to understand the idea
+V1.S19 | B | narrates what the second AI does rather than what the designer gets from it
+V1.S27 | C | the count of parts in the setup is not needed by a stranger
+V1.S28 | A | slogan like metaphor used as a part name
+V1.S28 | C | name of an inner part of the setup
+V1.S29 | C | name of an inner part of the setup
+V1.S30 | C | name of an inner part of the setup
+V1.S31 | C | name of an inner part of the setup
+V1.S32 | C | name of an inner part of the setup
+V1.S33 | A | metaphor name nobody would say aloud about their process
+V1.S33 | C | name of an inner part of the setup
+V1.S34 | C | name of an inner part of the setup
+V1.S35 | A | slogan like metaphor used as a part name
+V1.S35 | C | name of an inner part of the setup
+V1.S36 | A | slogan like phrase
+V1.S36 | C | name of an inner part of the setup
+V1.S37 | C | name of an inner part of the setup
+V1.S38 | A | tacked on comparison, "like it would on any team", reads as written
+V1.S43 | B | told from what the second AI catches rather than what the designer does
+V1.S46 | B | describes how the design file behaves
+V1.S46 | C | how edits spread between screens is an inner detail
+V1.S48 | A | neat general observation that reads as written
+V1.S66 | B | told from what the harness has or has not handled
+V1.S67 | C | going back over the ten parts is setup detail
+V1.S68 | C | adjusting parts before the next sprint is setup detail

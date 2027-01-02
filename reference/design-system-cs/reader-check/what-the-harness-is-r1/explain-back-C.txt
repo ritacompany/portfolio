@@ -1,0 +1,21 @@
+The last big topic on the page is something the author calls a "harness". Think of it as the support setup wrapped around an AI so it can draw app screens for Mondai (a guide for newcomers from underrepresented backgrounds getting into tech) and you can trust the result.
+
+Why it was needed: AI can draw a screen in minutes, but left alone in a fresh chat it only knows what you just typed. It doesn't know the team has its own building blocks, that green is only for things people should look at, or what it was told yesterday. So the harness tells it what it needs to know and checks its work before the author has to decide on it.
+
+What happens to a piece of work (one screen):
+1. Before drawing: the AI gets a brief and the rules for the job. Past decisions and their reasons are written down, so it can see why things look the way they do.
+2. During: the AI draws in the team's design file, where the author can open the screen and change it by hand.
+3. After: a second AI reviews the screen for anything confusing, and it is checked against the design system (the agreed set of parts, colours and type). Mistakes found get fixed.
+4. Then it goes to the author for review.
+5. The author changes what needs changing and sends it back for another round, until happy. Then it's done.
+
+What the author does: reviews every screen and has the final say, edits it, sends it back, decides questions of taste and anything hard to undo. The author also improves the setup over time: if they keep repeating the same note, it gets added so the next screen already follows it.
+
+The page says this is known as "harness engineering", other teams do it too, and this one was fitted to an early product and to how the author designs.
+
+What I was unsure of or had to guess:
+- Who does the "we check that it matches our design system" step: a person, the AI or a tool.
+- Who fixes the mistakes before the author's review (presumably the AI).
+- Whether the author's hand edits happen while the AI is still drawing or only afterwards; "During" mentions it but "Where I come in" reads as after.
+- What the harness physically is (documents, software, settings). I guessed a mix of written instructions and checking steps.
+- "We" seems to mean a small team, but the page doesn't say who else is in it.

@@ -1,0 +1,28 @@
+V1.S6 | A | a tidy run of three matched phrases
+V1.S7 | C | where the term comes from is not needed
+V1.S8 | C | industry background a stranger does not need
+V1.S14 | B | follows what the AI reads and when
+V1.S19 | B | told as what the other AI does
+V1.S25 | A | half of a neat start and end pair with S26
+V1.S26 | A | neat closing line that reads as a slogan
+V1.S27 | C | the count of inner parts is not needed
+V1.S28 | A | catchy metaphor label
+V1.S28 | C | inner part name
+V1.S29 | C | inner part name
+V1.S30 | C | inner part name
+V1.S31 | C | inner part name
+V1.S32 | C | inner part name
+V1.S33 | A | catchy metaphor label
+V1.S33 | C | inner part name
+V1.S34 | C | inner part name
+V1.S35 | A | catchy metaphor label
+V1.S35 | C | inner part name
+V1.S36 | A | slogan like label
+V1.S36 | C | inner part name
+V1.S37 | C | inner part name
+V1.S43 | B | opens with what the second AI does
+V1.S46 | C | how edits spread between screens is an inner detail
+V1.S57 | A | mirrored heading pair with S61
+V1.S61 | A | mirrored heading pair with S57
+V1.S64 | B | framed by what the AI can look up
+V1.S67 | C | going back over the ten parts is inner upkeep detail

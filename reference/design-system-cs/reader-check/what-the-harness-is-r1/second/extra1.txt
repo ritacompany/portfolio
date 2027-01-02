@@ -1,0 +1,43 @@
+V1.S2 | A | "you can't just step in and expect great results" is stock phrasing with a set-up and catch shape
+V1.S3 | A | neat reversal: AI can draw a screen, but it doesn't know the brand
+V1.S8 | A | two matching clauses, "before I look at it" and "once I have", stiff to say aloud
+V1.S23 | A | "working out what AI should bring to me" is a stiff phrase
+V1.S28 | A | slogan style label
+V1.S34 | C | part name with no meaning for a stranger
+V1.S35 | C | part name with no meaning for a stranger
+V1.S36 | C | part name with no meaning for a stranger
+V1.S37 | C | part name with no meaning for a stranger
+V1.S38 | C | part name with no meaning for a stranger
+V1.S39 | C | part name with no meaning for a stranger
+V1.S40 | C | part name with no meaning for a stranger
+V1.S41 | C | part name with no meaning for a stranger
+V1.S42 | C | part name with no meaning for a stranger
+V1.S43 | C | part name with no meaning for a stranger
+V2.S3 | A | short punchy turn that reads as a slogan
+V2.S7 | B | describes what the harness sits around and holds rather than what I do
+V2.S9 | A | two matching clauses built to force the analogy
+V2.S35 | C | part name with no meaning for a stranger
+V2.S36 | C | part name with no meaning for a stranger
+V2.S37 | C | part name with no meaning for a stranger
+V2.S38 | C | part name with no meaning for a stranger
+V2.S39 | C | part name with no meaning for a stranger
+V2.S40 | C | part name with no meaning for a stranger
+V2.S41 | C | part name with no meaning for a stranger
+V2.S42 | C | part name with no meaning for a stranger
+V2.S43 | C | part name with no meaning for a stranger
+V2.S44 | C | part name with no meaning for a stranger
+V3.S3 | A | neat reversal that sounds like a slogan
+V3.S5 | A | three matching "how" clauses in a tidy list
+V3.S6 | A | stiff diagram label nobody would say aloud
+V3.S10 | A | paired label built as a neat pattern with "In the middle"
+V3.S11 | A | two balanced clauses, "before it starts" and "before it comes to me"
+V3.S30 | C | part name with no meaning for a stranger
+V3.S31 | C | part name with no meaning for a stranger
+V3.S32 | C | part name with no meaning for a stranger
+V3.S33 | C | part name with no meaning for a stranger
+V3.S34 | C | part name with no meaning for a stranger
+V3.S35 | C | part name with no meaning for a stranger
+V3.S36 | C | part name with no meaning for a stranger
+V3.S37 | C | part name with no meaning for a stranger
+V3.S38 | C | part name with no meaning for a stranger
+V3.S39 | C | part name with no meaning for a stranger

@@ -1,0 +1,8 @@
+V1.S2 | A | two matching clauses, 'how it works and what it gets to decide', read as a crafted definition
+V1.S15 | B | told as what the AI does when it lacks information
+V1.S17 | C | a step of the setup that the idea does not depend on
+V1.S34 | B | told as what AI has to know rather than what the designer keeps for themselves
+V2.S2 | A | 'all of that structure together is what we call the harness' is stiff and nobody would say it aloud
+V2.S5 | B | told as what the AI gets and knows
+V2.S10 | A | clipped slogan-like reversal
+V2.S11 | B | told as what AI needs to know

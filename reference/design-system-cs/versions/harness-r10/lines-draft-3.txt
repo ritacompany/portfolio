@@ -1,0 +1,21 @@
+SECTION 1
+Why AI needs help
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+You can usually tell when AI designed something by itself. Things that belong together are scattered around the screen, it has the generic look people call AI slop and a step is missing when you try to use it. All of that matters when someone has to use what you made.
+People write instructions to help AI with each of those, and they do help. They still don't tell it how your product is supposed to work.
+Everything is connected
+Take the number of hours someone has in a week. In Mondai it affects their target date, their pace and what we plan for each week. If one screen gets that wrong, the others stop making sense.
+I had to work out what should change, what should stay put and why. AI doesn't know any of that unless we tell it, so it guesses.
+Designing with AI
+I design with AI, and I'm involved the whole way through. I set the direction before it starts, then I go through what it makes and change what isn't right.
+SECTION 2
+The harness
+A harness is everything around the AI that controls how it works and what it gets to decide.
+It's made up of instructions, checks and a person who makes the final decisions. On Mondai, that's me.
+AI will make something whether or not it understood what you wanted, so the harness gives it a way of working. Before it starts, AI is told what it has to know and how to go about the job. It's also told when to stop and ask.
+There are checks along the way to catch mistakes before they build up. Anything that needs a person's judgement comes back to me. I wouldn't use AI on Mondai without it.
+Made for Mondai
+A harness made for another product wouldn't know what makes Mondai feel like Mondai. Ours holds our branding and how we put screens together, so a new screen feels like it belongs with the rest.
+It also shapes how AI uses information. When we start something new, AI researches how other products handle the same problem, and it has to check its sources. That helps us decide how a screen should work. The look still comes from Mondai.
+The ten parts
+The harness is made up of ten parts, and they rely on each other. If AI never reads the decisions we've written down, for example, it'll design as if we never made them.
