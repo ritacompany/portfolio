@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laptop look</title>
+<meta name="claude:search" content="A tool for changing the material of a 3D laptop, live on the card of a portfolio home page beside a glossy phone. It goes from fully matte to mirror in fine steps, with separate controls for the lid, the base, the edges, the keys and the trackpad, and for the light and the room it reflects. Presets, undo, side by side comparison and full screen. A dark tool with a right control panel, like a product configurator.">
+<link rel="stylesheet" href="tool.css">
+<style>LOOK</style>
+</head>
+<body>
+<div class="app onsite" id="app">
+  <aside class="side" data-part="side" aria-label="Presets" data-scroll-ok>
+    <div class="brandrow"><span class="brand">Laptop look</span><button class="ib" type="button" data-collapse="side" aria-label="Hide your presets" title="Hide your presets"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <div><span class="label">Your presets</span>
+      <div class="savebox"><button class="solid" type="button" id="saveOver" hidden>Save changes</button><button class="solid" type="button" id="saveNew">Save as a preset</button></div>
+      <div id="versions"></div></div>
+    <div><span class="label">Start from</span><div id="starts" class="nav"></div></div>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show your presets" title="Show your presets"><span class="rl">Presets</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <button class="ib" type="button" id="undo" aria-label="Undo" title="Undo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4L3.5 7.5 7 11M4 7.5h7.5a4.5 4.5 0 010 9H8"/></svg></button>
+      <button class="ib" type="button" id="redo" aria-label="Redo" title="Redo"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 4l3.5 3.5L13 11M16 7.5H8.5a4.5 4.5 0 000 9H12"/></svg></button>
+      <label class="sel">Compare <select id="compare"></select></label><button class="tb" type="button" id="noCompare" hidden>Stop comparing</button>
+      <span class="sp"></span><span class="saved" id="savedSay">Saves by itself</span><span id="savedKit" data-saved hidden></span>
+      <div class="hold"><button class="ghost" type="button" id="files" aria-expanded="false" aria-controls="fileMenu">Files</button>
+        <div class="menu" id="fileMenu" hidden><button class="row" type="button" id="dlSet"><span>Download the settings</span></button><button class="row" type="button" id="opSet"><span>Open a settings file</span></button></div></div>
+      <button class="solid" type="button" id="send">Send back</button>
+      <input type="file" id="file" accept=".json,.txt,application/json,text/plain" hidden>
+    </div>
+    <div class="views"><div class="seg" role="group" aria-label="Where to see it"><button type="button" data-view="site" aria-pressed="true">Your site</button><button type="button" data-view="close" aria-pressed="false">Up close</button></div>
+      <div class="strip" id="strip" role="group" aria-label="Your presets" data-scroll-ok></div>
+      <div class="seg wides" role="group" aria-label="Page width"><button type="button" data-wide="0" title="The page as wide as this space, so everything is its true size">True size</button><button type="button" data-wide="390">Phone</button><button type="button" data-wide="768">Tablet</button><button type="button" data-wide="1440">Desktop</button></div>
+      <button class="solid" type="button" id="goFull" title="Full screen (F)"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 7.5v-4h4M12.5 3.5h4v4M16.5 12.5v4h-4M7.5 16.5h-4v-4"/></svg>Full screen</button></div>
+    <div id="home"><iframe id="homeFrame" title="A copy of your home page with this laptop on the Framework card and the glossy phone on the Haven card"></iframe><p id="wait" role="status">Opening your home page</p>
+      <div class="over" id="over"><button class="solid fullonly" type="button" id="noFull" title="Leave full screen (Esc)">Exit</button>
+        <div class="seg" id="sees" role="group" aria-label="Side of the laptop"></div><label class="barpart" title="Side of the laptop"><select id="see" aria-label="Side of the laptop"></select></label>
+        <div class="turning" role="group" aria-label="Turning"><button class="solid" type="button" id="pause"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4.5v11M13 4.5v11"/></svg><span>Pause</span></button><label class="barpart" title="How fast it turns"><select id="speed" aria-label="How fast it turns"><option value="0.25">Very slow</option><option value="0.5">Slow</option><option value="1">Normal speed</option><option value="2">Fast</option><option value="4">Very fast</option></select></label></div>
+        <div class="seg" role="group" aria-label="Color of the cards"><button type="button" id="dark" aria-pressed="true">Dark cards</button><button type="button" id="white" aria-pressed="false">White cards</button></div>
+        <div class="seg" id="peek" role="group" aria-label="Which one is on the card" hidden><button type="button" data-peek="0" aria-pressed="true">Yours</button><button type="button" data-peek="1" aria-pressed="false"></button></div>
+        <div class="zooms" role="group" aria-label="Zoom"><button class="ib" type="button" id="out" aria-label="Zoom out" title="Zoom out"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10"/></svg></button><button class="ib" type="button" id="in" aria-label="Zoom in" title="Zoom in"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 10h10M10 5v10"/></svg></button></div>
+        <div class="stepper fullonly" id="stepLook" role="group" aria-label="Look"><button class="ib" type="button" id="lookBack" aria-label="Previous look" title="Previous look"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5l-5 5 5 5"/></svg></button><span id="lookName"></span><button class="ib" type="button" id="lookOn" aria-label="Next look" title="Next look"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5l5 5-5 5"/></svg></button></div>
+        <label class="barpart fullonly" title="Part of the laptop"><select id="barTab" aria-label="Part of the laptop"></select></label>
+        <button class="solid fullonly" type="button" id="tune" aria-pressed="false">Controls</button><button class="solid fullonly" type="button" id="tuck">Hide</button>
+        <span class="scale" id="scale" hidden></span></div></div>
+    <div id="msg" role="status" hidden></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the controls" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Controls">
+    <div class="tabs phead"><span style="padding:7px 8px;font-weight:500">Controls</span><button class="tb fullonly" type="button" id="swapSide" title="So the controls do not lie over the laptop">Move to the left</button><button class="ib" type="button" data-collapse="panel" aria-label="Hide the controls" title="Hide the controls"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div id="panelTabs"></div>
+    <div class="pane" id="paneDesign" data-scroll-ok></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the controls" title="Show the controls"><span class="rl">Controls</span><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script>APP</script>
+</body>
+</html>
