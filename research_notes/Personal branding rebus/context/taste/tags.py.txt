@@ -1,0 +1,167 @@
+# Characteristic tags for each object pin, assigned by looking at every image.
+# Order: form | finish | color | light | character | mood | device | lineage
+DIMS=['form','finish','color','light','character','mood','device','lineage']
+RAW="""
+2|figurine,cluster|sparkle|cobalt,silver|flash|animal|luxe-ironic|bling-banal|iced
+3|crisp,spiked|matte|black,red|softbox|none|edgy|armored|club-rave
+4|crisp|chrome|silver|softbox|none|nostalgic|swap|y2k
+5|crisp|fur|black|softbox|none|absurd|swap|surrealist
+6|crisp|organic|natural|softbox|none|absurd|swap|surrealist
+7|crisp|organic|natural|softbox|none|absurd|swap|surrealist
+8|crisp|organic|natural|softbox|none|absurd|swap|surrealist
+9|crisp|fur|natural|softbox|none|absurd|swap|surrealist
+10|crisp|organic|acid|softbox|none|edgy|swap|y2k
+11|figurine,spiked|holo|spectrum|softbox|face|edgy|cute-danger|toy-kawaii,club-rave
+19|crisp,spiked|gloss-plastic|black|softbox|none|edgy|armored|club-rave
+21|crisp,cluster|gloss-plastic|pink,red|softbox|none|absurd|word|cgi-3d
+22|inflated,blob|gloss-plastic|acid,pink|softbox|face|cute,uncanny|face-on-thing|toy-kawaii
+23|crisp|holo|spectrum|softbox|none|nostalgic|artifact|y2k
+24|inflated,spiked|gloss-plastic|pink|softbox|body-part|cute,uncanny|cute-danger|toy-kawaii
+25|figurine|porcelain|pink|softbox|face|cute,uncanny|collectible|vintage-kitsch
+26|inflated|gloss-plastic|red,pink|softbox|body-part|absurd,uncanny|disembodied|toy-kawaii
+27|crisp|chrome|silver,pink|softbox|face|uncanny,nostalgic|face-on-thing|y2k
+28|inflated|gloss-plastic|pink|softbox|body-part|cute,edgy|disembodied|toy-kawaii
+31|figurine|sparkle|natural,gold|flash|animal|luxe-ironic,absurd|bling-banal|iced
+33|crisp|clear|black|spotlight|none|calm|glass-twin|luxe-still-life
+34|crisp|matte|black|flash|none|nostalgic|artifact|y2k
+35|blob|tinted|cobalt|glow|animal|cute|straight|toy-kawaii
+36|crisp,faceted|clear|cobalt,red|glow|none|calm|straight|luxe-still-life
+37|melting|chrome|spectrum,red|glow|none|absurd|decay|cgi-3d
+38|crisp|tinted|violet|softbox|none|absurd|word|cgi-3d
+39|crisp|holo|spectrum,red|softbox|none|nostalgic|artifact|y2k
+41|blob,spiked|gloss-plastic|pink,red|softbox|animal,face|uncanny|cute-danger|toy-kawaii,surrealist
+45|crisp,cluster|gloss-plastic|silver|softbox|none|calm|word|cgi-3d
+46|crisp|gloss-plastic|orange|softbox|face|cute,absurd|face-on-thing|cgi-3d
+47|crisp,cluster|gloss-plastic|red,silver|softbox|none|absurd|word|cgi-3d
+49|melting|chrome|silver|softbox|none|absurd|decay|surrealist,cgi-3d
+50|crumpled|chrome|silver|softbox|none|absurd|bling-banal|cgi-3d
+51|crumpled|chrome,tinted|pink,silver|softbox|none|cute|bling-banal|cgi-3d
+52|figurine|sparkle|pink|flash|body-part,animal|cute|bling-banal|iced,toy-kawaii
+53|figurine|fur|pink|flash|animal,face|cute,edgy|face-on-thing|y2k,toy-kawaii
+54|blob|tinted|cobalt|glow|animal|cute,calm|straight|toy-kawaii
+55|figurine,blob|tinted|cobalt|glow|animal|calm,uncanny|straight|cgi-3d
+56|figurine|tinted|cobalt|glow|animal|calm,uncanny|straight|cgi-3d
+58|crisp|sparkle|cobalt,violet|softbox|none|calm|bling-banal|iced,cgi-3d
+60|crisp|gloss-plastic|cobalt|softbox|none|cute|sticker|cgi-3d,toy-kawaii
+61|cluster|gloss-plastic|cobalt|softbox|none|cute,nostalgic|sticker|cgi-3d
+62|crisp|fur|acid|softbox|none|absurd|swap|y2k,surrealist
+71|faceted|clear,tinted|red|glow|none|cute,calm|encased|luxe-still-life
+72|crisp|tinted|red|softbox|none|calm|glass-twin|luxe-still-life
+77|crisp,cluster|holo|spectrum|softbox|none|calm|word|cgi-3d
+80|figurine|porcelain,sparkle|pink|softbox|face,animal|uncanny|collectible|vintage-kitsch
+83|figurine,spiked|matte|silver|glow|animal|cute,edgy|cute-danger|toy-kawaii,club-rave
+85|figurine|fur|pink|daylight|animal|uncanny,cute|collectible|vintage-kitsch,surrealist
+112|crisp|holo,tinted|cobalt,spectrum|glow|none|calm|glass-twin|luxe-still-life
+118|blob,figurine|gloss-plastic,sparkle|violet,silver|glow|face|cute,uncanny|face-on-thing|toy-kawaii
+119|cluster,crisp|gloss-plastic|gold,acid|softbox|face|cute,absurd|face-on-thing|toy-kawaii,club-rave
+121|crisp|sparkle|silver|flash|none|luxe-ironic,edgy|bling-banal|iced
+122|crisp|sparkle|silver|spotlight|body-part|luxe-ironic|bling-banal|iced
+123|crisp|sparkle|silver|spotlight|none|luxe-ironic|bling-banal|iced
+124|spiked|chrome|silver|daylight|none|edgy|armored|club-rave
+125|spiked|chrome|silver|daylight|none|edgy|armored|club-rave
+126|faceted|clear|teal|daylight|none|calm|glass-twin|luxe-still-life
+127|crisp|sparkle|silver|daylight|none|luxe-ironic,absurd|bling-banal|iced
+128|faceted|clear|silver|spotlight|none|calm|glass-twin|luxe-still-life
+129|faceted,figurine|clear|silver|daylight|face|uncanny,calm|glass-twin|luxe-still-life,surrealist
+131|spiked|matte|cobalt|softbox|none|edgy|armored|club-rave
+132|spiked|matte|acid|softbox|none|edgy|armored|club-rave
+133|figurine|tinted|acid|glow|face|edgy,absurd|face-on-thing|toy-kawaii
+134|melting|chrome|silver|softbox|none|uncanny|decay|surrealist
+135|blob|gloss-plastic|pink,acid|softbox|body-part,face|uncanny,cute|disembodied|toy-kawaii,surrealist
+136|crisp|tinted|gold|glow|none|luxe-ironic|glass-twin|luxe-still-life
+139|crisp|clear|acid|softbox|none|nostalgic|artifact|y2k
+140|crisp|clear|acid|softbox|none|nostalgic|artifact|y2k
+141|crisp|clear,holo|spectrum|softbox|none|nostalgic|artifact|y2k
+142|crisp|holo|cobalt,spectrum|glow|none|nostalgic|artifact|y2k
+145|crisp|tinted|silver|glow|none|calm|straight|cgi-3d
+149|inflated|chrome|red,cobalt|glow|none|absurd|word|y2k,cgi-3d
+150|crisp|chrome|cobalt,silver|glow|none|nostalgic|word|y2k
+154|crisp|clear,sparkle|red|spotlight|none|luxe-ironic|bling-banal|iced,luxe-still-life
+155|crisp|tinted|red|softbox|none|calm|glass-twin|luxe-still-life
+156|figurine,blob|gloss-plastic|black,spectrum|glow|face|edgy,cute|face-on-thing|toy-kawaii
+157|figurine|clear|silver|softbox|face|calm,cute|glass-twin|toy-kawaii,luxe-still-life
+158|crisp|chrome|cobalt,silver|glow|none|nostalgic|artifact|y2k
+159|crisp|chrome|acid,pink|glow|none|nostalgic|artifact|y2k
+84|figurine|sparkle|black,cobalt|flash|animal|luxe-ironic|bling-banal|iced
+137|crisp|chrome,clear|black,silver|softbox|none|edgy|artifact|club-rave,y2k
+138|crisp|chrome|red,black|softbox|none|edgy|artifact|club-rave,y2k
+"""
+TAGS={}
+for line in RAW.strip().splitlines():
+    parts=line.split('|');n=int(parts[0])
+    TAGS[n]={d:[v for v in parts[i+1].split(',') if v] for i,d in enumerate(DIMS)}
+
+# Layer 2 and 3, added 2026-12-18 after the user's feedback that a style is how a thing is rendered,
+# not what the thing is (object type) and not a single quality such as spikes (accent).
+# render = rendering treatment, the core of a style.
+RENDER={}
+for r,ns in {
+ 'cgi-gloss':[11,21,22,23,24,26,27,28,37,38,41,45,46,47,49,50,51,60,61,77,83,118,119,131,132,133,134,135,142,149,150,156,159],
+ 'product-studio':[3,4,5,6,7,8,9,10,19,33,36,39,58,62,71,72,129,136,137,138,139,140,141,154,155,157,158],
+ 'flash-snap':[2,31,34,52,53,84,121,122,123],
+ 'dreamy-glow':[35,54,55,56,112,145],
+ 'staged-photo':[85,124,125,126,127,128],
+ 'vintage-collectible':[25,80],
+}.items():
+    for n in ns: RENDER[n]=r
+OBJ={}
+for o,ns in {
+ 'tech':[4,10,23,27,34,139,140,141,137,138,142,158,159,145],
+ 'keys-letters':[21,45,46,47,77,149,150,38],
+ 'toy-character':[11,22,118,119,133,156,157],
+ 'body-part':[24,26,28,52,129,135],
+ 'animal':[2,31,35,41,53,54,55,56,83,84,85,25,80],
+ 'food-candy':[37,49,50,51,71],
+ 'everyday-thing':[5,6,7,8,9,62,60,61,124,126,127,134,122,136],
+ 'fashion':[3,19,39],
+ 'game-chance':[33,72,112,131,132,154,155],
+ 'nightlife':[36,125],
+ 'cosmic-nature':[58,123,128],
+ 'weapon':[121],
+}.items():
+    for n in ns: OBJ[n]=o
+ACC={n:[] for n in RENDER}
+for a,ns in {
+ 'spikes':[3,11,19,24,41,83,124,125,131,132,137,138],
+ 'sparkle':[2,31,52,58,84,118,121,122,123,127,154,24,150],
+ 'face':[22,24,25,27,41,46,53,80,118,119,133,135,156,157,129],
+ 'melt':[37,49,134,10],
+ 'jewelry-piercing':[24,28,31,53,84,83],
+ 'stickers':[60,61,62,22],
+ 'flame':[142,158],
+ 'word':[21,45,46,47,38,149,150],
+ 'fur':[5,9,62,53,85],
+ 'glow':[35,54,55,56,145,159,112],
+}.items():
+    for n in ns: ACC[n].append(a)
+
+# Layer added round 6: the look. Style = lighting, tone, realism, staging, weirdness (+ background from data).
+# Material (finish) is a separate per-object choice and is not part of a style.
+LOOK={}
+_L="""
+2 cool moody photo float light|3 warm moody semi float strong|4 neutral bright semi float light|5 neutral moody semi float strong
+6 neutral moody semi float strong|7 cool moody semi float strong|8 neutral moody semi float strong|9 neutral moody semi float strong
+10 neutral moody semi float strong|11 cool moody semi float strong|19 neutral bright photo float light|21 neutral moody semi float light
+22 neutral bright stylized float light|23 neutral bright semi float none|24 neutral bright semi float strong|25 neutral bright photo float light
+26 neutral bright semi float strong|27 neutral bright semi float strong|28 neutral bright semi float light|31 flash moody photo scene strong
+33 neutral moody photo float none|34 flash moody photo grounded none|35 cool moody semi float light|36 cool moody semi float light
+37 cool moody semi float strong|38 cool moody semi float light|39 cool bold semi float none|41 warm bold stylized scene strong
+45 neutral moody semi float none|46 neutral bold stylized float light|47 neutral moody semi float light|49 neutral moody semi float strong
+50 neutral moody semi float light|51 neutral moody semi float light|52 flash pastel photo float strong|53 flash moody photo float strong
+54 cool dreamy semi float light|55 cool dreamy semi float light|56 cool dreamy stylized float light|58 cool bold semi float light
+60 cool moody semi float light|61 neutral moody semi float light|62 neutral bold semi float strong|71 cool bold photo float strong
+72 neutral bright photo float none|77 warm bold semi scene none|80 neutral pastel photo float strong|83 cool moody semi float strong
+84 flash moody photo scene light|85 daylight pastel photo scene strong|112 cool moody semi float light|118 cool moody stylized float light
+119 neutral moody semi float light|121 flash moody photo float strong|122 flash moody photo float strong|123 flash moody photo float light
+124 daylight bright photo grounded light|125 daylight moody photo scene strong|126 daylight bold photo grounded light|127 daylight bright photo scene strong
+128 cool moody semi scene strong|129 daylight bright photo grounded strong|131 neutral moody semi float light|132 neutral moody semi float light
+133 cool moody semi float light|134 neutral moody semi float strong|135 neutral moody semi float strong|136 warm moody semi grounded light
+137 neutral moody semi float light|138 neutral moody semi float light|139 neutral moody photo float none|140 neutral moody photo float none
+141 neutral moody semi float none|142 cool moody semi float light|145 cool moody semi float none|149 cool moody semi float light
+150 cool moody semi float none|154 flash moody photo grounded light|155 neutral bright photo float none|156 cool moody semi float light
+157 neutral moody photo float light|158 cool moody semi float light|159 cool moody semi float light
+"""
+for _c in _L.replace('\n','|').split('|'):
+    _c=_c.split()
+    if _c: LOOK[int(_c[0])]=dict(lighting=_c[1],tone=_c[2],realism=_c[3],staging=_c[4],weird=_c[5])
+LIKED=[142,158,159,34,137,138,49,24,28,38,118,36,112]

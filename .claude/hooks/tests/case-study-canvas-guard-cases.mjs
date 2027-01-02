@@ -7,7 +7,17 @@ import path from 'node:path';
 
 const here = path.dirname(new URL(import.meta.url).pathname);
 const guard = path.join(here, '..', 'case-study-canvas-guard.mjs');
-const project = path.resolve(here, '..', '..', '..');
+const repo = path.resolve(here, '..', '..', '..');
+// A small project with one brief in it. `how` plants the ways a brief can fail.
+function projectWith(how = 'pass') {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'csgp-')), v = path.join(dir, 'reference/test-cs/versions');
+  fs.mkdirSync(v, { recursive: true }); fs.mkdirSync(path.join(dir, 'reference/test-cs/asks/source'), { recursive: true });
+  for (const x of ['reference/cs2', 'site']) fs.symlinkSync(path.join(repo, x), path.join(dir, x));
+  if (how !== 'nolog') fs.writeFileSync(path.join(dir, 'reference/test-cs/asks/source/brief.md'), '> this one should say what the system is before the parts');
+  const quote = { chatbrief: 'start the next block', fakebrief: 'make it sing for everyone who reads it' }[how] || 'say what the system is before the parts';
+  if (how !== 'nobrief') fs.writeFileSync(path.join(v, 'the-system.md'), `# The system\n\n## Brief: ${how === 'otherbrief' ? 'The hero' : 'The system'}\n- What he wants: "${quote}"\n- A stranger can say: ${how === 'thinbrief' ? '' : 'what the system is, why it exists and what he did'}\n- Already turned down: a list of parts with no reason\n- Read for the sound: the Action Hub on the framework page\n\n## Points\n`);
+  return dir;
+}
 
 const art = (eyebrowStyle, eyebrow, headline, width = 800) => `<!doctype html><html lang="en"><head><meta charset="utf-8"><title>x</title><script src="./support.js"></script></head><body><x-dc><helmet><style>body{margin:0}</style></helmet>
 <div style="width: 1440px; height: 900px; background: #000000">
@@ -34,8 +44,10 @@ function transcript(withSkill) {
   fs.writeFileSync(f, rows.map(r => JSON.stringify(r)).join('\n'));
   return f;
 }
-function run(dir, file, withSkill) {
+function run(dir, file, withSkill, how, tool) {
+  const project = projectWith(how);
   const input = { tool_name: 'Artifact', tool_input: { url: 'https://claude.ai/artifact/x', root: dir, file_path: path.join(dir, 'project', file) }, transcript_path: transcript(withSkill), cwd: project };
+  if (tool) { input.tool_name = 'mcp__claude-artifacts__' + tool; input.tool_input = { slug: 'x', files: [{ as: 'project/' + file, path: path.join(dir, 'project', file) }] }; }
   const r = spawnSync('node', [guard], { input: JSON.stringify(input), encoding: 'utf8', env: { ...process.env, CLAUDE_PROJECT_DIR: project } });
   return { code: r.status, err: r.stderr };
 }
@@ -58,6 +70,14 @@ const cases = [
   ['good canvas, skill file read instead of loaded', run(good, 'sys-a.dc.html', 'read'), 0],
   ['headline over three lines', run(long, 'sys-a.dc.html', true), 2],
   ['versions of two blocks', run(two, 'a.dc.html', true), 2],
+  ['brief: none written', run(good, 'sys-a.dc.html', true, 'nobrief'), 2],
+  ['brief: written for another block', run(good, 'sys-a.dc.html', true, 'otherbrief'), 2],
+  ['brief: a line left empty', run(good, 'sys-a.dc.html', true, 'thinbrief'), 2],
+  ['brief: quotes something he never said', run(good, 'sys-a.dc.html', true, 'fakebrief'), 2],
+  ['brief: quotes what he typed in this chat', run(good, 'sys-a.dc.html', true, 'chatbrief'), 0],
+  ['brief: no word record in the repo, a quote is enough', run(good, 'sys-a.dc.html', true, 'nolog'), 0],
+  ['publish_files: no brief is refused too', run(good, 'sys-a.dc.html', true, 'nobrief', 'publish_files'), 2],
+  ['publish_files: a version with its brief goes through', run(good, 'sys-a.dc.html', true, 'pass', 'publish_files'), 0],
   ['not a case study canvas', run(other, 'b.dc.html', false), 0],
 ];
 let ok = true;

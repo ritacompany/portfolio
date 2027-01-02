@@ -1,0 +1,105 @@
+"""Round 5 build: style = rendering only; object type and accents are separate layers.
+Clusters come from cluster2.py (k=9). Two documented adjustments:
+ 1. the two pink pairs (porcelain 25+80, flocked/fur 53+85) merge: same palette, mood and collectible rendering, split only by finish;
+ 2. the matte group (3,34,83,131,132) has no shared rendering beyond 'matte' and four of five only share the spikes accent,
+    so it is dissolved and each member joins its closest style."""
+import json,sys,collections
+sys.path.insert(0,'.')
+from tags import TAGS,RENDER,OBJ,ACC
+import cluster2 as CL
+S=CL.S;W=CL.W
+cl=[list(c) for c in CL.hist[9][0]]
+def find(n): return next(c for c in cl if n in c)
+a,b=find(25),find(53);a+=b;cl.remove(b)
+matte=find(131);cl.remove(matte)
+for n in matte:
+    best=max(cl,key=lambda c:sum(S[n,m] for m in c)/len(c));best.append(n)
+SITE='../site/data.json';d=json.load(open(SITE));P={p['n']:p for p in d['pins']}
+TXT={
+ 37:dict(id='chrome',name='Liquid chrome',
+  reading='Mirror chrome on anything: melting cubes, an ice cream cone and a clock, but also a brick phone, lighters, a tiny TV, CDs with chrome trims and chrome letters. One finish carries very different objects.',
+  why='Chrome makes any object look precious and futuristic at once, and it reflects whatever is around it, so a set stays unified.',
+  lineage='Y2K chrome and its revival (neo-Y2K, "metalheart" forms); the melting pieces nod to Dali.',
+  src=[('CARI: Neo Y2K','https://cari.institute/aesthetics/neo-y2k'),('Wikipedia: Y2K aesthetic','https://en.wikipedia.org/wiki/Y2K_aesthetic'),('MoMA: Dali, The Persistence of Memory','https://www.moma.org/collection/works/79018')],
+  recipe='rendered in flawless mirror liquid chrome with a faint iridescent edge, soft studio softbox reflections, the object can drip or soften slightly, single object on black'),
+ 22:dict(id='gloss',name='Candy-gloss plastic',
+  reading='Puffy, high-gloss plastic renders in candy pink, acid lime, cobalt and black: a squishy face, a spiked heart with an earring, a rock-on hand, a tongue-out mouth, keycaps, an iridescent lighter and camcorder.',
+  why='Toy-like and touchable, often slightly wrong (body parts, faces, piercings). Playful but with an edge.',
+  lineage='Designer vinyl toys, kimo-kawaii (creepy-cute) and the puffy, inflated 3D look.',
+  src=[('Japan Times: kimo-kawaii','https://japantimes.co.jp/culture/2013/07/10/general/kimo-kawaii-a-chronology-in-13-steps'),("It's Nice That: 3D design trends","https://www.itsnicethat.com/features/seven-3d-design-trends-that-point-to-the-future-of-visual-culture-adobe-report-250522")],
+  recipe='rendered as a puffy high-gloss plastic object, smooth candy surfaces in pink, acid lime or cobalt, soft rounded edges, bright studio highlights, clean 3D render on a plain background'),
+ 54:dict(id='glow',name='Glowing translucent',
+  reading='Tinted, see-through things lit from inside: gummy bears, a blue rabbit, a Creative Juice bottle, red dice, a lollipop frozen in ice, a lightning-bolt bottle.',
+  why='Soft, calm and a little dreamy. Color comes from light passing through the object instead of from its surface.',
+  lineage='Diffused glow and halo design; the board\'s blurred aura gradients turned into objects.',
+  src=[('Creative Market: diffused glow','https://creativemarket.com/blog/diffused-glow-the-rise-of-soft-atmospheric-design'),('Adobe Express: halo effect','https://www.adobe.com/express/learn/blog/microtrends-halo-effect')],
+  recipe='made of tinted translucent resin glowing from within, one saturated color, soft subsurface light and a gentle halo, calm, on black'),
+ 121:dict(id='sparkle',name='Flash-lit sparkle',
+  reading='Things covered in rhinestones or glitter and shot with a hard flash or spotlight: a revolver, a glove, a lawn chair, a saturn, a cat in a diamond collar.',
+  why='Luxury played as a joke, and the flash makes every stone flare into a star.',
+  lineage='Hip-hop iced-out jewelry and direct-flash party photography.',
+  src=[('NPR: the history of hip-hop told through bling','https://www.npr.org/2024/05/13/1250559141/the-history-of-hip-hop-told-through-bling')],
+  recipe='completely encrusted in rhinestones and glitter, hit by a hard on-camera flash so every stone flares into a star, deep black background'),
+ 126:dict(id='crystal',name='Clear crystal',
+  reading='Colorless glass, crystal and clear plastic: a fork, a palm tree, a chess queen, a head, clear CD cases. Defined by refraction, edges and caustics.',
+  why='Quiet, expensive and calm: the object becomes fragile and precious.',
+  lineage='Luxury still life photography of glass and crystal.',
+  src=[('Art Direction: the fashion still life renaissance','https://artdirection.substack.com/p/the-fashion-still-life-is-having')],
+  recipe='made of flawless clear crystal or clear plastic, refraction, faceted edges and caustics, calm still-life light from behind'),
+ 5:dict(id='texture',name='Real-texture product shot',
+  reading='Photoreal product shots of an object in an unexpected real material: zebra fur, toast, ramen, moss, slime. So far almost all of it is the folder series.',
+  why='Deadpan and tactile: you can almost feel the surface, which is what makes the swap funny.',
+  lineage='The Surrealist object, like Oppenheim\'s fur-covered teacup.',
+  src=[('MoMA: Meret Oppenheim, Object','https://www.moma.org/collection/works/80997')],
+  recipe='a photoreal product shot where the object is made entirely of [MATERIAL] with full real texture, centered, soft studio light on black'),
+ 25:dict(id='vintage',name='Soft vintage collectibles',
+  reading='Pink, slightly uncanny collectibles: a ceramic bunny head, a jeweled snail doll, a flocked pony, a fuzzy pink bunny holding a flip phone.',
+  why='Grandma-shelf sweetness with something off about it. Nostalgic and eerie at once.',
+  lineage='Pop surrealism and kimo-kawaii.',
+  src=[('Wikipedia: Lowbrow (pop surrealism)','https://en.wikipedia.org/wiki/Lowbrow_(art_movement)'),('Tofugu: kimokawaii','https://tofugu.com/japan/kimokawaii')],
+  recipe='as a vintage pastel collectible in glazed porcelain or soft flocking, candy pink, sweet but slightly uncanny, soft flash'),
+}
+lab={}
+for c in cl:
+    key=[k for k in TXT if k in c];assert len(key)==1,(sorted(c),key)
+    for n in c: lab[n]=TXT[key[0]]['id']
+ids=[TXT[k]['id'] for k in TXT];mem={i:sorted(n for n in lab if lab[n]==i) for i in ids}
+def tg(n,dm): return [RENDER[n]] if dm=='render' else TAGS[n][dm]
+styles=[]
+for k,t in TXT.items():
+    cid=t['id'];m=mem[cid];cnt=collections.Counter()
+    for n in m:
+        for dm in W:
+            for v in tg(n,dm): cnt[(dm,v)]+=1
+    sig=[{'dim':dm,'v':v,'n':c} for (dm,v),c in cnt.most_common() if c/len(m)>=0.5]
+    near=max((o for o in ids if o!=cid),key=lambda o:CL.avg(m,mem[o]))
+    coh=sum(S[a,b] for a in m for b in m if a!=b)/max(1,len(m)*(len(m)-1))
+    styles.append(dict(id=cid,name=t['name'],count=len(m),members=m,signature=sig,coherence=round(coh,2),nearest=near,nearestSim=round(CL.avg(m,mem[near]),2),
+     objects=collections.Counter(OBJ[n] for n in m).most_common(),accents=collections.Counter(a for n in m for a in ACC[n]).most_common(),
+     reading=t['reading'],why=t['why'],lineage=t['lineage'],sources=[{'t':a,'u':b} for a,b in t['src']],recipe=t['recipe']))
+for n in TAGS:
+    p=P[n];own=lab[n];p['arch']=False;p['obj']=True;p['role']=p['role'] if p['role'] in('Object','Word') else 'Object'
+    t=dict(TAGS[n]);t['render']=[RENDER[n]];p['tg']=t;p['ot']=OBJ[n];p['acc']=ACC[n];p['os']=own
+    sims={c:(sum(S[n,m] for m in mem[c] if m!=n)/max(1,len(mem[c])-(1 if c==own else 0))) for c in ids}
+    alt=max((c for c in ids if c!=own),key=lambda c:sims[c]);p['fit']=round(sims[own],2);p['alt']=alt;p['altSim']=round(sims[alt],2)
+    p.pop('os2',None)
+    if sims[alt]>=0.9*sims[own]: p['os2']=alt
+OBJL={'tech':'Tech relics','keys-letters':'Keys and letters','toy-character':'Toys and characters','body-part':'Body parts','animal':'Animals','food-candy':'Food and candy','everyday-thing':'Everyday things','fashion':'Fashion','game-chance':'Games and chance','nightlife':'Nightlife','cosmic-nature':'Planets and nature','weapon':'Weapons'}
+ACCL={'spikes':'Spikes and thorns','sparkle':'Sparkle and glitter','face':'Faces and eyes','melt':'Melting','jewelry-piercing':'Jewelry and piercings','stickers':'Stickers','flame':'Flame','word':'Words on it','fur':'Fur and fuzz','glow':'Inner glow'}
+tx=d['taste']
+tx['vlab']['render']={'cgi-gloss':'Clean glossy 3D render','product-studio':'Studio product photo','flash-snap':'Direct flash photo','dreamy-glow':'Soft glow','staged-photo':'Staged real-world photo','vintage-collectible':'Vintage collectible photo'}
+tx['dlab']['render']='Rendering';tx['dims']=['render','finish','color','light','mood','form','character','device','lineage']
+tx['styleDims']=list(W)
+tx['objl']=OBJL;tx['accl']=ACCL
+tx['method']='A style is how a thing is rendered, so styles are computed only from rendering: the rendering treatment, finish, color, light and mood. What the object is (its type) and added features such as spikes or sparkle (accents) are separate layers and play no part in the grouping, so any style can be applied to any object and any accent. Each of the 83 objects was tagged by looking at the image; similarity is the weighted overlap of tags (finish 2.6, rendering 1.2, mood 1.0, color 0.9, light 0.8), grouped by average-linkage clustering into 9, then two small pink groups were merged and a group held together only by matte black and spikes was dissolved into the closest styles.'
+# threads now = accents and object types that cross styles
+thr=[]
+for a,l in ACCL.items():
+    ins=[c for c in ids if any(a in ACC[n] for n in mem[c])];tot=sum(1 for n in lab if a in ACC[n])
+    if len(ins)>=2: thr.append({'kind':'acc','v':a,'n':tot,'styles':ins})
+tx['threads']=sorted(thr,key=lambda x:(-len(x['styles']),-x['n']))
+d['styles']=styles
+d['note']='Pins with arch=true are not standalone objects and are hidden (see #hidden). For objects: tg = tags (render, finish, color, light, mood are the style dimensions; form, character, device, lineage are kept for reference), os = style id (data.styles), ot = object type, acc = accents, fit/alt/altSim = fit to own style and closest other style.'
+json.dump(d,open(SITE,'w'),ensure_ascii=False,separators=(',',':'))
+for s in styles: print(s['id'],s['count'],s['coherence'],len(s['objects']),[x['v'] for x in s['signature']])
+print('objects',sum(1 for p in d['pins'] if not p['arch']),'hidden',sum(1 for p in d['pins'] if p['arch']))
