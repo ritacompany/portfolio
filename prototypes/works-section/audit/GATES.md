@@ -93,11 +93,20 @@ Chadwick, 1 January: a way to pause the turning and move the objects around, and
 
 Chadwick, 1 January: no control for where an object turns to while highlighted, make the laptop turn to the place in the picture, sliders for each object on its own with its height too, and controls for how a card looks highlighted.
 
-- [ ] F1: Every slider of the laptop, the square and the phone acts in the state it belongs to with the button saying so, the laptop turns to within 5 pixels of the picture, and what a hand makes of an object can be kept at rest and highlighted
+- [x] F1: Every slider of the laptop, the square and the phone acts in the state it belongs to with the button saying so, the laptop turns to within 5 pixels of the picture, and what a hand makes of an object can be kept at rest and highlighted
   CHECK: node stand.cjs
   EXPECT: stand passed
-  EVIDENCE: pending
-- [ ] F2: Every control of a card's look colours or times its own part and nothing else, at the start it is the site's own look, and each way of filling ends over the whole card with readable words
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=a51d5b1ec4d4/16 entries; EXPECT=matched; output-sha256=f00273fc42dee95f6bf113843f38a864a55b362522c28f05b4344653efff3404; output-bytes=83
+- [x] F2: Every control of a card's look colours or times its own part and nothing else, at the start it is the site's own look, and each way of filling ends over the whole card with readable words
   CHECK: node cards.cjs
   EXPECT: cards passed
-  EVIDENCE: pending
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=a51d5b1ec4d4/16 entries; EXPECT=matched; output-sha256=7cdeb6638be073c4b8ea7a190b0e2c99b5196e7c14323beafd3a490e15963304; output-bytes=13
+
+## Version 20: a change touches only what it names
+
+Chadwick, 1 January, late: the glow of the screen was gone. "As today" under Objects had put another laptop in, without a glow.
+
+- [x] G1: No start, reset or picker changes a setting that is not its own, and undo gives everything back
+  CHECK: node only.cjs
+  EXPECT: only passed
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/prototypes/works-section/audit; path=a51d5b1ec4d4/16 entries; EXPECT=matched; output-sha256=cd1730882b56868df6f56217bffd0cfa75dfb7aaf2b93e65435dfc162723ee81; output-bytes=30

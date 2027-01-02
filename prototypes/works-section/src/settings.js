@@ -4,7 +4,7 @@
 import * as M from '../../mouse-tool/src/settings.js';
 import { RULE } from '../../work-animations/src/rule.js';
 import LAPTOPS from '../../work-animations/data/laptops.json';
-import SENT from '../../../docs/motion/work-section/picks/2027-01-01-settings.json';
+import SENT from '../../../docs/motion/work-section/picks/2027-01-01-settings-2.json';
 import MOUSE from '../../../docs/motion/mouse-tool/picks/2026-12-30-mouse-only.txt';
 export { CARDS, SIDES, SHADOWS } from '../../mouse-tool/src/settings.js';
 const CARDS = M.CARDS, n = (k, label, v, min, max, step, more = {}) => ({ k, label, v, min, max, step, ...more }), one = (k, label, v, options, more = {}) => ({ k, label, v, options, type: 'chips', ...more }), list = (k, label, v, options, more = {}) => ({ k, label, v, options, type: 'select', ...more }), col = (k, label, v, more = {}) => ({ k, label, v, type: 'colour', ...more }), yes = (k, label, v, more = {}) => ({ k, label, v, type: 'switch', ...more });
@@ -132,5 +132,5 @@ export const FIRST = { cards: 'now', text: 'bar', mouse: 'yours', turn: 'yours',
 export const MINE = { ...TODAY, ...bodyOf(LAPTOPS[0].name), tOn: true, ...Object.assign({}, ...Object.entries(FIRST).map(([p, id]) => STARTS[p].find((q) => q.id === id)?.s || {})) };
 // the turning Chadwick sent on 1 January, one tap away
 STARTS.turn.splice(1, 0, { id: 'sent', name: 'Yours, 1 January', s: only('turn', clean(SENT.settings, () => true)) });
-// a way of turning leaves the square, the phone and the laptop as they are. Only the site today brings its own laptop
-for (const p of STARTS.turn) for (const k in p.s) if (/^(wSq|wPh)/.test(k) || (k === 'wLaptop' && p.id !== 'today')) delete p.s[k];
+// a way of turning leaves the square, the phone and the laptop as they are, "As today" too: on 1 January it took their laptop and its glow with it, and nothing brought them back
+for (const p of STARTS.turn) for (const k in p.s) if (/^(wSq|wPh)/.test(k) || k === 'wLaptop') delete p.s[k];

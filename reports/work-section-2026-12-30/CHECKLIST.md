@@ -232,3 +232,9 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] U1 Why the phone seems to turn at another rate. Recorded with their settings: both go 38.6 degrees a second. The phone is 79 degrees behind by "Each one follows by", and it goes from 73 pixels wide to 12 while the laptop never gets narrower than 150. And a mistake of the pause: after "Turn again" the phone went at 15 degrees a second for six seconds. Repaired, measured at 39 from its first moment.
 - [x] Version 19 is up.
 - [ ] Chadwick has felt version 19. Theirs to close.
+
+## After version 19, 2 January
+
+- [x] V1 The glow was gone: "As today" under Objects put another laptop in, and since version 17 no other start brought theirs back. No start touches the laptop now, and theirs is back in the tool as they sent it.
+- [x] V2 The audit run again in full on version 20, 19 of 19, with a new check that presses every start and reset.
+- [ ] Chadwick has felt version 20. Theirs to close.
