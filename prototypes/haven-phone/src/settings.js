@@ -1,7 +1,7 @@
 // Every control: what it is called, how far it goes, which side of the phone shows it, and the looks to start from.
 // The settings themselves, and what each one does to the phone, are in ../look/phone-look.js.
-import { TODAY, HAVEN, MATERIALS, FOR, ROOMS, wear } from '../look/phone-look.js';
-export { TODAY, HAVEN, MATERIALS, FOR, ROOMS, wear };
+import { TODAY, HAVEN, PICKED, MATERIALS, FOR, ROOMS, wear } from '../look/phone-look.js';
+export { TODAY, HAVEN, PICKED, MATERIALS, FOR, ROOMS, wear };
 const pc = (k, label, o = {}) => ({ k, label, min: 0, max: 1, step: .01, x: 100, unit: '%', ...o }), col = (k, label, o = {}) => ({ k, label, type: 'colour', ...o });
 const pat = (s, part) => MATERIALS[s[part + 'Mat']]?.pat, two = (s, part) => /carbon|marble|flecks/.test(pat(s, part));
 const surface = (part, K, see) => [
@@ -30,6 +30,7 @@ export const keysOf = (i) => i.keys || [i.k];
 
 const look = (id, name, frame, back, more) => ({ id, name, s: { ...HAVEN, ...wear('frame', frame), ...wear('back', back), ...more } });
 export const LOOKS = [
+  { id: 'glossy', name: 'Glossy, your pick', s: PICKED },
   { id: 'haven', name: 'Your site today, top repaired', s: HAVEN },
   look('violet', 'Haven violet, polished', 'satin', 'glass', { cFrame: '#7a68ff', cBack: '#5b3fd6', ringShine: .85, lensShine: .92, lensShift: .5, room: 'studio', light: 1.1, edge: .25, cLines: '#a99cff' }),
   look('titanium', 'Natural titanium', 'titanium', 'frosted', { cFrame: '#b8b0a4', cBack: '#a8a197', backShine: .5, ringShine: .8, lensShine: .92, lensShift: .3, room: 'studio', light: 1.15, cLines: '#8b857b' }),

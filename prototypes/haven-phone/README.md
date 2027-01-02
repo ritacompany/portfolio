@@ -18,11 +18,11 @@ Two kinds of iPhone were mixed. The 3D phone has the pill of the newer phones, a
 1. Copy `look/phone-look.js` into the page's `js/`, beside `work-devices.js` (it loads three from `../vendor/three-0.170/`), and `look/phone-screen.webp` to `assets/work/phone-screen-haven.webp`.
 2. Then:
 
-        const { dress, HAVEN } = await import('./js/phone-look.js');
-        const look = await dress({ ...HAVEN, cFrame: '#d9d6e6' });   // waits for the phone by itself
-        look.set({ ...HAVEN, frameShine: .8 });                      // any time after
+        const { dress, PICKED } = await import('./js/phone-look.js');
+        const look = await dress(PICKED);                            // the chosen phone. Waits for it by itself
+        look.set({ ...PICKED, frameShine: .8 });                     // any time after
 
-- The settings are one plain object. `HAVEN` is today's phone with the top repaired, `TODAY` is today's phone to the pixel. What a Send back holds under `settings` goes in as it is.
+- The settings are one plain object. `PICKED` is the phone Chadwick settled on, Glossy. `HAVEN` is today's phone with the top repaired, `TODAY` is today's phone to the pixel. What a Send back holds under `settings` goes in as it is.
 - `dress(settings, { draw })`: what to call after a change. The works section draws the phone itself and skips a frame when nothing moved, so there it is `{ draw: () => { __work.look++; } }`. `checks/takeover.cjs` does exactly this on a copy of that page.
 - `wear('frame', 'steel')` and `wear('back', 'marble')` give the settings a material brings. `MATERIALS`, `FOR` and `ROOMS` are the lists for a panel.
 
@@ -50,7 +50,7 @@ The two files above, and one line in `js/work-devices.js` after `showScreen(d)` 
 - Shininess at 0 takes every reflection away, those of the glossy layer and of metal too, so any material can be matte.
 - Matte grain, velvet and suede (1 January) keep their grain about as fine as the screen can show, near by and far away. On a black phone they add a little light, or nothing would show.
 - Small on the card a cloth needs more contrast to be seen as the same cloth, so the patterns get stronger as the phone gets smaller (`small` in the shader, 2 January). The settings stay the same.
-- `picks/` holds what Chadwick sent back. The newest is the phone to put on the site when Chadwick says yes.
+- `picks/` holds what Chadwick sent back. `2027-01-02-glossy.json` is the one they settled on.
 - The light line round the cameras (`cCamLine`) is one piece with the thin lines in the model. It follows their colour until it gets its own.
 - The patterns (brushed, leather, carbon, marble, ribs, flecks) are worked out from the place on the phone, in millimetres, and fade away when they are finer than the screen can show.
 - The turning here is a plain one, once round in 16 seconds. How the phone turns and answers a scroll belongs to `../works-section`.

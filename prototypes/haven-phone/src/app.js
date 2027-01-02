@@ -1,10 +1,10 @@
 // The tool round the phone: controls, undo, presets, comparing, saving and handing back. It draws nothing itself: every change goes as
 // a plain settings object to the copy of the home page (haven-page.js), where ../look/phone-look.js dresses the real phone in it.
-import { TODAY, HAVEN, MATERIALS, FOR, wear, TABS, ITEMS, LOOKS, WHOLES, VIEWS, keysOf, clean } from './settings.js';
+import { TODAY, HAVEN, PICKED, MATERIALS, FOR, wear, TABS, ITEMS, LOOKS, WHOLES, VIEWS, keysOf, clean } from './settings.js';
 const $ = (i) => document.getElementById(i), el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x !== undefined) e.textContent = x; return e; }, all = (s, r = document) => [...r.querySelectorAll(s)];
 const icon = (d) => '<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>';
 const button = (c, t, f, name) => { const b = el('button', c, t); b.type = 'button'; if (name) b.setAttribute('aria-label', name); b.onclick = f; return b; };
-const st = window.Tool.store('haven-phone-v1', { s: HAVEN, from: 'haven', preset: '', opened: null, at: 0, view: 'site', wide: innerWidth > 900 ? 1440 : 0, light: false, versions: [], gone: {}, compare: '', tab: 'whole', see: 'turn', hand: null, speed: 1, left: true }), g = () => st.get();
+const st = window.Tool.store('haven-phone-v1', { s: PICKED, from: 'glossy', preset: '', opened: null, at: 0, view: 'site', wide: innerWidth > 900 ? 1440 : 0, light: false, versions: [], gone: {}, compare: '', tab: 'whole', see: 'turn', hand: null, speed: 1, left: true }), g = () => st.get();
 const same = (a, b) => Object.keys(HAVEN).every((k) => a[k] === b[k]), verOf = (id) => g().versions.find((v) => v.id === id), lookOf = (id) => LOOKS.find((q) => q.id === id);
 let S = clean(g().s); const start = () => clean(verOf(g().preset)?.s || g().opened?.s || lookOf(g().from)?.s), nowName = () => verOf(g().preset)?.name || g().opened?.name || lookOf(g().from)?.name || 'Yours'; // opened: a settings file, until something else is put on
 
@@ -30,7 +30,7 @@ async function connect() {
     const had = new Map(vs.docs.map((x) => [x.id, { id: x.id, ...x.data() }])), dead = (v) => (gone[v.id] || 0) >= (v.at || 0), send = []; for (const v of [...had.values()]) if (dead(v)) { had.delete(v.id); d.doc('presets/' + v.id).delete().catch(() => {}); }
     for (const v of g().versions) if (!dead(v) && (had.get(v.id)?.at || 0) < v.at) { had.set(v.id, v); send.push(v.id); }
     st.set({ gone, versions: [...had.values()].map((v) => ({ id: v.id, name: String(v.name || 'Preset').slice(0, 60), s: clean(v.s), at: +v.at || 0 })).sort((a, b) => (a.id < b.id ? -1 : 1)) });
-    if ((data.at || 0) > g().at && !past.length) { S = clean(data.s); st.set({ s: S, from: lookOf(data.from) ? data.from : 'haven', opened: data.opened ? { name: String(data.opened.name).slice(0, 60), s: clean(data.opened.s) } : null, preset: verOf(data.preset) ? data.preset : '', at: data.at }); } else if (g().at > (data.at || 0)) { dirty = true; push(); }
+    if ((data.at || 0) > g().at && !past.length) { S = clean(data.s); st.set({ s: S, from: lookOf(data.from) ? data.from : 'glossy', opened: data.opened ? { name: String(data.opened.name).slice(0, 60), s: clean(data.opened.s) } : null, preset: verOf(data.preset) ? data.preset : '', at: data.at }); } else if (g().at > (data.at || 0)) { dirty = true; push(); }
     send.forEach(saveVersion); lists(); paint();
   } catch { db = d; }
 }
