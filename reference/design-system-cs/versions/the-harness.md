@@ -556,3 +556,12 @@ Source for the research lines: in the Mondai repo, `.claude/skills/new-work/SKIL
 Full list: part A of `../handoff-pickup/HANDOVER-2027-01-02.md`. Two things to act on:
 - The cycle still says "The empty and error versions come once I've approved it". Chadwick's canvas comment on round 6 called that kind of detail "not the point", so it comes out when round 10 is built.
 - The words in the cycle, the checkpoint, the final say and how it changes are not approved. Ask about them once the two new sections are settled.
+
+### Round 10, Chadwick on the length, 2 Jan
+
+"it seems like it's a little bit longer than before ... are we sure we don't mean to pick us up in more parts? Like I don't want it to be feeling too much to read either". Measured: the two sections ran 202 and 233 words, and most blocks on the built framework page run 72 to 169. So both: cut, and split into four, one idea and one picture each. The version he read is `harness-r10/lines-draft-3.txt`.
+
+1. Why AI needs help. Picture: one screen with the problems in it.
+2. Everything is connected. Picture: one number reaching several screens.
+3. The harness. Picture: the whole harness with all ten drawings.
+4. Made for Mondai. The same picture stays and leads into the ten parts.
