@@ -581,3 +581,13 @@ One picture the whole way, the harness board. For the scroll chat to build, not 
 4. All ten light up and the path starts into the parts.
 
 The one line for each part is out. Chadwick turned those lines down in round 5 and asked for full sections, and putting them back in the first round 10 draft was a mistake. The names stay in the picture.
+
+### Round 10, the context back in, 2 Jan
+
+Chadwick: "This is good. I think the only thing that's missing is that it doesn't set up the context of like AI not working on its own". The cut to two sections took it out. It's back as one passage under the second headline, before the look: what AI tools promise, that a product is a lot of decisions that have to fit together, that AI can't plan that on its own and that it says its own work is good. Everything else stays word for word, apart from the research line, joined to the sentence before it. The version he called good is `lines-draft-5.txt`.
+
+Sources, from the research report: Lovable's own claim of production ready apps from a chat, and Anthropic (24 Mar 2026) on agents skewing positive when they grade their own work. "AI can't plan that on its own" is Chadwick's own view (1 Jan).
+
+Readers (`../reader-check/harness-r10/draft-third/`): the new passage passed apart from its last sentence, and the research line didn't follow. Both are reworded and not read again yet.
+
+Picture for the passage: everything around the AI goes dark and it's left alone in the middle of the board. Then the parts come back: first the ones for the look, then the ones for how a screen works, then all ten.
