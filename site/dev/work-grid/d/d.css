@@ -1,0 +1,115 @@
+/* Version D (12 Dec): his Figma frame "new work section", Desktop 1 (MVP), page CS, node 6640:27637.
+   Dark page, a big WRK title, three cards edge to edge ruled in Neutral/700, a two line head, a grey square
+   and one centred row of tags. The hover reverses the card to light, as in the dark version C. */
+
+.wd-page {
+  min-height: 100vh;
+  padding-block: 112px 136px;
+  background: var(--neutral-900);
+  color: var(--neutral-100);
+  -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
+}
+body:has(.wd-page) { background: var(--neutral-900); }
+.wd-page ::selection { background: var(--neutral-000); color: var(--neutral-900); }
+
+.wd { max-width: var(--page-max); margin-inline: auto; }
+
+/* Title row: 28 above and below the cap height, a Neutral/700 rule on top. */
+.wd__head { border-top: 1px solid var(--neutral-700); padding: 28px var(--grid-margin); }
+.wd__title {
+  margin: 0;
+  font: var(--display-96); letter-spacing: var(--display-96-track);
+  font-size: clamp(56px, 11.516vw, 165.832px); line-height: 0.98;
+  color: var(--neutral-050);
+  text-box: trim-both cap alphabetic;
+}
+/* In the frame W and R carry -0.96 px tracking, not -0.04em, which opens the gaps before R and K. */
+.wd__tight { letter-spacing: -0.96px; }
+
+.wd__grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-block: 1px solid var(--neutral-700);
+}
+.wd__grid > li + li { border-left: 1px solid var(--neutral-700); }
+.wd__grid > li:last-child { border-right: 1px solid var(--neutral-700); }
+/* Each cell is 480 by 507 at 1440, strokes included, as in the frame; the card fills it. */
+.wd__grid > li { display: flex; aspect-ratio: 480 / 507; }
+
+.wd-card {
+  position: relative;
+  display: flex; flex-direction: column; align-items: center; justify-content: space-between;
+  flex: 1; min-width: 0;
+  padding: 40px;
+  color: var(--neutral-100); text-decoration: none;
+  background: var(--neutral-900);
+  transition: background-color 400ms var(--ease-quart-out), color 400ms var(--ease-quart-out);
+}
+.wd-card__head { display: flex; flex-direction: column; gap: 12px; align-self: stretch; }
+.wd-card__line { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+.wd-card__name, .wd-card__sub {
+  font: var(--heading-20); letter-spacing: var(--heading-20-track);
+  text-box: trim-both cap alphabetic;
+}
+.wd-card__arrow {
+  width: 14px; height: 14px; flex: none; margin-right: 1px;
+  background: currentColor;
+  -webkit-mask: url(/dev/work-grid/d/arrow.svg) center / 14px 14px no-repeat;
+  mask: url(/dev/work-grid/d/arrow.svg) center / 14px 14px no-repeat;
+  transition: transform 400ms var(--ease-expo-out);
+}
+.wd-card__ph {
+  display: block; width: 187px; aspect-ratio: 1; flex: none;
+  background: var(--neutral-700);
+  transition: background-color 400ms var(--ease-quart-out), transform 900ms var(--ease-expo-out);
+}
+.wd-card__tags {
+  display: flex; align-items: center; gap: 9px; white-space: nowrap;
+  font: var(--label-12-c); font-weight: 500; letter-spacing: var(--label-12-c-track); line-height: 1.4;
+  text-transform: uppercase; color: var(--neutral-000);
+  transition: color 400ms var(--ease-quart-out);
+}
+.wd-card__tags > span { text-box: trim-both cap alphabetic; }
+.wd-card__tags > i {
+  font: var(--body-16); font-style: normal; line-height: 1; color: var(--neutral-590);
+}
+
+/* Hover and focus: the card turns light and the type dark, the square lightens and grows a touch, the
+   arrow steps out. Hover only on devices that hover and from 1200 up, as with the other work cards. */
+.wd-card:focus-visible { outline: 2px solid var(--neutral-900); outline-offset: -6px; }
+.wd-card.is-hover, .wd-card:focus-visible {
+  background: var(--neutral-050); color: var(--neutral-900);
+  -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; -webkit-text-stroke: 0.05px currentColor;
+}
+.wd-card.is-hover .wd-card__tags, .wd-card:focus-visible .wd-card__tags { color: var(--neutral-900); }
+.wd-card.is-hover .wd-card__ph, .wd-card:focus-visible .wd-card__ph { background: var(--neutral-300); transform: scale(1.035); }
+.wd-card.is-hover .wd-card__arrow, .wd-card:focus-visible .wd-card__arrow { transform: translate(2px, -2px); }
+@media (hover: hover) and (min-width: 1200px) {
+  .wd-card:hover {
+    background: var(--neutral-050); color: var(--neutral-900);
+    -webkit-font-smoothing: auto; -moz-osx-font-smoothing: auto; -webkit-text-stroke: 0.05px currentColor;
+  }
+  .wd-card:hover .wd-card__tags { color: var(--neutral-900); }
+  .wd-card:hover .wd-card__ph { background: var(--neutral-300); transform: scale(1.035); }
+  .wd-card:hover .wd-card__arrow { transform: translate(2px, -2px); }
+}
+/* The cursor chip gets a dark outline over the light card. */
+body:has(.wd-card:hover) .site-cursor[data-state="pill"] .site-cursor__shape { box-shadow: inset 0 0 0 3px var(--neutral-900), var(--cur-drop); color: var(--neutral-900); }
+body:has(.wd-card:hover) .site-cursor__ink { background: var(--neutral-900); color: var(--neutral-050); }
+
+/* Below 1200 three cards are too narrow for a row of tags, so they stack, one per row, padded to the
+   grid margin, the square keeping its size. */
+@media (max-width: 1199.98px) {
+  .wd-page { padding-block: 96px; }
+  .wd__grid { grid-template-columns: 1fr; }
+  .wd__grid > li + li { border-left: 0; border-top: 1px solid var(--neutral-700); }
+  .wd__grid > li:last-child { border-right: 0; }
+  .wd__grid > li { aspect-ratio: auto; }
+  .wd-card { padding: var(--grid-margin); gap: 64px; }
+}
+@media (max-width: 767.98px) {
+  .wd-page { padding-block: 72px; }
+  .wd__head { padding-block: 24px; }
+  .wd-card { gap: 48px; }
+  .wd-card__ph { width: 160px; }
+}
