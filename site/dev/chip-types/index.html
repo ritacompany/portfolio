@@ -140,10 +140,15 @@ ol.why b { color: var(--ink); font-weight: 500; }
 <div class="wrap">
 
 <header class="top">
-  <span class="round">Round 2, 10 Dec. Replaces the round 1 pick of plain text.</span>
-  <h1>One cue per job</h1>
-  <p class="lede"><b>An outline means you can act on it. A link is text. A badge is a soft grey fill with no outline.</b> Nav and footer links stay as they are; only links that leave the site carry the out arrow, as LinkedIn already does.</p>
-  <p class="lede">Haven ends up with two chips, not three. The resource links stop being chips and become text links, the same style as LinkedIn in your footer. The badge is your soft grey idea. The research backs it, with one condition: no outline and no hover.</p>
+  <span class="round">Decided 2 Jan, his yes.</span>
+  <h1>Chips, links and badges</h1>
+  <p class="lede"><b>Keep the insight pill and the white square as they are. Badges are plain text.</b></p>
+  <div class="grid g3">
+    <div class="cell is-pick"><p class="cell__head">Round outline: hover for more</p><div class="cell__demo"><span class="pill" tabindex="0">Interview insight 1</span></div></div>
+    <div class="cell is-pick"><p class="cell__head">White square: a link</p><div class="cell__demo"><a class="link-chip" href="https://www.thetrevorproject.org/">The Trevor Project</a></div></div>
+    <div class="cell is-pick"><p class="cell__head">Plain grey text: a label</p><div class="cell__demo"><span class="label">Web app</span><span class="label">Insight 1</span></div></div>
+  </div>
+  <p class="note">The work card badge on the home grid drops its outline and becomes plain text. Nav and footer links keep their own style. Everything below is the research behind it.</p>
 </header>
 
 <section id="inventory">
@@ -244,8 +249,8 @@ ol.why b { color: var(--ink); font-weight: 500; }
 </section>
 
 <section>
-  <p class="eyebrow">The system</p>
-  <h2>Three cues, one per job</h2>
+  <p class="eyebrow">Earlier proposal, not chosen</p>
+  <h2>Outline, text link and grey chip</h2>
   <div class="grid g3">
     <div class="cell is-pick">
       <p class="cell__head">Outline: you can act on it</p>
@@ -302,7 +307,7 @@ ol.why b { color: var(--ink); font-weight: 500; }
     </div>
     <div class="cell is-pick">
       <p class="cell__head">Work card badge, proposed</p>
-      <div class="wg-mock"><p class="wg-mock__desc">The weekly framework I designed to turn an AI written curriculum into weeks each user can finish.</p><span class="tag">Web app</span></div>
+      <div class="wg-mock"><p class="wg-mock__desc">The weekly framework I designed to turn an AI written curriculum into weeks each user can finish.</p><span class="label">Web app</span></div>
     </div>
   </div>
 </section>
@@ -341,17 +346,7 @@ ol.why b { color: var(--ink); font-weight: 500; }
   <p class="note">Not reached: UXfolio, Bestfolios, Read.cv, Cofolios, Siteinspire, Polaris, Spectrum, Material 3 and Apple HIG refused, failed or returned nothing usable. Nothing from them is cited.</p>
 </section>
 
-<section>
-  <p class="eyebrow">Recommendation</p>
-  <p class="rec">Outline for things you can act on, text for links, a soft grey fill for badges. On Haven that means the resource links become out links and the new badge is the grey chip.</p>
-  <ol class="why">
-    <li><b>It fixes the clash you already have.</b> The insight pill and the Badge component share one outline today. Giving the Badge a grey fill makes the outline mean one thing.</li>
-    <li><b>Haven drops from three chips to two.</b> The square goes because the links become text, so the badge is not one type too many.</li>
-    <li><b>Every piece already exists.</b> The out link is your LinkedIn style, the outline is your pill and button, and plain text labels stay as they are. Only the Badge changes.</li>
-    <li><b>The rule comes from the guidelines.</b> Carbon and GOV.UK both use a borderless fill for static tags and keep borders or links for interactive things. The portfolios agree on the quiet part: no static label in the sample had a hover.</li>
-  </ol>
-  <p class="note">What would change it: if you want the resource links to be the ending's call to action, keep the white square. It is a link style, so the system still holds. If the grey chip reads as clickable when you try it on the real page, fall back to plain text, which is what most portfolios in the sample use.</p>
-</section>
+
 
 </div>
 </body>
