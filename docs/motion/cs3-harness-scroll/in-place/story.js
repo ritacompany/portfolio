@@ -17,6 +17,9 @@
     const LIST = { tag: WORDS.intro.eyebrow, h: "", list: ALL.map((i) => W[i].eyebrow) };
     // the parts the camera goes into: his three, the ones with words of their own ("sure", 28 Dec)
     const CLOSE = { 1: 1, 6: 1, 8: 1 };
+    // a short stop has one thing to say: the camera leans in and the rest of the board stays in view, dimmed. A section has more than one, so the camera goes all the way in and everything else goes dark.
+    // The briefing is the first, to feel the difference (his question, 2 Jan). Its words are stand ins, marked as such, until it is written
+    const SHORT = { 2: { tag: W[2].eyebrow, h: "The headline goes here", b: "Two or three sentences go here, about the one thing this part does.", stand: 1, n: 45 } }, LEAN = slim ? .34 : .5, NEAR = .3;
     // the whole harness stays on screen while the page says what it is: all ten lit, then the parts each passage is about
     const OFF = .22, lit = OPEN.steps.map((p) => KEYS.map((k) => (p.lit.includes(k) ? 1 : OFF))), FIRST = ALL.map((i) => (i ? .42 : 1));
     const shine = (a, b, e, way = 0) => { const V = set(); return trace(board(V, V.board, poses((j) => ({ o: mix(a[j], b[j], sine(e)), u: 0 })), { o: 1, each: Array(10).fill(0), all: 0 }), cam(V.board), 0, way); };
@@ -25,6 +28,11 @@
     ALL.forEach((i) => { name(i); const p = W[i];
       // o is how much of the rest shows, way how much of the path
       const at1 = (y0, u, g, { o = 0, way = 0, t = 1 } = {}) => { const r = tint(single(set(), y0, u, g, (j) => ({ o: (j < i ? 1 : .42) * o, u: j < i ? 1 : 0 }), { o, each: each(i, i, t), all: 0 }), 0); return fly(trace(r, r.P, i, way), r.P, i, t); };
+      if (SHORT[i]) { const w = SHORT[i], up = (e) => yOf(i, "in", Math.max(1e-4, LEAN * e));
+        move(.8, "The path leads to the next room", (e) => whole(i, i - 1 + sine(seg(e, 0, .8)), { i, lit: sine(seg(e, .6, 1)) }), { at: (e) => (e < .6 ? [i, -1] : [i, i]) });
+        cue(w, y + .2 * 1.5 * M); move(1.5, "Leans in as its piece crosses to the middle", (e) => at1(up(sine(e)), 0, sine(seg(e, .02, .2)), { t: seg(e, .05, .7), o: 1 - (1 - NEAR) * sine(seg(e, .7, 1)), way: 1 - sine(seg(e, .05, .35)) }), { at: () => [i, i] });
+        move(.7, "Object moves close by", (e) => at1(up(1), e, 1, { o: NEAR })); rest(w, long(w.n), () => at1(up(1), 1, 1, { o: NEAR }));
+        cue(LIST, y + .4 * M); return move(1, "Leans back out", (e) => at1(up(1 - sine(e)), 1, 1 - sine(seg(e, .5, 1)), { o: mix(NEAR, 1, sine(seg(e, .1, .8))), way: sine(seg(e, .6, 1)) }), { at: () => [i + 1, -1] }); }
       if (!CLOSE[i]) return move(1, "Its piece crosses to the middle", (e) => whole(i, i - 1 + sine(seg(e, 0, .34)), { i, lit: i ? sine(seg(e, .2, .4)) : 1, u: seg(e, .34, .8), green: sine(seg(e, .25, .4)) * (1 - sine(seg(e, .85, 1))), t: seg(e, .38, .94) }), { at: (e) => (i && e < .2 ? [i, -1] : e < .94 ? [i, i] : [i + 1, -1]) });
       if (i) move(1, "The path leads to the next room", (e) => whole(i, i - 1 + sine(seg(e, 0, .8)), { i, lit: sine(seg(e, .6, 1)) }), { at: (e) => (e < .6 ? [i, -1] : [i, i]) });
       const w = { h: p.headline, tag: p.eyebrow, b: p.body.join("\n\n") }, still = () => at1(at(i, "move", 1), 1, 1);

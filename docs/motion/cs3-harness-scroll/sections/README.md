@@ -15,3 +15,5 @@ A section chat writes and never edits the scroll (`docs/motion/cs3-harness-scrol
 Every section is written the way his case studies are: on the CS3 canvas beside the Master, one block at a time, picking up from the round it stopped at (his correction, 30 Dec). Never a page of its own.
 
 The later ones start once the first has settled the voice, because they build on what it explains.
+
+How long each part is (2 Jan 2027). Every one of the ten is explained. His words: "I think it depends on the section [...] Some of them may not need as much information. We can always do that bit by bit." So nobody fixes the list up front: write what the part has to say, and if it is one thing it is a short stop, if it is more it is a section. A short stop is a headline and two or three sentences, never the one line he turned down on 23 Dec.

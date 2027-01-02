@@ -10,6 +10,8 @@ His words, 30 Dec 2026, third ask: "there is just one section right now says the
 
 2 Jan 2027: he picked round 10, version A, for the opening ("I think overall this makes sense and this is good ... So I guess that means I like A", said in the harness chat). K3 and K4 now hold that opening. How long words stay up is being worked out in its own chat, so the pace rule here is the old one.
 
+His words, 2 Jan, on the plan for the ten parts: "Shorter stop or full section, what do we mean by differentiating that, you know? And what does that feel like when you're scrolling through within the universe itself? I think this could also be something that connects the portfolio, how long the text stays for the unscroll session as well". K14 and K15 hold that.
+
 The gates of the first two asks (I1 to I6, J1 to J10) were all met on commits 3104b5a and the ones after it; what they held is carried into the ones below.
 
 The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main.dc.html and harness-a.dc.html) and SCROLL (the built scroll page).
@@ -62,3 +64,9 @@ The checks need IN_OUT (the built page), CANVAS (a folder with the canvas's Main
   EVIDENCE: 2 Jan, the new opening looked at stop by stop at 1440, 1280 and 390 beside the canvas's picture of version A. The parts after it are unchanged since 30 Dec, when a fresh tester used the page. No new tester this round and no real phone
 - [x] K13: his canvas and his Flat board are not changed by this work
   EVIDENCE: 2 Jan, the canvas was only read, at 1798909928-92d6. The Flat board is still at 1798565132-4cc0
+- [x] K14: the two kinds of stop can be felt one after the other on the page. The briefing is a short stop: one thing said, the camera closer but at least three other parts still in view, under two thirds of the shortest section. The sections say more than one thing with nothing else in view. One button goes to each
+  CHECK: node check.mjs stops
+  EXPECT: STOPS_OK
+  EVIDENCE: exit=0; shell=/bin/sh; cwd=/home/user/portfolio/docs/motion/cs3-harness-scroll/in-place; path=06ddd4264e52/16 entries; EXPECT=matched; output-sha256=c0ec68136a155f61c0fbeb21cad5a7bf017c39b87b04c12b952e0922ed0e0f60; output-bytes=78
+- [x] K15: nobody can take the briefing's words for real ones, and the timing chat has been told about the two kinds
+  EVIDENCE: 2 Jan, the words are stand ins in a dashed box, looked at on desktop and phone; the words check leaves out only that box. Message sent to "Portfolio: how long the text stays up on scroll"

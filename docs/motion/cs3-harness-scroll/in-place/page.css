@@ -29,3 +29,6 @@
 @media(prefers-reduced-motion:reduce){#say .now .l,#say .out{animation-duration:0s;animation-delay:0s}}
 /* the drawing goes dark behind the words, so a room passing under them never crosses a line of text */
 #stage:not(.slim) #real::after{content:"";position:absolute;top:0;bottom:0;right:0;left:57%;background:linear-gradient(90deg,transparent,#000 11%);opacity:0;transition:opacity .5s;pointer-events:none}#stage.said:not(.slim) #real::after{opacity:1}#say{z-index:1}
+
+/* words still to be written: a dashed box, as his canvas marks a missing picture */
+#say .now.stand b,#say .now.stand p{color:#90909d}#say .now.stand{outline:1px dashed #4a4a52;outline-offset:20px;border-radius:2px}.stage.slim #say .now.stand{outline-offset:-4px;padding:12px}
