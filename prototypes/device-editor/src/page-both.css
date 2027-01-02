@@ -1,0 +1,10 @@
+/* ---- up close: the one being edited takes the whole window */
+.dv-close { display: none; position: fixed; inset: 0; z-index: 2147483000; background: #040405; cursor: grab; touch-action: none; user-select: none; transition: background-color .3s; }
+.dv-close.is-white { background: #f2f1f8; } .dv-close:active { cursor: grabbing; } .dv-close canvas { position: absolute; top: 0; height: 100%; }
+html.dv-near .dv-close { display: block; } html.dv-near, html.dv-near body { overflow: hidden !important; } html.dv-near .site-cursor { display: none !important; } html.dv-near.has-site-cursor .dv-close { cursor: grab !important; }
+.dv-name { display: none; position: absolute; top: 20px; transform: translateX(-50%); z-index: 1; padding: 5px 12px; border-radius: 10px; background: #262626; color: #fafaf9; font: 500 13px/1.5 var(--font); pointer-events: none; max-width: 44vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dv-close.is-two .dv-name { display: block; } .dv-close .dv-name[hidden] { display: none; }
+/* on the cards a finger still scrolls the page up and down, and turns the object sideways */
+.wg-card { touch-action: pan-y; user-select: none; -webkit-user-drag: none; }
+/* the one that was clicked is edited from now on */
+.dv-ring { position: absolute; inset: 8px; border: 1.5px solid currentColor; border-radius: 14px; pointer-events: none; z-index: 3; }

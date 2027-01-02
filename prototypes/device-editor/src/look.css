@@ -1,0 +1,73 @@
+/* ---- this tool's own parts, over the look it shares with the other tools for the home page */
+#wait{position:absolute;left:12px;bottom:60px;z-index:2;background:#262626;border-radius:var(--r-ctl);padding:8px 12px;margin:0}
+.tops.six{grid-template-columns:repeat(6,minmax(0,1fr))}.tops.six button{padding:9px 0 8px;font-size:12.5px}
+.over{flex-wrap:wrap}.over .barpart:has(#see){display:none}.zooms{display:none;background:#262626;border-radius:var(--r-ctl)}.close .zooms{display:inline-flex}.close .wides{display:none!important}.wides{display:inline-flex}.over .ib:hover{background:#333}
+.look .mini{flex:none;width:52px;height:44px;border-radius:var(--r-small);background:#1c1c1c;overflow:hidden}.mini svg{display:block}
+.look span:last-of-type{white-space:normal;line-height:1.25}
+.chip.mat{--c:#26272b;--c2:#111;display:block;height:44px;border-radius:var(--r-small);background:var(--c);position:relative;overflow:hidden}
+.chip.mat[data-m=own]{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.18)),var(--c)}
+.chip.mat[data-m=plastic]{background:radial-gradient(ellipse at 30% 0,rgba(255,255,255,.28),transparent 70%),var(--c)}
+.chip.mat[data-m=satin]{background:linear-gradient(105deg,rgba(0,0,0,.35),rgba(255,255,255,.45) 38%,rgba(0,0,0,.12) 62%,rgba(255,255,255,.3) 85%,rgba(0,0,0,.2)),var(--c)}
+.chip.mat[data-m=steel]{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.1) 44%,rgba(0,0,0,.75) 47%,rgba(0,0,0,.2) 66%,rgba(255,255,255,.55)),var(--c)}
+.chip.mat[data-m=brushed]{background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px,rgba(0,0,0,.18) 3px 4px,transparent 4px 7px),linear-gradient(105deg,rgba(0,0,0,.25),rgba(255,255,255,.28) 45%,rgba(0,0,0,.2)),var(--c)}
+.chip.mat[data-m=lacquer]{background:radial-gradient(ellipse at 30% 12%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(0deg,rgba(0,0,0,.2),transparent),var(--c)}
+.chip.mat[data-m=rubber]{background:radial-gradient(circle at 35% 10%,rgba(255,255,255,.12),rgba(0,0,0,.3) 85%),var(--c)}
+.chip.mat[data-m=leather]{background:radial-gradient(circle at 3px 3px,rgba(255,255,255,.2) 0 1.500px,rgba(0,0,0,.28) 3px,transparent 4px) 0 0/8px 7px,radial-gradient(circle at 3px 3px,rgba(255,255,255,.16) 0 1.500px,rgba(0,0,0,.25) 3px,transparent 4px) 4px 3px/9px 8px,var(--c)}
+.chip.mat[data-m=pearl]{background:linear-gradient(115deg,rgba(255,170,220,.75),rgba(180,230,255,.75) 40%,rgba(200,255,210,.6) 62%,rgba(255,210,160,.75)),var(--c)}
+.chip.mat[data-m=carbon]{background:conic-gradient(rgba(0,0,0,.8) 25%,rgba(255,255,255,.12) 0 50%,rgba(0,0,0,.8) 0 75%,rgba(255,255,255,.12) 0) 0 0/9px 9px,var(--c)}
+.cf .nl small[hidden]{display:none}.ends{margin-top:2px}
+#noCompare{height:26px;padding:0 8px;font-size:13px}.top .sel select{flex:1}
+.full #home{background:#040405}.full .over #scale{display:none}#lookName{min-width:150px;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:901px){.full.tuning.onleft .panel{right:auto;left:14px}.full.tuning.onleft .over{right:14px;left:412px}}
+#bothCards{margin-left:auto}#bothCards[hidden]{display:none!important}#bothCards[hidden]+#swapSide{margin-left:auto}#swapSide,#bothCards{height:30px;padding:0 10px;font-size:13px;color:var(--muted);align-items:center}#swapSide:hover,#bothCards:hover{color:var(--text)}
+.barpart{display:inline-flex;align-items:center;height:34px;border-radius:var(--r-ctl);background:#262626;padding:0 10px}.barpart select{appearance:none;cursor:pointer;color:var(--text);outline:none}.barpart select option{background:var(--raise)}.barpart:focus-within{outline:2px solid #fff;outline-offset:1px}.barpart:hover{background:#333}
+@media (max-width:1860px){.over #sees{display:none}.over .barpart:has(#see){display:inline-flex}}
+@media (max-width:900px){.over .solid,.over .seg button,.over .barpart,.zooms .ib{min-height:44px}.barpart{height:44px}#swapSide,#bothCards{display:none!important}.close .strip{display:none}#wait{bottom:64px}.tops.six button{min-height:56px}}
+@media (max-width:480px){.views{gap:8px}.views .seg button{padding:5px 9px}#goFull{padding:0 10px}.over{gap:6px}.over .seg button{padding:5px 9px}.over .barpart{padding:0 8px}}
+.full .over #sees{display:none}.full .over .barpart:has(#see){display:inline-flex}
+.barpart,.top .sel{position:relative}.barpart select,.top .sel select{padding-right:20px}.barpart:after,.top .sel:after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+@media (max-width:480px){.top .sel{flex-basis:100%;order:9}}
+.chip.mat[data-m=velvet]{background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.6),transparent 75%),linear-gradient(90deg,rgba(255,255,255,.45),transparent 18%,transparent 82%,rgba(255,255,255,.45)),var(--c)}
+.ctl .nm small[hidden]{display:none}
+.turning{display:inline-flex;gap:8px}#pause{min-width:92px}
+.full.tuning .over .barpart:has(#barTab){display:none!important}.full #lookName{min-width:120px;max-width:170px}
+@media (max-width:480px){.turning{order:5;flex-basis:100%}.over .turning .barpart{flex:1}.turning select{width:100%}}
+#peek button{max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#peek[hidden]{display:none}
+/* a notice never lies over the menus at the top, and the row of presets is only there when the list on the left is not */
+@media (min-width:901px){#msg{top:auto;bottom:112px}.app:has(.side:not([hidden])) .strip{display:none}}.hold .menu{z-index:12}
+.chip.mat[data-m=soft]{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.18)),var(--c)}
+.chip.mat[data-m=frosted]{background:radial-gradient(ellipse at 30% 0,rgba(255,255,255,.28),transparent 70%),var(--c)}
+.chip.mat[data-m=titanium]{background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px,rgba(0,0,0,.18) 3px 4px,transparent 4px 7px),linear-gradient(105deg,rgba(0,0,0,.25),rgba(255,255,255,.28) 45%,rgba(0,0,0,.2)),var(--c)}
+.chip.mat[data-m=glass]{background:linear-gradient(160deg,rgba(255,255,255,.75) 0 26%,transparent 27%),linear-gradient(0deg,rgba(0,0,0,.35),transparent),var(--c)}
+.chip.mat[data-m=ribbed]{background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.5) 4px,rgba(0,0,0,.15) 8px),var(--c)}
+.chip.mat[data-m=ceramic]{background:radial-gradient(ellipse at 30% 12%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(0deg,rgba(0,0,0,.2),transparent),var(--c)}
+.chip.mat[data-m=marble]{background:linear-gradient(118deg,transparent 28%,var(--c2) 29.500%,transparent 32%,transparent 57%,var(--c2) 58%,transparent 59.500%),linear-gradient(62deg,transparent 43%,var(--c2) 44%,transparent 46%),var(--c)}
+.chip.mat[data-m=flecks]{background:radial-gradient(circle,var(--c2) 0 1.200px,transparent 1.500px) 0 0/11px 9px,radial-gradient(circle,var(--c2) 0 1.700px,transparent 2px) 6px 5px/17px 14px,var(--c)}
+.chip.mat[data-m=paper]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(255,255,255,.26),transparent 55%,rgba(0,0,0,.28)),var(--c)}
+.chip.mat[data-m=suede]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .5' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.7'/%3E%3C/filter%3E%3Crect width='90' height='60' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E"),linear-gradient(105deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.2) 70%),var(--c)}
+.chip.mat{--c2:#cfcfd4}
+.chip.mat[data-m=oldplastic]{background:radial-gradient(circle,rgba(255,255,255,.14) 0 .7px,transparent 1.2px) 0 0/4px 4px,linear-gradient(180deg,rgba(255,255,255,.12),rgba(0,0,0,.2)),var(--c)}
+.chip.mat[data-m=paint]{background:radial-gradient(circle,rgba(255,255,255,.5) 0 .6px,transparent 1px) 0 0/5px 4px,radial-gradient(circle,rgba(255,255,255,.35) 0 .6px,transparent 1px) 2px 3px/7px 6px,linear-gradient(120deg,rgba(255,255,255,.34),rgba(255,255,255,.1) 60%),var(--c)}
+.chip.mat[data-m=scratched]{background:repeating-linear-gradient(0deg,rgba(255,255,255,.1) 0 1px,transparent 1px 2px,rgba(0,0,0,.14) 2px 3px),linear-gradient(105deg,rgba(0,0,0,.2),rgba(255,255,255,.26) 45%,rgba(0,0,0,.18)),var(--c)}
+.chip.mat[data-m=onyx]{background:linear-gradient(118deg,transparent 30%,rgba(255,255,255,.5) 31%,transparent 33%,transparent 60%,rgba(255,255,255,.3) 61%,transparent 62%),radial-gradient(ellipse at 70% 20%,rgba(255,255,255,.25),transparent 60%),#0d0d0f}
+.chip.mat[data-m=terrazzo]{background:radial-gradient(circle,#7d6a58 0 2px,transparent 2.4px) 0 0/15px 12px,radial-gradient(circle,#3c4a52 0 2.6px,transparent 3px) 7px 6px/21px 17px,radial-gradient(circle,#b98b6a 0 1.5px,transparent 1.9px) 4px 9px/13px 15px,#d8d4cb}
+/* which of the two is edited: the first thing in the panel, as wide as it can be */
+.things{flex:1;margin:0 6px 0 2px}.things button{flex:1;padding:7px 14px;font-weight:500}.phead.tabs{padding:10px 10px 8px}.barthings .things{margin:0;background:#262626}.full.tuning .barthings{display:none!important}
+.kinds{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}.kinds button{padding:6px 4px}.side #starts .hint{padding:0 8px 8px}
+/* one line for each slider: its name, the line, the number, a way back */
+.ctl.sl{grid-template-columns:minmax(0,124px) minmax(56px,1fr) 66px 24px;column-gap:8px;padding-bottom:6px}.ctl.sl input[type=range]{grid-column:auto;margin:0}.ctl.sl .num{padding:0 7px}.ctl.sl .rs{width:24px}.ctl.sl .nm{line-height:1.2}.ctl.clr{padding-bottom:6px}.ctl.wide1:has(.pick){padding-bottom:8px}.ctl .pick span{flex:none;width:124px}.ctl .pick select{min-width:0}.ctl.wide1:has(.pick) .rs:disabled{display:grid;visibility:hidden}.ctl.wide1:has(.pick){grid-template-columns:minmax(0,1fr) 24px}.ctl.wide1:has(.pick) .rs{width:24px}
+.pick{position:relative}.pick select{appearance:none;padding-right:26px!important}.pick:after{content:"";position:absolute;right:12px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+.ghead{margin-bottom:6px}.pane{padding-top:8px}.subs{gap:16px;overflow-x:auto;scrollbar-width:none}.subs::-webkit-scrollbar{display:none}
+.swbox{grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.swb{padding:5px 4px 7px;gap:5px;align-content:start}.chip.mat{height:38px}.tops button{padding:8px 0 7px;font-size:12.5px}
+.chip{display:block;height:38px;border-radius:var(--r-small);overflow:hidden}.chip.keyLayout,.chip.kbPlan,.chip.keyStyle,.chip.padStyle,.chip.shape{display:grid;place-items:center;background:var(--fill2);color:var(--muted)}.chip.keyLayout{background:#55555c}.chip.keyLayout svg,.chip.kbPlan svg{width:100%;padding:4px;display:block}.chip.kbPlan svg{fill:currentColor}.chip.keyStyle svg{width:54px}.chip.padStyle svg,.chip.shape svg{height:34px}
+.chip.keyLayout .w0{fill:var(--w0)}.chip.keyLayout .w1{fill:var(--w1)}.chip.keyLayout .w2{fill:var(--w2)}.chip.keyLayout .w3{fill:var(--w3)}.chip.keyLayout rect{stroke:rgba(255,255,255,.18);stroke-width:.12}
+.topbox{grid-column:1/-1;margin-top:2px}.topbox svg{display:block;width:100%;height:170px;border-radius:var(--r-ctl);background:var(--fill);touch-action:pan-y}.topbox .hint{margin:6px 0 0;padding:0;color:var(--muted)}.tl{fill:#050506;stroke:rgba(255,255,255,.28);stroke-width:.15}.ts{fill:#1d3b2f}.tg{cursor:ew-resize;touch-action:none;outline:none}.tg.y{cursor:ns-resize}.tg .hit{fill:transparent}.tg .bar{fill:#e8e8e6;stroke:#0a0a0a;stroke-width:.25}.tg.in .bar{fill:#0a0a0a;stroke:#e8e8e6;stroke-width:.2}.tg:hover .bar,.tg.on .bar{stroke:#fff;stroke-width:.45}.tg:focus-visible .bar{stroke:#fff;stroke-width:.7}
+.look[data-finish][aria-current=true] i{display:none}
+@media (min-width:901px) and (max-width:1280px){.panel{width:min(var(--rw),33vw)}.ctl.sl{grid-template-columns:minmax(0,106px) minmax(48px,1fr) 60px 22px;column-gap:6px}.ctl .pick span{width:106px}}
+@media (max-width:900px){.things button{min-height:44px}.ctl.sl{grid-template-columns:minmax(0,118px) minmax(60px,1fr) 74px 32px}.ctl .pick select{height:44px}.kinds button{min-height:44px}.centre{display:contents}.panel{order:2}.side{order:3}.rail[data-rail=panel]{order:2}.rail[data-rail=side]{order:3}.phead.tabs{position:sticky;top:min(46dvh,430px);z-index:6}.onsite #panelTabs,#panelTabs{top:calc(min(46dvh,430px) + 62px)}.full.tuning .phead.tabs{position:static}.subs button{padding:12px 0}}
+.saved1{display:flex;align-items:center;gap:2px}.saved1 .look{flex:1;min-width:0}.saved1 .ib{opacity:.7;width:28px}.saved1 .ib:hover,.saved1 .ib[aria-expanded=true]{opacity:1}.acts2{padding:0 4px 6px 66px}
+.subrow{display:flex;align-items:center;gap:8px;border-bottom:1px solid var(--line);margin-top:6px;padding:0 14px 0 18px;min-height:42px}.subrow[hidden]{display:none}.subrow .subs{flex:1;min-width:0;padding:0;margin:0;border:0}.subrow .only{flex:1;font-size:13px;color:var(--text)}.subrow .subs button[aria-selected=true]:after{bottom:0}
+.subrow .gr{flex:none;font-size:13px;color:var(--muted);padding:5px 8px;border-radius:var(--r-small)}.subrow .gr:hover{color:var(--text);background:var(--fill2)}.subrow .gr:active{background:var(--fill3)}.pane{padding-top:12px}
+/* on a phone the two stay in sight over the controls: two rows of buttons above them and one on them */
+@media (max-width:900px){.strip{display:none!important}.top,.views{padding:8px 12px}.views{flex-wrap:nowrap}.subrow .gr{min-height:44px}.saved1 .ib{width:44px}}
+@media (max-width:600px){.views .wides,.over .turning .barpart,.over .zooms{display:none!important}.top{justify-content:flex-start}.top .hold{margin-left:auto}.turning{order:0;flex-basis:auto}#goFull{margin-left:auto;gap:0;width:44px;padding:0;flex:none}#goFull span,#dark span,#white span{display:none}.top .sel{order:0;flex:1 1 90px;min-width:0;padding:0 8px;height:44px;color:var(--text)}.top .sel select{position:absolute;inset:0;width:100%;height:100%;color:transparent;background:none}.top .sel:after{right:9px}#goFull svg{width:18px;height:18px}.over{flex-wrap:nowrap}#pause{min-width:86px;padding:0 8px}.over .barpart{min-width:0;flex:1}.over .barpart select{width:100%;min-width:0}.views .seg button{padding:5px 8px}#noCompare{height:44px}#wait{top:8px;bottom:auto}}
