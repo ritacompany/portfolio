@@ -61,3 +61,8 @@ Run on 30 December before version 1 went live: top 15, same-phone 27, controls 7
   EXPECT: round3 passed
 
   One fresh tester before version 3 went live, seven faults: a slow drag counted as a click, the space bar stuck on a clicked button, a speed started a held phone, the held angle lost up close and on a reload, suede like marble, brushed titanium nearly flat and the page left scrolled after full screen. All fixed and held by checks/round3.cjs, except how suede and titanium look, which is for the eye.
+
+- [x] G9 The chosen phone, Glossy: the module carries it key for key, and the tool starts from it.
+  - CHECK: node checks/picked.cjs
+  - EXPECT: picked passed
+  - EVIDENCE: 2 January 2027, picked passed with 3 checked. tool, controls, top, round2, round3, wide, same-phone, takeover, defaults and untouched passed again with this start. The top of the phone was also looked at in Glossy from the front, turned and tipped.

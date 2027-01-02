@@ -2,7 +2,7 @@
 // Each measure is also taken on today's phone, where it has to come out wrong, so it is known to see the fault.
 const L = require('./lib.cjs'), path = require('path');
 L.run('top', async (ok) => {
-  const s = await L.serveDir(L.dir), b = await L.browser(), p = await L.tool(b, s.url), f = p.home();
+  const s = await L.serveDir(L.dir), b = await L.browser(), p = await L.tool(b, s.url), f = p.home(); await p.evaluate(() => __tool.begin('haven')); // the measures tell parts apart by today's colours
   const measure = async (...v) => { // mid is the column just left of the middle
     const { w, h, px } = await L.pixels(f, ...v), at = (x, y) => { const i = (y * w + x) * 4; return [px[i], px[i + 1], px[i + 2], px[i + 3]]; }, dark = (x, y) => { const c = at(x, y); return c[3] > 200 && c[0] < 40 && c[1] < 40 && c[2] < 60; };
     // the outline of the phone in the row through the pill, then the column through the middle of the screen
