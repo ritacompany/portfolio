@@ -550,3 +550,9 @@ Full words are in `harness-r10/lines-draft.txt`; the earlier draft is `lines-dra
 Now two sections: "Why AI needs help", then "The harness". Words in `harness-r10/lines-draft.txt`, the version he read is `lines-draft-2.txt`, gates in `harness-r10/GATES.md`. The full harness picture with all ten drawings stays through the second section. The first section gets its own picture. Not on the canvas, and no cold reader has seen them.
 
 Source for the research lines: in the Mondai repo, `.claude/skills/new-work/SKILL.md` (stage 2) and `mondai/kit/SCREEN-BRIEF.md` ("What a reference sets").
+
+### Carried into round 10 from the handover, 2 Jan
+
+Full list: part A of `../handoff-pickup/HANDOVER-2027-01-02.md`. Two things to act on:
+- The cycle still says "The empty and error versions come once I've approved it". Chadwick's canvas comment on round 6 called that kind of detail "not the point", so it comes out when round 10 is built.
+- The words in the cycle, the checkpoint, the final say and how it changes are not approved. Ask about them once the two new sections are settled.
