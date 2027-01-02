@@ -1,0 +1,34 @@
+{
+ "seen": {
+  "F now": 1,
+  "F without gaps": 1,
+  "F without random tint": 1,
+  "F without random depth": 1,
+  "F without rounded edges": 1,
+  "F with only gaps": 1,
+  "F with only random tint": 0.3163716814159292,
+  "F with only random depth": 0.05088495575221239,
+  "F with only rounded edges": 1,
+  "F with all four off": 0,
+  "B now": 1,
+  "B without random tint": 1,
+  "B nearly square": 0.5426008968609866,
+  "B nearly square, no tint": 0
+ },
+ "strength": {
+  "F now": 66.93734565289283,
+  "F without gaps": 12.337089600731513,
+  "F without random tint": 68.49800451222522,
+  "F without random depth": 66.8389556973574,
+  "F without rounded edges": 60.79679710280408,
+  "F with only gaps": 64.30295061962536,
+  "F with only random tint": 2.1906896155272824,
+  "F with only random depth": 3.40542014962516e-13,
+  "F with only rounded edges": 9.773205395563199,
+  "F with all four off": 3.40542014962516e-13,
+  "B now": 29.580221508459914,
+  "B without random tint": 22.96646657251497,
+  "B nearly square": 8.00893236369913,
+  "B nearly square, no tint": 2.393320345443787
+ }
+}

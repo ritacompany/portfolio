@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pick a laptop style</title>
+<meta name="claude:search" content="A board for choosing a graphic style. One laptop is drawn the same way six times, as soft low-poly, soft voxel, dithered, retro, grainy clay and hybrid voxel, each beside its reference picture. Buttons switch the card between dark and light and the colours between the reference and a green screen. You mark each yes, maybe or no, add notes and send the picks back.">
+<link rel="stylesheet" href="tool.css">
+<style>
+@font-face{font-family:Satoshi;src:url(SATOSHI) format("woff2");font-weight:500}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.one{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.item{display:grid;gap:14px;align-content:start}
+/* the card, as on the site */
+.wg{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:480/507;border-radius:var(--r-card);border:1px solid var(--line);background:#040405;color:#fff;overflow:hidden;font-family:Satoshi,var(--sans);font-weight:500;text-align:left;transition:background-color .668s cubic-bezier(.25,1,.5,1),color .668s cubic-bezier(.25,1,.5,1)}
+.wg.light{background:#f1f0f7;color:#121214}
+.wg b{position:absolute;left:8.3%;top:7.6%;font-size:max(12px,4.17cqw);line-height:1.32;letter-spacing:-.02em;font-weight:500}
+.wg em{position:absolute;left:0;right:0;bottom:7.6%;text-align:center;font-style:normal;font-size:max(12px,2.5cqw);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.wg img{position:absolute;left:50%;top:50%;width:84%;transform:translate(-50%,-50%);transition:opacity .22s,transform .668s cubic-bezier(.25,1,.5,1)}
+.wg.turn img{transform:translate(-50%,-51%) scale(1.05)}
+.wg:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.pic{display:block;width:100%;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line)}.pic:hover{border-color:var(--line3)}.pic:focus-visible{outline:2px solid #fff;outline-offset:3px}.pic img{display:block;width:100%;aspect-ratio:369/281;object-fit:cover}
+.pane b{font-weight:500;color:var(--text)}.item .seg{display:flex}.item .seg button{flex:1}
+.head{display:flex;align-items:center;gap:10px;font-size:var(--fs-l);font-weight:500}
+.head button{font-weight:500;color:var(--text);text-align:left;border-radius:6px}.head button:hover{color:var(--muted)}
+.under{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.under img,.ref img{display:block;width:100%;height:auto;border-radius:var(--r-ctl);border:1px solid var(--line)}
+.under .seg{width:100%}.under .seg button{flex:1}
+.under p,.ref p{font-size:var(--fs-s);color:var(--muted);margin-bottom:8px}
+.ref{display:grid;gap:10px}.ref h2,.pane h2{font-size:var(--fs-l);font-weight:500}
+.pane .seg{display:flex;width:100%;margin:10px 0 18px}.pane .seg button{flex:1}
+.pane ul{padding-left:18px;display:grid;gap:8px;color:var(--muted);margin:10px 0 20px}
+.pane label{display:block;margin-bottom:8px;color:var(--muted)}
+.intro{margin-bottom:28px}.intro h1{font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;margin-bottom:6px}.intro p{color:var(--muted);max-width:70ch}
+@media(max-width:1180px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.one{grid-template-columns:minmax(0,1fr)}.ref{max-width:420px}}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){html,body{height:auto}body{overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail,.panel{position:sticky;top:0;height:100dvh}.stage{overflow:visible}}
+@media(prefers-reduced-motion:reduce){.wg,.wg img{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Styles">
+    <div class="brandrow"><span class="brand">Laptop styles</span><button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" id="nav" aria-label="Styles"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Card colour"><button type="button" data-g="dark">Dark card</button><button type="button" data-g="light">Light card</button></div>
+      <div class="seg" role="group" aria-label="Colours"><button type="button" data-ink="picture">Picture colours</button><button type="button" data-ink="green">Your green screen</button></div>
+      <span class="what" id="what"></span><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="send">Send back</button>
+    </div>
+    <div class="stage"><div class="wrap" id="view"></div></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the notes panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Notes">
+    <div class="tabs"><span style="padding:7px 8px;font-weight:500">Your pick</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the notes panel" title="Hide the notes panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div class="pane" id="pane"></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the notes panel" title="Show the notes panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+  const L = [
+    ['low-poly', 'A', 'Soft low-poly', ['<b>Surface:</b> flat planes with cut corners. Even the screen is cut into facets.', '<b>Colour:</b> a few strong, flat colours.', '<b>Light:</b> hard and coloured, warm on one side and violet on the other.']],
+    ['soft-voxel', 'B', 'Soft voxel', ['<b>Surface:</b> smooth, rounded and thick. Small details merge into bigger blocks.', '<b>Colour:</b> one colour in a few greys.', '<b>Light:</b> soft, like a studio.']],
+    ['dithered', 'C', 'Dithered 3D', ['<b>Surface:</b> smooth shapes, with all the shading made of dots.', '<b>Colour:</b> red, yellow, green and blue fading into each other.', '<b>Watch for:</b> the dots compete with small details.']],
+    ['retro', 'D', 'Retro 3D', ['<b>Surface:</b> simple boxes with small, worn textures stretched over them.', '<b>Colour:</b> aged beige and grey.', '<b>Light:</b> flat and plain, like an early 3D game.']],
+    ['clay', 'E', 'Grainy clay', ['<b>Surface:</b> puffy and slightly uneven, with grain over everything.', '<b>Colour:</b> pale and warm.', '<b>Light:</b> wide and soft. The least digital of the six.']],
+    ['hybrid', 'F', 'Hybrid voxel', ['<b>Surface:</b> drawn in pixels, with dark outlines and bright edges.', '<b>Colour:</b> glowing colour on near black.', '<b>Light:</b> a few flat steps, with no smooth shading. The most digital of the six.']]];
+  const by = Object.fromEntries(L.map((l) => [l[0], l])), V = [['yes', 'Yes'], ['maybe', 'Maybe'], ['no', 'No']], $ = (i) => document.getElementById(i), esc = (s) => String(s).replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
+  const st = Tool.store('laptop-board-v3', { open: 'all', ground: 'dark', ink: 'picture', picks: {}, notes: {} });
+  // the picks are also kept with the page, so Claude can read them without a paste
+  let db = null, t = 0; const push = () => { if (!db) return; clearTimeout(t); t = setTimeout(() => { const s = st.get(); db.doc('board/styles').set({ picks: s.picks, notes: s.notes, at: new Date().toISOString() }).catch(() => {}); }, 600); };
+  const card = (id) => `<div class="wg ${st.get().ground === 'light' ? 'light' : ''}" data-card><b>Mondai<br>Framework</b><img data-id="${id}" src="${IMG[id + '-' + st.get().ink]}" alt="The laptop drawn in the ${by[id][2]} style"><em>Visual design &nbsp;|&nbsp; AI product</em></div>`;
+  const seg = (id) => `<div class="seg" role="group" aria-label="Your answer for ${by[id][2]}">${V.map((v) => `<button type="button" data-pick="${id}" data-v="${v[0]}" aria-pressed="${st.get().picks[id] === v[0]}">${v[1]}</button>`).join('')}</div>`;
+  const marks = () => { const s = st.get(); $('nav').innerHTML = [['all', '', 'All six']].concat(L).map((l) => `<button class="row" type="button" data-go="${l[0]}" aria-current="${s.open === l[0]}"><span>${l[1] ? l[1] + '&ensp;' : ''}${l[2]}</span><i>${{ yes: 'Yes', maybe: 'Maybe', no: 'No' }[s.picks[l[0]]] || ''}</i></button>`).join('');
+    document.querySelectorAll('[data-pick]').forEach((b) => b.setAttribute('aria-pressed', String(s.picks[b.dataset.pick] === b.dataset.v))); document.querySelectorAll('[data-g]').forEach((b) => b.setAttribute('aria-pressed', String(s.ground === b.dataset.g))); document.querySelectorAll('[data-ink]').forEach((b) => b.setAttribute('aria-pressed', String(s.ink === b.dataset.ink)));
+    const n = L.filter((l) => s.picks[l[0]]).length; $('what').textContent = n === 6 ? 'All six answered' : n ? `${n} of 6 answered` : 'Nothing answered yet'; };
+  const draw = () => { const s = st.get(), id = s.open;
+    $('view').innerHTML = id === 'all' ? `<div class="intro"><h1>One laptop in six graphic styles</h1><p>It is always the laptop from your site, with the same proportions, mark and angle. Only the style changes. B and E merge the keys into fewer, fatter ones. The small picture is the one from your screenshot.</p></div><div class="six">${L.map((l) => `<div class="item"><div class="head"><button type="button" data-go="${l[0]}">${l[1]}&ensp;${l[2]}</button></div>${card(l[0])}<div class="under"><img src="ref/${l[0]}.webp" alt="Your picture: ${l[2]}">${seg(l[0])}</div></div>`).join('')}</div>`
+      : `<div class="one"><div class="item"><div class="head">${by[id][1]}&ensp;${by[id][2]}</div>${card(id)}</div><div class="ref"><h2>The style, from your screenshot</h2><img src="ref/${id}.webp" alt="Your picture: ${by[id][2]}"></div></div>`;
+    $('pane').innerHTML = id === 'all' ? `<h2>My pick: F, hybrid voxel</h2><ul><li>You asked for something digital that is not perfect line work or too realistic. This style is the closest to that.</li><li>A is my second choice. It is bold, clean and easier to carry across other cards.</li></ul><label for="note">Anything about all six</label><textarea id="note" data-n="all" rows="6" placeholder="Mix two, change a colour or say none of these"></textarea>` : `<h2>${by[id][1]}&ensp;${by[id][2]}</h2>${seg(id)}<ul>${by[id][3].map((x) => `<li>${x}</li>`).join('')}</ul><label for="note">What would you change in this style?</label><textarea id="note" data-n="${id}" rows="6" placeholder="Surface, colour, light or anything else"></textarea>`;
+    $('note').value = s.notes[id] || ''; marks(); };
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), p = e.target.closest('[data-pick]'), c = e.target.closest('[data-g]');
+    if (g) { st.set({ open: g.dataset.go }); draw(); scrollTo(0, 0); } if (p) { const s = st.get(), k = p.dataset.pick, v = { ...s.picks }; v[k] === p.dataset.v ? delete v[k] : v[k] = p.dataset.v; st.set({ picks: v }); marks(); push(); }
+if (c) { st.set({ ground: c.dataset.g }); document.querySelectorAll('[data-card]').forEach((x) => x.classList.toggle('light', c.dataset.g === 'light')); marks(); }
+    const k = e.target.closest('[data-ink]'); if (k) { st.set({ ink: k.dataset.ink }); document.querySelectorAll('[data-card] img').forEach((i) => { i.src = IMG[i.dataset.id + '-' + k.dataset.ink]; }); marks(); } });
+  document.addEventListener('input', (e) => { const k = e.target.dataset.n; if (k) { st.set({ notes: { ...st.get().notes, [k]: e.target.value } }); push(); } });
+  document.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.closest('textarea,[role=separator]')) return; const o = ['all', ...L.map((l) => l[0])], i = o.indexOf(st.get().open); st.set({ open: o[(i + (e.key === 'ArrowRight' ? 1 : 6)) % 7] }); draw(); });
+  $('send').onclick = () => { const s = st.get(), a = L.filter((l) => s.picks[l[0]] || s.notes[l[0]]).map((l) => `${l[1]} ${l[2]}: ${s.picks[l[0]] || 'no answer'}${s.notes[l[0]] ? '. ' + s.notes[l[0]] : ''}`); if (s.notes.all) a.push('All: ' + s.notes.all); push(); Tool.send('Your laptop picks', a.join('\n') || 'Nothing answered yet.'); };
+  Tool.shell(st); draw();
+  self.claude?.use?.('db').then(async (d) => { if (!d) return; db = d; try { const s = await d.doc('board/styles').get(), m = st.get(); if (s.exists && !s.metadata?.fromCache && !Object.keys(m.picks).length && !Object.keys(m.notes).length) { const v = s.data(); st.set({ picks: { ...v.picks }, notes: { ...v.notes } }); draw(); } } catch { } }).catch(() => {});
+}
+</script>
+</body>
+</html>

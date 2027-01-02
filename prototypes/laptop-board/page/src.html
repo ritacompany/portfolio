@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your laptop, between real and pixel</title>
+<meta name="claude:search" content="A board for choosing how the laptop on the Framework card should look. Five cards run from the laptop as it is on the site today to the same laptop drawn in pixels, with three steps between. Each card plays its hover. You pick one, add a note and send it back.">
+<link rel="stylesheet" href="tool.css">
+<style>
+@font-face{font-family:Satoshi;src:url(SATOSHI) format("woff2");font-weight:500}
+.six{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 20px}
+.one{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px;align-items:start}
+.item{display:grid;gap:14px;align-content:start}
+/* the card, as on the site */
+.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:36px 20px}
+.wg{container-type:inline-size;position:relative;display:block;width:100%;aspect-ratio:.9468;border-radius:var(--r-card);border:1px solid var(--line);background:#040405;color:#fff;overflow:hidden;font-family:Satoshi,var(--sans);font-weight:500;text-align:left;transition:background-color .668s cubic-bezier(.25,1,.5,1),color .668s cubic-bezier(.25,1,.5,1)}
+.wg.on{background:#f1f0f7;color:#121214}.wg:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.wg b{position:absolute;left:8.3%;top:7.6%;font-size:max(12px,4.17cqw);line-height:1.32;letter-spacing:-.02em;font-weight:500}
+.wg em{position:absolute;left:0;right:0;bottom:7.6%;text-align:center;font-style:normal;font-size:max(11px,2.5cqw);letter-spacing:.06em;text-transform:uppercase;white-space:nowrap}
+.wg i{position:absolute;left:8.339%;top:15.091%;width:83.321%;height:74.732%;background-size:400% 300%;background-position:0 0}
+.pane b{font-weight:500;color:var(--text)}.item .seg{display:flex}.item .seg button{flex:1}
+.head{display:flex;align-items:center;gap:10px;font-size:var(--fs-l);font-weight:500}
+.head button{font-weight:500;color:var(--text);text-align:left;border-radius:6px}.head button:hover{color:var(--muted)}
+.under{display:grid;grid-template-columns:96px minmax(0,1fr);gap:14px;align-items:center}
+.under img,.ref img{display:block;width:100%;height:auto;border-radius:var(--r-ctl);border:1px solid var(--line)}
+.under .seg{width:100%}.under .seg button{flex:1}
+.under p,.ref p{font-size:var(--fs-s);color:var(--muted);margin-bottom:8px}
+.ref{display:grid;gap:10px}.ref h2,.pane h2{font-size:var(--fs-l);font-weight:500}
+.pane .seg{display:flex;width:100%;margin:10px 0 18px}.pane .seg button{flex:1}
+.pane ul{padding-left:18px;display:grid;gap:8px;color:var(--muted);margin:10px 0 20px}
+.pane label{display:block;margin-bottom:8px;color:var(--muted)}
+.intro{margin-bottom:28px}.intro h1{font-size:var(--fs-xl);font-weight:500;letter-spacing:-.02em;margin-bottom:6px}.intro p{color:var(--muted);max-width:70ch}
+@media(max-width:1180px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.one{grid-template-columns:minmax(0,1fr)}.ref{max-width:420px}}
+@media(max-width:640px){.pair{grid-template-columns:minmax(0,1fr)}.six{grid-template-columns:minmax(0,1fr)}}
+@media(min-width:901px){html,body{height:auto}body{overflow:visible}.app{height:auto;min-height:100dvh}.side,.rail,.panel{position:sticky;top:0;height:100dvh}.stage{overflow:visible}}
+@media(prefers-reduced-motion:reduce){.wg,.wg img{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="side" data-part="side" aria-label="Versions">
+    <div class="brandrow"><span class="brand">Your laptop</span><button class="ib" type="button" data-collapse="side" aria-label="Hide the sidebar" title="Hide the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+    <nav class="nav" id="nav" aria-label="Versions"></nav>
+  </aside>
+  <div class="rail" data-rail="side" hidden><button class="ib" type="button" data-open="side" aria-label="Show the sidebar" title="Show the sidebar"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M8 4v12"/></svg></button></div>
+  <main class="centre">
+    <div class="top">
+      <div class="seg" role="group" aria-label="Card state"><button type="button" data-h="0">At rest</button><button type="button" data-h="1">Hovered</button></div>
+      <span class="what" id="what"></span><span class="saved" data-saved>All changes saved</span><button class="solid" type="button" id="send">Send back</button>
+    </div>
+    <div class="stage"><div class="wrap" id="view"></div></div>
+  </main>
+  <div class="grip" data-grip role="separator" aria-orientation="vertical" aria-label="Drag to resize the notes panel" tabindex="0"></div>
+  <aside class="panel" data-part="panel" aria-label="Notes">
+    <div class="tabs"><span style="padding:7px 8px;font-weight:500">Your pick</span><button class="ib" type="button" data-collapse="panel" aria-label="Hide the notes panel" title="Hide the notes panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+    <div class="pane" id="pane"></div>
+  </aside>
+  <div class="rail r" data-rail="panel" hidden><button class="ib" type="button" data-open="panel" aria-label="Show the notes panel" title="Show the notes panel"><svg class="i" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="4" width="14" height="12" rx="2.5"/><path d="M12 4v12"/></svg></button></div>
+</div>
+<script src="tool.js"></script>
+<script>
+{
+  const L = [
+    ['now', '', 'On the site today', 'Real metal, real light and smooth edges.'],
+    ['surface', 'A', 'Pixel surface', 'The real shape, with small pixels lying flat on it. The mark, the metal and the light are pixels. The outline stays smooth.'],
+    ['dots', 'B', 'Dotted light', 'The real shape, with the light on the metal and keys made of dots. The mark stays smooth.'],
+    ['stepped', 'C', 'Stepped shape', 'The laptop itself is built from small steps, with no lines between them. You can see the steps in the corners, the keys and the mark. The corners are cut a little rounder than on the real one.'],
+    ['low', 'D', 'Low resolution', 'The whole laptop drawn with few pixels, like an old game. The furthest from real.']];
+  const by = Object.fromEntries(L.map((l) => [l[0], l])), $ = (i) => document.getElementById(i), O = L.slice(1), name = (l) => (l[1] ? l[1] + '\u2002' : '') + l[2];
+  const st = Tool.store('laptop-between-v1', { open: 'all', hovered: '0', pick: '', notes: {} });
+  let db = null, t = 0; const push = () => { if (!db) return; clearTimeout(t); t = setTimeout(() => { const s = st.get(); db.doc('board/between').set({ pick: s.pick, notes: s.notes, at: new Date().toISOString() }).catch(() => {}); }, 600); };
+  const show = (i, k) => { const f = Math.round(k * 10); i.style.backgroundPosition = `${f % 4 / 3 * 100}% ${Math.floor(f / 4) / 2 * 100}%`; i.dataset.k = k; };
+  // the card's own hover: 668 ms on its own curve
+  const ease = (x) => { let a = 0, b = 1, u = x; for (let i = 0; i < 20; i++) { u = (a + b) / 2; (.75 * (1 - u) * (1 - u) * u + 1.5 * (1 - u) * u * u + u * u * u) < x ? a = u : b = u; } return 3 * (1 - u) * (1 - u) * u + 3 * (1 - u) * u * u + u * u * u; };
+  const go = (w, to) => { const i = w.querySelector('i'), from = +i.dataset.k || 0, t0 = performance.now(), id = w.run = (w.run || 0) + 1; w.classList.toggle('on', to === 1); if (matchMedia('(prefers-reduced-motion:reduce)').matches) return show(i, to);
+    const step = () => { if (w.run !== id) return; const x = Math.min(1, (performance.now() - t0) / 668); show(i, from + (to - from) * ease(x)); if (x < 1) requestAnimationFrame(step); }; step(); };
+  const card = (id) => { const h = +st.get().hovered; return `<div class="wg ${h ? 'on' : ''}" data-card role="img" aria-label="Framework card, ${by[id][2]}"><b>Mondai<br>Framework</b><i data-k="${h}" style="background-image:url(${IMG[id]});background-position:${h ? '66.667% 100%' : '0 0'}"></i><em>Visual design &nbsp;|&nbsp; AI product &nbsp;|&nbsp; Web-first</em></div>`; };
+  const btn = (id) => id === 'now' ? '' : `<div class="seg"><button type="button" data-pick="${id}" aria-pressed="false">Pick ${by[id][1]}</button></div>`;
+  const marks = () => { const s = st.get(); $('nav').innerHTML = [['all', '', 'All together']].concat(L).map((l) => `<button class="row" type="button" data-go="${l[0]}" aria-current="${s.open === l[0]}"><span>${name(l)}</span><i>${s.pick === l[0] ? 'Picked' : ''}</i></button>`).join('');
+    document.querySelectorAll('[data-pick]').forEach((b) => { const y = s.pick === b.dataset.pick; b.setAttribute('aria-pressed', String(y)); b.textContent = (y ? 'Picked ' : 'Pick ') + by[b.dataset.pick][1]; }); document.querySelectorAll('[data-h]').forEach((b) => b.setAttribute('aria-pressed', String(s.hovered === b.dataset.h))); $('what').textContent = s.pick ? 'Your pick: ' + name(by[s.pick]) : 'Nothing picked yet'; };
+  const draw = () => { const s = st.get(), id = s.open;
+    $('view').innerHTML = id === 'all' ? `<div class="intro"><h1>Your laptop, between real and pixel</h1><p>Each one starts from the laptop on your site, in its own card at its own angle. They run from most real to most pixel. All four add a little green light from the screen onto the keyboard. Point at a card or tap it to see its hover.</p></div><div class="set">${L.map((l) => `<div class="item"><div class="head"><button type="button" data-go="${l[0]}">${name(l)}</button></div>${card(l[0])}${btn(l[0])}</div>`).join('')}</div>` : `<div class="item" style="max-width:760px;margin:auto"><div class="head">${name(by[id])}</div>${card(id)}</div>`;
+    $('pane').innerHTML = id === 'all' ? `<h2>My pick: C, stepped shape</h2><ul><li>It is the only one where the object itself changes. The others change how it is drawn.</li><li>It still reads as your laptop at a glance, and as digital when you look closer.</li></ul><label for="note">Anything about the set</label><textarea id="note" data-n="all" rows="6" placeholder="More real, more pixel, mix two or none of these"></textarea>` : `<h2>${name(by[id])}</h2>${btn(id)}<ul><li>${by[id][3]}</li></ul><label for="note">What would you change?</label><textarea id="note" data-n="${id}" rows="6" placeholder="Pixel size, light, edges or anything else"></textarea>`;
+    $('note').value = s.notes[id] || ''; marks(); };
+  document.addEventListener('click', (e) => { const g = e.target.closest('[data-go]'), p = e.target.closest('[data-pick]'), h = e.target.closest('[data-h]'), w = e.target.closest('[data-card]');
+    if (g) { st.set({ open: g.dataset.go }); draw(); scrollTo(0, 0); } if (p) { st.set({ pick: st.get().pick === p.dataset.pick ? '' : p.dataset.pick }); marks(); push(); }
+    if (h) { st.set({ hovered: h.dataset.h }); document.querySelectorAll('[data-card]').forEach((x) => go(x, +h.dataset.h)); marks(); } if (w && !matchMedia('(hover:hover)').matches) go(w, w.classList.contains('on') ? 0 : 1); });
+  document.addEventListener('pointerover', (e) => { const w = e.target.closest('[data-card]'); if (e.pointerType !== 'touch' && w && !w.contains(e.relatedTarget)) go(w, 1); });
+  document.addEventListener('pointerout', (e) => { const w = e.target.closest('[data-card]'); if (e.pointerType !== 'touch' && w && !w.contains(e.relatedTarget)) go(w, +st.get().hovered); });
+  document.addEventListener('input', (e) => { const k = e.target.dataset.n; if (k) { st.set({ notes: { ...st.get().notes, [k]: e.target.value } }); push(); } });
+  document.addEventListener('keydown', (e) => { if (!/^Arrow(Left|Right)$/.test(e.key) || e.target.closest('textarea,[role=separator]')) return; const o = ['all', ...L.map((l) => l[0])], i = o.indexOf(st.get().open); st.set({ open: o[(i + (e.key === 'ArrowRight' ? 1 : o.length - 1)) % o.length] }); draw(); });
+  $('send').onclick = () => { const s = st.get(), a = [s.pick ? 'Pick: ' + by[s.pick][1] + ' ' + by[s.pick][2] : 'No pick yet']; for (const l of L) if (s.notes[l[0]]) a.push(`${l[1]} ${l[2]}: ${s.notes[l[0]]}`.trim()); if (s.notes.all) a.push('The set: ' + s.notes.all); push(); Tool.send('Your laptop, between real and pixel', a.join('\n')); };
+  Tool.shell(st); draw();
+  self.claude?.use?.('db').then(async (d) => { if (!d) return; db = d; try { const s = await d.doc('board/between').get(), m = st.get(); if (s.exists && !s.metadata?.fromCache && !m.pick && !Object.keys(m.notes).length) { const v = s.data(); st.set({ pick: v.pick || '', notes: { ...v.notes } }); draw(); } } catch { } }).catch(() => {});
+}
+</script>
+</body>
+</html>

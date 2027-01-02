@@ -1,0 +1,4 @@
+import { execFileSync } from 'node:child_process';
+const T = [['https://til.simonwillison.net/llms/blender-coding-agents-macos', '2m39s', '3m51s', '5m59s', 'Creating a skill'], ['https://docs.flora.ai/nodes/3d-node', 'around 5 minutes', 'Blender', 'GLB'], ['https://flora.ai/pricing', '$18', 'usage to your workspace pool'], ['https://geminicli.com/docs/resources/quota-and-pricing/', 'Gemini CLI was replaced by', 'June 18th, 2026'], ['https://claude.com/resources/tutorials/using-the-blender-connector-in-claude', 'built by the Blender developers']];
+let bad = 0; for (const [u, ...w] of T) { const t = execFileSync('curl', ['-sL', '--compressed', '-m', '30', '-A', 'Mozilla/5.0 Chrome/130', u], { encoding: 'utf8', maxBuffer: 5e7 }).replace(/<[^>]+>/g, ' ').replace(/&#x27;/g, "'").replace(/\s+/g, ' '); for (const x of w) if (!t.includes(x)) { bad++; console.log('missing', x, 'on', u); } }
+if (bad) process.exit(1); console.log('links check passed');

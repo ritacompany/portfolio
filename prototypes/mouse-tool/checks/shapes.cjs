@@ -1,0 +1,20 @@
+// Every shape as the dot and as the label, with the shortest and longest words, one line and two, every way of fitting:
+// the ink of the words stays inside the shape and inside its outline, and sits in the middle of it.
+const L = require('./lib.cjs');
+L.run('shapes', async (ok) => {
+  const s = await L.serve(), b = await L.browser(), p = await L.tool(b, s.url), out = await p.evaluate(() => {
+    const M = window.__mouse, host = document.createElement('div'); host.style.cssText = 'position:fixed;left:700px;top:450px;width:0;height:0;font-family:var(--font)'; document.body.append(host); const bad = [], ids = { label: [...document.querySelectorAll('[data-k=labelShape] .basic [data-v]')].map((q) => q.dataset.v), dot: [...document.querySelectorAll('[data-k=dotShape] .basic [data-v]')].map((q) => q.dataset.v) }; let n = 0;
+    const open = (o, state, more) => { host.textContent = ''; const v = SiteCursor.view(host, { ...M.toCursor({ ...M.S, ...o }), open: 'cut' }); v.root.classList.add('is-jump'); v.place(0, 0); v.show(state, more); v.paint(); return v; };
+    // is a point inside the shape, a line's width in from its edge
+    const hit = (v, x, y, line) => { const r = v.shape.getBoundingClientRect(), art = v.root.querySelector('.site-cursor__art path'), px = x - r.x, py = y - r.y; if (art) return art.isPointInFill(new DOMPoint(px, py)) && !(line && art.isPointInStroke(new DOMPoint(px, py))); const R = getComputedStyle(v.shape).borderRadius, W = r.width - 2 * line, H = r.height - 2 * line, rad = R.includes('%') ? [W / 2, H / 2] : [Math.min(parseFloat(R) - line, W / 2, H / 2), Math.min(parseFloat(R) - line, W / 2, H / 2)].map((q) => Math.max(0, q)), qx = Math.abs(px - r.width / 2) - (W / 2 - rad[0]), qy = Math.abs(py - r.height / 2) - (H / 2 - rad[1]); if (Math.abs(px - r.width / 2) > W / 2 + .1 || Math.abs(py - r.height / 2) > H / 2 + .1) return false; return qx <= 0 || qy <= 0 || !rad[0] || (qx / rad[0]) ** 2 + (qy / rad[1]) ** 2 <= 1.02; };
+    for (const id of ids.label) for (const text of ['View case study', 'Coming soon', 'Go', 'See how the whole framework works']) for (const lines of [1, 2]) for (const labelFit of ['', 'middle', 'all', 'own']) for (const labelLine of [0, 6]) {
+      const v = open({ labelShape: id, lines, labelFit, labelLine, padX: 4, padY: 4 }, 'pill', { text }), l = v.root.querySelector('.site-cursor__label').getBoundingClientRect(), q = v.shape.getBoundingClientRect(), miss = []; n++;
+      for (let i = 0; i <= 12; i++) for (const y of [l.top + 1, l.bottom - 1]) if (!hit(v, l.left + 1 + (l.width - 2) * i / 12, y, labelLine)) miss.push(i); if (miss.length) bad.push(`${id} "${text}" ${lines} ${labelFit || 'its own'} ${labelLine}: ${miss.length} points outside`);
+      const cx = ((l.left + l.right) / 2 - (q.left + q.right) / 2) / q.width, cy = ((l.top + l.bottom) / 2 - (q.top + q.bottom) / 2) / q.height; if (Math.abs(cx) > .13 || Math.abs(cy) > .16) bad.push(`${id} "${text}" ${labelFit}: words sit ${(cx * 100).toFixed()}, ${(cy * 100).toFixed()} percent off the middle`); if (q.width > 1400) bad.push(`${id} "${text}" ${lines} ${labelFit || 'its own'} is ${Math.round(q.width)} wide`);
+    }
+    for (const id of ids.dot) for (const dot of [8, 24, 120]) { const v = open({ dotShape: id, dot }, 'dot', {}), r = v.shape.getBoundingClientRect(), a = v.root.querySelector('.site-cursor__art path'), b = a?.getBBox(); n++; if (Math.abs(Math.max(r.width, r.height) - dot) > .1) bad.push(`dot ${id} ${dot} is ${r.width} by ${r.height}`); if (a && (Math.abs(b.width - r.width) > .6 || Math.abs(b.height - r.height) > .6)) bad.push(`dot ${id} ${dot}: drawn ${b.width} by ${b.height} in ${r.width} by ${r.height}`); }
+    return { n, bad, ids };
+  });
+  console.log(`${out.n} looks measured: ${out.ids.label.length} shapes for the label, ${out.ids.dot.length} for the dot`); for (const x of out.bad.slice(0, 40)) ok(x, false); ok('all of them', !out.bad.length, out.bad.length + ''); ok('a good set to start with', out.ids.label.length >= 15 && out.ids.dot.length >= 15); ok('no script errors', !p.bad.length, p.bad.join());
+  await b.close(); s.close();
+});

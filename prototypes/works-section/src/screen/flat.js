@@ -1,0 +1,3 @@
+// The screen by itself, for the checks and for looking at moments.
+import * as story from './story.js'; import { Player } from './player.js'; import art from '../../../../site/assets/work/laptop-screen.webp';
+window.__flat = { story, Player, async at(set, times, w = 1000, aspect = 1.54) { const i = new Image(); i.src = art; await i.decode(); const S = story.tidy(set), k = story.kit(i, story.wallpaper(S, aspect)); return times.map((t) => { const c = document.createElement('canvas'); c.width = w; c.height = Math.round(w / aspect); story.draw(c.getContext('2d'), c.width, c.height, t, S, k); return c.toDataURL('image/png'); }); } };

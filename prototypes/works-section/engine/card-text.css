@@ -1,0 +1,41 @@
+/* The words on a work card, under its arrow (engine/card-text.js). They sit on top of the card and take no room in it, so the
+   card never moves. Sizes are frame pixels like the rest of css/work-grid.css: 1px at 1440, growing with --k. */
+.wg-card .wg-go {
+  --s: max(var(--k), 0.86px);
+  position: absolute; z-index: 2; pointer-events: none; user-select: none; -webkit-user-select: none; text-align: right;
+  right: calc(var(--wg-pad-x) + 3 * var(--k)); top: calc(var(--wg-pad-y) + max(16px, calc(var(--k) * 18)) + var(--go-gap, 8) * var(--s));
+  translate: calc(var(--go-x, 0) * var(--s)) calc(var(--go-y, 0) * var(--s));
+  font-family: var(--font); font-weight: var(--go-weight, 500); font-size: max(11px, calc(var(--go-size, 14) * var(--s))); line-height: 1.25; letter-spacing: var(--go-track, -0.01em); text-transform: var(--go-caps, none);
+  color: var(--wg-head); white-space: pre; transition: color var(--wg-fade) var(--ease-quart-out);
+}
+.wg-card:is(:focus-visible, .is-hover) .wg-go { color: var(--go-ink, var(--wg-hover-ink)); }
+.wg-card .wg-go.is-off { visibility: hidden; }
+.wg-card .wg-go[data-place="beside"] { top: calc(var(--wg-pad-y) + 1 * var(--k)); right: calc(var(--wg-pad-x) + 15 * max(var(--k), 0.857px) + var(--go-gap, 8) * var(--s)); }
+.wg-card .wg-go[data-place="name"] { right: auto; left: var(--wg-pad-x); text-align: left; top: calc(var(--wg-pad-y) + max(16px, calc(var(--k) * 18)) + 4 * max(var(--k), 0.75px) + var(--wg-head-size) * 0.72 + var(--go-gap, 8) * var(--s)); }
+.wg-card .wg-go[data-place="foot"] { top: auto; right: var(--wg-pad-x); left: var(--wg-pad-x); text-align: center; bottom: calc(var(--wg-pad-y) + var(--go-tags, 14px) + var(--go-gap, 8) * var(--s)); }
+.wg-go__line { display: block; text-box: trim-both cap alphabetic; }
+.wg-go__line + .wg-go__line { margin-top: calc(var(--go-lead, 0.5) * 1em); }
+.wg-go__box { position: relative; display: block; width: fit-content; margin-left: auto; }
+.wg-go[data-place="name"] .wg-go__box { margin-left: 0; }
+.wg-go[data-place="foot"] .wg-go__box { margin-inline: auto; }
+.wg-go i, .wg-go b { font-style: normal; font-weight: inherit; }
+.wg-go i { position: relative; }
+/* what stands in for a letter while it is not there yet: a sign, a block or a number. It never takes room */
+.wg-go b { position: absolute; display: none; }
+.wg-go i > b.is-sign { display: block; left: 50%; top: 0; translate: -50% 0; line-height: normal; }
+.wg-go i > b.is-block { display: block; inset: 0.12em 0 0.1em; }
+.wg-go .wg-go__num { right: 0; bottom: 0; line-height: 1; text-box: trim-both cap alphabetic; font-variant-numeric: tabular-nums; }
+.wg-go[data-place="name"] .wg-go__num { right: auto; left: 0; }
+.wg-go[data-place="foot"] .wg-go__num { right: 50%; translate: 50% 0; }
+.wg-go__box > .wg-go__num.is-on { display: block; }
+.wg-go b.wg-go__caret { width: 0.56em; top: 0.14em; bottom: 0.12em; background: currentColor; }
+.wg-go b.wg-go__caret.is-on { display: block; }
+.wg-go__strip { position: absolute; inset: 0 auto auto 0; white-space: pre; will-change: transform; }
+.wg-go canvas { position: absolute; pointer-events: none; }
+.wg-go b.wg-go__caret.is-blink { animation: wg-go-blink 1s steps(1) infinite; }
+@keyframes wg-go-blink { 50% { opacity: 0; } }
+.wg-go.is-held i { visibility: hidden; }
+/* with less motion css/base.css gives everything on the page a transition of 1 ms; the letters need none */
+@media (prefers-reduced-motion: reduce) { .wg-card .wg-go * { transition: none !important; } }
+/* what a screen reader gets, once */
+.wg-card .wg-go__say { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }

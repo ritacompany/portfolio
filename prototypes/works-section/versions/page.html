@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Which turning is it</title>
+<meta name="claude:search" content="Compares four versions of the turning laptop, square and phone on a copy of a portfolio home page. A bar at the top switches between them, live and at true size, and one button marks the right one. Dark, like a motion review tool.">
+<link rel="stylesheet" href="tool.css">
+<style>
+body{display:flex;flex-direction:column;height:100dvh}
+.bar{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--panel);border-bottom:1px solid var(--line);flex:none}
+.pick{display:flex;gap:4px;flex:1}
+.pick button{flex:1 1 0;text-align:left;padding:7px 12px;border-radius:var(--r-ctl);color:var(--muted);line-height:1.3}
+.pick button:hover{background:var(--fill)}.pick button:active{background:var(--fill2)}
+.pick button[aria-pressed=true]{background:var(--fill3);color:var(--text)}
+.pick b{font-weight:500;display:block}.pick span{color:var(--dim);font-size:var(--fs-s)}
+.under{display:flex;align-items:center;gap:16px;padding:7px 24px;background:var(--panel);border-bottom:1px solid var(--line);color:var(--muted);flex:none}
+.under p{flex:1}.under output{white-space:nowrap}
+.bar .solid,.bar .ghost{white-space:nowrap;flex:none}
+#where{flex:1;position:relative;background:#040405}iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#wait{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);background:var(--stage)}#wait[hidden]{display:none}
+@media(max-width:1100px){.bar{flex-wrap:wrap}.pick{flex:1 1 100%}.pick span{display:none}.bar .solid{flex:1;justify-content:center}}
+@media(max-width:700px){.pick{display:grid;grid-template-columns:1fr 1fr}.under{padding:7px 16px;font-size:var(--fs-s);flex-wrap:wrap;gap:4px 16px}.under p{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="pick" id="pick" role="group" aria-label="Version"></div><button class="solid" type="button" id="this">This is the one</button><button class="ghost" type="button" id="full" title="Full screen (F)">Full screen</button></div>
+<div class="under"><p id="what"></p><output id="says" data-saved>Saves by itself</output></div>
+<div id="where"><iframe id="frame" title="A copy of your home page"></iframe><div id="wait" role="status">Loading your page</div></div>
+<script>
+{
+const LIST = "LIST", MESSAGES = "MESSAGES", $ = (i) => document.getElementById(i), keep = (k, v) => { try { if (v === undefined) return JSON.parse(localStorage.getItem('versions-' + k)); localStorage.setItem('versions-' + k, JSON.stringify(v)); } catch { return null; } };
+let now = LIST.some((v) => v.id === keep('now')) ? keep('now') : LIST[0].id, chosen = keep('chosen'), at = keep('at') ?? -.75, ready = false, rows = [], size = [], part = 0, turn = 0, told = -1, writes = Promise.resolve();
+const visit = Date.now().toString(36);
+const db = window.claude?.use ? window.claude.use('db').catch(() => null) : Promise.resolve(null);
+// one at a time. The recording is cut into documents, each with the version it belongs to
+const write = (path, data) => (writes = writes.then(async () => { const d = await db; if (!d) return false; await d.doc(path).set(data); return true; }).catch(() => false));
+const flush = () => { if (rows.length < 2) return; const r = rows; rows = []; write(`feel/${visit}-${String(part++).padStart(3, '0')}`, { version: now, at: Date.now(), size, rows: JSON.stringify(r) }); };
+const say = (t) => { $('says').textContent = t; };
+const paint = () => { const v = LIST.find((q) => q.id === now); $('what').textContent = `${v.when}. ${v.what}`; for (const b of $('pick').children) b.setAttribute('aria-pressed', String(b.dataset.id === now)); const yes = chosen === now; $('this').textContent = yes ? 'Marked' : 'This is the one'; $('this').setAttribute('aria-pressed', String(yes)); };
+const open = (id) => { if (id === now && $('frame').src) return; flush(); now = id; keep('now', id); ready = false; turn++; $('frame').blur(); window.focus(); /* a page on its way out loses the keys */ $('wait').hidden = false; $('frame').src = 'home/' + id + '.html'; paint(); };
+LIST.forEach((v, i) => { const b = document.createElement('button'), n = document.createElement('b'), w = document.createElement('span'); b.type = 'button'; b.dataset.id = v.id; n.textContent = `${i + 1}. ${v.name}`; w.textContent = v.when; b.append(n, w); b.onclick = () => open(v.id); $('pick').append(b); });
+const full = () => { if (document.fullscreenElement) document.exitFullscreen(); else document.documentElement.requestFullscreen?.().catch(() => say('Your browser kept it in the window')); };
+const key = (k) => { if (/^f$/i.test(k)) full(); else if (LIST[k - 1]) open(LIST[k - 1].id); };
+$('full').onclick = full; document.addEventListener('fullscreenchange', () => { $('full').textContent = document.fullscreenElement ? 'Leave full screen' : 'Full screen'; });
+$('this').onclick = async () => { chosen = chosen === now ? null : now; keep('chosen', chosen); paint(); flush(); say('Saving'); const ok = await write('pick/now', { version: chosen, at: Date.now() }); say(ok ? (chosen ? 'Saved. Tell Claude you picked one' : 'Saves by itself') : 'Not saved here. Tell Claude the number'); };
+addEventListener('keydown', (e) => { if (!e.metaKey && !e.ctrlKey && !e.altKey) key(e.key); });
+addEventListener('message', (e) => { if (e.source !== $('frame').contentWindow || !e.data?.rec) return; const m = e.data;
+  if (m.page !== now) return; /* a page that is on its way out can still send */
+  if (m.ready && told !== turn) { const mine = told = turn, go = (d) => $('frame').contentWindow.postMessage(d, '*'); for (const q of MESSAGES[now]) go(q); go({ versions: 1, at }); setTimeout(() => { if (mine !== turn) return; ready = true; go({ versions: 1, at }); $('wait').hidden = true; $('frame').contentWindow.focus(); }, 500); }
+  if (m.at !== undefined && ready) { at = m.at; keep('at', at); } if (m.key) key(m.key);
+  if (m.rows && ready) { size = [m.wide, m.high]; rows.push(...m.rows); if (rows.length > 1500) flush(); } });
+document.addEventListener('visibilitychange', () => { if (document.hidden) flush(); }); setInterval(flush, 12000);
+db.then(async (d) => { if (!d) return; const x = await d.doc('pick/now').get(); if (x.exists && !x.metadata?.fromCache && chosen === null) { chosen = x.data().version; paint(); } }).catch(() => {});
+open(now); paint();
+}
+</script>
+</body>
+</html>
