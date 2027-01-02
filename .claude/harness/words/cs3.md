@@ -580,3 +580,6 @@ Sure, this is fine  Do you think these need to be like, how are you thinking abo
 ## 2027-01-02T17:06Z session c4511739-1e0
 I think the thing here, this looks fine. The only thing I'm worried about is like timing because sometimes timing is becoming a bit of an issue. For instance, I'm pretty sure it's still an issue for like up being a scroll part and like making sure that when you're scrolling the text is up there long enough so that the pacing, the animation makes it not really the user feel like they're speeding through something. I don't know if that means we need to include stopping points or what. This isn't really your full thing to figure out. I think you should just pass this on to new session, making sure you're making proper lists so all everything's like passed on properly, you know. Have them start figuring this out for us and how we solve this. Maybe that means accessing skills, resources, or whatever we don't have, but it's something we need to figure out /unlazy  But I think overall this makes sense and this is good. I don't know. So I guess that means I like A
 
+## 2027-01-02T17:26Z session c4511739-1e0
+k
+
