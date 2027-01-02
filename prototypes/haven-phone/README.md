@@ -55,3 +55,4 @@ The two files above, and one line in `js/work-devices.js` after `showScreen(d)` 
 - The patterns (brushed, leather, carbon, marble, ribs, flecks) are worked out from the place on the phone, in millimetres, and fade away when they are finer than the screen can show.
 - The turning here is a plain one, once round in 16 seconds. How the phone turns and answers a scroll belongs to `../works-section`.
 - In full screen the controls start on the left, because the Haven card is on the right.
+- The logo on the back (`logo`): `true` the Apple logo, `'wk'` Chadwick's own mark from `look/wk-mark.svg`, `false` none. `logoSize` and `logoUp` place the mark. It lies flat on the back where the Apple logo is.

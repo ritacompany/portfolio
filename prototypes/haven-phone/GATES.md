@@ -66,3 +66,8 @@ Run on 30 December before version 1 went live: top 15, same-phone 27, controls 7
   CHECK: node checks/picked.cjs
   EXPECT: picked passed
   EVIDENCE: 2 January 2027, picked passed with 3 checked. tool, controls, top, round2, round3, wide, same-phone, takeover, defaults and untouched passed again with this start. The top of the phone was also looked at in Glossy from the front, turned and tipped.
+
+- [x] G10 Chadwick's own mark can go on the back in place of the Apple logo: the file's shape, the right way round, with colour, size and height, kept after a reload and in a handed back file.
+  CHECK: node checks/mark.cjs
+  EXPECT: mark passed
+  EVIDENCE: 2 January 2027, mark passed with 14 checked. The shape shares 96 percent with the file, and 41 percent when mirrored. Looked at from behind, turned and on the card.
