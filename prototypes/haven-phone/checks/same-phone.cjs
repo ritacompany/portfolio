@@ -1,0 +1,12 @@
+// The phone stays the phone: with today's values it is the site's own picture, and no look changes its outline by a pixel.
+const L = require('./lib.cjs'), path = require('path');
+L.run('same-phone', async (ok) => {
+  const s = await L.serveDir(L.dir), w = await L.serveDir(path.resolve(__dirname, '../../../site')), b = await L.browser(), [p, q] = await Promise.all([L.tool(b, s.url), L.site(b, w.url)]), f = p.home();
+  await L.wear(p, await p.evaluate(() => __tool.TODAY)); for (const [n, ...v] of L.CLOSE) { const d = L.diff(await L.pixels(q, ...v), await L.pixels(f, ...v)); console.log(n, d); ok(n + ': as on the site', d.share < .004 && d.mean < 1.2, JSON.stringify(d)); }
+  const ref = {}, outline = (a) => { let n = 0; for (let i = 3; i < a.px.length; i += 4) n += a.px[i] > 128 ? i % 9973 : 0; return n; }; for (const [n, ...v] of [['front', 20, 0, 0, .5], ['back', 160, -10, 0, .5]]) ref[n] = outline(await L.pixels(q, ...v));
+  for (const id of await p.evaluate(() => __tool.looks.map((l) => l.id))) { await p.evaluate((id) => __tool.begin(id), id); await p.waitForTimeout(150); for (const [n, ...v] of [['front', 20, 0, 0, .5], ['back', 160, -10, 0, .5]]) ok(id + ' ' + n + ': same outline', outline(await L.pixels(f, ...v)) === ref[n]); }
+  // on the card, standing still, where the site puts it and as big. The tool's page as wide as the site's
+  await p.evaluate(() => { __tool.begin('haven'); __tool.goView('front'); document.querySelector('[data-wide="1440"]').click(); }); await p.waitForTimeout(1500);
+  const box = (g) => g.evaluate(() => { const d = __workDevices.find((q) => q.kind === 'phone'), c = d.renderer.domElement; window.__haven?.jumpTo(0, 0); if (!window.__haven) d.draw(); const o = new OffscreenCanvas(c.width, c.height), g = o.getContext('2d'); g.drawImage(c, 0, 0); const px = g.getImageData(0, 0, c.width, c.height).data; let a = 1e9, b = -1, t = 1e9, e = -1; for (let y = 0; y < c.height; y++) for (let x = 0; x < c.width; x++) if (px[(y * c.width + x) * 4 + 3] > 128) { a = Math.min(a, x); b = Math.max(b, x); t = Math.min(t, y); e = Math.max(e, y); } return { a, b, t, e, w: c.width, h: c.height }; });
+  const A = await box(q), B = await box(f); console.log('on the card', JSON.stringify(A), JSON.stringify(B)); ok('same size and place on the card', B.b > 0 && ['a', 'b', 't', 'e', 'w', 'h'].every((k) => Math.abs(A[k] - B[k]) <= 1)); ok('no errors', !p.bad.length, p.bad.join()); await b.close(); s.close(); w.close();
+});

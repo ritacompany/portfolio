@@ -1,0 +1,40 @@
+/* ---- this tool's own parts, over the look it shares with the laptop designer and the mouse tool */
+#wait{position:absolute;left:12px;bottom:60px;z-index:2;background:#262626;border-radius:var(--r-ctl);padding:8px 12px;margin:0}
+.tops.six{grid-template-columns:repeat(6,minmax(0,1fr))}.tops.six button{padding:9px 0 8px;font-size:12.5px}
+.over{flex-wrap:wrap}.over .barpart:has(#see){display:none}.zooms{display:none;background:#262626;border-radius:var(--r-ctl)}.close .zooms{display:inline-flex}.close .wides{display:none!important}.wides{display:inline-flex}.over .ib:hover{background:#333}
+.look .mini{flex:none;width:52px;height:44px;border-radius:var(--r-small);background:#1c1c1c;overflow:hidden}.mini svg{display:block}
+.look span:last-of-type{white-space:normal;line-height:1.25}
+.chip.mat{display:block;height:44px;border-radius:var(--r-small);background:var(--c);position:relative;overflow:hidden}
+.chip.mat[data-m=soft]{background:linear-gradient(180deg,rgba(255,255,255,.10),rgba(0,0,0,.18)),var(--c)}
+.chip.mat[data-m=frosted]{background:radial-gradient(ellipse at 30% 0,rgba(255,255,255,.28),transparent 70%),var(--c)}
+.chip.mat[data-m=satin]{background:linear-gradient(105deg,rgba(0,0,0,.35),rgba(255,255,255,.45) 38%,rgba(0,0,0,.12) 62%,rgba(255,255,255,.3) 85%,rgba(0,0,0,.2)),var(--c)}
+.chip.mat[data-m=steel]{background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,.1) 44%,rgba(0,0,0,.75) 47%,rgba(0,0,0,.2) 66%,rgba(255,255,255,.55)),var(--c)}
+.chip.mat[data-m=titanium]{background:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 1px,transparent 1px 3px,rgba(0,0,0,.18) 3px 4px,transparent 4px 7px),linear-gradient(105deg,rgba(0,0,0,.25),rgba(255,255,255,.28) 45%,rgba(0,0,0,.2)),var(--c)}
+.chip.mat[data-m=glass]{background:linear-gradient(160deg,rgba(255,255,255,.75) 0 26%,transparent 27%),linear-gradient(0deg,rgba(0,0,0,.35),transparent),var(--c)}
+.chip.mat[data-m=ribbed]{background:repeating-linear-gradient(90deg,rgba(0,0,0,.45) 0 1px,rgba(255,255,255,.5) 4px,rgba(0,0,0,.15) 8px),var(--c)}
+.chip.mat[data-m=ceramic]{background:radial-gradient(ellipse at 30% 12%,rgba(255,255,255,.95) 0 9%,transparent 30%),linear-gradient(0deg,rgba(0,0,0,.2),transparent),var(--c)}
+.chip.mat[data-m=rubber]{background:radial-gradient(circle at 35% 10%,rgba(255,255,255,.12),rgba(0,0,0,.3) 85%),var(--c)}
+.chip.mat[data-m=leather]{background:radial-gradient(circle at 3px 3px,rgba(255,255,255,.2) 0 1.500px,rgba(0,0,0,.28) 3px,transparent 4px) 0 0/8px 7px,radial-gradient(circle at 3px 3px,rgba(255,255,255,.16) 0 1.500px,rgba(0,0,0,.25) 3px,transparent 4px) 4px 3px/9px 8px,var(--c)}
+.chip.mat[data-m=pearl]{background:linear-gradient(115deg,rgba(255,170,220,.75),rgba(180,230,255,.75) 40%,rgba(200,255,210,.6) 62%,rgba(255,210,160,.75)),var(--c)}
+.chip.mat[data-m=carbon]{background:conic-gradient(rgba(0,0,0,.8) 25%,rgba(255,255,255,.12) 0 50%,rgba(0,0,0,.8) 0 75%,rgba(255,255,255,.12) 0) 0 0/9px 9px,var(--c)}
+.chip.mat[data-m=marble]{background:linear-gradient(118deg,transparent 28%,var(--c2) 29.500%,transparent 32%,transparent 57%,var(--c2) 58%,transparent 59.500%),linear-gradient(62deg,transparent 43%,var(--c2) 44%,transparent 46%),var(--c)}
+.chip.mat[data-m=flecks]{background:radial-gradient(circle,var(--c2) 0 1.200px,transparent 1.500px) 0 0/11px 9px,radial-gradient(circle,var(--c2) 0 1.700px,transparent 2px) 6px 5px/17px 14px,var(--c)}
+.cf .nl small[hidden]{display:none}.ends{margin-top:2px}
+#noCompare{height:26px;padding:0 8px;font-size:13px}.top .sel select{flex:1}
+.full #home{background:#040405}.full .over #scale{display:none}#lookName{min-width:150px;max-width:230px;overflow:hidden;text-overflow:ellipsis}
+@media (min-width:901px){.full.tuning.onleft .panel{right:auto;left:14px}.full.tuning.onleft .over{right:14px;left:412px}}
+#swapSide{margin-left:auto;height:30px;padding:0 10px;font-size:13px;color:var(--muted);align-items:center}#swapSide:hover{color:var(--text)}
+.barpart{display:inline-flex;align-items:center;height:34px;border-radius:var(--r-ctl);background:#262626;padding:0 10px}.barpart select{appearance:none;cursor:pointer;color:var(--text);outline:none}.barpart select option{background:var(--raise)}.barpart:focus-within{outline:2px solid #fff;outline-offset:1px}.barpart:hover{background:#333}
+@media (max-width:1860px){.over #sees{display:none}.over .barpart:has(#see){display:inline-flex}}
+@media (max-width:900px){.over .solid,.over .seg button,.over .barpart,.zooms .ib{min-height:44px}.barpart{height:44px}#swapSide{display:none!important}.close .strip{display:none}#wait{bottom:64px}.tops.six button{min-height:56px}}
+@media (max-width:480px){.views{gap:8px}.views .seg button{padding:5px 9px}#goFull{padding:0 10px}.over{gap:6px}.over .seg button{padding:5px 9px}.over .barpart{padding:0 8px}}
+.full .over #sees{display:none}.full .over .barpart:has(#see){display:inline-flex}
+.barpart,.top .sel{position:relative}.barpart select,.top .sel select{padding-right:20px}.barpart:after,.top .sel:after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
+@media (max-width:480px){.top .sel{flex-basis:100%;order:9}}
+.chip.mat[data-m=paper]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 1.6 -.72'/%3E%3C/filter%3E%3Crect width='90' height='90' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E"),linear-gradient(125deg,rgba(255,255,255,.26),transparent 55%,rgba(0,0,0,.28)),var(--c)}
+.chip.mat[data-m=velvet]{background:radial-gradient(ellipse at 50% 120%,rgba(0,0,0,.6),transparent 75%),linear-gradient(90deg,rgba(255,255,255,.45),transparent 18%,transparent 82%,rgba(255,255,255,.45)),var(--c)}
+.chip.mat[data-m=suede]{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='60'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.22 .5' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.7 -.7'/%3E%3C/filter%3E%3Crect width='90' height='60' filter='url(%23n)' opacity='.75'/%3E%3C/svg%3E"),linear-gradient(105deg,rgba(255,255,255,.18),transparent 40%,rgba(0,0,0,.2) 70%),var(--c)}
+.ctl .nm small[hidden]{display:none}
+.turning{display:inline-flex;gap:8px}#pause{min-width:92px}
+.full.tuning .over .barpart:has(#barTab){display:none!important}.full #lookName{min-width:120px;max-width:170px}
+@media (max-width:480px){.turning{order:5;flex-basis:100%}.over .turning .barpart{flex:1}.turning select{width:100%}}
