@@ -79,6 +79,15 @@ that Cloudflare runs the domain's DNS, so his email records are copied and check
 Indexing stays off until he opens the site. Sources and reasoning: `reports/go-live-2026-11-30/DECISION.md`.
 This replaces the 7 Sep plan to verify a Vercel path.
 
+## 2027-01-02: Chips, links and badges
+
+His yes on 2 Jan to: keep the insight pill and the white square as they are, and make badges plain text.
+The round outline pill is the hover chip (insight pills, a tooltip on hover or focus). The white square is
+the link (Haven's resource links, and other standalone links if he wants). A label that does nothing is not a
+chip: it is plain small grey text, the style of `.card__label` (12px, 0.04em, Neutral 525). The work card
+category badge on the home grid follows it and loses its outline. Nav and footer links keep their own style.
+Reasoning and sources: `site/dev/chip-types/` and draft PR #103.
+
 ## Existing design direction
 
 The portfolio should use an asymmetric, editorial and evidence-led layout grammar. Figma is the visual source of truth. The existing Haven and Mondai WIP frames are protected from direct edits unless explicitly approved.
