@@ -87,3 +87,7 @@ A few small edits take minutes, not an hour. In this order: make the change, `no
 ## Where the controls are
 
 Nothing of the tool lies on the page. Each control sits with what it acts on: the whole file on the top row (undo, Compare with Yours and Today beside it, Files, Send back), what the preview does on the row under it (Pause, Play, slow motion; At rest or Highlighted; width and full screen), and what an object or a card is in the panel on the right. What only matters on a pause (Straighten, Keep for rest, Keep for highlighted) is there only then, in the place of Play and Width, so the row keeps its height. Full screen is the page alone: H brings all of it in one panel and takes it off again. A new button goes with what it acts on, never over the page. `audit/bar.cjs` fails when something lies on it.
+
+## The screen of the laptop
+
+A bar runs along the top of it, as on a MacBook, and the camera sits in that bar: everything else is drawn under it, the M too (Chadwick, 2 January). Its lowest height is just more than the deepest camera of the laptops here. The window has its own width, height and place, or fills all of the screen under the bar. Wider or higher it is laid out again, never stretched. `src/screen/story.js`, `place`.

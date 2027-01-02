@@ -238,3 +238,9 @@ Tried by a fresh tester and with the checks, on a computer without a graphics ca
 - [x] V1 The glow was gone: "As today" under Objects put another laptop in, and since version 17 no other start brought theirs back. No start touches the laptop now, and theirs is back in the tool as they sent it.
 - [x] V2 The audit run again in full on version 20, 19 of 19, with a new check that presses every start and reset.
 - [ ] Chadwick has felt version 20. Theirs to close.
+
+## After version 20, 2 January
+
+- [x] W1 The window on the laptop has sliders for its size, width, height and place, and can fill the whole screen.
+- [x] W2 A bar along the top of the screen as on a MacBook, with the marks of a menu. The camera sits in it and never on the picture.
+- [ ] Chadwick has felt version 21. Theirs to close.
