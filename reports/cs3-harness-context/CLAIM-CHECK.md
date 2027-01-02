@@ -1,6 +1,8 @@
 # Claim check
 
-**Status: not independent yet.** The chat that did the research checked its own claims on 1 Jan 2027. The helper limit in this repo refused the separate checker (four refused launches counted toward its six).
+**Status: done by others, 1 Jan 2027.** The writing chat had three separate checkers open every source: 93 of 118 claims hold, 22 hold in part and 3 don't. Its note is in `reference/design-system-cs/versions/the-harness.md` on `claude/cs3-what-the-harness-is`. What follows is the record from before that.
+
+The chat that did the research checked its own claims on 1 Jan 2027. The helper limit in this repo refused the separate checker (four refused launches counted toward its six).
 
 ## What was done
 - All outside links were fetched again from scratch. Every one opened. Every quotation set beside a link, and the main figures, were searched for in the fresh copies and found.

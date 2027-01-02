@@ -19,4 +19,4 @@ Scope: a report the section writer can work from, every claim traceable, nothing
 - [x] G5: reread against the brief: one argument, one outline with the reason it wins, ranked missing points, banned claims, no polished section copy
   EVIDENCE: reread by the chat that wrote it, 1 Jan 2027: one argument, one outline with two orders weighed against it, eight ranked points, 12 claims not to make, no page copy
 
-ABANDON: G4 the helper limit in this repo refused the separate checker, so the chat that writes the section has to run it. The brief is in CLAIM-CHECK.md
+ABANDON: G4 this chat could not launch the separate checker. The writing chat ran it on 1 Jan 2027 with three: 93 of 118 claims hold, 22 in part, 3 not. Two are corrected in the report, the rest are covered by the note at its top

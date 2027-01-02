@@ -2,6 +2,8 @@
 
 1 Jan 2027. Research for the chat that writes the section. No copy here is meant for the page.
 
+**Correction, 2 Jan 2027.** Three separate checkers have since opened every source: of 118 claims, 93 hold as written, 22 hold in part and 3 don't. The argument and the order stand. Their result and what it changes are in `reference/design-system-cs/versions/the-harness.md` on `claude/cs3-what-the-harness-is`, under "Round 10, the outline after the research". **Where this report differs, that note wins.** The two that matter most are corrected below: what the 16 Oct test showed, and how the hours in a week take effect. The other claims that hold only in part are not marked here one by one.
+
 How to read it: **Checked** means the source was opened and says it. **Inferred** means it is a reading of checked things. Paths start with `P:` (this repo), `M:` (the Mondai repo) or `H:` (his design chats, in `claude/conversations` of the history repo). Mondai and the history are private, so findings are described and not copied. Process figures that are not already in this repo are left out on purpose.
 
 ## The argument
@@ -37,7 +39,7 @@ The round 10 draft says AI lacks background and forgets. That is true and it sou
 
 1. **Looking finished is the trap.** Outside studies and Mondai's own record agree that visual quality and working quality come apart. On 20 Sep a screen passed checks on its spacing, type, colour and corners with buttons that weren't Mondai's. Chadwick caught it by eye (`M:design-system-ai/EVIDENCE.md:39`). Checked.
 2. **A structure can make AI worse.** The record has at least four cases where the instructions caused the fault. That is the best support for his point that it has to be personal, and no earlier round says it. Checked, question 5.
-3. **The harness holds what can be checked, and the rest still needs him.** In the best test on record, old setup against new, the new checks stopped six real failures out of six and the old ones stopped none. On the points that take a designer's judgement the two setups tied. So "not possible without it" can't be stated as a fact. What can be said is that he wouldn't hand AI a Mondai screen without it. Question 4.
+3. **The harness stops faults it has a check for, and he still catches the rest.** In the best test on record, old setup against new, the new checks stopped six real failures out of six and the old ones stopped none. On repeated corrections the two setups tied. The test didn't sort its points by whether they needed judgement, so it can't be used to say that. So "not possible without it" can't be stated as a fact. What can be said is that he wouldn't hand AI a Mondai screen without it. Question 4.
 
 ## The eight questions
 
@@ -87,6 +89,7 @@ Merriam-Webster made slop its 2025 word of the year: low quality digital content
 **The best Mondai example is the hours someone has in a week.** Everything here is checked in the product archive (`M:mondai/reference/PRODUCT_KNOWLEDGE_ARCHIVE.md:66`). The same ground is already told in this public repo's framework material (`P:reference/cs2/draft/CS2-section-3.md:36`).
 - It's one number. It sets the target date, the pace, what goes in each week and how unfinished work is absorbed.
 - The two dates behave differently on purpose. The target moves when the person changes something about their plan and never because of a bad week. The pace moves with how they're doing (`M:mondai/reference/PRODUCT_KNOWLEDGE_ARCHIVE.md:565`).
+- A change doesn't land at once. It takes effect the following week, and the product can also adjust the target itself (`M:mondai/reference/PRODUCT_KNOWLEDGE_ARCHIVE.md:78`). So the page can't say or show everything moving together.
 - It can be changed in more than one place (`M:mondai/reference/PRODUCT_KNOWLEDGE_ARCHIVE.md:366`), so those places have to agree.
 - If unfinished work turned into a question the person had to answer, the product would stop feeling like a guide (`M:mondai/reference/PRODUCT_KNOWLEDGE_ARCHIVE.md:566`).
 
@@ -122,7 +125,7 @@ CS2 owns how the week works. This section should borrow the one chain, point to 
 | His corrections become checks | A walkthrough of his became a set of checks the same evening (`M:process/SPRINT-REVIEW-2026-11-24.md:98`) | Shown that it happens. Not shown that he repeats himself less |
 | Options drawn before he chooses | "these are incredibly well designed" on one first round (`M:process/SPRINT-REVIEW-2026-11-24.md:96`) | One moment, his own words |
 
-**The pattern in that table is the finding.** What a script can see, the harness holds. What takes judgement comes back to him. Inferred, and it fits the three jobs in beat 5: what gets checked and what comes back are different for a reason.
+**What the table shows.** Known faults stop once there's a check for them. An earlier version of this report went further and said that what needs judgement is what tied. That test doesn't show it.
 
 **What the record does not support.** These matter more than the wins, because a reader could ask.
 - **He isn't repeating himself less.** In the November sprint more than half of his review comments repeated an earlier one, a higher share than the October sprint it was compared with (`M:process/SPRINT-REVIEW-2026-11-24.md:60`). The features differ, so it doesn't prove that the harness made it worse.
