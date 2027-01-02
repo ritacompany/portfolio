@@ -221,10 +221,13 @@ function live() {
       if (t < DUR) requestAnimationFrame(tick);
     };
     const io = new IntersectionObserver((es) => {
-      if (!es.some((e) => e.isIntersecting)) return;
+      // A phone held sideways is shorter than the card, so "fully on screen" is measured against whichever
+      // of the two is shorter; a fixed share of the card was never reached there and it stayed blank.
+      const e = es[es.length - 1], view = e.rootBounds ? e.rootBounds.height : innerHeight;
+      if (e.intersectionRect.height < 0.9 * Math.min(e.boundingClientRect.height, view)) return;
       io.disconnect();
       setTimeout(() => requestAnimationFrame(tick), 300); // a beat after the card is fully in view
-    }, { threshold: 0.9 });
+    }, { threshold: Array.from({ length: 21 }, (_, i) => i / 20) });
     io.observe(img);
   };
   const ready = () => {

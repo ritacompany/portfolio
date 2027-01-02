@@ -16,6 +16,9 @@
     lenis = new window.Lenis({ lerp: 0.1, wheelMultiplier: 1 });
     G.ticker.add(function (t) { lenis.raf(t * 1000); });
     G.ticker.lagSmoothing(0);
+    // The phone menu locks the page (body.is-locked); Lenis stops with it.
+    new MutationObserver(function () { document.body.classList.contains("is-locked") ? lenis.stop() : lenis.start(); })
+      .observe(document.body, { attributes: true, attributeFilter: ["class"] });
   }
 
   // Timing. Metalab's source values (text 1s, mask 0.8s) read as too fast here, so both are slowed.

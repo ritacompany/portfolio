@@ -31,15 +31,17 @@ function setActive(i, quiet) {
   });
   // On phones, bring the open card to the middle of the row.
   if (narrow.matches && i !== null && !quiet) {
-    const edge = parseFloat(getComputedStyle(wrap).getPropertyValue('--edge')) || 16;
-    const s = scale(), center = edge + (-58.5 + i * 307 + 193) * s;
-    wrap.scrollTo({ left: center - wrap.clientWidth / 2, behavior: 'smooth' });
+    const c = cards[i].getBoundingClientRect(), w = wrap.getBoundingClientRect();
+    wrap.scrollTo({ left: wrap.scrollLeft + c.left + c.width / 2 - w.left - wrap.clientWidth / 2, behavior: 'smooth' });
   }
 }
 
 cards.forEach((card, i) => {
   const bg = card.querySelector('.end-bg');
-  card.addEventListener('click', () => setActive(active === i ? null : i));
+  // Hover has already opened the card for a mouse, so its click keeps it open; a tap toggles.
+  let pointer = '';
+  card.addEventListener('pointerdown', e => { pointer = e.pointerType; });
+  card.addEventListener('click', () => setActive(active === i && pointer !== 'mouse' ? null : i));
   bg.addEventListener('pointerenter', e => {
     if (e.pointerType !== 'mouse') return;
     clearTimeout(closeTimer); clearTimeout(openTimer);
