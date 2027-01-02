@@ -1,20 +1,15 @@
 SECTION 1
-Why AI needs help
-AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
-You can usually tell when AI designed something by itself. Things that belong together are scattered around the screen, it has the generic look people call AI slop and a step is missing when you try to use it.
-People write instructions to help with all of that. They still don't tell AI how your product is supposed to work.
-SECTION 2
-Everything is connected
-In Mondai, the hours someone has in a week affect their target date, their pace and what we plan for each week.
-If one screen gets that wrong, the others stop making sense.
-I had to work out what should change, what should stay put and why. AI doesn't know any of that unless we tell it, so it guesses.
-SECTION 3
 The harness
 A harness is everything around the AI that controls how it works and what it gets to decide.
-Before AI starts, it's told what it has to know, how to go about the job and when to stop and ask. There are checks along the way to catch mistakes before they build up.
-I'm part of it too. I set the direction, go through what AI makes and change what isn't right. I wouldn't use AI on Mondai without it.
-SECTION 4
-Made for Mondai
-A harness made for another product wouldn't know what makes Mondai feel like Mondai, so we built our own.
-It holds our branding and how we put screens together, so a new screen feels like it belongs with the rest. It also has AI research how other products handle the same problem and check its sources, which helps us decide how a screen should work.
-There are ten parts to it, and they rely on each other. If AI never reads the decisions we've written down, for example, it'll design as if we never made them.
+Before AI starts, we tell it what it has to know, how we want the job done and when to stop and ask. We also check the work along the way, so mistakes don't build up.
+I'm part of it too. I set the direction, go through what AI makes and change what isn't right.
+SECTION 2
+Why we need one
+AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+How a screen looks
+You can usually tell when AI designed something by itself. It has a generic look people call AI slop, and you get much the same thing whatever the product is.
+We built Mondai's branding into our harness, along with how we put screens together, so a new screen feels like it belongs with the rest.
+How a screen works
+AI gets the thinking behind a screen wrong too. It might leave out a step, or change something on one screen and forget the others that depend on it. It doesn't know why we designed things the way we did, and it guesses.
+So we give it those decisions to work from. When we start something new, we also have AI look into how other products have solved the same problem.
+A harness made for another product wouldn't cover any of this, so we built ours around Mondai.

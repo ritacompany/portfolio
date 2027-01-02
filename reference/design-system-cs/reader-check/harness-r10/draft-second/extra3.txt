@@ -1,0 +1,5 @@
+V1.S20 | C | a count of parts means nothing to a stranger before the parts are shown
+V2.S1 | A | reads as a slogan
+V2.S2 | C | the inner planning rules of the product are more than the idea needs
+V2.S4 | A | neat matched clauses, "what should change, what should stay put and why"
+V3.S8 | A | sets up a reversal with the next sentence

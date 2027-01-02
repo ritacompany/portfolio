@@ -10,8 +10,8 @@ Vn Q1 yes|no | the sentence ids that state the decision and its reason
   Q1: does the version state at least one design decision and the reason for it?
 
 For each sentence:
-Vn.Sm Q2 yes|no | the term
-  Q2: does this sentence use a product specific term that is neither in KNOWN nor defined earlier in the same version? Common words a general reader knows are not product terms.
+Vn.Sm Q2 yes|no | the term or the missing fact
+  Q2: does this sentence use a product specific term, or lean on how the product works, when that is neither in KNOWN nor explained earlier in the same version? A phrase made of common words still counts when the reader has to know a feature or rule of the product to see what it refers to or why it matters. The reader has not read any other case study.
 Vn.Sm Q3 yes|no
   Q3: does this sentence tell how a decision was reached, such as who asked whom, what was tried first, a change of mind, or the designer's personal life or private thoughts? Stating a decision and its reason is not this.
 Vn.Sm Q4 yes|no | the K id

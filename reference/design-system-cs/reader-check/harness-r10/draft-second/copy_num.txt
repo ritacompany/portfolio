@@ -1,0 +1,47 @@
+VERSION V1: one
+V1.S1 The harness
+V1.S2 A harness is everything around the AI that controls how it works and what it gets to decide.
+V1.S3 Before AI starts, we tell it what it has to know, how we want the job done and when to stop and ask.
+V1.S4 We also check the work along the way, so mistakes don't build up.
+V1.S5 I'm part of it too.
+V1.S6 I set the direction, go through what AI makes and change what isn't right.
+V1.S7 Why we need one
+V1.S8 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S9 How a screen looks
+V1.S10 You can usually tell when AI designed something by itself.
+V1.S11 It has a generic look people call AI slop, and you get much the same thing whatever the product is.
+V1.S12 We built Mondai's branding into our harness, along with how we put screens together, so a new screen feels like it belongs with the rest.
+V1.S13 How a screen works
+V1.S14 AI gets the thinking behind a screen wrong too.
+V1.S15 It might leave out a step, or change something on one screen and forget the others that depend on it.
+V1.S16 It doesn't know why we designed things the way we did, and it guesses.
+V1.S17 So we give it those decisions to work from.
+V1.S18 When we start something new, we also have AI look into how other products have solved the same problem.
+V1.S19 A harness made for another product wouldn't cover any of this, so we built ours around Mondai.
+V1.S20 It has ten parts, and they rely on each other.
+
+VERSION V2: two
+V2.S1 Everything is connected
+V2.S2 In Mondai, the hours someone has in a week affect their target date, their pace and what we plan for each week.
+V2.S3 If one screen gets that wrong, the others stop making sense.
+V2.S4 I had to work out what should change, what should stay put and why.
+V2.S5 AI doesn't know any of that unless we tell it, so it guesses.
+
+VERSION V3: three
+V3.S1 The harness
+V3.S2 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V3.S3 AI can draw a whole screen for us, but it doesn't know what Mondai looks like or why we designed it that way.
+V3.S4 We have to tell it, and it forgets all of that when we start a new chat.
+V3.S5 So we set up a harness, which is everything we put around the AI to help it do good work.
+V3.S6 That means the instructions we give it, the past decisions we keep for it and the checks we run on a screen before it reaches me.
+V3.S7 Making it ours
+V3.S8 Plenty of teams that work with AI have a harness.
+V3.S9 We built ours around Mondai, which is still a young product, and around the way I design.
+V3.S10 What happens to a screen
+V3.S11 We take every new screen for Mondai through the same four steps, starting with a brief and ending with my review.
+V3.S12 01.
+V3.S13 The brief
+V3.S14 We tell AI what the screen is for and which of our finished screens it should match.
+V3.S15 We also keep notes on why we've designed things the way we have, so it can read up on a decision before it starts.
+V3.S16 02.
+V3.S17 The drawing

@@ -1,0 +1,8 @@
+V1.S3 | B | "it's told what it has to know" is told from what AI receives, not what the designer gives it
+V1.S18 | B | "It also has AI look into" narrates what the setup makes the agent do
+V2.S6 | A | "They still don't tell AI" is a neat turn against the sentence before
+V2.S14 | B | "it's told what it has to know" is told from what AI receives, not what the designer gives it
+V2.S18 | A | reads as a closing slogan
+V2.S22 | B | "has AI research ... and check its sources" narrates the agent's steps
+V2.S22 | C | checking sources is an inner detail of the setup
+V2.S24 | C | whether AI reads the written decisions is an inner detail the idea does not depend on

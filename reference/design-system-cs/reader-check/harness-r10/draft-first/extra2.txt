@@ -1,0 +1,16 @@
+V1.S3 | B | told as what the AI receives, not what the designer sets up
+V1.S4 | B | describes what the checks do, with no person in it
+V1.S12 | B | says what the harness holds, not what we decided to put in it
+V1.S17 | B | the harness handing decisions to AI is the machine's side
+V1.S18 | B | describes a step the setup makes AI take
+V1.S20 | C | a stranger does not need the part count to follow the idea
+V2.S4 | A | a packed list of three faults that nobody would say aloud this way
+V2.S7 | A | reads as a slogan
+V2.S10 | A | stiff triple of what should change, what should stay put and why
+V2.S14 | B | told as what the AI receives, not what the designer sets up
+V2.S15 | B | describes what the checks do, with no person in it
+V2.S20 | A | "makes Mondai feel like Mondai" is a slogan phrase
+V2.S21 | B | says what the harness holds, not what we decided to put in it
+V2.S22 | B, C | a step by step of what AI does, and source checking is an inner detail
+V2.S23 | C | a stranger does not need the part count to follow the idea
+V2.S24 | B, C | told as what AI reads and does, an inner detail of the setup

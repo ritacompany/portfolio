@@ -565,3 +565,19 @@ Full list: part A of `../handoff-pickup/HANDOVER-2027-01-02.md`. Two things to a
 2. Everything is connected. Picture: one number reaching several screens.
 3. The harness. Picture: the whole harness with all ten drawings.
 4. Made for Mondai. The same picture stays and leads into the ten parts.
+
+### Round 10, two sections again, 2 Jan
+
+Chadwick's notes on the four sections: the picture is one thing that animates along the scroll, so a split has to make sense for the animation; "one screen with those problems in it" made no sense; the target date example needs the framework case study, and the reader may not have read it; say what a harness is, then why we need it, split into the visual side and the non visual side; it may not need three sections.
+
+Now: "The harness" (what it is), then "Why we need one" (how a screen looks, how a screen works). The version he read is `lines-draft-4.txt`. Two rounds of three readers: `../reader-check/harness-r10/draft-first/` and `draft-second/`. The second flagged one line, the count of ten parts, and it is cut. No reader has read the words since that cut, and the canvas needs one more run on the final artboard.
+
+The reader check had passed the target date line. Cause and fix: `fixes/2027-01-02-reader-check-product-rules.md`.
+
+One picture the whole way, the harness board. For the scroll chat to build, not built here:
+1. What it is: the board is flat with AI in the middle, and the ten parts arrive around it.
+2. How a screen looks: the board tips, and the briefing and the checkpoint light up.
+3. How a screen works: those dim, and the notebook and the final say light up.
+4. All ten light up and the path starts into the parts.
+
+The one line for each part is out. Chadwick turned those lines down in round 5 and asked for full sections, and putting them back in the first round 10 draft was a mistake. The names stay in the picture.
