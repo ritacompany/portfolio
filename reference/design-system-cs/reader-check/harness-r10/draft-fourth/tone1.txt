@@ -1,0 +1,6 @@
+V1.S2 | gives AI credit ("lets a small team like ours move fast") before saying what it can't do
+V1.S3 | flat "AI can't" claim sounds like it is answering someone who says AI replaces designers
+V1.S4 | piles up three faults, which reads as making a case against AI
+V1.S9 | "I'm part of it too" sounds like insisting the designer still matters
+V1.S19 | "AI doesn't do that thinking" is a blanket denial that sounds defensive
+Yes, mostly: S20, S21 and S23 describe failures and habits that come from real daily use, though the blanket claims in S3, S4 and S19 are more absolute than a daily user would usually put it.

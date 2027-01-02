@@ -1,0 +1,25 @@
+VERSION V1: one
+V1.S1 The harness
+V1.S2 AI lets a small team like ours move fast, but you can't just step in and expect great results from it.
+V1.S3 AI can't design a product on its own.
+V1.S4 It doesn't plan ahead, it makes mistakes and it can't tell when the work isn't good enough.
+V1.S5 It needs a structure around it, and that structure is called a harness.
+V1.S6 A harness controls how AI works and what it gets to decide.
+V1.S7 Before AI starts, we tell it what it has to know, how we want the job done and when to stop and ask.
+V1.S8 We also check the work along the way, so mistakes don't build up.
+V1.S9 I'm part of it too.
+V1.S10 I set the direction, go through what AI makes and change what isn't right.
+V1.S11 How a screen looks
+V1.S12 Without direction, AI gives every product the same generic look.
+V1.S13 People call it AI slop.
+V1.S14 You've seen it before: the same few fonts, the purple gradients, the layout every other site has.
+V1.S15 None of that is Mondai.
+V1.S16 We built Mondai's branding into our harness, along with how we put screens together, so a new screen feels like it belongs with the rest.
+V1.S17 How a screen works
+V1.S18 A product is a lot of decisions that have to fit together, and someone has to think all of that through.
+V1.S19 AI doesn't do that thinking.
+V1.S20 It leaves out steps, or it changes something on one screen and forgets the others that depend on it.
+V1.S21 When it doesn't know why we designed something the way we did, it guesses.
+V1.S22 I work out how everything connects, and we put those decisions in the harness so AI has them before it starts.
+V1.S23 We also have it look at how other products have solved the same problem.
+V1.S24 A harness made for another product wouldn't cover any of this, so we built ours around Mondai.

@@ -1,0 +1,3 @@
+V1.S14 | "someone has to think all of that through" sounds like it is arguing that a designer is still needed
+V1.S20 | answers an objection nobody raised (why not use a harness made elsewhere), which sounds like justifying the work
+Writer sounds like someone who designs with AI every day: yes, because the failures named are specific to daily use (mistakes carried from screen to screen, related screens not updated, missing steps, guessing when the reason is not given) and the fixes are concrete, though the AI slop lines (V1.S9 to V1.S11) read more like general commentary than first-hand experience.

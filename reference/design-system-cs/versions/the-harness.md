@@ -591,3 +591,11 @@ Sources, from the research report: Lovable's own claim of production ready apps 
 Readers (`../reader-check/harness-r10/draft-third/`): the new passage passed apart from its last sentence, and the research line didn't follow. Both are reworded and not read again yet.
 
 Picture for the passage: everything around the AI goes dark and it's left alone in the middle of the board. Then the parts come back: first the ones for the look, then the ones for how a screen works, then all ten.
+
+### Round 10, three parts and no case against AI, 2 Jan
+
+Chadwick: keep the three paragraph shape, with the context spread through the harness, the visual side and the other side. The separate passage sounded defensive, as if AI wrote it: "actually AI can build a website on its own but here's what it can't do". The version he read is `lines-draft-6.txt`.
+
+Now three parts: the harness, how a screen looks, how a screen works. The context sits inside each one, told as what happens when he designs with AI. Out: what AI tools promise, AI grading its own work and the opening line "AI lets a small team like ours move fast, but you can't just step in and expect great results from it". That line is Chadwick's own, and it has the same "AI can, but" shape he objected to, so it comes back if he wants it.
+
+Readers were asked one extra question this time: which lines sound defensive. First pass (`draft-fourth`): four lines, by all three. After the rewrite (`draft-fifth`): two lines by all three, plus one repeat. Those are reworded and not read again yet. All three said the writer sounds like someone who designs with AI every day.

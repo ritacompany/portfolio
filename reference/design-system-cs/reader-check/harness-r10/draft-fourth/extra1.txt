@@ -1,0 +1,4 @@
+V1.S4 | A | three matched clauses in a row read as a composed list of faults
+V1.S5 | A | "that structure is called a harness" is a stiff definition nobody would say aloud
+V1.S14 | A | "You've seen it before:" followed by a neat list of three is a familiar written flourish
+V1.S15 | A | "None of that is Mondai" is a slogan

@@ -1,0 +1,4 @@
+V1.S5 | A | tidy three-part list (what to know, how to do it, when to stop) that reads composed, not spoken
+V1.S14 | A | general maxim about products ending in "someone has to think all of that through", a stiff closing phrase
+V1.S17 | B | told from what AI knows and guesses, when it could be the designer having to pass on the reasons
+V1.S20 | A | slogan-like wrap-up that knocks down another option to land "so we built ours around Mondai"

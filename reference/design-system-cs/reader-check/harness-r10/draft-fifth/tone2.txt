@@ -1,0 +1,4 @@
+V1.S7 | reads as insisting the designer is still in charge, repeating S6
+V1.S14 | "someone has to think all of that through" defends the designer's role against the idea that AI could do it
+V1.S20 | justifies why the work was needed, as if answering an objection nobody raised
+yes - it names concrete failure modes (same fonts and purple gradients, missed knock-on changes across screens, skipped steps, guessing at rationale) and practical fixes (context, stop-and-ask rules, reference checks), though the generic "AI does X" framing slightly softens it.

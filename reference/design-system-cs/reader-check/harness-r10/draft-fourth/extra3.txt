@@ -1,0 +1,6 @@
+V1.S5 | A | 'that structure is called a harness' is a stiff textbook reveal
+V1.S14 | A | 'You've seen it before:' followed by a list of three is a set-piece
+V1.S15 | A | short slogan punchline
+V1.S18 | A | aphorism about what a product is
+V1.S19 | A | clipped reversal that mirrors S18
+V1.S23 | C | looking at other products is a setup detail not needed to get the idea
