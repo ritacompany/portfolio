@@ -30,3 +30,9 @@ Written before the build, 2 January 2027. Each one is a thing Chadwick would not
   EVIDENCE: 2 January 2027, two testers on copies of their own. Five faults, all fixed and held by checks/tool.cjs: Send back named the wrong start after a preset was deleted, a notice lay over the Files menu, Escape left that menu open, a change could not be seen while the other look was on the card, and the phone width opened with the laptop out of view.
 
 Run on the version that went live, 2 January 2027: same-laptop 48, controls 229 and 75, hand 19, tool 23, 25 and 7, takeover 4, untouched and the defaults checker, all passed. G1: a few dozen dots on the seams differ, out of a picture of some hundred thousand; where two faces lie on each other, which one is drawn first hangs on the order the materials were made in. Not measured: how smooth it is on a real Mac, because the checks run without a graphics card.
+
+## Round 2, 2 January 2027: full screen at full size
+
+- [x] R1 In full screen the page keeps its full size when the controls come or go, and they lie over it. One button, Show both, makes the page smaller so neither card is covered, and the same button brings the full size back.
+  CHECK: node checks/tool.cjs 2
+  EXPECT: tool passed

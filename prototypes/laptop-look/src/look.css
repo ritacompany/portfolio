@@ -19,10 +19,10 @@
 #noCompare{height:26px;padding:0 8px;font-size:13px}.top .sel select{flex:1}
 .full #home{background:#040405}.full .over #scale{display:none}#lookName{min-width:150px;max-width:230px;overflow:hidden;text-overflow:ellipsis}
 @media (min-width:901px){.full.tuning.onleft .panel{right:auto;left:14px}.full.tuning.onleft .over{right:14px;left:412px}}
-#swapSide{margin-left:auto;height:30px;padding:0 10px;font-size:13px;color:var(--muted);align-items:center}#swapSide:hover{color:var(--text)}
+#bothCards{margin-left:auto}#bothCards[hidden]{display:none!important}#bothCards[hidden]+#swapSide{margin-left:auto}#swapSide,#bothCards{height:30px;padding:0 10px;font-size:13px;color:var(--muted);align-items:center}#swapSide:hover,#bothCards:hover{color:var(--text)}
 .barpart{display:inline-flex;align-items:center;height:34px;border-radius:var(--r-ctl);background:#262626;padding:0 10px}.barpart select{appearance:none;cursor:pointer;color:var(--text);outline:none}.barpart select option{background:var(--raise)}.barpart:focus-within{outline:2px solid #fff;outline-offset:1px}.barpart:hover{background:#333}
 @media (max-width:1860px){.over #sees{display:none}.over .barpart:has(#see){display:inline-flex}}
-@media (max-width:900px){.over .solid,.over .seg button,.over .barpart,.zooms .ib{min-height:44px}.barpart{height:44px}#swapSide{display:none!important}.close .strip{display:none}#wait{bottom:64px}.tops.six button{min-height:56px}}
+@media (max-width:900px){.over .solid,.over .seg button,.over .barpart,.zooms .ib{min-height:44px}.barpart{height:44px}#swapSide,#bothCards{display:none!important}.close .strip{display:none}#wait{bottom:64px}.tops.six button{min-height:56px}}
 @media (max-width:480px){.views{gap:8px}.views .seg button{padding:5px 9px}#goFull{padding:0 10px}.over{gap:6px}.over .seg button{padding:5px 9px}.over .barpart{padding:0 8px}}
 .full .over #sees{display:none}.full .over .barpart:has(#see){display:inline-flex}
 .barpart,.top .sel{position:relative}.barpart select,.top .sel select{padding-right:20px}.barpart:after,.top .sel:after{content:"";position:absolute;right:11px;top:50%;width:6px;height:6px;margin-top:-5px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg);pointer-events:none}
